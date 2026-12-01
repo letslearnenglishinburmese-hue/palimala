@@ -15,5 +15,5 @@
     "light": {"primary":"#8C1D11","secondary":"#D97706","surface":"#FDFBF7","background":"#F7F3ED"},
     "dark": {"primary":"#E7A08A","secondary":"#F3B95F","surface":"#302925","background":"#211C19"}
   },
-  "home": {"showDailyWord":true,"showStatistics":true,"showExploreHeading":true,"columns":2}
+  "home": {"showDailyWord":true,"showStatistics":true,"showExploreHeading":true,"columns":1}
 }
