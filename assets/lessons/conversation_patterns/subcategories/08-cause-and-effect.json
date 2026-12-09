@@ -1,0 +1,38 @@
+{
+  "titleMm": "...သောကြောင့် (အကြောင်းနှင့်အကျိုး)",
+  "titleEn": "Because... therefore... (Cause and Effect)",
+  "descriptionMm": "ပုံစံ — ယသ္မာ + အကြောင်းဝါကျ + တသ္မာ + အကျိုးဝါကျ\nအဓိပ္ပာယ် — ...သောကြောင့် ... ဖြစ်တယ်။",
+  "descriptionEn": "Pattern — Yasmā + cause clause + tasmā + result clause\nMeaning — because..., therefore....",
+  "vocabList": [
+    {
+      "paliMm": "ယသ္မာ သော ဂိလာနော ဟောတိ၊ တသ္မာ ဝိဇ္ဇာလယံ န ဂစ္ဆတိ။",
+      "paliRoman": "Yasmā so gilāno hoti, tasmā vijjālayaṃ na gacchati.",
+      "translateMm": "သူ နေမကောင်းဖြစ်နေသောကြောင့် ကျောင်းကို မသွားဘူး။",
+      "translateEn": "Because he is ill, therefore he does not go to school."
+    },
+    {
+      "paliMm": "ယသ္မာ သော သစ္စံ ဝဒတိ၊ တသ္မာ ဇနာ တံ ပသံသန္တိ။",
+      "paliRoman": "Yasmā so saccaṃ vadati, tasmā janā taṃ pasaṃsanti.",
+      "translateMm": "သူ သစ္စာစကား ပြောဆိုသောကြောင့် လူတွေက သူ့ကို ချီးမွမ်းကြတယ်။",
+      "translateEn": "Because he speaks the truth, therefore people praise him."
+    },
+    {
+      "paliMm": "ယသ္မာ မဟာဝုဋ္ဌိ ပတတိ၊ တသ္မာ မယံ ဂေဟေ တိဋ္ဌာမ။",
+      "paliRoman": "Yasmā mahāvuṭṭhi patati, tasmā mayaṃ gehe tiṭṭhāma.",
+      "translateMm": "မိုးသည်းထန်စွာ ရွာနေသောကြောင့် ငါတို့ အိမ်မှာပဲ နေကြတယ်။",
+      "translateEn": "Because heavy rain is falling, therefore we stay at home."
+    },
+    {
+      "paliMm": "ယသ္မာ သာ သဒ္ဓါယ ဒါနံ ဒေတိ၊ တသ္မာ ပီတိံ လဘတိ။",
+      "paliRoman": "Yasmā sā saddhāya dānaṃ deti, tasmā pītiṃ labhati.",
+      "translateMm": "သူမ သဒ္ဓါတရားနဲ့ အလှူပေးသောကြောင့် ပီတိဖြစ်ရတယ်။",
+      "translateEn": "Because she gives with faith, therefore she experiences joy."
+    },
+    {
+      "paliMm": "ယသ္မာ တွံ ဝီရိယဝါ အသိ၊ တသ္မာ သမ္ပတ္တိံ လဘိဿသိ။",
+      "paliRoman": "Yasmā tvaṃ vīriyavā asi, tasmā sampattiṃ labhissasi.",
+      "translateMm": "မင်း ဝီရိယရှိသောကြောင့် အောင်မြင်မှုကို ရရှိလိမ့်မယ်။",
+      "translateEn": "Because you are diligent, therefore you will achieve success."
+    }
+  ]
+}

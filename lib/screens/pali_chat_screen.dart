@@ -1,6 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 
 import '../app_data.dart';
 import '../pali_transliteration.dart';
@@ -37,23 +43,57 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   bool _showQuickPhrases = true;
   String? _authError;
 
+  // Smart Learning & Voice Note extensions
+  AudioRecorder? _audioRecorder;
+  AudioPlayer? _audioPlayer;
+  bool _isRecording = false;
+  int _recordingSeconds = 0;
+  Timer? _recordingTimer;
+  String? _currentlyPlayingMessageId;
+  PlayerState _playerState = PlayerState.stopped;
+  StreamSubscription? _playerStateSubscription;
+  final Set<String> _toggledScriptMessageIds = {};
+  bool _isPromptExpanded = false;
+  int _composerTabIndex = 0; // 0 = Quick Phrases, 1 = Sentence Starters
+
+  AudioRecorder get _recorder => _audioRecorder ??= AudioRecorder();
+  AudioPlayer get _player => _audioPlayer ??= AudioPlayer();
+
   @override
   void initState() {
     super.initState();
     _selectedRoomId = widget.initialRoomId;
     unawaited(_initChatState());
+    try {
+      _playerStateSubscription = _player.onPlayerStateChanged.listen((state) {
+        if (mounted) {
+          setState(() {
+            _playerState = state;
+            if (state == PlayerState.completed || state == PlayerState.stopped) {
+              _currentlyPlayingMessageId = null;
+            }
+          });
+        }
+      });
+    } catch (_) {}
   }
 
   Future<void> _initChatState() async {
-    final name = await PaliChatService.getSavedDisplayName();
-    final blocked = await PaliChatService.getBlockedUserIds();
+    String? name;
+    Set<String> blocked = {};
     String? authErr;
-    if (PaliChatService.isFirebaseReady) {
-      try {
-        await PaliChatService.ensureSignedIn();
-      } catch (e) {
-        authErr = e.toString();
-      }
+    try {
+      name = await PaliChatService.getSavedDisplayName();
+      blocked = await PaliChatService.getBlockedUserIds();
+    } on Object catch (error) {
+      debugPrint('Could not load local chat settings: $error');
+    }
+    try {
+      // Initialize and authenticate even when background Firebase setup has
+      // not finished before the user opens chat.
+      await PaliChatService.ensureSignedIn();
+    } on Object catch (error) {
+      authErr = _friendlyChatError(error, widget.isMyanmar);
     }
     if (!mounted) return;
     setState(() {
@@ -63,10 +103,53 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     });
   }
 
+  String _friendlyChatError(Object error, bool isMm) {
+    if (error is ChatRateLimitException) {
+      return isMm
+          ? 'စာတစ်စောင်ပြီးနောက် ခဏစောင့်ပြီးမှ ထပ်ပို့ပါ။'
+          : 'Please wait a moment before sending another message.';
+    }
+    final code = error is FirebaseException ? error.code : '';
+    if (code == 'operation-not-allowed' ||
+        code == 'admin-restricted-operation') {
+      return isMm
+          ? 'အမည်မဖော်ဘဲ ဝင်ရောက်ခြင်းကို ဖွင့်ရန် လိုအပ်ပါသည်။ နောက်မှ ပြန်ကြိုးစားပါ။'
+          : 'Anonymous sign-in is not enabled for this chat. Please try again later.';
+    }
+    if (code == 'permission-denied') {
+      return isMm
+          ? 'စကားပြောခန်း ခွင့်ပြုချက် မရပါ။ ချိတ်ဆက်မှုကို ပြန်စစ်ဆေးပါ။'
+          : 'Chat access was denied. Please retry or contact support.';
+    }
+    if (code == 'unavailable' ||
+        code == 'network-request-failed' ||
+        code == 'deadline-exceeded') {
+      return isMm
+          ? 'အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။'
+          : 'Check your internet connection and try again.';
+    }
+    if (code == 'unauthenticated') {
+      return isMm
+          ? 'စကားပြောခန်းသို့ ဝင်ရောက်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+          : 'Chat sign-in failed. Please retry.';
+    }
+    return isMm
+        ? 'စကားပြောခန်းကို ယခုချိတ်ဆက်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+        : 'Chat is temporarily unavailable. Please retry.';
+  }
+
   @override
   void dispose() {
     _messageController.dispose();
     _scrollController.dispose();
+    _recordingTimer?.cancel();
+    _playerStateSubscription?.cancel();
+    try {
+      _audioRecorder?.dispose();
+    } catch (_) {}
+    try {
+      _audioPlayer?.dispose();
+    } catch (_) {}
     super.dispose();
   }
 
@@ -87,39 +170,211 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     );
   }
 
+  void _insertStarter(String template) {
+    if (template.contains('...')) {
+      final parts = template.split('...');
+      final prefix = parts[0];
+      final current = _messageController.text;
+      final start = _messageController.selection.isValid
+          ? _messageController.selection.start
+          : current.length;
+      final end = _messageController.selection.isValid
+          ? _messageController.selection.end
+          : current.length;
+      final updated = current.replaceRange(start, end, template);
+      _messageController.value = TextEditingValue(
+        text: updated,
+        selection: TextSelection(
+          baseOffset: start + prefix.length,
+          extentOffset: start + prefix.length + 3,
+        ),
+      );
+    } else {
+      _insertTextAtCursor(
+        _messageController.text.isEmpty ? template : ' $template',
+      );
+    }
+  }
+
+  String _getDisplayText(ChatMessage message) {
+    final isToggled = _toggledScriptMessageIds.contains(message.id);
+    final text = message.text;
+    if (!isToggled) return text;
+    final isRoman = PaliTransliteration.isRomanPali(text);
+    if (isRoman) {
+      return PaliTransliteration.romanToMyanmar(text);
+    } else {
+      return PaliTransliteration.myanmarToRoman(text);
+    }
+  }
+
+  Future<void> _togglePlayAudio(ChatMessage message) async {
+    if (message.audioBase64 == null) return;
+    if (_currentlyPlayingMessageId == message.id &&
+        _playerState == PlayerState.playing) {
+      try {
+        await _player.pause();
+      } catch (_) {}
+      setState(() => _playerState = PlayerState.paused);
+      return;
+    }
+    try {
+      final bytes = base64Decode(message.audioBase64!);
+      setState(() {
+        _currentlyPlayingMessageId = message.id;
+        _playerState = PlayerState.playing;
+      });
+      await _player.play(BytesSource(bytes));
+    } catch (e) {
+      debugPrint('Error playing voice note: $e');
+      if (mounted) {
+        setState(() {
+          _currentlyPlayingMessageId = null;
+          _playerState = PlayerState.stopped;
+        });
+      }
+    }
+  }
+
+  Future<void> _startRecording() async {
+    try {
+      final hasPermission = await _recorder.hasPermission();
+      if (!hasPermission) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              widget.isMyanmar
+                  ? 'အသံသွင်းရန် မိုက်ခရိုဖုန်း ခွင့်ပြုချက် လိုအပ်ပါသည်။'
+                  : 'Microphone permission is required to record audio.',
+            ),
+          ),
+        );
+        return;
+      }
+      final tempDir = await getTemporaryDirectory();
+      final filePath =
+          '${tempDir.path}/pali_voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
+      await _recorder.start(
+        const RecordConfig(
+          encoder: AudioEncoder.aacLc,
+          bitRate: 32000,
+          sampleRate: 22050,
+        ),
+        path: filePath,
+      );
+      setState(() {
+        _isRecording = true;
+        _recordingSeconds = 0;
+      });
+      _recordingTimer?.cancel();
+      _recordingTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (!mounted) {
+          timer.cancel();
+          return;
+        }
+        setState(() => _recordingSeconds++);
+        if (_recordingSeconds >= 15) {
+          _stopAndSendRecording();
+        }
+      });
+    } catch (e) {
+      debugPrint('Failed to start recording: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              widget.isMyanmar
+                  ? 'အသံသွင်းခြင်း စတင်၍ မရပါ။'
+                  : 'Could not start recording audio.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _cancelRecording() async {
+    _recordingTimer?.cancel();
+    try {
+      await _recorder.stop();
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _isRecording = false;
+        _recordingSeconds = 0;
+      });
+    }
+  }
+
+  Future<void> _stopAndSendRecording() async {
+    _recordingTimer?.cancel();
+    final duration = _recordingSeconds;
+    String? path;
+    try {
+      path = await _recorder.stop();
+    } catch (e) {
+      debugPrint('Error stopping recording: $e');
+    }
+    if (mounted) {
+      setState(() {
+        _isRecording = false;
+        _recordingSeconds = 0;
+      });
+    }
+    if (path == null) return;
+    final file = File(path);
+    if (!await file.exists()) return;
+    final bytes = await file.readAsBytes();
+    if (bytes.isEmpty) return;
+    final base64Audio = base64Encode(bytes);
+
+    final name = await _promptDisplayName();
+    if (name == null || name.isEmpty || !mounted) return;
+
+    setState(() => _isSending = true);
+    try {
+      await PaliChatService.sendMessage(
+        roomId: _selectedRoomId,
+        text: _messageController.text.trim(),
+        senderNameOverride: name,
+        replyTo: _replyTo,
+        isCorrection: _isCorrectionMode,
+        audioBase64: base64Audio,
+        audioDurationSec: duration > 0 ? duration : 1,
+      );
+      if (!mounted) return;
+      _messageController.clear();
+      setState(() {
+        _replyTo = null;
+        _isCorrectionMode = false;
+        _authError = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      final isMm = widget.isMyanmar;
+      final errStr = _friendlyChatError(error, isMm);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm ? 'အသံဖိုင် ပို့၍ မရပါ။ $errStr' : 'Audio not sent. $errStr',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+  }
+
   Future<String?> _promptDisplayName({bool force = false}) async {
     if (!force && _displayName != null && _displayName!.isNotEmpty) {
       return _displayName;
     }
-    final isMm = widget.isMyanmar;
-    final controller = TextEditingController(text: _displayName ?? '');
     final result = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(isMm ? 'သင့်အမည် ထည့်သွင်းပါ' : 'Set your display name'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: InputDecoration(
-            hintText: isMm ? 'ဥပမာ - မောင်မောင် / ဓမ္မသိင်္ဂီ' : 'e.g. Dhammapāla',
-            border: const OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
-          ),
-          FilledButton(
-            onPressed: () {
-              final val = controller.text.trim();
-              if (val.isNotEmpty) {
-                Navigator.pop(dialogContext, val);
-              }
-            },
-            child: Text(isMm ? 'သိမ်းဆည်းမည်' : 'Save'),
-          ),
-        ],
+      builder: (dialogContext) => _DisplayNameDialog(
+        initialName: _displayName,
+        isMyanmar: widget.isMyanmar,
       ),
     );
     if (result != null && result.isNotEmpty) {
@@ -157,18 +412,11 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       });
     } catch (error) {
       if (!mounted) return;
-      final errStr = error.toString();
+      final errStr = _friendlyChatError(error, isMm);
       setState(() => _authError = errStr);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            errStr.contains('operation-not-allowed') ||
-                    errStr.contains('admin-restricted-operation')
-                ? (isMm
-                      ? 'Firebase Console တွင် Anonymous Sign-in ကို ဖွင့်ပေးရန် လိုအပ်ပါသည်။'
-                      : 'Please enable Anonymous Sign-in in Firebase Console.')
-                : (isMm ? 'စာပို့၍ မရပါ: $error' : 'Failed to send message: $error'),
-          ),
+          content: Text(isMm ? 'စာပို့၍ မရပါ။ $errStr' : 'Message not sent. $errStr'),
         ),
       );
     } finally {
@@ -318,6 +566,420 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           },
         );
       },
+    );
+  }
+
+  void _showInstantWordCard(String rawWord) {
+    final clean = rawWord.replaceAll(RegExp(r'[.,;!?“”"()။၊\s]'), '');
+    if (clean.trim().isEmpty) return;
+    final isMm = widget.isMyanmar;
+    final matches = _lookupDictionaryMatches(clean);
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (bottomSheetContext) {
+        final theme = Theme.of(bottomSheetContext);
+        final colors = theme.colorScheme;
+        final romanAlt = PaliTransliteration.isRomanPali(clean)
+            ? clean
+            : PaliTransliteration.myanmarToRoman(clean);
+        final mmAlt = PaliTransliteration.isRomanPali(clean)
+            ? PaliTransliteration.romanToMyanmar(clean)
+            : clean;
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: colors.primaryContainer,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        Icons.menu_book_rounded,
+                        color: colors.primary,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '$mmAlt · $romanAlt',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: colors.primary,
+                            ),
+                          ),
+                          Text(
+                            isMm
+                                ? 'ပါဠိစကားလုံး အနက်ဖွင့်'
+                                : 'Pāḷi Word Definition',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: isMm ? 'အသံထွက် နားထောင်ရန်' : 'Listen',
+                      icon: const Icon(Icons.volume_up_rounded),
+                      onPressed: () => TtsService.speakPali(romanAlt),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                if (matches.isEmpty) ...[
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerHighest.withValues(
+                        alpha: 0.5,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isMm
+                              ? '“$clean” စကားလုံးအတွက် တိကျသော သင်ခန်းစာဝေါဟာရ ရှင်းလင်းချက် မတွေ့သေးပါ။'
+                              : 'No exact lesson dictionary match found for “$clean”.',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          isMm
+                              ? 'အသံထွက်ခလုတ်ကို နှိပ်၍ ပါဠိအသံထွက်ကို လေ့ကျင့်နားထောင်နိုင်ပါသည်။'
+                              : 'You can tap the audio button above to practice its pronunciation.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ] else ...[
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 340),
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: matches.length,
+                      separatorBuilder: (_, _) => const Divider(height: 16),
+                      itemBuilder: (context, idx) {
+                        final item = matches[idx];
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  item.paliMm,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  item.paliRoman,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontStyle: FontStyle.italic,
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              isMm
+                                  ? 'အနက်: ${item.translateMm}'
+                                  : 'Meaning: ${item.translateEn}',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (isMm && item.translateEn.isNotEmpty)
+                              Text(
+                                'ENG: ${item.translateEn}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              )
+                            else if (!isMm && item.translateMm.isNotEmpty)
+                              Text(
+                                'MM: ${item.translateMm}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ),
+                            if (item.example != null) ...[
+                              const SizedBox(height: 8),
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: colors.surfaceContainerLow,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: colors.outlineVariant.withValues(
+                                      alpha: 0.5,
+                                    ),
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text(
+                                          isMm
+                                              ? 'နမူနာဝါကျ'
+                                              : 'Example Sentence',
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: colors.primary,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                        const Spacer(),
+                                        InkWell(
+                                          onTap: () => TtsService.speakPali(
+                                            item.example!.paliRoman,
+                                          ),
+                                          child: Icon(
+                                            Icons.volume_up_rounded,
+                                            size: 16,
+                                            color: colors.primary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      '${item.example!.paliMm} (${item.example!.paliRoman})',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      isMm
+                                          ? item.example!.translateMm
+                                          : item.example!.translateEn,
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildDailyPromptBanner(BuildContext context, bool isMm) {
+    final prompt = getTodayPaliPrompt();
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(10, 4, 10, 2),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            colors.primaryContainer.withValues(alpha: 0.8),
+            colors.secondaryContainer.withValues(alpha: 0.6),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => setState(() => _isPromptExpanded = !_isPromptExpanded),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.auto_awesome_rounded,
+                    color: colors.primary,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      isMm
+                          ? 'နေ့စဉ် ပါဠိစကားဝိုင်း: ${prompt.paliMm}'
+                          : 'Daily Pāḷi Prompt: ${prompt.paliRoman}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: colors.onPrimaryContainer,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    _isPromptExpanded
+                        ? Icons.keyboard_arrow_up_rounded
+                        : Icons.keyboard_arrow_down_rounded,
+                    size: 18,
+                    color: colors.onPrimaryContainer,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_isPromptExpanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${prompt.paliMm} · ${prompt.paliRoman}',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: colors.primary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              isMm ? prompt.meaningMm : prompt.meaningEn,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: isMm ? 'အသံထွက် နားထောင်ရန်' : 'Listen',
+                        icon: const Icon(Icons.volume_up_rounded, size: 20),
+                        onPressed: () => TtsService.speakPali(prompt.paliRoman),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Text(
+                        isMm ? 'နမူနာအဖြေ: ' : 'Suggested starter: ',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          prompt.starterPali,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      FilledButton.tonalIcon(
+                        style: FilledButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                        onPressed: () {
+                          _insertStarter(prompt.starterPali);
+                        },
+                        icon: const Icon(Icons.reply_rounded, size: 16),
+                        label: Text(
+                          isMm ? 'ဖြေကြားမည်' : 'Answer',
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInteractiveMessageText(
+    BuildContext context,
+    ChatMessage message,
+    bool isMm,
+  ) {
+    final displayText = _getDisplayText(message);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final tokens = displayText.split(RegExp(r'(\s+)'));
+
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (final token in tokens)
+          if (token.trim().isEmpty)
+            const Text(' ')
+          else
+            InkWell(
+              borderRadius: BorderRadius.circular(4),
+              onTap: () => _showInstantWordCard(token),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 1.5,
+                  vertical: 1,
+                ),
+                child: Text(
+                  token,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    height: 1.45,
+                    decoration: TextDecoration.underline,
+                    decorationStyle: TextDecorationStyle.dotted,
+                    decorationColor: colors.primary.withValues(alpha: 0.45),
+                  ),
+                ),
+              ),
+            ),
+      ],
     );
   }
 
@@ -488,18 +1150,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
           ),
           const Divider(height: 1),
+          // Daily Discussion Prompt Banner
+          _buildDailyPromptBanner(context, isMm),
           if (_authError != null)
             MaterialBanner(
               backgroundColor: colors.errorContainer,
               content: Text(
-                _authError!.contains('operation-not-allowed') ||
-                        _authError!.contains('admin-restricted-operation')
-                    ? (isMm
-                          ? 'အကောင့်ဝင်၍ မရပါ: Firebase Console → Authentication → Sign-in method တွင် Anonymous ကို Enable လုပ်ပေးပါ။'
-                          : 'Sign-in blocked: Enable Anonymous Sign-In in Firebase Console → Authentication.')
-                    : (isMm
-                          ? 'ချိတ်ဆက်မှု အမှား: $_authError'
-                          : 'Connection error: $_authError'),
+                _authError!,
                 style: TextStyle(color: colors.onErrorContainer, fontSize: 12.5),
               ),
               actions: [
@@ -518,14 +1175,27 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   return Center(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
-                      child: Text(
-                        isMm
-                            ? 'စကားပြောခန်း ချိတ်ဆက်၍ မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ။'
-                            : 'Unable to load messages. Please check your connection.',
-                        textAlign: TextAlign.center,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _friendlyChatError(snapshot.error!, isMm),
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: _initChatState,
+                            icon: const Icon(Icons.refresh_rounded),
+                            label: Text(isMm ? 'ပြန်ကြိုးစားရန်' : 'Retry'),
+                          ),
+                        ],
                       ),
                     ),
                   );
+                }
+                if (snapshot.connectionState == ConnectionState.waiting &&
+                    !snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
                 }
                 final messages = (snapshot.data ?? const <ChatMessage>[])
                     .where((m) => !_blockedUids.contains(m.senderId))
@@ -533,17 +1203,20 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
                 if (messages.isEmpty) {
                   return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             room.icon,
-                            size: 48,
+                            size: 36,
                             color: colors.primary.withValues(alpha: 0.6),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 8),
                           Text(
                             isMm
                                 ? 'ပါဠိဘာသာဖြင့် ပထမဆုံး စတင်နှုတ်ဆက်လိုက်ပါ!'
@@ -551,7 +1224,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                             textAlign: TextAlign.center,
                             style: theme.textTheme.titleMedium,
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 4),
                           Text(
                             isMm
                                 ? 'အောက်ပါ အသင့်သုံး ပါဠိဝါကျများကို နှိပ်၍ စတင်နိုင်ပါသည်။'
@@ -693,11 +1366,69 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     ),
                   ),
                 ],
+                if (message.audioBase64 != null) ...[
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isMine
+                          ? colors.surface.withValues(alpha: 0.6)
+                          : colors.surfaceContainerHighest.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: colors.primary.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton.filledTonal(
+                          visualDensity: VisualDensity.compact,
+                          icon: Icon(
+                            _currentlyPlayingMessageId == message.id &&
+                                    _playerState == PlayerState.playing
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded,
+                            size: 20,
+                          ),
+                          onPressed: () => _togglePlayAudio(message),
+                        ),
+                        const SizedBox(width: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              isMm ? 'ပါဠိ အသံဖိုင်တို' : 'Pāḷi Voice Note',
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              message.audioDurationSec != null
+                                  ? '${message.audioDurationSec}s'
+                                  : (isMm ? 'အသံဖိုင်' : 'Audio'),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(width: 10),
+                        Icon(
+                          Icons.graphic_eq_rounded,
+                          color: colors.primary,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 6),
-                SelectableText(
-                  message.text,
-                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.45),
-                ),
+                _buildInteractiveMessageText(context, message, isMm),
                 const SizedBox(height: 4),
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -706,7 +1437,30 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       visualDensity: VisualDensity.compact,
                       tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
                       icon: const Icon(Icons.volume_up_rounded, size: 18),
-                      onPressed: () => TtsService.speakPali(message.text),
+                      onPressed: () =>
+                          TtsService.speakPali(_getDisplayText(message)),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: isMm
+                          ? 'စာလုံးဖလှယ်ရန် (မြန်မာ ⇄ Roman)'
+                          : 'Toggle script (Myanmar ⇄ Roman)',
+                      icon: Icon(
+                        Icons.translate_rounded,
+                        size: 18,
+                        color: _toggledScriptMessageIds.contains(message.id)
+                            ? colors.primary
+                            : null,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          if (_toggledScriptMessageIds.contains(message.id)) {
+                            _toggledScriptMessageIds.remove(message.id);
+                          } else {
+                            _toggledScriptMessageIds.add(message.id);
+                          }
+                        });
+                      },
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,
@@ -842,38 +1596,93 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   ],
                 ),
               ),
-            // Quick Pāḷi phrases bar
-            if (_showQuickPhrases)
-              SizedBox(
-                height: 44,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  itemCount: kPaliQuickPhrases.length,
-                  itemBuilder: (context, index) {
-                    final phrase = kPaliQuickPhrases[index];
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: ActionChip(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: isMm ? phrase.meaningMm : phrase.meaningEn,
-                        label: Text(
-                          phrase.pali,
-                          style: const TextStyle(fontSize: 12),
-                        ),
-                        onPressed: () => _insertTextAtCursor(
-                          _messageController.text.isEmpty
-                              ? phrase.pali
-                              : ' ${phrase.pali}',
-                        ),
+            // Quick Phrases & Sentence Starters Tab Bar
+            if (_showQuickPhrases) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 4, 10, 2),
+                child: Row(
+                  children: [
+                    ChoiceChip(
+                      visualDensity: VisualDensity.compact,
+                      label: Text(
+                        isMm ? 'အသင့်သုံး ဝါကျတို' : 'Quick Phrases',
+                        style: const TextStyle(fontSize: 11),
                       ),
-                    );
-                  },
+                      selected: _composerTabIndex == 0,
+                      onSelected: (_) => setState(() => _composerTabIndex = 0),
+                    ),
+                    const SizedBox(width: 6),
+                    ChoiceChip(
+                      visualDensity: VisualDensity.compact,
+                      label: Text(
+                        isMm ? 'ဝါကျ စတင်ပုံစံများ' : 'Sentence Starters',
+                        style: const TextStyle(fontSize: 11),
+                      ),
+                      selected: _composerTabIndex == 1,
+                      onSelected: (_) => setState(() => _composerTabIndex = 1),
+                    ),
+                  ],
                 ),
               ),
+              if (_composerTabIndex == 0)
+                SizedBox(
+                  height: 44,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    itemCount: kPaliQuickPhrases.length,
+                    itemBuilder: (context, index) {
+                      final phrase = kPaliQuickPhrases[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: isMm ? phrase.meaningMm : phrase.meaningEn,
+                          label: Text(
+                            phrase.pali,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                          onPressed: () => _insertTextAtCursor(
+                            _messageController.text.isEmpty
+                                ? phrase.pali
+                                : ' ${phrase.pali}',
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                )
+              else
+                SizedBox(
+                  height: 44,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    itemCount: kPaliSentenceStarters.length,
+                    itemBuilder: (context, index) {
+                      final starter = kPaliSentenceStarters[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: isMm ? starter.meaningMm : starter.meaningEn,
+                          label: Text(
+                            starter.template,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                          onPressed: () => _insertStarter(starter.template),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+            ],
             // Roman Pāḷi Quick Diacritic Toolbar
             SizedBox(
               height: 40,
@@ -911,59 +1720,191 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: isMm ? 'အသင့်သုံး ဝါကျများ' : 'Quick phrases',
-                    icon: Icon(
-                      _showQuickPhrases
-                          ? Icons.lightbulb_rounded
-                          : Icons.lightbulb_outline_rounded,
-                      color: _showQuickPhrases ? colors.primary : null,
-                    ),
-                    onPressed: () =>
-                        setState(() => _showQuickPhrases = !_showQuickPhrases),
-                  ),
-                  Expanded(
-                    child: TextField(
-                      controller: _messageController,
-                      minLines: 1,
-                      maxLines: 4,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _handleSend(),
-                      decoration: InputDecoration(
-                        hintText: isMm
-                            ? 'ပါဠိဘာသာဖြင့် ရေးသားပါ...'
-                            : 'Write a message in Pāḷi...',
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(22),
+              child: _isRecording
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.errorContainer.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: colors.error.withValues(alpha: 0.5),
                         ),
                       ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.fiber_manual_record,
+                            color: colors.error,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${_recordingSeconds}s / 15s',
+                            style: TextStyle(
+                              color: colors.error,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              isMm
+                                  ? 'အသံဖိုင် သွင်းနေပါသည်...'
+                                  : 'Recording voice note...',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: isMm ? 'ပယ်ဖျက်မည်' : 'Cancel',
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: _cancelRecording,
+                          ),
+                          IconButton.filled(
+                            tooltip: isMm ? 'အသံဖိုင် ပို့မည်' : 'Send audio',
+                            icon: const Icon(Icons.send_rounded),
+                            onPressed: _stopAndSendRecording,
+                          ),
+                        ],
+                      ),
+                    )
+                  : Row(
+                      children: [
+                        IconButton(
+                          tooltip: isMm
+                              ? 'အသင့်သုံး ဝါကျများ'
+                              : 'Quick phrases',
+                          icon: Icon(
+                            _showQuickPhrases
+                                ? Icons.lightbulb_rounded
+                                : Icons.lightbulb_outline_rounded,
+                            color: _showQuickPhrases ? colors.primary : null,
+                          ),
+                          onPressed: () => setState(
+                            () => _showQuickPhrases = !_showQuickPhrases,
+                          ),
+                        ),
+                        Expanded(
+                          child: TextField(
+                            controller: _messageController,
+                            minLines: 1,
+                            maxLines: 4,
+                            maxLength: 1000,
+                            buildCounter:
+                                (_, {
+                                  required currentLength,
+                                  required isFocused,
+                                  maxLength,
+                                }) =>
+                                    null,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: (_) => _handleSend(),
+                            decoration: InputDecoration(
+                              hintText: isMm
+                                  ? 'ပါဠိဘာသာဖြင့် ရေးသားပါ...'
+                                  : 'Write a message in Pāḷi...',
+                              isDense: true,
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 10,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(22),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        IconButton(
+                          tooltip: isMm
+                              ? 'အသံဖိုင် ပို့ရန်'
+                              : 'Record voice note',
+                          icon: Icon(Icons.mic_rounded, color: colors.primary),
+                          onPressed: _startRecording,
+                        ),
+                        const SizedBox(width: 4),
+                        IconButton.filled(
+                          tooltip: isMm ? 'ပို့ရန်' : 'Send',
+                          onPressed: _isSending ? null : _handleSend,
+                          icon: _isSending
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.send_rounded),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  IconButton.filled(
-                    tooltip: isMm ? 'ပို့ရန်' : 'Send',
-                    onPressed: _isSending ? null : _handleSend,
-                    icon: _isSending
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send_rounded),
-                  ),
-                ],
-              ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _DisplayNameDialog extends StatefulWidget {
+  final String? initialName;
+  final bool isMyanmar;
+
+  const _DisplayNameDialog({
+    required this.initialName,
+    required this.isMyanmar,
+  });
+
+  @override
+  State<_DisplayNameDialog> createState() => _DisplayNameDialogState();
+}
+
+class _DisplayNameDialogState extends State<_DisplayNameDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName ?? '');
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isMm = widget.isMyanmar;
+    return AlertDialog(
+      title: Text(isMm ? 'သင့်အမည် ထည့်သွင်းပါ' : 'Set your display name'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 40,
+        decoration: InputDecoration(
+          hintText: isMm ? 'ဥပမာ - မောင်မောင် / ဓမ္မသိင်္ဂီ' : 'e.g. Dhammapāla',
+          border: const OutlineInputBorder(),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
+        ),
+        FilledButton(
+          onPressed: () {
+            final val = _controller.text.trim();
+            if (val.isNotEmpty) {
+              Navigator.pop(context, val);
+            }
+          },
+          child: Text(isMm ? 'သိမ်းဆည်းမည်' : 'Save'),
+        ),
+      ],
     );
   }
 }

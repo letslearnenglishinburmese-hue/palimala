@@ -1,0 +1,10 @@
+{
+  "titleMm": "သဗ္ဗနာမ်ပုဒ်များ",
+  "titleEn": "Pronouns (Sabbanāma)",
+  "icon": "category_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-personal-pronouns.json",
+    "subcategories/02-demonstrative-and-relative-pronouns.json",
+    "subcategories/03-interrogative-and-indefinite-pronouns.json"
+  ]
+}

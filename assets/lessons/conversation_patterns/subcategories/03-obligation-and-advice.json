@@ -1,0 +1,38 @@
+{
+  "titleMm": "...သင့်တယ်၊ ...ရမယ်",
+  "titleEn": "...should / ought to do something",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာ + ဧယျ (သို့) ကတ္တား (တတိယာ) + ကြိယာ + တဗ္ဗ\nအဓိပ္ပာယ် — (လုပ်)သင့်တယ်၊ (လုပ်)ရမယ်။",
+  "descriptionEn": "Pattern — Subject + verb + eyya (optative) or Agent (Inst.) + verb + tabba\nMeaning — should / ought to / must do something.",
+  "vocabList": [
+    {
+      "paliMm": "တွံ နိစ္စံ သစ္စံ ဝဒေယျာသိ။",
+      "paliRoman": "Tvaṃ niccaṃ saccaṃ vadeyyāsi.",
+      "translateMm": "မင်း အမြဲတမ်း သစ္စာစကားကို ပြောသင့်တယ်။",
+      "translateEn": "You should always speak the truth."
+    },
+    {
+      "paliMm": "သိဿော ဂရုံ ဝန္ဒေယျ။",
+      "paliRoman": "Sisso garuṃ vandeyya.",
+      "translateMm": "ကျောင်းသားက ဆရာကို ရိုသေရှိခိုးသင့်တယ်။",
+      "translateEn": "A student should pay respect to the teacher."
+    },
+    {
+      "paliMm": "မယံ ကုသလံ ကမ္မံ ကရေယျာမ။",
+      "paliRoman": "Mayaṃ kusalaṃ kammaṃ kareyyāma.",
+      "translateMm": "ငါတို့ ကုသိုလ်ကောင်းမှုကို ပြုလုပ်သင့်ကြတယ်။",
+      "translateEn": "We should perform wholesome deeds."
+    },
+    {
+      "paliMm": "တယာ ဣဒံ ပေါတ္ထကံ ပဌိတဗ္ဗံ။",
+      "paliRoman": "Tayā idaṃ potthakaṃ paṭhitabbaṃ.",
+      "translateMm": "မင်း ဒီစာအုပ်ကို ဖတ်သင့်တယ် (ဖတ်ရမယ်)။",
+      "translateEn": "You should read this book."
+    },
+    {
+      "paliMm": "အမှေဟိ သီလံ ရက္ခိတဗ္ဗံ။",
+      "paliRoman": "Amhehi sīlaṃ rakkhitabbaṃ.",
+      "translateMm": "ငါတို့ သီလကို စောင့်ထိန်းရမယ်။",
+      "translateEn": "We must guard the moral precepts."
+    }
+  ]
+}

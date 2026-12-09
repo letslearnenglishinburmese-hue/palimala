@@ -1,0 +1,66 @@
+{
+  "titleMm": "နေ့စဉ်သုံး စကားစုတိုများ",
+  "titleEn": "Useful Short Expressions",
+  "vocabList": [
+    {
+      "paliMm": "အာမ။",
+      "paliRoman": "Āma.",
+      "translateMm": "ဟုတ်ကဲ့။",
+      "translateEn": "Yes."
+    },
+    {
+      "paliMm": "နော ဟိ ဧတံ။",
+      "paliRoman": "No hi etaṃ.",
+      "translateMm": "မဟုတ်ပါဘူး။",
+      "translateEn": "No, that is not so."
+    },
+    {
+      "paliMm": "သာဓု၊ ဧဝံ ဟောတု။",
+      "paliRoman": "Sādhu, evaṃ hotu.",
+      "translateMm": "ကောင်းပါပြီ၊ ဒီအတိုင်းဖြစ်ပါစေ။",
+      "translateEn": "Okay, let it be so."
+    },
+    {
+      "paliMm": "အဟံ န ဇာနာမိ။",
+      "paliRoman": "Ahaṃ na jānāmi.",
+      "translateMm": "ကျွန်တော် မသိဘူး။",
+      "translateEn": "I do not know."
+    },
+    {
+      "paliMm": "အဟံ ဇာနာမိ။",
+      "paliRoman": "Ahaṃ jānāmi.",
+      "translateMm": "ကျွန်တော် သိပါတယ် (နားလည်ပါတယ်)။",
+      "translateEn": "I know / I understand."
+    },
+    {
+      "paliMm": "ပုန ဝဒဟိ။",
+      "paliRoman": "Puna vadahi.",
+      "translateMm": "နောက်တစ်ခေါက် ပြန်ပြောပါဦး။",
+      "translateEn": "Please say it again."
+    },
+    {
+      "paliMm": "သဏိကံ ဘာသဟိ။",
+      "paliRoman": "Saṇikaṃ bhāsahi.",
+      "translateMm": "ဖြည်းဖြည်း ပြောပါ။",
+      "translateEn": "Please speak slowly."
+    },
+    {
+      "paliMm": "မုဟုတ္တံ အာဂမေဟိ။",
+      "paliRoman": "Muhuttaṃ āgamehi.",
+      "translateMm": "ခဏလေး စောင့်ပါ။",
+      "translateEn": "Please wait a moment."
+    },
+    {
+      "paliMm": "အတိဝိယ သုန္ဒရံ။",
+      "paliRoman": "Ativiya sundaraṃ.",
+      "translateMm": "အရမ်းလှတယ် (အလွန်ကောင်းမွန်တယ်)။",
+      "translateEn": "Very beautiful / Wonderful!"
+    },
+    {
+      "paliMm": "မာ ဘာယိ။",
+      "paliRoman": "Mā bhāyi.",
+      "translateMm": "မကြောက်ပါနဲ့။",
+      "translateEn": "Do not be afraid."
+    }
+  ]
+}

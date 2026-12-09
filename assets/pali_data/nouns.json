@@ -3578,6 +3578,834 @@
           }
         }
       ]
+    },
+    {
+      "titleMm": "လအမည်များ (၁၂ လ)",
+      "titleEn": "Months of the Year",
+      "vocabList": [
+        {
+          "paliMm": "စိတ္တ / စိတ္တမာသ (ပု)",
+          "paliRoman": "Citta / Cittamāsa (M)",
+          "translateMm": "တန်ခူးလ",
+          "translateEn": "Citta (March–April)",
+          "example": {
+            "paliMm": "စိတ္တမာသေ နဝဝဿံ အာရဘတိ။",
+            "paliRoman": "Cittamāse navavassaṃ ārabhati.",
+            "translateMm": "တန်ခူးလမှာ နှစ်သစ် စတင်တယ်။",
+            "translateEn": "The New Year begins in the month of Citta."
+          }
+        },
+        {
+          "paliMm": "ဝေသာခ / ဝေသာခမာသ (ပု)",
+          "paliRoman": "Vesākha / Vesākhamāsa (M)",
+          "translateMm": "ကဆုန်လ",
+          "translateEn": "Vesākha (April–May)",
+          "example": {
+            "paliMm": "ဇနာ ဝေသာခမာသေ ဗောဓိရုက္ခံ ဥဒကေန သိဉ္စန္တိ။",
+            "paliRoman": "Janā vesākhamāse bodhirukkhaṃ udakena siñcanti.",
+            "translateMm": "လူတွေ ကဆုန်လမှာ ဗောဓိညောင်ပင်ကို ရေသွန်းလောင်းကြတယ်။",
+            "translateEn": "People pour water on the Bodhi tree in the month of Vesākha."
+          }
+        },
+        {
+          "paliMm": "ဇေဋ္ဌ / ဇေဋ္ဌမာသ (ပု)",
+          "paliRoman": "Jeṭṭha / Jeṭṭhamāsa (M)",
+          "translateMm": "နယုန်လ",
+          "translateEn": "Jeṭṭha (May–June)",
+          "example": {
+            "paliMm": "ဇေဋ္ဌမာသေ ဝုဋ္ဌိ ပတိတုံ အာရဘတိ။",
+            "paliRoman": "Jeṭṭhamāse vuṭṭhi patituṃ ārabhati.",
+            "translateMm": "နယုန်လမှာ မိုးစတင် ရွာသွန်းတယ်။",
+            "translateEn": "Rain begins to fall in the month of Jeṭṭha."
+          }
+        },
+        {
+          "paliMm": "အာသာဠှ / အာသာဠှမာသ (ပု)",
+          "paliRoman": "Āsāḷha / Āsāḷhamāsa (M)",
+          "translateMm": "ဝါဆိုလ",
+          "translateEn": "Āsāḷha (June–July)",
+          "example": {
+            "paliMm": "ဘိက္ခဝေါ အာသာဠှမာသေ ဝဿံ ဥပဂစ္ဆန္တိ။",
+            "paliRoman": "Bhikkhavo āsāḷhamāse vassaṃ upagacchanti.",
+            "translateMm": "ရဟန်းတော်တွေ ဝါဆိုလမှာ ဝါကပ်တော်မူကြတယ်။",
+            "translateEn": "Monks enter the rains retreat in the month of Āsāḷha."
+          }
+        },
+        {
+          "paliMm": "သာဝဏ / သာဝဏမာသ (ပု)",
+          "paliRoman": "Sāvaṇa / Sāvaṇamāsa (M)",
+          "translateMm": "ဝါခေါင်လ",
+          "translateEn": "Sāvaṇa (July–August)",
+          "example": {
+            "paliMm": "သာဝဏမာသေ နဒိယော ဥဒကေန ပုဏ္ဏာ ဟောန္တိ။",
+            "paliRoman": "Sāvaṇamāse nadiyo udakena puṇṇā honti.",
+            "translateMm": "ဝါခေါင်လမှာ မြစ်ချောင်းတွေ ရေပြည့်လျှံနေတတ်တယ်။",
+            "translateEn": "Rivers are full of water in the month of Sāvaṇa."
+          }
+        },
+        {
+          "paliMm": "ပေါဋ္ဌပါဒ / ပေါဋ္ဌပါဒမာသ (ပု)",
+          "paliRoman": "Poṭṭhapāda / Poṭṭhapādamāsa (M)",
+          "translateMm": "တော်သလင်းလ",
+          "translateEn": "Poṭṭhapāda (August–September)",
+          "example": {
+            "paliMm": "ပေါဋ္ဌပါဒမာသေ နဒီဥဒကံ သန္တံ ဟောတိ။",
+            "paliRoman": "Poṭṭhapādamāse nadīudakaṃ santaṃ hoti.",
+            "translateMm": "တော်သလင်းလမှာ မြစ်ရေပြင်က ငြိမ်သက်နေတယ်။",
+            "translateEn": "The river water is calm in the month of Poṭṭhapāda."
+          }
+        },
+        {
+          "paliMm": "အဿယုဇ / အဿယုဇမာသ (ပု)",
+          "paliRoman": "Assayuja / Assayujamāsa (M)",
+          "translateMm": "သီတင်းကျွတ်လ",
+          "translateEn": "Assayuja (September–October)",
+          "example": {
+            "paliMm": "ဇနာ အဿယုဇမာသေ ပဒီပေ ဇာလေန္တိ။",
+            "paliRoman": "Janā assayujamāse padīpe jālenti.",
+            "translateMm": "လူတွေ သီတင်းကျွတ်လမှာ ဆီမီးတွေ ထွန်းညှိပူဇော်ကြတယ်။",
+            "translateEn": "People light lamps in the month of Assayuja."
+          }
+        },
+        {
+          "paliMm": "ကတ္တိက / ကတ္တိကမာသ (ပု)",
+          "paliRoman": "Kattika / Kattikamāsa (M)",
+          "translateMm": "တန်ဆောင်မုန်းလ",
+          "translateEn": "Kattika (October–November)",
+          "example": {
+            "paliMm": "ဥပါသကာ ကတ္တိကမာသေ ကထိနစီဝရံ ဒေန္တိ။",
+            "paliRoman": "Upāsakā kattikamāse kathinacīvaraṃ denti.",
+            "translateMm": "ဥပါသကာတွေ တန်ဆောင်မုန်းလမှာ ကထိန်သင်္ကန်း လှူဒါန်းကြတယ်။",
+            "translateEn": "Lay devotees offer Kathina robes in the month of Kattika."
+          }
+        },
+        {
+          "paliMm": "မာဂသိရ / မာဂသိရမာသ (ပု)",
+          "paliRoman": "Māgasira / Māgasiramāsa (M)",
+          "translateMm": "နတ်တော်လ",
+          "translateEn": "Māgasira (November–December)",
+          "example": {
+            "paliMm": "မာဂသိရမာသေ သီတလော ဝါတော ဝါယတိ။",
+            "paliRoman": "Māgasiramāse sītalo vāto vāyati.",
+            "translateMm": "နတ်တော်လမှာ အေးမြတဲ့လေ တိုက်ခတ်တယ်။",
+            "translateEn": "A cool breeze blows in the month of Māgasira."
+          }
+        },
+        {
+          "paliMm": "ဖုဿ / ဖုဿမာသ (ပု)",
+          "paliRoman": "Phussa / Phussamāsa (M)",
+          "translateMm": "ပြာသိုလ",
+          "translateEn": "Phussa (December–January)",
+          "example": {
+            "paliMm": "ဖုဿမာသေ ပါတော ဓူမိကာ ပတတိ။",
+            "paliRoman": "Phussamāse pāto dhūmikā patati.",
+            "translateMm": "ပြာသိုလမှာ မနက်ခင်း မြူနှင်းတွေ ကျဆင်းတယ်။",
+            "translateEn": "Mist falls in the morning during the month of Phussa."
+          }
+        },
+        {
+          "paliMm": "မာဃ / မာဃမာသ (ပု)",
+          "paliRoman": "Māgha / Māghamāsa (M)",
+          "translateMm": "တပို့တွဲလ",
+          "translateEn": "Māgha (January–February)",
+          "example": {
+            "paliMm": "မာဃမာသေ ရတ္တိယော အတိဝိယ သီတာ ဟောန္တိ။",
+            "paliRoman": "Māghamāse rattiyo ativiya sītā honti.",
+            "translateMm": "တပို့တွဲလမှာ ညဘက်တွေ အလွန်အေးမြတယ်။",
+            "translateEn": "Nights are very cold in the month of Māgha."
+          }
+        },
+        {
+          "paliMm": "ဖဂ္ဂုဏ / ဖဂ္ဂုဏမာသ (ပု)",
+          "paliRoman": "Phagguṇa / Phagguṇamāsa (M)",
+          "translateMm": "တပေါင်းလ",
+          "translateEn": "Phagguṇa (February–March)",
+          "example": {
+            "paliMm": "ဖဂ္ဂုဏမာသေ ရုက္ခေသု ပုပ္ဖာနိ ဝိကသန္တိ။",
+            "paliRoman": "Phagguṇamāse rukkhesu pupphāni vikasanti.",
+            "translateMm": "တပေါင်းလမှာ သစ်ပင်တွေပေါ် ပန်းတွေ ပွင့်လန်းကြတယ်။",
+            "translateEn": "Flowers bloom on the trees in the month of Phagguṇa."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ကျောင်းတိုက်နှင့် သာသနာဆိုင်ရာ ဝေါဟာရများ",
+      "titleEn": "Monastic and Buddhist Terms",
+      "vocabList": [
+        {
+          "paliMm": "ဝိဟာရ (ပု)",
+          "paliRoman": "Vihāra (M)",
+          "translateMm": "ကျောင်းတိုက်",
+          "translateEn": "Monastery",
+          "example": {
+            "paliMm": "ဘိက္ခဝေါ ဝိဟာရေ ဝသန္တိ။",
+            "paliRoman": "Bhikkhavo vihāre vasanti.",
+            "translateMm": "ရဟန်းတော်တွေ ကျောင်းတိုက်မှာ သီတင်းသုံးနေထိုင်ကြတယ်။",
+            "translateEn": "The monks dwell in the monastery."
+          }
+        },
+        {
+          "paliMm": "သီမာ (ထီ)",
+          "paliRoman": "Sīmā (F)",
+          "translateMm": "သိမ်",
+          "translateEn": "Ordination hall, Monastic boundary",
+          "example": {
+            "paliMm": "သံဃော သီမာယံ ဥပေါသထကမ္မံ ကရောတိ။",
+            "paliRoman": "Saṅgho sīmāyaṃ uposathakammaṃ karoti.",
+            "translateMm": "သံဃာတော်တွေ သိမ်ထဲမှာ ဥပုသ်ကံ ပြုတော်မူကြတယ်။",
+            "translateEn": "The Saṅgha performs the Uposatha act in the ordination hall."
+          }
+        },
+        {
+          "paliMm": "စေတိယ (န)",
+          "paliRoman": "Cetiya (N)",
+          "translateMm": "စေတီတော်",
+          "translateEn": "Stupa, Pagoda",
+          "example": {
+            "paliMm": "ဥပါသကာ စေတိယံ ပုပ္ဖေဟိ ပူဇေန္တိ။",
+            "paliRoman": "Upāsakā cetiyaṃ pupphehi pūjenti.",
+            "translateMm": "ဥပါသကာတွေ စေတီတော်ကို ပန်းတွေနဲ့ ပူဇော်ကြတယ်။",
+            "translateEn": "Lay devotees venerate the pagoda with flowers."
+          }
+        },
+        {
+          "paliMm": "စီဝရ (န)",
+          "paliRoman": "Cīvara (N)",
+          "translateMm": "သင်္ကန်း",
+          "translateEn": "Monastic robe",
+          "example": {
+            "paliMm": "ဘိက္ခု စီဝရံ ပါရုပတိ။",
+            "paliRoman": "Bhikkhu cīvaraṃ pārupati.",
+            "translateMm": "ရဟန်းတော်က သင်္ကန်းကို ရုံတော်မူတယ်။",
+            "translateEn": "The monk puts on the robe."
+          }
+        },
+        {
+          "paliMm": "ပတ္တ (ပု)",
+          "paliRoman": "Patta (M)",
+          "translateMm": "သပိတ်",
+          "translateEn": "Alms bowl",
+          "example": {
+            "paliMm": "ဘိက္ခု ပတ္တံ အာဒါယ ဂါမံ ပဝိသတိ။",
+            "paliRoman": "Bhikkhu pattaṃ ādāya gāmaṃ pavisati.",
+            "translateMm": "ရဟန်းတော်က သပိတ်ကို ယူဆောင်ပြီး ရွာထဲသို့ ဝင်တော်မူတယ်။",
+            "translateEn": "Taking the alms bowl, the monk enters the village."
+          }
+        },
+        {
+          "paliMm": "ဘိက္ခု (ပု)",
+          "paliRoman": "Bhikkhu (M)",
+          "translateMm": "ရဟန်းတော်",
+          "translateEn": "Monk",
+          "example": {
+            "paliMm": "ဘိက္ခု သီလံ ရက္ခတိ။",
+            "paliRoman": "Bhikkhu sīlaṃ rakkhati.",
+            "translateMm": "ရဟန်းတော်က သီလကို စောင့်ထိန်းတော်မူတယ်။",
+            "translateEn": "The monk guards the moral precepts."
+          }
+        },
+        {
+          "paliMm": "သာမဏေရ (ပု)",
+          "paliRoman": "Sāmaṇera (M)",
+          "translateMm": "သာမဏေ၊ ကိုရင်",
+          "translateEn": "Novice monk",
+          "example": {
+            "paliMm": "သာမဏေရော ပါတော ဝိဟာရံ သမ္မဇ္ဇတိ။",
+            "paliRoman": "Sāmaṇero pāto vihāraṃ sammajjati.",
+            "translateMm": "ကိုရင်လေးက မနက်ခင်းမှာ ကျောင်းတိုက်ကို တံမြက်စည်းလှည်းတယ်။",
+            "translateEn": "The novice monk sweeps the monastery in the morning."
+          }
+        },
+        {
+          "paliMm": "ဥပဇ္ဈာယ (ပု)",
+          "paliRoman": "Upajjhāya (M)",
+          "translateMm": "ဥပဇ္ဈာယ်ဆရာတော်",
+          "translateEn": "Preceptor",
+          "example": {
+            "paliMm": "သဒ္ဓိဝိဟာရိကော ဥပဇ္ဈာယံ ဝန္ဒတိ။",
+            "paliRoman": "Saddhivihāriko upajjhāyaṃ vandati.",
+            "translateMm": "တပည့်ရဟန်းက ဥပဇ္ဈာယ်ဆရာတော်ကို ရှိခိုးဦးချတယ်။",
+            "translateEn": "The pupil pays homage to the preceptor."
+          }
+        },
+        {
+          "paliMm": "ဥပေါသထ (ပု)",
+          "paliRoman": "Uposatha (M)",
+          "translateMm": "ဥပုသ်နေ့၊ ဥပုသ်သီလ",
+          "translateEn": "Observance day, Uposatha",
+          "example": {
+            "paliMm": "ဥပါသိကာ ဥပေါသထဒိဝသေ အဋ္ဌသီလံ သမာဒိယတိ။",
+            "paliRoman": "Upāsikā uposathadivase aṭṭhasīlaṃ samādiyati.",
+            "translateMm": "ဥပါသိကာမက ဥပုသ်နေ့မှာ ရှစ်ပါးသီလကို ဆောက်တည်တယ်။",
+            "translateEn": "The female lay devotee undertakes the eight precepts on the Uposatha day."
+          }
+        },
+        {
+          "paliMm": "ဝဿာဝါသ (ပု)",
+          "paliRoman": "Vassāvāsa (M)",
+          "translateMm": "ဝါဆိုခြင်း၊ ဝါတွင်းကာလ",
+          "translateEn": "Rains retreat (Vassa)",
+          "example": {
+            "paliMm": "ဘိက္ခဝေါ ဝဿာဝါသေ တေမာသံ ဝိဟာရေ ဝသန္တိ။",
+            "paliRoman": "Bhikkhavo vassāvāse temāsaṃ vihāre vasanti.",
+            "translateMm": "ရဟန်းတော်တွေ ဝါတွင်းကာလ သုံးလပတ်လုံး ကျောင်းတိုက်မှာ သီတင်းသုံးကြတယ်။",
+            "translateEn": "Monks reside in the monastery for three months during the rains retreat."
+          }
+        },
+        {
+          "paliMm": "ကထိန (န)",
+          "paliRoman": "Kathina (N)",
+          "translateMm": "ကထိန်သင်္ကန်း",
+          "translateEn": "Kathina robe offering",
+          "example": {
+            "paliMm": "ဒါယကာ သံဃဿ ကထိနံ ဒေန္တိ။",
+            "paliRoman": "Dāyakā saṅghassa kathinaṃ denti.",
+            "translateMm": "အလှူရှင်တွေက သံဃာတော်အား ကထိန်သင်္ကန်း လှူဒါန်းကြတယ်။",
+            "translateEn": "Donors offer the Kathina robe to the Saṅgha."
+          }
+        },
+        {
+          "paliMm": "ပိဏ္ဍပါတ (ပု)",
+          "paliRoman": "Piṇḍapāta (M)",
+          "translateMm": "ဆွမ်း၊ ဆွမ်းခံခြင်း",
+          "translateEn": "Alms food, Alms round",
+          "example": {
+            "paliMm": "ဘိက္ခု ပါတော ပိဏ္ဍပါတံ စရတိ။",
+            "paliRoman": "Bhikkhu pāto piṇḍapātaṃ carati.",
+            "translateMm": "ရဟန်းတော်က မနက်ခင်းမှာ ဆွမ်းခံကြွတော်မူတယ်။",
+            "translateEn": "The monk goes on alms round in the morning."
+          }
+        },
+        {
+          "paliMm": "ဒါန (န)",
+          "paliRoman": "Dāna (N)",
+          "translateMm": "အလှူဒါန",
+          "translateEn": "Generosity, Charity",
+          "example": {
+            "paliMm": "သပ္ပုရိသော သဒ္ဓါယ ဒါနံ ဒေတိ။",
+            "paliRoman": "Sappuriso saddhāya dānaṃ deti.",
+            "translateMm": "သူတော်ကောင်းက သဒ္ဓါတရားနဲ့ အလှူဒါန ပေးလှူတယ်။",
+            "translateEn": "A virtuous person gives charity with faith."
+          }
+        },
+        {
+          "paliMm": "သီလ (န)",
+          "paliRoman": "Sīla (N)",
+          "translateMm": "သီလ၊ ကိုယ်ကျင့်တရား",
+          "translateEn": "Morality, Precepts",
+          "example": {
+            "paliMm": "သီလံ လောကေ အနုတ္တရံ ဟောတိ။",
+            "paliRoman": "Sīlaṃ loke anuttaraṃ hoti.",
+            "translateMm": "သီလသည် လောက၌ အမြတ်ဆုံး ဖြစ်တယ်။",
+            "translateEn": "Morality is supreme in the world."
+          }
+        },
+        {
+          "paliMm": "ဘာဝနာ (ထီ)",
+          "paliRoman": "Bhāvanā (F)",
+          "translateMm": "ဘာဝနာ၊ တရားအားထုတ်ခြင်း",
+          "translateEn": "Meditation, Mental cultivation",
+          "example": {
+            "paliMm": "ယောဂီ ဝိဝိတ္တေ ဌာနေ ဘာဝနံ ဘာဝေတိ။",
+            "paliRoman": "Yogī vivitte ṭhāne bhāvanaṃ bhāveti.",
+            "translateMm": "ယောဂီက ဆိတ်ငြိမ်တဲ့နေရာမှာ ဘာဝနာတရား ပွားများအားထုတ်တယ်။",
+            "translateEn": "The meditator practices meditation in a quiet place."
+          }
+        },
+        {
+          "paliMm": "ပရိတ္တ (န)",
+          "paliRoman": "Paritta (N)",
+          "translateMm": "ပရိတ်တရားတော်",
+          "translateEn": "Protective chanting",
+          "example": {
+            "paliMm": "ဘိက္ခဝေါ သာယနှေ ပရိတ္တံ သဇ္ဈာယန္တိ။",
+            "paliRoman": "Bhikkhavo sāyanhe parittaṃ sajjhāyanti.",
+            "translateMm": "ရဟန်းတော်တွေ ညနေခင်းမှာ ပရိတ်တရားတော် ရွတ်ဖတ်တော်မူကြတယ်။",
+            "translateEn": "The monks recite protective chants in the evening."
+          }
+        },
+        {
+          "paliMm": "ဓမ္မသာလာ (ထီ)",
+          "paliRoman": "Dhammasālā (F)",
+          "translateMm": "ဓမ္မာရုံ၊ တရားဟောခန်းမ",
+          "translateEn": "Dhamma hall",
+          "example": {
+            "paliMm": "ဗဟဝေါ ဇနာ ဓမ္မသာလာယံ ဓမ္မံ သုဏန္တိ။",
+            "paliRoman": "Bahavo janā dhammasālāyaṃ dhammaṃ suṇanti.",
+            "translateMm": "လူအများကြီး ဓမ္မာရုံမှာ တရားနာယူနေကြတယ်။",
+            "translateEn": "Many people listen to the Dhamma in the Dhamma hall."
+          }
+        },
+        {
+          "paliMm": "ဥပသမ္ပဒါ (ထီ)",
+          "paliRoman": "Upasampadā (F)",
+          "translateMm": "ရဟန်းခံခြင်း",
+          "translateEn": "Higher ordination",
+          "example": {
+            "paliMm": "သာမဏေရော သီမာယံ ဥပသမ္ပဒံ လဘတိ။",
+            "paliRoman": "Sāmaṇero sīmāyaṃ upasampadaṃ labhati.",
+            "translateMm": "ကိုရင်လေးက သိမ်ထဲမှာ ရဟန်းအဖြစ်ကို ရရှိတော်မူတယ်။",
+            "translateEn": "The novice receives higher ordination in the ordination hall."
+          }
+        },
+        {
+          "paliMm": "ပဗ္ဗဇ္ဇာ (ထီ)",
+          "paliRoman": "Pabbajjā (F)",
+          "translateMm": "ရှင်ပြုခြင်း၊ ရဟန်းပြုခြင်း",
+          "translateEn": "Going forth, Ordination",
+          "example": {
+            "paliMm": "ကုမာရော သဒ္ဓါယ ပဗ္ဗဇ္ဇံ ဥပဂစ္ဆတိ။",
+            "paliRoman": "Kumāro saddhāya pabbajjaṃ upagacchati.",
+            "translateMm": "ကလေးငယ်က သဒ္ဓါတရားနဲ့ ရှင်သာမဏေ ပြုတယ်။",
+            "translateEn": "The boy enters novice ordination with faith."
+          }
+        },
+        {
+          "paliMm": "သာသန (န)",
+          "paliRoman": "Sāsana (N)",
+          "translateMm": "သာသနာတော်၊ အဆုံးအမ",
+          "translateEn": "Teaching, Dispensation (Sāsana)",
+          "example": {
+            "paliMm": "ဗုဒ္ဓသာသနံ စိရံ တိဋ္ဌတု။",
+            "paliRoman": "Buddhasāsanaṃ ciraṃ tiṭṭhatu.",
+            "translateMm": "မြတ်ဗုဒ္ဓသာသနာတော်ကြီး ကြာရှည်စွာ တည်တံ့ပါစေ။",
+            "translateEn": "May the teaching of the Buddha endure for a long time."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "သယ်ယူပို့ဆောင်ရေးနှင့် ယာဉ်များ",
+      "titleEn": "Transportation and Vehicles",
+      "vocabList": [
+        {
+          "paliMm": "ယာန (န)",
+          "paliRoman": "Yāna (N)",
+          "translateMm": "ယာဉ်",
+          "translateEn": "Vehicle",
+          "example": {
+            "paliMm": "ပုရိသော ယာနေန နဂရံ ဂစ္ဆတိ။",
+            "paliRoman": "Puriso yānena nagaraṃ gacchati.",
+            "translateMm": "ယောက်ျားက ယာဉ်နဲ့ မြို့ကို သွားနေတယ်။",
+            "translateEn": "The man goes to the city by vehicle."
+          }
+        },
+        {
+          "paliMm": "ရထ (ပု)",
+          "paliRoman": "Ratha (M)",
+          "translateMm": "ရထား၊ မော်တော်ကား",
+          "translateEn": "Chariot, Car",
+          "example": {
+            "paliMm": "သာရထိ ရထံ ဝေဂေန စာလေတိ။",
+            "paliRoman": "Sārathi rathaṃ vegena cāleti.",
+            "translateMm": "ယာဉ်မောင်းက ကားကို မြန်မြန် မောင်းနှင်နေတယ်။",
+            "translateEn": "The driver drives the car swiftly."
+          }
+        },
+        {
+          "paliMm": "သကဋ (ပု/န)",
+          "paliRoman": "Sakaṭa (M/N)",
+          "translateMm": "လှည်း",
+          "translateEn": "Cart, Wagon",
+          "example": {
+            "paliMm": "ကဿကော သကဋေန ဓညံ ဝဟတိ။",
+            "paliRoman": "Kassako sakaṭena dhaññaṃ vahati.",
+            "translateMm": "လယ်သမားက လှည်းနဲ့ စပါးသီးနှံတွေ သယ်ဆောင်နေတယ်။",
+            "translateEn": "The farmer carries grain by cart."
+          }
+        },
+        {
+          "paliMm": "နာဝါ (ထီ)",
+          "paliRoman": "Nāvā (F)",
+          "translateMm": "လှေ၊ သင်္ဘော",
+          "translateEn": "Boat, Ship",
+          "example": {
+            "paliMm": "ဇနာ နာဝါယ နဒိံ တရန္တိ။",
+            "paliRoman": "Janā nāvāya nadiṃ taranti.",
+            "translateMm": "လူတွေ လှေနဲ့ မြစ်ကို ဖြတ်ကူးနေကြတယ်။",
+            "translateEn": "People cross the river by boat."
+          }
+        },
+        {
+          "paliMm": "မဟာနာဝါ (ထီ)",
+          "paliRoman": "Mahānāvā (F)",
+          "translateMm": "သင်္ဘောကြီး",
+          "translateEn": "Large ship",
+          "example": {
+            "paliMm": "မဟာနာဝါ သမုဒ္ဒေ ဂစ္ဆတိ။",
+            "paliRoman": "Mahānāvā samudde gacchati.",
+            "translateMm": "သင်္ဘောကြီးက သမုဒ္ဒရာထဲမှာ ခုတ်မောင်းနေတယ်။",
+            "translateEn": "The large ship sails on the ocean."
+          }
+        },
+        {
+          "paliMm": "အာကာသယာန (န)",
+          "paliRoman": "Ākāsayāna (N)",
+          "translateMm": "လေယာဉ်ပျံ",
+          "translateEn": "Airplane",
+          "example": {
+            "paliMm": "အာကာသယာနံ အာကာသေ ဥပ္ပတတိ။",
+            "paliRoman": "Ākāsayānaṃ ākāse uppatati.",
+            "translateMm": "လေယာဉ်ပျံက ကောင်းကင်မှာ ပျံသန်းနေတယ်။",
+            "translateEn": "The airplane flies in the sky."
+          }
+        },
+        {
+          "paliMm": "ဓူမရထ (ပု)",
+          "paliRoman": "Dhūmaratha (M)",
+          "translateMm": "မီးရထား",
+          "translateEn": "Train",
+          "example": {
+            "paliMm": "အာဂန္တုကာ ဓူမရထေန ခိပ္ပံ ဂစ္ဆန္တိ။",
+            "paliRoman": "Āgantukā dhūmarathena khippaṃ gacchanti.",
+            "translateMm": "ခရီးသည်တွေ မီးရထားနဲ့ မြန်မြန် သွားနေကြတယ်။",
+            "translateEn": "Travelers go quickly by train."
+          }
+        },
+        {
+          "paliMm": "ဒွိစက္ကယာန (န)",
+          "paliRoman": "Dvicakkayāna (N)",
+          "translateMm": "စက်ဘီး",
+          "translateEn": "Bicycle",
+          "example": {
+            "paliMm": "သိဿော ဒွိစက္ကယာနေန ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
+            "paliRoman": "Sisso dvicakkayānena vijjālayaṃ gacchati.",
+            "translateMm": "ကျောင်းသားက စက်ဘီးနဲ့ ကျောင်းကို သွားနေတယ်။",
+            "translateEn": "The student goes to school by bicycle."
+          }
+        },
+        {
+          "paliMm": "မဟာရထ / ဗဟုဇနရထ (ပု)",
+          "paliRoman": "Mahāratha / Bahujanaratha (M)",
+          "translateMm": "ဘတ်စ်ကား",
+          "translateEn": "Bus",
+          "example": {
+            "paliMm": "ဗဟဝေါ ဇနာ မဟာရထံ အာရုဟန္တိ။",
+            "paliRoman": "Bahavo janā mahārathaṃ āruhanti.",
+            "translateMm": "လူအများကြီး ဘတ်စ်ကားပေါ် တက်နေကြတယ်။",
+            "translateEn": "Many people board the bus."
+          }
+        },
+        {
+          "paliMm": "သိဝိကာ (ထီ)",
+          "paliRoman": "Sivikā (F)",
+          "translateMm": "ဝေါယာဉ်၊ ထမ်းစင်",
+          "translateEn": "Palanquin, Litter",
+          "example": {
+            "paliMm": "ပုရိသာ ဂိလာနံ သိဝိကာယ နေန္တိ။",
+            "paliRoman": "Purisā gilānaṃ sivikāya nenti.",
+            "translateMm": "ယောက်ျားတွေက လူနာကို ထမ်းစင်နဲ့ သယ်ဆောင်သွားကြတယ်။",
+            "translateEn": "The men carry the sick person on a litter."
+          }
+        },
+        {
+          "paliMm": "ကုလ္လ (ပု/န)",
+          "paliRoman": "Kulla (M/N)",
+          "translateMm": "ဖောင်",
+          "translateEn": "Raft",
+          "example": {
+            "paliMm": "ပုရိသော ကုလ္လေန ပါရံ ဂစ္ဆတိ။",
+            "paliRoman": "Puriso kullena pāraṃ gacchati.",
+            "translateMm": "ယောက်ျားက ဖောင်နဲ့ တစ်ဖက်ကမ်းကို ကူးသွားတယ်။",
+            "translateEn": "The man goes to the other shore by raft."
+          }
+        },
+        {
+          "paliMm": "သေတု (ပု)",
+          "paliRoman": "Setu (M)",
+          "translateMm": "တံတား",
+          "translateEn": "Bridge",
+          "example": {
+            "paliMm": "ရထာ သေတုနာ နဒိံ အတိက္ကမန္တိ။",
+            "paliRoman": "Rathā setunā nadiṃ atikkamanti.",
+            "translateMm": "ကားတွေ တံတားပေါ်ကနေ မြစ်ကို ဖြတ်ကျော်သွားကြတယ်။",
+            "translateEn": "Cars cross the river over the bridge."
+          }
+        },
+        {
+          "paliMm": "မဂ္ဂ (ပု)",
+          "paliRoman": "Magga (M)",
+          "translateMm": "လမ်း၊ ခရီးလမ်း",
+          "translateEn": "Road, Path",
+          "example": {
+            "paliMm": "အယံ မဂ္ဂေါ ဝိတ္ထတော စ သမော စ ဟောတိ။",
+            "paliRoman": "Ayaṃ maggo vitthato ca samo ca hoti.",
+            "translateMm": "ဒီလမ်းက ကျယ်လည်းကျယ်ပြီး ညီညာပြန့်ပြူးတယ်။",
+            "translateEn": "This road is wide and smooth."
+          }
+        },
+        {
+          "paliMm": "ပတ္တန (န)",
+          "paliRoman": "Pattana (N)",
+          "translateMm": "ဆိပ်ကမ်း",
+          "translateEn": "Port, Harbor",
+          "example": {
+            "paliMm": "နာဝါ ပတ္တနေ တိဋ္ဌတိ။",
+            "paliRoman": "Nāvā pattane tiṭṭhati.",
+            "translateMm": "သင်္ဘောက ဆိပ်ကမ်းမှာ ဆိုက်ကပ်ရပ်နားနေတယ်။",
+            "translateEn": "The ship is docked at the harbor."
+          }
+        },
+        {
+          "paliMm": "စက္က (န)",
+          "paliRoman": "Cakka (N)",
+          "translateMm": "ဘီး",
+          "translateEn": "Wheel",
+          "example": {
+            "paliMm": "ရထဿ စက္ကံ ခိပ္ပံ ပရိဝတ္တတိ။",
+            "paliRoman": "Rathassa cakkaṃ khippaṃ parivattati.",
+            "translateMm": "ကားဘီးက မြန်မြန် လည်ပတ်နေတယ်။",
+            "translateEn": "The wheel of the vehicle turns rapidly."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ခံစားချက်နှင့် စိတ်အခြေအနေများ",
+      "titleEn": "Emotions and Mental States",
+      "vocabList": [
+        {
+          "paliMm": "လောဘ (ပု)",
+          "paliRoman": "Lobha (M)",
+          "translateMm": "လောဘ၊ တပ်မက်ခြင်း",
+          "translateEn": "Greed, Craving",
+          "example": {
+            "paliMm": "လောဘော ဒုက္ခဿ မူလံ ဟောတိ။",
+            "paliRoman": "Lobho dukkhassa mūlaṃ hoti.",
+            "translateMm": "လောဘသည် ဆင်းရဲဒုက္ခ၏ အရင်းအမြစ် ဖြစ်တယ်။",
+            "translateEn": "Greed is the root of suffering."
+          }
+        },
+        {
+          "paliMm": "ဒေါသ (ပု)",
+          "paliRoman": "Dosa (M)",
+          "translateMm": "ဒေါသ၊ အမျက်ထွက်ခြင်း",
+          "translateEn": "Anger, Hatred",
+          "example": {
+            "paliMm": "ပဏ္ဍိတော ဒေါသံ ပဇဟတိ။",
+            "paliRoman": "Paṇḍito dosaṃ pajahati.",
+            "translateMm": "ပညာရှိက ဒေါသကို ပယ်စွန့်တယ်။",
+            "translateEn": "A wise person abandons anger."
+          }
+        },
+        {
+          "paliMm": "မောဟ (ပု)",
+          "paliRoman": "Moha (M)",
+          "translateMm": "မောဟ၊ တွေဝေမိုက်မဲခြင်း",
+          "translateEn": "Delusion, Ignorance",
+          "example": {
+            "paliMm": "ပညာ မောဟံ ဝိနာသေတိ။",
+            "paliRoman": "Paññā mohaṃ vināseti.",
+            "translateMm": "ပညာဉာဏ်က မောဟကို ဖျက်ဆီးပယ်ဖျောက်တယ်။",
+            "translateEn": "Wisdom destroys delusion."
+          }
+        },
+        {
+          "paliMm": "မေတ္တာ (ထီ)",
+          "paliRoman": "Mettā (F)",
+          "translateMm": "မေတ္တာ၊ ချစ်ခင်ကြင်နာခြင်း",
+          "translateEn": "Loving-kindness",
+          "example": {
+            "paliMm": "သော သဗ္ဗေသု သတ္တေသု မေတ္တံ ဘာဝေတိ။",
+            "paliRoman": "So sabbesu sattesu mettaṃ bhāveti.",
+            "translateMm": "သူက သတ္တဝါအားလုံးအပေါ် မေတ္တာပွားများတယ်။",
+            "translateEn": "He cultivates loving-kindness toward all beings."
+          }
+        },
+        {
+          "paliMm": "ကရုဏာ (ထီ)",
+          "paliRoman": "Karuṇā (F)",
+          "translateMm": "ကရုဏာ၊ သနားခြင်း",
+          "translateEn": "Compassion",
+          "example": {
+            "paliMm": "သာ ဒုက္ခိတေသု ကရုဏံ ကရောတိ။",
+            "paliRoman": "Sā dukkhitesu karuṇaṃ karoti.",
+            "translateMm": "သူမက ဒုက္ခရောက်နေသူတွေအပေါ် သနားကရုဏာ ထားတယ်။",
+            "translateEn": "She shows compassion toward those who are suffering."
+          }
+        },
+        {
+          "paliMm": "မုဒိတာ (ထီ)",
+          "paliRoman": "Muditā (F)",
+          "translateMm": "မုဒိတာ၊ ဝမ်းမြောက်ခြင်း",
+          "translateEn": "Sympathetic joy",
+          "example": {
+            "paliMm": "မိတ္တာနံ သုခေ မုဒိတာ ဥပ္ပဇ္ဇတိ။",
+            "paliRoman": "Mittānaṃ sukhe muditā uppajjati.",
+            "translateMm": "မိတ်ဆွေတွေရဲ့ ချမ်းသာသုခအပေါ် မုဒိတာစိတ် ဖြစ်ပေါ်တယ်။",
+            "translateEn": "Sympathetic joy arises at the happiness of friends."
+          }
+        },
+        {
+          "paliMm": "ဥပေက္ခာ (ထီ)",
+          "paliRoman": "Upekkhā (F)",
+          "translateMm": "ဥပေက္ခာ၊ အညီအမျှ ရှုမြင်ခြင်း",
+          "translateEn": "Equanimity",
+          "example": {
+            "paliMm": "ပဏ္ဍိတော သုခဒုက္ခေသု ဥပေက္ခံ ရက္ခတိ။",
+            "paliRoman": "Paṇḍito sukhadukkhesu upekkhaṃ rakkhati.",
+            "translateMm": "ပညာရှိက ချမ်းသာဆင်းရဲတွေအပေါ် ဥပေက္ခာတရား ထိန်းသိမ်းထားတယ်။",
+            "translateEn": "The wise person maintains equanimity in pleasure and pain."
+          }
+        },
+        {
+          "paliMm": "ပီတိ (ထီ)",
+          "paliRoman": "Pīti (F)",
+          "translateMm": "ပီတိ၊ နှစ်သက်ဝမ်းမြောက်ခြင်း",
+          "translateEn": "Joy, Rapture",
+          "example": {
+            "paliMm": "ဓမ္မံ သုတွာ တဿ စိတ္တေ ပီတိ ဥပ္ပဇ္ဇတိ။",
+            "paliRoman": "Dhammaṃ sutvā tassa citte pīti uppajjati.",
+            "translateMm": "တရားတော်ကို နာကြားပြီး သူ့စိတ်ထဲမှာ ပီတိဖြစ်ပေါ်လာတယ်။",
+            "translateEn": "Having heard the Dhamma, joy arises in his mind."
+          }
+        },
+        {
+          "paliMm": "သုခ (န)",
+          "paliRoman": "Sukha (N)",
+          "translateMm": "ချမ်းသာခြင်း၊ ပျော်ရွှင်မှု",
+          "translateEn": "Happiness, Ease",
+          "example": {
+            "paliMm": "သန္တောသော ပရမံ သုခံ ဟောတိ။",
+            "paliRoman": "Santoso paramaṃ sukhaṃ hoti.",
+            "translateMm": "ရောင့်ရဲတင်းတိမ်ခြင်းသည် အမြတ်ဆုံး ချမ်းသာဖြစ်တယ်။",
+            "translateEn": "Contentment is the highest happiness."
+          }
+        },
+        {
+          "paliMm": "ဒုက္ခ (န)",
+          "paliRoman": "Dukkha (N)",
+          "translateMm": "ဆင်းရဲခြင်း၊ စိတ်ဆင်းရဲမှု",
+          "translateEn": "Suffering, Pain",
+          "example": {
+            "paliMm": "သဗ္ဗေ သတ္တာ ဒုက္ခံ န ဣစ္ဆန္တိ။",
+            "paliRoman": "Sabbe sattā dukkhaṃ na icchanti.",
+            "translateMm": "သတ္တဝါအားလုံးက ဆင်းရဲဒုက္ခကို မလိုလားကြဘူး။",
+            "translateEn": "All beings do not wish for suffering."
+          }
+        },
+        {
+          "paliMm": "သောက (ပု)",
+          "paliRoman": "Soka (M)",
+          "translateMm": "စိုးရိမ်ပူဆွေးခြင်း",
+          "translateEn": "Sorrow, Grief",
+          "example": {
+            "paliMm": "ပိယဝိပ္ပယောဂါ သောကော ဇာယတိ။",
+            "paliRoman": "Piyavippayogā soko jāyati.",
+            "translateMm": "ချစ်ခင်သူနဲ့ ကွေကွင်းခြင်းကြောင့် စိုးရိမ်ပူဆွေးမှု ဖြစ်ပေါ်တယ်။",
+            "translateEn": "Sorrow arises from separation from loved ones."
+          }
+        },
+        {
+          "paliMm": "ဘယ (န)",
+          "paliRoman": "Bhaya (N)",
+          "translateMm": "ကြောက်ရွံ့ခြင်း",
+          "translateEn": "Fear",
+          "example": {
+            "paliMm": "ကုမာရဿ အန္ဓကာရေ ဘယံ ဥပ္ပဇ္ဇတိ။",
+            "paliRoman": "Kumārassa andhakāre bhayaṃ uppajjati.",
+            "translateMm": "ကလေးငယ်မှာ အမှောင်ထဲ၌ ကြောက်ရွံ့မှု ဖြစ်ပေါ်တယ်။",
+            "translateEn": "Fear arises in the child in the dark."
+          }
+        },
+        {
+          "paliMm": "ကောဓ (ပု)",
+          "paliRoman": "Kodha (M)",
+          "translateMm": "စိတ်ဆိုးခြင်း၊ အမျက်",
+          "translateEn": "Wrath, Anger",
+          "example": {
+            "paliMm": "အက္ကောဓေန ကောဓံ ဇိနေယျ။",
+            "paliRoman": "Akkodhena kodhaṃ jineyya.",
+            "translateMm": "အမျက်မထွက်ခြင်းဖြင့် အမျက်ဒေါသကို အောင်နိုင်ရာ၏။",
+            "translateEn": "One should conquer anger with non-anger."
+          }
+        },
+        {
+          "paliMm": "သဒ္ဓါ (ထီ)",
+          "paliRoman": "Saddhā (F)",
+          "translateMm": "သဒ္ဓါတရား၊ ယုံကြည်မှု",
+          "translateEn": "Faith, Confidence",
+          "example": {
+            "paliMm": "သဒ္ဓါ ဗီဇံ ဝိယ ဟောတိ။",
+            "paliRoman": "Saddhā bījaṃ viya hoti.",
+            "translateMm": "သဒ္ဓါတရားသည် မျိုးစေ့နှင့် တူ၏။",
+            "translateEn": "Faith is like a seed."
+          }
+        },
+        {
+          "paliMm": "သတိ (ထီ)",
+          "paliRoman": "Sati (F)",
+          "translateMm": "သတိ၊ အမှတ်ရခြင်း",
+          "translateEn": "Mindfulness",
+          "example": {
+            "paliMm": "သဗ္ဗတ္ထ သတိ သာဓု ဟောတိ။",
+            "paliRoman": "Sabbattha sati sādhu hoti.",
+            "translateMm": "နေရာတိုင်းမှာ သတိရှိခြင်းသည် ကောင်းမြတ်၏။",
+            "translateEn": "Mindfulness is beneficial everywhere."
+          }
+        },
+        {
+          "paliMm": "ပညာ (ထီ)",
+          "paliRoman": "Paññā (F)",
+          "translateMm": "ပညာ၊ အသိဉာဏ်",
+          "translateEn": "Wisdom",
+          "example": {
+            "paliMm": "ပညာ နရာနံ ရတနံ ဟောတိ။",
+            "paliRoman": "Paññā narānaṃ ratanaṃ hoti.",
+            "translateMm": "ပညာသည် လူတို့၏ ရတနာဖြစ်တယ်။",
+            "translateEn": "Wisdom is the jewel of human beings."
+          }
+        },
+        {
+          "paliMm": "ခန္တီ (ထီ)",
+          "paliRoman": "Khantī (F)",
+          "translateMm": "သည်းခံခြင်း",
+          "translateEn": "Patience, Forbearance",
+          "example": {
+            "paliMm": "ခန္တီ ပရမံ တပေါ ဟောတိ။",
+            "paliRoman": "Khantī paramaṃ tapo hoti.",
+            "translateMm": "သည်းခံခြင်းသည် အမြတ်ဆုံး အကျင့်ဖြစ်တယ်။",
+            "translateEn": "Patience is the highest spiritual practice."
+          }
+        },
+        {
+          "paliMm": "ဝီရိယ (န)",
+          "paliRoman": "Vīriya (N)",
+          "translateMm": "လုံ့လဝီရိယ၊ ကြိုးစားအားထုတ်မှု",
+          "translateEn": "Effort, Energy",
+          "example": {
+            "paliMm": "ဝီရိယေန ဒုက္ခံ အစ္စေတိ။",
+            "paliRoman": "Vīriyena dukkhaṃ acceti.",
+            "translateMm": "လုံ့လဝီရိယဖြင့် ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်တယ်။",
+            "translateEn": "Through effort one overcomes suffering."
+          }
+        },
+        {
+          "paliMm": "မာန (ပု)",
+          "paliRoman": "Māna (M)",
+          "translateMm": "မာန၊ ထောင်လွှားခြင်း",
+          "translateEn": "Pride, Conceit",
+          "example": {
+            "paliMm": "သပ္ပုရိသော မာနံ န ကရောတိ။",
+            "paliRoman": "Sappuriso mānaṃ na karoti.",
+            "translateMm": "သူတော်ကောင်းက မာနမထောင်လွှားဘူး။",
+            "translateEn": "A virtuous person does not harbor conceit."
+          }
+        },
+        {
+          "paliMm": "ဣဿာ (ထီ)",
+          "paliRoman": "Issā (F)",
+          "translateMm": "မနာလိုခြင်း၊ ငြူစူခြင်း",
+          "translateEn": "Envy, Jealousy",
+          "example": {
+            "paliMm": "ဣဿာ စိတ္တံ ဒူသေတိ။",
+            "paliRoman": "Issā cittaṃ dūseti.",
+            "translateMm": "မနာလိုစိတ်က စိတ်နှလုံးကို ညစ်နွမ်းစေတယ်။",
+            "translateEn": "Envy pollutes the mind."
+          }
+        }
+      ]
     }
   ]
 }

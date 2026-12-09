@@ -357,6 +357,27 @@ final class AppDataRepository {
     return source == 'cached' || source == 'downloaded';
   }
 
+  static Future<String> _loadInitialManifest(
+    SharedPreferences preferences,
+  ) async {
+    final bundled = await rootBundle.loadString(_manifestAsset);
+    final cached = preferences.getString(_cachedManifestKey);
+    if (cached != null) {
+      try {
+        _parseManifest(cached);
+        if (!_isVersionBefore(
+          _manifestVersion(cached),
+          _manifestVersion(bundled),
+        )) {
+          return cached;
+        }
+      } on FormatException catch (error) {
+        debugPrint('Ignoring unreadable cached manifest: $error');
+      }
+    }
+    return bundled;
+  }
+
   /// Makes the bundled or previously downloaded data available immediately,
   /// then refreshes the GitHub manifest in the background.
   static Future<List<MainCategory>> load({
@@ -366,7 +387,7 @@ final class AppDataRepository {
   }) async {
     final preferences = await SharedPreferences.getInstance();
     _autoUpdate = preferences.getBool(_autoUpdateKey) ?? false;
-    final manifest = await rootBundle.loadString(_manifestAsset);
+    final manifest = await _loadInitialManifest(preferences);
     _currentManifestVersion = _manifestVersion(manifest);
     _datasets = _parseManifest(manifest);
     await _resolveDatasets(preferences);
@@ -390,7 +411,7 @@ final class AppDataRepository {
   static Future<List<MainCategory>> loadBundled() async {
     final preferences = await SharedPreferences.getInstance();
     _autoUpdate = preferences.getBool(_autoUpdateKey) ?? false;
-    final manifest = await rootBundle.loadString(_manifestAsset);
+    final manifest = await _loadInitialManifest(preferences);
     _currentManifestVersion = _manifestVersion(manifest);
     _datasets = _parseManifest(manifest);
     await _resolveDatasets(preferences);
@@ -680,7 +701,8 @@ final class AppDataRepository {
       } else if (cachedIsValid &&
           (cachedHash == dataset.sha256 ||
               (bundledJson == null ||
-                  _isVersionAfter(cachedVersion, bundledVersion) ||
+                  (cachedVersion != null &&
+                      !_isVersionBefore(cachedVersion, bundledVersion)) ||
                   (cachedVersion == null && cachedHash != bundledHash)))) {
         _setActive(dataset.id, cachedJson, cachedHash, 'cached');
       } else if (bundledJson != null) {
@@ -711,13 +733,13 @@ final class AppDataRepository {
     }
   }
 
-  static bool _isVersionAfter(String? candidate, String baseline) {
+  static bool _isVersionBefore(String? candidate, String baseline) {
     if (candidate == null) return false;
     final candidateDate = DateTime.tryParse(candidate);
     final baselineDate = DateTime.tryParse(baseline);
     return candidateDate != null &&
         baselineDate != null &&
-        candidateDate.isAfter(baselineDate);
+        candidateDate.isBefore(baselineDate);
   }
 
   static Future<String> _loadLessonDataset(String id) async {

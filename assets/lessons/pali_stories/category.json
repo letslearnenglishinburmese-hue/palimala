@@ -3,6 +3,12 @@
   "titleEn": "Pali Stories",
   "icon": "menu_book_rounded",
   "subCategoryFiles": [
-    "subcategories/01-dhammiko-kassako.json"
+    "subcategories/01-dhammiko-kassako.json",
+    "subcategories/02-sihassa-mittata.json",
+    "subcategories/03-dve-mitta-vane.json",
+    "subcategories/04-pipasito-kako.json",
+    "subcategories/05-sasa-pandito.json",
+    "subcategories/06-suva-rajano.json",
+    "subcategories/07-matapitu-upatthanam.json"
   ]
 }

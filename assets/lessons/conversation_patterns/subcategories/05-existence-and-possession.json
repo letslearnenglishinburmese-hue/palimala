@@ -1,0 +1,38 @@
+{
+  "titleMm": "...ရှိတယ်၊ မရှိဘူး",
+  "titleEn": "There is / There is not (Have / Do not have)",
+  "descriptionMm": "ပုံစံ — နာမ်ပုဒ် + အတ္ထိ / နတ္ထိ (သို့) ပိုင်ရှင် (ဆဋ္ဌီ) + နာမ်ပုဒ် + အတ္ထိ / နတ္ထိ\nအဓိပ္ပာယ် — ...ရှိတယ်၊ ...မရှိဘူး။",
+  "descriptionEn": "Pattern — Noun + atthi / natthi (or Possessor in Genitive + Noun + atthi / natthi)\nMeaning — there is / there is not; someone has / does not have.",
+  "vocabList": [
+    {
+      "paliMm": "မယှံ ဧကံ ပေါတ္ထကံ အတ္ထိ။",
+      "paliRoman": "Mayhaṃ ekaṃ potthakaṃ atthi.",
+      "translateMm": "ငါ့မှာ စာအုပ်တစ်အုပ် ရှိတယ်။",
+      "translateEn": "I have one book."
+    },
+    {
+      "paliMm": "တုယှံ ဓနံ အတ္ထိ နု ခေါ။",
+      "paliRoman": "Tuyhaṃ dhanaṃ atthi nu kho?",
+      "translateMm": "မင်းမှာ ငွေကြေး ရှိသလား။",
+      "translateEn": "Do you have money?"
+    },
+    {
+      "paliMm": "ဣမသ္မိံ ဂါမေ ဧကော ဝိဟာရော အတ္ထိ။",
+      "paliRoman": "Imasmiṃ gāme eko vihāro atthi.",
+      "translateMm": "ဒီရွာမှာ ကျောင်းတိုက်တစ်တိုက် ရှိတယ်။",
+      "translateEn": "There is a monastery in this village."
+    },
+    {
+      "paliMm": "မယှံ ဣဒါနိ ဩကာသော နတ္ထိ။",
+      "paliRoman": "Mayhaṃ idāni okāso natthi.",
+      "translateMm": "ငါ့မှာ အခု အချိန် (အခွင့်အလမ်း) မရှိဘူး။",
+      "translateEn": "I do not have time right now."
+    },
+    {
+      "paliMm": "တဿ စိတ္တေ ဘယံ နတ္ထိ။",
+      "paliRoman": "Tassa citte bhayaṃ natthi.",
+      "translateMm": "သူ့စိတ်ထဲမှာ ကြောက်ရွံ့မှု မရှိဘူး။",
+      "translateEn": "There is no fear in his mind."
+    }
+  ]
+}

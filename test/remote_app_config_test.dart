@@ -84,18 +84,27 @@ void main() {
   });
 
   test('accepts supported home layout choices and rejects invalid columns', () {
-    final config = RemoteAppConfig.parse(
-      jsonEncode(
-        _config(columns: 3, showStatistics: false, showExploreHeading: false),
-      ),
-    );
-    expect(config.home.columns, 3);
-    expect(config.home.showStatistics, isFalse);
-    expect(config.home.showExploreHeading, isFalse);
-    expect(
-      () => RemoteAppConfig.parse(jsonEncode(_config(columns: 4))),
-      throwsFormatException,
-    );
+    for (final columns in [1, 2, 3]) {
+      final config = RemoteAppConfig.parse(
+        jsonEncode(
+          _config(
+            columns: columns,
+            showStatistics: false,
+            showExploreHeading: false,
+          ),
+        ),
+      );
+      expect(config.home.columns, columns);
+      expect(config.home.showStatistics, isFalse);
+      expect(config.home.showExploreHeading, isFalse);
+    }
+    for (final invalidColumns in [0, -1, 4]) {
+      expect(
+        () =>
+            RemoteAppConfig.parse(jsonEncode(_config(columns: invalidColumns))),
+        throwsFormatException,
+      );
+    }
   });
 
   test('rejects unsupported icons and malformed colors', () {
@@ -236,7 +245,7 @@ void main() {
       client: MockClient((_) async => throw Exception('offline')),
       remoteUri: Uri.https('example.invalid', '/app_config.json'),
     );
-    expect(RemoteAppConfigRepository.current.categories, hasLength(9));
+    expect(RemoteAppConfigRepository.current.categories, hasLength(13));
     expect(RemoteAppConfigRepository.current.home.showDailyWord, isTrue);
   });
 

@@ -1,29 +1,119 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // User profile documents: readable by signed-in users, writable only by owner
-    match /users/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == userId;
+    function signedIn() {
+      return request.auth != null;
     }
 
-    // Public Pāḷi study room messages
+    function validRoom(roomId) {
+      return roomId in ['general', 'grammar', 'dhamma'];
+    }
+
+    function validMessage(roomId) {
+      let data = request.resource.data;
+      let replyKeys = ['replyToId', 'replyToSender', 'replyToText'];
+      return signedIn()
+        && validRoom(roomId)
+        && data.keys().hasAll([
+          'senderId', 'senderName', 'text', 'createdAt', 'isCorrection'
+        ])
+        && data.keys().hasOnly([
+          'senderId', 'senderName', 'text', 'createdAt', 'isCorrection',
+          'replyToId', 'replyToSender', 'replyToText'
+        ])
+        && data.senderId == request.auth.uid
+        && data.senderName is string
+        && data.senderName.size() > 0
+        && data.senderName.size() <= 80
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 1000
+        && data.createdAt == request.time
+        && data.isCorrection is bool
+        && getAfter(
+          /databases/$(database)/documents/chat_rate_limits/$(request.auth.uid)
+        ).data.lastMessageAt == request.time
+        && (
+          !data.keys().hasAny(replyKeys)
+          || (
+            data.keys().hasAll(replyKeys)
+            && data.replyToId is string
+            && data.replyToId.size() <= 150
+            && data.replyToSender is string
+            && data.replyToSender.size() <= 80
+            && data.replyToText is string
+            && data.replyToText.size() <= 1000
+          )
+        );
+    }
+
+    // Each user can see and update only their own profile document.
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['displayName', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['displayName', 'updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // One message per user every two seconds. Message and rate-limit writes
+    // must be committed together in a single transaction.
+    match /chat_rate_limits/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['lastMessageAt'])
+        && request.resource.data.keys().hasAll(['lastMessageAt'])
+        && request.resource.data.lastMessageAt == request.time;
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['lastMessageAt'])
+        && request.resource.data.keys().hasAll(['lastMessageAt'])
+        && request.resource.data.lastMessageAt == request.time
+        && resource.data.lastMessageAt is timestamp
+        && resource.data.lastMessageAt + duration.value(2, 's') <= request.time;
+      allow read, delete: if false;
+    }
+
+    // Public study rooms require an authenticated anonymous or registered user.
     match /chat_rooms/{roomId}/messages/{messageId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
-        && request.resource.data.senderId == request.auth.uid
-        && request.resource.data.text is string
-        && request.resource.data.text.size() > 0
-        && request.resource.data.text.size() <= 1000;
-      allow delete: if request.auth != null
+      allow read: if signedIn() && validRoom(roomId);
+      allow create: if validMessage(roomId);
+      allow delete: if signedIn()
+        && validRoom(roomId)
         && resource.data.senderId == request.auth.uid;
       allow update: if false;
     }
 
-    // Moderation reports: signed-in users can submit reports, cannot read others' reports
+    // Reports are append-only; clients cannot inspect other users' reports.
     match /chat_reports/{reportId} {
-      allow create: if request.auth != null
-        && request.resource.data.reporterUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'roomId', 'messageId', 'reportedUid', 'messageText', 'reason',
+          'reporterUid', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'roomId', 'messageId', 'reportedUid', 'messageText', 'reason',
+          'reporterUid', 'createdAt'
+        ])
+        && validRoom(request.resource.data.roomId)
+        && request.resource.data.messageId is string
+        && request.resource.data.messageId.size() > 0
+        && request.resource.data.messageId.size() <= 150
+        && request.resource.data.reportedUid is string
+        && request.resource.data.reportedUid.size() <= 128
+        && request.resource.data.messageText is string
+        && request.resource.data.messageText.size() <= 1000
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() > 0
+        && request.resource.data.reason.size() <= 120
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false;
     }
   }

@@ -158,8 +158,11 @@ void main() {
     final stories = categories.singleWhere(
       (category) => category.id == 'pali_stories',
     );
-    final story = stories.subCategories.single;
+    final story = stories.subCategories.firstWhere(
+      (item) => item.titleEn == 'The Truthful Farmer',
+    );
 
+    expect(stories.subCategories, hasLength(7));
     expect(story.titleEn, 'The Truthful Farmer');
     expect(story.titleMm, contains('ဓမ္မိကော ကဿကော'));
     expect(story.story!.sentences, hasLength(8));

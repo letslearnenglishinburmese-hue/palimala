@@ -23,6 +23,10 @@
     "subcategories/18-occupations-and-people.json",
     "subcategories/20-names-of-diseases.json",
     "subcategories/21-parts-of-a-house.json",
-    "subcategories/22-furniture.json"
+    "subcategories/22-furniture.json",
+    "subcategories/23-months-of-the-year.json",
+    "subcategories/24-monastic-and-buddhist-terms.json",
+    "subcategories/25-transportation-and-vehicles.json",
+    "subcategories/26-emotions-and-mental-states.json"
   ]
 }

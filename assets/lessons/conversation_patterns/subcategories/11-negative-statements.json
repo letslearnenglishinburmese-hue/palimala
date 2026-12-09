@@ -1,0 +1,38 @@
+{
+  "titleMm": "မ...ဘူး (အငြင်းဝါကျ)",
+  "titleEn": "Do not / Does not (Negative Statements)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ... + န + ကြိယာ\nအဓိပ္ပာယ် — မ(လုပ်)ဘူး၊ မ(ဖြစ်)ဘူး။",
+  "descriptionEn": "Pattern — Subject + ... + na + verb\nMeaning — does not / do not do something.",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ မုသာ န ဝဒါမိ။",
+      "paliRoman": "Ahaṃ musā na vadāmi.",
+      "translateMm": "ငါ မုသားစကား မပြောဘူး။",
+      "translateEn": "I do not tell lies."
+    },
+    {
+      "paliMm": "သော အဇ္ဇ ဂါမံ န ဂစ္ဆတိ။",
+      "paliRoman": "So ajja gāmaṃ na gacchati.",
+      "translateMm": "သူ ဒီနေ့ ရွာကို မသွားဘူး။",
+      "translateEn": "He does not go to the village today."
+    },
+    {
+      "paliMm": "သပ္ပုရိသော ပါပံ ကမ္မံ န ကရောတိ။",
+      "paliRoman": "Sappuriso pāpaṃ kammaṃ na karoti.",
+      "translateMm": "သူတော်ကောင်းက မကောင်းမှုကို မပြုလုပ်ဘူး။",
+      "translateEn": "A virtuous person does not do evil deeds."
+    },
+    {
+      "paliMm": "အဟံ တံ ပုရိသံ န ဇာနာမိ။",
+      "paliRoman": "Ahaṃ taṃ purisaṃ na jānāmi.",
+      "translateMm": "ငါ အဲဒီလူကို မသိဘူး။",
+      "translateEn": "I do not know that man."
+    },
+    {
+      "paliMm": "ပဏ္ဍိတာ ဒေါသေန န ဘာသန္တိ။",
+      "paliRoman": "Paṇḍitā dosena na bhāsanti.",
+      "translateMm": "ပညာရှိတွေက ဒေါသနဲ့ စကားမပြောကြဘူး။",
+      "translateEn": "Wise people do not speak in anger."
+    }
+  ]
+}

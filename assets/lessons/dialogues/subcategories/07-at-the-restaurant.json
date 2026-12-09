@@ -1,0 +1,70 @@
+{
+  "titleMm": "စားသောက်ဆိုင်နှင့် ထမင်းစားခန်းဆိုင်ရာ ပါဠိစကားပြောခန်း",
+  "titleEn": "At the Restaurant and Dining",
+  "dialogueList": [
+    {
+      "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+      "speakerEn": "Bhojanasālā pālo (Server)",
+      "paliMm": "သွာဂတံ ဟောတု။ ဣဓ နိသီဒထ။ တုမှေ ကိံ ဘုဉ္ဇိတုံ ဣစ္ဆထ?",
+      "paliRoman": "Svāgataṃ hotu. Idha nisīdatha. Tumhe kiṃ bhuñjituṃ icchatha?",
+      "translateMm": "ကြိုဆိုပါတယ်။ ဒီမှာထိုင်ပါခင်ဗျ။ ဘာသုံးဆောင်ချင်ပါသလဲ။",
+      "translateEn": "Welcome! Please sit here. What would you like to eat?"
+    },
+    {
+      "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+      "speakerEn": "Āgantuko (Guest)",
+      "paliMm": "အဇ္ဇ ကိံ ကိံ ဘောဇနံ အတ္ထိ?",
+      "paliRoman": "Ajja kiṃ kiṃ bhojanaṃ atthi?",
+      "translateMm": "ဒီနေ့ ဘာဟင်းလျာတွေ ရှိပါသလဲ။",
+      "translateEn": "What dishes are available today?"
+    },
+    {
+      "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+      "speakerEn": "Bhojanasālā pālo (Server)",
+      "paliMm": "ဥဏှံ ဘတ္တံ၊ သူပေါ၊ သာကဗျဉ္ဇနံ၊ မစ္ဆဗျဉ္ဇနံ စ မဓုရာနိ ဖလာနိ စ သန္တိ။",
+      "paliRoman": "Uṇhaṃ bhattaṃ, sūpo, sākabyañjanaṃ, macchabyañjanaṃ ca madhurāni phalāni ca santi.",
+      "translateMm": "ထမင်းပူပူ၊ ပဲဟင်း၊ ဟင်းသီးဟင်းရွက်ဟင်း၊ ငါးဟင်းနဲ့ ချိုမြိန်တဲ့ သစ်သီးတွေ ရှိပါတယ်။",
+      "translateEn": "We have hot rice, soup, vegetable curry, fish curry, and sweet fruits."
+    },
+    {
+      "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+      "speakerEn": "Āgantuko (Guest)",
+      "paliMm": "မယှံ ဘတ္တံ၊ သူပံ၊ သာကဗျဉ္ဇနံ စ ဒေဟိ။",
+      "paliRoman": "Mayhaṃ bhattaṃ, sūpaṃ, sākabyañjanaṃ ca dehi.",
+      "translateMm": "ကျွန်တော့်ကို ထမင်း၊ ပဲဟင်းနဲ့ ဟင်းသီးဟင်းရွက်ဟင်း ပေးပါ။",
+      "translateEn": "Please bring me rice, soup, and vegetable curry."
+    },
+    {
+      "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+      "speakerEn": "Bhojanasālā pālo (Server)",
+      "paliMm": "ပါနီယံ ကိံ ဣစ္ဆသိ? သီတလံ ဥဒကံ ဝါ ဖလရသော ဝါ အတ္ထိ။",
+      "paliRoman": "Pānīyaṃ kiṃ icchasi? Sītalaṃ udakaṃ vā phalaraso vā atthi.",
+      "translateMm": "သောက်စရာ ဘာယူမလဲခင်ဗျ။ ရေအေး ဒါမှမဟုတ် သစ်သီးဖျော်ရည် ရှိပါတယ်။",
+      "translateEn": "What would you like to drink? We have cold water or fruit juice."
+    },
+    {
+      "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+      "speakerEn": "Āgantuko (Guest)",
+      "paliMm": "မယှံ ဧကံ အမ္ဗဖလရသံ အာနေဟိ။ ဣဒံ ဘောဇနံ အတိဝိယ ရသဝန္တံ ဟောတိ။",
+      "paliRoman": "Mayhaṃ ekaṃ ambaphalarasaṃ ānehi. Idaṃ bhojanaṃ ativiya rasavantaṃ hoti.",
+      "translateMm": "သရက်သီးဖျော်ရည်တစ်ခွက် ယူခဲ့ပေးပါ။ ဒီအစားအစာက အရမ်းအရသာရှိတာပဲ။",
+      "translateEn": "Please bring me a glass of mango juice. This food is very delicious!"
+    },
+    {
+      "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+      "speakerEn": "Bhojanasālā pālo (Server)",
+      "paliMm": "သာဓု၊ သုခေန ဘုဉ္ဇဟိ။ အညံ ကိဉ္စိ ဣစ္ဆသိ ကိံ?",
+      "paliRoman": "Sādhu, sukhena bhuñjahi. Aññaṃ kiñci icchasi kiṃ?",
+      "translateMm": "ဟုတ်ကဲ့၊ အေးအေးဆေးဆေး သုံးဆောင်ပါခင်ဗျ။ တခြား ဘာများလိုအပ်ပါသေးလဲ။",
+      "translateEn": "Thank you, please enjoy your meal. Would you like anything else?"
+    },
+    {
+      "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+      "speakerEn": "Āgantuko (Guest)",
+      "paliMm": "အလံ ဣဒါနိ၊ တိတ္တော အသ္မိ။ ဣမံ မူလံ ဂဏှာဟိ၊ သာဓု။",
+      "paliRoman": "Alaṃ idāni, titto asmi. Imaṃ mūlaṃ gaṇhāhi, sādhu.",
+      "translateMm": "တော်ပါပြီ၊ ဗိုက်ပြည့်သွားပါပြီ။ ကျသင့်ငွေ ယူပါခင်ဗျ၊ ကျေးဇူးပါပဲ။",
+      "translateEn": "That is enough now, I am full. Please take the payment, thank you."
+    }
+  ]
+}

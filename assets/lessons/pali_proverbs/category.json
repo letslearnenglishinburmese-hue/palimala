@@ -1,0 +1,9 @@
+{
+  "titleMm": "ပါဠိသုဘာသိတနှင့် ဂါထာတိုများ",
+  "titleEn": "Proverbs & Dhammapada Verses",
+  "icon": "auto_awesome_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-dhammapada-verses.json",
+    "subcategories/02-lokaniti-proverbs.json"
+  ]
+}

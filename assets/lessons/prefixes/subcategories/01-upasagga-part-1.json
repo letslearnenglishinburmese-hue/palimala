@@ -1,0 +1,126 @@
+{
+  "titleMm": "ဥပသာရပုဒ် ၂၀ (ပထမပိုင်း ၁–၁၀)",
+  "titleEn": "20 Prefixes — Part 1 (1–10)",
+  "vocabList": [
+    {
+      "paliMm": "ပ",
+      "paliRoman": "Pa",
+      "translateMm": "ရှေ့သို့၊ အထူး၊ စတင်ခြင်း (ဥပမာ — ပဝိသတိ = ဝင်ရောက်သည်)",
+      "translateEn": "Forward, Forth, Intensively (e.g., pavisati = enters)",
+      "example": {
+        "paliMm": "ဘိက္ခု ဂါမံ ပဝိသတိ။",
+        "paliRoman": "Bhikkhu gāmaṃ pavisati.",
+        "translateMm": "ရဟန်းတော်က ရွာထဲသို့ ဝင်ရောက်တော်မူတယ်။",
+        "translateEn": "The monk enters the village."
+      }
+    },
+    {
+      "paliMm": "ပရာ",
+      "paliRoman": "Parā",
+      "translateMm": "ဆန့်ကျင်ဘက်၊ ရှုံးနိမ့်ခြင်း (ဥပမာ — ပရာဇေတိ = ရှုံးနိမ့်သည်)",
+      "translateEn": "Away, Opposite, Back (e.g., parājeti = is defeated)",
+      "example": {
+        "paliMm": "အဓမ္မော နိစ္စံ ပရာဇေတိ။",
+        "paliRoman": "Adhammo niccaṃ parājeti.",
+        "translateMm": "မတရားမှုသည် အမြဲတမ်း ရှုံးနိမ့်တယ်။",
+        "translateEn": "Unrighteousness is always defeated."
+      }
+    },
+    {
+      "paliMm": "နိ",
+      "paliRoman": "Ni",
+      "translateMm": "အောက်သို့၊ အတွင်းသို့ (ဥပမာ — နိသီဒတိ = ထိုင်ချသည်)",
+      "translateEn": "Down, Into (e.g., nisīdati = sits down)",
+      "example": {
+        "paliMm": "သိဿော အာသနေ နိသီဒတိ။",
+        "paliRoman": "Sisso āsane nisīdati.",
+        "translateMm": "ကျောင်းသားက နေရာထိုင်ခင်းပေါ်မှာ ထိုင်ချတယ်။",
+        "translateEn": "The student sits down on the seat."
+      }
+    },
+    {
+      "paliMm": "နီ / နိရ်",
+      "paliRoman": "Nī / Nir",
+      "translateMm": "အပြင်သို့၊ ကင်းခြင်း (ဥပမာ — နိက္ခမတိ = ထွက်ခွာသည်)",
+      "translateEn": "Out, Without, Free from (e.g., nikkhamati = goes forth)",
+      "example": {
+        "paliMm": "သော ဂေဟာ နိက္ခမတိ။",
+        "paliRoman": "So gehā nikkhamati.",
+        "translateMm": "သူ အိမ်ကနေ ထွက်ခွာသွားတယ်။",
+        "translateEn": "He departs from the house."
+      }
+    },
+    {
+      "paliMm": "ဥ",
+      "paliRoman": "U",
+      "translateMm": "အထက်သို့၊ မြင့်တက်ခြင်း (ဥပမာ — ဥဋ္ဌာတိ = ထရပ်သည်)",
+      "translateEn": "Up, Above, Rising (e.g., uṭṭhāti = stands up)",
+      "example": {
+        "paliMm": "သိဿော ပါတော ဥဋ္ဌာတိ။",
+        "paliRoman": "Sisso pāto uṭṭhāti.",
+        "translateMm": "ကျောင်းသားက မနက်စောစော အိပ်ရာမှ ထတယ်။",
+        "translateEn": "The student gets up early in the morning."
+      }
+    },
+    {
+      "paliMm": "ဒု",
+      "paliRoman": "Du",
+      "translateMm": "ခက်ခဲခြင်း၊ မကောင်းခြင်း (ဥပမာ — ဒုလ္လဘ = ရခဲသော)",
+      "translateEn": "Bad, Difficult, Hard (e.g., dullabha = hard to obtain)",
+      "example": {
+        "paliMm": "မနုဿတ္တဘာဝေါ ဒုလ္လဘော ဟောတိ။",
+        "paliRoman": "Manussattabhāvo dullabho hoti.",
+        "translateMm": "လူ့ဘဝသည် အလွန်ရခဲ၏။",
+        "translateEn": "Human birth is hard to obtain."
+      }
+    },
+    {
+      "paliMm": "သံ",
+      "paliRoman": "Saṃ",
+      "translateMm": "ကောင်းစွာ၊ အတူတကွ (ဥပမာ — သမာဂစ္ဆတိ = စုဝေးသည်)",
+      "translateEn": "Together, Thoroughly, Well (e.g., samāgacchati = assembles)",
+      "example": {
+        "paliMm": "ဇနာ ဓမ္မသာလာယံ သမာဂစ္ဆန္တိ။",
+        "paliRoman": "Janā dhammasālāyaṃ samāgacchanti.",
+        "translateMm": "လူတွေ ဓမ္မာရုံမှာ စုဝေးရောက်ရှိကြတယ်။",
+        "translateEn": "People assemble together in the Dhamma hall."
+      }
+    },
+    {
+      "paliMm": "ဝိ",
+      "paliRoman": "Vi",
+      "translateMm": "အထူး၊ ကွဲပြားခြင်း (ဥပမာ — ဝိဇာနာတိ = အထူးသိမြင်သည်)",
+      "translateEn": "Apart, Distinctly, Specially (e.g., vijānāti = understands clearly)",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော သစ္စံ ဝိဇာနာတိ။",
+        "paliRoman": "Paṇḍito saccaṃ vijānāti.",
+        "translateMm": "ပညာရှိက အမှန်တရားကို ထူးထူးခြားခြား သိမြင်တယ်။",
+        "translateEn": "The wise person clearly understands the truth."
+      }
+    },
+    {
+      "paliMm": "အဝ / ဩ",
+      "paliRoman": "Ava / O",
+      "translateMm": "အောက်သို့၊ ဆင်းသက်ခြင်း (ဥပမာ — ဩတရတိ = ဆင်းသက်သည်)",
+      "translateEn": "Down, Off, Away (e.g., otarati = descends)",
+      "example": {
+        "paliMm": "ပုရိသော နဒိံ ဩတရတိ။",
+        "paliRoman": "Puriso nadiṃ otarati.",
+        "translateMm": "ယောက်ျားက မြစ်ထဲသို့ ဆင်းသက်တယ်။",
+        "translateEn": "The man descends into the river."
+      }
+    },
+    {
+      "paliMm": "အနု",
+      "paliRoman": "Anu",
+      "translateMm": "နောက်သို့၊ အလျော်အတိုင်း (ဥပမာ — အနုဂစ္ဆတိ = နောက်မှလိုက်သည်)",
+      "translateEn": "After, Along, Following (e.g., anugacchati = follows)",
+      "example": {
+        "paliMm": "သိဿော အာစရိယံ အနုဂစ္ဆတိ။",
+        "paliRoman": "Sisso ācariyaṃ anugacchati.",
+        "translateMm": "တပည့်က ဆရာ့နောက်မှ လိုက်သွားတယ်။",
+        "translateEn": "The student follows the teacher."
+      }
+    }
+  ]
+}

@@ -14,9 +14,12 @@ void main() {
     final category = categories.singleWhere(
       (item) => item.id == 'conversation_patterns',
     );
-    final lesson = category.subCategories.single;
+    final lesson = category.subCategories.firstWhere(
+      (item) => item.titleMm == '...တတ်တယ်၊ ...နိုင်တယ်',
+    );
 
     expect(category.icon, Icons.school_rounded);
+    expect(category.subCategories, hasLength(12));
     expect(lesson.titleMm, '...တတ်တယ်၊ ...နိုင်တယ်');
     expect(lesson.descriptionMm, contains('ကတ္တား + ကြိယာအရင်း'));
     expect(lesson.descriptionEn, contains('Subject + verb stem'));

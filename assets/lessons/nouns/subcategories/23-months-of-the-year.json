@@ -1,0 +1,150 @@
+{
+  "titleMm": "လအမည်များ (၁၂ လ)",
+  "titleEn": "Months of the Year",
+  "vocabList": [
+    {
+      "paliMm": "စိတ္တ / စိတ္တမာသ (ပု)",
+      "paliRoman": "Citta / Cittamāsa (M)",
+      "translateMm": "တန်ခူးလ",
+      "translateEn": "Citta (March–April)",
+      "example": {
+        "paliMm": "စိတ္တမာသေ နဝဝဿံ အာရဘတိ။",
+        "paliRoman": "Cittamāse navavassaṃ ārabhati.",
+        "translateMm": "တန်ခူးလမှာ နှစ်သစ် စတင်တယ်။",
+        "translateEn": "The New Year begins in the month of Citta."
+      }
+    },
+    {
+      "paliMm": "ဝေသာခ / ဝေသာခမာသ (ပု)",
+      "paliRoman": "Vesākha / Vesākhamāsa (M)",
+      "translateMm": "ကဆုန်လ",
+      "translateEn": "Vesākha (April–May)",
+      "example": {
+        "paliMm": "ဇနာ ဝေသာခမာသေ ဗောဓိရုက္ခံ ဥဒကေန သိဉ္စန္တိ။",
+        "paliRoman": "Janā vesākhamāse bodhirukkhaṃ udakena siñcanti.",
+        "translateMm": "လူတွေ ကဆုန်လမှာ ဗောဓိညောင်ပင်ကို ရေသွန်းလောင်းကြတယ်။",
+        "translateEn": "People pour water on the Bodhi tree in the month of Vesākha."
+      }
+    },
+    {
+      "paliMm": "ဇေဋ္ဌ / ဇေဋ္ဌမာသ (ပု)",
+      "paliRoman": "Jeṭṭha / Jeṭṭhamāsa (M)",
+      "translateMm": "နယုန်လ",
+      "translateEn": "Jeṭṭha (May–June)",
+      "example": {
+        "paliMm": "ဇေဋ္ဌမာသေ ဝုဋ္ဌိ ပတိတုံ အာရဘတိ။",
+        "paliRoman": "Jeṭṭhamāse vuṭṭhi patituṃ ārabhati.",
+        "translateMm": "နယုန်လမှာ မိုးစတင် ရွာသွန်းတယ်။",
+        "translateEn": "Rain begins to fall in the month of Jeṭṭha."
+      }
+    },
+    {
+      "paliMm": "အာသာဠှ / အာသာဠှမာသ (ပု)",
+      "paliRoman": "Āsāḷha / Āsāḷhamāsa (M)",
+      "translateMm": "ဝါဆိုလ",
+      "translateEn": "Āsāḷha (June–July)",
+      "example": {
+        "paliMm": "ဘိက္ခဝေါ အာသာဠှမာသေ ဝဿံ ဥပဂစ္ဆန္တိ။",
+        "paliRoman": "Bhikkhavo āsāḷhamāse vassaṃ upagacchanti.",
+        "translateMm": "ရဟန်းတော်တွေ ဝါဆိုလမှာ ဝါကပ်တော်မူကြတယ်။",
+        "translateEn": "Monks enter the rains retreat in the month of Āsāḷha."
+      }
+    },
+    {
+      "paliMm": "သာဝဏ / သာဝဏမာသ (ပု)",
+      "paliRoman": "Sāvaṇa / Sāvaṇamāsa (M)",
+      "translateMm": "ဝါခေါင်လ",
+      "translateEn": "Sāvaṇa (July–August)",
+      "example": {
+        "paliMm": "သာဝဏမာသေ နဒိယော ဥဒကေန ပုဏ္ဏာ ဟောန္တိ။",
+        "paliRoman": "Sāvaṇamāse nadiyo udakena puṇṇā honti.",
+        "translateMm": "ဝါခေါင်လမှာ မြစ်ချောင်းတွေ ရေပြည့်လျှံနေတတ်တယ်။",
+        "translateEn": "Rivers are full of water in the month of Sāvaṇa."
+      }
+    },
+    {
+      "paliMm": "ပေါဋ္ဌပါဒ / ပေါဋ္ဌပါဒမာသ (ပု)",
+      "paliRoman": "Poṭṭhapāda / Poṭṭhapādamāsa (M)",
+      "translateMm": "တော်သလင်းလ",
+      "translateEn": "Poṭṭhapāda (August–September)",
+      "example": {
+        "paliMm": "ပေါဋ္ဌပါဒမာသေ နဒီဥဒကံ သန္တံ ဟောတိ။",
+        "paliRoman": "Poṭṭhapādamāse nadīudakaṃ santaṃ hoti.",
+        "translateMm": "တော်သလင်းလမှာ မြစ်ရေပြင်က ငြိမ်သက်နေတယ်။",
+        "translateEn": "The river water is calm in the month of Poṭṭhapāda."
+      }
+    },
+    {
+      "paliMm": "အဿယုဇ / အဿယုဇမာသ (ပု)",
+      "paliRoman": "Assayuja / Assayujamāsa (M)",
+      "translateMm": "သီတင်းကျွတ်လ",
+      "translateEn": "Assayuja (September–October)",
+      "example": {
+        "paliMm": "ဇနာ အဿယုဇမာသေ ပဒီပေ ဇာလေန္တိ။",
+        "paliRoman": "Janā assayujamāse padīpe jālenti.",
+        "translateMm": "လူတွေ သီတင်းကျွတ်လမှာ ဆီမီးတွေ ထွန်းညှိပူဇော်ကြတယ်။",
+        "translateEn": "People light lamps in the month of Assayuja."
+      }
+    },
+    {
+      "paliMm": "ကတ္တိက / ကတ္တိကမာသ (ပု)",
+      "paliRoman": "Kattika / Kattikamāsa (M)",
+      "translateMm": "တန်ဆောင်မုန်းလ",
+      "translateEn": "Kattika (October–November)",
+      "example": {
+        "paliMm": "ဥပါသကာ ကတ္တိကမာသေ ကထိနစီဝရံ ဒေန္တိ။",
+        "paliRoman": "Upāsakā kattikamāse kathinacīvaraṃ denti.",
+        "translateMm": "ဥပါသကာတွေ တန်ဆောင်မုန်းလမှာ ကထိန်သင်္ကန်း လှူဒါန်းကြတယ်။",
+        "translateEn": "Lay devotees offer Kathina robes in the month of Kattika."
+      }
+    },
+    {
+      "paliMm": "မာဂသိရ / မာဂသိရမာသ (ပု)",
+      "paliRoman": "Māgasira / Māgasiramāsa (M)",
+      "translateMm": "နတ်တော်လ",
+      "translateEn": "Māgasira (November–December)",
+      "example": {
+        "paliMm": "မာဂသိရမာသေ သီတလော ဝါတော ဝါယတိ။",
+        "paliRoman": "Māgasiramāse sītalo vāto vāyati.",
+        "translateMm": "နတ်တော်လမှာ အေးမြတဲ့လေ တိုက်ခတ်တယ်။",
+        "translateEn": "A cool breeze blows in the month of Māgasira."
+      }
+    },
+    {
+      "paliMm": "ဖုဿ / ဖုဿမာသ (ပု)",
+      "paliRoman": "Phussa / Phussamāsa (M)",
+      "translateMm": "ပြာသိုလ",
+      "translateEn": "Phussa (December–January)",
+      "example": {
+        "paliMm": "ဖုဿမာသေ ပါတော ဓူမိကာ ပတတိ။",
+        "paliRoman": "Phussamāse pāto dhūmikā patati.",
+        "translateMm": "ပြာသိုလမှာ မနက်ခင်း မြူနှင်းတွေ ကျဆင်းတယ်။",
+        "translateEn": "Mist falls in the morning during the month of Phussa."
+      }
+    },
+    {
+      "paliMm": "မာဃ / မာဃမာသ (ပု)",
+      "paliRoman": "Māgha / Māghamāsa (M)",
+      "translateMm": "တပို့တွဲလ",
+      "translateEn": "Māgha (January–February)",
+      "example": {
+        "paliMm": "မာဃမာသေ ရတ္တိယော အတိဝိယ သီတာ ဟောန္တိ။",
+        "paliRoman": "Māghamāse rattiyo ativiya sītā honti.",
+        "translateMm": "တပို့တွဲလမှာ ညဘက်တွေ အလွန်အေးမြတယ်။",
+        "translateEn": "Nights are very cold in the month of Māgha."
+      }
+    },
+    {
+      "paliMm": "ဖဂ္ဂုဏ / ဖဂ္ဂုဏမာသ (ပု)",
+      "paliRoman": "Phagguṇa / Phagguṇamāsa (M)",
+      "translateMm": "တပေါင်းလ",
+      "translateEn": "Phagguṇa (February–March)",
+      "example": {
+        "paliMm": "ဖဂ္ဂုဏမာသေ ရုက္ခေသု ပုပ္ဖာနိ ဝိကသန္တိ။",
+        "paliRoman": "Phagguṇamāse rukkhesu pupphāni vikasanti.",
+        "translateMm": "တပေါင်းလမှာ သစ်ပင်တွေပေါ် ပန်းတွေ ပွင့်လန်းကြတယ်။",
+        "translateEn": "Flowers bloom on the trees in the month of Phagguṇa."
+      }
+    }
+  ]
+}

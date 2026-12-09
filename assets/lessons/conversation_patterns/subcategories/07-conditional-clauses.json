@@ -1,0 +1,38 @@
+{
+  "titleMm": "အကယ်၍ ... လျှင်",
+  "titleEn": "If... (Conditional)",
+  "descriptionMm": "ပုံစံ — သစေ + ပထမဝါကျ + ဒုတိယဝါကျ\nအဓိပ္ပာယ် — အကယ်၍ ... လျှင် ... ဖြစ်မယ်။",
+  "descriptionEn": "Pattern — Sace + condition clause + result clause\nMeaning — if something happens, then something follows.",
+  "vocabList": [
+    {
+      "paliMm": "သစေ တွံ ဂစ္ဆသိ၊ အဟမ္ပိ ဂမိဿာမိ။",
+      "paliRoman": "Sace tvaṃ gacchasi, ahampi gamissāmi.",
+      "translateMm": "အကယ်၍ မင်းသွားရင် ငါလည်း သွားမယ်။",
+      "translateEn": "If you go, I will also go."
+    },
+    {
+      "paliMm": "သစေ ဒေဝေါ ဝဿတိ၊ ခေတ္တာနိ သမ္ပဇ္ဇန္တိ။",
+      "paliRoman": "Sace devo vassati, khettāni sampajjanti.",
+      "translateMm": "အကယ်၍ မိုးရွာရင် လယ်ယာတွေ အောင်မြင်ဖြစ်ထွန်းတယ်။",
+      "translateEn": "If it rains, the fields prosper."
+    },
+    {
+      "paliMm": "သစေ တွံ ဝီရိယံ ကရောသိ၊ ဝိဇ္ဇံ လဘိဿသိ။",
+      "paliRoman": "Sace tvaṃ vīriyaṃ karosi, vijjaṃ labhissasi.",
+      "translateMm": "အကယ်၍ မင်း ကြိုးစားအားထုတ်ရင် ပညာကို ရရှိလိမ့်မယ်။",
+      "translateEn": "If you make an effort, you will gain knowledge."
+    },
+    {
+      "paliMm": "သစေ သော အာဂစ္ဆတိ၊ မယံ ဓမ္မံ သာကစ္ဆိဿာမ။",
+      "paliRoman": "Sace so āgacchati, mayaṃ dhammaṃ sākacchissāma.",
+      "translateMm": "အကယ်၍ သူလာရင် ငါတို့ တရားဆွေးနွေးကြမယ်။",
+      "translateEn": "If he comes, we will discuss the Dhamma."
+    },
+    {
+      "paliMm": "သစေ တွံ သီလံ ရက္ခသိ၊ သုခံ ဝိန္ဒိဿသိ။",
+      "paliRoman": "Sace tvaṃ sīlaṃ rakkhasi, sukhaṃ vindissasi.",
+      "translateMm": "အကယ်၍ မင်း သီလစောင့်ထိန်းရင် ချမ်းသာသုခကို ခံစားရလိမ့်မယ်။",
+      "translateEn": "If you keep the precepts, you will experience happiness."
+    }
+  ]
+}

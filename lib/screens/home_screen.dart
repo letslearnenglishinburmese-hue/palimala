@@ -1,10 +1,11 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_data.dart';
-import '../main.dart' show AppLanguage, appData;
+import '../main.dart' show AppLanguage, appData, appDataLoadFailed;
 import '../pali_transliteration.dart';
 import '../remote_app_config.dart';
 import '../services/learning_stats_service.dart';
@@ -70,6 +71,8 @@ class _HomeScreenState extends State<HomeScreen> {
     'pali_stories',
   };
   Set<String>? _selectedDailyCategoryIds;
+  bool _isRetryingLessonData = false;
+  String? _lessonRetryError;
 
   List<MainCategory> get _dailyLearningCategories => appData
       .where((category) => !_dailyLearningExcludedIds.contains(category.id))
@@ -126,14 +129,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return _allSearchableItems()
         .where(
-          (result) => [
-            result.item.paliMm,
-            result.item.paliRoman,
-            result.item.translateMm,
-            result.item.translateEn,
-          ].any(
-            (value) => normalizePaliSearch(value).contains(normalizedQuery),
-          ),
+          (result) =>
+              [
+                result.item.paliMm,
+                result.item.paliRoman,
+                result.item.translateMm,
+                result.item.translateEn,
+              ].any(
+                (value) => normalizePaliSearch(value).contains(normalizedQuery),
+              ),
         )
         .toList();
   }
@@ -207,6 +211,48 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHome(bool isMm) {
+    if (appData.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                appDataLoadFailed
+                    ? Icons.cloud_off_rounded
+                    : Icons.menu_book_outlined,
+                size: 48,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                _lessonRetryError ??
+                    (isMm
+                        ? 'သင်ခန်းစာဒေတာကို ဖွင့်၍မရပါ။ အင်တာနက်မလိုဘဲ ပြန်ဖွင့်ကြည့်နိုင်ပါသည်။'
+                        : 'Lesson data could not be opened. You can retry with the bundled offline data.'),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: _isRetryingLessonData ? null : _retryLessonData,
+                icon: _isRetryingLessonData
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.refresh_rounded),
+                label: Text(
+                  _isRetryingLessonData
+                      ? (isMm ? 'ပြန်ဖွင့်နေသည်' : 'Retrying')
+                      : (isMm ? 'ပြန်ကြိုးစားရန်' : 'Try again'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     final config = RemoteAppConfigRepository.current;
     final selectedIds =
         _selectedDailyCategoryIds ??
@@ -272,10 +318,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       tooltip: isMm ? 'စကားလုံး မျှဝေရန်' : 'Share card',
                       onPressed: () => showDialog<void>(
                         context: context,
-                        builder: (dialogContext) => WordShareDialog(
-                          word: dailyWord,
-                          isMyanmar: isMm,
-                        ),
+                        builder: (dialogContext) =>
+                            WordShareDialog(word: dailyWord, isMyanmar: isMm),
                       ),
                       color: Colors.white,
                       icon: const Icon(Icons.share_rounded),
@@ -333,13 +377,12 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 8),
         LayoutBuilder(
           builder: (context, constraints) {
-            final columns = config.home.columns;
             return GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: appData.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
+                crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
                 childAspectRatio: 1.25,
@@ -406,6 +449,30 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Future<void> _retryLessonData() async {
+    setState(() {
+      _isRetryingLessonData = true;
+      _lessonRetryError = null;
+    });
+    try {
+      await AppDataRepository.reloadBundled();
+      if (AppDataRepository.categories.isEmpty) {
+        throw StateError('No lesson datasets were loaded.');
+      }
+    } on Object {
+      if (mounted) {
+        final isMm = widget.currentLang == AppLanguage.myanmar;
+        setState(() {
+          _lessonRetryError = isMm
+              ? 'သင်ခန်းစာဒေတာကို ဖွင့်မရသေးပါ။ ထပ်မံကြိုးစားပါ။'
+              : 'Lesson data is still unavailable. Please try again.';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _isRetryingLessonData = false);
+    }
+  }
+
   Widget _buildStatisticsBanner(bool isMm) {
     return ValueListenableBuilder<int>(
       valueListenable: LearningStatsService.statsRevision,
@@ -413,7 +480,8 @@ class _HomeScreenState extends State<HomeScreen> {
         return FutureBuilder<LearningStats>(
           future: LearningStatsService.getStats(),
           builder: (context, snapshot) {
-            final stats = snapshot.data ??
+            final stats =
+                snapshot.data ??
                 const LearningStats(
                   streakDays: 0,
                   masteredWordsCount: 0,
@@ -421,8 +489,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   quizTotalCorrect: 0,
                 );
             final totalWords = _allWords().length;
-            final unlockedBadges =
-                stats.badges.where((b) => b.unlocked).length;
+            final unlockedBadges = stats.badges.where((b) => b.unlocked).length;
 
             return Card(
               elevation: 1,
@@ -450,9 +517,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         Container(
                           height: 36,
                           width: 1,
-                          color: Theme.of(context).dividerColor.withValues(
-                                alpha: 0.5,
-                              ),
+                          color: Theme.of(context).dividerColor
+                              .withValues(alpha: 0.5),
                         ),
                         _buildStatItem(
                           icon: Icons.menu_book_rounded,
@@ -463,9 +529,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         Container(
                           height: 36,
                           width: 1,
-                          color: Theme.of(context).dividerColor.withValues(
-                                alpha: 0.5,
-                              ),
+                          color: Theme.of(context).dividerColor
+                              .withValues(alpha: 0.5),
                         ),
                         _buildStatItem(
                           icon: Icons.track_changes_rounded,
@@ -492,8 +557,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 Text(
                                   isMm
-                                      ? 'နေ့စဉ်ပန်းတိုင်: ${stats.todayWordsCount} / ${stats.dailyGoal}'
-                                      : 'Daily Goal: ${stats.todayWordsCount} / ${stats.dailyGoal}',
+                                      ? 'နေ့စဉ်လေ့ကျင့်မှု: ${stats.todayWordsCount} / ${stats.dailyGoal}'
+                                      : 'Daily practice: ${stats.todayWordsCount} / ${stats.dailyGoal}',
                                   style: Theme.of(context).textTheme.labelMedium
                                       ?.copyWith(fontWeight: FontWeight.w600),
                                 ),
@@ -506,9 +571,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                           .textTheme
                                           .labelMedium
                                           ?.copyWith(
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.primary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
                                             fontWeight: FontWeight.bold,
                                           ),
                                     ),
@@ -577,8 +642,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (context) =>
-            FlashcardScreen(words: dueItems, isMyanmar: isMm),
+        builder: (context) => FlashcardScreen(words: dueItems, isMyanmar: isMm),
       ),
     );
   }
@@ -597,7 +661,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return AlertDialog(
               title: Text(
                 isMm
-                    ? 'နေ့စဉ်ပန်းတိုင်နှင့် ဂုဏ်ပြုတံဆိပ်များ'
+                    ? 'နေ့စဉ်လေ့ကျင့်မှု ပန်းတိုင်နှင့် ဂုဏ်ပြုတံဆိပ်များ'
                     : 'Daily Goal & Badges',
               ),
               content: SizedBox(
@@ -608,10 +672,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isMm ? 'နေ့စဉ် စကားလုံးပန်းတိုင်' : 'Daily Word Goal',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        isMm
+                            ? 'နေ့စဉ်လေ့ကျင့်မှု ပန်းတိုင်'
+                            : 'Daily Practice Goal',
+                        style: Theme.of(context).textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
                       Wrap(
@@ -619,9 +684,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           for (final goal in [5, 10, 15, 20])
                             ChoiceChip(
-                              label: Text(
-                                isMm ? '$goal လုံး' : '$goal words',
-                              ),
+                              label: Text(isMm ? '$goal ကြိမ်' : '$goal items'),
                               selected: selectedGoal == goal,
                               onSelected: (selected) async {
                                 if (!selected) return;
@@ -634,9 +697,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       const Divider(height: 24),
                       Text(
                         isMm ? 'ဂုဏ်ပြုတံဆိပ်များ' : 'Achievement Badges',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
                       for (final badge in stats.badges)
@@ -655,9 +717,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontWeight: FontWeight.w600,
                               color: badge.unlocked
                                   ? null
-                                  : Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
+                                  : Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
                             ),
                           ),
                           subtitle: Text(
@@ -706,10 +768,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(width: 4),
             Text(
               value,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
           ],
         ),
@@ -756,9 +815,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.flip_to_back_rounded, size: 18),
-                  label: Text(
-                    isMm ? 'Flashcard ကျက်မည်' : 'Study Flashcards',
-                  ),
+                  label: Text(isMm ? 'Flashcard ကျက်မည်' : 'Study Flashcards'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -1312,65 +1369,69 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
-      valueListenable: widget.selectedTab,
-      builder: (context, selectedIndex, _) {
-        final isMm = widget.currentLang == AppLanguage.myanmar;
-        final titles = [
-          isMm ? 'ပါဠိဝေါဟာရများ' : 'Pāḷi Vocabularies',
-          isMm ? 'စကားလုံးရှာရန်' : 'Search Word',
-          isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Chat',
-          isMm ? 'မှတ်ထားသည်များ' : 'Saved Words',
-          isMm ? 'ဆက်တင်များ' : 'Settings',
-        ];
+      valueListenable: appDataRevision,
+      builder: (revisionContext, revision, child) =>
+          ValueListenableBuilder<int>(
+            valueListenable: widget.selectedTab,
+            builder: (context, selectedIndex, _) {
+              final isMm = widget.currentLang == AppLanguage.myanmar;
+              final titles = [
+                isMm ? 'ပါဠိဝေါဟာရများ' : 'Pāḷi Vocabularies',
+                isMm ? 'စကားလုံးရှာရန်' : 'Search Word',
+                isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Chat',
+                isMm ? 'မှတ်ထားသည်များ' : 'Saved Words',
+                isMm ? 'ဆက်တင်များ' : 'Settings',
+              ];
 
-        return Scaffold(
-          drawer: _buildDrawer(context, isMm),
-          appBar: AppBar(
-            leading: Builder(
-              builder: (context) => IconButton(
-                icon: const Icon(Icons.menu_rounded),
-                tooltip: isMm ? 'မီနူး' : 'Menu',
-                onPressed: () => Scaffold.of(context).openDrawer(),
-              ),
-            ),
-            title: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  'assets/pali_bank_logo.png',
-                  width: 32,
-                  height: 32,
-                  fit: BoxFit.contain,
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    titles[selectedIndex],
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                    overflow: TextOverflow.ellipsis,
+              return Scaffold(
+                drawer: _buildDrawer(context, isMm),
+                appBar: AppBar(
+                  leading: Builder(
+                    builder: (context) => IconButton(
+                      icon: const Icon(Icons.menu_rounded),
+                      tooltip: isMm ? 'မီနူး' : 'Menu',
+                      onPressed: () => Scaffold.of(context).openDrawer(),
+                    ),
                   ),
+                  title: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/pali_bank_logo.png',
+                        width: 32,
+                        height: 32,
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          titles[selectedIndex],
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  centerTitle: true,
+                  actions: [
+                    LanguageModeSwitcher(
+                      currentLang: widget.currentLang,
+                      onLanguageToggle: widget.onLanguageToggle,
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            centerTitle: true,
-            actions: [
-              LanguageModeSwitcher(
-                currentLang: widget.currentLang,
-                onLanguageToggle: widget.onLanguageToggle,
-              ),
-            ],
+                body: selectedIndex == 0
+                    ? _buildHome(isMm)
+                    : selectedIndex == 1
+                    ? _buildSearch(isMm)
+                    : selectedIndex == 2
+                    ? PaliChatScreen(isMyanmar: isMm, embedded: true)
+                    : selectedIndex == 3
+                    ? _buildSavedWords(isMm)
+                    : _buildSettings(isMm),
+              );
+            },
           ),
-          body: selectedIndex == 0
-              ? _buildHome(isMm)
-              : selectedIndex == 1
-              ? _buildSearch(isMm)
-              : selectedIndex == 2
-              ? PaliChatScreen(isMyanmar: isMm, embedded: true)
-              : selectedIndex == 3
-              ? _buildSavedWords(isMm)
-              : _buildSettings(isMm),
-        );
-      },
     );
   }
 }

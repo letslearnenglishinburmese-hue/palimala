@@ -111,6 +111,165 @@ const List<PaliQuickPhrase> kPaliQuickPhrases = [
   ),
 ];
 
+class PaliSentenceStarter {
+  final String template;
+  final String meaningMm;
+  final String meaningEn;
+
+  const PaliSentenceStarter({
+    required this.template,
+    required this.meaningMm,
+    required this.meaningEn,
+  });
+}
+
+const List<PaliSentenceStarter> kPaliSentenceStarters = [
+  PaliSentenceStarter(
+    template: 'Ahaṃ ... icchāmi.',
+    meaningMm: 'ကျွန်ုပ်... လိုချင်ပါသည်',
+    meaningEn: 'I want ...',
+  ),
+  PaliSentenceStarter(
+    template: 'Kuto āgacchasi?',
+    meaningMm: 'အဘယ်အရပ်မှ လာသနည်း?',
+    meaningEn: 'Where do you come from?',
+  ),
+  PaliSentenceStarter(
+    template: 'Ajja kiṃ karosi?',
+    meaningMm: 'ယနေ့ ဘာလုပ်နေသနည်း?',
+    meaningEn: 'What are you doing today?',
+  ),
+  PaliSentenceStarter(
+    template: 'Kiṃ nāma tvaṃ?',
+    meaningMm: 'သင့်အမည် အဘယ်နည်း?',
+    meaningEn: 'What is your name?',
+  ),
+  PaliSentenceStarter(
+    template: 'Mama nāma ... hoti.',
+    meaningMm: 'ကျွန်ုပ်၏အမည်မှာ... ဖြစ်ပါသည်',
+    meaningEn: 'My name is ...',
+  ),
+  PaliSentenceStarter(
+    template: 'Kahaṃ vasasi?',
+    meaningMm: 'အဘယ်အရပ်တွင် နေသနည်း?',
+    meaningEn: 'Where do you live?',
+  ),
+  PaliSentenceStarter(
+    template: 'Ahaṃ ... vasāmi.',
+    meaningMm: 'ကျွန်ုပ်... တွင် နေပါသည်',
+    meaningEn: 'I live in ...',
+  ),
+  PaliSentenceStarter(
+    template: 'Pāḷibhāsaṃ sikkhāmi.',
+    meaningMm: 'ပါဠိဘာသာကို သင်ယူနေပါသည်',
+    meaningEn: 'I am learning Pāḷi.',
+  ),
+  PaliSentenceStarter(
+    template: 'Idha āgacchatha.',
+    meaningMm: 'ဤအရပ်သို့ ကြွလာပါ',
+    meaningEn: 'Please come here.',
+  ),
+  PaliSentenceStarter(
+    template: 'Kathaṃ hoti?',
+    meaningMm: 'အခြေအနေ ဘယ်လိုရှိပါသလဲ?',
+    meaningEn: 'How is it?',
+  ),
+  PaliSentenceStarter(
+    template: 'Tumhe kacci khamanīyaṃ?',
+    meaningMm: 'သင် နေကောင်းပါရဲ့လား?',
+    meaningEn: 'Are you well / bearable?',
+  ),
+  PaliSentenceStarter(
+    template: 'Sādhu, mitta!',
+    meaningMm: 'ကောင်းပါပြီ မိတ်ဆွေ!',
+    meaningEn: 'Very well, my friend!',
+  ),
+  PaliSentenceStarter(
+    template: 'Tvaṃ kattha gacchasi?',
+    meaningMm: 'သင် အဘယ်အရပ်သို့ သွားမည်နည်း?',
+    meaningEn: 'Where are you going?',
+  ),
+  PaliSentenceStarter(
+    template: 'Namo Buddhāya!',
+    meaningMm: 'မြတ်စွာဘုရားအား ရှိခိုးပါ၏!',
+    meaningEn: 'Homage to the Buddha!',
+  ),
+];
+
+class DailyPaliPrompt {
+  final String paliRoman;
+  final String paliMm;
+  final String meaningMm;
+  final String meaningEn;
+  final String starterPali;
+
+  const DailyPaliPrompt({
+    required this.paliRoman,
+    required this.paliMm,
+    required this.meaningMm,
+    required this.meaningEn,
+    required this.starterPali,
+  });
+}
+
+const List<DailyPaliPrompt> kDailyPaliPrompts = [
+  DailyPaliPrompt(
+    paliRoman: 'Tumhe ajja kiṃ karotha?',
+    paliMm: 'တုမှေ အဇ္ဇ ကိံ ကရောထ?',
+    meaningMm: 'အသင်တို့ ယနေ့ ဘာလုပ်ကြသနည်း?',
+    meaningEn: 'What are you doing today?',
+    starterPali: 'Ahaṃ ajja ... karomi.',
+  ),
+  DailyPaliPrompt(
+    paliRoman: 'Kacci nu kho te khamanīyaṃ, kacci yāpanīyaṃ?',
+    paliMm: 'ကစ္စိ နု ခေါ တေ ခမနီယံ၊ ကစ္စိ ယာပနီယံ?',
+    meaningMm: 'သင့်ကျန်းမာရေး ချမ်းသာစွာ မျှတပါရဲ့လား?',
+    meaningEn: 'Is your health comfortable and well?',
+    starterPali: 'Āma, me khamanīyaṃ, sukhaṃ hoti.',
+  ),
+  DailyPaliPrompt(
+    paliRoman: 'Ajja kataraṃ Pāḷivākyaṃ uggaṇhasi?',
+    paliMm: 'အဇ္ဇ ကတရံ ပါဠိဝါကျံ ဥဂ္ဂဏှသိ?',
+    meaningMm: 'ယနေ့ အဘယ်ပါဠိဝါကျကို လေ့လာသင်ယူသနည်း?',
+    meaningEn: 'Which Pāḷi sentence are you learning today?',
+    starterPali: 'Ahaṃ ajja ... sikkhāmi.',
+  ),
+  DailyPaliPrompt(
+    paliRoman: 'Tava gāmo vā nagaraṃ vā kīdisaṃ?',
+    paliMm: 'တဝ ဂါမော ဝါ နဂရံ ဝါ ကီဒိသံ?',
+    meaningMm: 'သင့်ရွာ သို့မဟုတ် မြို့သည် အဘယ်သို့ သဘောရှိသနည်း?',
+    meaningEn: 'What is your village or city like?',
+    starterPali: 'Mama nagaraṃ rammasundaraṃ hoti.',
+  ),
+  DailyPaliPrompt(
+    paliRoman: 'Kuto tvaṃ āgacchasi, kattha ca gacchasi?',
+    paliMm: 'ကုတော တွံ အာဂစ္ဆသိ၊ ကတ္ထ စ ဂစ္ဆသိ?',
+    meaningMm: 'အဘယ်မှ လာ၍ အဘယ်သို့ သွားမည်နည်း?',
+    meaningEn: 'Where do you come from and where are you going?',
+    starterPali: 'Ahaṃ ... ito āgacchāmi, ... gacchāmi.',
+  ),
+  DailyPaliPrompt(
+    paliRoman: 'Kasmā Pāḷibhāsaṃ sikkhituṃ icchasi?',
+    paliMm: 'ကသ္မာ ပါဠိဘာသံ သိက္ခိတုံ ဣစ္ဆသိ?',
+    meaningMm: 'အဘယ်ကြောင့် ပါဠိဘာသာကို သင်ယူလိုသနည်း?',
+    meaningEn: 'Why do you wish to learn the Pāḷi language?',
+    starterPali: 'Tipiṭakadhammaṃ jānituṃ Pāḷibhāsaṃ sikkhāmi.',
+  ),
+  DailyPaliPrompt(
+    paliRoman: 'Ajja kiṃ kusalaṃ kammānaṃ akaresi?',
+    paliMm: 'အဇ္ဇ ကိံ ကုသလံ ကမ္မာနံ အကရေသိ?',
+    meaningMm: 'ယနေ့ အဘယ်ကုသိုလ်ကောင်းမှု ပြုခဲ့သနည်း?',
+    meaningEn: 'What wholesome deed have you done today?',
+    starterPali: 'Ahaṃ dānaṃ adāsiṃ / dhammaṃ asuṇiṃ.',
+  ),
+];
+
+DailyPaliPrompt getTodayPaliPrompt() {
+  final now = DateTime.now();
+  final dayIndex = (now.year * 365 + now.month * 31 + now.day) % kDailyPaliPrompts.length;
+  return kDailyPaliPrompts[dayIndex];
+}
+
 class ChatMessage {
   final String id;
   final String roomId;
@@ -122,6 +281,8 @@ class ChatMessage {
   final String? replyToSender;
   final String? replyToText;
   final bool isCorrection;
+  final String? audioBase64;
+  final int? audioDurationSec;
 
   const ChatMessage({
     required this.id,
@@ -134,6 +295,8 @@ class ChatMessage {
     this.replyToSender,
     this.replyToText,
     this.isCorrection = false,
+    this.audioBase64,
+    this.audioDurationSec,
   });
 
   factory ChatMessage.fromFirestore(
@@ -154,6 +317,8 @@ class ChatMessage {
       replyToSender: data['replyToSender'] as String?,
       replyToText: data['replyToText'] as String?,
       isCorrection: (data['isCorrection'] as bool?) ?? false,
+      audioBase64: data['audioBase64'] as String?,
+      audioDurationSec: (data['audioDurationSec'] as num?)?.toInt(),
     );
   }
 }
@@ -161,15 +326,31 @@ class ChatMessage {
 class PaliChatService {
   static const _displayNameKey = 'pali_chat_display_name';
   static const _blockedUidsKey = 'pali_chat_blocked_uids';
+  static const _allowedRoomIds = {'general', 'grammar', 'dhamma'};
+  static Future<bool>? _firebaseInitialization;
 
   static bool get isFirebaseReady => Firebase.apps.isNotEmpty;
 
   static Future<bool> ensureFirebaseInitialized() async {
     if (Firebase.apps.isNotEmpty) return true;
-    await Firebase.initializeApp(
+    final pending = _firebaseInitialization;
+    if (pending != null) return pending;
+    final initialization = Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
-    );
-    return Firebase.apps.isNotEmpty;
+    ).then((_) => Firebase.apps.isNotEmpty).catchError((Object error) {
+      // Another entry point may have initialized Firebase at the same time.
+      if (Firebase.apps.isNotEmpty) return true;
+      throw error;
+    });
+    _firebaseInitialization = initialization;
+    try {
+      return await initialization;
+    } finally {
+      if (identical(_firebaseInitialization, initialization) &&
+          Firebase.apps.isEmpty) {
+        _firebaseInitialization = null;
+      }
+    }
   }
 
   static String? get currentUid {
@@ -185,7 +366,7 @@ class PaliChatService {
 
   static Future<void> setSavedDisplayName(String name) async {
     final trimmed = name.trim();
-    if (trimmed.isEmpty) return;
+    if (trimmed.isEmpty || trimmed.length > 80) return;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_displayNameKey, trimmed);
     if (isFirebaseReady) {
@@ -220,6 +401,9 @@ class PaliChatService {
   }
 
   static Stream<List<ChatMessage>> watchMessages(String roomId) {
+    if (!_allowedRoomIds.contains(roomId)) {
+      return Stream.error(ArgumentError.value(roomId, 'roomId'));
+    }
     if (!isFirebaseReady) {
       return Stream.value(const <ChatMessage>[]);
     }
@@ -243,9 +427,30 @@ class PaliChatService {
     String? senderNameOverride,
     ChatMessage? replyTo,
     bool isCorrection = false,
+    String? audioBase64,
+    int? audioDurationSec,
   }) async {
-    final trimmed = text.trim();
+    var trimmed = text.trim();
+    if (trimmed.isEmpty && audioBase64 != null) {
+      trimmed = audioDurationSec != null
+          ? '🎤 [ပါဠိ အသံဖိုင် ($audioDurationSec s)]'
+          : '🎤 [ပါဠိ အသံဖိုင်]';
+    }
     if (trimmed.isEmpty) return;
+    if (trimmed.length > 1000) {
+      throw ArgumentError.value(
+        text,
+        'text',
+        'Maximum message length is 1,000 characters.',
+      );
+    }
+    if (!_allowedRoomIds.contains(roomId)) {
+      throw ArgumentError.value(roomId, 'roomId');
+    }
+    final displayName = senderNameOverride?.trim();
+    if (displayName != null && displayName.length > 80) {
+      throw ArgumentError.value(senderNameOverride, 'senderNameOverride');
+    }
     final user = await ensureSignedIn(preferredName: senderNameOverride);
     if (user == null) {
       throw StateError('Unable to authenticate user.');
@@ -256,20 +461,37 @@ class PaliChatService {
             ? senderNameOverride!.trim()
             : (savedName ?? user.displayName ?? 'Pāḷi Learner');
 
-    await FirebaseFirestore.instance
+    final firestore = FirebaseFirestore.instance;
+    final rateLimitRef = firestore.collection('chat_rate_limits').doc(user.uid);
+    final messageRef = firestore
         .collection('chat_rooms')
         .doc(roomId)
         .collection('messages')
-        .add({
-          'senderId': user.uid,
-          'senderName': senderName,
-          'text': trimmed,
-          'createdAt': FieldValue.serverTimestamp(),
-          if (replyTo != null) 'replyToId': replyTo.id,
-          if (replyTo != null) 'replyToSender': replyTo.senderName,
-          if (replyTo != null) 'replyToText': replyTo.text,
-          'isCorrection': isCorrection,
-        });
+        .doc();
+    await firestore.runTransaction((transaction) async {
+      final rateLimit = await transaction.get(rateLimitRef);
+      final lastMessageAt = rateLimit.data()?['lastMessageAt'];
+      if (lastMessageAt is Timestamp &&
+          DateTime.now().difference(lastMessageAt.toDate()) <
+              const Duration(seconds: 2)) {
+        throw const ChatRateLimitException();
+      }
+      transaction.set(rateLimitRef, {
+        'lastMessageAt': FieldValue.serverTimestamp(),
+      });
+      transaction.set(messageRef, {
+        'senderId': user.uid,
+        'senderName': senderName,
+        'text': trimmed,
+        'createdAt': FieldValue.serverTimestamp(),
+        if (replyTo != null) 'replyToId': replyTo.id,
+        if (replyTo != null) 'replyToSender': replyTo.senderName,
+        if (replyTo != null) 'replyToText': replyTo.text,
+        'isCorrection': isCorrection,
+        'audioBase64': ?audioBase64,
+        'audioDurationSec': ?audioDurationSec,
+      });
+    });
   }
 
   static Future<void> deleteMessage({
@@ -277,6 +499,9 @@ class PaliChatService {
     required String messageId,
   }) async {
     if (!isFirebaseReady) return;
+    if (!_allowedRoomIds.contains(roomId)) {
+      throw ArgumentError.value(roomId, 'roomId');
+    }
     await FirebaseFirestore.instance
         .collection('chat_rooms')
         .doc(roomId)
@@ -311,6 +536,12 @@ class PaliChatService {
     required String reason,
   }) async {
     if (!isFirebaseReady) return;
+    if (!_allowedRoomIds.contains(roomId)) {
+      throw ArgumentError.value(roomId, 'roomId');
+    }
+    if (reason.trim().isEmpty || reason.trim().length > 120) {
+      throw ArgumentError.value(reason, 'reason');
+    }
     final user = await ensureSignedIn();
     await FirebaseFirestore.instance.collection('chat_reports').add({
       'roomId': roomId,
@@ -322,4 +553,8 @@ class PaliChatService {
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
+}
+
+class ChatRateLimitException implements Exception {
+  const ChatRateLimitException();
 }

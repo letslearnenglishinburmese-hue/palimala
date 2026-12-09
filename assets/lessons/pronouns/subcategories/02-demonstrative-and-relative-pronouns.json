@@ -1,0 +1,102 @@
+{
+  "titleMm": "ညွှန်ပြနှင့် ဆက်စပ်သဗ္ဗနာမ်များ",
+  "titleEn": "Demonstrative and Relative Pronouns",
+  "vocabList": [
+    {
+      "paliMm": "အယံ",
+      "paliRoman": "Ayaṃ",
+      "translateMm": "ဤသူ၊ ဤအရာ (ပု/ထီ)",
+      "translateEn": "This (masculine/feminine)",
+      "example": {
+        "paliMm": "အယံ ပုရိသော ပဏ္ဍိတော ဟောတိ။",
+        "paliRoman": "Ayaṃ puriso paṇḍito hoti.",
+        "translateMm": "ဒီယောက်ျားက ပညာရှိဖြစ်တယ်။",
+        "translateEn": "This man is wise."
+      }
+    },
+    {
+      "paliMm": "ဣဒံ",
+      "paliRoman": "Idaṃ",
+      "translateMm": "ဤအရာ (နပုလ္လိင်)",
+      "translateEn": "This (neuter)",
+      "example": {
+        "paliMm": "ဣဒံ ဥဒကံ သီတလံ ဟောတိ။",
+        "paliRoman": "Idaṃ udakaṃ sītalaṃ hoti.",
+        "translateMm": "ဒီရေက အေးမြတယ်။",
+        "translateEn": "This water is cool."
+      }
+    },
+    {
+      "paliMm": "ဧသော",
+      "paliRoman": "Eso",
+      "translateMm": "ဤသူ (အနီး — ပုလ္လိင်)",
+      "translateEn": "This one (masculine)",
+      "example": {
+        "paliMm": "ဧသော မယှံ မိတ္တော ဟောတိ။",
+        "paliRoman": "Eso mayhaṃ mitto hoti.",
+        "translateMm": "ဒီသူက ငါ့ရဲ့ မိတ်ဆွေဖြစ်တယ်။",
+        "translateEn": "This is my friend."
+      }
+    },
+    {
+      "paliMm": "ဧသာ",
+      "paliRoman": "Esā",
+      "translateMm": "ဤသူမ (အနီး — ဣတ္ထိလိင်)",
+      "translateEn": "This one (feminine)",
+      "example": {
+        "paliMm": "ဧသာ မယှံ ဘဂိနီ ဟောတိ။",
+        "paliRoman": "Esā mayhaṃ bhaginī hoti.",
+        "translateMm": "ဒီသူမက ငါ့ရဲ့ ညီမ (အစ်မ) ဖြစ်တယ်။",
+        "translateEn": "This is my sister."
+      }
+    },
+    {
+      "paliMm": "အသု / အမု",
+      "paliRoman": "Asu / Amu",
+      "translateMm": "ဟိုသူ၊ ဟိုအရာ (အဝေး)",
+      "translateEn": "That one (yonder)",
+      "example": {
+        "paliMm": "အသု ရုက္ခော ဥစ္စော ဟောတိ။",
+        "paliRoman": "Asu rukkho ucco hoti.",
+        "translateMm": "ဟိုသစ်ပင်က မြင့်မားတယ်။",
+        "translateEn": "That tree over there is tall."
+      }
+    },
+    {
+      "paliMm": "ယော",
+      "paliRoman": "Yo",
+      "translateMm": "အကြင်သူ (ပုလ္လိင်)",
+      "translateEn": "Who, Whoever (masculine relative)",
+      "example": {
+        "paliMm": "ယော ဓမ္မံ ပဿတိ၊ သော မံ ပဿတိ။",
+        "paliRoman": "Yo dhammaṃ passati, so maṃ passati.",
+        "translateMm": "အကြင်သူသည် တရားကို မြင်၏၊ ထိုသူသည် ငါဘုရားကို မြင်၏။",
+        "translateEn": "Whoever sees the Dhamma sees me."
+      }
+    },
+    {
+      "paliMm": "ယာ",
+      "paliRoman": "Yā",
+      "translateMm": "အကြင်သူမ (ဣတ္ထိလိင်)",
+      "translateEn": "Who, Whoever (feminine relative)",
+      "example": {
+        "paliMm": "ယာ သီလံ ရက္ခတိ၊ သာ သုခံ လဘတိ။",
+        "paliRoman": "Yā sīlaṃ rakkhati, sā sukhaṃ labhati.",
+        "translateMm": "အကြင်အမျိုးသမီးသည် သီလကို စောင့်ထိန်း၏၊ ထိုသူမသည် ချမ်းသာကို ရ၏။",
+        "translateEn": "She who keeps the precepts attains happiness."
+      }
+    },
+    {
+      "paliMm": "ယံ",
+      "paliRoman": "Yaṃ",
+      "translateMm": "အကြင်အရာ (နပုလ္လိင်)",
+      "translateEn": "Which, Whatever (neuter relative)",
+      "example": {
+        "paliMm": "ယံ ကမ္မံ ကုသလံ၊ တံ ကာတဗ္ဗံ။",
+        "paliRoman": "Yaṃ kammaṃ kusalaṃ, taṃ kātabbaṃ.",
+        "translateMm": "အကြင်အမှုသည် ကုသိုလ်ဖြစ်၏၊ ထိုအမှုကို ပြုလုပ်သင့်၏။",
+        "translateEn": "Whatever deed is wholesome, that should be done."
+      }
+    }
+  ]
+}

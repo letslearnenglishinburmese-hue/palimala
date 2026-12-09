@@ -40,6 +40,424 @@
           "translateEn": "The wise man can preach the Dhamma."
         }
       ]
+    },
+    {
+      "titleMm": "...ချင်တယ်",
+      "titleEn": "...want to do something",
+      "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + တုံ + ဣစ္ဆတိ\nအဓိပ္ပာယ် — (လုပ်)ချင်တယ်၊ (လုပ်)လိုတယ်။",
+      "descriptionEn": "Pattern — Subject + verb stem + tuṃ + icchati\nMeaning — want to / wish to do something.",
+      "vocabList": [
+        {
+          "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခိတုံ ဣစ္ဆာမိ။",
+          "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhituṃ icchāmi.",
+          "translateMm": "ငါ ပါဠိဘာသာကို သင်ယူချင်တယ်။",
+          "translateEn": "I want to learn the Pāḷi language."
+        },
+        {
+          "paliMm": "တွံ ဝိဟာရံ ဂန္တုံ ဣစ္ဆသိ။",
+          "paliRoman": "Tvaṃ vihāraṃ gantuṃ icchasi.",
+          "translateMm": "မင်း ကျောင်းတိုက်ကို သွားချင်တယ်။",
+          "translateEn": "You want to go to the monastery."
+        },
+        {
+          "paliMm": "သော ဓမ္မံ သောတုံ ဣစ္ဆတိ။",
+          "paliRoman": "So dhammaṃ sotuṃ icchati.",
+          "translateMm": "သူ တရားတော်ကို နာကြားချင်တယ်။",
+          "translateEn": "He wants to listen to the Dhamma."
+        },
+        {
+          "paliMm": "သာ သီတလံ ဥဒကံ ပါတုံ ဣစ္ဆတိ။",
+          "paliRoman": "Sā sītalaṃ udakaṃ pātuṃ icchati.",
+          "translateMm": "သူမ ရေအေး သောက်ချင်တယ်။",
+          "translateEn": "She wants to drink cold water."
+        },
+        {
+          "paliMm": "မယံ သန္တိံ လဘိတုံ ဣစ္ဆာမ။",
+          "paliRoman": "Mayaṃ santiṃ labhituṃ icchāma.",
+          "translateMm": "ငါတို့ ငြိမ်းချမ်းမှုကို ရရှိချင်ကြတယ်။",
+          "translateEn": "We want to attain peace."
+        }
+      ]
+    },
+    {
+      "titleMm": "...သင့်တယ်၊ ...ရမယ်",
+      "titleEn": "...should / ought to do something",
+      "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာ + ဧယျ (သို့) ကတ္တား (တတိယာ) + ကြိယာ + တဗ္ဗ\nအဓိပ္ပာယ် — (လုပ်)သင့်တယ်၊ (လုပ်)ရမယ်။",
+      "descriptionEn": "Pattern — Subject + verb + eyya (optative) or Agent (Inst.) + verb + tabba\nMeaning — should / ought to / must do something.",
+      "vocabList": [
+        {
+          "paliMm": "တွံ နိစ္စံ သစ္စံ ဝဒေယျာသိ။",
+          "paliRoman": "Tvaṃ niccaṃ saccaṃ vadeyyāsi.",
+          "translateMm": "မင်း အမြဲတမ်း သစ္စာစကားကို ပြောသင့်တယ်။",
+          "translateEn": "You should always speak the truth."
+        },
+        {
+          "paliMm": "သိဿော ဂရုံ ဝန္ဒေယျ။",
+          "paliRoman": "Sisso garuṃ vandeyya.",
+          "translateMm": "ကျောင်းသားက ဆရာကို ရိုသေရှိခိုးသင့်တယ်။",
+          "translateEn": "A student should pay respect to the teacher."
+        },
+        {
+          "paliMm": "မယံ ကုသလံ ကမ္မံ ကရေယျာမ။",
+          "paliRoman": "Mayaṃ kusalaṃ kammaṃ kareyyāma.",
+          "translateMm": "ငါတို့ ကုသိုလ်ကောင်းမှုကို ပြုလုပ်သင့်ကြတယ်။",
+          "translateEn": "We should perform wholesome deeds."
+        },
+        {
+          "paliMm": "တယာ ဣဒံ ပေါတ္ထကံ ပဌိတဗ္ဗံ။",
+          "paliRoman": "Tayā idaṃ potthakaṃ paṭhitabbaṃ.",
+          "translateMm": "မင်း ဒီစာအုပ်ကို ဖတ်သင့်တယ် (ဖတ်ရမယ်)။",
+          "translateEn": "You should read this book."
+        },
+        {
+          "paliMm": "အမှေဟိ သီလံ ရက္ခိတဗ္ဗံ။",
+          "paliRoman": "Amhehi sīlaṃ rakkhitabbaṃ.",
+          "translateMm": "ငါတို့ သီလကို စောင့်ထိန်းရမယ်။",
+          "translateEn": "We must guard the moral precepts."
+        }
+      ]
+    },
+    {
+      "titleMm": "မ...ပါနဲ့ (တားမြစ်ပုံစံ)",
+      "titleEn": "Do not... (Prohibition)",
+      "descriptionMm": "ပုံစံ — မာ + ကြိယာ (အဇ္ဇတနီ/ပဉ္စမီ)\nအဓိပ္ပာယ် — မ(လုပ်)ပါနဲ့။",
+      "descriptionEn": "Pattern — Mā + verb (aorist or imperative)\nMeaning — do not do something.",
+      "vocabList": [
+        {
+          "paliMm": "တွံ ပါပံ ကမ္မံ မာ ကရောဟိ။",
+          "paliRoman": "Tvaṃ pāpaṃ kammaṃ mā karohi.",
+          "translateMm": "မင်း မကောင်းမှုကို မပြုလုပ်ပါနဲ့။",
+          "translateEn": "Do not do evil deeds."
+        },
+        {
+          "paliMm": "တွံ မုသာ မာ ဝဒေဟိ။",
+          "paliRoman": "Tvaṃ musā mā vadehi.",
+          "translateMm": "မင်း မုသားစကား မပြောပါနဲ့။",
+          "translateEn": "Do not tell lies."
+        },
+        {
+          "paliMm": "တုမှေ မာ စိန္တယိတ္ထ။",
+          "paliRoman": "Tumhe mā cintayittha.",
+          "translateMm": "သင်တို့ မစိုးရိမ်ကြပါနဲ့။",
+          "translateEn": "Do not worry."
+        },
+        {
+          "paliMm": "တွံ ဘဏ္ဍံ မာ ထေနေဟိ။",
+          "paliRoman": "Tvaṃ bhaṇḍaṃ mā thenehi.",
+          "translateMm": "မင်း ပစ္စည်းကို မခိုးပါနဲ့။",
+          "translateEn": "Do not steal the goods."
+        },
+        {
+          "paliMm": "တုမှေ ပမာဒံ မာ အာပဇ္ဇထ။",
+          "paliRoman": "Tumhe pamādaṃ mā āpajjatha.",
+          "translateMm": "သင်တို့ မေ့လျော့ခြင်းသို့ မရောက်ကြပါနဲ့။",
+          "translateEn": "Do not fall into negligence."
+        }
+      ]
+    },
+    {
+      "titleMm": "...ရှိတယ်၊ မရှိဘူး",
+      "titleEn": "There is / There is not (Have / Do not have)",
+      "descriptionMm": "ပုံစံ — နာမ်ပုဒ် + အတ္ထိ / နတ္ထိ (သို့) ပိုင်ရှင် (ဆဋ္ဌီ) + နာမ်ပုဒ် + အတ္ထိ / နတ္ထိ\nအဓိပ္ပာယ် — ...ရှိတယ်၊ ...မရှိဘူး။",
+      "descriptionEn": "Pattern — Noun + atthi / natthi (or Possessor in Genitive + Noun + atthi / natthi)\nMeaning — there is / there is not; someone has / does not have.",
+      "vocabList": [
+        {
+          "paliMm": "မယှံ ဧကံ ပေါတ္ထကံ အတ္ထိ။",
+          "paliRoman": "Mayhaṃ ekaṃ potthakaṃ atthi.",
+          "translateMm": "ငါ့မှာ စာအုပ်တစ်အုပ် ရှိတယ်။",
+          "translateEn": "I have one book."
+        },
+        {
+          "paliMm": "တုယှံ ဓနံ အတ္ထိ နု ခေါ။",
+          "paliRoman": "Tuyhaṃ dhanaṃ atthi nu kho?",
+          "translateMm": "မင်းမှာ ငွေကြေး ရှိသလား။",
+          "translateEn": "Do you have money?"
+        },
+        {
+          "paliMm": "ဣမသ္မိံ ဂါမေ ဧကော ဝိဟာရော အတ္ထိ။",
+          "paliRoman": "Imasmiṃ gāme eko vihāro atthi.",
+          "translateMm": "ဒီရွာမှာ ကျောင်းတိုက်တစ်တိုက် ရှိတယ်။",
+          "translateEn": "There is a monastery in this village."
+        },
+        {
+          "paliMm": "မယှံ ဣဒါနိ ဩကာသော နတ္ထိ။",
+          "paliRoman": "Mayhaṃ idāni okāso natthi.",
+          "translateMm": "ငါ့မှာ အခု အချိန် (အခွင့်အလမ်း) မရှိဘူး။",
+          "translateEn": "I do not have time right now."
+        },
+        {
+          "paliMm": "တဿ စိတ္တေ ဘယံ နတ္ထိ။",
+          "paliRoman": "Tassa citte bhayaṃ natthi.",
+          "translateMm": "သူ့စိတ်ထဲမှာ ကြောက်ရွံ့မှု မရှိဘူး။",
+          "translateEn": "There is no fear in his mind."
+        }
+      ]
+    },
+    {
+      "titleMm": "...ပြီးနောက်",
+      "titleEn": "After doing... / Having done...",
+      "descriptionMm": "ပုံစံ — ကတ္တား + ပထမကြိယာ + တွာ + ဒုတိယကြိယာ\nအဓိပ္ပာယ် — ...ပြီးနောက် (နောက်အလုပ်တစ်ခု) လုပ်တယ်။",
+      "descriptionEn": "Pattern — Subject + first verb + tvā (absolutive) + main verb\nMeaning — after doing something, (subject) does another action.",
+      "vocabList": [
+        {
+          "paliMm": "သော ဘတ္တံ ဘုဉ္ဇိတွာ ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
+          "paliRoman": "So bhattaṃ bhuñjitvā vijjālayaṃ gacchati.",
+          "translateMm": "သူ ထမင်းစားပြီးနောက် ကျောင်းကို သွားတယ်။",
+          "translateEn": "After eating rice, he goes to school."
+        },
+        {
+          "paliMm": "သာ ဝိဟာရံ ဂန္တွာ ဗုဒ္ဓံ ဝန္ဒတိ။",
+          "paliRoman": "Sā vihāraṃ gantvā buddhaṃ vandati.",
+          "translateMm": "သူမ ကျောင်းတိုက်ကို သွားပြီးနောက် မြတ်စွာဘုရားကို ရှိခိုးတယ်။",
+          "translateEn": "Having gone to the monastery, she pays homage to the Buddha."
+        },
+        {
+          "paliMm": "အဟံ ဓမ္မံ သုတွာ ပသန္နော ဟောမိ။",
+          "paliRoman": "Ahaṃ dhammaṃ sutvā pasanno homi.",
+          "translateMm": "ငါ တရားတော်ကို နာကြားပြီးနောက် စိတ်ကြည်လင်လာတယ်။",
+          "translateEn": "After listening to the Dhamma, I become serene."
+        },
+        {
+          "paliMm": "သိဿော ပေါတ္ထကံ ပဌိတွာ လိခတိ။",
+          "paliRoman": "Sisso potthakaṃ paṭhitvā likhati.",
+          "translateMm": "ကျောင်းသားက စာအုပ်ဖတ်ပြီးနောက် စာရေးတယ်။",
+          "translateEn": "After reading the book, the student writes."
+        },
+        {
+          "paliMm": "ကဿကော ခေတ္တေ ကမ္မံ ကတွာ ဂေဟံ အာဂစ္ဆတိ။",
+          "paliRoman": "Kassako khette kammaṃ katvā gehaṃ āgacchati.",
+          "translateMm": "လယ်သမားက လယ်ကွင်းမှာ အလုပ်လုပ်ပြီးနောက် အိမ်ကို ပြန်လာတယ်။",
+          "translateEn": "Having worked in the field, the farmer returns home."
+        }
+      ]
+    },
+    {
+      "titleMm": "အကယ်၍ ... လျှင်",
+      "titleEn": "If... (Conditional)",
+      "descriptionMm": "ပုံစံ — သစေ + ပထမဝါကျ + ဒုတိယဝါကျ\nအဓိပ္ပာယ် — အကယ်၍ ... လျှင် ... ဖြစ်မယ်။",
+      "descriptionEn": "Pattern — Sace + condition clause + result clause\nMeaning — if something happens, then something follows.",
+      "vocabList": [
+        {
+          "paliMm": "သစေ တွံ ဂစ္ဆသိ၊ အဟမ္ပိ ဂမိဿာမိ။",
+          "paliRoman": "Sace tvaṃ gacchasi, ahampi gamissāmi.",
+          "translateMm": "အကယ်၍ မင်းသွားရင် ငါလည်း သွားမယ်။",
+          "translateEn": "If you go, I will also go."
+        },
+        {
+          "paliMm": "သစေ ဒေဝေါ ဝဿတိ၊ ခေတ္တာနိ သမ္ပဇ္ဇန္တိ။",
+          "paliRoman": "Sace devo vassati, khettāni sampajjanti.",
+          "translateMm": "အကယ်၍ မိုးရွာရင် လယ်ယာတွေ အောင်မြင်ဖြစ်ထွန်းတယ်။",
+          "translateEn": "If it rains, the fields prosper."
+        },
+        {
+          "paliMm": "သစေ တွံ ဝီရိယံ ကရောသိ၊ ဝိဇ္ဇံ လဘိဿသိ။",
+          "paliRoman": "Sace tvaṃ vīriyaṃ karosi, vijjaṃ labhissasi.",
+          "translateMm": "အကယ်၍ မင်း ကြိုးစားအားထုတ်ရင် ပညာကို ရရှိလိမ့်မယ်။",
+          "translateEn": "If you make an effort, you will gain knowledge."
+        },
+        {
+          "paliMm": "သစေ သော အာဂစ္ဆတိ၊ မယံ ဓမ္မံ သာကစ္ဆိဿာမ။",
+          "paliRoman": "Sace so āgacchati, mayaṃ dhammaṃ sākacchissāma.",
+          "translateMm": "အကယ်၍ သူလာရင် ငါတို့ တရားဆွေးနွေးကြမယ်။",
+          "translateEn": "If he comes, we will discuss the Dhamma."
+        },
+        {
+          "paliMm": "သစေ တွံ သီလံ ရက္ခသိ၊ သုခံ ဝိန္ဒိဿသိ။",
+          "paliRoman": "Sace tvaṃ sīlaṃ rakkhasi, sukhaṃ vindissasi.",
+          "translateMm": "အကယ်၍ မင်း သီလစောင့်ထိန်းရင် ချမ်းသာသုခကို ခံစားရလိမ့်မယ်။",
+          "translateEn": "If you keep the precepts, you will experience happiness."
+        }
+      ]
+    },
+    {
+      "titleMm": "...သောကြောင့် (အကြောင်းနှင့်အကျိုး)",
+      "titleEn": "Because... therefore... (Cause and Effect)",
+      "descriptionMm": "ပုံစံ — ယသ္မာ + အကြောင်းဝါကျ + တသ္မာ + အကျိုးဝါကျ\nအဓိပ္ပာယ် — ...သောကြောင့် ... ဖြစ်တယ်။",
+      "descriptionEn": "Pattern — Yasmā + cause clause + tasmā + result clause\nMeaning — because..., therefore....",
+      "vocabList": [
+        {
+          "paliMm": "ယသ္မာ သော ဂိလာနော ဟောတိ၊ တသ္မာ ဝိဇ္ဇာလယံ န ဂစ္ဆတိ။",
+          "paliRoman": "Yasmā so gilāno hoti, tasmā vijjālayaṃ na gacchati.",
+          "translateMm": "သူ နေမကောင်းဖြစ်နေသောကြောင့် ကျောင်းကို မသွားဘူး။",
+          "translateEn": "Because he is ill, therefore he does not go to school."
+        },
+        {
+          "paliMm": "ယသ္မာ သော သစ္စံ ဝဒတိ၊ တသ္မာ ဇနာ တံ ပသံသန္တိ။",
+          "paliRoman": "Yasmā so saccaṃ vadati, tasmā janā taṃ pasaṃsanti.",
+          "translateMm": "သူ သစ္စာစကား ပြောဆိုသောကြောင့် လူတွေက သူ့ကို ချီးမွမ်းကြတယ်။",
+          "translateEn": "Because he speaks the truth, therefore people praise him."
+        },
+        {
+          "paliMm": "ယသ္မာ မဟာဝုဋ္ဌိ ပတတိ၊ တသ္မာ မယံ ဂေဟေ တိဋ္ဌာမ။",
+          "paliRoman": "Yasmā mahāvuṭṭhi patati, tasmā mayaṃ gehe tiṭṭhāma.",
+          "translateMm": "မိုးသည်းထန်စွာ ရွာနေသောကြောင့် ငါတို့ အိမ်မှာပဲ နေကြတယ်။",
+          "translateEn": "Because heavy rain is falling, therefore we stay at home."
+        },
+        {
+          "paliMm": "ယသ္မာ သာ သဒ္ဓါယ ဒါနံ ဒေတိ၊ တသ္မာ ပီတိံ လဘတိ။",
+          "paliRoman": "Yasmā sā saddhāya dānaṃ deti, tasmā pītiṃ labhati.",
+          "translateMm": "သူမ သဒ္ဓါတရားနဲ့ အလှူပေးသောကြောင့် ပီတိဖြစ်ရတယ်။",
+          "translateEn": "Because she gives with faith, therefore she experiences joy."
+        },
+        {
+          "paliMm": "ယသ္မာ တွံ ဝီရိယဝါ အသိ၊ တသ္မာ သမ္ပတ္တိံ လဘိဿသိ။",
+          "paliRoman": "Yasmā tvaṃ vīriyavā asi, tasmā sampattiṃ labhissasi.",
+          "translateMm": "မင်း ဝီရိယရှိသောကြောင့် အောင်မြင်မှုကို ရရှိလိမ့်မယ်။",
+          "translateEn": "Because you are diligent, therefore you will achieve success."
+        }
+      ]
+    },
+    {
+      "titleMm": "ဘာ / ဘယ်မှာ / ဘယ်အချိန် (မေးခွန်းများ)",
+      "titleEn": "What / Where / When (Asking Questions)",
+      "descriptionMm": "ပုံစံ — ကိံ (ဘာ) / ကုဟိံ (ဘယ်မှာ) / ကဒါ (ဘယ်အချိန်) / ကော (ဘယ်သူ) + ဝါကျ\nအဓိပ္ပာယ် — မေးခွန်းစကားလုံးများဖြင့် မေးမြန်းပုံစံ။",
+      "descriptionEn": "Pattern — Kiṃ (what) / Kuhiṃ (where) / Kadā (when) / Ko (who) + clause\nMeaning — asking everyday questions in Pāḷi.",
+      "vocabList": [
+        {
+          "paliMm": "တွံ ကိံ ကရောသိ။",
+          "paliRoman": "Tvaṃ kiṃ karosi?",
+          "translateMm": "မင်း ဘာလုပ်နေသလဲ။",
+          "translateEn": "What are you doing?"
+        },
+        {
+          "paliMm": "တွံ ကုဟိံ ဂစ္ဆသိ။",
+          "paliRoman": "Tvaṃ kuhiṃ gacchasi?",
+          "translateMm": "မင်း ဘယ်ကို သွားနေသလဲ။",
+          "translateEn": "Where are you going?"
+        },
+        {
+          "paliMm": "သော ကဒါ အာဂမိဿတိ။",
+          "paliRoman": "So kadā āgamissati?",
+          "translateMm": "သူ ဘယ်အချိန် ပြန်လာမလဲ။",
+          "translateEn": "When will he come?"
+        },
+        {
+          "paliMm": "တုယှံ နာမံ ကိံ ဟောတိ။",
+          "paliRoman": "Tuyhaṃ nāmaṃ kiṃ hoti?",
+          "translateMm": "မင်းရဲ့ နာမည် ဘယ်သူလဲ (ဘာလဲ)။",
+          "translateEn": "What is your name?"
+        },
+        {
+          "paliMm": "ကော ဣဒံ ပေါတ္ထကံ လိခိ။",
+          "paliRoman": "Ko idaṃ potthakaṃ likhi?",
+          "translateMm": "ဒီစာအုပ်ကို ဘယ်သူ ရေးခဲ့သလဲ။",
+          "translateEn": "Who wrote this book?"
+        }
+      ]
+    },
+    {
+      "titleMm": "...ဖို့အတွက် (ရည်ရွယ်ချက်)",
+      "titleEn": "In order to... / To... (Purpose)",
+      "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + တုံ + သွား/လာ ကြိယာ (ဂစ္ဆတိ / အာဂစ္ဆတိ)\nအဓိပ္ပာယ် — ...ဖို့အတွက် သွားတယ် / လာတယ်။",
+      "descriptionEn": "Pattern — Subject + verb stem + tuṃ (infinitive) + motion verb\nMeaning — go / come in order to do something.",
+      "vocabList": [
+        {
+          "paliMm": "ဥပါသကော ဓမ္မံ သောတုံ ဝိဟာရံ ဂစ္ဆတိ။",
+          "paliRoman": "Upāsako dhammaṃ sotuṃ vihāraṃ gacchati.",
+          "translateMm": "ဥပါသကာက တရားနာဖို့အတွက် ကျောင်းတိုက်ကို သွားတယ်။",
+          "translateEn": "The lay devotee goes to the monastery to listen to the Dhamma."
+        },
+        {
+          "paliMm": "သာ ဖလာနိ ကိဏိတုံ အာပဏံ ဂစ္ဆတိ။",
+          "paliRoman": "Sā phalāni kiṇituṃ āpaṇaṃ gacchati.",
+          "translateMm": "သူမ သစ်သီးဝယ်ဖို့အတွက် ဈေးကို သွားတယ်။",
+          "translateEn": "She goes to the market to buy fruits."
+        },
+        {
+          "paliMm": "သိဿာ ပါဠိံ သိက္ခိတုံ ဝိဇ္ဇာလယံ အာဂစ္ဆန္တိ။",
+          "paliRoman": "Sissā pāḷiṃ sikkhituṃ vijjālayaṃ āgacchanti.",
+          "translateMm": "ကျောင်းသားတွေ ပါဠိသင်ယူဖို့အတွက် ကျောင်းကို လာကြတယ်။",
+          "translateEn": "Students come to school to study Pāḷi."
+        },
+        {
+          "paliMm": "အဟံ မိတ္တံ ပဿိတုံ နဂရံ ဂစ္ဆာမိ။",
+          "paliRoman": "Ahaṃ mittaṃ passituṃ nagaraṃ gacchāmi.",
+          "translateMm": "ငါ မိတ်ဆွေနဲ့ တွေ့ဖို့အတွက် မြို့ကို သွားတယ်။",
+          "translateEn": "I go to the city to see a friend."
+        },
+        {
+          "paliMm": "ဘိက္ခု ပိဏ္ဍပါတံ စရိတုံ ဂါမံ ပဝိသတိ။",
+          "paliRoman": "Bhikkhu piṇḍapātaṃ carituṃ gāmaṃ pavisati.",
+          "translateMm": "ရဟန်းတော်က ဆွမ်းခံဖို့အတွက် ရွာထဲသို့ ဝင်တော်မူတယ်။",
+          "translateEn": "The monk enters the village to go on alms round."
+        }
+      ]
+    },
+    {
+      "titleMm": "မ...ဘူး (အငြင်းဝါကျ)",
+      "titleEn": "Do not / Does not (Negative Statements)",
+      "descriptionMm": "ပုံစံ — ကတ္တား + ... + န + ကြိယာ\nအဓိပ္ပာယ် — မ(လုပ်)ဘူး၊ မ(ဖြစ်)ဘူး။",
+      "descriptionEn": "Pattern — Subject + ... + na + verb\nMeaning — does not / do not do something.",
+      "vocabList": [
+        {
+          "paliMm": "အဟံ မုသာ န ဝဒါမိ။",
+          "paliRoman": "Ahaṃ musā na vadāmi.",
+          "translateMm": "ငါ မုသားစကား မပြောဘူး။",
+          "translateEn": "I do not tell lies."
+        },
+        {
+          "paliMm": "သော အဇ္ဇ ဂါမံ န ဂစ္ဆတိ။",
+          "paliRoman": "So ajja gāmaṃ na gacchati.",
+          "translateMm": "သူ ဒီနေ့ ရွာကို မသွားဘူး။",
+          "translateEn": "He does not go to the village today."
+        },
+        {
+          "paliMm": "သပ္ပုရိသော ပါပံ ကမ္မံ န ကရောတိ။",
+          "paliRoman": "Sappuriso pāpaṃ kammaṃ na karoti.",
+          "translateMm": "သူတော်ကောင်းက မကောင်းမှုကို မပြုလုပ်ဘူး။",
+          "translateEn": "A virtuous person does not do evil deeds."
+        },
+        {
+          "paliMm": "အဟံ တံ ပုရိသံ န ဇာနာမိ။",
+          "paliRoman": "Ahaṃ taṃ purisaṃ na jānāmi.",
+          "translateMm": "ငါ အဲဒီလူကို မသိဘူး။",
+          "translateEn": "I do not know that man."
+        },
+        {
+          "paliMm": "ပဏ္ဍိတာ ဒေါသေန န ဘာသန္တိ။",
+          "paliRoman": "Paṇḍitā dosena na bhāsanti.",
+          "translateMm": "ပညာရှိတွေက ဒေါသနဲ့ စကားမပြောကြဘူး။",
+          "translateEn": "Wise people do not speak in anger."
+        }
+      ]
+    },
+    {
+      "titleMm": "...ပါ / ...တော်မူပါ (တောင်းဆိုခြင်း)",
+      "titleEn": "Please... (Polite Requests & Imperative)",
+      "descriptionMm": "ပုံစံ — ကြိယာ + ဟိ (ဧကဝုစ်) / ထ (ဗဟုဝုစ်) / တု (တတိယပုရိသ)\nအဓိပ္ပာယ် — (လုပ်)ပါ၊ (လုပ်)တော်မူပါ၊ ဖြစ်ပါစေ။",
+      "descriptionEn": "Pattern — Verb + hi (sg.) / tha (pl.) / tu (3rd sg. imperative)\nMeaning — please do something / may someone do something.",
+      "vocabList": [
+        {
+          "paliMm": "တွံ ဣဓ နိသီဒဟိ။",
+          "paliRoman": "Tvaṃ idha nisīdahi.",
+          "translateMm": "မင်း ဒီမှာ ထိုင်ပါ။",
+          "translateEn": "Please sit here."
+        },
+        {
+          "paliMm": "တွံ မယှံ ဥဒကံ ဒေဟိ။",
+          "paliRoman": "Tvaṃ mayhaṃ udakaṃ dehi.",
+          "translateMm": "ငါ့ကို ရေပေးပါ။",
+          "translateEn": "Please give me water."
+        },
+        {
+          "paliMm": "တုမှေ သာဓုကံ ဓမ္မံ သုဏာထ။",
+          "paliRoman": "Tumhe sādhukaṃ dhammaṃ suṇātha.",
+          "translateMm": "သင်တို့ တရားတော်ကို ကောင်းစွာ နာကြားကြပါ။",
+          "translateEn": "Please listen carefully to the Dhamma."
+        },
+        {
+          "paliMm": "ဘန္တေ၊ ဓမ္မံ ဒေသေတု။",
+          "paliRoman": "Bhante, dhammaṃ desetu.",
+          "translateMm": "အရှင်ဘုရား၊ တရားတော်ကို ဟောကြားတော်မူပါ။",
+          "translateEn": "Venerable Sir, please teach the Dhamma."
+        },
+        {
+          "paliMm": "သဗ္ဗေ သတ္တာ သုခိတာ ဟောန္တု။",
+          "paliRoman": "Sabbe sattā sukhitā hontu.",
+          "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+          "translateEn": "May all beings be happy."
+        }
+      ]
     }
   ]
 }

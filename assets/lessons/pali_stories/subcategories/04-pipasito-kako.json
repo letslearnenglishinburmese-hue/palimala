@@ -1,0 +1,56 @@
+{
+  "contentType": "story",
+  "schemaVersion": 1,
+  "titleMm": "ပိပါသိတော ကာကော (ရေဆာနေသော ကျီးကန်း)",
+  "titleEn": "The Thirsty Crow",
+  "storyList": [
+    {
+      "paliMm": "ဂိမှကာလေ ဧကော ကာကော အတိဝိယ ပိပါသိတော ဟောတိ။",
+      "paliRoman": "Gimhakāle eko kāko ativiya pipāsito hoti.",
+      "translateMm": "နွေရာသီအချိန်မှာ ကျီးကန်းတစ်ကောင်က အလွန်အမင်း ရေဆာနေတယ်။",
+      "translateEn": "In the summer season, a crow became very thirsty."
+    },
+    {
+      "paliMm": "သော ဥဒကံ ဂဝေသန္တော တဟိံ တဟိံ ဥပ္ပတတိ။",
+      "paliRoman": "So udakaṃ gavesanto tahiṃ tahiṃ uppatati.",
+      "translateMm": "သူက ရေကို ရှာဖွေရင်း ဟိုဟိုဒီဒီ ပျံသန်းနေတယ်။",
+      "translateEn": "Searching for water, he flew here and there."
+    },
+    {
+      "paliMm": "အန္တေ သော ဥယျာနေ ဧကံ ဥဒကဃဋံ ပဿတိ။",
+      "paliRoman": "Ante so uyyāne ekaṃ udakaghaṭaṃ passati.",
+      "translateMm": "နောက်ဆုံးမှာ သူက ဥယျာဉ်ထဲ၌ ရေအိုးတစ်လုံးကို တွေ့မြင်လိုက်တယ်။",
+      "translateEn": "At last, he saw a water pot in a garden."
+    },
+    {
+      "paliMm": "တသ္မိံ ဃဋေ ဥဒကံ အပ္ပကံ ဧဝ အတ္ထိ၊ ကာကဿ စ တုဏ္ဍံ ဥဒကံ န ပါပုဏာတိ။",
+      "paliRoman": "Tasmiṃ ghaṭe udakaṃ appakaṃ eva atthi, kākassa ca tuṇḍaṃ udakaṃ na pāpuṇāti.",
+      "translateMm": "အဲဒီရေအိုးထဲမှာ ရေက နည်းနည်းလေးပဲ ရှိပြီး ကျီးကန်းရဲ့ နှုတ်သီးက ရေကို မမီနိုင်ဘူး။",
+      "translateEn": "There was very little water in the pot, and the crow's beak could not reach it."
+    },
+    {
+      "paliMm": "တဒါ ပညဝါ ကာကော ဧကံ ဥပါယံ စိန္တေတိ။",
+      "paliRoman": "Tadā paññavā kāko ekaṃ upāyaṃ cinteti.",
+      "translateMm": "အဲဒီအခါ ပညာရှိတဲ့ ကျီးကန်းက နည်းလမ်းတစ်ခုကို စဉ်းစားမိလိုက်တယ်။",
+      "translateEn": "Then the clever crow thought of a plan."
+    },
+    {
+      "paliMm": "သော ဘူမိတော ခုဒ္ဒကေ ပါသာဏေ အာဟရိတွာ ဃဋေ ပက္ခိပတိ။",
+      "paliRoman": "So bhūmito khuddake pāsāṇe āharitvā ghaṭe pakkhipati.",
+      "translateMm": "သူက မြေပြင်ပေါ်က ကျောက်ခဲသေးသေးလေးတွေကို ချီယူလာပြီး ရေအိုးထဲ ထည့်လိုက်တယ်။",
+      "translateEn": "He picked up small pebbles from the ground and dropped them into the pot."
+    },
+    {
+      "paliMm": "အနုက္ကမေန ဥဒကံ ဥပရိ အာဂစ္ဆတိ၊ ကာကော စ သုခေန ဥဒကံ ပိဝတိ။",
+      "paliRoman": "Anukkamena udakaṃ upari āgacchati, kāko ca sukhena udakaṃ pivati.",
+      "translateMm": "တဖြည်းဖြည်းနဲ့ ရေက အပေါ်ကို တက်လာပြီး ကျီးကန်းက အေးအေးဆေးဆေး ရေသောက်လိုက်တယ်။",
+      "translateEn": "Gradually the water rose to the top, and the crow drank comfortably."
+    },
+    {
+      "paliMm": "ပညာယ စ ဝီရိယေန စ သဗ္ဗံ ကမ္မံ သိဇ္ဈတိ။",
+      "paliRoman": "Paññāya ca vīriyena ca sabbaṃ kammaṃ sijjhati.",
+      "translateMm": "ပညာဉာဏ်နှင့် လုံ့လဝီရိယတို့ဖြင့် အလုပ်အားလုံး အောင်မြင်ပြီးမြောက်နိုင်တယ်။",
+      "translateEn": "With wisdom and effort, every task succeeds."
+    }
+  ]
+}

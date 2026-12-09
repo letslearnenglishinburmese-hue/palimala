@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:palimala/main.dart';
+import 'package:palimala/pali_transliteration.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -31,6 +32,22 @@ void main() {
       blocked = await PaliChatService.getBlockedUserIds();
       expect(blocked, isNot(contains('bad_uid_1')));
       expect(blocked, contains('bad_uid_2'));
+    });
+
+    test('supports sentence starters, daily prompts and dual-script transliteration', () {
+      expect(kPaliSentenceStarters.length, greaterThanOrEqualTo(10));
+      expect(kDailyPaliPrompts.length, greaterThanOrEqualTo(7));
+
+      final todayPrompt = getTodayPaliPrompt();
+      expect(todayPrompt.paliRoman, isNotEmpty);
+      expect(todayPrompt.paliMm, isNotEmpty);
+      expect(todayPrompt.starterPali, isNotEmpty);
+
+      // Transliteration
+      expect(PaliTransliteration.isRomanPali('buddha'), isTrue);
+      expect(PaliTransliteration.isRomanPali('ဗုဒ္ဓ'), isFalse);
+      expect(PaliTransliteration.romanToMyanmar('buddho'), contains('ဗု'));
+      expect(PaliTransliteration.myanmarToRoman('ဗုဒ္ဓ'), startsWith('b'));
     });
   });
 
@@ -66,6 +83,40 @@ void main() {
 
       final textField = tester.widget<TextField>(find.byType(TextField));
       expect(textField.controller?.text, 'Namo Buddhāyaā');
+    });
+
+    testWidgets('switches between Quick Phrases and Sentence Starters', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: PaliChatScreen(isMyanmar: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('အသင့်သုံး ဝါကျတို'), findsOneWidget);
+      expect(find.text('ဝါကျ စတင်ပုံစံများ'), findsOneWidget);
+
+      await tester.tap(find.text('ဝါကျ စတင်ပုံစံများ'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Ahaṃ ... icchāmi.'), findsOneWidget);
+      await tester.tap(find.text('Ahaṃ ... icchāmi.'));
+      await tester.pump();
+
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, contains('Ahaṃ ... icchāmi.'));
+    });
+
+    testWidgets('renders daily prompt banner and microphone action', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: PaliChatScreen(isMyanmar: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('နေ့စဉ် ပါဠိစကားဝိုင်း'), findsOneWidget);
+      expect(find.byIcon(Icons.mic_rounded), findsOneWidget);
     });
 
     testWidgets('sets display name via badge dialog', (tester) async {

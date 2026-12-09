@@ -1,0 +1,56 @@
+{
+  "contentType": "story",
+  "schemaVersion": 1,
+  "titleMm": "ဒွေ သုဝါ (ကျေးငှက်ညီနောင်နှစ်ကောင်)",
+  "titleEn": "The Two Parrots (Sattigumba Jātaka)",
+  "storyList": [
+    {
+      "paliMm": "ပုဗ္ဗေ ဧကသ္မိံ ဝနေ ဒွေ သုဝပေါတကာ ဧကသ္မိံ ရုက္ခေ ဝသန္တိ။",
+      "paliRoman": "Pubbe ekasmiṃ vane dve suvapotakā ekasmiṃ rukkhe vasanti.",
+      "translateMm": "ရှေးအခါက တောအုပ်တစ်ခုထဲမှာ ကျေးငှက်ငယ်ညီနောင်နှစ်ကောင် သစ်ပင်တစ်ပင်တည်းမှာ နေထိုင်ကြတယ်။",
+      "translateEn": "Long ago, in a forest, two young parrot brothers lived in the same tree."
+    },
+    {
+      "paliMm": "ဧကဒိဝသေ မဟာဝါတေန တေ ဒွေ ဝိပ္ပယုတ္တာ ဟောန္တိ။",
+      "paliRoman": "Ekadivase mahāvātena te dve vippayuttā honti.",
+      "translateMm": "တစ်နေ့မှာ လေပြင်းမုန်တိုင်းကြောင့် သူတို့နှစ်ကောင် ကွဲကွာသွားကြတယ်။",
+      "translateEn": "One day, a great wind separated the two of them."
+    },
+    {
+      "paliMm": "ဧကော သုဝေါ စောရဂါမေ ပတတိ၊ အပရော ပန ဣသီနံ အဿမေ ပတတိ။",
+      "paliRoman": "Eko suvo coragāme patati, aparo pana isīnaṃ assame patati.",
+      "translateMm": "ကျေးငှက်တစ်ကောင်က ခိုးသားရွာမှာ ကျရောက်သွားပြီး နောက်တစ်ကောင်ကတော့ ရသေ့တွေရဲ့ ကျောင်းသင်္ခမ်းမှာ ကျရောက်သွားတယ်။",
+      "translateEn": "One parrot fell in a village of robbers, while the other fell at a hermitage of sages."
+    },
+    {
+      "paliMm": "စောရဂါမေ ဝဍ္ဎိတော သုဝေါ နိစ္စံ ဖရုသံ ဝစနံ ဘာသတိ။",
+      "paliRoman": "Coragāme vaḍḍhito suvo niccaṃ pharusaṃ vacanaṃ bhāsati.",
+      "translateMm": "ခိုးသားရွာမှာ ကြီးပြင်းလာတဲ့ ကျေးငှက်က အမြဲတမ်း ကြမ်းတမ်းတဲ့စကားတွေကိုပဲ ပြောဆိုတယ်။",
+      "translateEn": "The parrot raised in the robbers' village always spoke harsh words."
+    },
+    {
+      "paliMm": "အဿမေ ဝဍ္ဎိတော သုဝေါ ပန မုဒုံ သုဘာသိတံ ဝစနံ ဘာသတိ။",
+      "paliRoman": "Assame vaḍḍhito suvo pana muduṃ subhāsitaṃ vacanaṃ bhāsati.",
+      "translateMm": "ရသေ့ကျောင်းသင်္ခမ်းမှာ ကြီးပြင်းလာတဲ့ ကျေးငှက်ကတော့ နူးညံ့ချိုသာတဲ့ စကားကောင်းတွေကိုပဲ ပြောဆိုတယ်။",
+      "translateEn": "The parrot raised in the hermitage, however, spoke gentle and well-spoken words."
+    },
+    {
+      "paliMm": "ဧကဒိဝသေ ရာဇာ တေ ဒွေ သုဝေ ပဿိတွာ အစ္ဆရိယံ အာပဇ္ဇတိ။",
+      "paliRoman": "Ekadivase rājā te dve suve passitvā acchariyaṃ āpajjati.",
+      "translateMm": "တစ်နေ့မှာ မင်းကြီးက အဲဒီကျေးငှက်နှစ်ကောင်ကို တွေ့မြင်ပြီး အံ့ဩသွားတယ်။",
+      "translateEn": "One day, the king saw both parrots and was amazed."
+    },
+    {
+      "paliMm": "တဒါ ဣသိ “သပ္ပုရိသသံသဂ္ဂေန သတ္တာ သုစရိတာ ဟောန္တိ” တိ ရညော ဓမ္မံ ဒေသေတိ။",
+      "paliRoman": "Tadā isi “sappurisasaṃsaggena sattā sucaritā honti” ti rañño dhammaṃ deseti.",
+      "translateMm": "အဲဒီအခါ ရသေ့ကြီးက “သူတော်ကောင်းတွေနဲ့ ပေါင်းသင်းခြင်းကြောင့် သတ္တဝါတွေဟာ အကျင့်ကောင်းသူတွေ ဖြစ်လာကြတယ်” လို့ မင်းကြီးကို တရားဟောကြားတယ်။",
+      "translateEn": "Then the sage taught the king, “Through association with the wise, beings become virtuous.”"
+    },
+    {
+      "paliMm": "တသ္မာ နိစ္စံ ကလျာဏမိတ္တေ ဧဝ သေဝေယျ။",
+      "paliRoman": "Tasmā niccaṃ kalyāṇamitte eva seveyya.",
+      "translateMm": "ဒါကြောင့် အမြဲတမ်း မိတ်ဆွေကောင်းတွေကိုသာ ပေါင်းသင်းဆည်းကပ်သင့်တယ်။",
+      "translateEn": "Therefore, one should always associate with noble friends."
+    }
+  ]
+}

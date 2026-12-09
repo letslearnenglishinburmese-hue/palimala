@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.13.4
@@ -45,6 +45,8 @@ dependencies:
   share_plus: ^13.3.1
   path_provider: ^2.1.6
   firebase_auth: ^6.7.1
+  audioplayers: ^6.8.1
+  record: ^7.2.0
 
 dev_dependencies:
   flutter_test:
@@ -92,6 +94,14 @@ flutter:
     - assets/lessons/verbs/subcategories/
     - assets/lessons/conversation_patterns/
     - assets/lessons/conversation_patterns/subcategories/
+    - assets/lessons/pronouns/
+    - assets/lessons/pronouns/subcategories/
+    - assets/lessons/prefixes/
+    - assets/lessons/prefixes/subcategories/
+    - assets/lessons/pali_proverbs/
+    - assets/lessons/pali_proverbs/subcategories/
+    - assets/lessons/everyday_phrases/
+    - assets/lessons/everyday_phrases/subcategories/
     # Generated category data consumed by the app.
     - assets/pali_data/
     # Per-dataset index (id, url, sha256) used for downloads and updates.

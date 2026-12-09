@@ -1,0 +1,246 @@
+{
+  "titleMm": "ခံစားချက်နှင့် စိတ်အခြေအနေများ",
+  "titleEn": "Emotions and Mental States",
+  "vocabList": [
+    {
+      "paliMm": "လောဘ (ပု)",
+      "paliRoman": "Lobha (M)",
+      "translateMm": "လောဘ၊ တပ်မက်ခြင်း",
+      "translateEn": "Greed, Craving",
+      "example": {
+        "paliMm": "လောဘော ဒုက္ခဿ မူလံ ဟောတိ။",
+        "paliRoman": "Lobho dukkhassa mūlaṃ hoti.",
+        "translateMm": "လောဘသည် ဆင်းရဲဒုက္ခ၏ အရင်းအမြစ် ဖြစ်တယ်။",
+        "translateEn": "Greed is the root of suffering."
+      }
+    },
+    {
+      "paliMm": "ဒေါသ (ပု)",
+      "paliRoman": "Dosa (M)",
+      "translateMm": "ဒေါသ၊ အမျက်ထွက်ခြင်း",
+      "translateEn": "Anger, Hatred",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော ဒေါသံ ပဇဟတိ။",
+        "paliRoman": "Paṇḍito dosaṃ pajahati.",
+        "translateMm": "ပညာရှိက ဒေါသကို ပယ်စွန့်တယ်။",
+        "translateEn": "A wise person abandons anger."
+      }
+    },
+    {
+      "paliMm": "မောဟ (ပု)",
+      "paliRoman": "Moha (M)",
+      "translateMm": "မောဟ၊ တွေဝေမိုက်မဲခြင်း",
+      "translateEn": "Delusion, Ignorance",
+      "example": {
+        "paliMm": "ပညာ မောဟံ ဝိနာသေတိ။",
+        "paliRoman": "Paññā mohaṃ vināseti.",
+        "translateMm": "ပညာဉာဏ်က မောဟကို ဖျက်ဆီးပယ်ဖျောက်တယ်။",
+        "translateEn": "Wisdom destroys delusion."
+      }
+    },
+    {
+      "paliMm": "မေတ္တာ (ထီ)",
+      "paliRoman": "Mettā (F)",
+      "translateMm": "မေတ္တာ၊ ချစ်ခင်ကြင်နာခြင်း",
+      "translateEn": "Loving-kindness",
+      "example": {
+        "paliMm": "သော သဗ္ဗေသု သတ္တေသု မေတ္တံ ဘာဝေတိ။",
+        "paliRoman": "So sabbesu sattesu mettaṃ bhāveti.",
+        "translateMm": "သူက သတ္တဝါအားလုံးအပေါ် မေတ္တာပွားများတယ်။",
+        "translateEn": "He cultivates loving-kindness toward all beings."
+      }
+    },
+    {
+      "paliMm": "ကရုဏာ (ထီ)",
+      "paliRoman": "Karuṇā (F)",
+      "translateMm": "ကရုဏာ၊ သနားခြင်း",
+      "translateEn": "Compassion",
+      "example": {
+        "paliMm": "သာ ဒုက္ခိတေသု ကရုဏံ ကရောတိ။",
+        "paliRoman": "Sā dukkhitesu karuṇaṃ karoti.",
+        "translateMm": "သူမက ဒုက္ခရောက်နေသူတွေအပေါ် သနားကရုဏာ ထားတယ်။",
+        "translateEn": "She shows compassion toward those who are suffering."
+      }
+    },
+    {
+      "paliMm": "မုဒိတာ (ထီ)",
+      "paliRoman": "Muditā (F)",
+      "translateMm": "မုဒိတာ၊ ဝမ်းမြောက်ခြင်း",
+      "translateEn": "Sympathetic joy",
+      "example": {
+        "paliMm": "မိတ္တာနံ သုခေ မုဒိတာ ဥပ္ပဇ္ဇတိ။",
+        "paliRoman": "Mittānaṃ sukhe muditā uppajjati.",
+        "translateMm": "မိတ်ဆွေတွေရဲ့ ချမ်းသာသုခအပေါ် မုဒိတာစိတ် ဖြစ်ပေါ်တယ်။",
+        "translateEn": "Sympathetic joy arises at the happiness of friends."
+      }
+    },
+    {
+      "paliMm": "ဥပေက္ခာ (ထီ)",
+      "paliRoman": "Upekkhā (F)",
+      "translateMm": "ဥပေက္ခာ၊ အညီအမျှ ရှုမြင်ခြင်း",
+      "translateEn": "Equanimity",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော သုခဒုက္ခေသု ဥပေက္ခံ ရက္ခတိ။",
+        "paliRoman": "Paṇḍito sukhadukkhesu upekkhaṃ rakkhati.",
+        "translateMm": "ပညာရှိက ချမ်းသာဆင်းရဲတွေအပေါ် ဥပေက္ခာတရား ထိန်းသိမ်းထားတယ်။",
+        "translateEn": "The wise person maintains equanimity in pleasure and pain."
+      }
+    },
+    {
+      "paliMm": "ပီတိ (ထီ)",
+      "paliRoman": "Pīti (F)",
+      "translateMm": "ပီတိ၊ နှစ်သက်ဝမ်းမြောက်ခြင်း",
+      "translateEn": "Joy, Rapture",
+      "example": {
+        "paliMm": "ဓမ္မံ သုတွာ တဿ စိတ္တေ ပီတိ ဥပ္ပဇ္ဇတိ။",
+        "paliRoman": "Dhammaṃ sutvā tassa citte pīti uppajjati.",
+        "translateMm": "တရားတော်ကို နာကြားပြီး သူ့စိတ်ထဲမှာ ပီတိဖြစ်ပေါ်လာတယ်။",
+        "translateEn": "Having heard the Dhamma, joy arises in his mind."
+      }
+    },
+    {
+      "paliMm": "သုခ (န)",
+      "paliRoman": "Sukha (N)",
+      "translateMm": "ချမ်းသာခြင်း၊ ပျော်ရွှင်မှု",
+      "translateEn": "Happiness, Ease",
+      "example": {
+        "paliMm": "သန္တောသော ပရမံ သုခံ ဟောတိ။",
+        "paliRoman": "Santoso paramaṃ sukhaṃ hoti.",
+        "translateMm": "ရောင့်ရဲတင်းတိမ်ခြင်းသည် အမြတ်ဆုံး ချမ်းသာဖြစ်တယ်။",
+        "translateEn": "Contentment is the highest happiness."
+      }
+    },
+    {
+      "paliMm": "ဒုက္ခ (န)",
+      "paliRoman": "Dukkha (N)",
+      "translateMm": "ဆင်းရဲခြင်း၊ စိတ်ဆင်းရဲမှု",
+      "translateEn": "Suffering, Pain",
+      "example": {
+        "paliMm": "သဗ္ဗေ သတ္တာ ဒုက္ခံ န ဣစ္ဆန္တိ။",
+        "paliRoman": "Sabbe sattā dukkhaṃ na icchanti.",
+        "translateMm": "သတ္တဝါအားလုံးက ဆင်းရဲဒုက္ခကို မလိုလားကြဘူး။",
+        "translateEn": "All beings do not wish for suffering."
+      }
+    },
+    {
+      "paliMm": "သောက (ပု)",
+      "paliRoman": "Soka (M)",
+      "translateMm": "စိုးရိမ်ပူဆွေးခြင်း",
+      "translateEn": "Sorrow, Grief",
+      "example": {
+        "paliMm": "ပိယဝိပ္ပယောဂါ သောကော ဇာယတိ။",
+        "paliRoman": "Piyavippayogā soko jāyati.",
+        "translateMm": "ချစ်ခင်သူနဲ့ ကွေကွင်းခြင်းကြောင့် စိုးရိမ်ပူဆွေးမှု ဖြစ်ပေါ်တယ်။",
+        "translateEn": "Sorrow arises from separation from loved ones."
+      }
+    },
+    {
+      "paliMm": "ဘယ (န)",
+      "paliRoman": "Bhaya (N)",
+      "translateMm": "ကြောက်ရွံ့ခြင်း",
+      "translateEn": "Fear",
+      "example": {
+        "paliMm": "ကုမာရဿ အန္ဓကာရေ ဘယံ ဥပ္ပဇ္ဇတိ။",
+        "paliRoman": "Kumārassa andhakāre bhayaṃ uppajjati.",
+        "translateMm": "ကလေးငယ်မှာ အမှောင်ထဲ၌ ကြောက်ရွံ့မှု ဖြစ်ပေါ်တယ်။",
+        "translateEn": "Fear arises in the child in the dark."
+      }
+    },
+    {
+      "paliMm": "ကောဓ (ပု)",
+      "paliRoman": "Kodha (M)",
+      "translateMm": "စိတ်ဆိုးခြင်း၊ အမျက်",
+      "translateEn": "Wrath, Anger",
+      "example": {
+        "paliMm": "အက္ကောဓေန ကောဓံ ဇိနေယျ။",
+        "paliRoman": "Akkodhena kodhaṃ jineyya.",
+        "translateMm": "အမျက်မထွက်ခြင်းဖြင့် အမျက်ဒေါသကို အောင်နိုင်ရာ၏။",
+        "translateEn": "One should conquer anger with non-anger."
+      }
+    },
+    {
+      "paliMm": "သဒ္ဓါ (ထီ)",
+      "paliRoman": "Saddhā (F)",
+      "translateMm": "သဒ္ဓါတရား၊ ယုံကြည်မှု",
+      "translateEn": "Faith, Confidence",
+      "example": {
+        "paliMm": "သဒ္ဓါ ဗီဇံ ဝိယ ဟောတိ။",
+        "paliRoman": "Saddhā bījaṃ viya hoti.",
+        "translateMm": "သဒ္ဓါတရားသည် မျိုးစေ့နှင့် တူ၏။",
+        "translateEn": "Faith is like a seed."
+      }
+    },
+    {
+      "paliMm": "သတိ (ထီ)",
+      "paliRoman": "Sati (F)",
+      "translateMm": "သတိ၊ အမှတ်ရခြင်း",
+      "translateEn": "Mindfulness",
+      "example": {
+        "paliMm": "သဗ္ဗတ္ထ သတိ သာဓု ဟောတိ။",
+        "paliRoman": "Sabbattha sati sādhu hoti.",
+        "translateMm": "နေရာတိုင်းမှာ သတိရှိခြင်းသည် ကောင်းမြတ်၏။",
+        "translateEn": "Mindfulness is beneficial everywhere."
+      }
+    },
+    {
+      "paliMm": "ပညာ (ထီ)",
+      "paliRoman": "Paññā (F)",
+      "translateMm": "ပညာ၊ အသိဉာဏ်",
+      "translateEn": "Wisdom",
+      "example": {
+        "paliMm": "ပညာ နရာနံ ရတနံ ဟောတိ။",
+        "paliRoman": "Paññā narānaṃ ratanaṃ hoti.",
+        "translateMm": "ပညာသည် လူတို့၏ ရတနာဖြစ်တယ်။",
+        "translateEn": "Wisdom is the jewel of human beings."
+      }
+    },
+    {
+      "paliMm": "ခန္တီ (ထီ)",
+      "paliRoman": "Khantī (F)",
+      "translateMm": "သည်းခံခြင်း",
+      "translateEn": "Patience, Forbearance",
+      "example": {
+        "paliMm": "ခန္တီ ပရမံ တပေါ ဟောတိ။",
+        "paliRoman": "Khantī paramaṃ tapo hoti.",
+        "translateMm": "သည်းခံခြင်းသည် အမြတ်ဆုံး အကျင့်ဖြစ်တယ်။",
+        "translateEn": "Patience is the highest spiritual practice."
+      }
+    },
+    {
+      "paliMm": "ဝီရိယ (န)",
+      "paliRoman": "Vīriya (N)",
+      "translateMm": "လုံ့လဝီရိယ၊ ကြိုးစားအားထုတ်မှု",
+      "translateEn": "Effort, Energy",
+      "example": {
+        "paliMm": "ဝီရိယေန ဒုက္ခံ အစ္စေတိ။",
+        "paliRoman": "Vīriyena dukkhaṃ acceti.",
+        "translateMm": "လုံ့လဝီရိယဖြင့် ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်တယ်။",
+        "translateEn": "Through effort one overcomes suffering."
+      }
+    },
+    {
+      "paliMm": "မာန (ပု)",
+      "paliRoman": "Māna (M)",
+      "translateMm": "မာန၊ ထောင်လွှားခြင်း",
+      "translateEn": "Pride, Conceit",
+      "example": {
+        "paliMm": "သပ္ပုရိသော မာနံ န ကရောတိ။",
+        "paliRoman": "Sappuriso mānaṃ na karoti.",
+        "translateMm": "သူတော်ကောင်းက မာနမထောင်လွှားဘူး။",
+        "translateEn": "A virtuous person does not harbor conceit."
+      }
+    },
+    {
+      "paliMm": "ဣဿာ (ထီ)",
+      "paliRoman": "Issā (F)",
+      "translateMm": "မနာလိုခြင်း၊ ငြူစူခြင်း",
+      "translateEn": "Envy, Jealousy",
+      "example": {
+        "paliMm": "ဣဿာ စိတ္တံ ဒူသေတိ။",
+        "paliRoman": "Issā cittaṃ dūseti.",
+        "translateMm": "မနာလိုစိတ်က စိတ်နှလုံးကို ညစ်နွမ်းစေတယ်။",
+        "translateEn": "Envy pollutes the mind."
+      }
+    }
+  ]
+}

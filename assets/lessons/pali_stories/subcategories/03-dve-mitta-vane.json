@@ -1,0 +1,56 @@
+{
+  "contentType": "story",
+  "schemaVersion": 1,
+  "titleMm": "ဝနေ ဒွေ မိတ္တာ (တောအုပ်ထဲမှ မိတ်ဆွေနှစ်ဦး)",
+  "titleEn": "Two Friends in the Forest",
+  "storyList": [
+    {
+      "paliMm": "ဒွေ မိတ္တာ ဧကသ္မိံ ဝနမဂ္ဂေန သဟ ဂစ္ဆန္တိ။",
+      "paliRoman": "Dve mittā ekasmiṃ vanamaggena saha gacchanti.",
+      "translateMm": "မိတ်ဆွေနှစ်ယောက်က တောလမ်းတစ်ခုအတိုင်း အတူတကွ သွားနေကြတယ်။",
+      "translateEn": "Two friends were walking together along a forest path."
+    },
+    {
+      "paliMm": "တေ ဘယကာလေ အညမညံ ရက္ခိတုံ ပဋိညံ ကရောန္တိ။",
+      "paliRoman": "Te bhayakāle aññamaññaṃ rakkhituṃ paṭiññaṃ karonti.",
+      "translateMm": "သူတို့က ဘေးအန္တရာယ်ကြုံလာရင် အချင်းချင်း စောင့်ရှောက်ကြဖို့ ကတိပြုထားကြတယ်။",
+      "translateEn": "They promised to protect each other in times of danger."
+    },
+    {
+      "paliMm": "တဒါ ဧကော မဟာအစ္ဆော တေသံ သမ္မုခါ အာဂစ္ဆတိ။",
+      "paliRoman": "Tadā eko mahāaccho tesaṃ sammukhā āgacchati.",
+      "translateMm": "အဲဒီအချိန်မှာ ဝက်ဝံကြီးတစ်ကောင်က သူတို့ရှေ့တည့်တည့်ကနေ ထွက်လာတယ်။",
+      "translateEn": "Just then, a big bear came toward them."
+    },
+    {
+      "paliMm": "ဧကော မိတ္တော ခိပ္ပံ ရုက္ခံ အာရုဟတိ၊ အပရံ စ မိတ္တံ ဘူမိယံ ဇဟတိ။",
+      "paliRoman": "Eko mitto khippaṃ rukkhaṃ āruhati, aparaṃ ca mittaṃ bhūmiyaṃ jahati.",
+      "translateMm": "မိတ်ဆွေတစ်ယောက်က သစ်ပင်ပေါ် အမြန်တက်ပြေးပြီး ကျန်တဲ့မိတ်ဆွေကို မြေပြင်ပေါ်မှာ ထားရစ်ခဲ့တယ်။",
+      "translateEn": "One friend quickly climbed a tree and left the other friend on the ground."
+    },
+    {
+      "paliMm": "ဒုတိယော မိတ္တော ရုက္ခံ အာရုဟိတုံ န သက္ကောတိ၊ တသ္မာ မတော ဝိယ ဘူမိယံ နိပဇ္ဇတိ။",
+      "paliRoman": "Dutiyo mitto rukkhaṃ āruhituṃ na sakkoti, tasmā mato viya bhūmiyaṃ nipajjati.",
+      "translateMm": "ဒုတိယမိတ်ဆွေက သစ်ပင်မတက်တတ်တာကြောင့် သေချင်ယောင်ဆောင်ပြီး မြေပြင်မှာ လဲလျောင်းနေလိုက်တယ်။",
+      "translateEn": "The second friend could not climb the tree, so he lay down on the ground as if dead."
+    },
+    {
+      "paliMm": "အစ္ဆော အာဂန္တွာ တံ ဃာယိတွာ “အယံ မတော” တိ မညမာနော ဝနံ ပက္ကမတိ။",
+      "paliRoman": "Accho āgantvā taṃ ghāyitvā “ayaṃ mato” ti maññamāno vanaṃ pakkamati.",
+      "translateMm": "ဝက်ဝံက ရောက်လာပြီး သူ့ကို အနံ့ခံကြည့်ကာ “ဒီလူ သေနေပြီ” လို့ ထင်ပြီး တောထဲ ပြန်ထွက်သွားတယ်။",
+      "translateEn": "The bear came, sniffed him, thought “He is dead,” and walked away into the forest."
+    },
+    {
+      "paliMm": "တတော ပဌမော မိတ္တော ရုက္ခာ ဩတရိတွာ “အစ္ဆော တုယှံ ကဏ္ဏေ ကိံ အဝေါစ” တိ ပုစ္ဆတိ။",
+      "paliRoman": "Tato paṭhamo mitto rukkhā otaritvā “accho tuyhaṃ kaṇṇe kiṃ avoca” ti pucchati.",
+      "translateMm": "အဲဒီနောက် ပထမမိတ်ဆွေက သစ်ပင်ပေါ်က ဆင်းလာပြီး “ဝက်ဝံက မင်းနားထဲမှာ ဘာပြောသွားသလဲ” လို့ မေးတယ်။",
+      "translateEn": "Then the first friend came down from the tree and asked, “What did the bear whisper in your ear?”"
+    },
+    {
+      "paliMm": "ဒုတိယော “ဘယကာလေ ဇဟန္တေန အသတ္ထုမိတ္တေန သဟ မာ ဂစ္ဆာဟီတိ အဝေါစ” တိ ဝဒတိ။",
+      "paliRoman": "Dutiyo “bhayakāle jahantena asatthumittena saha mā gacchāhīti avoca” ti vadati.",
+      "translateMm": "ဒုတိယမိတ်ဆွေက “ဘေးအန္တရာယ်ကြုံချိန်မှာ စွန့်ပစ်တတ်တဲ့ မိတ်ဆွေတုနဲ့ အတူမသွားပါနဲ့လို့ ပြောသွားတယ်” လို့ ပြန်ဖြေလိုက်တယ်။",
+      "translateEn": "The second replied, “He said: Do not travel with a false friend who abandons you in danger.”"
+    }
+  ]
+}

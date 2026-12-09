@@ -1,0 +1,38 @@
+{
+  "titleMm": "...ပြီးနောက်",
+  "titleEn": "After doing... / Having done...",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ပထမကြိယာ + တွာ + ဒုတိယကြိယာ\nအဓိပ္ပာယ် — ...ပြီးနောက် (နောက်အလုပ်တစ်ခု) လုပ်တယ်။",
+  "descriptionEn": "Pattern — Subject + first verb + tvā (absolutive) + main verb\nMeaning — after doing something, (subject) does another action.",
+  "vocabList": [
+    {
+      "paliMm": "သော ဘတ္တံ ဘုဉ္ဇိတွာ ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
+      "paliRoman": "So bhattaṃ bhuñjitvā vijjālayaṃ gacchati.",
+      "translateMm": "သူ ထမင်းစားပြီးနောက် ကျောင်းကို သွားတယ်။",
+      "translateEn": "After eating rice, he goes to school."
+    },
+    {
+      "paliMm": "သာ ဝိဟာရံ ဂန္တွာ ဗုဒ္ဓံ ဝန္ဒတိ။",
+      "paliRoman": "Sā vihāraṃ gantvā buddhaṃ vandati.",
+      "translateMm": "သူမ ကျောင်းတိုက်ကို သွားပြီးနောက် မြတ်စွာဘုရားကို ရှိခိုးတယ်။",
+      "translateEn": "Having gone to the monastery, she pays homage to the Buddha."
+    },
+    {
+      "paliMm": "အဟံ ဓမ္မံ သုတွာ ပသန္နော ဟောမိ။",
+      "paliRoman": "Ahaṃ dhammaṃ sutvā pasanno homi.",
+      "translateMm": "ငါ တရားတော်ကို နာကြားပြီးနောက် စိတ်ကြည်လင်လာတယ်။",
+      "translateEn": "After listening to the Dhamma, I become serene."
+    },
+    {
+      "paliMm": "သိဿော ပေါတ္ထကံ ပဌိတွာ လိခတိ။",
+      "paliRoman": "Sisso potthakaṃ paṭhitvā likhati.",
+      "translateMm": "ကျောင်းသားက စာအုပ်ဖတ်ပြီးနောက် စာရေးတယ်။",
+      "translateEn": "After reading the book, the student writes."
+    },
+    {
+      "paliMm": "ကဿကော ခေတ္တေ ကမ္မံ ကတွာ ဂေဟံ အာဂစ္ဆတိ။",
+      "paliRoman": "Kassako khette kammaṃ katvā gehaṃ āgacchati.",
+      "translateMm": "လယ်သမားက လယ်ကွင်းမှာ အလုပ်လုပ်ပြီးနောက် အိမ်ကို ပြန်လာတယ်။",
+      "translateEn": "Having worked in the field, the farmer returns home."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-26T14:32:30.455460Z",
+  "version": "2026-12-09T17:53:58.745939Z",
   "datasets": [
     {
       "id": "nouns",
@@ -8,8 +8,8 @@
       "icon": "menu_book_rounded",
       "asset": "assets/pali_data/nouns.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/nouns.json",
-      "sha256": "216ab751ab4fa555056617f1d267f8ca35b1c6653b775508b45c404940705613",
-      "bytes": 173965
+      "sha256": "23f2c157a4287b1a9ef27a041989383c6af9c23738609fc5f5c61ffea200964e",
+      "bytes": 219488
     },
     {
       "id": "verbs",
@@ -58,8 +58,8 @@
       "icon": "record_voice_over_rounded",
       "asset": "assets/pali_data/dialogues.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/dialogues.json",
-      "sha256": "2f0f5c1357507d71cb32a980cd8e5db131bf286c4e2a9592fe3c6f77ec60c8e7",
-      "bytes": 16205
+      "sha256": "749c7801fc35ada6b06f311400ce416ea27e8cecedf65b5564df72e9f2a1f4de",
+      "bytes": 43548
     },
     {
       "id": "pali_sentence_writing",
@@ -72,14 +72,34 @@
       "bytes": 506
     },
     {
+      "id": "prefixes",
+      "titleMm": "ဥပသာရပုဒ် ၂၀",
+      "titleEn": "Prefixes (Upasagga)",
+      "icon": "auto_awesome_mosaic_rounded",
+      "asset": "assets/pali_data/prefixes.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/prefixes.json",
+      "sha256": "c69f2d382dd86949beea3f2379a234ad68af43e2889a2d998fa7734bbff05aff",
+      "bytes": 15144
+    },
+    {
+      "id": "everyday_phrases",
+      "titleMm": "နေ့စဉ်သုံး စကားစုတိုများ",
+      "titleEn": "Everyday Phrases & Greetings",
+      "icon": "record_voice_over_rounded",
+      "asset": "assets/pali_data/everyday_phrases.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/everyday_phrases.json",
+      "sha256": "1b4752cb883918f5c981504d380de421c6e66757d4c1852459510eedf97f56c6",
+      "bytes": 6344
+    },
+    {
       "id": "conversation_patterns",
       "titleMm": "ပါဠိစကားပြောပုံစံများ",
       "titleEn": "Pali Conversation Patterns",
       "icon": "school_rounded",
       "asset": "assets/pali_data/conversation_patterns.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/conversation_patterns.json",
-      "sha256": "4917da5c6c868ade4dcf981a45c92769024dd3da7121ba9573921659544a4350",
-      "bytes": 2445
+      "sha256": "2bd6e1ea4b3c27acf8a613111ac8ba9dce13b13d9875bfc3ceffa51509bfdedd",
+      "bytes": 29876
     },
     {
       "id": "pali_stories",
@@ -88,8 +108,28 @@
       "icon": "menu_book_rounded",
       "asset": "assets/pali_data/pali_stories.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_stories.json",
-      "sha256": "59dd050cf37a2a69f89bbfe850f262e840880e32d618e146dd70741e43041a5c",
-      "bytes": 5662
+      "sha256": "ffdaa3a062fe0b61e75aa8b40c3f1fc2c1f3f61e16f6af14b8d7c187fe8b2e25",
+      "bytes": 37244
+    },
+    {
+      "id": "pronouns",
+      "titleMm": "သဗ္ဗနာမ်ပုဒ်များ",
+      "titleEn": "Pronouns (Sabbanāma)",
+      "icon": "category_rounded",
+      "asset": "assets/pali_data/pronouns.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pronouns.json",
+      "sha256": "649b99a3f1e4565227ec4e1b1d3c5736177d0d27963abcea25a358b10a36fb05",
+      "bytes": 14181
+    },
+    {
+      "id": "pali_proverbs",
+      "titleMm": "ပါဠိသုဘာသိတနှင့် ဂါထာတိုများ",
+      "titleEn": "Proverbs & Dhammapada Verses",
+      "icon": "auto_awesome_rounded",
+      "asset": "assets/pali_data/pali_proverbs.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_proverbs.json",
+      "sha256": "544d00494176df8c1226142c5568efaeb505f3551ffec73d825e8bf97b0c9416",
+      "bytes": 9696
     }
   ]
 }

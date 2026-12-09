@@ -12,12 +12,14 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:palimala/main.dart';
 import 'package:palimala/app_data.dart';
 import 'package:palimala/remote_app_config.dart';
+import 'package:palimala/shorebird_update_service.dart';
 
 String _withoutGenderMarker(String paliRoman) =>
     paliRoman.replaceFirst(RegExp(r' \([MFN/]+\)$'), '');
@@ -685,7 +687,7 @@ void main() {
           .map((category) => category.titleMm)
           .toSet();
 
-      expect(appData, hasLength(8));
+      expect(appData, hasLength(13));
       expect(
         categoryTitles,
         containsAll([
@@ -695,8 +697,13 @@ void main() {
           'ကြိယာဝိသေသနပုဒ်များ',
           'နိပါတ်ပုဒ်များ',
           'ပါဠိစကားပြောခန်း',
+          'ပါဠိဝါကျရေးနည်း',
           'ပါဠိစကားပြောပုံစံများ',
           'ပါဠိပုံပြင်များ',
+          'သဗ္ဗနာမ်ပုဒ်များ',
+          'ဥပသာရပုဒ် ၂၀',
+          'ပါဠိသုဘာသိတနှင့် ဂါထာတိုများ',
+          'နေ့စဉ်သုံး စကားစုတိုများ',
         ]),
       );
       expect(categoryTitles, isNot(contains('ကိတ်ကြိယာပုဒ်များ')));
@@ -938,7 +945,8 @@ void main() {
         .firstWhere((category) => category.id == 'dialogues')
         .subCategories
         .firstWhere(
-          (sub) => sub.titleMm == 'ကျောင်းနှင့် စာသင်ခန်းဆိုင်ရာ ပါဠိစကားပြောခန်း',
+          (sub) =>
+              sub.titleMm == 'ကျောင်းနှင့် စာသင်ခန်းဆိုင်ရာ ပါဠိစကားပြောခန်း',
         );
     final firstDialogueWord = classroomDialogueSub.dialogueList!.first;
     final firstAnswer = find.widgetWithText(
@@ -1072,7 +1080,7 @@ void main() {
   });
 
   test('Data manifest exposes every split data set with a valid hash', () {
-    expect(AppDataRepository.datasets, hasLength(8));
+    expect(AppDataRepository.datasets, hasLength(13));
     for (final dataset in AppDataRepository.datasets) {
       expect(dataset.sha256, matches(RegExp(r'^[a-f0-9]{64}$')));
       expect(dataset.bytes, greaterThan(0), reason: dataset.id);
@@ -1322,4 +1330,207 @@ void main() {
     expect(find.text('ပါဠိစကားပြောပုံစံများ'), findsOneWidget);
     expect(find.text('ဤအမျိုးအစားတွင် သင်ခန်းစာ မရှိသေးပါ။'), findsOneWidget);
   });
+
+  testWidgets(
+    'HomeScreen keeps category grid at two columns after remote refresh',
+    (WidgetTester tester) async {
+      Map<String, Object?> configJson(int columns) => {
+        'schemaVersion': 1,
+        'categories': [
+          {
+            'id': 'nouns',
+            'titleMm': 'နာမ်ပုဒ်များ',
+            'titleEn': 'Nouns (Nāma)',
+            'icon': 'menu_book_rounded',
+            'visible': true,
+            'order': 10,
+          },
+        ],
+        'theme': {
+          'light': {
+            'primary': '#8C1D11',
+            'secondary': '#D97706',
+            'surface': '#FDFBF7',
+            'background': '#F7F3ED',
+          },
+          'dark': {
+            'primary': '#E7A08A',
+            'secondary': '#F3B95F',
+            'surface': '#302925',
+            'background': '#211C19',
+          },
+        },
+        'home': {
+          'showDailyWord': true,
+          'showStatistics': true,
+          'showExploreHeading': true,
+          'columns': columns,
+        },
+      };
+
+      SharedPreferences.setMockInitialValues({});
+      await RemoteAppConfigRepository.refresh(
+        client: MockClient(
+          (_) async =>
+              http.Response.bytes(utf8.encode(jsonEncode(configJson(2))), 200),
+        ),
+        remoteUri: Uri.https('example.invalid', '/app_config.json'),
+      );
+      appData = RemoteAppConfigRepository.current.apply(
+        AppDataRepository.categories,
+      );
+
+      final selectedTab = ValueNotifier<int>(0);
+      addTearDown(selectedTab.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: HomeScreen(
+            currentLang: AppLanguage.myanmar,
+            onLanguageToggle: () {},
+            selectedTab: selectedTab,
+            savedWords: const {},
+            onSavedWordToggle: (_) {},
+            textScale: 1,
+            onTextScaleChanged: (_) {},
+            isDarkMode: false,
+            onThemeChanged: (_) {},
+            onCheckCodeUpdate: () async {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final initialGrid = tester.widget<GridView>(find.byType(GridView));
+      expect(
+        (initialGrid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+            .crossAxisCount,
+        2,
+      );
+
+      await RemoteAppConfigRepository.refresh(
+        client: MockClient(
+          (_) async =>
+              http.Response.bytes(utf8.encode(jsonEncode(configJson(2))), 200),
+        ),
+        remoteUri: Uri.https('example.invalid', '/app_config.json'),
+      );
+      await tester.pump();
+
+      final updatedGrid = tester.widget<GridView>(find.byType(GridView));
+      expect(
+        (updatedGrid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+            .crossAxisCount,
+        2,
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      SharedPreferences.setMockInitialValues({});
+      appData = AppDataRepository.categories;
+    },
+  );
+
+  testWidgets('PaliLearningApp shows Shorebird update dialog and restart prompt', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final fakeShorebird = _FakeShorebirdUpdateService(
+      available: true,
+      checkResult: ShorebirdUpdateStatus.outdated,
+      downloadResult: const ShorebirdPatchState(
+        ShorebirdPatchStateKind.newPatchReady,
+        patchNumber: 1,
+      ),
+    );
+
+    await tester.pumpWidget(
+      PaliLearningApp(shorebirdUpdateService: fakeShorebird),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('အက်ပ်အပ်ဒိတ် ရှိသည်'), findsOneWidget);
+    await tester.tap(find.text('ယခု အပ်ဒိတ်လုပ်ရန်'));
+    await tester.pumpAndSettle();
+
+    expect(fakeShorebird.downloadCalls, 1);
+    expect(find.text('အပ်ဒိတ် အဆင်သင့်ဖြစ်ပါပြီ'), findsOneWidget);
+    expect(find.textContaining('Patch 1'), findsOneWidget);
+
+    await tester.tap(find.text('နောက်မှ'));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Manual Shorebird check shows feedback for upToDate and errors', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final fakeShorebird = _FakeShorebirdUpdateService(
+      available: true,
+      checkResult: ShorebirdUpdateStatus.upToDate,
+    );
+
+    await tester.pumpWidget(
+      PaliLearningApp(shorebirdUpdateService: fakeShorebird),
+    );
+    await tester.pumpAndSettle();
+
+    // Startup check stays silent on upToDate.
+    expect(find.byType(SnackBar), findsNothing);
+
+    await _tapNavigationIcon(tester, Icons.settings_outlined);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်'),
+      200,
+    );
+    await tester.tap(find.text('အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('အက်ပ်သည် နောက်ဆုံးဗားရှင်း ဖြစ်နေပါပြီ။'), findsOneWidget);
+
+    fakeShorebird.checkError = const ShorebirdUpdateException(
+      ShorebirdUpdateFailure.network,
+    );
+    await tester.tap(find.text('အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။'),
+      findsOneWidget,
+    );
+  });
+}
+
+class _FakeShorebirdUpdateService implements ShorebirdUpdateService {
+  _FakeShorebirdUpdateService({
+    required this.available,
+    required this.checkResult,
+    this.downloadResult = const ShorebirdPatchState(
+      ShorebirdPatchStateKind.noNextPatch,
+    ),
+  });
+
+  final bool available;
+  final ShorebirdUpdateStatus checkResult;
+  final ShorebirdPatchState downloadResult;
+  Object? checkError;
+  int downloadCalls = 0;
+
+  @override
+  bool get isAvailable => available;
+
+  @override
+  Future<ShorebirdUpdateStatus> check() async {
+    if (checkError != null) throw checkError!;
+    return checkResult;
+  }
+
+  @override
+  Future<ShorebirdPatchState> readPatchState() async => downloadResult;
+
+  @override
+  Future<ShorebirdPatchState> downloadAndVerify() async {
+    downloadCalls++;
+    return downloadResult;
+  }
 }

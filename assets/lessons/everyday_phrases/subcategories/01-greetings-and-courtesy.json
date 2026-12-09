@@ -1,0 +1,78 @@
+{
+  "titleMm": "နှုတ်ဆက်စကားနှင့် ယဉ်ကျေးမှုစကားစုများ",
+  "titleEn": "Greetings and Courtesy",
+  "vocabList": [
+    {
+      "paliMm": "မင်္ဂလံ ဟောတု။",
+      "paliRoman": "Maṅgalaṃ hotu.",
+      "translateMm": "မင်္ဂလာပါ။",
+      "translateEn": "Hello / May there be blessings."
+    },
+    {
+      "paliMm": "သုပ္ပဘာတံ။",
+      "paliRoman": "Suppabhātaṃ.",
+      "translateMm": "မင်္ဂလာနံနက်ခင်းပါ။",
+      "translateEn": "Good morning."
+    },
+    {
+      "paliMm": "သုဘသာယနှံ။",
+      "paliRoman": "Subhasāyanhaṃ.",
+      "translateMm": "မင်္ဂလာညနေခင်းပါ။",
+      "translateEn": "Good evening."
+    },
+    {
+      "paliMm": "သုဘရတ္တိ။",
+      "paliRoman": "Subharatti.",
+      "translateMm": "ကောင်းသောညပါ။",
+      "translateEn": "Good night."
+    },
+    {
+      "paliMm": "ကစ္စိ တေ ခမနီယံ။",
+      "paliRoman": "Kacci te khamanīyaṃ?",
+      "translateMm": "နေကောင်းကျန်းမာပါရဲ့လား။",
+      "translateEn": "How are you? (I hope you are well.)"
+    },
+    {
+      "paliMm": "အာမ၊ အဟံ အရောဂေါ အသ္မိ။",
+      "paliRoman": "Āma, ahaṃ arogo asmi.",
+      "translateMm": "ဟုတ်ကဲ့၊ ကျွန်တော် နေကောင်းပါတယ်။",
+      "translateEn": "Yes, I am healthy and well."
+    },
+    {
+      "paliMm": "သာဓု၊ ဗဟုကာရော အသိ။",
+      "paliRoman": "Sādhu, bahukāro asi.",
+      "translateMm": "ကျေးဇူးအများကြီး တင်ပါတယ်။",
+      "translateEn": "Thank you very much."
+    },
+    {
+      "paliMm": "ခမထ မေ။",
+      "paliRoman": "Khamatha me.",
+      "translateMm": "ကျွန်တော့်ကို ခွင့်လွှတ်ပါ (တောင်းပန်ပါတယ်)။",
+      "translateEn": "Please forgive me / Excuse me."
+    },
+    {
+      "paliMm": "သွာဂတံ ဟောတု။",
+      "paliRoman": "Svāgataṃ hotu.",
+      "translateMm": "ကြိုဆိုပါတယ်။",
+      "translateEn": "Welcome!"
+    },
+    {
+      "paliMm": "သုခီ ဟောဟိ။",
+      "paliRoman": "Sukhī hohi.",
+      "translateMm": "ချမ်းသာပါစေ။",
+      "translateEn": "May you be happy!"
+    },
+    {
+      "paliMm": "ပုန ဒဿနာယ။",
+      "paliRoman": "Puna dassanāya.",
+      "translateMm": "နောက်မှ ပြန်တွေ့ကြမယ်။",
+      "translateEn": "See you again!"
+    },
+    {
+      "paliMm": "သာဓု၊ သာဓု၊ သာဓု။",
+      "paliRoman": "Sādhu, sādhu, sādhu.",
+      "translateMm": "သာဓု၊ သာဓု၊ သာဓု (ကောင်းလေစွ)။",
+      "translateEn": "Well done! Excellent!"
+    }
+  ]
+}

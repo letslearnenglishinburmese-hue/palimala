@@ -1,0 +1,186 @@
+{
+  "titleMm": "သယ်ယူပို့ဆောင်ရေးနှင့် ယာဉ်များ",
+  "titleEn": "Transportation and Vehicles",
+  "vocabList": [
+    {
+      "paliMm": "ယာန (န)",
+      "paliRoman": "Yāna (N)",
+      "translateMm": "ယာဉ်",
+      "translateEn": "Vehicle",
+      "example": {
+        "paliMm": "ပုရိသော ယာနေန နဂရံ ဂစ္ဆတိ။",
+        "paliRoman": "Puriso yānena nagaraṃ gacchati.",
+        "translateMm": "ယောက်ျားက ယာဉ်နဲ့ မြို့ကို သွားနေတယ်။",
+        "translateEn": "The man goes to the city by vehicle."
+      }
+    },
+    {
+      "paliMm": "ရထ (ပု)",
+      "paliRoman": "Ratha (M)",
+      "translateMm": "ရထား၊ မော်တော်ကား",
+      "translateEn": "Chariot, Car",
+      "example": {
+        "paliMm": "သာရထိ ရထံ ဝေဂေန စာလေတိ။",
+        "paliRoman": "Sārathi rathaṃ vegena cāleti.",
+        "translateMm": "ယာဉ်မောင်းက ကားကို မြန်မြန် မောင်းနှင်နေတယ်။",
+        "translateEn": "The driver drives the car swiftly."
+      }
+    },
+    {
+      "paliMm": "သကဋ (ပု/န)",
+      "paliRoman": "Sakaṭa (M/N)",
+      "translateMm": "လှည်း",
+      "translateEn": "Cart, Wagon",
+      "example": {
+        "paliMm": "ကဿကော သကဋေန ဓညံ ဝဟတိ။",
+        "paliRoman": "Kassako sakaṭena dhaññaṃ vahati.",
+        "translateMm": "လယ်သမားက လှည်းနဲ့ စပါးသီးနှံတွေ သယ်ဆောင်နေတယ်။",
+        "translateEn": "The farmer carries grain by cart."
+      }
+    },
+    {
+      "paliMm": "နာဝါ (ထီ)",
+      "paliRoman": "Nāvā (F)",
+      "translateMm": "လှေ၊ သင်္ဘော",
+      "translateEn": "Boat, Ship",
+      "example": {
+        "paliMm": "ဇနာ နာဝါယ နဒိံ တရန္တိ။",
+        "paliRoman": "Janā nāvāya nadiṃ taranti.",
+        "translateMm": "လူတွေ လှေနဲ့ မြစ်ကို ဖြတ်ကူးနေကြတယ်။",
+        "translateEn": "People cross the river by boat."
+      }
+    },
+    {
+      "paliMm": "မဟာနာဝါ (ထီ)",
+      "paliRoman": "Mahānāvā (F)",
+      "translateMm": "သင်္ဘောကြီး",
+      "translateEn": "Large ship",
+      "example": {
+        "paliMm": "မဟာနာဝါ သမုဒ္ဒေ ဂစ္ဆတိ။",
+        "paliRoman": "Mahānāvā samudde gacchati.",
+        "translateMm": "သင်္ဘောကြီးက သမုဒ္ဒရာထဲမှာ ခုတ်မောင်းနေတယ်။",
+        "translateEn": "The large ship sails on the ocean."
+      }
+    },
+    {
+      "paliMm": "အာကာသယာန (န)",
+      "paliRoman": "Ākāsayāna (N)",
+      "translateMm": "လေယာဉ်ပျံ",
+      "translateEn": "Airplane",
+      "example": {
+        "paliMm": "အာကာသယာနံ အာကာသေ ဥပ္ပတတိ။",
+        "paliRoman": "Ākāsayānaṃ ākāse uppatati.",
+        "translateMm": "လေယာဉ်ပျံက ကောင်းကင်မှာ ပျံသန်းနေတယ်။",
+        "translateEn": "The airplane flies in the sky."
+      }
+    },
+    {
+      "paliMm": "ဓူမရထ (ပု)",
+      "paliRoman": "Dhūmaratha (M)",
+      "translateMm": "မီးရထား",
+      "translateEn": "Train",
+      "example": {
+        "paliMm": "အာဂန္တုကာ ဓူမရထေန ခိပ္ပံ ဂစ္ဆန္တိ။",
+        "paliRoman": "Āgantukā dhūmarathena khippaṃ gacchanti.",
+        "translateMm": "ခရီးသည်တွေ မီးရထားနဲ့ မြန်မြန် သွားနေကြတယ်။",
+        "translateEn": "Travelers go quickly by train."
+      }
+    },
+    {
+      "paliMm": "ဒွိစက္ကယာန (န)",
+      "paliRoman": "Dvicakkayāna (N)",
+      "translateMm": "စက်ဘီး",
+      "translateEn": "Bicycle",
+      "example": {
+        "paliMm": "သိဿော ဒွိစက္ကယာနေန ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
+        "paliRoman": "Sisso dvicakkayānena vijjālayaṃ gacchati.",
+        "translateMm": "ကျောင်းသားက စက်ဘီးနဲ့ ကျောင်းကို သွားနေတယ်။",
+        "translateEn": "The student goes to school by bicycle."
+      }
+    },
+    {
+      "paliMm": "မဟာရထ / ဗဟုဇနရထ (ပု)",
+      "paliRoman": "Mahāratha / Bahujanaratha (M)",
+      "translateMm": "ဘတ်စ်ကား",
+      "translateEn": "Bus",
+      "example": {
+        "paliMm": "ဗဟဝေါ ဇနာ မဟာရထံ အာရုဟန္တိ။",
+        "paliRoman": "Bahavo janā mahārathaṃ āruhanti.",
+        "translateMm": "လူအများကြီး ဘတ်စ်ကားပေါ် တက်နေကြတယ်။",
+        "translateEn": "Many people board the bus."
+      }
+    },
+    {
+      "paliMm": "သိဝိကာ (ထီ)",
+      "paliRoman": "Sivikā (F)",
+      "translateMm": "ဝေါယာဉ်၊ ထမ်းစင်",
+      "translateEn": "Palanquin, Litter",
+      "example": {
+        "paliMm": "ပုရိသာ ဂိလာနံ သိဝိကာယ နေန္တိ။",
+        "paliRoman": "Purisā gilānaṃ sivikāya nenti.",
+        "translateMm": "ယောက်ျားတွေက လူနာကို ထမ်းစင်နဲ့ သယ်ဆောင်သွားကြတယ်။",
+        "translateEn": "The men carry the sick person on a litter."
+      }
+    },
+    {
+      "paliMm": "ကုလ္လ (ပု/န)",
+      "paliRoman": "Kulla (M/N)",
+      "translateMm": "ဖောင်",
+      "translateEn": "Raft",
+      "example": {
+        "paliMm": "ပုရိသော ကုလ္လေန ပါရံ ဂစ္ဆတိ။",
+        "paliRoman": "Puriso kullena pāraṃ gacchati.",
+        "translateMm": "ယောက်ျားက ဖောင်နဲ့ တစ်ဖက်ကမ်းကို ကူးသွားတယ်။",
+        "translateEn": "The man goes to the other shore by raft."
+      }
+    },
+    {
+      "paliMm": "သေတု (ပု)",
+      "paliRoman": "Setu (M)",
+      "translateMm": "တံတား",
+      "translateEn": "Bridge",
+      "example": {
+        "paliMm": "ရထာ သေတုနာ နဒိံ အတိက္ကမန္တိ။",
+        "paliRoman": "Rathā setunā nadiṃ atikkamanti.",
+        "translateMm": "ကားတွေ တံတားပေါ်ကနေ မြစ်ကို ဖြတ်ကျော်သွားကြတယ်။",
+        "translateEn": "Cars cross the river over the bridge."
+      }
+    },
+    {
+      "paliMm": "မဂ္ဂ (ပု)",
+      "paliRoman": "Magga (M)",
+      "translateMm": "လမ်း၊ ခရီးလမ်း",
+      "translateEn": "Road, Path",
+      "example": {
+        "paliMm": "အယံ မဂ္ဂေါ ဝိတ္ထတော စ သမော စ ဟောတိ။",
+        "paliRoman": "Ayaṃ maggo vitthato ca samo ca hoti.",
+        "translateMm": "ဒီလမ်းက ကျယ်လည်းကျယ်ပြီး ညီညာပြန့်ပြူးတယ်။",
+        "translateEn": "This road is wide and smooth."
+      }
+    },
+    {
+      "paliMm": "ပတ္တန (န)",
+      "paliRoman": "Pattana (N)",
+      "translateMm": "ဆိပ်ကမ်း",
+      "translateEn": "Port, Harbor",
+      "example": {
+        "paliMm": "နာဝါ ပတ္တနေ တိဋ္ဌတိ။",
+        "paliRoman": "Nāvā pattane tiṭṭhati.",
+        "translateMm": "သင်္ဘောက ဆိပ်ကမ်းမှာ ဆိုက်ကပ်ရပ်နားနေတယ်။",
+        "translateEn": "The ship is docked at the harbor."
+      }
+    },
+    {
+      "paliMm": "စက္က (န)",
+      "paliRoman": "Cakka (N)",
+      "translateMm": "ဘီး",
+      "translateEn": "Wheel",
+      "example": {
+        "paliMm": "ရထဿ စက္ကံ ခိပ္ပံ ပရိဝတ္တတိ။",
+        "paliRoman": "Rathassa cakkaṃ khippaṃ parivattati.",
+        "translateMm": "ကားဘီးက မြန်မြန် လည်ပတ်နေတယ်။",
+        "translateEn": "The wheel of the vehicle turns rapidly."
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "titleMm": "ကျောင်းတိုက်၌ ဆရာတော်နှင့် လျှောက်ထားပြောဆိုခြင်း",
+  "titleEn": "Talking with a Monk at the Monastery",
+  "dialogueList": [
+    {
+      "speakerMm": "ဥပါသကော (ဒါယကာ)",
+      "speakerEn": "Upāsako (Lay Devotee)",
+      "paliMm": "ဝန္ဒာမိ ဘန္တေ။ ကစ္စိ ဘန္တေ ခမနီယံ၊ ကစ္စိ ယာပနီယံ?",
+      "paliRoman": "Vandāmi bhante. Kacci bhante khamanīyaṃ, kacci yāpanīyaṃ?",
+      "translateMm": "ရှိခိုးပါတယ် အရှင်ဘုရား။ အရှင်ဘုရား ကျန်းမာတော်မူပါရဲ့လား၊ မျှတတော်မူပါရဲ့လားဘုရား။",
+      "translateEn": "I pay homage, Venerable Sir. I hope you are well and keeping comfortably."
+    },
+    {
+      "speakerMm": "ထေရော (ဆရာတော်)",
+      "speakerEn": "Thero (Elder Monk)",
+      "paliMm": "သုခီ ဟောဟိ၊ ဥပါသက။ အာမ၊ အဟံ အရောဂေါ အသ္မိ။ တွံ ကသ္မာ အာဂတော?",
+      "paliRoman": "Sukhī hohi, upāsaka. Āma, ahaṃ arogo asmi. Tvaṃ kasmā āgato?",
+      "translateMm": "ချမ်းသာပါစေ ဒါယကာ။ ဟုတ်တယ်၊ ဦးဇင်း ကျန်းမာပါတယ်။ ဒါယကာ ဘာကိစ္စနဲ့ လာတာလဲ။",
+      "translateEn": "May you be happy, lay devotee. Yes, I am well. What brings you here?"
+    },
+    {
+      "speakerMm": "ဥပါသကော (ဒါယကာ)",
+      "speakerEn": "Upāsako (Lay Devotee)",
+      "paliMm": "ဘန္တေ၊ အဇ္ဇ ဥပေါသထဒိဝသော ဟောတိ။ အဟံ အဋ္ဌသီလံ သမာဒိယိတုံ အာဂတော။",
+      "paliRoman": "Bhante, ajja uposathadivaso hoti. Ahaṃ aṭṭhasīlaṃ samādiyituṃ āgato.",
+      "translateMm": "အရှင်ဘုရား၊ ဒီနေ့ ဥပုသ်နေ့ဖြစ်ပါတယ်။ တပည့်တော် ရှစ်ပါးသီလ ခံယူဆောက်တည်ဖို့ လာခဲ့တာပါဘုရား။",
+      "translateEn": "Venerable Sir, today is the Uposatha day. I have come to undertake the eight precepts."
+    },
+    {
+      "speakerMm": "ထေရော (ဆရာတော်)",
+      "speakerEn": "Thero (Elder Monk)",
+      "paliMm": "သာဓု၊ သာဓု၊ ဥပါသက။ ဣဓ နိသီဒဟိ၊ သီလံ ဒဿာမိ။",
+      "paliRoman": "Sādhu, sādhu, upāsaka. Idha nisīdahi, sīlaṃ dassāmi.",
+      "translateMm": "သာဓု၊ သာဓု ဒါယကာ။ ဒီမှာထိုင်ပါ၊ သီလပေးပါ့မယ်။",
+      "translateEn": "Well done, well done, lay devotee. Please sit here; I will administer the precepts."
+    },
+    {
+      "speakerMm": "ဥပါသကော (ဒါယကာ)",
+      "speakerEn": "Upāsako (Lay Devotee)",
+      "paliMm": "ဘန္တေ၊ သွေ ပါတော မယှံ ဂေဟေ ပိဏ္ဍပါတံ ဂဏှိတုံ အာဂစ္ဆတု။",
+      "paliRoman": "Bhante, sve pāto mayhaṃ gehe piṇḍapātaṃ gaṇhituṃ āgacchatu.",
+      "translateMm": "အရှင်ဘုရား၊ မနက်ဖြန် နံနက်ခင်း တပည့်တော်အိမ်မှာ ဆွမ်းဘုဉ်းပေးကြွတော်မူပါဘုရား။",
+      "translateEn": "Venerable Sir, please come to my house tomorrow morning to accept alms food."
+    },
+    {
+      "speakerMm": "ထေရော (ဆရာတော်)",
+      "speakerEn": "Thero (Elder Monk)",
+      "paliMm": "သာဓု၊ ဥပါသက။ အဟံ သွေ ပါတော တုယှံ ဂေဟံ အာဂမိဿာမိ။",
+      "paliRoman": "Sādhu, upāsaka. Ahaṃ sve pāto tuyhaṃ gehaṃ āgamissāmi.",
+      "translateMm": "ကောင်းပါပြီ ဒါယကာ။ ဦးဇင်း မနက်ဖြန်မနက် ဒါယကာ့အိမ်ကို ကြွခဲ့ပါ့မယ်။",
+      "translateEn": "Very well, lay devotee. I will come to your house tomorrow morning."
+    },
+    {
+      "speakerMm": "ဥပါသကော (ဒါယကာ)",
+      "speakerEn": "Upāsako (Lay Devotee)",
+      "paliMm": "ဗဟုကာရော အသိ ဘန္တေ။ ဣဒါနိ ဂမိဿာမိ၊ ဝန္ဒာမိ ဘန္တေ။",
+      "paliRoman": "Bahukāro asi bhante. Idāni gamissāmi, vandāmi bhante.",
+      "translateMm": "ကျေးဇူးကြီးမားလှပါတယ် အရှင်ဘုရား။ အခု ပြန်ခွင့်ပြုပါဦးဘုရား၊ ရှိခိုးပါတယ်ဘုရား။",
+      "translateEn": "Thank you very much, Venerable Sir. I will take my leave now; I pay homage, Venerable Sir."
+    },
+    {
+      "speakerMm": "ထေရော (ဆရာတော်)",
+      "speakerEn": "Thero (Elder Monk)",
+      "paliMm": "သုခေန ဂစ္ဆဟိ၊ ဥပါသက။ နိစ္စံ အပ္ပမတ္တော ဟောဟိ။",
+      "paliRoman": "Sukhena gacchahi, upāsaka. Niccaṃ appamatto hohi.",
+      "translateMm": "ချမ်းသာစွာ ပြန်ပါ ဒါယကာ။ အမြဲတမ်း သတိတရားနဲ့ မမေ့မလျော့ နေထိုင်ပါ။",
+      "translateEn": "Go in peace, lay devotee. Always be heedful."
+    }
+  ]
+}

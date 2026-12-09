@@ -1,0 +1,139 @@
+{
+  "titleMm": "ပါဠိသုဘာသိတနှင့် ဂါထာတိုများ",
+  "titleEn": "Proverbs & Dhammapada Verses",
+  "icon": "auto_awesome_rounded",
+  "subCategories": [
+    {
+      "titleMm": "ဓမ္မပဒ ဂါထာတိုများ",
+      "titleEn": "Dhammapada Verses",
+      "vocabList": [
+        {
+          "paliMm": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+          "paliRoman": "Manopubbaṅgamā dhammā, manoseṭṭhā manomayā.",
+          "translateMm": "နာမ်တရားတို့သည် စိတ်လျှင် ရှေ့သွားရှိကုန်၏၊ စိတ်လျှင် အကြီးအမှူးရှိကုန်၏၊ စိတ်ဖြင့် ပြီးကုန်၏။ (ဓမ္မပဒ-၁)",
+          "translateEn": "Mind precedes all mental states; mind is their chief, they are all mind-wrought. (Dhp 1)"
+        },
+        {
+          "paliMm": "န ဟိ ဝေရေန ဝေရာနိ၊ သမ္မန္တီဓ ကုဒါစနံ။",
+          "paliRoman": "Na hi verena verāni, sammantīdha kudācanaṃ.",
+          "translateMm": "ဤလောက၌ ရန်တုံ့ပြန်ခြင်းဖြင့် ရန်ငြိုးတို့သည် မည်သည့်အခါမျှ မငြိမ်းအေးနိုင်ကုန်။ (ဓမ္မပဒ-၅)",
+          "translateEn": "Hatred is never appeased by hatred in this world. (Dhp 5)"
+        },
+        {
+          "paliMm": "အပ္ပမာဒေါ အမတပဒံ၊ ပမာဒေါ မစ္စုနော ပဒံ။",
+          "paliRoman": "Appamādo amatapadaṃ, pamādo maccuno padaṃ.",
+          "translateMm": "မမေ့မလျော့ခြင်းသည် မသေရာနိဗ္ဗာန်၏ အကြောင်းတည်း၊ မေ့လျော့ခြင်းသည် သေခြင်း၏ အကြောင်းတည်း။ (ဓမ္မပဒ-၂၁)",
+          "translateEn": "Heedfulness is the path to the Deathless; heedlessness is the path to death. (Dhp 21)"
+        },
+        {
+          "paliMm": "စိတ္တံ ဒန္တံ သုခါဝဟံ။",
+          "paliRoman": "Cittaṃ dantaṃ sukhāvahaṃ.",
+          "translateMm": "ယဉ်ကျေးဆုံးမပြီးသော စိတ်သည် ချမ်းသာသုခကို ဆောင်ကြဉ်းပေး၏။ (ဓမ္မပဒ-၃၅)",
+          "translateEn": "A tamed mind brings happiness. (Dhp 35)"
+        },
+        {
+          "paliMm": "အတ္တာ ဟိ အတ္တနော နာထော။",
+          "paliRoman": "Attā hi attano nātho.",
+          "translateMm": "မိမိသည်သာလျှင် မိမိ၏ ကိုးကွယ်ရာ ဖြစ်၏။ (ဓမ္မပဒ-၁၆၀)",
+          "translateEn": "Oneself indeed is one's own protector. (Dhp 160)"
+        },
+        {
+          "paliMm": "သဗ္ဗပါပဿ အကရဏံ၊ ကုသလဿ ဥပသမ္ပဒါ။",
+          "paliRoman": "Sabbapāpassa akaraṇaṃ, kusalassa upasampadā.",
+          "translateMm": "မကောင်းမှုဟူသမျှ မပြုခြင်း၊ ကုသိုလ်ကောင်းမှုကို ပြည့်စုံစေခြင်း။ (ဓမ္မပဒ-၁၈၃)",
+          "translateEn": "To avoid all evil, to cultivate good. (Dhp 183)"
+        },
+        {
+          "paliMm": "ခန္တီ ပရမံ တပေါ တိတိက္ခာ။",
+          "paliRoman": "Khantī paramaṃ tapo titikkhā.",
+          "translateMm": "သည်းခံခြင်းသည် အမြတ်ဆုံးသော အကျင့်တရား ဖြစ်၏။ (ဓမ္မပဒ-၁၈၄)",
+          "translateEn": "Forbearance and patience are the highest spiritual practice. (Dhp 184)"
+        },
+        {
+          "paliMm": "အာရောဂျပရမာ လာဘာ၊ သန္တုဋ္ဌိပရမံ ဓနံ။",
+          "paliRoman": "Ārogyaparamā lābhā, santuṭṭhiparamaṃ dhanaṃ.",
+          "translateMm": "အနာရောဂါကင်းခြင်းသည် အမြတ်ဆုံးလာဘ်တည်း၊ ရောင့်ရဲခြင်းသည် အမြတ်ဆုံးဥစ္စာတည်း။ (ဓမ္မပဒ-၂၀၄)",
+          "translateEn": "Health is the greatest gain; contentment is the greatest wealth. (Dhp 204)"
+        },
+        {
+          "paliMm": "အက္ကောဓေန ဇိနေ ကောဓံ၊ အသာဓုံ သာဓုနာ ဇိနေ။",
+          "paliRoman": "Akkodhena jine kodhaṃ, asādhuṃ sādhunā jine.",
+          "translateMm": "အမျက်မထွက်ခြင်းဖြင့် အမျက်ကို အောင်ရာ၏၊ မကောင်းမှုကို ကောင်းမှုဖြင့် အောင်ရာ၏။ (ဓမ္မပဒ-၂၂၃)",
+          "translateEn": "Overcome anger by non-anger; overcome evil by good. (Dhp 223)"
+        },
+        {
+          "paliMm": "သဗ္ဗဒါနံ ဓမ္မဒါနံ ဇိနာတိ။",
+          "paliRoman": "Sabbadānaṃ dhammadānaṃ jināti.",
+          "translateMm": "တရားအလှူသည် အလှူအားလုံးကို အောင်နိုင်၏။ (ဓမ္မပဒ-၃၅၄)",
+          "translateEn": "The gift of Dhamma excels all gifts. (Dhp 354)"
+        }
+      ]
+    },
+    {
+      "titleMm": "လောကနီတိနှင့် သုဘာသိတများ",
+      "titleEn": "Lokanīti and Wise Sayings",
+      "vocabList": [
+        {
+          "paliMm": "ဝိဇ္ဇာ ဒဒါတိ ဝိနယံ။",
+          "paliRoman": "Vijjā dadāti vinayaṃ.",
+          "translateMm": "ပညာသည် ယဉ်ကျေးသိမ်မွေ့မှုကို ပေးစွမ်း၏။",
+          "translateEn": "Knowledge bestows discipline and humility."
+        },
+        {
+          "paliMm": "သီလံ လောကေ အနုတ္တရံ။",
+          "paliRoman": "Sīlaṃ loke anuttaraṃ.",
+          "translateMm": "သီလသည် လောက၌ အမြတ်ဆုံး ဖြစ်၏။",
+          "translateEn": "Virtue is supreme in the world."
+        },
+        {
+          "paliMm": "သစ္စံ ဝေ အမတာ ဝါစာ။",
+          "paliRoman": "Saccaṃ ve amatā vācā.",
+          "translateMm": "မှန်ကန်သောစကားသည် အမြိုက်ရေကဲ့သို့ ချိုမြိန်၏။",
+          "translateEn": "Truth indeed is undying speech."
+        },
+        {
+          "paliMm": "ပညာ နရာနံ ရတနံ။",
+          "paliRoman": "Paññā narānaṃ ratanaṃ.",
+          "translateMm": "ပညာသည် လူတို့၏ ရတနာ ဖြစ်၏။",
+          "translateEn": "Wisdom is the jewel of human beings."
+        },
+        {
+          "paliMm": "ဝီရိယေန ဒုက္ခံ အစ္စေတိ။",
+          "paliRoman": "Vīriyena dukkhaṃ acceti.",
+          "translateMm": "လုံ့လဝီရိယဖြင့် ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်၏။",
+          "translateEn": "Through energy and effort one overcomes suffering."
+        },
+        {
+          "paliMm": "သဒ္ဓါ ဗီဇံ တပေါ ဝုဋ္ဌိ။",
+          "paliRoman": "Saddhā bījaṃ tapo vuṭṭhi.",
+          "translateMm": "သဒ္ဓါတရားသည် မျိုးစေ့၊ ခြိုးခြံကျင့်မှုသည် မိုးရေ ဖြစ်၏။",
+          "translateEn": "Faith is the seed and spiritual practice is the rain."
+        },
+        {
+          "paliMm": "ဓမ္မော ဟဝေ ရက္ခတိ ဓမ္မစာရိံ။",
+          "paliRoman": "Dhammo have rakkhati dhammacāriṃ.",
+          "translateMm": "တရားကျင့်သူကို တရားတော်က ပြန်လည်စောင့်ရှောက်၏။",
+          "translateEn": "The Dhamma surely protects the one who practices the Dhamma."
+        },
+        {
+          "paliMm": "သမဂ္ဂါနံ တပေါ သုခေါ။",
+          "paliRoman": "Samaggānaṃ tapo sukho.",
+          "translateMm": "ညီညွတ်သူတို့၏ အကျင့်သည် ချမ်းသာ၏။",
+          "translateEn": "Happy is the practice of those who live in harmony."
+        },
+        {
+          "paliMm": "သဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု။",
+          "paliRoman": "Sabbe sattā averā hontu.",
+          "translateMm": "သတ္တဝါအားလုံး ဘေးရန်ကင်းကြပါစေ။",
+          "translateEn": "May all beings be free from enmity."
+        },
+        {
+          "paliMm": "စိရံ တိဋ္ဌတု သဒ္ဓမ္မော။",
+          "paliRoman": "Ciraṃ tiṭṭhatu saddhammo.",
+          "translateMm": "သူတော်ကောင်းတရား ကြာရှည်စွာ တည်တံ့ပါစေ။",
+          "translateEn": "May the true Dhamma endure for a long time."
+        }
+      ]
+    }
+  ]
+}

@@ -230,4 +230,42 @@ void main() {
       'This sentence was created only for testing.',
     );
   });
+
+  test('persists downloaded datasets and marks them upToDate across app restarts', () async {
+    final bytes = utf8.encode(_storyDatasetJson);
+    final digest = sha256.convert(bytes).toString();
+    final manifest = _manifest(hash: digest, id: 'pali_stories');
+    final online = MockClient((request) async {
+      if (request.url.path.endsWith('pali_data_manifest.json')) {
+        return http.Response.bytes(utf8.encode(manifest), 200);
+      }
+      return http.Response.bytes(Uint8List.fromList(bytes), 200);
+    });
+
+    await AppDataRepository.loadBundled();
+    await AppDataRepository.checkForUpdates(
+      client: online,
+      manifestUri: Uri.parse(_manifestUri),
+    );
+    final dataset = AppDataRepository.datasets.single;
+    expect(dataset.id, 'pali_stories');
+    expect(await AppDataRepository.downloadDataset(dataset, client: online), isTrue);
+    expect(AppDataRepository.statusOf(dataset), DatasetStatus.upToDate);
+    expect(AppDataRepository.hasDownloadedCopy(dataset), isTrue);
+
+    // Simulate app restart completely offline
+    final offline = MockClient(
+      (_) async => throw http.ClientException('offline'),
+    );
+    await AppDataRepository.load(
+      client: offline,
+      manifestUri: Uri.parse(_manifestUri),
+      timeout: const Duration(milliseconds: 10),
+    );
+
+    final restartedDataset = AppDataRepository.datasets.single;
+    expect(restartedDataset.id, 'pali_stories');
+    expect(AppDataRepository.statusOf(restartedDataset), DatasetStatus.upToDate);
+    expect(AppDataRepository.hasDownloadedCopy(restartedDataset), isTrue);
+  });
 }

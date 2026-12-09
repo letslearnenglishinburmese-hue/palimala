@@ -5,6 +5,11 @@
   "subCategoryFiles": [
     "subcategories/01-shopping-in-pali.json",
     "subcategories/02-classroom-and-school-life.json",
-    "subcategories/03-traveling-in-pali.json"
+    "subcategories/03-traveling-in-pali.json",
+    "subcategories/04-greetings-and-introductions.json",
+    "subcategories/05-at-the-monastery.json",
+    "subcategories/06-health-and-clinic.json",
+    "subcategories/07-at-the-restaurant.json",
+    "subcategories/08-phone-conversation.json"
   ]
 }

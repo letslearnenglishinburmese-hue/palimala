@@ -219,7 +219,8 @@ class HomeOptions {
         stats is! bool ||
         heading is! bool ||
         columns is! int ||
-        (columns != 2 && columns != 3)) {
+        columns < 1 ||
+        columns > 3) {
       throw const FormatException('home option value is invalid.');
     }
     return HomeOptions(

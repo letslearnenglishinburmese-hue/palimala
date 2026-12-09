@@ -1,0 +1,9 @@
+{
+  "titleMm": "ဥပသာရပုဒ် ၂၀",
+  "titleEn": "Prefixes (Upasagga)",
+  "icon": "auto_awesome_mosaic_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-upasagga-part-1.json",
+    "subcategories/02-upasagga-part-2.json"
+  ]
+}

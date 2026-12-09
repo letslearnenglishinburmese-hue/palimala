@@ -1,0 +1,102 @@
+{
+  "titleMm": "ပုဂ္ဂိုလ်ပြ သဗ္ဗနာမ်များ",
+  "titleEn": "Personal Pronouns",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ",
+      "paliRoman": "Ahaṃ",
+      "translateMm": "ငါ၊ ကျွန်ုပ်",
+      "translateEn": "I",
+      "example": {
+        "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခာမိ။",
+        "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhāmi.",
+        "translateMm": "ငါ ပါဠိဘာသာကို သင်ယူနေတယ်။",
+        "translateEn": "I am learning the Pāḷi language."
+      }
+    },
+    {
+      "paliMm": "မယံ",
+      "paliRoman": "Mayaṃ",
+      "translateMm": "ငါတို့၊ ကျွန်ုပ်တို့",
+      "translateEn": "We",
+      "example": {
+        "paliMm": "မယံ ဝိဟာရံ ဂစ္ဆာမ။",
+        "paliRoman": "Mayaṃ vihāraṃ gacchāma.",
+        "translateMm": "ငါတို့ ကျောင်းတိုက်ကို သွားနေကြတယ်။",
+        "translateEn": "We are going to the monastery."
+      }
+    },
+    {
+      "paliMm": "တွံ",
+      "paliRoman": "Tvaṃ",
+      "translateMm": "မင်း၊ သင်",
+      "translateEn": "You (singular)",
+      "example": {
+        "paliMm": "တွံ ကုဟိံ ဂစ္ဆသိ။",
+        "paliRoman": "Tvaṃ kuhiṃ gacchasi?",
+        "translateMm": "မင်း ဘယ်ကို သွားနေသလဲ။",
+        "translateEn": "Where are you going?"
+      }
+    },
+    {
+      "paliMm": "တုမှေ",
+      "paliRoman": "Tumhe",
+      "translateMm": "သင်တို့",
+      "translateEn": "You (plural)",
+      "example": {
+        "paliMm": "တုမှေ ဓမ္မံ သုဏာထ။",
+        "paliRoman": "Tumhe dhammaṃ suṇātha.",
+        "translateMm": "သင်တို့ တရားတော်ကို နာကြားကြပါ။",
+        "translateEn": "You all listen to the Dhamma."
+      }
+    },
+    {
+      "paliMm": "သော",
+      "paliRoman": "So",
+      "translateMm": "သူ၊ ထိုသူ (ပုလ္လိင်)",
+      "translateEn": "He, That (masculine)",
+      "example": {
+        "paliMm": "သော ပေါတ္ထကံ ပဌတိ။",
+        "paliRoman": "So potthakaṃ paṭhati.",
+        "translateMm": "သူ စာအုပ်ဖတ်နေတယ်။",
+        "translateEn": "He is reading a book."
+      }
+    },
+    {
+      "paliMm": "သာ",
+      "paliRoman": "Sā",
+      "translateMm": "သူမ၊ ထိုသူမ (ဣတ္ထိလိင်)",
+      "translateEn": "She, That (feminine)",
+      "example": {
+        "paliMm": "သာ ပုပ္ဖာနိ ဩစိနာတိ။",
+        "paliRoman": "Sā pupphāni ocināti.",
+        "translateMm": "သူမ ပန်းတွေ ခူးနေတယ်။",
+        "translateEn": "She is picking flowers."
+      }
+    },
+    {
+      "paliMm": "တံ",
+      "paliRoman": "Taṃ",
+      "translateMm": "ထိုအရာ (နပုလ္လိင်)",
+      "translateEn": "It, That (neuter)",
+      "example": {
+        "paliMm": "တံ ဖလံ မဓုရံ ဟောတိ။",
+        "paliRoman": "Taṃ phalaṃ madhuraṃ hoti.",
+        "translateMm": "အဲဒီအသီးက ချိုမြိန်တယ်။",
+        "translateEn": "That fruit is sweet."
+      }
+    },
+    {
+      "paliMm": "တေ",
+      "paliRoman": "Te",
+      "translateMm": "သူတို့",
+      "translateEn": "They",
+      "example": {
+        "paliMm": "တေ ဂါမေ ဝသန္တိ။",
+        "paliRoman": "Te gāme vasanti.",
+        "translateMm": "သူတို့ ရွာမှာ နေထိုင်ကြတယ်။",
+        "translateEn": "They live in the village."
+      }
+    }
+  ]
+}

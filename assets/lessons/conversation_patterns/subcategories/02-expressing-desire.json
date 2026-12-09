@@ -1,0 +1,38 @@
+{
+  "titleMm": "...ချင်တယ်",
+  "titleEn": "...want to do something",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + တုံ + ဣစ္ဆတိ\nအဓိပ္ပာယ် — (လုပ်)ချင်တယ်၊ (လုပ်)လိုတယ်။",
+  "descriptionEn": "Pattern — Subject + verb stem + tuṃ + icchati\nMeaning — want to / wish to do something.",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခိတုံ ဣစ္ဆာမိ။",
+      "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhituṃ icchāmi.",
+      "translateMm": "ငါ ပါဠိဘာသာကို သင်ယူချင်တယ်။",
+      "translateEn": "I want to learn the Pāḷi language."
+    },
+    {
+      "paliMm": "တွံ ဝိဟာရံ ဂန္တုံ ဣစ္ဆသိ။",
+      "paliRoman": "Tvaṃ vihāraṃ gantuṃ icchasi.",
+      "translateMm": "မင်း ကျောင်းတိုက်ကို သွားချင်တယ်။",
+      "translateEn": "You want to go to the monastery."
+    },
+    {
+      "paliMm": "သော ဓမ္မံ သောတုံ ဣစ္ဆတိ။",
+      "paliRoman": "So dhammaṃ sotuṃ icchati.",
+      "translateMm": "သူ တရားတော်ကို နာကြားချင်တယ်။",
+      "translateEn": "He wants to listen to the Dhamma."
+    },
+    {
+      "paliMm": "သာ သီတလံ ဥဒကံ ပါတုံ ဣစ္ဆတိ။",
+      "paliRoman": "Sā sītalaṃ udakaṃ pātuṃ icchati.",
+      "translateMm": "သူမ ရေအေး သောက်ချင်တယ်။",
+      "translateEn": "She wants to drink cold water."
+    },
+    {
+      "paliMm": "မယံ သန္တိံ လဘိတုံ ဣစ္ဆာမ။",
+      "paliRoman": "Mayaṃ santiṃ labhituṃ icchāma.",
+      "translateMm": "ငါတို့ ငြိမ်းချမ်းမှုကို ရရှိချင်ကြတယ်။",
+      "translateEn": "We want to attain peace."
+    }
+  ]
+}

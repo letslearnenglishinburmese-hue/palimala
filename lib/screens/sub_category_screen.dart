@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_data.dart';
 import '../main.dart' show AppLanguage;
 import '../widgets/language_mode_switcher.dart';
@@ -99,6 +100,29 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
     return widget.category.icon;
   }
 
+  String _emojiForVerbSubCategory(SubCategory subCat) {
+    final text = subCat.titleEn.toLowerCase();
+    if (text.contains('academic') || text.contains('learning')) return '📚';
+    if (text.contains('emotional')) return '😊';
+    if (text.contains('travel')) return '🚗';
+    if (text.contains('cooking') || text.contains('kitchen')) return '🍳';
+    if (text.contains('daily life')) return '📅';
+    if (text.contains('communication')) return '💬';
+    if (text.contains('physical') || text.contains('gesture')) return '🏃';
+    if (text.contains('governance') || text.contains('conflict')) return '⚖️';
+    if (text.contains('religious') || text.contains('spiritual')) return '🧘';
+    if (text.contains('commerce') || text.contains('trade')) return '🛒';
+    if (text.contains('cognition') || text.contains('thinking')) return '🧠';
+    if (text.contains('possession') || text.contains('giving')) return '🎁';
+    if (text.contains('natural')) return '🌦️';
+    if (text.contains('cleaning') || text.contains('maintenance')) return '🧹';
+    if (text.contains('change') || text.contains('becoming')) return '🔄';
+    if (text.contains('eating') || text.contains('drinking')) return '🍽️';
+    if (text.contains('living') || text.contains('resting')) return '🛏️';
+    if (text.contains('creation') || text.contains('production')) return '🏗️';
+    return '🏃';
+  }
+
   @override
   Widget build(BuildContext context) {
     final isMm = _currentLang == AppLanguage.myanmar;
@@ -190,11 +214,17 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
                               ),
                               borderRadius: BorderRadius.circular(14),
                             ),
-                            child: Icon(
-                              icon,
-                              size: 26,
-                              color: colors.onSecondaryContainer,
-                            ),
+                            child: widget.category.id == 'verbs'
+                                ? Text(
+                                    _emojiForVerbSubCategory(subCat),
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(fontSize: 26),
+                                  )
+                                : Icon(
+                                    icon,
+                                    size: 26,
+                                    color: colors.onSecondaryContainer,
+                                  ),
                           ),
                           const SizedBox(height: 10),
                           Text(

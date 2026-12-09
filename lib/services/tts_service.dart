@@ -43,7 +43,8 @@ class TtsService {
   }
 
   /// Checks whether the device has the Kannada ("kn-IN") TTS voice used
-  /// for Pāḷi pronunciation. Returns `true` if available or undetermined.
+  /// for Pāḷi pronunciation. A failed check is reported as unavailable so
+  /// the interface can explain why audio did not play.
   static Future<bool> isVoiceAvailable() async {
     if (_cachedVoiceAvailable != null) return _cachedVoiceAvailable!;
     try {
@@ -53,7 +54,7 @@ class TtsService {
       _cachedVoiceAvailable = available;
       return available;
     } catch (_) {
-      return true;
+      return false;
     }
   }
 

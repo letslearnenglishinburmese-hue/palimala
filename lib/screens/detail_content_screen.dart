@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
 import '../app_data.dart';
 import '../main.dart' show AppLanguage;
 import '../services/tts_service.dart';
@@ -81,18 +82,13 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     if (dialogues != null && dialogues.isNotEmpty) {
       return [
         for (final d in dialogues)
-          (
-            wordRoman: d.paliRoman,
-            wordMm: d.paliMm,
-            exampleRoman: null,
-          ),
+          (wordRoman: d.paliRoman, wordMm: d.paliMm, exampleRoman: null),
       ];
     }
     return const [];
   }
 
   Future<void> _speakWithCheck(String paliRoman, bool isMm) async {
-    await TtsService.speakPali(paliRoman);
     if (!mounted || _warnedMissingVoice) return;
     final available = await TtsService.isVoiceAvailable();
     if (!available && mounted) {
@@ -106,7 +102,9 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
           ),
         ),
       );
+      return;
     }
+    await TtsService.speakPali(paliRoman);
   }
 
   void _startAutoPlay({int startIndex = 0}) {
@@ -394,8 +392,9 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                           ? Icons.play_arrow_rounded
                           : Icons.pause_rounded,
                     ),
-                    onPressed:
-                        _isAutoPlayPaused ? _resumeAutoPlay : _pauseAutoPlay,
+                    onPressed: _isAutoPlayPaused
+                        ? _resumeAutoPlay
+                        : _pauseAutoPlay,
                   ),
                   IconButton(
                     tooltip: isMm ? 'နောက်စကားလုံး' : 'Next',
@@ -765,6 +764,120 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     return null;
   }
 
+  String _verbEmojiForItem(VocabItem item) {
+    final text = '${item.paliRoman} ${item.translateEn} ${item.translateMm}'
+        .toLowerCase();
+    if (text.contains('learn') ||
+        text.contains('study') ||
+        text.contains('သင်')) {
+      return '📚';
+    }
+    if (text.contains('teach') || text.contains('သင်ကြား')) {
+      return '🧑‍🏫';
+    }
+    if (text.contains('ask') ||
+        text.contains('question') ||
+        text.contains('မေး')) {
+      return '❓';
+    }
+    if (text.contains('answer') || text.contains('ဖြေ')) {
+      return '💬';
+    }
+    if (text.contains('write') ||
+        text.contains('compose') ||
+        text.contains('ရေး')) {
+      return '✍️';
+    }
+    if (text.contains('read') || text.contains('ဖတ်')) {
+      return '📖';
+    }
+    if (text.contains('walk') ||
+        text.contains('အကွင်း') ||
+        text.contains('လမ်း')) {
+      return '🚶';
+    }
+    if (text.contains('run') || text.contains('ပြေး')) {
+      return '🏃';
+    }
+    if (text.contains('cook') ||
+        text.contains('စား') ||
+        text.contains('ချက်')) {
+      return '🍳';
+    }
+    if (text.contains('eat') || text.contains('စား')) {
+      return '🍽️';
+    }
+    if (text.contains('drink') || text.contains('သောက်')) {
+      return '🥤';
+    }
+    if (text.contains('sleep') ||
+        text.contains('rest') ||
+        text.contains('အိပ်')) {
+      return '🛏️';
+    }
+    if (text.contains('sit') || text.contains('ထိုင်')) {
+      return '🪑';
+    }
+    if (text.contains('stand') || text.contains('ရပ်')) {
+      return '🧍';
+    }
+    if (text.contains('listen') ||
+        text.contains('hear') ||
+        text.contains('နား')) {
+      return '👂';
+    }
+    if (text.contains('speak') ||
+        text.contains('talk') ||
+        text.contains('ပြော')) {
+      return '🗣️';
+    }
+    if (text.contains('give') || text.contains('ပေး')) {
+      return '🎁';
+    }
+    if (text.contains('take') ||
+        text.contains('receive') ||
+        text.contains('ယူ')) {
+      return '🤲';
+    }
+    if (text.contains('buy') || text.contains('ဝယ်')) {
+      return '🛒';
+    }
+    if (text.contains('sell') || text.contains('ရောင်း')) {
+      return '🏪';
+    }
+    if (text.contains('clean') ||
+        text.contains('cleaning') ||
+        text.contains('သန့်')) {
+      return '🧹';
+    }
+    if (text.contains('build') ||
+        text.contains('make') ||
+        text.contains('တည်')) {
+      return '🏗️';
+    }
+    if (text.contains('think') ||
+        text.contains('contemplate') ||
+        text.contains('တွေး')) {
+      return '🧠';
+    }
+    if (text.contains('see') ||
+        text.contains('observe') ||
+        text.contains('ကြည့်')) {
+      return '👁️';
+    }
+    if (text.contains('pray') ||
+        text.contains('meditate') ||
+        text.contains('ဘုရား')) {
+      return '🧘';
+    }
+    if (text.contains('travel') ||
+        text.contains('go') ||
+        text.contains('သွား')) {
+      return '🚗';
+    }
+    return '🏃';
+  }
+
   Widget _buildHighlightedExampleText({
     required String sentence,
     required String rawKeyword,
@@ -822,6 +935,9 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     final list = widget.subCategory.vocabList ?? [];
     final colors = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
+    final isVerbChapter = widget.subCategory.titleEn.toLowerCase().contains(
+      'verb',
+    );
 
     return ListView.builder(
       controller: _scrollController,
@@ -922,7 +1038,9 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       IconButton(
                         visualDensity: VisualDensity.compact,
                         tooltip: widget.savedWords.contains(item.paliRoman)
-                            ? (isMm ? 'မှတ်ထားမှုမှ ဖယ်ရန်' : 'Remove saved word')
+                            ? (isMm
+                                  ? 'မှတ်ထားမှုမှ ဖယ်ရန်'
+                                  : 'Remove saved word')
                             : (isMm ? 'သိမ်းရန်' : 'Save word'),
                         icon: Icon(
                           widget.savedWords.contains(item.paliRoman)
@@ -945,14 +1063,39 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text(
-                    primaryWord,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: colors.primary,
-                      height: 1.3,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          primaryWord,
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                            color: colors.primary,
+                            height: 1.3,
+                          ),
+                        ),
+                      ),
+                      if (isVerbChapter) ...[
+                        const SizedBox(width: 10),
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: colors.secondaryContainer.withValues(
+                              alpha: 0.75,
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Text(
+                            _verbEmojiForItem(item),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 26),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: 8),
                   if (isHidden)
@@ -1010,10 +1153,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                           bottomRight: Radius.circular(12),
                         ),
                         border: Border(
-                          left: BorderSide(
-                            color: colors.primary,
-                            width: 3.5,
-                          ),
+                          left: BorderSide(color: colors.primary, width: 3.5),
                         ),
                       ),
                       child: Row(

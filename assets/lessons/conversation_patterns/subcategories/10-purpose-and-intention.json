@@ -1,0 +1,38 @@
+{
+  "titleMm": "...ဖို့အတွက် (ရည်ရွယ်ချက်)",
+  "titleEn": "In order to... / To... (Purpose)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + တုံ + သွား/လာ ကြိယာ (ဂစ္ဆတိ / အာဂစ္ဆတိ)\nအဓိပ္ပာယ် — ...ဖို့အတွက် သွားတယ် / လာတယ်။",
+  "descriptionEn": "Pattern — Subject + verb stem + tuṃ (infinitive) + motion verb\nMeaning — go / come in order to do something.",
+  "vocabList": [
+    {
+      "paliMm": "ဥပါသကော ဓမ္မံ သောတုံ ဝိဟာရံ ဂစ္ဆတိ။",
+      "paliRoman": "Upāsako dhammaṃ sotuṃ vihāraṃ gacchati.",
+      "translateMm": "ဥပါသကာက တရားနာဖို့အတွက် ကျောင်းတိုက်ကို သွားတယ်။",
+      "translateEn": "The lay devotee goes to the monastery to listen to the Dhamma."
+    },
+    {
+      "paliMm": "သာ ဖလာနိ ကိဏိတုံ အာပဏံ ဂစ္ဆတိ။",
+      "paliRoman": "Sā phalāni kiṇituṃ āpaṇaṃ gacchati.",
+      "translateMm": "သူမ သစ်သီးဝယ်ဖို့အတွက် ဈေးကို သွားတယ်။",
+      "translateEn": "She goes to the market to buy fruits."
+    },
+    {
+      "paliMm": "သိဿာ ပါဠိံ သိက္ခိတုံ ဝိဇ္ဇာလယံ အာဂစ္ဆန္တိ။",
+      "paliRoman": "Sissā pāḷiṃ sikkhituṃ vijjālayaṃ āgacchanti.",
+      "translateMm": "ကျောင်းသားတွေ ပါဠိသင်ယူဖို့အတွက် ကျောင်းကို လာကြတယ်။",
+      "translateEn": "Students come to school to study Pāḷi."
+    },
+    {
+      "paliMm": "အဟံ မိတ္တံ ပဿိတုံ နဂရံ ဂစ္ဆာမိ။",
+      "paliRoman": "Ahaṃ mittaṃ passituṃ nagaraṃ gacchāmi.",
+      "translateMm": "ငါ မိတ်ဆွေနဲ့ တွေ့ဖို့အတွက် မြို့ကို သွားတယ်။",
+      "translateEn": "I go to the city to see a friend."
+    },
+    {
+      "paliMm": "ဘိက္ခု ပိဏ္ဍပါတံ စရိတုံ ဂါမံ ပဝိသတိ။",
+      "paliRoman": "Bhikkhu piṇḍapātaṃ carituṃ gāmaṃ pavisati.",
+      "translateMm": "ရဟန်းတော်က ဆွမ်းခံဖို့အတွက် ရွာထဲသို့ ဝင်တော်မူတယ်။",
+      "translateEn": "The monk enters the village to go on alms round."
+    }
+  ]
+}

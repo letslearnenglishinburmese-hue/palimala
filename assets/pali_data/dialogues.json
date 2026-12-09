@@ -212,6 +212,356 @@
           "translateEn": "Likewise, may your journey be safe and auspicious."
         }
       ]
+    },
+    {
+      "titleMm": "မိတ်ဆက်နှုတ်ဆက်ခြင်းဆိုင်ရာ ပါဠိစကားပြောခန်း",
+      "titleEn": "Greetings and Introductions",
+      "dialogueList": [
+        {
+          "speakerMm": "သုမနော (သုမန)",
+          "speakerEn": "Sumano (Sumana)",
+          "paliMm": "မင်္ဂလံ ဟောတု၊ မိတ္တ။ ကစ္စိ တေ ခမနီယံ?",
+          "paliRoman": "Maṅgalaṃ hotu, mitta. Kacci te khamanīyaṃ?",
+          "translateMm": "မင်္ဂလာပါ မိတ်ဆွေ။ နေကောင်းကျန်းမာပါရဲ့လား။",
+          "translateEn": "Hello, friend. How are you doing?"
+        },
+        {
+          "speakerMm": "အာနန္ဒော (အာနန္ဒာ)",
+          "speakerEn": "Ānando (Ānanda)",
+          "paliMm": "မင်္ဂလံ ဟောတု။ အာမ၊ အဟံ အရောဂေါ အသ္မိ။ တွံ ပန ကထံ အသိ?",
+          "paliRoman": "Maṅgalaṃ hotu. Āma, ahaṃ arogo asmi. Tvaṃ pana kathaṃ asi?",
+          "translateMm": "မင်္ဂလာပါ။ ဟုတ်ကဲ့၊ ကျွန်တော် နေကောင်းပါတယ်။ ခင်ဗျားရော ဘယ်လိုနေလဲ။",
+          "translateEn": "Hello. Yes, I am well. And how are you?"
+        },
+        {
+          "speakerMm": "သုမနော (သုမန)",
+          "speakerEn": "Sumano (Sumana)",
+          "paliMm": "အဟမ္ပိ သုခီ အသ္မိ။ တုယှံ နာမံ ကိံ ဟောတိ?",
+          "paliRoman": "Ahampi sukhī asmi. Tuyhaṃ nāmaṃ kiṃ hoti?",
+          "translateMm": "ကျွန်တော်လည်း နေကောင်းပါတယ်။ ခင်ဗျားနာမည် ဘယ်လိုခေါ်ပါသလဲ။",
+          "translateEn": "I am also well. What is your name?"
+        },
+        {
+          "speakerMm": "အာနန္ဒော (အာနန္ဒာ)",
+          "speakerEn": "Ānando (Ānanda)",
+          "paliMm": "မယှံ နာမံ အာနန္ဒော ဟောတိ။ တုယှံ နာမံ ကိံ?",
+          "paliRoman": "Mayhaṃ nāmaṃ Ānando hoti. Tuyhaṃ nāmaṃ kiṃ?",
+          "translateMm": "ကျွန်တော့်နာမည် အာနန္ဒာ ဖြစ်ပါတယ်။ ခင်ဗျားနာမည်ကရော။",
+          "translateEn": "My name is Ānanda. What is your name?"
+        },
+        {
+          "speakerMm": "သုမနော (သုမန)",
+          "speakerEn": "Sumano (Sumana)",
+          "paliMm": "အဟံ သုမနော အသ္မိ။ တွံ ကုဟိံ ဝသသိ?",
+          "paliRoman": "Ahaṃ Sumano asmi. Tvaṃ kuhiṃ vasasi?",
+          "translateMm": "ကျွန်တော်က သုမန ဖြစ်ပါတယ်။ ခင်ဗျား ဘယ်မှာ နေထိုင်ပါသလဲ။",
+          "translateEn": "I am Sumana. Where do you live?"
+        },
+        {
+          "speakerMm": "အာနန္ဒော (အာနန္ဒာ)",
+          "speakerEn": "Ānando (Ānanda)",
+          "paliMm": "အဟံ ဣမသ္မိံ နဂရေ ဝသာမိ၊ ပါဠိဘာသံ စ သိက္ခာမိ။",
+          "paliRoman": "Ahaṃ imasmiṃ nagare vasāmi, pāḷibhāsaṃ ca sikkhāmi.",
+          "translateMm": "ကျွန်တော် ဒီမြို့မှာ နေထိုင်ပြီး ပါဠိဘာသာကို သင်ယူနေပါတယ်။",
+          "translateEn": "I live in this city and I am studying the Pāḷi language."
+        },
+        {
+          "speakerMm": "သုမနော (သုမန)",
+          "speakerEn": "Sumano (Sumana)",
+          "paliMm": "သာဓု၊ တယာ သဒ္ဓိံ သမာဂမော မယှံ အတိဝိယ ပီတိကရော ဟောတိ။",
+          "paliRoman": "Sādhu, tayā saddhiṃ samāgamo mayhaṃ ativiya pītikaro hoti.",
+          "translateMm": "ကောင်းလိုက်တာ၊ ခင်ဗျားနဲ့ တွေ့ဆုံရတာ ကျွန်တော် အရမ်းဝမ်းသာပါတယ်။",
+          "translateEn": "Wonderful! Meeting you brings me great joy."
+        },
+        {
+          "speakerMm": "အာနန္ဒော (အာနန္ဒာ)",
+          "speakerEn": "Ānando (Ānanda)",
+          "paliMm": "မယှမ္ပိ တထေဝ။ ပုန ဒဿနာယ၊ မိတ္တ။",
+          "paliRoman": "Mayhampi tatheva. Puna dassanāya, mitta.",
+          "translateMm": "ကျွန်တော်လည်း အတူတူပါပဲ။ နောက်မှ ပြန်တွေ့ကြမယ်နော် မိတ်ဆွေ။",
+          "translateEn": "Likewise for me. See you again, friend."
+        }
+      ]
+    },
+    {
+      "titleMm": "ကျောင်းတိုက်၌ ဆရာတော်နှင့် လျှောက်ထားပြောဆိုခြင်း",
+      "titleEn": "Talking with a Monk at the Monastery",
+      "dialogueList": [
+        {
+          "speakerMm": "ဥပါသကော (ဒါယကာ)",
+          "speakerEn": "Upāsako (Lay Devotee)",
+          "paliMm": "ဝန္ဒာမိ ဘန္တေ။ ကစ္စိ ဘန္တေ ခမနီယံ၊ ကစ္စိ ယာပနီယံ?",
+          "paliRoman": "Vandāmi bhante. Kacci bhante khamanīyaṃ, kacci yāpanīyaṃ?",
+          "translateMm": "ရှိခိုးပါတယ် အရှင်ဘုရား။ အရှင်ဘုရား ကျန်းမာတော်မူပါရဲ့လား၊ မျှတတော်မူပါရဲ့လားဘုရား။",
+          "translateEn": "I pay homage, Venerable Sir. I hope you are well and keeping comfortably."
+        },
+        {
+          "speakerMm": "ထေရော (ဆရာတော်)",
+          "speakerEn": "Thero (Elder Monk)",
+          "paliMm": "သုခီ ဟောဟိ၊ ဥပါသက။ အာမ၊ အဟံ အရောဂေါ အသ္မိ။ တွံ ကသ္မာ အာဂတော?",
+          "paliRoman": "Sukhī hohi, upāsaka. Āma, ahaṃ arogo asmi. Tvaṃ kasmā āgato?",
+          "translateMm": "ချမ်းသာပါစေ ဒါယကာ။ ဟုတ်တယ်၊ ဦးဇင်း ကျန်းမာပါတယ်။ ဒါယကာ ဘာကိစ္စနဲ့ လာတာလဲ။",
+          "translateEn": "May you be happy, lay devotee. Yes, I am well. What brings you here?"
+        },
+        {
+          "speakerMm": "ဥပါသကော (ဒါယကာ)",
+          "speakerEn": "Upāsako (Lay Devotee)",
+          "paliMm": "ဘန္တေ၊ အဇ္ဇ ဥပေါသထဒိဝသော ဟောတိ။ အဟံ အဋ္ဌသီလံ သမာဒိယိတုံ အာဂတော။",
+          "paliRoman": "Bhante, ajja uposathadivaso hoti. Ahaṃ aṭṭhasīlaṃ samādiyituṃ āgato.",
+          "translateMm": "အရှင်ဘုရား၊ ဒီနေ့ ဥပုသ်နေ့ဖြစ်ပါတယ်။ တပည့်တော် ရှစ်ပါးသီလ ခံယူဆောက်တည်ဖို့ လာခဲ့တာပါဘုရား။",
+          "translateEn": "Venerable Sir, today is the Uposatha day. I have come to undertake the eight precepts."
+        },
+        {
+          "speakerMm": "ထေရော (ဆရာတော်)",
+          "speakerEn": "Thero (Elder Monk)",
+          "paliMm": "သာဓု၊ သာဓု၊ ဥပါသက။ ဣဓ နိသီဒဟိ၊ သီလံ ဒဿာမိ။",
+          "paliRoman": "Sādhu, sādhu, upāsaka. Idha nisīdahi, sīlaṃ dassāmi.",
+          "translateMm": "သာဓု၊ သာဓု ဒါယကာ။ ဒီမှာထိုင်ပါ၊ သီလပေးပါ့မယ်။",
+          "translateEn": "Well done, well done, lay devotee. Please sit here; I will administer the precepts."
+        },
+        {
+          "speakerMm": "ဥပါသကော (ဒါယကာ)",
+          "speakerEn": "Upāsako (Lay Devotee)",
+          "paliMm": "ဘန္တေ၊ သွေ ပါတော မယှံ ဂေဟေ ပိဏ္ဍပါတံ ဂဏှိတုံ အာဂစ္ဆတု။",
+          "paliRoman": "Bhante, sve pāto mayhaṃ gehe piṇḍapātaṃ gaṇhituṃ āgacchatu.",
+          "translateMm": "အရှင်ဘုရား၊ မနက်ဖြန် နံနက်ခင်း တပည့်တော်အိမ်မှာ ဆွမ်းဘုဉ်းပေးကြွတော်မူပါဘုရား။",
+          "translateEn": "Venerable Sir, please come to my house tomorrow morning to accept alms food."
+        },
+        {
+          "speakerMm": "ထေရော (ဆရာတော်)",
+          "speakerEn": "Thero (Elder Monk)",
+          "paliMm": "သာဓု၊ ဥပါသက။ အဟံ သွေ ပါတော တုယှံ ဂေဟံ အာဂမိဿာမိ။",
+          "paliRoman": "Sādhu, upāsaka. Ahaṃ sve pāto tuyhaṃ gehaṃ āgamissāmi.",
+          "translateMm": "ကောင်းပါပြီ ဒါယကာ။ ဦးဇင်း မနက်ဖြန်မနက် ဒါယကာ့အိမ်ကို ကြွခဲ့ပါ့မယ်။",
+          "translateEn": "Very well, lay devotee. I will come to your house tomorrow morning."
+        },
+        {
+          "speakerMm": "ဥပါသကော (ဒါယကာ)",
+          "speakerEn": "Upāsako (Lay Devotee)",
+          "paliMm": "ဗဟုကာရော အသိ ဘန္တေ။ ဣဒါနိ ဂမိဿာမိ၊ ဝန္ဒာမိ ဘန္တေ။",
+          "paliRoman": "Bahukāro asi bhante. Idāni gamissāmi, vandāmi bhante.",
+          "translateMm": "ကျေးဇူးကြီးမားလှပါတယ် အရှင်ဘုရား။ အခု ပြန်ခွင့်ပြုပါဦးဘုရား၊ ရှိခိုးပါတယ်ဘုရား။",
+          "translateEn": "Thank you very much, Venerable Sir. I will take my leave now; I pay homage, Venerable Sir."
+        },
+        {
+          "speakerMm": "ထေရော (ဆရာတော်)",
+          "speakerEn": "Thero (Elder Monk)",
+          "paliMm": "သုခေန ဂစ္ဆဟိ၊ ဥပါသက။ နိစ္စံ အပ္ပမတ္တော ဟောဟိ။",
+          "paliRoman": "Sukhena gacchahi, upāsaka. Niccaṃ appamatto hohi.",
+          "translateMm": "ချမ်းသာစွာ ပြန်ပါ ဒါယကာ။ အမြဲတမ်း သတိတရားနဲ့ မမေ့မလျော့ နေထိုင်ပါ။",
+          "translateEn": "Go in peace, lay devotee. Always be heedful."
+        }
+      ]
+    },
+    {
+      "titleMm": "ကျန်းမာရေးနှင့် ဆေးခန်းဆိုင်ရာ ပါဠိစကားပြောခန်း",
+      "titleEn": "Health and Visiting a Clinic",
+      "dialogueList": [
+        {
+          "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
+          "speakerEn": "Vejjo (Doctor)",
+          "paliMm": "အာဂစ္ဆဟိ၊ ဣဓ နိသီဒဟိ။ တုယှံ ကော ရောဂေါ ဥပ္ပန္နော?",
+          "paliRoman": "Āgacchahi, idha nisīdahi. Tuyhaṃ ko rogo uppanno?",
+          "translateMm": "လာပါ၊ ဒီမှာထိုင်ပါ။ ခင်ဗျား ဘာဝေဒနာ ဖြစ်နေပါသလဲ။",
+          "translateEn": "Come in, please sit here. What illness are you experiencing?"
+        },
+        {
+          "speakerMm": "ဂိလာနော (လူနာ)",
+          "speakerEn": "Gilāno (Patient)",
+          "paliMm": "အာစရိယ၊ ဟိယျော ပဋ္ဌာယ မယှံ သီသရောဂေါ စ ဍာဟော စ ဥပ္ပဇ္ဇတိ။",
+          "paliRoman": "Ācariya, hiyyo paṭṭhāya mayhaṃ sīsarogo ca ḍāho ca uppajjati.",
+          "translateMm": "ဆရာ၊ မနေ့ကစပြီး ကျွန်တော် ခေါင်းကိုက်ပြီး ကိုယ်ပူဖျားနေပါတယ်။",
+          "translateEn": "Doctor, since yesterday I have been having a headache and a fever."
+        },
+        {
+          "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
+          "speakerEn": "Vejjo (Doctor)",
+          "paliMm": "ကာသောပိ အတ္ထိ နု ခေါ?",
+          "paliRoman": "Kāsopi atthi nu kho?",
+          "translateMm": "ချောင်းဆိုးတာရော ရှိပါသေးလား။",
+          "translateEn": "Do you also have a cough?"
+        },
+        {
+          "speakerMm": "ဂိလာနော (လူနာ)",
+          "speakerEn": "Gilāno (Patient)",
+          "paliMm": "အာမ၊ ရတ္တိယံ အပ္ပကော ကာသော ဟောတိ၊ သရီရံ စ ဒုဗ္ဗလံ ဟောတိ။",
+          "paliRoman": "Āma, rattiyaṃ appako kāso hoti, sarīraṃ ca dubbalaṃ hoti.",
+          "translateMm": "ဟုတ်ကဲ့၊ ညဘက်မှာ ချောင်းနည်းနည်းဆိုးပြီး ကိုယ်လက်လည်း နုံးချည့်နေပါတယ်။",
+          "translateEn": "Yes, I have a slight cough at night, and my body feels weak."
+        },
+        {
+          "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
+          "speakerEn": "Vejjo (Doctor)",
+          "paliMm": "မာ စိန္တယိ။ အယံ သာမညဍာဟော ဧဝ။ အဟံ တုယှံ ဘေသဇ္ဇံ ဒဿာမိ။",
+          "paliRoman": "Mā cintayi. Ayaṃ sāmaññaḍāho eva. Ahaṃ tuyhaṃ bhesajjaṃ dassāmi.",
+          "translateMm": "မစိုးရိမ်ပါနဲ့။ ဒါက သာမန်အဖျားပဲ ဖြစ်ပါတယ်။ ကျွန်တော် ဆေးပေးလိုက်ပါ့မယ်။",
+          "translateEn": "Do not worry. This is just an ordinary fever. I will give you medicine."
+        },
+        {
+          "speakerMm": "ဂိလာနော (လူနာ)",
+          "speakerEn": "Gilāno (Patient)",
+          "paliMm": "ဣဒံ ဘေသဇ္ဇံ ကဒါ ပိဝိတဗ္ဗံ?",
+          "paliRoman": "Idaṃ bhesajjaṃ kadā pivitabbaṃ?",
+          "translateMm": "ဒီဆေးကို ဘယ်အချိန်မှာ သောက်ရမလဲခင်ဗျ။",
+          "translateEn": "When should I take this medicine?"
+        },
+        {
+          "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
+          "speakerEn": "Vejjo (Doctor)",
+          "paliMm": "ဘတ္တံ ဘုဉ္ဇိတွာ ပါတော စ သာယနှေ စ ပိဝဟိ။ ဥဏှံ ဥဒကံ စ ပိဝိတွာ ဝိဿမဟိ။",
+          "paliRoman": "Bhattaṃ bhuñjitvā pāto ca sāyanhe ca pivahi. Uṇhaṃ udakaṃ ca pivitvā vissamahi.",
+          "translateMm": "ထမင်းစားပြီး မနက်တစ်ကြိမ်၊ ညနေတစ်ကြိမ် သောက်ပါ။ ရေနွေးလေးသောက်ပြီး ကောင်းကောင်းအနားယူပါ။",
+          "translateEn": "Take it in the morning and evening after meals. Drink warm water and get plenty of rest."
+        },
+        {
+          "speakerMm": "ဂိလာနော (လူနာ)",
+          "speakerEn": "Gilāno (Patient)",
+          "paliMm": "သာဓု အာစရိယ၊ ဗဟုကာရော အသိ။",
+          "paliRoman": "Sādhu ācariya, bahukāro asi.",
+          "translateMm": "ဟုတ်ကဲ့ပါ ဆရာ၊ ကျေးဇူးအများကြီးတင်ပါတယ်။",
+          "translateEn": "Thank you very much, Doctor."
+        }
+      ]
+    },
+    {
+      "titleMm": "စားသောက်ဆိုင်နှင့် ထမင်းစားခန်းဆိုင်ရာ ပါဠိစကားပြောခန်း",
+      "titleEn": "At the Restaurant and Dining",
+      "dialogueList": [
+        {
+          "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+          "speakerEn": "Bhojanasālā pālo (Server)",
+          "paliMm": "သွာဂတံ ဟောတု။ ဣဓ နိသီဒထ။ တုမှေ ကိံ ဘုဉ္ဇိတုံ ဣစ္ဆထ?",
+          "paliRoman": "Svāgataṃ hotu. Idha nisīdatha. Tumhe kiṃ bhuñjituṃ icchatha?",
+          "translateMm": "ကြိုဆိုပါတယ်။ ဒီမှာထိုင်ပါခင်ဗျ။ ဘာသုံးဆောင်ချင်ပါသလဲ။",
+          "translateEn": "Welcome! Please sit here. What would you like to eat?"
+        },
+        {
+          "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+          "speakerEn": "Āgantuko (Guest)",
+          "paliMm": "အဇ္ဇ ကိံ ကိံ ဘောဇနံ အတ္ထိ?",
+          "paliRoman": "Ajja kiṃ kiṃ bhojanaṃ atthi?",
+          "translateMm": "ဒီနေ့ ဘာဟင်းလျာတွေ ရှိပါသလဲ။",
+          "translateEn": "What dishes are available today?"
+        },
+        {
+          "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+          "speakerEn": "Bhojanasālā pālo (Server)",
+          "paliMm": "ဥဏှံ ဘတ္တံ၊ သူပေါ၊ သာကဗျဉ္ဇနံ၊ မစ္ဆဗျဉ္ဇနံ စ မဓုရာနိ ဖလာနိ စ သန္တိ။",
+          "paliRoman": "Uṇhaṃ bhattaṃ, sūpo, sākabyañjanaṃ, macchabyañjanaṃ ca madhurāni phalāni ca santi.",
+          "translateMm": "ထမင်းပူပူ၊ ပဲဟင်း၊ ဟင်းသီးဟင်းရွက်ဟင်း၊ ငါးဟင်းနဲ့ ချိုမြိန်တဲ့ သစ်သီးတွေ ရှိပါတယ်။",
+          "translateEn": "We have hot rice, soup, vegetable curry, fish curry, and sweet fruits."
+        },
+        {
+          "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+          "speakerEn": "Āgantuko (Guest)",
+          "paliMm": "မယှံ ဘတ္တံ၊ သူပံ၊ သာကဗျဉ္ဇနံ စ ဒေဟိ။",
+          "paliRoman": "Mayhaṃ bhattaṃ, sūpaṃ, sākabyañjanaṃ ca dehi.",
+          "translateMm": "ကျွန်တော့်ကို ထမင်း၊ ပဲဟင်းနဲ့ ဟင်းသီးဟင်းရွက်ဟင်း ပေးပါ။",
+          "translateEn": "Please bring me rice, soup, and vegetable curry."
+        },
+        {
+          "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+          "speakerEn": "Bhojanasālā pālo (Server)",
+          "paliMm": "ပါနီယံ ကိံ ဣစ္ဆသိ? သီတလံ ဥဒကံ ဝါ ဖလရသော ဝါ အတ္ထိ။",
+          "paliRoman": "Pānīyaṃ kiṃ icchasi? Sītalaṃ udakaṃ vā phalaraso vā atthi.",
+          "translateMm": "သောက်စရာ ဘာယူမလဲခင်ဗျ။ ရေအေး ဒါမှမဟုတ် သစ်သီးဖျော်ရည် ရှိပါတယ်။",
+          "translateEn": "What would you like to drink? We have cold water or fruit juice."
+        },
+        {
+          "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+          "speakerEn": "Āgantuko (Guest)",
+          "paliMm": "မယှံ ဧကံ အမ္ဗဖလရသံ အာနေဟိ။ ဣဒံ ဘောဇနံ အတိဝိယ ရသဝန္တံ ဟောတိ။",
+          "paliRoman": "Mayhaṃ ekaṃ ambaphalarasaṃ ānehi. Idaṃ bhojanaṃ ativiya rasavantaṃ hoti.",
+          "translateMm": "သရက်သီးဖျော်ရည်တစ်ခွက် ယူခဲ့ပေးပါ။ ဒီအစားအစာက အရမ်းအရသာရှိတာပဲ။",
+          "translateEn": "Please bring me a glass of mango juice. This food is very delicious!"
+        },
+        {
+          "speakerMm": "ဘောဇနသာလာပါလော (ဆိုင်ဝန်ထမ်း)",
+          "speakerEn": "Bhojanasālā pālo (Server)",
+          "paliMm": "သာဓု၊ သုခေန ဘုဉ္ဇဟိ။ အညံ ကိဉ္စိ ဣစ္ဆသိ ကိံ?",
+          "paliRoman": "Sādhu, sukhena bhuñjahi. Aññaṃ kiñci icchasi kiṃ?",
+          "translateMm": "ဟုတ်ကဲ့၊ အေးအေးဆေးဆေး သုံးဆောင်ပါခင်ဗျ။ တခြား ဘာများလိုအပ်ပါသေးလဲ။",
+          "translateEn": "Thank you, please enjoy your meal. Would you like anything else?"
+        },
+        {
+          "speakerMm": "အာဂန္တုကော (ဧည့်သည်)",
+          "speakerEn": "Āgantuko (Guest)",
+          "paliMm": "အလံ ဣဒါနိ၊ တိတ္တော အသ္မိ။ ဣမံ မူလံ ဂဏှာဟိ၊ သာဓု။",
+          "paliRoman": "Alaṃ idāni, titto asmi. Imaṃ mūlaṃ gaṇhāhi, sādhu.",
+          "translateMm": "တော်ပါပြီ၊ ဗိုက်ပြည့်သွားပါပြီ။ ကျသင့်ငွေ ယူပါခင်ဗျ၊ ကျေးဇူးပါပဲ။",
+          "translateEn": "That is enough now, I am full. Please take the payment, thank you."
+        }
+      ]
+    },
+    {
+      "titleMm": "ဖုန်းပြောခြင်းဆိုင်ရာ ပါဠိစကားပြောခန်း",
+      "titleEn": "Talking on the Phone",
+      "dialogueList": [
+        {
+          "speakerMm": "ဝိဇယော (ဝိဇယ)",
+          "speakerEn": "Vijayo (Vijaya)",
+          "paliMm": "မင်္ဂလံ ဟောတု။ အဟံ ဝိဇယော ဘာသာမိ။ တွံ ကော အသိ?",
+          "paliRoman": "Maṅgalaṃ hotu. Ahaṃ Vijayo bhāsāmi. Tvaṃ ko asi?",
+          "translateMm": "မင်္ဂလာပါ။ ကျွန်တော် ဝိဇယ ပြောနေပါတယ်။ တစ်ဖက်က ဘယ်သူပါလဲ။",
+          "translateEn": "Hello. This is Vijaya speaking. Who is calling?"
+        },
+        {
+          "speakerMm": "မေတ္တာ (မေတ္တာ)",
+          "speakerEn": "Mettā (Mettā)",
+          "paliMm": "မင်္ဂလံ ဟောတု၊ ဝိဇယ။ အဟံ မေတ္တာ အသ္မိ။ မယှံ သဒ္ဒံ သုဏာသိ ကိံ?",
+          "paliRoman": "Maṅgalaṃ hotu, Vijaya. Ahaṃ Mettā asmi. Mayhaṃ saddaṃ suṇāsi kiṃ?",
+          "translateMm": "မင်္ဂလာပါ ဝိဇယ။ ကျွန်မ မေတ္တာပါ။ ကျွန်မအသံကို ကောင်းကောင်းကြားရရဲ့လား။",
+          "translateEn": "Hello, Vijaya. It is Mettā. Can you hear my voice clearly?"
+        },
+        {
+          "speakerMm": "ဝိဇယော (ဝိဇယ)",
+          "speakerEn": "Vijayo (Vijaya)",
+          "paliMm": "အာမ၊ သုဋ္ဌု သုဏာမိ။ တွံ ဣဒါနိ ကုဟိံ အသိ?",
+          "paliRoman": "Āma, suṭṭhu suṇāmi. Tvaṃ idāni kuhiṃ asi?",
+          "translateMm": "ဟုတ်ကဲ့၊ ကောင်းကောင်းကြားရပါတယ်။ နင် အခု ဘယ်မှာရောက်နေတာလဲ။",
+          "translateEn": "Yes, I hear you clearly. Where are you right now?"
+        },
+        {
+          "speakerMm": "မေတ္တာ (မေတ္တာ)",
+          "speakerEn": "Mettā (Mettā)",
+          "paliMm": "အဟံ ဂေဟေ အသ္မိ။ သွေ သာယနှေ မယံ ပါဠိသိက္ခာပန္တိံ ဂမိဿာမ ကိံ?",
+          "paliRoman": "Ahaṃ gehe asmi. Sve sāyanhe mayaṃ pāḷisikkhāpantiṃ gamissāma kiṃ?",
+          "translateMm": "ကျွန်မ အိမ်မှာပါ။ မနက်ဖြန် ညနေကျရင် ငါတို့ ပါဠိသင်တန်းကို သွားကြမယ်မဟုတ်လား။",
+          "translateEn": "I am at home. Are we going to the Pāḷi class tomorrow evening?"
+        },
+        {
+          "speakerMm": "ဝိဇယော (ဝိဇယ)",
+          "speakerEn": "Vijayo (Vijaya)",
+          "paliMm": "အာမ၊ အဟံ ပဉ္စဝါဒနေ တုယှံ ဂေဟံ အာဂမိဿာမိ။",
+          "paliRoman": "Āma, ahaṃ pañcavādane tuyhaṃ gehaṃ āgamissāmi.",
+          "translateMm": "ဟုတ်တယ်၊ ငါ ညနေ ၅ နာရီမှာ နင့်အိမ်ကို လာခဲ့မယ်။",
+          "translateEn": "Yes, I will come to your house at five o'clock."
+        },
+        {
+          "speakerMm": "မေတ္တာ (မေတ္တာ)",
+          "speakerEn": "Mettā (Mettā)",
+          "paliMm": "သာဓု၊ ပါဠိပေါတ္ထကံ အာနေတုံ မာ ပမဇ္ဇဟိ။",
+          "paliRoman": "Sādhu, pāḷipotthakaṃ ānetuṃ mā pamajjahi.",
+          "translateMm": "ကောင်းပြီ၊ ပါဠိစာအုပ် ယူလာဖို့ မမေ့နဲ့နော်။",
+          "translateEn": "Great, do not forget to bring your Pāḷi book."
+        },
+        {
+          "speakerMm": "ဝိဇယော (ဝိဇယ)",
+          "speakerEn": "Vijayo (Vijaya)",
+          "paliMm": "န ပမဇ္ဇိဿာမိ။ သွေ ပုန ပဿိဿာမ။",
+          "paliRoman": "Na pamajjissāmi. Sve puna passissāma.",
+          "translateMm": "မမေ့ပါဘူး။ မနက်ဖြန်မှ ပြန်တွေ့ကြမယ်နော်။",
+          "translateEn": "I will not forget. We will see each other again tomorrow."
+        },
+        {
+          "speakerMm": "မေတ္တာ (မေတ္တာ)",
+          "speakerEn": "Mettā (Mettā)",
+          "paliMm": "သာဓု၊ သုဘရတ္တိ ဟောတု။",
+          "paliRoman": "Sādhu, subharatti hotu.",
+          "translateMm": "ဟုတ်ကဲ့၊ ကောင်းသောညပါ။",
+          "translateEn": "Okay, good night!"
+        }
+      ]
     }
   ]
 }

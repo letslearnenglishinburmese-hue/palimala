@@ -1,14 +1,13 @@
 import 'dart:async';
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_data.dart';
-import 'firebase_options.dart';
 import 'remote_app_config.dart';
 import 'screens/home_screen.dart';
+import 'services/pali_chat_service.dart';
 import 'shorebird_update_service.dart';
 
 export 'screens/data_download_sheet.dart';
@@ -24,6 +23,7 @@ export 'services/tts_service.dart';
 export 'widgets/language_mode_switcher.dart';
 
 late List<MainCategory> appData;
+bool appDataLoadFailed = false;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +32,7 @@ Future<void> main() async {
   } on Object catch (error) {
     // Keep the shell usable even if local preferences or bundled lessons fail.
     appData = const [];
+    appDataLoadFailed = true;
     debugPrint(
       'Local lesson bootstrap failed; opening the offline app shell: $error',
     );
@@ -44,12 +45,11 @@ Future<void> main() async {
   }
   runApp(const PaliLearningApp());
   unawaited(
-    Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    ).then<void>((_) {}).catchError((Object error) {
+    PaliChatService.ensureFirebaseInitialized().catchError((Object error) {
       debugPrint(
         'Firebase initialization failed; offline features remain available: $error',
       );
+      return false;
     }),
   );
 }
@@ -58,7 +58,9 @@ Future<void> main() async {
 enum AppLanguage { myanmar, english }
 
 class PaliLearningApp extends StatefulWidget {
-  const PaliLearningApp({super.key});
+  const PaliLearningApp({super.key, this.shorebirdUpdateService});
+
+  final ShorebirdUpdateService? shorebirdUpdateService;
 
   @override
   State<PaliLearningApp> createState() => _PaliLearningAppState();
@@ -73,11 +75,26 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   double _textScale = 1;
   bool _isDarkMode = false;
   final Set<String> _savedWords = {};
+  final GlobalKey<NavigatorState> _rootNavigatorKey =
+      GlobalKey<NavigatorState>();
+  final GlobalKey<ScaffoldMessengerState> _scaffoldMessengerKey =
+      GlobalKey<ScaffoldMessengerState>();
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final ValueNotifier<int> _selectedTab = ValueNotifier<int>(0);
-  final ShorebirdUpdateService _shorebird = ShorebirdUpdateService();
+  late final ShorebirdUpdateService _shorebird =
+      widget.shorebirdUpdateService ?? ShorebirdUpdateService();
   bool _isCheckingShorebird = false;
   bool _isUpdatingShorebird = false;
+
+  BuildContext? get _dialogHostContext => _rootNavigatorKey.currentContext;
+
+  void _showShorebirdSnackBar(String message) {
+    final messenger = _scaffoldMessengerKey.currentState;
+    if (messenger == null) return;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   void initState() {
@@ -114,29 +131,69 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     });
   }
 
-  Future<void> _checkForShorebirdUpdate() async {
-    if (_isCheckingShorebird ||
-        _isUpdatingShorebird ||
-        !_shorebird.isAvailable ||
-        !mounted) {
+  Future<void> _checkForShorebirdUpdate({bool userInitiated = false}) async {
+    final isMm = currentLang == AppLanguage.myanmar;
+    if (_isCheckingShorebird || _isUpdatingShorebird) {
+      if (userInitiated) {
+        _showShorebirdSnackBar(
+          isMm
+              ? 'အပ်ဒိတ် စစ်ဆေး သို့မဟုတ် ဒေါင်းလုဒ် လုပ်နေပါသည်…'
+              : 'Update check or download is already in progress…',
+        );
+      }
       return;
     }
+    if (!_shorebird.isAvailable) {
+      if (userInitiated) {
+        _showShorebirdSnackBar(
+          isMm
+              ? 'ဤအက်ပ်ဗားရှင်းတွင် Shorebird အပ်ဒိတ် စစ်ဆေး၍ မရပါ။'
+              : 'Shorebird updates are not available in this build.',
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
     _isCheckingShorebird = true;
+    if (userInitiated) {
+      _showShorebirdSnackBar(
+        isMm ? 'အက်ပ်အပ်ဒိတ် စစ်ဆေးနေသည်…' : 'Checking for app updates…',
+      );
+    }
     try {
       final status = await _shorebird.check();
       if (!mounted) return;
-      if (status == ShorebirdUpdateStatus.outdated) {
-        await _showShorebirdUpdateAvailable();
-      } else if (status == ShorebirdUpdateStatus.restartRequired) {
-        await _showShorebirdRestartReady();
+      switch (status) {
+        case ShorebirdUpdateStatus.outdated:
+          _scaffoldMessengerKey.currentState?.clearSnackBars();
+          await _showShorebirdUpdateAvailable();
+        case ShorebirdUpdateStatus.restartRequired:
+          _scaffoldMessengerKey.currentState?.clearSnackBars();
+          await _showShorebirdRestartReady();
+        case ShorebirdUpdateStatus.upToDate:
+          if (userInitiated) {
+            _showShorebirdSnackBar(
+              isMm
+                  ? 'အက်ပ်သည် နောက်ဆုံးဗားရှင်း ဖြစ်နေပါပြီ။'
+                  : 'Your app is already up to date.',
+            );
+          }
+        case ShorebirdUpdateStatus.unavailable:
+          if (userInitiated) {
+            _showShorebirdSnackBar(
+              isMm
+                  ? 'ဤအက်ပ်ဗားရှင်းတွင် Shorebird အပ်ဒိတ် စစ်ဆေး၍ မရပါ။'
+                  : 'Shorebird updates are not available in this build.',
+            );
+          }
       }
     } on ShorebirdUpdateException catch (error) {
-      if (mounted) _showCodeUpdateError(error.failure);
-    } on Exception catch (error) {
+      if (mounted && userInitiated) _showCodeUpdateError(error.failure);
+    } on Object catch (error) {
       // Code push is optional; network or updater failures must not affect
       // the app shell or the separate lesson data update flow.
       debugPrint('Shorebird update check failed: $error');
-      if (mounted) _showCodeUpdateError();
+      if (mounted && userInitiated) _showCodeUpdateError();
     } finally {
       _isCheckingShorebird = false;
     }
@@ -166,8 +223,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
             ? 'အက်ပ်အပ်ဒိတ်ကို ယခုစစ်ဆေး၍ မရပါ။ နောက်မှ ထပ်ကြိုးစားပါ။'
             : 'App updates could not be checked. Please try again later.',
     };
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    _showShorebirdSnackBar(message);
   }
 
   String _shorebirdDownloadError(Object error, bool isMm) {
@@ -201,9 +257,11 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   }
 
   Future<void> _showShorebirdUpdateAvailable() async {
+    final dialogHostContext = _dialogHostContext;
+    if (dialogHostContext == null || !mounted) return;
     final isMm = currentLang == AppLanguage.myanmar;
     final update = await showDialog<bool>(
-      context: context,
+      context: dialogHostContext,
       barrierDismissible: true,
       builder: (dialogContext) => AlertDialog(
         title: Text(isMm ? 'အက်ပ်အပ်ဒိတ် ရှိသည်' : 'App update available'),
@@ -228,13 +286,14 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   }
 
   Future<void> _downloadShorebirdUpdate() async {
+    final dialogHostContext = _dialogHostContext;
+    if (dialogHostContext == null || !mounted || _isUpdatingShorebird) return;
     final isMm = currentLang == AppLanguage.myanmar;
-    if (_isUpdatingShorebird) return;
     _isUpdatingShorebird = true;
     final download = _shorebird.downloadAndVerify();
     try {
       await showDialog<void>(
-        context: context,
+        context: dialogHostContext,
         barrierDismissible: false,
         builder: (dialogContext) => FutureBuilder<ShorebirdPatchState>(
           future: download,
@@ -312,10 +371,12 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   }
 
   Future<void> _showShorebirdRestartReady() async {
-    if (!mounted) return;
+    final dialogHostContext = _dialogHostContext;
+    if (dialogHostContext == null || !mounted) return;
     final isMm = currentLang == AppLanguage.myanmar;
     final patchState = await _shorebird.readPatchState();
-    if (!mounted) return;
+    final activeDialogContext = _dialogHostContext;
+    if (activeDialogContext == null || !activeDialogContext.mounted) return;
     final stateKind =
         patchState.kind == ShorebirdPatchStateKind.newPatchReady &&
             patchState.patchNumber == null
@@ -350,7 +411,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
             : 'The update status could not be verified. Please check again later.',
     };
     await showDialog<void>(
-      context: context,
+      context: activeDialogContext,
       builder: (dialogContext) => AlertDialog(
         title: Text(title),
         content: Text(message),
@@ -374,11 +435,12 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   /// updated from the settings screen.
   void _handleDataChanged() {
     if (!mounted) return;
-    setState(
-      () => appData = RemoteAppConfigRepository.current.apply(
+    setState(() {
+      appData = RemoteAppConfigRepository.current.apply(
         AppDataRepository.categories,
-      ),
-    );
+      );
+      if (AppDataRepository.categories.isNotEmpty) appDataLoadFailed = false;
+    });
   }
 
   Future<void> _loadSavedWords() async {
@@ -444,6 +506,8 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     final dark = config.darkColors;
     final isMm = currentLang == AppLanguage.myanmar;
     return MaterialApp(
+      navigatorKey: _rootNavigatorKey,
+      scaffoldMessengerKey: _scaffoldMessengerKey,
       debugShowCheckedModeBanner: false,
       title: 'Pāḷi Learning App',
       theme: buildRemoteTheme(config, dark: false, isMyanmar: isMm),
@@ -481,7 +545,8 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                 onTextScaleChanged: _updateTextScale,
                 isDarkMode: _isDarkMode,
                 onThemeChanged: _toggleTheme,
-                onCheckCodeUpdate: _checkForShorebirdUpdate,
+                onCheckCodeUpdate: () =>
+                    _checkForShorebirdUpdate(userInitiated: true),
               ),
             ),
           ),

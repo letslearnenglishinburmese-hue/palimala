@@ -3,6 +3,17 @@
   "titleEn": "Pali Conversation Patterns",
   "icon": "school_rounded",
   "subCategoryFiles": [
-    "subcategories/01-expressing-ability.json"
+    "subcategories/01-expressing-ability.json",
+    "subcategories/02-expressing-desire.json",
+    "subcategories/03-obligation-and-advice.json",
+    "subcategories/04-prohibition.json",
+    "subcategories/05-existence-and-possession.json",
+    "subcategories/06-sequential-actions.json",
+    "subcategories/07-conditional-clauses.json",
+    "subcategories/08-cause-and-effect.json",
+    "subcategories/09-asking-questions.json",
+    "subcategories/10-purpose-and-intention.json",
+    "subcategories/11-negative-statements.json",
+    "subcategories/12-polite-requests.json"
   ]
 }

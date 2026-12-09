@@ -1,0 +1,102 @@
+{
+  "titleMm": "မေးခွန်းနှင့် အားလုံးပြ သဗ္ဗနာမ်များ",
+  "titleEn": "Interrogative and Indefinite Pronouns",
+  "vocabList": [
+    {
+      "paliMm": "ကော",
+      "paliRoman": "Ko",
+      "translateMm": "ဘယ်သူ (ပုလ္လိင်)",
+      "translateEn": "Who? (masculine)",
+      "example": {
+        "paliMm": "ကော တတ္ထ တိဋ္ဌတိ။",
+        "paliRoman": "Ko tattha tiṭṭhati?",
+        "translateMm": "ဟိုမှာ ဘယ်သူ ရပ်နေသလဲ။",
+        "translateEn": "Who is standing there?"
+      }
+    },
+    {
+      "paliMm": "ကာ",
+      "paliRoman": "Kā",
+      "translateMm": "ဘယ်သူမ (ဣတ္ထိလိင်)",
+      "translateEn": "Who? (feminine)",
+      "example": {
+        "paliMm": "ကာ ဣမံ ဂီတံ ဂါယတိ။",
+        "paliRoman": "Kā imaṃ gītaṃ gāyati?",
+        "translateMm": "ဒီသီချင်းကို ဘယ်အမျိုးသမီး ဆိုနေသလဲ။",
+        "translateEn": "Who (which woman) is singing this song?"
+      }
+    },
+    {
+      "paliMm": "ကိံ",
+      "paliRoman": "Kiṃ",
+      "translateMm": "ဘာ၊ အဘယ်အရာ",
+      "translateEn": "What?",
+      "example": {
+        "paliMm": "တွံ ကိံ ပဌသိ။",
+        "paliRoman": "Tvaṃ kiṃ paṭhasi?",
+        "translateMm": "မင်း ဘာဖတ်နေသလဲ။",
+        "translateEn": "What are you reading?"
+      }
+    },
+    {
+      "paliMm": "သဗ္ဗ",
+      "paliRoman": "Sabba",
+      "translateMm": "အားလုံး၊ အလုံးစုံ",
+      "translateEn": "All, Every",
+      "example": {
+        "paliMm": "သဗ္ဗေ သတ္တာ သုခံ ဣစ္ဆန္တိ။",
+        "paliRoman": "Sabbe sattā sukhaṃ icchanti.",
+        "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကို အလိုရှိကြတယ်။",
+        "translateEn": "All beings desire happiness."
+      }
+    },
+    {
+      "paliMm": "အည",
+      "paliRoman": "Añña",
+      "translateMm": "အခြား၊ တစ်ပါး",
+      "translateEn": "Other, Another",
+      "example": {
+        "paliMm": "သော အညံ ဂါမံ ဂစ္ဆတိ။",
+        "paliRoman": "So aññaṃ gāmaṃ gacchati.",
+        "translateMm": "သူ တခြားရွာကို သွားနေတယ်။",
+        "translateEn": "He goes to another village."
+      }
+    },
+    {
+      "paliMm": "ဧကစ္စ",
+      "paliRoman": "Ekacca",
+      "translateMm": "အချို့",
+      "translateEn": "Some, Certain",
+      "example": {
+        "paliMm": "ဧကစ္စေ ဇနာ ဥယျာနေ ဝိစရန္တိ။",
+        "paliRoman": "Ekacce janā uyyāne vicaranti.",
+        "translateMm": "လူအချို့က ဥယျာဉ်ထဲမှာ လမ်းလျှောက်နေကြတယ်။",
+        "translateEn": "Some people walk around in the park."
+      }
+    },
+    {
+      "paliMm": "ဥဘယ",
+      "paliRoman": "Ubhaya",
+      "translateMm": "နှစ်ဦးလုံး၊ နှစ်ခုလုံး",
+      "translateEn": "Both",
+      "example": {
+        "paliMm": "ဥဘယေ မိတ္တာ သဟ ဂစ္ဆန္တိ။",
+        "paliRoman": "Ubhaye mittā saha gacchanti.",
+        "translateMm": "မိတ်ဆွေနှစ်ဦးလုံး အတူတကွ သွားကြတယ်။",
+        "translateEn": "Both friends go together."
+      }
+    },
+    {
+      "paliMm": "ကတမ",
+      "paliRoman": "Katama",
+      "translateMm": "ဘယ်တစ်ခု (အများထဲမှ)",
+      "translateEn": "Which one (of many)?",
+      "example": {
+        "paliMm": "ကတမံ ပေါတ္ထကံ တုယှံ ရုစ္စတိ။",
+        "paliRoman": "Katamaṃ potthakaṃ tuyhaṃ ruccati?",
+        "translateMm": "ဘယ်စာအုပ်ကို မင်း နှစ်သက်သလဲ။",
+        "translateEn": "Which book do you like?"
+      }
+    }
+  ]
+}
