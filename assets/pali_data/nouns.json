@@ -545,7 +545,13 @@
           "paliMm": "မစ္ဆော (ပု)",
           "paliRoman": "Maccho (M)",
           "translateMm": "ငါး",
-          "translateEn": "Fish"
+          "translateEn": "Fish",
+          "example": {
+            "paliMm": "မစ္ဆော ဥဒကေ တရတိ။",
+            "paliRoman": "Maccho udake tarati.",
+            "translateMm": "ငါးက ရေထဲမှာ ကူးခတ်နေတယ်။",
+            "translateEn": "The fish swims in the water."
+          }
         },
         {
           "paliMm": "ကုမ္ဘီလော (ပု)",

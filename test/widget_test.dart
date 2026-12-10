@@ -1235,6 +1235,8 @@ void main() {
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
     await _tapNavigationIcon(tester, Icons.settings_outlined);
+    await tester.scrollUntilVisible(find.text('Data downloads'), 200);
+    await tester.pumpAndSettle();
 
     expect(find.text('Data downloads'), findsOneWidget);
     expect(find.text('Auto update'), findsOneWidget);
@@ -1262,6 +1264,8 @@ void main() {
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
     await _tapNavigationIcon(tester, Icons.settings_outlined);
+    await tester.scrollUntilVisible(find.text('Auto update'), 200);
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Auto update'));
     await tester.pumpAndSettle();
@@ -1277,6 +1281,14 @@ void main() {
     await tester.pumpWidget(const PaliLearningApp());
     await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('ဆက်သွယ်ရန်'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(Drawer),
+        matching: find.byType(Scrollable),
+      ),
+    );
     await tester.tap(find.text('ဆက်သွယ်ရန်'));
     await tester.pumpAndSettle();
 
@@ -1483,6 +1495,8 @@ void main() {
       find.text('အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်'),
       200,
     );
+    await tester.drag(find.byType(ListView).first, const Offset(0, -120));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်'));
     await tester.pumpAndSettle();
 
@@ -1498,6 +1512,42 @@ void main() {
       find.text('အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Drawer opens How to use and About PaliMala dialogs', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const PaliLearningApp());
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('လေ့လာရေး'), findsOneWidget);
+    expect(find.text('အကူအညီနှင့် အထွေထွေ'), findsOneWidget);
+
+    await tester.tap(find.text('အက်ပ်အသုံးပြုပုံ'));
+    await tester.pumpAndSettle();
+    expect(find.text('၁။ သင်ခန်းစာနှင့် အသံထွက် လေ့လာခြင်း'), findsOneWidget);
+    await tester.tap(find.text('ပိတ်ပါ'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pumpAndSettle();
+    await tester.drag(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.byType(ListView),
+      ),
+      const Offset(0, -180),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('အက်ပ်အကြောင်း'));
+    await tester.pumpAndSettle();
+    expect(find.text('PaliMala အကြောင်း'), findsOneWidget);
+    expect(find.textContaining('Pali Bank'), findsNothing);
+    await tester.tap(find.text('ပိတ်ပါ'));
+    await tester.pumpAndSettle();
   });
 }
 

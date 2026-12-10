@@ -1174,156 +1174,357 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildSettingsSectionHeader(String title) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+      child: Text(
+        title,
+        style: theme.textTheme.titleSmall?.copyWith(
+          fontWeight: FontWeight.bold,
+          color: theme.colorScheme.primary,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSettingsCard(List<Widget> children) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      color: colors.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.45)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0)
+              Divider(
+                height: 1,
+                indent: 16,
+                endIndent: 16,
+                color: colors.outlineVariant.withValues(alpha: 0.35),
+              ),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+
+  void _showDailyCategoriesSheet(bool isMm) {
+    final categories = _dailyLearningCategories;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setSheetState) {
+          final selected =
+              _selectedDailyCategoryIds ??
+              categories.map((item) => item.id).toSet();
+          return SafeArea(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.of(sheetContext).size.height * 0.72,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isMm
+                              ? 'ယနေ့လေ့လာရန် အမျိုးအစားများ'
+                              : 'Today’s learning categories',
+                          style: Theme.of(sheetContext).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          isMm
+                              ? 'ရွေးချယ်ထားသော အမျိုးအစားများမှ နေ့စဉ်စကားလုံးကို ပြသပါမည်။'
+                              : 'The daily word comes from your selected categories.',
+                          style: Theme.of(sheetContext).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            TextButton(
+                              onPressed: () {
+                                _setDailyLearningCategories(
+                                  categories.map((c) => c.id).toSet(),
+                                );
+                                setSheetState(() {});
+                              },
+                              child: Text(isMm ? 'အားလုံးရွေးရန်' : 'Select all'),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                _setDailyLearningCategories({});
+                                setSheetState(() {});
+                              },
+                              child: Text(
+                                isMm ? 'အားလုံးဖြုတ်ရန်' : 'Deselect all',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Flexible(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final category in categories)
+                          CheckboxListTile(
+                            controlAffinity: ListTileControlAffinity.leading,
+                            title: Text(
+                              isMm ? category.titleMm : category.titleEn,
+                            ),
+                            value: selected.contains(category.id),
+                            onChanged: (value) {
+                              final updated = Set<String>.from(selected);
+                              if (value ?? false) {
+                                updated.add(category.id);
+                              } else {
+                                updated.remove(category.id);
+                              }
+                              _setDailyLearningCategories(updated);
+                              setSheetState(() {});
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget _buildSettings(bool isMm) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final categories = _dailyLearningCategories;
     final selected =
         _selectedDailyCategoryIds ?? categories.map((item) => item.id).toSet();
+    final selectedCount =
+        selected.intersection(categories.map((c) => c.id).toSet()).length;
+    final hasUpdates =
+        AppDataRepository.initialized && AppDataRepository.updatesAvailable > 0;
+
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.text_fields_rounded),
-          title: Text(isMm ? 'စာလုံးအရွယ်အစား' : 'Text size'),
-          subtitle: Slider(
-            value: widget.textScale,
-            min: 0.8,
-            max: 1.4,
-            divisions: 6,
-            label: '${(widget.textScale * 100).round()}%',
-            onChanged: widget.onTextScaleChanged,
-          ),
+        _buildSettingsSectionHeader(
+          isMm ? 'ပုံပန်းသွင်ပြင်' : 'Appearance',
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.dark_mode_outlined),
-          title: Text(isMm ? 'အရောင်မုဒ်' : 'Dark mode'),
-          subtitle: Text(
-            widget.isDarkMode
-                ? (isMm ? 'အမှောင်' : 'Dark')
-                : (isMm ? 'အလင်း' : 'Light'),
-          ),
-          value: widget.isDarkMode,
-          onChanged: widget.onThemeChanged,
-        ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.system_update_alt),
-          title: Text(isMm ? 'အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်' : 'Check app updates'),
-          subtitle: Text(
-            isMm
-                ? 'Shorebird code update များကို စစ်ဆေးပါ'
-                : 'Check for Shorebird code updates',
-          ),
-          onTap: widget.onCheckCodeUpdate,
-        ),
-        const Divider(height: 32),
-        ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          title: Text(
-            isMm
-                ? 'ယနေ့လေ့လာရန် အမျိုးအစားများ'
-                : 'Today’s learning categories',
-          ),
-          subtitle: Text(
-            '${selected.intersection(categories.map((c) => c.id).toSet()).length}/${categories.length} ${isMm ? 'ရွေးထားသည်' : 'selected'}',
-          ),
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                isMm
-                    ? 'ရွေးချယ်ထားသော အမျိုးအစားများမှ စကားလုံးကို ပြသပါမည်။'
-                    : 'The daily word comes from your selected categories.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
-            Wrap(
-              spacing: 8,
+        _buildSettingsCard([
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextButton(
-                  onPressed: () => _setDailyLearningCategories(
-                    categories.map((c) => c.id).toSet(),
-                  ),
-                  child: Text(isMm ? 'အားလုံးရွေးရန်' : 'Select all'),
+                Row(
+                  children: [
+                    const Icon(Icons.text_fields_rounded),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        isMm ? 'စာလုံးအရွယ်အစား' : 'Text size',
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ),
+                    Text(
+                      '${(widget.textScale * 100).round()}%',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
-                TextButton(
-                  onPressed: () => _setDailyLearningCategories({}),
-                  child: Text(isMm ? 'အားလုံးဖြုတ်ရန်' : 'Deselect all'),
+                Slider(
+                  value: widget.textScale,
+                  min: 0.8,
+                  max: 1.4,
+                  divisions: 6,
+                  label: '${(widget.textScale * 100).round()}%',
+                  onChanged: widget.onTextScaleChanged,
+                ),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    isMm ? 'နမူနာ — နမော ဗုဒ္ဓါယ' : 'Preview — Namo Buddhāya',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
                 ),
               ],
             ),
-            for (final category in categories)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(isMm ? category.titleMm : category.titleEn),
-                value: selected.contains(category.id),
-                onChanged: (value) {
-                  final updated = Set<String>.from(selected);
-                  if (value ?? false) {
-                    updated.add(category.id);
-                  } else {
-                    updated.remove(category.id);
-                  }
-                  _setDailyLearningCategories(updated);
-                },
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode_outlined),
+            title: Text(isMm ? 'အရောင်မုဒ်' : 'Dark mode'),
+            subtitle: Text(
+              widget.isDarkMode
+                  ? (isMm ? 'အမှောင်' : 'Dark')
+                  : (isMm ? 'အလင်း' : 'Light'),
+            ),
+            value: widget.isDarkMode,
+            onChanged: widget.onThemeChanged,
+          ),
+        ]),
+        _buildSettingsSectionHeader(
+          isMm ? 'လေ့လာမှုနှင့် အသံ' : 'Learning & Audio',
+        ),
+        _buildSettingsCard([
+          ListTile(
+            leading: const Icon(Icons.speed_rounded),
+            title: Text(isMm ? 'အသံထွက်နှုန်း' : 'Speech rate'),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  for (final rate in [0.3, 0.45, 0.6])
+                    ChoiceChip(
+                      label: Text('${rate}x'),
+                      selected: (TtsService.speechRate - rate).abs() < 0.05,
+                      onSelected: (selected) {
+                        if (selected) {
+                          setState(() {
+                            TtsService.setSpeechRate(rate);
+                          });
+                        }
+                      },
+                    ),
+                ],
               ),
-          ],
-        ),
-        const Divider(height: 32),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.cloud_download_outlined),
-          title: Text(isMm ? 'ဒေတာ ဒေါင်းလုဒ်' : 'Data downloads'),
-          subtitle: Text(_dataStatusLabel(isMm)),
-          trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            showDragHandle: true,
-            builder: (context) => DataDownloadSheet(isMyanmar: isMm),
+            ),
           ),
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.cloud_sync_outlined),
-          title: Text(isMm ? 'အလိုအလျောက် မွမ်းမံရန်' : 'Auto update'),
-          subtitle: Text(
-            isMm
-                ? 'အက်ပ်ဖွင့်ချိန်တွင် ဒေတာအသစ်များကို အလိုအလျောက် ရယူပါမည်'
-                : 'Download newer data automatically when the app opens',
+          ListTile(
+            leading: const Icon(Icons.tune_rounded),
+            title: Text(
+              isMm
+                  ? 'ယနေ့လေ့လာရန် အမျိုးအစားများ'
+                  : 'Today’s learning categories',
+            ),
+            subtitle: Text(
+              '$selectedCount/${categories.length} ${isMm ? 'ရွေးထားသည်' : 'selected'}',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => _showDailyCategoriesSheet(isMm),
           ),
-          value: AppDataRepository.autoUpdateEnabled,
-          onChanged: (value) async {
-            await AppDataRepository.setAutoUpdate(value);
-            if (!mounted) return;
-            setState(() {});
-          },
+        ]),
+        _buildSettingsSectionHeader(
+          isMm ? 'ဒေတာနှင့် အပ်ဒိတ်' : 'Data & Updates',
         ),
-        const Divider(height: 32),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.speed_rounded),
-          title: Text(isMm ? 'အသံထွက်နှုန်း' : 'Speech rate'),
-          subtitle: Wrap(
-            spacing: 8,
-            children: [
-              for (final rate in [0.3, 0.45, 0.6])
-                ChoiceChip(
-                  label: Text('${rate}x'),
-                  selected: (TtsService.speechRate - rate).abs() < 0.05,
-                  onSelected: (selected) {
-                    if (selected) {
-                      setState(() {
-                        TtsService.setSpeechRate(rate);
-                      });
-                    }
-                  },
-                ),
-            ],
+        _buildSettingsCard([
+          ListTile(
+            leading: const Icon(Icons.cloud_download_outlined),
+            title: Text(isMm ? 'ဒေတာ ဒေါင်းလုဒ်' : 'Data downloads'),
+            subtitle: Text(_dataStatusLabel(isMm)),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (AppDataRepository.initialized &&
+                    AppDataRepository.datasets.isNotEmpty)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: hasUpdates
+                          ? colors.tertiaryContainer
+                          : colors.primaryContainer,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      hasUpdates
+                          ? (isMm ? 'အသစ်ရှိ' : 'New')
+                          : (isMm ? 'ပြည့်စုံ' : 'Up to date'),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: hasUpdates
+                            ? colors.onTertiaryContainer
+                            : colors.onPrimaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                const SizedBox(width: 4),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+            onTap: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              showDragHandle: true,
+              builder: (context) => DataDownloadSheet(isMyanmar: isMm),
+            ),
           ),
+          SwitchListTile(
+            secondary: const Icon(Icons.cloud_sync_outlined),
+            title: Text(isMm ? 'အလိုအလျောက် မွမ်းမံရန်' : 'Auto update'),
+            subtitle: Text(
+              isMm
+                  ? 'အက်ပ်ဖွင့်ချိန်တွင် ဒေတာအသစ်များကို အလိုအလျောက် ရယူပါမည်'
+                  : 'Download newer data automatically when the app opens',
+            ),
+            value: AppDataRepository.autoUpdateEnabled,
+            onChanged: (value) async {
+              await AppDataRepository.setAutoUpdate(value);
+              if (!mounted) return;
+              setState(() {});
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.system_update_alt),
+            title: Text(isMm ? 'အက်ပ်အပ်ဒိတ် စစ်ဆေးရန်' : 'Check app updates'),
+            subtitle: Text(
+              isMm
+                  ? 'Shorebird code update များကို စစ်ဆေးပါ'
+                  : 'Check for Shorebird code updates',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: widget.onCheckCodeUpdate,
+          ),
+        ]),
+        _buildSettingsSectionHeader(
+          isMm ? 'အက်ပ်အချက်အလက်' : 'App Info',
         ),
+        _buildSettingsCard([
+          ListTile(
+            leading: const Icon(Icons.verified_outlined),
+            title: Text(isMm ? 'ဗားရှင်း' : 'Version'),
+            subtitle: const Text('PaliMala v1.0.3+4'),
+          ),
+        ]),
       ],
     );
   }
@@ -1402,175 +1603,370 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  void _showHowToUseDialog(bool isMm) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isMm ? 'အက်ပ်အသုံးပြုပုံ' : 'How to use PaliMala'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _aboutSection(
+                isMm
+                    ? '၁။ သင်ခန်းစာနှင့် အသံထွက် လေ့လာခြင်း'
+                    : '1. Lessons & Pronunciation',
+                isMm
+                    ? '• ပင်မစာမျက်နှာမှ ကြိုက်နှစ်သက်ရာ အမျိုးအစား (နာမ်၊ ကြိယာ၊ စကားပြောခန်း စသည်) ကို နှိပ်၍ ဝင်ရောက်လေ့လာနိုင်ပါတယ်။\n'
+                      '• ညာဘက်အပေါ်ရှိ ဘာသာစကားခလုတ်ဖြင့် မြန်မာ (ပါဠိ-မြန်မာ) နှင့် English (Roman Pāḷi) ကို အလွယ်တကူ ပြောင်းလဲနိုင်ပါတယ်။\n'
+                      '• စကားလုံးနှင့် ဝါကျဘေးရှိ စပီကာခလုတ်ကို နှိပ်၍ အသံထွက် နားထောင်နိုင်ပြီး Auto-Play ဖြင့်လည်း ဆက်တိုက်နားထောင်နိုင်ပါတယ်။'
+                    : '• Pick any category on Home (Nouns, Verbs, Dialogues, Stories, etc.) to start studying.\n'
+                      '• Use the top-right language switcher to toggle between Myanmar script and Roman Pāḷi.\n'
+                      '• Tap any speaker icon to hear Pāḷi pronunciation or use Auto-Play to listen hands-free.',
+              ),
+              _aboutSection(
+                isMm
+                    ? '၂။ လေ့ကျင့်ခန်းနှင့် နေ့စဉ်မှတ်တမ်း'
+                    : '2. Practice, Flashcards & Daily Goals',
+                isMm
+                    ? '• သင်ခန်းစာတိုင်းတွင် Flashcards (Spaced Repetition) နှင့် Quiz လေ့ကျင့်ခန်းများ ပါဝင်ပါတယ်။\n'
+                      '• ဝါကျတည်ဆောက်ပုံ (Sentence Builder) ဖြင့် ပါဠိဝါကျစီနည်းကို လက်တွေ့ကစားလေ့ကျင့်နိုင်ပါတယ်။\n'
+                      '• အရေးကြီးသော စကားလုံးများကို Bookmark နှိပ်၍ "မှတ်ထားသည်များ" Tab တွင် ပြန်လည်ကြည့်ရှုနိုင်ပါတယ်။'
+                    : '• Every chapter includes Flashcards (SRS) and interactive Quizzes.\n'
+                      '• Use Sentence Builder to practice arranging Pāḷi words into complete sentences.\n'
+                      '• Bookmark useful words to review them anytime in the Saved Words tab.',
+              ),
+              _aboutSection(
+                isMm
+                    ? '၃။ ပါဠိစကားပြောခန်း (Community & Private)'
+                    : '3. Pāḷi Chat (Public, Direct & Private)',
+                isMm
+                    ? '• "ပါဠိစကားပြောခန်း" တွင် အများသုံး (Public) အခန်း ၃ ခန်း၌ ပါဠိလို နှုတ်ဆက်စကားပြောခြင်း၊ သဒ္ဒါမေးမြန်းခြင်းများ ပြုလုပ်နိုင်ပါတယ်။\n'
+                      '• "တစ်ဦးချင်း (Direct)" မှတစ်ဆင့် မိတ်ဆွေတစ်ဦးချင်းစီနှင့် သီးသန့်စကားပြောနိုင်ပြီး "ကိုယ်ပိုင်အခန်း (Private)" တွင် ကုဒ်ဖြင့် အဖွဲ့လိုက် သီးသန့်လေ့ကျင့်နိုင်ပါတယ်။\n'
+                      '• စကားပြောခန်းထဲက ပါဠိစကားလုံးကို နှိပ်ရုံဖြင့် အဘိဓာန်အနက်ကို ချက်ချင်းကြည့်နိုင်ပါတယ်။'
+                    : '• Join Public rooms to practice Pāḷi greetings, grammar Q&A, and Dhamma discussion.\n'
+                      '• Start 1-on-1 Direct chats or create/join Private rooms with a 6-character code.\n'
+                      '• Tap any Pāḷi word in chat for instant dictionary lookup.',
+              ),
+              _aboutSection(
+                isMm
+                    ? '၄။ အော့ဖ်လိုင်းနှင့် ဒေတာမွမ်းမံခြင်း'
+                    : '4. Offline Use & Data Updates',
+                isMm
+                    ? '• သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိဘဲ အော့ဖ်လိုင်းဖြင့် အချိန်မရွေး ဖတ်ရှုနိုင်ပါတယ်။\n'
+                      '• Settings > Data downloads မှတစ်ဆင့် သင်ခန်းစာအသစ်များကို ရယူနိုင်ပြီး Auto update ဖွင့်ထားပါက အလိုအလျောက် မွမ်းမံပေးပါမည်။'
+                    : '• All bundled and downloaded lessons work completely offline.\n'
+                      '• Visit Settings > Data downloads to check for new lessons or enable Auto update.',
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAboutAppDialog(bool isMm) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isMm ? 'PaliMala အကြောင်း' : 'About PaliMala'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _aboutSection(
+                isMm ? 'မိတ်ဆက်' : 'Overview',
+                isMm
+                    ? 'PaliMala (ပါဠိမာလာ) သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြောနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
+                    : 'PaliMala is an educational app designed to help you learn Pāḷi systematically—from core vocabulary to everyday conversation and classical texts—with clear Myanmar and English explanations.',
+              ),
+              _aboutSection(
+                isMm ? 'ပါဝင်သော သင်ခန်းစာများ' : 'Curriculum & Content',
+                isMm
+                    ? 'နာမ်၊ ကြိယာ၊ နာမဝိသေသန၊ ကြိယာဝိသေသန၊ နိပါတ်၊ ဥပသာရ၊ နာမ်စားများအပြင် နေ့စဉ်သုံးစကားတိုများ၊ ဝါကျတည်ဆောက်ပုံစံများ၊ စကားပြောခန်းများ၊ ပါဠိပုံပြင်များနှင့် ဓမ္မပဒ/လောကနီတိ ဂါထာများ စုံလင်စွာ ပါဝင်ပါသည်။'
+                    : 'Includes Nouns, Verbs, Adjectives, Adverbs, Particles, Prefixes, Pronouns, Everyday Phrases, Conversation Patterns, Dialogues, Pāḷi Stories, and Proverbs/Verses.',
+              ),
+              _aboutSection(
+                isMm ? 'အဓိက လုပ်ဆောင်ချက်များ' : 'Key Features',
+                isMm
+                    ? '• ပါဠိအသံထွက် (TTS) နှင့် Auto-Play နားထောင်စနစ်\n'
+                      '• Flashcard (SRS)၊ Quiz နှင့် Sentence Builder လေ့ကျင့်ခန်းများ\n'
+                      '• ပါဠိသဒ္ဒါအညွှန်း (Grammar Reference) နှင့် Instant Word Lookup\n'
+                      '• Public, 1-on-1 Direct နှင့် Private ပါဠိစကားပြောခန်း'
+                    : '• Pāḷi pronunciation (TTS) & hands-free Auto-Play\n'
+                      '• Spaced-repetition Flashcards, Quizzes & Sentence Builder\n'
+                      '• Built-in Grammar Reference & instant word lookup\n'
+                      '• Pāḷi Community Chat with Public, 1-on-1 Direct & Private rooms',
+              ),
+              _aboutSection(
+                isMm ? 'ဒေတာနှင့် အသုံးပြုမှု' : 'Offline & Updates',
+                isMm
+                    ? 'ဒေါင်းလုဒ်လုပ်ထားသော သင်ခန်းစာများကို အင်တာနက်မရှိချိန်တွင်လည်း အပြည့်အဝ အသုံးပြုနိုင်ပြီး Settings မှတစ်ဆင့် သင်ခန်းစာအသစ်များနှင့် App updates များကို အလွယ်တကူ ရယူနိုင်ပါသည်။'
+                    : 'All bundled and downloaded lessons remain available offline, with seamless data and app updates in Settings.',
+              ),
+              _aboutSection(
+                isMm ? 'အက်ပ်ဖန်တီးသူ' : 'Created by',
+                'အရှင်ဣန္ဒကာလင်္ကာရ (Ven. Indakālaṅkāra)',
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildDrawer(BuildContext context, bool isMm) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
+      child: Column(
         children: [
-          DrawerHeader(
-            margin: EdgeInsets.zero,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Row(
-                children: [
-                  Image.asset(
-                    'assets/pali_bank_logo.png',
-                    width: 46,
-                    height: 46,
-                    fit: BoxFit.contain,
-                  ),
-                  const SizedBox(width: 14),
-                  Flexible(
-                    child: Text(
-                      isMm ? 'ပါဠိဝေါဟာရများ' : 'Pāḷi Vocabularies',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
+          Expanded(
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                DrawerHeader(
+                  margin: EdgeInsets.zero,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        colors.primary,
+                        colors.primary.withValues(alpha: 0.82),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.forum_outlined),
-            title: Text(isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Community Chat'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) => PaliChatScreen(isMyanmar: isMm),
-                ),
-              );
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.info_outline_rounded),
-            title: Text(isMm ? 'အက်ပ်အကြောင်း' : 'About app'),
-            onTap: () {
-              Navigator.pop(context);
-              showDialog(
-                context: context,
-                builder: (dialogContext) => AlertDialog(
-                  title: Text(isMm ? 'အက်ပ်အကြောင်း' : 'About this app'),
-                  content: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Row(
                       children: [
-                        _aboutSection(
-                          isMm ? 'မိတ်ဆက်' : 'Overview',
-                          isMm
-                              ? 'Pali Bank သည် ပါဠိဘာသာကို အခြေခံမှစ၍ အဆင့်လိုက် လေ့လာနိုင်ရန် ရည်ရွယ်ထားသော ပညာရေးအက်ပ်ဖြစ်ပါသည်။ သင်ခန်းစာများနှင့် လက်တွေ့အသုံးချစကားလုံးများကို မြန်မာနှင့် အင်္ဂလိပ်ဘာသာဖြင့် လေ့လာနိုင်ပါသည်။'
-                              : 'Pali Bank is an educational app for learning Pāḷi step by step, with lessons and practical vocabulary available in Myanmar and English.',
+                        Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: colors.surface,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              'assets/palimala_logo.png',
+                              width: 48,
+                              height: 48,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
                         ),
-                        _aboutSection(
-                          isMm
-                              ? 'သင်ခန်းစာနှင့် လေ့လာစရာများ'
-                              : 'Learning resources',
-                          isMm
-                              ? 'နာမ်၊ ကြိယာ၊ နာမဝိသေသန၊ ကြိယာဝိသေသန၊ နိပါတ်နှင့် အချိန်ပြနိပါတ်များ၊ ပညာရေးဆိုင်ရာ ကြိယာများ၊ နေ့စဉ်သုံး စကားပြောခန်းများနှင့် ပါဠိပုံပြင်များ ပါဝင်ပါသည်။'
-                              : 'Explore nouns, verbs, adjectives, adverbs, particles including time particles, academic learning verbs, everyday dialogues, and Pāḷi stories.',
-                        ),
-                        _aboutSection(
-                          isMm
-                              ? 'အသုံးဝင်သော လုပ်ဆောင်ချက်များ'
-                              : 'Learning tools',
-                          isMm
-                              ? 'စကားလုံးများကို ရှာဖွေခြင်း၊ နေ့စဉ်စကားလုံးနှင့် အသံထွက်ကို လေ့လာခြင်း၊ စိတ်ဝင်စားသော စကားလုံးများကို သိမ်းဆည်းခြင်းနှင့် သင်ခန်းစာအလိုက် လေ့ကျင့်ခန်းများ ဖြေဆိုခြင်းတို့ ပြုလုပ်နိုင်ပါသည်။'
-                              : 'Search vocabulary, study the word of the day and its pronunciation, save useful words, and practice with lesson quizzes.',
-                        ),
-                        _aboutSection(
-                          isMm ? 'ဒေတာနှင့် အသုံးပြုမှု' : 'Data and updates',
-                          isMm
-                              ? 'ဒေါင်းလုဒ်လုပ်ထားသော သင်ခန်းစာများကို အင်တာနက်မရှိချိန်တွင်လည်း အသုံးပြုနိုင်ပါသည်။ ဆက်တင်မှ ဒေတာအသစ်များကို စစ်ဆေးပြီး ကိုယ်တိုင် သို့မဟုတ် အလိုအလျောက် ရယူနိုင်ပါသည်။'
-                              : 'Downloaded lessons remain available offline. Check Settings for new data and download updates manually or automatically.',
-                        ),
-                        _aboutSection(
-                          isMm ? 'အက်ပ်ဖန်တီးသူ' : 'Created by',
-                          'အရှင်ဣန္ဒကာလင်္ကာရ (Ven. Indakālaṅkāra)',
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                isMm ? 'ပါဠိဝေါဟာရများ' : 'Pāḷi Vocabularies',
+                                style: TextStyle(
+                                  color: colors.onPrimary,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 19,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                isMm
+                                    ? 'PaliMala • ပါဠိဘာသာ လေ့လာရေး'
+                                    : 'PaliMala • Learn Pāḷi',
+                                style: TextStyle(
+                                  color: colors.onPrimary.withValues(
+                                    alpha: 0.85,
+                                  ),
+                                  fontSize: 12.5,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
-                    ),
-                  ],
                 ),
-              );
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.contact_mail_outlined),
-            title: Text(isMm ? 'ဆက်သွယ်ရန်' : 'Contact'),
-            onTap: () {
-              Navigator.pop(context);
-              showDialog(
-                context: context,
-                builder: (dialogContext) => AlertDialog(
-                  title: Text(isMm ? 'ဆက်သွယ်ရန်' : 'Contact'),
-                  content: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        isMm
-                            ? 'မေးမြန်းရန် သို့မဟုတ် အကြံပြုရန် အောက်ပါနည်းလမ်းကို နှိပ်ပါ။'
-                            : 'Tap an option below to get in touch or share feedback.',
-                      ),
-                      const SizedBox(height: 12),
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.email_outlined),
-                        title: const Text('Email'),
-                        subtitle: const Text('palimalafamily@gmail.com'),
-                        onTap: () => _openContactLink(
-                          dialogContext,
-                          Uri(
-                            scheme: 'mailto',
-                            path: 'palimalafamily@gmail.com',
-                          ),
-                          isMm,
-                        ),
-                      ),
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.phone_in_talk_outlined),
-                        title: const Text('Viber'),
-                        subtitle: const Text(
-                          '+959426882932',
-                          locale: Locale('en', 'US'),
-                          style: TextStyle(fontFamily: 'Inter'),
-                        ),
-                        onTap: () => _openContactLink(
-                          dialogContext,
-                          Uri(
-                            scheme: 'viber',
-                            host: 'chat',
-                            queryParameters: const {'number': '+959426882932'},
-                          ),
-                          isMm,
-                        ),
-                      ),
-                    ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                  child: Text(
+                    isMm ? 'လေ့လာရေး' : 'Learning',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: colors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
-                    ),
-                  ],
                 ),
-              );
-            },
+                ListTile(
+                  leading: const Icon(Icons.forum_outlined),
+                  title: Text(
+                    isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Community Chat',
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (context) => PaliChatScreen(isMyanmar: isMm),
+                      ),
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: Text(isMm ? 'သဒ္ဒါအညွှန်း' : 'Grammar Reference'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (context) =>
+                            GrammarReferenceScreen(isMyanmar: isMm),
+                      ),
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.bookmark_border_rounded),
+                  title: Text(isMm ? 'မှတ်ထားသည်များ' : 'Saved Words'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    widget.selectedTab.value = 3;
+                  },
+                ),
+                const Divider(indent: 16, endIndent: 16),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: Text(
+                    isMm ? 'အကူအညီနှင့် အထွေထွေ' : 'Guide & General',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: colors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.help_outline_rounded),
+                  title: Text(isMm ? 'အက်ပ်အသုံးပြုပုံ' : 'How to use app'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _showHowToUseDialog(isMm);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.info_outline_rounded),
+                  title: Text(isMm ? 'အက်ပ်အကြောင်း' : 'About app'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _showAboutAppDialog(isMm);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.contact_mail_outlined),
+                  title: Text(isMm ? 'ဆက်သွယ်ရန်' : 'Contact'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    showDialog(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: Text(isMm ? 'ဆက်သွယ်ရန်' : 'Contact'),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              isMm
+                                  ? 'မေးမြန်းရန် သို့မဟုတ် အကြံပြုရန် အောက်ပါနည်းလမ်းကို နှိပ်ပါ။'
+                                  : 'Tap an option below to get in touch or share feedback.',
+                            ),
+                            const SizedBox(height: 12),
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.email_outlined),
+                              title: const Text('Email'),
+                              subtitle: const Text('palimalafamily@gmail.com'),
+                              onTap: () => _openContactLink(
+                                dialogContext,
+                                Uri(
+                                  scheme: 'mailto',
+                                  path: 'palimalafamily@gmail.com',
+                                ),
+                                isMm,
+                              ),
+                            ),
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.phone_in_talk_outlined),
+                              title: const Text('Viber'),
+                              subtitle: const Text(
+                                '+959426882932',
+                                locale: Locale('en', 'US'),
+                                style: TextStyle(fontFamily: 'Inter'),
+                              ),
+                              onTap: () => _openContactLink(
+                                dialogContext,
+                                Uri(
+                                  scheme: 'viber',
+                                  host: 'chat',
+                                  queryParameters: const {
+                                    'number': '+959426882932',
+                                  },
+                                ),
+                                isMm,
+                              ),
+                            ),
+                          ],
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'PaliMala',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  'v1.0.3+4',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

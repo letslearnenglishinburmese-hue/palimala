@@ -45,8 +45,6 @@ dependencies:
   share_plus: ^13.3.1
   path_provider: ^2.1.6
   firebase_auth: ^6.7.1
-  audioplayers: ^6.8.1
-  record: ^7.2.0
 
 dev_dependencies:
   flutter_test:
@@ -112,19 +110,12 @@ flutter:
     - family: Inter
       fonts:
         - asset: fonts/Inter[opsz,wght].ttf
-    - family: SourceSans3
-      fonts:
-        - asset: fonts/SourceSans3[wght].ttf
     - family: Pyidaungsu
       fonts:
         - asset: fonts/Pyidaungsu-2.5.3_Regular.ttf
     - family: Pyidaungsu Numbers
       fonts:
         - asset: fonts/Pyidaungsu-2.5.3_Numbers.ttf
-    - family: GentiumPlus
-      fonts:
-        - asset: fonts/GentiumPlus-Bold.ttf
-          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:
