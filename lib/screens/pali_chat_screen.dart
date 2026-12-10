@@ -1,12 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:record/record.dart';
+import 'package:flutter/services.dart';
 
 import '../app_data.dart';
 import '../pali_transliteration.dart';
@@ -31,59 +27,60 @@ class PaliChatScreen extends StatefulWidget {
 }
 
 class _PaliChatScreenState extends State<PaliChatScreen> {
+  static const int _pageSize = 60;
+
+  ChatScope _scope = ChatScope.publicRoom;
   late String _selectedRoomId;
+  String? _selectedDmId;
+  String? _pendingDmTargetUid;
+  String? _pendingDmTargetName;
+  String? _selectedPrivateCode;
+
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
 
   String? _displayName;
+  bool _allowDm = true;
   Set<String> _blockedUids = {};
   ChatMessage? _replyTo;
+  ChatMessage? _editingMessage;
   bool _isCorrectionMode = false;
   bool _isSending = false;
   bool _showQuickPhrases = true;
+  bool _showScrollToBottom = false;
+  int _messageLimit = _pageSize;
   String? _authError;
 
-  // Smart Learning & Voice Note extensions
-  AudioRecorder? _audioRecorder;
-  AudioPlayer? _audioPlayer;
-  bool _isRecording = false;
-  int _recordingSeconds = 0;
-  Timer? _recordingTimer;
-  String? _currentlyPlayingMessageId;
-  PlayerState _playerState = PlayerState.stopped;
-  StreamSubscription? _playerStateSubscription;
   final Set<String> _toggledScriptMessageIds = {};
   bool _isPromptExpanded = false;
   int _composerTabIndex = 0; // 0 = Quick Phrases, 1 = Sentence Starters
-
-  AudioRecorder get _recorder => _audioRecorder ??= AudioRecorder();
-  AudioPlayer get _player => _audioPlayer ??= AudioPlayer();
 
   @override
   void initState() {
     super.initState();
     _selectedRoomId = widget.initialRoomId;
+    _scrollController.addListener(_handleScroll);
     unawaited(_initChatState());
-    try {
-      _playerStateSubscription = _player.onPlayerStateChanged.listen((state) {
-        if (mounted) {
-          setState(() {
-            _playerState = state;
-            if (state == PlayerState.completed || state == PlayerState.stopped) {
-              _currentlyPlayingMessageId = null;
-            }
-          });
-        }
-      });
-    } catch (_) {}
+  }
+
+  void _handleScroll() {
+    if (!_scrollController.hasClients) return;
+    final maxExtent = _scrollController.position.maxScrollExtent;
+    final current = _scrollController.position.pixels;
+    final shouldShow = (maxExtent - current) > 220;
+    if (shouldShow != _showScrollToBottom && mounted) {
+      setState(() => _showScrollToBottom = shouldShow);
+    }
   }
 
   Future<void> _initChatState() async {
     String? name;
+    bool allowDm = true;
     Set<String> blocked = {};
     String? authErr;
     try {
       name = await PaliChatService.getSavedDisplayName();
+      allowDm = await PaliChatService.getAllowDm();
       blocked = await PaliChatService.getBlockedUserIds();
     } on Object catch (error) {
       debugPrint('Could not load local chat settings: $error');
@@ -98,6 +95,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     if (!mounted) return;
     setState(() {
       _displayName = name;
+      _allowDm = allowDm;
       _blockedUids = blocked;
       _authError = authErr;
     });
@@ -141,15 +139,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   @override
   void dispose() {
     _messageController.dispose();
-    _scrollController.dispose();
-    _recordingTimer?.cancel();
-    _playerStateSubscription?.cancel();
-    try {
-      _audioRecorder?.dispose();
-    } catch (_) {}
-    try {
-      _audioPlayer?.dispose();
-    } catch (_) {}
+    _scrollController
+      ..removeListener(_handleScroll)
+      ..dispose();
     super.dispose();
   }
 
@@ -208,161 +200,155 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     }
   }
 
-  Future<void> _togglePlayAudio(ChatMessage message) async {
-    if (message.audioBase64 == null) return;
-    if (_currentlyPlayingMessageId == message.id &&
-        _playerState == PlayerState.playing) {
-      try {
-        await _player.pause();
-      } catch (_) {}
-      setState(() => _playerState = PlayerState.paused);
-      return;
-    }
-    try {
-      final bytes = base64Decode(message.audioBase64!);
-      setState(() {
-        _currentlyPlayingMessageId = message.id;
-        _playerState = PlayerState.playing;
-      });
-      await _player.play(BytesSource(bytes));
-    } catch (e) {
-      debugPrint('Error playing voice note: $e');
-      if (mounted) {
-        setState(() {
-          _currentlyPlayingMessageId = null;
-          _playerState = PlayerState.stopped;
-        });
-      }
-    }
+  String? get _activeRoomId => switch (_scope) {
+    ChatScope.publicRoom => _selectedRoomId,
+    ChatScope.directMessage => _selectedDmId,
+    ChatScope.privateRoom => _selectedPrivateCode,
+  };
+
+  void _openDirectMessage(String targetUid, String targetName) {
+    final myUid = PaliChatService.currentUid;
+    if (myUid == null || targetUid.isEmpty || targetUid == myUid) return;
+    final dmId = PaliChatService.buildDmRoomId(myUid, targetUid);
+    setState(() {
+      _scope = ChatScope.directMessage;
+      _selectedDmId = dmId;
+      _pendingDmTargetUid = targetUid;
+      _pendingDmTargetName = targetName;
+      _replyTo = null;
+      _editingMessage = null;
+      _isCorrectionMode = false;
+      _messageLimit = _pageSize;
+    });
   }
 
-  Future<void> _startRecording() async {
-    try {
-      final hasPermission = await _recorder.hasPermission();
-      if (!hasPermission) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              widget.isMyanmar
-                  ? 'အသံသွင်းရန် မိုက်ခရိုဖုန်း ခွင့်ပြုချက် လိုအပ်ပါသည်။'
-                  : 'Microphone permission is required to record audio.',
-            ),
+  Future<void> _showCreatePrivateRoomDialog() async {
+    final isMm = widget.isMyanmar;
+    final controller = TextEditingController();
+    final roomName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isMm ? 'ကိုယ်ပိုင်အခန်း ဖန်တီးရန်' : 'Create private room'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          maxLength: 60,
+          decoration: InputDecoration(
+            hintText: isMm
+                ? 'ဥပမာ - ပါဠိသဒ္ဒါ လေ့ကျင့်ခန်း'
+                : 'e.g. Pāḷi Grammar Practice',
+            border: const OutlineInputBorder(),
           ),
-        );
-        return;
-      }
-      final tempDir = await getTemporaryDirectory();
-      final filePath =
-          '${tempDir.path}/pali_voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
-      await _recorder.start(
-        const RecordConfig(
-          encoder: AudioEncoder.aacLc,
-          bitRate: 32000,
-          sampleRate: 22050,
         ),
-        path: filePath,
-      );
-      setState(() {
-        _isRecording = true;
-        _recordingSeconds = 0;
-      });
-      _recordingTimer?.cancel();
-      _recordingTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        if (!mounted) {
-          timer.cancel();
-          return;
-        }
-        setState(() => _recordingSeconds++);
-        if (_recordingSeconds >= 15) {
-          _stopAndSendRecording();
-        }
-      });
-    } catch (e) {
-      debugPrint('Failed to start recording: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              widget.isMyanmar
-                  ? 'အသံသွင်းခြင်း စတင်၍ မရပါ။'
-                  : 'Could not start recording audio.',
-            ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
           ),
-        );
-      }
-    }
-  }
-
-  Future<void> _cancelRecording() async {
-    _recordingTimer?.cancel();
+          FilledButton(
+            onPressed: () {
+              final val = controller.text.trim();
+              if (val.isNotEmpty) Navigator.pop(dialogContext, val);
+            },
+            child: Text(isMm ? 'ဖန်တီးမည်' : 'Create'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (roomName == null || roomName.isEmpty || !mounted) return;
     try {
-      await _recorder.stop();
-    } catch (_) {}
-    if (mounted) {
-      setState(() {
-        _isRecording = false;
-        _recordingSeconds = 0;
-      });
-    }
-  }
-
-  Future<void> _stopAndSendRecording() async {
-    _recordingTimer?.cancel();
-    final duration = _recordingSeconds;
-    String? path;
-    try {
-      path = await _recorder.stop();
-    } catch (e) {
-      debugPrint('Error stopping recording: $e');
-    }
-    if (mounted) {
-      setState(() {
-        _isRecording = false;
-        _recordingSeconds = 0;
-      });
-    }
-    if (path == null) return;
-    final file = File(path);
-    if (!await file.exists()) return;
-    final bytes = await file.readAsBytes();
-    if (bytes.isEmpty) return;
-    final base64Audio = base64Encode(bytes);
-
-    final name = await _promptDisplayName();
-    if (name == null || name.isEmpty || !mounted) return;
-
-    setState(() => _isSending = true);
-    try {
-      await PaliChatService.sendMessage(
-        roomId: _selectedRoomId,
-        text: _messageController.text.trim(),
-        senderNameOverride: name,
-        replyTo: _replyTo,
-        isCorrection: _isCorrectionMode,
-        audioBase64: base64Audio,
-        audioDurationSec: duration > 0 ? duration : 1,
-      );
+      final created = await PaliChatService.createPrivateRoom(roomName);
       if (!mounted) return;
-      _messageController.clear();
       setState(() {
+        _scope = ChatScope.privateRoom;
+        _selectedPrivateCode = created.code;
         _replyTo = null;
+        _editingMessage = null;
         _isCorrectionMode = false;
-        _authError = null;
+        _messageLimit = _pageSize;
       });
-    } catch (error) {
+      await Clipboard.setData(ClipboardData(text: created.code));
       if (!mounted) return;
-      final isMm = widget.isMyanmar;
-      final errStr = _friendlyChatError(error, isMm);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            isMm ? 'အသံဖိုင် ပို့၍ မရပါ။ $errStr' : 'Audio not sent. $errStr',
+            isMm
+                ? 'အခန်းကုဒ် ${created.code} ကို Copy ကူးပြီးပါပြီ။ မိတ်ဆွေများကို မျှဝေပါ။'
+                : 'Room code ${created.code} copied. Share it to invite others.',
           ),
         ),
       );
-    } finally {
-      if (mounted) setState(() => _isSending = false);
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_friendlyChatError(error, isMm))),
+      );
+    }
+  }
+
+  Future<void> _showJoinPrivateRoomDialog() async {
+    final isMm = widget.isMyanmar;
+    final controller = TextEditingController();
+    final code = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          isMm ? 'ကုဒ်ဖြင့် ကိုယ်ပိုင်အခန်းဝင်ရန်' : 'Join private room',
+        ),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          maxLength: 6,
+          textCapitalization: TextCapitalization.characters,
+          decoration: InputDecoration(
+            hintText: isMm ? '၆ လုံးပါ ကုဒ် (ဥပမာ A3K9P2)' : '6-char code',
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              final val = controller.text.trim().toUpperCase();
+              if (PaliChatService.isValidPrivateCode(val)) {
+                Navigator.pop(dialogContext, val);
+              }
+            },
+            child: Text(isMm ? 'ဝင်မည်' : 'Join'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (code == null || !mounted) return;
+    try {
+      final joined = await PaliChatService.joinPrivateRoom(code);
+      if (!mounted) return;
+      setState(() {
+        _scope = ChatScope.privateRoom;
+        _selectedPrivateCode = joined.code;
+        _replyTo = null;
+        _editingMessage = null;
+        _isCorrectionMode = false;
+        _messageLimit = _pageSize;
+      });
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is StateError
+                ? (isMm
+                    ? 'အခန်းမတွေ့ပါ သို့မဟုတ် လူပြည့်နေပါသည်။'
+                    : 'Room not found or full.')
+                : _friendlyChatError(error, isMm),
+          ),
+        ),
+      );
     }
   }
 
@@ -370,26 +356,57 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     if (!force && _displayName != null && _displayName!.isNotEmpty) {
       return _displayName;
     }
-    final result = await showDialog<String>(
+    final result = await showDialog<_ProfileSettingsResult>(
       context: context,
       builder: (dialogContext) => _DisplayNameDialog(
         initialName: _displayName,
+        initialAllowDm: _allowDm,
+        uid: PaliChatService.currentUid,
         isMyanmar: widget.isMyanmar,
       ),
     );
-    if (result != null && result.isNotEmpty) {
-      await PaliChatService.setSavedDisplayName(result);
+    if (result != null && result.name.isNotEmpty) {
+      await PaliChatService.setSavedDisplayName(result.name);
+      await PaliChatService.setAllowDm(result.allowDm);
       if (mounted) {
-        setState(() => _displayName = result);
+        setState(() {
+          _displayName = result.name;
+          _allowDm = result.allowDm;
+        });
       }
+      return result.name;
     }
-    return result;
+    return null;
   }
 
   Future<void> _handleSend() async {
     final text = _messageController.text.trim();
-    if (text.isEmpty || _isSending) return;
+    final roomId = _activeRoomId;
+    if (text.isEmpty || _isSending || roomId == null) return;
     final isMm = widget.isMyanmar;
+
+    if (_editingMessage != null) {
+      setState(() => _isSending = true);
+      try {
+        await PaliChatService.editMessage(
+          roomId: roomId,
+          messageId: _editingMessage!.id,
+          newText: text,
+          scope: _scope,
+        );
+        if (!mounted) return;
+        _messageController.clear();
+        setState(() => _editingMessage = null);
+      } on Object catch (error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(_friendlyChatError(error, isMm))),
+        );
+      } finally {
+        if (mounted) setState(() => _isSending = false);
+      }
+      return;
+    }
 
     final name = await _promptDisplayName();
     if (name == null || name.isEmpty || !mounted) return;
@@ -397,11 +414,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     setState(() => _isSending = true);
     try {
       await PaliChatService.sendMessage(
-        roomId: _selectedRoomId,
+        roomId: roomId,
         text: text,
+        scope: _scope,
         senderNameOverride: name,
         replyTo: _replyTo,
         isCorrection: _isCorrectionMode,
+        dmTargetUid: _pendingDmTargetUid,
+        dmTargetName: _pendingDmTargetName,
       );
       if (!mounted) return;
       _messageController.clear();
@@ -1078,12 +1098,297 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     }
   }
 
+  bool _isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  String _formatDateLabel(DateTime date, bool isMm) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(date.year, date.month, date.day);
+    final diff = today.difference(target).inDays;
+    if (diff == 0) return isMm ? 'ယနေ့' : 'Today';
+    if (diff == 1) return isMm ? 'မနေ့က' : 'Yesterday';
+    return '${date.day.toString().padLeft(2, '0')}/'
+        '${date.month.toString().padLeft(2, '0')}/${date.year}';
+  }
+
+  Widget _buildScopeAndRoomSelector(BuildContext context, bool isMm) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final room = _currentRoom;
+    final myUid = PaliChatService.currentUid ?? '';
+
+    return Container(
+      color: colors.surfaceContainerLow,
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                ChoiceChip(
+                  avatar: const Icon(Icons.public_rounded, size: 16),
+                  label: Text(isMm ? 'အများသုံး' : 'Public'),
+                  selected: _scope == ChatScope.publicRoom,
+                  onSelected: (_) => setState(() {
+                    _scope = ChatScope.publicRoom;
+                    _replyTo = null;
+                    _editingMessage = null;
+                    _isCorrectionMode = false;
+                    _messageLimit = _pageSize;
+                  }),
+                ),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                  avatar: const Icon(Icons.person_outline_rounded, size: 16),
+                  label: Text(isMm ? 'တစ်ဦးချင်း' : 'Direct'),
+                  selected: _scope == ChatScope.directMessage,
+                  onSelected: (_) => setState(() {
+                    _scope = ChatScope.directMessage;
+                    _replyTo = null;
+                    _editingMessage = null;
+                    _isCorrectionMode = false;
+                    _messageLimit = _pageSize;
+                  }),
+                ),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                  avatar: const Icon(Icons.lock_outline_rounded, size: 16),
+                  label: Text(isMm ? 'ကိုယ်ပိုင်အခန်း' : 'Private'),
+                  selected: _scope == ChatScope.privateRoom,
+                  onSelected: (_) => setState(() {
+                    _scope = ChatScope.privateRoom;
+                    _replyTo = null;
+                    _editingMessage = null;
+                    _isCorrectionMode = false;
+                    _messageLimit = _pageSize;
+                  }),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (_scope == ChatScope.publicRoom) ...[
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final r in kPaliChatRooms)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        avatar: Icon(r.icon, size: 16),
+                        label: Text(isMm ? r.titleMm : r.titleEn),
+                        selected: _selectedRoomId == r.id,
+                        onSelected: (_) {
+                          setState(() {
+                            _selectedRoomId = r.id;
+                            _replyTo = null;
+                            _editingMessage = null;
+                            _isCorrectionMode = false;
+                            _messageLimit = _pageSize;
+                          });
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              isMm ? room.descriptionMm : room.descriptionEn,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ] else if (_scope == ChatScope.directMessage) ...[
+            StreamBuilder<List<DmRoomSummary>>(
+              stream: PaliChatService.watchMyDmRooms(),
+              builder: (context, snapshot) {
+                final dmRooms = (snapshot.data ?? const <DmRoomSummary>[])
+                    .where((d) => !_blockedUids.contains(d.otherUid(myUid)))
+                    .toList();
+                if (dmRooms.isEmpty && _selectedDmId == null) {
+                  return Text(
+                    isMm
+                        ? 'အများသုံးအခန်းထဲမှ မိတ်ဆွေတစ်ဦး၏ Menu (⋯) မှ "သီးသန့်စကားပြောရန်" ကို နှိပ်၍ စတင်နိုင်ပါသည်။'
+                        : 'Tap "Message privately" from any user menu (⋯) in Public rooms to start a 1-on-1 chat.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  );
+                }
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      if (_selectedDmId != null &&
+                          !dmRooms.any((d) => d.id == _selectedDmId) &&
+                          _pendingDmTargetName != null)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            avatar: const Icon(Icons.chat_bubble_outline, size: 15),
+                            label: Text(_pendingDmTargetName!),
+                            selected: true,
+                            onSelected: (_) {},
+                          ),
+                        ),
+                      for (final dm in dmRooms)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            avatar: Icon(
+                              dm.status == 'pending'
+                                  ? Icons.mark_chat_unread_outlined
+                                  : Icons.person_rounded,
+                              size: 15,
+                            ),
+                            label: Text(dm.otherName(myUid)),
+                            selected: _selectedDmId == dm.id,
+                            onSelected: (_) {
+                              setState(() {
+                                _selectedDmId = dm.id;
+                                _pendingDmTargetUid = dm.otherUid(myUid);
+                                _pendingDmTargetName = dm.otherName(myUid);
+                                _replyTo = null;
+                                _editingMessage = null;
+                                _isCorrectionMode = false;
+                                _messageLimit = _pageSize;
+                              });
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ] else ...[
+            StreamBuilder<List<PrivateRoomSummary>>(
+              stream: PaliChatService.watchMyPrivateRooms(),
+              builder: (context, snapshot) {
+                final privateRooms =
+                    snapshot.data ?? const <PrivateRoomSummary>[];
+                PrivateRoomSummary? activePrivate;
+                for (final pr in privateRooms) {
+                  if (pr.code == _selectedPrivateCode) {
+                    activePrivate = pr;
+                    break;
+                  }
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          ActionChip(
+                            avatar: const Icon(Icons.add_rounded, size: 16),
+                            label: Text(isMm ? 'အခန်းသစ်' : 'Create'),
+                            onPressed: _showCreatePrivateRoomDialog,
+                          ),
+                          const SizedBox(width: 8),
+                          ActionChip(
+                            avatar: const Icon(Icons.key_rounded, size: 16),
+                            label: Text(isMm ? 'ကုဒ်ဖြင့်ဝင်' : 'Join code'),
+                            onPressed: _showJoinPrivateRoomDialog,
+                          ),
+                          const SizedBox(width: 8),
+                          for (final pr in privateRooms)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChoiceChip(
+                                avatar: const Icon(Icons.lock_rounded, size: 15),
+                                label: Text('${pr.name} (${pr.code})'),
+                                selected: _selectedPrivateCode == pr.code,
+                                onSelected: (_) => setState(() {
+                                  _selectedPrivateCode = pr.code;
+                                  _replyTo = null;
+                                  _editingMessage = null;
+                                  _isCorrectionMode = false;
+                                  _messageLimit = _pageSize;
+                                }),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (activePrivate != null) ...[
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              isMm
+                                  ? 'အဖွဲ့ဝင် ${activePrivate.memberUids.length} ဦး • ကုဒ်: ${activePrivate.code}'
+                                  : '${activePrivate.memberUids.length} member(s) • Code: ${activePrivate.code}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            tooltip: isMm ? 'ကုဒ် Copy ကူးရန်' : 'Copy code',
+                            icon: const Icon(Icons.copy_rounded, size: 16),
+                            onPressed: () async {
+                              final code = activePrivate!.code;
+                              await Clipboard.setData(
+                                ClipboardData(text: code),
+                              );
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    isMm
+                                        ? 'ကုဒ် $code ကို Copy ကူးပြီးပါပြီ။'
+                                        : 'Copied code $code.',
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            tooltip: activePrivate.ownerUid == myUid
+                                ? (isMm ? 'အခန်းဖျက်မည်' : 'Delete room')
+                                : (isMm ? 'အခန်းမှ ထွက်မည်' : 'Leave room'),
+                            icon: const Icon(Icons.logout_rounded, size: 16),
+                            onPressed: () async {
+                              final code = activePrivate!.code;
+                              await PaliChatService.leavePrivateRoom(code);
+                              if (!mounted) return;
+                              setState(() {
+                                if (_selectedPrivateCode == code) {
+                                  _selectedPrivateCode = null;
+                                }
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isMm = widget.isMyanmar;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final room = _currentRoom;
+    final activeRoomId = _activeRoomId;
 
     final body = Column(
       children: [
@@ -1109,151 +1414,279 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
               ],
             ),
           ),
-        // Room selector bar
-          Container(
-            color: colors.surfaceContainerLow,
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      for (final r in kPaliChatRooms)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ChoiceChip(
-                            avatar: Icon(r.icon, size: 16),
-                            label: Text(isMm ? r.titleMm : r.titleEn),
-                            selected: _selectedRoomId == r.id,
-                            onSelected: (_) {
-                              setState(() {
-                                _selectedRoomId = r.id;
-                                _replyTo = null;
-                                _isCorrectionMode = false;
-                              });
-                            },
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  isMm ? room.descriptionMm : room.descriptionEn,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Divider(height: 1),
-          // Daily Discussion Prompt Banner
+        // Scope & Room selector bar
+        _buildScopeAndRoomSelector(context, isMm),
+        const Divider(height: 1),
+        // Daily Discussion Prompt Banner (public rooms)
+        if (_scope == ChatScope.publicRoom)
           _buildDailyPromptBanner(context, isMm),
-          if (_authError != null)
-            MaterialBanner(
-              backgroundColor: colors.errorContainer,
-              content: Text(
-                _authError!,
-                style: TextStyle(color: colors.onErrorContainer, fontSize: 12.5),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: _initChatState,
-                  child: Text(isMm ? 'ပြန်ကြိုးစားမည်' : 'Retry'),
-                ),
-              ],
-            ),
-          // Messages stream
-          Expanded(
-            child: StreamBuilder<List<ChatMessage>>(
-              stream: PaliChatService.watchMessages(_selectedRoomId),
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _friendlyChatError(snapshot.error!, isMm),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton.icon(
-                            onPressed: _initChatState,
-                            icon: const Icon(Icons.refresh_rounded),
-                            label: Text(isMm ? 'ပြန်ကြိုးစားရန်' : 'Retry'),
-                          ),
-                        ],
+        if (_scope == ChatScope.directMessage && activeRoomId != null)
+          StreamBuilder<List<DmRoomSummary>>(
+            stream: PaliChatService.watchMyDmRooms(),
+            builder: (context, snapshot) {
+              DmRoomSummary? currentDm;
+              for (final d in snapshot.data ?? const <DmRoomSummary>[]) {
+                if (d.id == activeRoomId) {
+                  currentDm = d;
+                  break;
+                }
+              }
+              final myUid = PaliChatService.currentUid;
+              if (currentDm == null) return const SizedBox.shrink();
+              if (currentDm.status == 'pending' &&
+                  myUid != null &&
+                  currentDm.initiatorUid != myUid) {
+                return MaterialBanner(
+                  backgroundColor: colors.secondaryContainer,
+                  content: Text(
+                    isMm
+                        ? '${currentDm.otherName(myUid)} က သီးသန့်စကားပြောခွင့် တောင်းဆိုထားပါသည်။'
+                        : '${currentDm.otherName(myUid)} wants to message you privately.',
+                    style: const TextStyle(fontSize: 12.5),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => PaliChatService.respondToDmRequest(
+                        dmId: currentDm!.id,
+                        accept: false,
                       ),
+                      child: Text(isMm ? 'ငြင်းပယ်မည်' : 'Decline'),
                     ),
-                  );
-                }
-                if (snapshot.connectionState == ConnectionState.waiting &&
-                    !snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                final messages = (snapshot.data ?? const <ChatMessage>[])
-                    .where((m) => !_blockedUids.contains(m.senderId))
-                    .toList();
-
-                if (messages.isEmpty) {
-                  return Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
+                    FilledButton(
+                      onPressed: () => PaliChatService.respondToDmRequest(
+                        dmId: currentDm!.id,
+                        accept: true,
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            room.icon,
-                            size: 36,
-                            color: colors.primary.withValues(alpha: 0.6),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            isMm
-                                ? 'ပါဠိဘာသာဖြင့် ပထမဆုံး စတင်နှုတ်ဆက်လိုက်ပါ!'
-                                : 'Start the conversation in Pāḷi!',
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            isMm
-                                ? 'အောက်ပါ အသင့်သုံး ပါဠိဝါကျများကို နှိပ်၍ စတင်နိုင်ပါသည်။'
-                                : 'Tap any quick phrase below to say hello.',
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Text(isMm ? 'လက်ခံမည်' : 'Accept'),
                     ),
-                  );
-                }
-
-                return ListView.builder(
-                  controller: _scrollController,
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                  itemCount: messages.length,
-                  itemBuilder: (context, index) =>
-                      _buildMessageCard(context, messages[index], isMm),
+                  ],
                 );
-              },
-            ),
+              }
+              if (currentDm.status == 'declined') {
+                return MaterialBanner(
+                  backgroundColor: colors.errorContainer,
+                  content: Text(
+                    isMm
+                        ? 'ဤသီးသန့်စကားပြောခန်း တောင်းဆိုမှုကို ပယ်ချထားပါသည်။'
+                        : 'This direct message request was declined.',
+                    style: TextStyle(
+                      color: colors.onErrorContainer,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                  actions: const [SizedBox.shrink()],
+                );
+              }
+              return const SizedBox.shrink();
+            },
           ),
-          // Composer area
-          _buildComposer(context, isMm),
-        ],
-      );
+        if (_authError != null)
+          MaterialBanner(
+            backgroundColor: colors.errorContainer,
+            content: Text(
+              _authError!,
+              style: TextStyle(color: colors.onErrorContainer, fontSize: 12.5),
+            ),
+            actions: [
+              TextButton(
+                onPressed: _initChatState,
+                child: Text(isMm ? 'ပြန်ကြိုးစားမည်' : 'Retry'),
+              ),
+            ],
+          ),
+        // Messages stream
+        Expanded(
+          child: activeRoomId == null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      _scope == ChatScope.directMessage
+                          ? (isMm
+                                ? 'တစ်ဦးချင်း စကားပြောခန်းကို အပေါ်မှ ရွေးချယ်ပါ သို့မဟုတ် အများသုံးအခန်းမှ စတင်ပါ။'
+                                : 'Select a direct chat above or start one from a Public room.')
+                          : (isMm
+                                ? 'ကိုယ်ပိုင်အခန်းအသစ် ဖန်တီးပါ သို့မဟုတ် ၆ လုံးပါ ကုဒ်ဖြင့် ဝင်ရောက်ပါ။'
+                                : 'Create a new private room or join one with a 6-character code.'),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                )
+              : Stack(
+                  children: [
+                    StreamBuilder<List<ChatMessage>>(
+                      stream: PaliChatService.watchMessages(
+                        activeRoomId,
+                        scope: _scope,
+                        limit: _messageLimit,
+                      ),
+                      builder: (context, snapshot) {
+                        if (snapshot.hasError) {
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    _friendlyChatError(snapshot.error!, isMm),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  OutlinedButton.icon(
+                                    onPressed: _initChatState,
+                                    icon: const Icon(Icons.refresh_rounded),
+                                    label: Text(
+                                      isMm ? 'ပြန်ကြိုးစားရန်' : 'Retry',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+                        if (snapshot.connectionState ==
+                                ConnectionState.waiting &&
+                            !snapshot.hasData) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+                        final rawMessages =
+                            snapshot.data ?? const <ChatMessage>[];
+                        final messages = rawMessages
+                            .where((m) => !_blockedUids.contains(m.senderId))
+                            .toList();
+
+                        if (messages.isEmpty) {
+                          return Center(
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    _scope == ChatScope.publicRoom
+                                        ? room.icon
+                                        : (_scope == ChatScope.directMessage
+                                              ? Icons.person_rounded
+                                              : Icons.lock_rounded),
+                                    size: 36,
+                                    color: colors.primary.withValues(
+                                      alpha: 0.6,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    isMm
+                                        ? 'ပါဠိဘာသာဖြင့် ပထမဆုံး စတင်နှုတ်ဆက်လိုက်ပါ!'
+                                        : 'Start the conversation in Pāḷi!',
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    isMm
+                                        ? 'အောက်ပါ အသင့်သုံး ပါဠိဝါကျများကို နှိပ်၍ စတင်နိုင်ပါသည်။'
+                                        : 'Tap any quick phrase below to say hello.',
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+
+                        final hasMore = rawMessages.length >= _messageLimit;
+                        final offset = hasMore ? 1 : 0;
+                        return ListView.builder(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                          itemCount: messages.length + offset,
+                          itemBuilder: (context, index) {
+                            if (hasMore && index == 0) {
+                              return Center(
+                                child: TextButton.icon(
+                                  onPressed: () => setState(
+                                    () => _messageLimit += _pageSize,
+                                  ),
+                                  icon: const Icon(
+                                    Icons.history_rounded,
+                                    size: 16,
+                                  ),
+                                  label: Text(
+                                    isMm
+                                        ? 'စာဟောင်းများ ထပ်ကြည့်ရန်'
+                                        : 'Load older messages',
+                                  ),
+                                ),
+                              );
+                            }
+                            final msgIndex = index - offset;
+                            final msg = messages[msgIndex];
+                            final showDateHeader =
+                                msgIndex == 0 ||
+                                !_isSameDay(
+                                  messages[msgIndex - 1].createdAt,
+                                  msg.createdAt,
+                                );
+                            return Column(
+                              children: [
+                                if (showDateHeader)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    child: Chip(
+                                      visualDensity: VisualDensity.compact,
+                                      label: Text(
+                                        _formatDateLabel(msg.createdAt, isMm),
+                                        style: theme.textTheme.labelSmall,
+                                      ),
+                                    ),
+                                  ),
+                                _buildMessageCard(context, msg, isMm),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    ),
+                    if (_showScrollToBottom)
+                      Positioned(
+                        right: 12,
+                        bottom: 12,
+                        child: FloatingActionButton.small(
+                          heroTag: 'chat_scroll_bottom',
+                          tooltip: isMm ? 'အောက်ဆုံးသို့' : 'Scroll to bottom',
+                          onPressed: () {
+                            if (_scrollController.hasClients) {
+                              _scrollController.animateTo(
+                                _scrollController.position.maxScrollExtent,
+                                duration: const Duration(milliseconds: 250),
+                                curve: Curves.easeOut,
+                              );
+                            }
+                          },
+                          child: const Icon(Icons.keyboard_arrow_down_rounded),
+                        ),
+                      ),
+                  ],
+                ),
+        ),
+        // Composer area
+        if (activeRoomId != null) _buildComposer(context, isMm),
+      ],
+    );
     if (widget.embedded) return body;
     return Scaffold(
       appBar: AppBar(
@@ -1316,7 +1749,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       ),
                     ),
                     Text(
-                      timeStr,
+                      message.editedAt != null
+                          ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
+                          : timeStr,
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -1366,69 +1801,56 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     ),
                   ),
                 ],
-                if (message.audioBase64 != null) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isMine
-                          ? colors.surface.withValues(alpha: 0.6)
-                          : colors.surfaceContainerHighest.withValues(alpha: 0.7),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: colors.primary.withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton.filledTonal(
-                          visualDensity: VisualDensity.compact,
-                          icon: Icon(
-                            _currentlyPlayingMessageId == message.id &&
-                                    _playerState == PlayerState.playing
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded,
-                            size: 20,
-                          ),
-                          onPressed: () => _togglePlayAudio(message),
-                        ),
-                        const SizedBox(width: 8),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              isMm ? 'ပါဠိ အသံဖိုင်တို' : 'Pāḷi Voice Note',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              message.audioDurationSec != null
-                                  ? '${message.audioDurationSec}s'
-                                  : (isMm ? 'အသံဖိုင်' : 'Audio'),
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: colors.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(width: 10),
-                        Icon(
-                          Icons.graphic_eq_rounded,
-                          color: colors.primary,
-                          size: 20,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
                 const SizedBox(height: 6),
                 _buildInteractiveMessageText(context, message, isMm),
+                if (message.reactions.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      for (final key in kPaliReactionKeys)
+                        if ((message.reactions[key]?.length ?? 0) > 0)
+                          InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () {
+                              final roomId = _activeRoomId;
+                              if (roomId == null) return;
+                              PaliChatService.toggleReaction(
+                                roomId: roomId,
+                                messageId: message.id,
+                                reactionKey: key,
+                                scope: _scope,
+                              );
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color:
+                                    (myUid != null &&
+                                        (message.reactions[key]?.contains(
+                                              myUid,
+                                            ) ??
+                                            false))
+                                    ? colors.primaryContainer
+                                    : colors.surface.withValues(alpha: 0.75),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: colors.outlineVariant,
+                                ),
+                              ),
+                              child: Text(
+                                '${_reactionEmoji(key)} ${message.reactions[key]!.length}',
+                                style: theme.textTheme.labelSmall,
+                              ),
+                            ),
+                          ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 4),
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1476,6 +1898,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       icon: const Icon(Icons.reply_rounded, size: 18),
                       onPressed: () {
                         setState(() {
+                          _editingMessage = null;
                           _replyTo = message;
                           _isCorrectionMode = false;
                         });
@@ -1484,49 +1907,107 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     PopupMenuButton<String>(
                       icon: const Icon(Icons.more_horiz_rounded, size: 18),
                       onSelected: (action) {
-                        if (action == 'correct') {
+                        final roomId = _activeRoomId;
+                        if (action.startsWith('react:')) {
+                          if (roomId == null) return;
+                          PaliChatService.toggleReaction(
+                            roomId: roomId,
+                            messageId: message.id,
+                            reactionKey: action.substring(6),
+                            scope: _scope,
+                          );
+                        } else if (action == 'correct') {
                           setState(() {
+                            _editingMessage = null;
                             _replyTo = message;
                             _isCorrectionMode = true;
                             _messageController.text = message.text;
                           });
+                        } else if (action == 'edit') {
+                          setState(() {
+                            _replyTo = null;
+                            _isCorrectionMode = false;
+                            _editingMessage = message;
+                            _messageController.text = message.text;
+                          });
+                        } else if (action == 'dm') {
+                          _openDirectMessage(
+                            message.senderId,
+                            message.senderName,
+                          );
                         } else if (action == 'report') {
                           _reportMessageDialog(message);
                         } else if (action == 'block') {
                           _confirmBlockUser(message);
-                        } else if (action == 'delete') {
+                        } else if (action == 'delete' && roomId != null) {
                           PaliChatService.deleteMessage(
-                            roomId: _selectedRoomId,
+                            roomId: roomId,
                             messageId: message.id,
+                            scope: _scope,
                           );
                         }
                       },
-                      itemBuilder: (context) => [
-                        PopupMenuItem(
-                          value: 'correct',
-                          child: Text(
-                            isMm
-                                ? '✏️ ပြင်ဆင်အကြံပြုရန်'
-                                : '✏️ Suggest correction',
-                          ),
-                        ),
-                        if (!isMine) ...[
+                      itemBuilder: (context) {
+                        final canEdit =
+                            isMine &&
+                            DateTime.now().difference(message.createdAt) <=
+                                const Duration(minutes: 5);
+                        return [
+                          for (final key in kPaliReactionKeys)
+                            PopupMenuItem(
+                              value: 'react:$key',
+                              child: Text(
+                                '${_reactionEmoji(key)} ${_reactionLabel(key, isMm)}',
+                              ),
+                            ),
+                          const PopupMenuDivider(),
                           PopupMenuItem(
-                            value: 'report',
-                            child: Text(isMm ? '🚩 တိုင်ကြားရန်' : '🚩 Report'),
-                          ),
-                          PopupMenuItem(
-                            value: 'block',
+                            value: 'correct',
                             child: Text(
-                              isMm ? '🚫 အသုံးပြုသူကို ပိတ်ပင်ရန်' : '🚫 Block user',
+                              isMm
+                                  ? '✏️ ပြင်ဆင်အကြံပြုရန်'
+                                  : '✏️ Suggest correction',
                             ),
                           ),
-                        ] else
-                          PopupMenuItem(
-                            value: 'delete',
-                            child: Text(isMm ? '🗑️ ဖျက်ရန်' : '🗑️ Delete'),
-                          ),
-                      ],
+                          if (!isMine && _scope != ChatScope.directMessage)
+                            PopupMenuItem(
+                              value: 'dm',
+                              child: Text(
+                                isMm
+                                    ? '💬 သီးသန့်စကားပြောရန်'
+                                    : '💬 Message privately',
+                              ),
+                            ),
+                          if (!isMine && _scope == ChatScope.publicRoom)
+                            PopupMenuItem(
+                              value: 'report',
+                              child: Text(
+                                isMm ? '🚩 တိုင်ကြားရန်' : '🚩 Report',
+                              ),
+                            ),
+                          if (!isMine)
+                            PopupMenuItem(
+                              value: 'block',
+                              child: Text(
+                                isMm
+                                    ? '🚫 အသုံးပြုသူကို ပိတ်ပင်ရန်'
+                                    : '🚫 Block user',
+                              ),
+                            ),
+                          if (canEdit)
+                            PopupMenuItem(
+                              value: 'edit',
+                              child: Text(
+                                isMm ? '📝 စာပြင်ဆင်ရန်' : '📝 Edit message',
+                              ),
+                            ),
+                          if (isMine)
+                            PopupMenuItem(
+                              value: 'delete',
+                              child: Text(isMm ? '🗑️ ဖျက်ရန်' : '🗑️ Delete'),
+                            ),
+                        ];
+                      },
                     ),
                   ],
                 ),
@@ -1537,6 +2018,18 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       ),
     );
   }
+
+  String _reactionEmoji(String key) => switch (key) {
+    'sadhu' => '🙏',
+    'helpful' => '✨',
+    _ => '👍',
+  };
+
+  String _reactionLabel(String key, bool isMm) => switch (key) {
+    'sadhu' => isMm ? 'သာဓု' : 'Sādhu',
+    'helpful' => isMm ? 'အသုံးဝင်သည်' : 'Helpful',
+    _ => isMm ? 'နှစ်သက်သည်' : 'Like',
+  };
 
   Widget _buildComposer(BuildContext context, bool isMm) {
     final theme = Theme.of(context);
@@ -1554,6 +2047,38 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (_editingMessage != null)
+              Container(
+                color: colors.primaryContainer.withValues(alpha: 0.45),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.edit_rounded, size: 18, color: colors.primary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        isMm
+                            ? 'စာပြင်ဆင်နေသည်: ${_editingMessage!.text}'
+                            : 'Editing: ${_editingMessage!.text}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                      onPressed: () {
+                        _messageController.clear();
+                        setState(() => _editingMessage = null);
+                      },
+                    ),
+                  ],
+                ),
+              ),
             if (_replyTo != null)
               Container(
                 color: colors.secondaryContainer.withValues(alpha: 0.5),
@@ -1720,126 +2245,62 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
-              child: _isRecording
-                  ? Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.errorContainer.withValues(alpha: 0.35),
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: colors.error.withValues(alpha: 0.5),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.fiber_manual_record,
-                            color: colors.error,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${_recordingSeconds}s / 15s',
-                            style: TextStyle(
-                              color: colors.error,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              isMm
-                                  ? 'အသံဖိုင် သွင်းနေပါသည်...'
-                                  : 'Recording voice note...',
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: isMm ? 'ပယ်ဖျက်မည်' : 'Cancel',
-                            icon: const Icon(Icons.close_rounded),
-                            onPressed: _cancelRecording,
-                          ),
-                          IconButton.filled(
-                            tooltip: isMm ? 'အသံဖိုင် ပို့မည်' : 'Send audio',
-                            icon: const Icon(Icons.send_rounded),
-                            onPressed: _stopAndSendRecording,
-                          ),
-                        ],
-                      ),
-                    )
-                  : Row(
-                      children: [
-                        IconButton(
-                          tooltip: isMm
-                              ? 'အသင့်သုံး ဝါကျများ'
-                              : 'Quick phrases',
-                          icon: Icon(
-                            _showQuickPhrases
-                                ? Icons.lightbulb_rounded
-                                : Icons.lightbulb_outline_rounded,
-                            color: _showQuickPhrases ? colors.primary : null,
-                          ),
-                          onPressed: () => setState(
-                            () => _showQuickPhrases = !_showQuickPhrases,
-                          ),
-                        ),
-                        Expanded(
-                          child: TextField(
-                            controller: _messageController,
-                            minLines: 1,
-                            maxLines: 4,
-                            maxLength: 1000,
-                            buildCounter:
-                                (_, {
-                                  required currentLength,
-                                  required isFocused,
-                                  maxLength,
-                                }) =>
-                                    null,
-                            textInputAction: TextInputAction.send,
-                            onSubmitted: (_) => _handleSend(),
-                            decoration: InputDecoration(
-                              hintText: isMm
-                                  ? 'ပါဠိဘာသာဖြင့် ရေးသားပါ...'
-                                  : 'Write a message in Pāḷi...',
-                              isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 10,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(22),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        IconButton(
-                          tooltip: isMm
-                              ? 'အသံဖိုင် ပို့ရန်'
-                              : 'Record voice note',
-                          icon: Icon(Icons.mic_rounded, color: colors.primary),
-                          onPressed: _startRecording,
-                        ),
-                        const SizedBox(width: 4),
-                        IconButton.filled(
-                          tooltip: isMm ? 'ပို့ရန်' : 'Send',
-                          onPressed: _isSending ? null : _handleSend,
-                          icon: _isSending
-                              ? const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Icon(Icons.send_rounded),
-                        ),
-                      ],
+              child: Row(
+                children: [
+                  IconButton(
+                    tooltip: isMm ? 'အသင့်သုံး ဝါကျများ' : 'Quick phrases',
+                    icon: Icon(
+                      _showQuickPhrases
+                          ? Icons.lightbulb_rounded
+                          : Icons.lightbulb_outline_rounded,
+                      color: _showQuickPhrases ? colors.primary : null,
                     ),
+                    onPressed: () =>
+                        setState(() => _showQuickPhrases = !_showQuickPhrases),
+                  ),
+                  Expanded(
+                    child: TextField(
+                      controller: _messageController,
+                      minLines: 1,
+                      maxLines: 4,
+                      maxLength: 1000,
+                      buildCounter:
+                          (_, {
+                            required currentLength,
+                            required isFocused,
+                            maxLength,
+                          }) => null,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: (_) => _handleSend(),
+                      decoration: InputDecoration(
+                        hintText: isMm
+                            ? 'ပါဠိဘာသာဖြင့် ရေးသားပါ...'
+                            : 'Write a message in Pāḷi...',
+                        isDense: true,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(22),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  IconButton.filled(
+                    tooltip: isMm ? 'ပို့ရန်' : 'Send',
+                    onPressed: _isSending ? null : _handleSend,
+                    icon: _isSending
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send_rounded),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -1848,12 +2309,23 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   }
 }
 
+class _ProfileSettingsResult {
+  final String name;
+  final bool allowDm;
+
+  const _ProfileSettingsResult({required this.name, required this.allowDm});
+}
+
 class _DisplayNameDialog extends StatefulWidget {
   final String? initialName;
+  final bool initialAllowDm;
+  final String? uid;
   final bool isMyanmar;
 
   const _DisplayNameDialog({
     required this.initialName,
+    required this.initialAllowDm,
+    required this.uid,
     required this.isMyanmar,
   });
 
@@ -1863,11 +2335,13 @@ class _DisplayNameDialog extends StatefulWidget {
 
 class _DisplayNameDialogState extends State<_DisplayNameDialog> {
   late final TextEditingController _controller;
+  late bool _allowDm;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.initialName ?? '');
+    _allowDm = widget.initialAllowDm;
   }
 
   @override
@@ -1879,16 +2353,39 @@ class _DisplayNameDialogState extends State<_DisplayNameDialog> {
   @override
   Widget build(BuildContext context) {
     final isMm = widget.isMyanmar;
+    final uid = widget.uid;
     return AlertDialog(
       title: Text(isMm ? 'သင့်အမည် ထည့်သွင်းပါ' : 'Set your display name'),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        maxLength: 40,
-        decoration: InputDecoration(
-          hintText: isMm ? 'ဥပမာ - မောင်မောင် / ဓမ္မသိင်္ဂီ' : 'e.g. Dhammapāla',
-          border: const OutlineInputBorder(),
-        ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            maxLength: 40,
+            decoration: InputDecoration(
+              hintText: isMm
+                  ? 'ဥပမာ - မောင်မောင် / ဓမ္မသိင်္ဂီ'
+                  : 'e.g. Dhammapāla',
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              isMm ? 'သီးသန့်စာ (DM) လက်ခံမည်' : 'Allow private messages',
+              style: const TextStyle(fontSize: 13.5),
+            ),
+            value: _allowDm,
+            onChanged: (v) => setState(() => _allowDm = v),
+          ),
+          if (uid != null && uid.length >= 8)
+            Text(
+              'ID: ${uid.substring(0, 8)}',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+        ],
       ),
       actions: [
         TextButton(
@@ -1899,7 +2396,10 @@ class _DisplayNameDialogState extends State<_DisplayNameDialog> {
           onPressed: () {
             final val = _controller.text.trim();
             if (val.isNotEmpty) {
-              Navigator.pop(context, val);
+              Navigator.pop(
+                context,
+                _ProfileSettingsResult(name: val, allowDm: _allowDm),
+              );
             }
           },
           child: Text(isMm ? 'သိမ်းဆည်းမည်' : 'Save'),

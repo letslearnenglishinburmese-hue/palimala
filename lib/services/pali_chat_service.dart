@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -7,6 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../firebase_options.dart';
+
+enum ChatScope { publicRoom, directMessage, privateRoom }
+
+const List<String> kPaliReactionKeys = ['sadhu', 'like', 'helpful'];
 
 class ChatRoomInfo {
   final String id;
@@ -270,6 +275,89 @@ DailyPaliPrompt getTodayPaliPrompt() {
   return kDailyPaliPrompts[dayIndex];
 }
 
+class DmRoomSummary {
+  final String id;
+  final List<String> participants;
+  final Map<String, String> participantNames;
+  final String initiatorUid;
+  final String status;
+  final String lastMessage;
+  final DateTime lastMessageAt;
+
+  const DmRoomSummary({
+    required this.id,
+    required this.participants,
+    required this.participantNames,
+    required this.initiatorUid,
+    required this.status,
+    required this.lastMessage,
+    required this.lastMessageAt,
+  });
+
+  String otherUid(String myUid) =>
+      participants.firstWhere((id) => id != myUid, orElse: () => myUid);
+
+  String otherName(String myUid) {
+    final other = otherUid(myUid);
+    return participantNames[other] ?? 'Pāḷi Learner';
+  }
+
+  factory DmRoomSummary.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final rawParticipants = data['participants'] as List<dynamic>? ?? const [];
+    final rawNames = data['participantNames'] as Map<String, dynamic>? ?? const {};
+    final ts = data['lastMessageAt'];
+    return DmRoomSummary(
+      id: doc.id,
+      participants: [for (final p in rawParticipants) p.toString()],
+      participantNames: {
+        for (final entry in rawNames.entries)
+          entry.key: entry.value.toString(),
+      },
+      initiatorUid: (data['initiatorUid'] as String?) ?? '',
+      status: (data['status'] as String?) ?? 'pending',
+      lastMessage: (data['lastMessage'] as String?) ?? '',
+      lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
+class PrivateRoomSummary {
+  final String code;
+  final String name;
+  final String ownerUid;
+  final List<String> memberUids;
+  final String lastMessage;
+  final DateTime lastMessageAt;
+
+  const PrivateRoomSummary({
+    required this.code,
+    required this.name,
+    required this.ownerUid,
+    required this.memberUids,
+    required this.lastMessage,
+    required this.lastMessageAt,
+  });
+
+  factory PrivateRoomSummary.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final rawMembers = data['memberUids'] as List<dynamic>? ?? const [];
+    final ts = data['lastMessageAt'];
+    return PrivateRoomSummary(
+      code: doc.id,
+      name: (data['name'] as String?) ?? 'Private Study Room',
+      ownerUid: (data['ownerUid'] as String?) ?? '',
+      memberUids: [for (final m in rawMembers) m.toString()],
+      lastMessage: (data['lastMessage'] as String?) ?? '',
+      lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
 class ChatMessage {
   final String id;
   final String roomId;
@@ -277,12 +365,12 @@ class ChatMessage {
   final String senderName;
   final String text;
   final DateTime createdAt;
+  final DateTime? editedAt;
   final String? replyToId;
   final String? replyToSender;
   final String? replyToText;
   final bool isCorrection;
-  final String? audioBase64;
-  final int? audioDurationSec;
+  final Map<String, List<String>> reactions;
 
   const ChatMessage({
     required this.id,
@@ -291,12 +379,12 @@ class ChatMessage {
     required this.senderName,
     required this.text,
     required this.createdAt,
+    this.editedAt,
     this.replyToId,
     this.replyToSender,
     this.replyToText,
     this.isCorrection = false,
-    this.audioBase64,
-    this.audioDurationSec,
+    this.reactions = const {},
   });
 
   factory ChatMessage.fromFirestore(
@@ -305,20 +393,31 @@ class ChatMessage {
   ) {
     final data = doc.data() ?? const <String, dynamic>{};
     final ts = data['createdAt'];
-    final date = ts is Timestamp ? ts.toDate() : DateTime.now();
+    final editedTs = data['editedAt'];
+    final rawReactions = data['reactions'] as Map<String, dynamic>?;
+    final parsedReactions = <String, List<String>>{};
+    if (rawReactions != null) {
+      for (final entry in rawReactions.entries) {
+        if (!kPaliReactionKeys.contains(entry.key)) continue;
+        final list = entry.value;
+        if (list is List) {
+          parsedReactions[entry.key] = [for (final u in list) u.toString()];
+        }
+      }
+    }
     return ChatMessage(
       id: doc.id,
       roomId: roomId,
       senderId: (data['senderId'] as String?) ?? '',
       senderName: (data['senderName'] as String?) ?? 'Pāḷi Learner',
       text: (data['text'] as String?) ?? '',
-      createdAt: date,
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      editedAt: editedTs is Timestamp ? editedTs.toDate() : null,
       replyToId: data['replyToId'] as String?,
       replyToSender: data['replyToSender'] as String?,
       replyToText: data['replyToText'] as String?,
       isCorrection: (data['isCorrection'] as bool?) ?? false,
-      audioBase64: data['audioBase64'] as String?,
-      audioDurationSec: (data['audioDurationSec'] as num?)?.toInt(),
+      reactions: parsedReactions,
     );
   }
 }
@@ -326,8 +425,56 @@ class ChatMessage {
 class PaliChatService {
   static const _displayNameKey = 'pali_chat_display_name';
   static const _blockedUidsKey = 'pali_chat_blocked_uids';
+  static const _allowDmKey = 'pali_chat_allow_dm';
   static const _allowedRoomIds = {'general', 'grammar', 'dhamma'};
+  static const _privateCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   static Future<bool>? _firebaseInitialization;
+
+  static String buildDmRoomId(String uidA, String uidB) {
+    final sorted = [uidA, uidB]..sort();
+    return 'dm_${sorted[0]}_${sorted[1]}';
+  }
+
+  static bool isValidPrivateCode(String code) =>
+      RegExp(r'^[A-Z0-9]{6}$').hasMatch(code.trim().toUpperCase());
+
+  static CollectionReference<Map<String, dynamic>> _messagesCollection(
+    FirebaseFirestore firestore,
+    ChatScope scope,
+    String roomId,
+  ) {
+    return switch (scope) {
+      ChatScope.publicRoom => firestore
+          .collection('chat_rooms')
+          .doc(roomId)
+          .collection('messages'),
+      ChatScope.directMessage => firestore
+          .collection('dm_rooms')
+          .doc(roomId)
+          .collection('messages'),
+      ChatScope.privateRoom => firestore
+          .collection('private_rooms')
+          .doc(roomId)
+          .collection('messages'),
+    };
+  }
+
+  static void _validateRoomAccess(ChatScope scope, String roomId) {
+    switch (scope) {
+      case ChatScope.publicRoom:
+        if (!_allowedRoomIds.contains(roomId)) {
+          throw ArgumentError.value(roomId, 'roomId');
+        }
+      case ChatScope.directMessage:
+        if (!roomId.startsWith('dm_') || roomId.length < 7) {
+          throw ArgumentError.value(roomId, 'roomId');
+        }
+      case ChatScope.privateRoom:
+        if (!isValidPrivateCode(roomId)) {
+          throw ArgumentError.value(roomId, 'roomId');
+        }
+    }
+  }
 
   static bool get isFirebaseReady => Firebase.apps.isNotEmpty;
 
@@ -356,6 +503,32 @@ class PaliChatService {
   static String? get currentUid {
     if (!isFirebaseReady) return null;
     return FirebaseAuth.instance.currentUser?.uid;
+  }
+
+  static Future<bool> getAllowDm() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_allowDmKey) ?? true;
+  }
+
+  static Future<void> setAllowDm(bool allow) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_allowDmKey, allow);
+    if (isFirebaseReady) {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        final name = await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+        try {
+          await FirebaseFirestore.instance.collection('users').doc(user.uid).set(
+            {
+              'displayName': name,
+              'allowDm': allow,
+              'updatedAt': FieldValue.serverTimestamp(),
+            },
+            SetOptions(merge: true),
+          );
+        } catch (_) {}
+      }
+    }
   }
 
   static Future<String?> getSavedDisplayName() async {
@@ -400,19 +573,18 @@ class PaliChatService {
     return user;
   }
 
-  static Stream<List<ChatMessage>> watchMessages(String roomId) {
-    if (!_allowedRoomIds.contains(roomId)) {
-      return Stream.error(ArgumentError.value(roomId, 'roomId'));
-    }
+  static Stream<List<ChatMessage>> watchMessages(
+    String roomId, {
+    ChatScope scope = ChatScope.publicRoom,
+    int limit = 60,
+  }) {
+    _validateRoomAccess(scope, roomId);
     if (!isFirebaseReady) {
       return Stream.value(const <ChatMessage>[]);
     }
-    return FirebaseFirestore.instance
-        .collection('chat_rooms')
-        .doc(roomId)
-        .collection('messages')
+    return _messagesCollection(FirebaseFirestore.instance, scope, roomId)
         .orderBy('createdAt', descending: false)
-        .limitToLast(100)
+        .limitToLast(limit)
         .snapshots()
         .map(
           (snap) => [
@@ -421,21 +593,150 @@ class PaliChatService {
         );
   }
 
+  static Stream<List<DmRoomSummary>> watchMyDmRooms() {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null) {
+      return Stream.value(const <DmRoomSummary>[]);
+    }
+    return FirebaseFirestore.instance
+        .collection('dm_rooms')
+        .where('participants', arrayContains: uid)
+        .snapshots()
+        .map((snap) {
+          final rooms = [
+            for (final doc in snap.docs) DmRoomSummary.fromFirestore(doc),
+          ]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
+          return rooms;
+        });
+  }
+
+  static Stream<List<PrivateRoomSummary>> watchMyPrivateRooms() {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null) {
+      return Stream.value(const <PrivateRoomSummary>[]);
+    }
+    return FirebaseFirestore.instance
+        .collection('private_rooms')
+        .where('memberUids', arrayContains: uid)
+        .snapshots()
+        .map((snap) {
+          final rooms = [
+            for (final doc in snap.docs) PrivateRoomSummary.fromFirestore(doc),
+          ]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
+          return rooms;
+        });
+  }
+
+  static Future<void> respondToDmRequest({
+    required String dmId,
+    required bool accept,
+  }) async {
+    if (!isFirebaseReady) return;
+    await ensureSignedIn();
+    await FirebaseFirestore.instance.collection('dm_rooms').doc(dmId).update({
+      'status': accept ? 'accepted' : 'declined',
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  static Future<PrivateRoomSummary> createPrivateRoom(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || trimmed.length > 60) {
+      throw ArgumentError.value(name, 'name', 'Room name must be 1-60 chars.');
+    }
+    final user = await ensureSignedIn();
+    if (user == null) {
+      throw StateError('Unable to authenticate user.');
+    }
+    final rng = Random.secure();
+    final firestore = FirebaseFirestore.instance;
+    for (var attempt = 0; attempt < 5; attempt++) {
+      final code = List.generate(
+        6,
+        (_) => _privateCodeAlphabet[rng.nextInt(_privateCodeAlphabet.length)],
+      ).join();
+      final ref = firestore.collection('private_rooms').doc(code);
+      final existing = await ref.get();
+      if (existing.exists) continue;
+      await ref.set({
+        'name': trimmed,
+        'ownerUid': user.uid,
+        'memberUids': [user.uid],
+        'createdAt': FieldValue.serverTimestamp(),
+        'lastMessage': '',
+        'lastMessageAt': FieldValue.serverTimestamp(),
+      });
+      return PrivateRoomSummary(
+        code: code,
+        name: trimmed,
+        ownerUid: user.uid,
+        memberUids: [user.uid],
+        lastMessage: '',
+        lastMessageAt: DateTime.now(),
+      );
+    }
+    throw StateError('Could not allocate a unique room code.');
+  }
+
+  static Future<PrivateRoomSummary> joinPrivateRoom(String rawCode) async {
+    final code = rawCode.trim().toUpperCase();
+    if (!isValidPrivateCode(code)) {
+      throw ArgumentError.value(rawCode, 'code', 'Invalid 6-character code.');
+    }
+    final user = await ensureSignedIn();
+    if (user == null) {
+      throw StateError('Unable to authenticate user.');
+    }
+    final firestore = FirebaseFirestore.instance;
+    final ref = firestore.collection('private_rooms').doc(code);
+    return firestore.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (!snap.exists) {
+        throw StateError('Private room not found.');
+      }
+      final summary = PrivateRoomSummary.fromFirestore(snap);
+      if (!summary.memberUids.contains(user.uid)) {
+        if (summary.memberUids.length >= 20) {
+          throw StateError('Private room is full.');
+        }
+        tx.update(ref, {
+          'memberUids': FieldValue.arrayUnion([user.uid]),
+        });
+      }
+      return summary;
+    });
+  }
+
+  static Future<void> leavePrivateRoom(String code) async {
+    if (!isFirebaseReady) return;
+    final uid = currentUid;
+    if (uid == null) return;
+    final ref = FirebaseFirestore.instance
+        .collection('private_rooms')
+        .doc(code.trim().toUpperCase());
+    final snap = await ref.get();
+    if (!snap.exists) return;
+    final summary = PrivateRoomSummary.fromFirestore(snap);
+    if (summary.ownerUid == uid) {
+      await ref.delete();
+    } else {
+      await ref.update({
+        'memberUids': FieldValue.arrayRemove([uid]),
+      });
+    }
+  }
+
   static Future<void> sendMessage({
     required String roomId,
     required String text,
+    ChatScope scope = ChatScope.publicRoom,
     String? senderNameOverride,
     ChatMessage? replyTo,
     bool isCorrection = false,
-    String? audioBase64,
-    int? audioDurationSec,
+    String? dmTargetUid,
+    String? dmTargetName,
   }) async {
-    var trimmed = text.trim();
-    if (trimmed.isEmpty && audioBase64 != null) {
-      trimmed = audioDurationSec != null
-          ? '🎤 [ပါဠိ အသံဖိုင် ($audioDurationSec s)]'
-          : '🎤 [ပါဠိ အသံဖိုင်]';
-    }
+    final trimmed = text.trim();
     if (trimmed.isEmpty) return;
     if (trimmed.length > 1000) {
       throw ArgumentError.value(
@@ -444,9 +745,7 @@ class PaliChatService {
         'Maximum message length is 1,000 characters.',
       );
     }
-    if (!_allowedRoomIds.contains(roomId)) {
-      throw ArgumentError.value(roomId, 'roomId');
-    }
+    _validateRoomAccess(scope, roomId);
     final displayName = senderNameOverride?.trim();
     if (displayName != null && displayName.length > 80) {
       throw ArgumentError.value(senderNameOverride, 'senderNameOverride');
@@ -463,11 +762,14 @@ class PaliChatService {
 
     final firestore = FirebaseFirestore.instance;
     final rateLimitRef = firestore.collection('chat_rate_limits').doc(user.uid);
-    final messageRef = firestore
-        .collection('chat_rooms')
-        .doc(roomId)
-        .collection('messages')
-        .doc();
+    final messageRef = _messagesCollection(firestore, scope, roomId).doc();
+    final dmRef = scope == ChatScope.directMessage
+        ? firestore.collection('dm_rooms').doc(roomId)
+        : null;
+    final privateRef = scope == ChatScope.privateRoom
+        ? firestore.collection('private_rooms').doc(roomId)
+        : null;
+
     await firestore.runTransaction((transaction) async {
       final rateLimit = await transaction.get(rateLimitRef);
       final lastMessageAt = rateLimit.data()?['lastMessageAt'];
@@ -476,6 +778,52 @@ class PaliChatService {
               const Duration(seconds: 2)) {
         throw const ChatRateLimitException();
       }
+
+      if (dmRef != null) {
+        final dmSnap = await transaction.get(dmRef);
+        final preview = trimmed.length > 120
+            ? '${trimmed.substring(0, 120)}…'
+            : trimmed;
+        if (!dmSnap.exists) {
+          if (dmTargetUid == null || dmTargetUid.isEmpty) {
+            throw StateError('Target user is required to start a DM.');
+          }
+          final sorted = [user.uid, dmTargetUid]..sort();
+          transaction.set(dmRef, {
+            'participants': sorted,
+            'participantNames': {
+              user.uid: senderName,
+              dmTargetUid: (dmTargetName ?? 'Pāḷi Learner').trim(),
+            },
+            'initiatorUid': user.uid,
+            'status': 'pending',
+            'lastMessage': preview,
+            'lastMessageAt': FieldValue.serverTimestamp(),
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+        } else {
+          final dmData = dmSnap.data() ?? const <String, dynamic>{};
+          if (dmData['status'] == 'declined') {
+            throw StateError('This direct message request was declined.');
+          }
+          transaction.update(dmRef, {
+            'lastMessage': preview,
+            'lastMessageAt': FieldValue.serverTimestamp(),
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+        }
+      }
+
+      if (privateRef != null) {
+        final preview = trimmed.length > 120
+            ? '${trimmed.substring(0, 120)}…'
+            : trimmed;
+        transaction.update(privateRef, {
+          'lastMessage': preview,
+          'lastMessageAt': FieldValue.serverTimestamp(),
+        });
+      }
+
       transaction.set(rateLimitRef, {
         'lastMessageAt': FieldValue.serverTimestamp(),
       });
@@ -488,24 +836,77 @@ class PaliChatService {
         if (replyTo != null) 'replyToSender': replyTo.senderName,
         if (replyTo != null) 'replyToText': replyTo.text,
         'isCorrection': isCorrection,
-        'audioBase64': ?audioBase64,
-        'audioDurationSec': ?audioDurationSec,
       });
+    });
+  }
+
+  static Future<void> editMessage({
+    required String roomId,
+    required String messageId,
+    required String newText,
+    ChatScope scope = ChatScope.publicRoom,
+  }) async {
+    if (!isFirebaseReady) return;
+    _validateRoomAccess(scope, roomId);
+    final trimmed = newText.trim();
+    if (trimmed.isEmpty || trimmed.length > 1000) {
+      throw ArgumentError.value(newText, 'newText');
+    }
+    await _messagesCollection(FirebaseFirestore.instance, scope, roomId)
+        .doc(messageId)
+        .update({
+          'text': trimmed,
+          'editedAt': FieldValue.serverTimestamp(),
+        });
+  }
+
+  static Future<void> toggleReaction({
+    required String roomId,
+    required String messageId,
+    required String reactionKey,
+    ChatScope scope = ChatScope.publicRoom,
+  }) async {
+    if (!isFirebaseReady) return;
+    _validateRoomAccess(scope, roomId);
+    if (!kPaliReactionKeys.contains(reactionKey)) {
+      throw ArgumentError.value(reactionKey, 'reactionKey');
+    }
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final firestore = FirebaseFirestore.instance;
+    final ref = _messagesCollection(firestore, scope, roomId).doc(messageId);
+    await firestore.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (!snap.exists) return;
+      final data = snap.data() ?? const <String, dynamic>{};
+      final rawReactions =
+          Map<String, dynamic>.from(data['reactions'] as Map? ?? const {});
+      final currentList = List<String>.from(
+        (rawReactions[reactionKey] as List?)?.map((e) => e.toString()) ??
+            const [],
+      );
+      if (currentList.contains(user.uid)) {
+        currentList.remove(user.uid);
+      } else {
+        currentList.add(user.uid);
+      }
+      if (currentList.isEmpty) {
+        rawReactions.remove(reactionKey);
+      } else {
+        rawReactions[reactionKey] = currentList;
+      }
+      tx.update(ref, {'reactions': rawReactions});
     });
   }
 
   static Future<void> deleteMessage({
     required String roomId,
     required String messageId,
+    ChatScope scope = ChatScope.publicRoom,
   }) async {
     if (!isFirebaseReady) return;
-    if (!_allowedRoomIds.contains(roomId)) {
-      throw ArgumentError.value(roomId, 'roomId');
-    }
-    await FirebaseFirestore.instance
-        .collection('chat_rooms')
-        .doc(roomId)
-        .collection('messages')
+    _validateRoomAccess(scope, roomId);
+    await _messagesCollection(FirebaseFirestore.instance, scope, roomId)
         .doc(messageId)
         .delete();
   }

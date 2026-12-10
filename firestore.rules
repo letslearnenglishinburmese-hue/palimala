@@ -1,19 +1,112 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - displayName: string (required, 1..80 chars)
+//   - updatedAt: timestamp (required, must equal request.time)
+//   - allowDm: bool (optional)
+//
+// Collection: chat_rate_limits
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - lastMessageAt: timestamp (required, must equal request.time; >= 2s cooldown on update)
+//
+// Collection: chat_rooms/{roomId}/messages (roomId in ['general', 'grammar', 'dhamma'])
+// Collection: dm_rooms/{dmId}/messages
+// Collection: private_rooms/{roomCode}/messages
+// Document ID: {messageId}
+// Fields:
+//   - senderId: string (required, immutable, must equal request.auth.uid)
+//   - senderName: string (required, immutable, 1..80 chars)
+//   - text: string (required, 1..1000 chars; editable by sender within 5m)
+//   - createdAt: timestamp (required, immutable, must equal request.time)
+//   - isCorrection: bool (required, immutable)
+//   - replyToId: string (optional, immutable, <= 150 chars; all 3 replyTo* fields together)
+//   - replyToSender: string (optional, immutable, <= 80 chars)
+//   - replyToText: string (optional, immutable, <= 1000 chars)
+//   - editedAt: timestamp (optional on update only, must equal request.time)
+//   - reactions: map (optional on update only; keys in ['sadhu', 'like', 'helpful'], each list <= 200)
+//
+// Collection: dm_rooms
+// Document ID: {dmId}
+// Fields:
+//   - participants: list of 2 strings (required, immutable, creator must be in list)
+//   - participantNames: map (required, <= 2 entries)
+//   - initiatorUid: string (required, immutable, must equal request.auth.uid on create)
+//   - status: string (required, 'pending' on create; transitions pending -> accepted|declined by non-initiator)
+//   - lastMessage: string (required, <= 200 chars)
+//   - lastMessageAt: timestamp (required, must equal request.time on create)
+//   - updatedAt: timestamp (required, must equal request.time)
+//
+// Collection: private_rooms
+// Document ID: {roomCode} (matches ^[A-Z0-9]{6}$)
+// Fields:
+//   - name: string (required, immutable, 1..60 chars)
+//   - ownerUid: string (required, immutable, must equal request.auth.uid on create)
+//   - memberUids: list of strings (required, size 1 on create, max 20; join adds self, leave removes self)
+//   - createdAt: timestamp (required, immutable, must equal request.time)
+//   - lastMessage: string (required, <= 200 chars)
+//   - lastMessageAt: timestamp (required, must equal request.time on create)
+//
+// Collection: chat_reports
+// Document ID: {reportId}
+// Fields:
+//   - roomId, messageId, reportedUid, messageText, reason, reporterUid, createdAt
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
     function signedIn() {
       return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
     }
 
     function validRoom(roomId) {
       return roomId in ['general', 'grammar', 'dhamma'];
     }
 
-    function validMessage(roomId) {
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['displayName', 'updatedAt'])
+        && data.keys().hasOnly(['displayName', 'updatedAt', 'allowDm'])
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 80
+        && data.updatedAt == request.time
+        && (!('allowDm' in data) || data.allowDm is bool);
+    }
+
+    function isValidRateLimit(data) {
+      return data.keys().hasAll(['lastMessageAt'])
+        && data.keys().hasOnly(['lastMessageAt'])
+        && data.lastMessageAt == request.time;
+    }
+
+    function isValidReactionList(reactions, key) {
+      return !(key in reactions)
+        || (reactions[key] is list && reactions[key].size() <= 200);
+    }
+
+    function isValidMessageCreate() {
       let data = request.resource.data;
       let replyKeys = ['replyToId', 'replyToSender', 'replyToText'];
       return signedIn()
-        && validRoom(roomId)
         && data.keys().hasAll([
           'senderId', 'senderName', 'text', 'createdAt', 'isCorrection'
         ])
@@ -47,47 +140,226 @@ service cloud.firestore {
         );
     }
 
+    function isValidMessageUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let isAuthorEdit = resource.data.senderId == request.auth.uid
+        && affected.hasOnly(['text', 'editedAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.editedAt == request.time
+        && resource.data.createdAt is timestamp
+        && request.time <= resource.data.createdAt + duration.value(5, 'm');
+      let isReactionToggle = affected.hasOnly(['reactions'])
+        && request.resource.data.reactions is map
+        && request.resource.data.reactions.keys().hasOnly(['sadhu', 'like', 'helpful'])
+        && isValidReactionList(request.resource.data.reactions, 'sadhu')
+        && isValidReactionList(request.resource.data.reactions, 'like')
+        && isValidReactionList(request.resource.data.reactions, 'helpful');
+      return signedIn() && (isAuthorEdit || isReactionToggle);
+    }
+
+    function isDmParticipant(dmId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/dm_rooms/$(dmId))
+        && request.auth.uid in get(/databases/$(database)/documents/dm_rooms/$(dmId)).data.participants;
+    }
+
+    function isPrivateMember(roomCode) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/private_rooms/$(roomCode))
+        && request.auth.uid in get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.memberUids;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
     // Each user can see and update only their own profile document.
     match /users/{userId} {
-      allow read: if signedIn() && request.auth.uid == userId;
-      allow create, update: if signedIn()
-        && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['displayName', 'updatedAt'])
-        && request.resource.data.keys().hasAll(['displayName', 'updatedAt'])
-        && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() > 0
-        && request.resource.data.displayName.size() <= 80
-        && request.resource.data.updatedAt == request.time;
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidUser(request.resource.data);
       allow delete: if false;
     }
 
     // One message per user every two seconds. Message and rate-limit writes
     // must be committed together in a single transaction.
     match /chat_rate_limits/{userId} {
-      allow read: if signedIn() && request.auth.uid == userId;
-      allow create: if signedIn()
-        && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['lastMessageAt'])
-        && request.resource.data.keys().hasAll(['lastMessageAt'])
-        && request.resource.data.lastMessageAt == request.time;
-      allow update: if signedIn()
-        && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['lastMessageAt'])
-        && request.resource.data.keys().hasAll(['lastMessageAt'])
-        && request.resource.data.lastMessageAt == request.time
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidRateLimit(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidRateLimit(request.resource.data)
         && resource.data.lastMessageAt is timestamp
         && resource.data.lastMessageAt + duration.value(2, 's') <= request.time;
-      allow read, delete: if false;
+      allow delete: if false;
     }
 
     // Public study rooms require an authenticated anonymous or registered user.
     match /chat_rooms/{roomId}/messages/{messageId} {
       allow read: if signedIn() && validRoom(roomId);
-      allow create: if validMessage(roomId);
+      allow create: if signedIn() && validRoom(roomId) && isValidMessageCreate();
+      allow update: if signedIn() && validRoom(roomId) && isValidMessageUpdate();
       allow delete: if signedIn()
         && validRoom(roomId)
         && resource.data.senderId == request.auth.uid;
-      allow update: if false;
+    }
+
+    // 1-on-1 Direct Message rooms and messages.
+    match /dm_rooms/{dmId} {
+      allow get: if signedIn()
+        && (resource == null || request.auth.uid in resource.data.participants);
+      allow list: if signedIn()
+        && request.auth.uid in resource.data.participants;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'participants', 'participantNames', 'initiatorUid', 'status',
+          'lastMessage', 'lastMessageAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'participants', 'participantNames', 'initiatorUid', 'status',
+          'lastMessage', 'lastMessageAt', 'updatedAt'
+        ])
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.resource.data.participants[0] is string
+        && request.resource.data.participants[1] is string
+        && request.resource.data.participants[0] != request.resource.data.participants[1]
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.initiatorUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.participantNames is map
+        && request.resource.data.participantNames.keys().size() <= 2
+        && request.resource.data.lastMessage is string
+        && request.resource.data.lastMessage.size() <= 200
+        && request.resource.data.lastMessageAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.keys().hasAll([
+          'participants', 'participantNames', 'initiatorUid', 'status',
+          'lastMessage', 'lastMessageAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'participants', 'participantNames', 'initiatorUid', 'status',
+          'lastMessage', 'lastMessageAt', 'updatedAt'
+        ])
+        && request.resource.data.participants == resource.data.participants
+        && request.resource.data.initiatorUid == resource.data.initiatorUid
+        && request.resource.data.status in ['pending', 'accepted', 'declined']
+        && (
+          request.resource.data.status == resource.data.status
+          || (
+            resource.data.status == 'pending'
+            && request.resource.data.status in ['accepted', 'declined']
+            && request.auth.uid != resource.data.initiatorUid
+          )
+        )
+        && request.resource.data.participantNames is map
+        && request.resource.data.participantNames.keys().size() <= 2
+        && request.resource.data.lastMessage is string
+        && request.resource.data.lastMessage.size() <= 200
+        && request.resource.data.lastMessageAt is timestamp
+        && (
+          request.resource.data.lastMessageAt == resource.data.lastMessageAt
+          || request.resource.data.lastMessageAt == request.time
+        )
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isDmParticipant(dmId);
+        allow create: if isDmParticipant(dmId)
+          && get(/databases/$(database)/documents/dm_rooms/$(dmId)).data.status != 'declined'
+          && isValidMessageCreate();
+        allow update: if isDmParticipant(dmId) && isValidMessageUpdate();
+        allow delete: if isDmParticipant(dmId)
+          && resource.data.senderId == request.auth.uid;
+      }
+    }
+
+    // Invite-code private study rooms and messages.
+    match /private_rooms/{roomCode} {
+      allow get: if signedIn()
+        && (resource == null || request.auth.uid in resource.data.memberUids);
+      allow list: if signedIn()
+        && request.auth.uid in resource.data.memberUids;
+      allow create: if signedIn()
+        && roomCode.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasAll([
+          'name', 'ownerUid', 'memberUids', 'createdAt',
+          'lastMessage', 'lastMessageAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'name', 'ownerUid', 'memberUids', 'createdAt',
+          'lastMessage', 'lastMessageAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() == 1
+        && request.auth.uid in request.resource.data.memberUids
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.lastMessage is string
+        && request.resource.data.lastMessage.size() <= 200
+        && request.resource.data.lastMessageAt == request.time;
+      allow update: if signedIn()
+        && (
+          // Joining an existing room via room code
+          (
+            !(request.auth.uid in resource.data.memberUids)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids'])
+            && request.resource.data.memberUids is list
+            && request.resource.data.memberUids.hasAll(resource.data.memberUids)
+            && request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
+            && request.auth.uid in request.resource.data.memberUids
+            && request.resource.data.memberUids.size() <= 20
+          )
+          // Existing member updating lastMessage/lastMessageAt or leaving (removing self)
+          || (
+            request.auth.uid in resource.data.memberUids
+            && request.resource.data.keys().hasAll([
+              'name', 'ownerUid', 'memberUids', 'createdAt',
+              'lastMessage', 'lastMessageAt'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'name', 'ownerUid', 'memberUids', 'createdAt',
+              'lastMessage', 'lastMessageAt'
+            ])
+            && request.resource.data.ownerUid == resource.data.ownerUid
+            && request.resource.data.createdAt == resource.data.createdAt
+            && request.resource.data.name == resource.data.name
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'lastMessage', 'lastMessageAt', 'memberUids'
+            ])
+            && request.resource.data.lastMessage is string
+            && request.resource.data.lastMessage.size() <= 200
+            && request.resource.data.lastMessageAt is timestamp
+            && (
+              request.resource.data.lastMessageAt == resource.data.lastMessageAt
+              || request.resource.data.lastMessageAt == request.time
+            )
+            && (
+              request.resource.data.memberUids == resource.data.memberUids
+              || (
+                request.resource.data.memberUids is list
+                && !(request.auth.uid in request.resource.data.memberUids)
+                && resource.data.memberUids.hasAll(request.resource.data.memberUids)
+                && request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
+              )
+            )
+          )
+        );
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /messages/{messageId} {
+        allow read: if isPrivateMember(roomCode);
+        allow create: if isPrivateMember(roomCode) && isValidMessageCreate();
+        allow update: if isPrivateMember(roomCode) && isValidMessageUpdate();
+        allow delete: if isPrivateMember(roomCode)
+          && resource.data.senderId == request.auth.uid;
+      }
     }
 
     // Reports are append-only; clients cannot inspect other users' reports.

@@ -32,6 +32,18 @@ void main() {
       blocked = await PaliChatService.getBlockedUserIds();
       expect(blocked, isNot(contains('bad_uid_1')));
       expect(blocked, contains('bad_uid_2'));
+
+      expect(await PaliChatService.getAllowDm(), isTrue);
+      await PaliChatService.setAllowDm(false);
+      expect(await PaliChatService.getAllowDm(), isFalse);
+
+      expect(
+        PaliChatService.buildDmRoomId('uid_b', 'uid_a'),
+        'dm_uid_a_uid_b',
+      );
+      expect(PaliChatService.isValidPrivateCode('A3K9P2'), isTrue);
+      expect(PaliChatService.isValidPrivateCode('a3k9p2'), isTrue);
+      expect(PaliChatService.isValidPrivateCode('123'), isFalse);
     });
 
     test('supports sentence starters, daily prompts and dual-script transliteration', () {
@@ -107,7 +119,7 @@ void main() {
       expect(textField.controller?.text, contains('Ahaṃ ... icchāmi.'));
     });
 
-    testWidgets('renders daily prompt banner and microphone action', (tester) async {
+    testWidgets('renders daily prompt banner and scope switcher (Public, Direct, Private)', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PaliChatScreen(isMyanmar: true),
@@ -116,10 +128,22 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('နေ့စဉ် ပါဠိစကားဝိုင်း'), findsOneWidget);
-      expect(find.byIcon(Icons.mic_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      expect(find.text('အများသုံး'), findsOneWidget);
+      expect(find.text('တစ်ဦးချင်း'), findsOneWidget);
+      expect(find.text('ကိုယ်ပိုင်အခန်း'), findsOneWidget);
+
+      await tester.tap(find.text('ကိုယ်ပိုင်အခန်း'));
+      await tester.pumpAndSettle();
+      expect(find.text('အခန်းသစ်'), findsOneWidget);
+      expect(find.text('ကုဒ်ဖြင့်ဝင်'), findsOneWidget);
+
+      await tester.tap(find.text('တစ်ဦးချင်း'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('သီးသန့်စကားပြောရန်'), findsWidgets);
     });
 
-    testWidgets('sets display name via badge dialog', (tester) async {
+    testWidgets('sets display name and DM preference via badge dialog', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PaliChatScreen(isMyanmar: true),
@@ -131,6 +155,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('သင့်အမည် ထည့်သွင်းပါ'), findsOneWidget);
+      expect(find.text('သီးသန့်စာ (DM) လက်ခံမည်'), findsOneWidget);
       await tester.enterText(find.byType(TextField).last, 'Sīlānanda');
       await tester.tap(find.text('သိမ်းဆည်းမည်'));
       await tester.pumpAndSettle();
