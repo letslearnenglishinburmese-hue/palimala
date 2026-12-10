@@ -15,6 +15,7 @@ import '../widgets/word_share_dialog.dart';
 import 'data_download_sheet.dart';
 import 'detail_content_screen.dart';
 import 'flashcard_screen.dart';
+import 'grammar_reference_screen.dart';
 import 'pali_chat_screen.dart';
 import 'sub_category_screen.dart';
 import 'vocabulary_quiz_screen.dart';
@@ -69,6 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'dialogues',
     'conversation_patterns',
     'pali_stories',
+    'pali_proverbs',
   };
   Set<String>? _selectedDailyCategoryIds;
   bool _isRetryingLessonData = false;
@@ -208,6 +210,39 @@ class _HomeScreenState extends State<HomeScreen> {
               subCategory: subCategory,
             ),
     ];
+  }
+
+  IconData _iconForCategory(MainCategory category) {
+    switch (category.id) {
+      case 'nouns':
+        return Icons.menu_book_rounded;
+      case 'verbs':
+        return Icons.directions_run_rounded;
+      case 'adjectives':
+        return Icons.palette_rounded;
+      case 'adverbs':
+        return Icons.speed_rounded;
+      case 'particles':
+        return Icons.hub_rounded;
+      case 'dialogues':
+        return Icons.forum_rounded;
+      case 'conversation_patterns':
+        return Icons.record_voice_over_rounded;
+      case 'pali_stories':
+        return Icons.auto_stories_rounded;
+      case 'pali_sentence_writing':
+        return Icons.edit_note_rounded;
+      case 'pronouns':
+        return Icons.groups_rounded;
+      case 'prefixes':
+        return Icons.extension_rounded;
+      case 'pali_proverbs':
+        return Icons.format_quote_rounded;
+      case 'everyday_phrases':
+        return Icons.waving_hand_rounded;
+      default:
+        return category.icon;
+    }
   }
 
   Widget _buildHome(bool isMm) {
@@ -361,7 +396,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 16),
           _buildStatisticsBanner(isMm),
         ],
-        const SizedBox(height: 24),
+        const SizedBox(height: 18),
         if (config.home.showExploreHeading)
           Row(
             children: [
@@ -372,27 +407,47 @@ class _HomeScreenState extends State<HomeScreen> {
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
               ),
+              TextButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => GrammarReferenceScreen(isMyanmar: isMm),
+                  ),
+                ),
+                icon: const Icon(Icons.table_chart_rounded, size: 18),
+                label: Text(isMm ? 'သဒ္ဒါဇယား' : 'Grammar'),
+              ),
             ],
           ),
         const SizedBox(height: 8),
         LayoutBuilder(
           builder: (context, constraints) {
+            final colors = Theme.of(context).colorScheme;
             return GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: appData.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
-                childAspectRatio: 1.25,
+                childAspectRatio: 1.06,
               ),
               itemBuilder: (context, index) {
                 final category = appData[index];
+                final lessonCount = category.subCategories.length;
                 return Card(
                   margin: EdgeInsets.zero,
+                  elevation: 1.5,
                   clipBehavior: Clip.antiAlias,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: BorderSide(
+                      color: colors.outlineVariant.withValues(alpha: 0.45),
+                    ),
+                  ),
                   child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute<void>(
@@ -406,36 +461,50 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            category.icon,
-                            size: 24,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                width: double.infinity,
-                                child: Text(
-                                  isMm ? category.titleMm : category.titleEn,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 18,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .primary,
-                                  ),
-                                ),
+                          Container(
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: colors.primaryContainer.withValues(
+                                alpha: 0.72,
                               ),
-                            ],
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Icon(
+                              _iconForCategory(category),
+                              size: 28,
+                              color: colors.onPrimaryContainer,
+                            ),
                           ),
+                          const SizedBox(height: 10),
+                          Text(
+                            isMm ? category.titleMm : category.titleEn,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                              height: 1.25,
+                              color: colors.primary,
+                            ),
+                          ),
+                          if (lessonCount > 0) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              isMm
+                                  ? '$lessonCount ခန်း'
+                                  : '$lessonCount ${lessonCount == 1 ? 'lesson' : 'lessons'}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -445,7 +514,149 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
+        const SizedBox(height: 18),
+        _buildQuoteOfTheDayCard(isMm, today),
+        const SizedBox(height: 12),
+        _buildGrammarReferenceCard(isMm),
       ],
+    );
+  }
+
+  Widget _buildQuoteOfTheDayCard(bool isMm, DateTime today) {
+    final quotes = <VocabItem>[];
+    for (final cat in appData) {
+      if (cat.id == 'pali_proverbs') {
+        for (final sub in cat.subCategories) {
+          quotes.addAll(sub.vocabList ?? const <VocabItem>[]);
+        }
+      }
+    }
+    if (quotes.isEmpty) return const SizedBox.shrink();
+    final dayIndex =
+        today.difference(DateTime(today.year)).inDays % quotes.length;
+    final quote = quotes[dayIndex];
+    final colors = Theme.of(context).colorScheme;
+
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 1,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.45)),
+      ),
+      color: colors.secondaryContainer.withValues(alpha: 0.35),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.format_quote_rounded,
+                  color: colors.primary,
+                  size: 20,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    isMm ? 'ယနေ့ ဓမ္မပဒ / သုဘာသိတ' : 'QUOTE OF THE DAY',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.bold,
+                      color: colors.primary,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
+                  icon: Icon(Icons.volume_up_rounded, color: colors.primary),
+                  onPressed: () => TtsService.speakPali(quote.paliRoman),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: isMm ? 'မျှဝေရန်' : 'Share quote',
+                  icon: Icon(Icons.share_rounded, color: colors.primary),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => WordShareDialog(
+                      word: quote,
+                      isMyanmar: isMm,
+                      categoryTitle: isMm
+                          ? 'ပါဠိသုဘာသိတ'
+                          : 'Pāḷi Proverbs',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              isMm ? quote.paliMm : quote.paliRoman,
+              style: TextStyle(
+                fontSize: 16.5,
+                fontWeight: FontWeight.bold,
+                color: colors.onSurface,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              isMm ? quote.translateMm : quote.translateEn,
+              style: TextStyle(
+                fontSize: 13.5,
+                color: colors.onSurfaceVariant,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGrammarReferenceCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 1,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.45)),
+      ),
+      child: ListTile(
+        leading: Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: colors.primaryContainer.withValues(alpha: 0.75),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(
+            Icons.table_chart_rounded,
+            color: colors.onPrimaryContainer,
+          ),
+        ),
+        title: Text(
+          isMm ? 'ပါဠိသဒ္ဒါ ဇယားများ' : 'Pāḷi Grammar Reference',
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+        ),
+        subtitle: Text(
+          isMm
+              ? 'နာမ်ဝိဘတ် ၇ ပါးနှင့် အာချာတ်ကြိယာပြောင်းပုံ'
+              : '7 Noun Cases & Verb Conjugation Tables',
+          style: TextStyle(fontSize: 12.5, color: colors.onSurfaceVariant),
+        ),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => GrammarReferenceScreen(isMyanmar: isMm),
+          ),
+        ),
+      ),
     );
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_data.dart';
 import '../main.dart' show AppLanguage;
+import '../services/learning_stats_service.dart';
 import '../widgets/language_mode_switcher.dart';
 import 'detail_content_screen.dart';
 
@@ -46,6 +47,218 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
 
   IconData _iconForSubCategory(SubCategory subCat) {
     final text = subCat.titleEn.toLowerCase();
+    final catId = widget.category.id;
+
+    // 1. Verbs
+    if (catId == 'verbs') {
+      if (text.contains('academic') || text.contains('learning')) {
+        return Icons.school_rounded;
+      }
+      if (text.contains('emotional')) return Icons.mood_rounded;
+      if (text.contains('travel')) return Icons.directions_walk_rounded;
+      if (text.contains('cooking') || text.contains('kitchen')) {
+        return Icons.soup_kitchen_rounded;
+      }
+      if (text.contains('daily life')) return Icons.today_rounded;
+      if (text.contains('communication')) {
+        return Icons.chat_bubble_outline_rounded;
+      }
+      if (text.contains('physical') || text.contains('gesture')) {
+        return Icons.accessibility_new_rounded;
+      }
+      if (text.contains('governance') || text.contains('conflict')) {
+        return Icons.gavel_rounded;
+      }
+      if (text.contains('religious') || text.contains('spiritual')) {
+        return Icons.self_improvement_rounded;
+      }
+      if (text.contains('commerce') || text.contains('trade')) {
+        return Icons.storefront_rounded;
+      }
+      if (text.contains('cognition') || text.contains('thinking')) {
+        return Icons.psychology_rounded;
+      }
+      if (text.contains('possession') || text.contains('giving')) {
+        return Icons.volunteer_activism_rounded;
+      }
+      if (text.contains('natural')) return Icons.thunderstorm_rounded;
+      if (text.contains('cleaning') || text.contains('maintenance')) {
+        return Icons.cleaning_services_rounded;
+      }
+      if (text.contains('change') || text.contains('becoming')) {
+        return Icons.autorenew_rounded;
+      }
+      if (text.contains('eating') || text.contains('drinking')) {
+        return Icons.restaurant_rounded;
+      }
+      if (text.contains('living') || text.contains('resting')) {
+        return Icons.bed_rounded;
+      }
+      if (text.contains('creation') || text.contains('production')) {
+        return Icons.construction_rounded;
+      }
+      return Icons.directions_run_rounded;
+    }
+
+    // 2. Dialogues
+    if (subCat.dialogueList != null || catId == 'dialogues') {
+      if (text.contains('shopping')) return Icons.shopping_bag_rounded;
+      if (text.contains('classroom') || text.contains('school')) {
+        return Icons.school_rounded;
+      }
+      if (text.contains('travel')) return Icons.luggage_rounded;
+      if (text.contains('greeting') || text.contains('introduction')) {
+        return Icons.waving_hand_rounded;
+      }
+      if (text.contains('monastery') || text.contains('monk')) {
+        return Icons.temple_buddhist_rounded;
+      }
+      if (text.contains('health') || text.contains('clinic')) {
+        return Icons.local_hospital_rounded;
+      }
+      if (text.contains('restaurant') || text.contains('dining')) {
+        return Icons.restaurant_menu_rounded;
+      }
+      if (text.contains('phone')) return Icons.phone_in_talk_rounded;
+      return Icons.forum_rounded;
+    }
+
+    // 3. Stories
+    if (subCat.story != null || catId == 'pali_stories') {
+      if (text.contains('farmer')) return Icons.agriculture_rounded;
+      if (text.contains('lion') || text.contains('mouse')) {
+        return Icons.pets_rounded;
+      }
+      if (text.contains('friend')) return Icons.handshake_rounded;
+      if (text.contains('crow')) return Icons.water_drop_rounded;
+      if (text.contains('hare')) return Icons.nights_stay_rounded;
+      if (text.contains('parrot')) return Icons.flutter_dash_rounded;
+      if (text.contains('son')) return Icons.volunteer_activism_rounded;
+      return Icons.auto_stories_rounded;
+    }
+
+    // 4. Conversation Patterns
+    if (catId == 'conversation_patterns') {
+      if (text.contains('able') || text.contains('can')) {
+        return Icons.check_circle_outline_rounded;
+      }
+      if (text.contains('want') || text.contains('desire')) {
+        return Icons.favorite_outline_rounded;
+      }
+      if (text.contains('should') || text.contains('ought')) {
+        return Icons.rule_rounded;
+      }
+      if (text.contains('prohibition') || text.contains('do not...')) {
+        return Icons.do_not_disturb_on_outlined;
+      }
+      if (text.contains('there is') || text.contains('have')) {
+        return Icons.inventory_2_outlined;
+      }
+      if (text.contains('after doing') || text.contains('having done')) {
+        return Icons.timeline_rounded;
+      }
+      if (text.contains('conditional') || text.contains('if...')) {
+        return Icons.alt_route_rounded;
+      }
+      if (text.contains('because') || text.contains('cause')) {
+        return Icons.compare_arrows_rounded;
+      }
+      if (text.contains('question') || text.contains('what / where')) {
+        return Icons.help_outline_rounded;
+      }
+      if (text.contains('purpose') || text.contains('in order to')) {
+        return Icons.flag_outlined;
+      }
+      if (text.contains('negative')) return Icons.block_rounded;
+      if (text.contains('polite') || text.contains('request')) {
+        return Icons.front_hand_outlined;
+      }
+      return Icons.record_voice_over_rounded;
+    }
+
+    // 5. Pronouns
+    if (catId == 'pronouns') {
+      if (text.contains('personal')) return Icons.person_rounded;
+      if (text.contains('demonstrative') || text.contains('relative')) {
+        return Icons.touch_app_rounded;
+      }
+      if (text.contains('interrogative') || text.contains('indefinite')) {
+        return Icons.help_outline_rounded;
+      }
+      return Icons.groups_rounded;
+    }
+
+    // 6. Prefixes & Sentence Writing parts
+    if (catId == 'prefixes' || catId == 'pali_sentence_writing') {
+      if (text.contains('part 1') || text.contains('part one')) {
+        return Icons.looks_one_rounded;
+      }
+      if (text.contains('part 2') || text.contains('part two')) {
+        return Icons.looks_two_rounded;
+      }
+      if (text.contains('part 3') || text.contains('part three')) {
+        return Icons.looks_3_rounded;
+      }
+      return catId == 'prefixes'
+          ? Icons.extension_rounded
+          : Icons.edit_note_rounded;
+    }
+
+    // 7. Proverbs
+    if (catId == 'pali_proverbs') {
+      if (text.contains('dhammapada')) return Icons.temple_buddhist_rounded;
+      if (text.contains('lokan')) return Icons.format_quote_rounded;
+      return Icons.auto_awesome_rounded;
+    }
+
+    // 8. Everyday Phrases
+    if (catId == 'everyday_phrases') {
+      if (text.contains('greeting') || text.contains('courtesy')) {
+        return Icons.waving_hand_rounded;
+      }
+      if (text.contains('expression')) return Icons.chat_rounded;
+      return Icons.record_voice_over_rounded;
+    }
+
+    // 9. Adjectives, Adverbs, Particles
+    if (catId == 'adjectives') {
+      if (text.contains('quantit')) return Icons.balance_rounded;
+      if (text.contains('numeral')) return Icons.pin_rounded;
+      if (text.contains('qualit')) return Icons.star_outline_rounded;
+      if (text.contains('color')) return Icons.palette_rounded;
+      return Icons.auto_awesome_rounded;
+    }
+    if (catId == 'adverbs') {
+      if (text.contains('manner')) return Icons.tune_rounded;
+      if (text.contains('degree') || text.contains('quantity')) {
+        return Icons.equalizer_rounded;
+      }
+      if (text.contains('time')) return Icons.schedule_rounded;
+      if (text.contains('distance') || text.contains('extent')) {
+        return Icons.straighten_rounded;
+      }
+      if (text.contains('result') || text.contains('effect')) {
+        return Icons.trending_flat_rounded;
+      }
+      if (text.contains('mental') || text.contains('attitude')) {
+        return Icons.psychology_rounded;
+      }
+      return Icons.speed_rounded;
+    }
+    if (catId == 'particles') {
+      if (text.contains('time')) return Icons.schedule_rounded;
+      if (text.contains('manner')) return Icons.tune_rounded;
+      if (text.contains('place')) return Icons.place_rounded;
+      if (text.contains('causal')) return Icons.compare_arrows_rounded;
+      if (text.contains('doubt')) return Icons.help_outline_rounded;
+      if (text.contains('quantity') || text.contains('degree')) {
+        return Icons.equalizer_rounded;
+      }
+      if (text.contains('conjunction')) return Icons.link_rounded;
+      return Icons.hub_rounded;
+    }
+
+    // 10. Nouns (including all 25 subcategories)
     if (text.contains('relatives') || text.contains('family')) {
       return Icons.family_restroom_rounded;
     }
@@ -82,6 +295,7 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
         text.contains('village')) {
       return Icons.location_city_rounded;
     }
+    if (text.contains('month')) return Icons.calendar_month_rounded;
     if (text.contains('time') || text.contains('duration')) {
       return Icons.schedule_rounded;
     }
@@ -95,32 +309,16 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
     if (text.contains('disease')) return Icons.medical_services_outlined;
     if (text.contains('house')) return Icons.home_outlined;
     if (text.contains('furniture')) return Icons.chair_rounded;
-    if (subCat.story != null) return Icons.auto_stories_rounded;
-    if (subCat.dialogueList != null) return Icons.record_voice_over_rounded;
+    if (text.contains('monastic') || text.contains('buddhist')) {
+      return Icons.temple_buddhist_rounded;
+    }
+    if (text.contains('transportation') || text.contains('vehicle')) {
+      return Icons.directions_bus_rounded;
+    }
+    if (text.contains('emotion') || text.contains('mental')) {
+      return Icons.self_improvement_rounded;
+    }
     return widget.category.icon;
-  }
-
-  String _emojiForVerbSubCategory(SubCategory subCat) {
-    final text = subCat.titleEn.toLowerCase();
-    if (text.contains('academic') || text.contains('learning')) return '📚';
-    if (text.contains('emotional')) return '😊';
-    if (text.contains('travel')) return '🚗';
-    if (text.contains('cooking') || text.contains('kitchen')) return '🍳';
-    if (text.contains('daily life')) return '📅';
-    if (text.contains('communication')) return '💬';
-    if (text.contains('physical') || text.contains('gesture')) return '🏃';
-    if (text.contains('governance') || text.contains('conflict')) return '⚖️';
-    if (text.contains('religious') || text.contains('spiritual')) return '🧘';
-    if (text.contains('commerce') || text.contains('trade')) return '🛒';
-    if (text.contains('cognition') || text.contains('thinking')) return '🧠';
-    if (text.contains('possession') || text.contains('giving')) return '🎁';
-    if (text.contains('natural')) return '🌦️';
-    if (text.contains('cleaning') || text.contains('maintenance')) return '🧹';
-    if (text.contains('change') || text.contains('becoming')) return '🔄';
-    if (text.contains('eating') || text.contains('drinking')) return '🍽️';
-    if (text.contains('living') || text.contains('resting')) return '🛏️';
-    if (text.contains('creation') || text.contains('production')) return '🏗️';
-    return '🏃';
   }
 
   @override
@@ -162,86 +360,125 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
                 ),
               ),
             )
-          : GridView.builder(
-              padding: const EdgeInsets.all(14),
-              itemCount: widget.category.subCategories.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 1.1,
-              ),
-              itemBuilder: (context, index) {
-                final subCat = widget.category.subCategories[index];
-                final icon = _iconForSubCategory(subCat);
-                return Card(
-                  margin: EdgeInsets.zero,
-                  elevation: 1.5,
-                  clipBehavior: Clip.antiAlias,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    side: BorderSide(
-                      color: colors.outlineVariant.withValues(alpha: 0.45),
-                    ),
-                  ),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(20),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => DetailContentScreen(
-                            subCategory: subCat,
-                            currentLang: _currentLang,
-                            onLanguageToggle: _toggleLanguage,
-                            savedWords: widget.savedWords,
-                            onSavedWordToggle: widget.onSavedWordToggle,
-                          ),
-                        ),
-                      );
-                    },
-                    child: Padding(
+          : ValueListenableBuilder<int>(
+              valueListenable: LearningStatsService.statsRevision,
+              builder: (context, _, _) {
+                return FutureBuilder<Set<String>>(
+                  future: LearningStatsService.getMasteredWordKeys(),
+                  builder: (context, snapshot) {
+                    final masteredKeys = snapshot.data ?? const <String>{};
+                    return GridView.builder(
                       padding: const EdgeInsets.all(14),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            decoration: BoxDecoration(
-                              color: colors.secondaryContainer.withValues(
-                                alpha: 0.75,
-                              ),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: widget.category.id == 'verbs'
-                                ? Text(
-                                    _emojiForVerbSubCategory(subCat),
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(fontSize: 26),
+                      itemCount: widget.category.subCategories.length,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 1.0,
+                          ),
+                      itemBuilder: (context, index) {
+                        final subCat = widget.category.subCategories[index];
+                        final icon = _iconForSubCategory(subCat);
+                        final vocab = subCat.vocabList;
+                        final totalCount = vocab?.length ?? 0;
+                        final masteredCount = vocab == null
+                            ? 0
+                            : vocab
+                                  .where(
+                                    (w) => masteredKeys.contains(w.paliRoman),
                                   )
-                                : Icon(
-                                    icon,
-                                    size: 26,
-                                    color: colors.onSecondaryContainer,
-                                  ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            isMm ? subCat.titleMm : subCat.titleEn,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14.5,
-                              height: 1.25,
+                                  .length;
+
+                        return Card(
+                          margin: EdgeInsets.zero,
+                          elevation: 1.5,
+                          clipBehavior: Clip.antiAlias,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                            side: BorderSide(
+                              color: colors.outlineVariant.withValues(
+                                alpha: 0.45,
+                              ),
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => DetailContentScreen(
+                                    subCategory: subCat,
+                                    currentLang: _currentLang,
+                                    onLanguageToggle: _toggleLanguage,
+                                    savedWords: widget.savedWords,
+                                    onSavedWordToggle: widget.onSavedWordToggle,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    width: 46,
+                                    height: 46,
+                                    decoration: BoxDecoration(
+                                      color: colors.secondaryContainer
+                                          .withValues(alpha: 0.75),
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: Icon(
+                                      icon,
+                                      size: 25,
+                                      color: colors.onSecondaryContainer,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    isMm ? subCat.titleMm : subCat.titleEn,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                      height: 1.25,
+                                    ),
+                                  ),
+                                  if (totalCount > 0) ...[
+                                    const SizedBox(height: 8),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(6),
+                                      child: LinearProgressIndicator(
+                                        value: masteredCount / totalCount,
+                                        minHeight: 5,
+                                        backgroundColor:
+                                            colors.surfaceContainerHighest,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      isMm
+                                          ? '$masteredCount/$totalCount ကျွမ်းကျင်'
+                                          : '$masteredCount/$totalCount mastered',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
                 );
               },
             ),

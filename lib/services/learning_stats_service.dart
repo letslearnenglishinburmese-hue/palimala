@@ -331,6 +331,12 @@ class LearningStatsService {
     return prefs.getString(_lastActiveDateKey) != todayStr;
   }
 
+  /// Returns all word keys (`paliRoman`) that the learner has mastered.
+  static Future<Set<String>> getMasteredWordKeys() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_masteredWordsKey) ?? const <String>[]).toSet();
+  }
+
   /// Returns all word keys (`paliRoman`) whose scheduled review date is today or earlier.
   static Future<Set<String>> getDueWordKeys({DateTime? now}) async {
     final prefs = await SharedPreferences.getInstance();

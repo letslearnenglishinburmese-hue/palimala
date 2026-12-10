@@ -6,8 +6,11 @@ import '../app_data.dart';
 import '../main.dart' show AppLanguage;
 import '../services/tts_service.dart';
 import '../widgets/language_mode_switcher.dart';
+import '../widgets/tap_to_lookup_text.dart';
+import '../widgets/tts_setup_guide_dialog.dart';
 import '../widgets/word_share_dialog.dart';
 import 'flashcard_screen.dart';
+import 'sentence_builder_screen.dart';
 import 'vocabulary_quiz_screen.dart';
 
 // Detail Content Screen (Lists Vocab, Dialogues or Story)
@@ -99,6 +102,17 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
             isMm
                 ? 'ဖုန်းတွင် ပါဠိအသံထွက် (Kannada kn-IN TTS) ထည့်သွင်းထားခြင်း မရှိသေးပါ။'
                 : 'Kannada (kn-IN) TTS voice is not installed on this device for Pāḷi audio.',
+          ),
+          action: SnackBarAction(
+            label: isMm ? 'လမ်းညွှန်' : 'Guide',
+            onPressed: () {
+              if (!mounted) return;
+              TtsSetupGuideDialog.show(
+                context,
+                isMyanmar: isMm,
+                samplePaliRoman: paliRoman,
+              );
+            },
           ),
         ),
       );
@@ -468,6 +482,10 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
             .toList() ??
         const <VocabItem>[];
 
+    final sentenceBuilderItems = SentenceBuilderItem.fromSubCategory(
+      widget.subCategory,
+    );
+
     return Column(
       children: [
         if (practiceWords.isNotEmpty)
@@ -559,7 +577,46 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                               : 'Auto-Play Chapter Audio'),
                   ),
                 ),
+                if (sentenceBuilderItems.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (context) => SentenceBuilderScreen(
+                          items: sentenceBuilderItems,
+                          isMyanmar: isMm,
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.extension_rounded, size: 18),
+                    label: Text(
+                      isMm
+                          ? 'ဝါကျစီ လေ့ကျင့်မည် (Sentence Builder)'
+                          : 'Sentence Builder Practice',
+                    ),
+                  ),
+                ],
               ],
+            ),
+          )
+        else if (sentenceBuilderItems.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: FilledButton.tonalIcon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => SentenceBuilderScreen(
+                    items: sentenceBuilderItems,
+                    isMyanmar: isMm,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.extension_rounded),
+              label: Text(
+                isMm ? 'ပုံပြင်ဝါကျစီ လေ့ကျင့်မည်' : 'Practice Sentence Builder',
+              ),
             ),
           ),
         if (widget.subCategory.descriptionMm != null ||
@@ -729,6 +786,17 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                     style: textTheme.labelLarge?.copyWith(
                       color: colors.secondary,
                     ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: isMm ? 'စကားလုံး အဓိပ္ပာယ်ရှာရန်' : 'Look up words',
+                  icon: const Icon(Icons.manage_search_rounded),
+                  onPressed: () => TapToLookupPaliText.showSentenceLookupSheet(
+                    context,
+                    sentence: isMm ? sentence.paliMm : sentence.paliRoman,
+                    isMyanmar: isMm,
+                    savedWords: widget.savedWords,
+                    onSavedWordToggle: widget.onSavedWordToggle,
                   ),
                 ),
                 IconButton(
@@ -1274,14 +1342,35 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                         ),
                         backgroundColor: colors.primaryContainer,
                       ),
-                      IconButton(
-                        icon: const Icon(
-                          Icons.mic_rounded,
-                          color: Colors.deepOrange,
-                        ),
-                        onPressed: () {
-                          _speakWithCheck(dialogue.paliRoman, isMm);
-                        },
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: isMm
+                                ? 'စကားလုံး အဓိပ္ပာယ်ရှာရန်'
+                                : 'Look up words',
+                            icon: const Icon(Icons.manage_search_rounded),
+                            onPressed: () =>
+                                TapToLookupPaliText.showSentenceLookupSheet(
+                                  context,
+                                  sentence: isMm
+                                      ? dialogue.paliMm
+                                      : dialogue.paliRoman,
+                                  isMyanmar: isMm,
+                                  savedWords: widget.savedWords,
+                                  onSavedWordToggle: widget.onSavedWordToggle,
+                                ),
+                          ),
+                          IconButton(
+                            icon: const Icon(
+                              Icons.mic_rounded,
+                              color: Colors.deepOrange,
+                            ),
+                            onPressed: () {
+                              _speakWithCheck(dialogue.paliRoman, isMm);
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   ),

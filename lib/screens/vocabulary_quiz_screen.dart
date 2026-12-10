@@ -39,7 +39,8 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
   int _questionIndex = 0;
   int _score = 0;
   int? _selectedIndex;
-  late final List<_QuizQuestion> _questions;
+  late List<_QuizQuestion> _questions;
+  final List<VocabItem> _wrongWords = [];
 
   @override
   void initState() {
@@ -94,10 +95,15 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
 
   void _selectAnswer(int index) {
     if (_selectedIndex != null || _questionIndex >= _questions.length) return;
+    final current = _questions[_questionIndex];
     setState(() {
       _selectedIndex = index;
-      if (index == _questions[_questionIndex].answerPosition) {
+      if (index == current.answerPosition) {
         _score++;
+      } else if (!_wrongWords.any(
+        (w) => w.paliRoman == current.question.paliRoman,
+      )) {
+        _wrongWords.add(current.question);
       }
     });
   }
@@ -160,7 +166,31 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
                           ? 'အဖြေမှန် $_score / $totalQuestions ခု'
                           : '$_score of $totalQuestions correct',
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
+                    if (_wrongWords.isNotEmpty) ...[
+                      FilledButton.tonalIcon(
+                        onPressed: () {
+                          final retryWords = List<VocabItem>.from(_wrongWords);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => VocabularyQuizScreen(
+                                words: retryWords,
+                                isMyanmar: isMm,
+                                isListeningMode: widget.isListeningMode,
+                              ),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.replay_rounded),
+                        label: Text(
+                          isMm
+                              ? 'မှားသွားသော စကားလုံးများ ပြန်လေ့ကျင့်ရန် (${_wrongWords.length})'
+                              : 'Review missed words (${_wrongWords.length})',
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                     FilledButton.icon(
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.check_rounded),
