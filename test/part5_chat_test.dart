@@ -64,7 +64,7 @@ void main() {
   });
 
   group('PaliChatScreen Widget Tests', () {
-    testWidgets('renders clean chat header, quick phrases, and diacritic toolbar', (
+    testWidgets('renders clean chat header, rooms button, and diacritic toolbar without quick phrases', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -74,44 +74,23 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Clean profile header without sub-room clutter
+      // Clean profile header without sub-room clutter or quick phrases
       expect(find.text('ပါဠိစကားပြောခန်း'), findsOneWidget);
+      expect(find.text('အခန်းများ'), findsOneWidget);
+      expect(find.text('အသင့်သုံး ဝါကျတို'), findsNothing);
+      expect(find.text('ဝါကျ စတင်ပုံစံများ'), findsNothing);
       expect(find.text('သဒ္ဒါနှင့် ဝါကျအမေးအဖြေ'), findsNothing);
       expect(find.text('ဓမ္မစာပေ ဆွေးနွေးခန်း'), findsNothing);
 
-      // Tap quick phrase and diacritic key to insert into composer
-      await tester.tap(find.text('Namo Buddhāya'));
-      await tester.pump();
+      // Diacritic key inserts into composer
       await tester.tap(find.text('ā'));
       await tester.pump();
 
       final textField = tester.widget<TextField>(find.byType(TextField));
-      expect(textField.controller?.text, 'Namo Buddhāyaā');
+      expect(textField.controller?.text, 'ā');
     });
 
-    testWidgets('switches between Quick Phrases and Sentence Starters', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: PaliChatScreen(isMyanmar: true),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('အသင့်သုံး ဝါကျတို'), findsOneWidget);
-      expect(find.text('ဝါကျ စတင်ပုံစံများ'), findsOneWidget);
-
-      await tester.tap(find.text('ဝါကျ စတင်ပုံစံများ'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Ahaṃ ... icchāmi.'), findsOneWidget);
-      await tester.tap(find.text('Ahaṃ ... icchāmi.'));
-      await tester.pump();
-
-      final textField = tester.widget<TextField>(find.byType(TextField));
-      expect(textField.controller?.text, contains('Ahaṃ ... icchāmi.'));
-    });
-
-    testWidgets('renders daily prompt banner and scope switcher (Public, Direct, Private)', (tester) async {
+    testWidgets('opens consolidated room switcher sheet for Public, Direct, and Private', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PaliChatScreen(isMyanmar: true),
@@ -121,6 +100,12 @@ void main() {
 
       expect(find.textContaining('နေ့စဉ် ပါဠိစကားဝိုင်း'), findsOneWidget);
       expect(find.byIcon(Icons.mic_rounded), findsNothing);
+
+      // Scope choices are tucked neatly inside the Rooms sheet
+      expect(find.text('အများသုံး'), findsNothing);
+      await tester.tap(find.text('အခန်းများ'));
+      await tester.pumpAndSettle();
+
       expect(find.text('အများသုံး'), findsOneWidget);
       expect(find.text('တစ်ဦးချင်း'), findsOneWidget);
       expect(find.text('ကိုယ်ပိုင်အခန်း'), findsOneWidget);
@@ -167,7 +152,7 @@ void main() {
 
       expect(find.byType(NavigationBar), findsNothing);
       expect(find.text('ပါဠိစကားပြောခန်း'), findsWidgets);
-      expect(find.text('Namo Buddhāya'), findsOneWidget);
+      expect(find.text('အခန်းများ'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.arrow_back_rounded));
       await tester.pumpAndSettle();
