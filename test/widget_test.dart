@@ -1282,7 +1282,7 @@ void main() {
 
     final number = tester.widget<Text>(find.text('+959426882932'));
     expect(number.locale, const Locale('en', 'US'));
-    expect(number.style?.fontFamily, 'SourceSans3');
+    expect(number.style?.fontFamily, 'Inter');
   });
 
   testWidgets('home shell opens when remote config is unavailable', (

@@ -99,7 +99,7 @@ void main() {
           ],
           [
             'ဘူမိယံ မဟာကောဇဝေါ အတ္ထတော ဟောတိ။',
-            'Bhūmiyaṃ mahā kojavo atthato hoti.',
+            'Bhūmiyaṃ mahākojavo atthato hoti.',
             'ကြမ်းပြင်ပေါ်မှာ ကော်ဇောကြီး ခင်းထားတယ်။',
             'A large carpet is spread on the floor.',
           ],

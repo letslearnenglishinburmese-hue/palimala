@@ -85,7 +85,7 @@ void main() {
       final enTheme = buildRemoteTheme(config, dark: false, isMyanmar: false);
 
       expect(mmTheme.textTheme.bodyMedium?.fontFamily, 'Pyidaungsu Numbers');
-      expect(enTheme.textTheme.bodyMedium?.fontFamily, 'SourceSans3');
+      expect(enTheme.textTheme.bodyMedium?.fontFamily, 'Inter');
     });
 
     testWidgets('Study Mode hides meanings and reveals on card tap', (

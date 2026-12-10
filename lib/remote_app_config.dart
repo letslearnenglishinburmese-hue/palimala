@@ -125,10 +125,10 @@ ThemeData buildRemoteTheme(
       secondary: colors['secondary']!,
       surface: colors['surface']!,
     ),
-    fontFamily: isMyanmar ? 'Pyidaungsu Numbers' : 'SourceSans3',
+    fontFamily: isMyanmar ? 'Pyidaungsu Numbers' : 'Inter',
     fontFamilyFallback: isMyanmar
-        ? const ['Pyidaungsu', 'GentiumPlus', 'SourceSans3']
-        : const ['GentiumPlus', 'Pyidaungsu'],
+        ? const ['Pyidaungsu', 'Inter']
+        : const ['Pyidaungsu'],
   );
 }
 

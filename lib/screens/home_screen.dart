@@ -1548,7 +1548,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         subtitle: const Text(
                           '+959426882932',
                           locale: Locale('en', 'US'),
-                          style: TextStyle(fontFamily: 'SourceSans3'),
+                          style: TextStyle(fontFamily: 'Inter'),
                         ),
                         onTap: () => _openContactLink(
                           dialogContext,
