@@ -159,14 +159,14 @@
       }
     },
     {
-      "paliMm": "နိဟာရေတိ",
-      "paliRoman": "Nihāreti",
+      "paliMm": "နီဟရတိ",
+      "paliRoman": "Nīharati",
       "translateMm": "တင်ပို့သည်၊ ထုတ်ယူသည်",
       "translateEn": "Exports / Takes out",
       "example": {
-        "paliMm": "သော ရဋ္ဌတော ဝတ္ထုံ နိဟာရေတိ။",
-        "paliRoman": "So raṭṭhato vatthuṃ nihāreti.",
-        "translateMm": "သူ တိုင်းပြည်ကနေ ပစ္စည်းတွေကို ပြင်ပသို့ တင်ပို့တယ်။",
+        "paliMm": "သော ရဋ္ဌတော ဝတ္ထုံ နီဟရတိ။",
+        "paliRoman": "So raṭṭhato vatthuṃ nīharati.",
+        "translateMm": "သူ တိုင်းပြည်ကနေ ပစ္စည်းတွေကို ပြင်ပကို တင်ပို့တယ်။",
         "translateEn": "He exports goods from the country."
       }
     },

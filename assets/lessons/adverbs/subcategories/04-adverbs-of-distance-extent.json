@@ -10,15 +10,15 @@
       "example": {
         "paliMm": "သော ယောဇနံ ဧတိ။",
         "paliRoman": "So yojanaṃ eti.",
-        "translateMm": "သူ တစ်ယူဇနာလောက် လမ်းလျှောက်လာတာ။",
-        "translateEn": "He walked for about a yojana."
+        "translateMm": "သူ တစ်ယူဇနာလောက် လမ်းလျှောက်လာတယ်။",
+        "translateEn": "He walks for about a yojana."
       }
     },
     {
       "paliMm": "ကောသံ",
       "paliRoman": "Kosaṃ",
       "translateMm": "တစ်ကောသလောက်",
-      "translateEn": "For a kos (about 2 miles)",
+      "translateEn": "For a kosa (about 0.5 mile)",
       "example": {
         "paliMm": "မဂ္ဂိကော ကောသံ ဂစ္ဆတိ။",
         "paliRoman": "Maggiko kosaṃ gacchati.",
@@ -41,7 +41,7 @@
     {
       "paliMm": "ဥသဘံ",
       "paliRoman": "Usabhaṃ",
-      "translateMm": "ဥသဘပေါင်းများစွာ",
+      "translateMm": "တစ်ဥသဘလောက်",
       "translateEn": "For an usabha distance",
       "example": {
         "paliMm": "ယာနံ ဥသဘံ သရတိ။",
@@ -56,16 +56,16 @@
       "translateMm": "လေးတစ်ဓနူးအကွာ",
       "translateEn": "For a bow-shot distance",
       "example": {
-        "paliMm": "သော ဓနုံ ပတတိ။",
-        "paliRoman": "So dhanuṃ patati.",
+        "paliMm": "သရော ဓနုံ ပတတိ။",
+        "paliRoman": "Saro dhanuṃ patati.",
         "translateMm": "မြှားက လေးတစ်ဓနူးစာလောက် အကွာကို ကျသွားတယ်။",
-        "translateEn": "It falls a bow-shot distance away."
+        "translateEn": "The arrow falls a bow-shot distance away."
       }
     },
     {
       "paliMm": "ဟတ္ထံ",
       "paliRoman": "Hatthaṃ",
-      "translateMm": "တစ်တောင်မက",
+      "translateMm": "တစ်တောင်လောက်",
       "translateEn": "For a cubit length",
       "example": {
         "paliMm": "သော ဟတ္ထံ ခနတိ။",

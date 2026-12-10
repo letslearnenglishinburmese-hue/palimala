@@ -32,8 +32,8 @@
       "translateMm": "နွယ်ပင်",
       "translateEn": "Creeper, Vine",
       "example": {
-        "paliMm": "လတာ ရုက္ခံ ပရိဗ္ဗယောတိ။",
-        "paliRoman": "Latā rukkhaṃ paribbayoti.",
+        "paliMm": "လတာ ရုက္ခံ ပရိဝါရေတိ။",
+        "paliRoman": "Latā rukkhaṃ parivāreti.",
         "translateMm": "နွယ်ပင်က သစ်ပင်ကို ရစ်ပတ်ထားတယ်။",
         "translateEn": "The creeper twines around the tree."
       }
@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "သာ သုဂန္ဓိံ ပုပ္ဖံ အာနယတိ။",
         "paliRoman": "Sā sugandhiṃ pupphaṃ ānayati.",
-        "translateMm": "သူငယ်မလေးက မွှေးကြိုင်တဲ့ ပန်းကို ယူလာတယ်။",
+        "translateMm": "သူမက မွှေးကြိုင်တဲ့ ပန်းကို ယူလာတယ်။",
         "translateEn": "She brings a fragrant flower."
       }
     },
@@ -68,8 +68,8 @@
       "translateMm": "သစ်ခက်၊ သစ်ခက်သစ်နွယ်",
       "translateEn": "Branch",
       "example": {
-        "paliMm": "မက္ကဋော ရုက္ခဿ သာခါယံ ခိဍ္ဍတိ။",
-        "paliRoman": "Makkaṭo rukkhassa sākhāyaṃ khiḍḍati.",
+        "paliMm": "မက္ကဋော ရုက္ခဿ သာခါယံ ကီဠတိ။",
+        "paliRoman": "Makkaṭo rukkhassa sākhāyaṃ kīḷati.",
         "translateMm": "မျောက်က သစ်ပင်ရဲ့ သစ်ခက်ပေါ်မှာ ဆော့ကစားနေတယ်။",
         "translateEn": "The monkey plays on the branch of the tree."
       }
@@ -117,7 +117,7 @@
       "translateEn": "Bush",
       "example": {
         "paliMm": "သသကော ဂစ္ဆသ္မိံ နိလီယတိ။",
-        "paliRoman": "Sasakako gacchasmiṃ nilīyati.",
+        "paliRoman": "Sasako gacchasmiṃ nilīyati.",
         "translateMm": "ယုန်လေးက ခြုံပုတ်ထဲမှာ ပုန်းနေတယ်။",
         "translateEn": "The rabbit hides in the bush."
       }

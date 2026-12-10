@@ -27,7 +27,7 @@
       }
     },
     {
-      "paliMm": "သုက္က",
+      "paliMm": "သုက္က / သေတ",
       "paliRoman": "Sukka / Seta",
       "translateMm": "အဖြူရောင်",
       "translateEn": "White",
@@ -39,7 +39,7 @@
       }
     },
     {
-      "paliMm": "ပိတ",
+      "paliMm": "ပီတ",
       "paliRoman": "Pīta",
       "translateMm": "အဝါရောင်",
       "translateEn": "Yellow",
@@ -51,7 +51,7 @@
       }
     },
     {
-      "paliMm": "ကဏှ",
+      "paliMm": "ကဏှ / ကာဠ",
       "paliRoman": "Kaṇha / Kāḷa",
       "translateMm": "အနက်ရောင်",
       "translateEn": "Black, Dark",
@@ -77,13 +77,13 @@
     {
       "paliMm": "မဉ္ဇိဋ္ဌ",
       "paliRoman": "Mañjiṭṭha",
-      "translateMm": "ခရမ်းရောင်၊ မဲနယ်ရောင်",
-      "translateEn": "Crimson, Purple",
+      "translateMm": "ကြက်သွေးရောင်",
+      "translateEn": "Crimson",
       "example": {
         "paliMm": "သာ မဉ္ဇိဋ္ဌံ ဝတ္ထံ နိဝါသေတိ။",
         "paliRoman": "Sā mañjiṭṭhaṃ vatthaṃ nivāseti.",
-        "translateMm": "သူငယ်မလေးက ခရမ်းရောင်အဝတ်ကို ဝတ်ဆင်တယ်။",
-        "translateEn": "She wears purple clothing."
+        "translateMm": "ကောင်မလေးက ကြက်သွေးရောင်အဝတ်ကို ဝတ်ဆင်တယ်။",
+        "translateEn": "She wears crimson clothes."
       }
     },
     {
@@ -118,7 +118,7 @@
       "example": {
         "paliMm": "ဗုဒ္ဓဿ သုဝဏ္ဏဝဏ္ဏော ကာယော သောဘတိ။",
         "paliRoman": "Buddhassa suvaṇṇavaṇṇo kāyo sobhati.",
-        "translateMm": "မြတ်စွာဘုရား၏ ရွှေရောင်ဝင်းသော သပ္ပါယ်တော်မူသော သရီရကိုယ်တော်သည် တင့်တယ်တော်မူ၏။",
+        "translateMm": "မြတ်စွာဘုရားရဲ့ ရွှေရောင်ဝင်းတဲ့ ကိုယ်တော်က တင့်တယ်သပ္ပါယ်တယ်။",
         "translateEn": "The Buddha's golden-colored body shines beautifully."
       }
     }

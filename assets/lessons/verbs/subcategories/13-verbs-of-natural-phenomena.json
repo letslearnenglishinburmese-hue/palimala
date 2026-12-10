@@ -33,7 +33,7 @@
       "translateEn": "Rises",
       "example": {
         "paliMm": "သူရိယော ပုဗ္ဗဒိသာယံ ဥဒေတိ။",
-        "paliRoman": "Sūriyo purimadisāyaṃ udeti.",
+        "paliRoman": "Sūriyo pubbadisāyaṃ udeti.",
         "translateMm": "နေမင်းက အရှေ့အရပ်မှာ ထွက်ပေါ်လာတယ်။",
         "translateEn": "The sun rises in the east."
       }
@@ -147,13 +147,13 @@
       }
     },
     {
-      "paliMm": "ဖုသတိ",
-      "paliRoman": "Phusati",
+      "paliMm": "ဖုသာယတိ",
+      "paliRoman": "Phusāyati",
       "translateMm": "မိုးဖွဲဖွဲကျသည်၊ ထိတွေ့သည်",
       "translateEn": "Drizzles / Touches",
       "example": {
-        "paliMm": "သုခေန ဝုဋ္ဌိ ဖုသတိ။",
-        "paliRoman": "Sukhena vuṭṭhi phusati.",
+        "paliMm": "သုခေန ဝုဋ္ဌိ ဖုသာယတိ။",
+        "paliRoman": "Sukhena vuṭṭhi phusāyati.",
         "translateMm": "မိုးဖွဲဖွဲလေး စိမ့်ကျရွာသွန်းနေတယ်။",
         "translateEn": "The rain drizzles gently."
       }
@@ -178,7 +178,7 @@
       "example": {
         "paliMm": "ဥဒကံ ပဗ္ဗတာ ပပတတိ။",
         "paliRoman": "Udakaṃ pabbatā papatati.",
-        "translateMm": "ရေက တောင်ပေါ်ကနေ အောက်သို့ လျှောကျစီးဆင်းနေတယ်။",
+        "translateMm": "ရေက တောင်ပေါ်ကနေ အောက်ကို လျှောကျစီးဆင်းနေတယ်။",
         "translateEn": "Water cascades down from the mountain."
       }
     },
@@ -214,7 +214,7 @@
       "example": {
         "paliMm": "အာတပေန ပုပ္ဖံ မိလာယတိ။",
         "paliRoman": "Ātapena pupphaṃ milāyati.",
-        "translateMm": "နေပူရှိန်းလို့ ပန်းတွေ ညှိုးနွမ်းသွားတယ်။",
+        "translateMm": "နေပူရှိန်ကြောင့် ပန်းတွေ ညှိုးနွမ်းသွားတယ်။",
         "translateEn": "The flower withers from the heat of the sun."
       }
     },

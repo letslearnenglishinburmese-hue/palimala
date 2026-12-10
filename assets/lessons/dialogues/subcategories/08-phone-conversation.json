@@ -7,32 +7,32 @@
       "speakerEn": "Vijayo (Vijaya)",
       "paliMm": "မင်္ဂလံ ဟောတု။ အဟံ ဝိဇယော ဘာသာမိ။ တွံ ကော အသိ?",
       "paliRoman": "Maṅgalaṃ hotu. Ahaṃ Vijayo bhāsāmi. Tvaṃ ko asi?",
-      "translateMm": "မင်္ဂလာပါ။ ကျွန်တော် ဝိဇယ ပြောနေပါတယ်။ တစ်ဖက်က ဘယ်သူပါလဲ။",
-      "translateEn": "Hello. This is Vijaya speaking. Who is calling?"
+      "translateMm": "မင်္ဂလာပါ။ ကျွန်တော် ဝိဇယ ပြောနေတာပါ။ တစ်ဖက်က ဘယ်သူလဲ။",
+      "translateEn": "Hello. This is Vijaya speaking. Who's calling?"
     },
     {
       "speakerMm": "မေတ္တာ (မေတ္တာ)",
       "speakerEn": "Mettā (Mettā)",
-      "paliMm": "မင်္ဂလံ ဟောတု၊ ဝိဇယ။ အဟံ မေတ္တာ အသ္မိ။ မယှံ သဒ္ဒံ သုဏာသိ ကိံ?",
-      "paliRoman": "Maṅgalaṃ hotu, Vijaya. Ahaṃ Mettā asmi. Mayhaṃ saddaṃ suṇāsi kiṃ?",
+      "paliMm": "မင်္ဂလံ ဟောတု၊ ဝိဇယ။ အဟံ မေတ္တာ အသ္မိ။ မယှံ သဒ္ဒံ သုဏာသိ နု ခေါ?",
+      "paliRoman": "Maṅgalaṃ hotu, Vijaya. Ahaṃ Mettā asmi. Mayhaṃ saddaṃ suṇāsi nu kho?",
       "translateMm": "မင်္ဂလာပါ ဝိဇယ။ ကျွန်မ မေတ္တာပါ။ ကျွန်မအသံကို ကောင်းကောင်းကြားရရဲ့လား။",
-      "translateEn": "Hello, Vijaya. It is Mettā. Can you hear my voice clearly?"
+      "translateEn": "Hello, Vijaya. It's Mettā. Can you hear my voice clearly?"
     },
     {
       "speakerMm": "ဝိဇယော (ဝိဇယ)",
       "speakerEn": "Vijayo (Vijaya)",
       "paliMm": "အာမ၊ သုဋ္ဌု သုဏာမိ။ တွံ ဣဒါနိ ကုဟိံ အသိ?",
       "paliRoman": "Āma, suṭṭhu suṇāmi. Tvaṃ idāni kuhiṃ asi?",
-      "translateMm": "ဟုတ်ကဲ့၊ ကောင်းကောင်းကြားရပါတယ်။ နင် အခု ဘယ်မှာရောက်နေတာလဲ။",
+      "translateMm": "ဟုတ်ကဲ့၊ ကောင်းကောင်းကြားရတယ်။ နင် အခု ဘယ်မှာရောက်နေတာလဲ။",
       "translateEn": "Yes, I hear you clearly. Where are you right now?"
     },
     {
       "speakerMm": "မေတ္တာ (မေတ္တာ)",
       "speakerEn": "Mettā (Mettā)",
-      "paliMm": "အဟံ ဂေဟေ အသ္မိ။ သွေ သာယနှေ မယံ ပါဠိသိက္ခာပန္တိံ ဂမိဿာမ ကိံ?",
-      "paliRoman": "Ahaṃ gehe asmi. Sve sāyanhe mayaṃ pāḷisikkhāpantiṃ gamissāma kiṃ?",
+      "paliMm": "အဟံ ဂေဟေ အသ္မိ။ သွေ သာယနှေ မယံ ပါဠိသာလံ ဂမိဿာမ နု ခေါ?",
+      "paliRoman": "Ahaṃ gehe asmi. Sve sāyanhe mayaṃ pāḷisālaṃ gamissāma nu kho?",
       "translateMm": "ကျွန်မ အိမ်မှာပါ။ မနက်ဖြန် ညနေကျရင် ငါတို့ ပါဠိသင်တန်းကို သွားကြမယ်မဟုတ်လား။",
-      "translateEn": "I am at home. Are we going to the Pāḷi class tomorrow evening?"
+      "translateEn": "I'm at home. Are we going to the Pāḷi class tomorrow evening?"
     },
     {
       "speakerMm": "ဝိဇယော (ဝိဇယ)",
@@ -40,23 +40,23 @@
       "paliMm": "အာမ၊ အဟံ ပဉ္စဝါဒနေ တုယှံ ဂေဟံ အာဂမိဿာမိ။",
       "paliRoman": "Āma, ahaṃ pañcavādane tuyhaṃ gehaṃ āgamissāmi.",
       "translateMm": "ဟုတ်တယ်၊ ငါ ညနေ ၅ နာရီမှာ နင့်အိမ်ကို လာခဲ့မယ်။",
-      "translateEn": "Yes, I will come to your house at five o'clock."
+      "translateEn": "Yes, I'll come to your house at five o'clock."
     },
     {
       "speakerMm": "မေတ္တာ (မေတ္တာ)",
       "speakerEn": "Mettā (Mettā)",
-      "paliMm": "သာဓု၊ ပါဠိပေါတ္ထကံ အာနေတုံ မာ ပမဇ္ဇဟိ။",
-      "paliRoman": "Sādhu, pāḷipotthakaṃ ānetuṃ mā pamajjahi.",
+      "paliMm": "သာဓု၊ ပါဠိပေါတ္ထကံ အာနေတုံ မာ ပမဇ္ဇိ။",
+      "paliRoman": "Sādhu, pāḷipotthakaṃ ānetuṃ mā pamajji.",
       "translateMm": "ကောင်းပြီ၊ ပါဠိစာအုပ် ယူလာဖို့ မမေ့နဲ့နော်။",
-      "translateEn": "Great, do not forget to bring your Pāḷi book."
+      "translateEn": "Great, don't forget to bring your Pāḷi book."
     },
     {
       "speakerMm": "ဝိဇယော (ဝိဇယ)",
       "speakerEn": "Vijayo (Vijaya)",
       "paliMm": "န ပမဇ္ဇိဿာမိ။ သွေ ပုန ပဿိဿာမ။",
       "paliRoman": "Na pamajjissāmi. Sve puna passissāma.",
-      "translateMm": "မမေ့ပါဘူး။ မနက်ဖြန်မှ ပြန်တွေ့ကြမယ်နော်။",
-      "translateEn": "I will not forget. We will see each other again tomorrow."
+      "translateMm": "မမေ့ဘူး။ မနက်ဖြန်မှ ပြန်တွေ့ကြမယ်နော်။",
+      "translateEn": "I won't forget. We'll see each other again tomorrow."
     },
     {
       "speakerMm": "မေတ္တာ (မေတ္တာ)",

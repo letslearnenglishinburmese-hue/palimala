@@ -128,8 +128,8 @@
       "translateMm": "တူးဖော်သည်၊ ကျင်းတူးသည်",
       "translateEn": "Digs / Excavates",
       "example": {
-        "paliMm": "သော ဘူမိယံ ဥဒပါဏံ ခဏတိ။",
-        "paliRoman": "So bhūmiyaṃ udapāṇaṃ khaṇati.",
+        "paliMm": "သော ဘူမိယံ ဥဒပါနံ ခဏတိ။",
+        "paliRoman": "So bhūmiyaṃ udapānaṃ khaṇati.",
         "translateMm": "သူ မြေကြီးမှာ ရေတွင်း တူးဖော်နေတယ်။",
         "translateEn": "He digs a water well in the ground."
       }
@@ -184,7 +184,7 @@
     },
     {
       "paliMm": "စိတ္တံ ကရောတိ / စိတ္တေတိ",
-      "paliRoman": "Cittakaroti / Citteti",
+      "paliRoman": "Cittaṃ karoti / Citteti",
       "translateMm": "ပန်းချီဆွဲသည်၊ ဆေးခြယ်မွမ်းမံသည်",
       "translateEn": "Paints / Decorates",
       "example": {
@@ -237,7 +237,7 @@
       "translateEn": "Causes to be produced / Generates",
       "example": {
         "paliMm": "သော မဟန္တံ ဥဿာဟံ သဉ္ဇနေတိ။",
-        "paliRoman": "So mahantaṃ ussāhaṃ sañjanayati.",
+        "paliRoman": "So mahantaṃ ussāhaṃ sañjaneti.",
         "translateMm": "သူ အားထုတ်ကြိုးပမ်းမှုကို ကြီးစွာ ဖြစ်ပေါ်စေတယ်။",
         "translateEn": "He generates great effort."
       }

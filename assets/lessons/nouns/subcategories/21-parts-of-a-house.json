@@ -1,5 +1,5 @@
 {
-  "titleMm": "အိမ်၏အစိတ်အပိုင်းများ",
+  "titleMm": "အိမ်ရဲ့ အစိတ်အပိုင်းများ",
   "titleEn": "Parts of a House",
   "vocabList": [
     {
@@ -15,13 +15,13 @@
       }
     },
     {
-      "paliMm": "သယနိဂ္ဂဟံ",
-      "paliRoman": "Sayani-ggahaṃ",
+      "paliMm": "သယနဂဟံ",
+      "paliRoman": "Sayanagahaṃ",
       "translateMm": "အိပ်ခန်း",
       "translateEn": "Bedroom",
       "example": {
-        "paliMm": "ဒါရကော သယနိဂ္ဂဟေ သုပတိ။",
-        "paliRoman": "Dārako sayani-ggahe supati.",
+        "paliMm": "ဒါရကော သယနဂဟေ သုပတိ။",
+        "paliRoman": "Dārako sayanagahe supati.",
         "translateMm": "ကလေးလေးက အိပ်ခန်းထဲမှာ အိပ်စက်နေတယ်။",
         "translateEn": "The child sleeps in the bedroom."
       }
@@ -56,7 +56,7 @@
       "translateMm": "ဧည့်ခန်း၊ ဧည့်ခံခန်း",
       "translateEn": "Drawing room",
       "example": {
-        "paliMm": "အဂန္တုကော ပဋိက္ကမနေ တိဋ္ဌတိ။",
+        "paliMm": "အာဂန္တုကော ပဋိက္ကမနေ တိဋ္ဌတိ။",
         "paliRoman": "Āgantuko paṭikkamane tiṭṭhati.",
         "translateMm": "ဧည့်သည်က ဧည့်ခန်းမှာ ရပ်/နေတယ်။",
         "translateEn": "The visitor stays in the drawing room."
@@ -71,7 +71,7 @@
         "paliMm": "သော အာလိန္ဒေ ဌိတော ဟောတိ။",
         "paliRoman": "So ālinde ṭhito hoti.",
         "translateMm": "သူ အိမ်ဦးဆင်ဝင်မှာ ရပ်နေတယ်။",
-        "translateEn": "He is standing on the porch."
+        "translateEn": "He's standing on the porch."
       }
     },
     {
@@ -92,7 +92,7 @@
       "translateMm": "အိမ်သာ",
       "translateEn": "Latrine, Lavatory",
       "example": {
-        "paliMm": "ဝစ္စကုဋိ ဂေဟတော ဘဟိဒ္ဓါ အတ္ထိ။",
+        "paliMm": "ဝစ္စကုဋိ ဂေဟတော ဗဟိဒ္ဓါ အတ္ထိ။",
         "paliRoman": "Vaccakuṭi gehato bahiddhā atthi.",
         "translateMm": "အိမ်သာက အိမ်ရဲ့အပြင်ဘက်မှာ ရှိတယ်။",
         "translateEn": "The latrine is outside the house."
@@ -140,8 +140,8 @@
       "translateMm": "တံခါးပေါင်",
       "translateEn": "Door frame",
       "example": {
-        "paliMm": "တက္ခကော ဒွါရဗာဟံ ကရောတိ။",
-        "paliRoman": "Takkako dvārabāhaṃ karoti.",
+        "paliMm": "တစ္ဆကော ဒွါရဗာဟံ ကရောတိ။",
+        "paliRoman": "Tacchako dvārabāhaṃ karoti.",
         "translateMm": "လက်သမားက တံခါးပေါင်ကို ပြုလုပ်နေတယ်။",
         "translateEn": "The carpenter makes the door frame."
       }
@@ -154,30 +154,30 @@
       "example": {
         "paliMm": "ဝိတာနံ သုန္ဒရံ ဒိဿတိ။",
         "paliRoman": "Vitānaṃ sundaraṃ dissati.",
-        "translateMm": "မျက်နှာကြက်က လှပစွာ ထင်ရှားနေတယ်။",
+        "translateMm": "မျက်နှာကြက်က လှလှပပ မြင်နေရတယ်။",
         "translateEn": "The ceiling canopy looks beautiful."
       }
     },
     {
       "paliMm": "ဆဒနံ",
-      "paliRoman": "Sadanaṃ",
+      "paliRoman": "Chadanaṃ",
       "translateMm": "အမိုး",
       "translateEn": "Roof",
       "example": {
         "paliMm": "ဝုဋ္ဌိယာ ဆဒနံ အဘိဝဿတိ။",
-        "paliRoman": "Vuṭṭhiyā sadanaṃ abhivassati.",
+        "paliRoman": "Vuṭṭhiyā chadanaṃ abhivassati.",
         "translateMm": "မိုးက အမိုးပေါ်ကို ရွာသွန်းနေတယ်။",
         "translateEn": "The rain falls on the roof."
       }
     },
     {
       "paliMm": "ထမ္ဘော",
-      "paliRoman": "Thambo",
+      "paliRoman": "Thambho",
       "translateMm": "တိုင်",
       "translateEn": "Pillar, Post",
       "example": {
         "paliMm": "ဂေဟသ္မိံ မဟန္တော ထမ္ဘော အတ္ထိ။",
-        "paliRoman": "Gehasmiṃ mahanto thambo atthi.",
+        "paliRoman": "Gehasmiṃ mahanto thambho atthi.",
         "translateMm": "အိမ်မှာ ကြီးမားတဲ့တိုင် တစ်တိုင် ရှိတယ်။",
         "translateEn": "There is a large pillar in the house."
       }
@@ -200,10 +200,10 @@
       "translateMm": "နံရံ၊ စည်းရိုး",
       "translateEn": "Wall",
       "example": {
-        "paliMm": "ဘိတ္တိယာ စိတ္တံ လိမ္ပတိ။",
-        "paliRoman": "Bhittiyā cittaṃ limpati.",
-        "translateMm": "နံရံပေါ်မှာ ဆေးသုတ်လိမ်းထားတယ်။",
-        "translateEn": "Paint is smeared on the wall."
+        "paliMm": "ဘိတ္တိယံ စိတ္တံ လိခတိ။",
+        "paliRoman": "Bhittiyaṃ cittaṃ likhati.",
+        "translateMm": "နံရံပေါ်မှာ ပန်းချီဆွဲနေတယ်။",
+        "translateEn": "Someone's painting a picture on the wall."
       }
     },
     {
@@ -224,8 +224,8 @@
       "translateMm": "သော့",
       "translateEn": "Key",
       "example": {
-        "paliMm": "သော ကုဉ္စိကာယ ဒွါရံ အာဝဋေတိ။",
-        "paliRoman": "So kuñcikāya dvāraṃ āvaṭeti.",
+        "paliMm": "သော ကုဉ္စိကာယ ဒွါရံ ဝိဝရတိ။",
+        "paliRoman": "So kuñcikāya dvāraṃ vivarati.",
         "translateMm": "သူ သော့နဲ့ တံခါးကို ဖွင့်လိုက်တယ်။",
         "translateEn": "He opens the door with a key."
       }

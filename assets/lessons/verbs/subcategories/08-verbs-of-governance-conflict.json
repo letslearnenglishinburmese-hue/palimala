@@ -20,8 +20,8 @@
       "translateMm": "ကာကွယ်သည်၊ စောင့်ရှောက်သည်",
       "translateEn": "Protects / Guards",
       "example": {
-        "paliMm": "ယောဓာ သတ္ထေန နဂရံ ရက္ခတိ။",
-        "paliRoman": "Yodhā satthena nagaraṃ rakkhati.",
+        "paliMm": "ယောဓော သတ္ထေန နဂရံ ရက္ခတိ။",
+        "paliRoman": "Yodho satthena nagaraṃ rakkhati.",
         "translateMm": "စစ်သားက လက်နက်နဲ့ မြို့ကို ကာကွယ်ထားတယ်။",
         "translateEn": "The soldier protects the city with a weapon."
       }
@@ -166,7 +166,7 @@
       "example": {
         "paliMm": "ဘူပါလော ဇနပဒံ ပါလေတိ။",
         "paliRoman": "Bhūpālo janapadaṃ pāleti.",
-        "translateMm": "မင်းကြီးက တိုင်းသူပြည်သားတို့၏ နယ်ပယ်ကို အုပ်ချုပ်စောင့်ရှောက်တယ်။",
+        "translateMm": "မင်းကြီးက တိုင်းသူပြည်သားတွေရဲ့ နယ်ပယ်ကို အုပ်ချုပ်စောင့်ရှောက်တယ်။",
         "translateEn": "The ruler governs the district."
       }
     },

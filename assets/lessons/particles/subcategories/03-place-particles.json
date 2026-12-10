@@ -5,121 +5,121 @@
     {
       "paliMm": "ဣဓ",
       "paliRoman": "Idha",
-      "translateMm": "ဤနေရာ၌",
+      "translateMm": "ဒီနေရာမှာ",
       "translateEn": "Here",
       "example": {
         "paliMm": "အာစရိယော ဣဓ ဝသတိ။",
         "paliRoman": "Ācariyo idha vasati.",
-        "translateMm": "ဆရာသည် ဤနေရာ၌ နေထိုင်၏။",
+        "translateMm": "ဆရာက ဒီနေရာမှာ နေတယ်။",
         "translateEn": "The teacher lives here."
       }
     },
     {
       "paliMm": "တတ္ထ / တဟိံ",
       "paliRoman": "Tattha / Tahiṃ",
-      "translateMm": "ထိုနေရာ၌",
+      "translateMm": "ဟိုနေရာမှာ",
       "translateEn": "There",
       "example": {
         "paliMm": "သိဿော တတ္ထ ဂစ္ဆတိ။",
         "paliRoman": "Sisso tattha gacchati.",
-        "translateMm": "ကျောင်းသားသည် ထိုနေရာသို့ သွား၏။",
+        "translateMm": "ကျောင်းသားက ဟိုနေရာကို သွားတယ်။",
         "translateEn": "The student goes there."
       }
     },
     {
       "paliMm": "အညတ္ထ",
       "paliRoman": "Aññattha",
-      "translateMm": "အခြားနေရာ၌",
+      "translateMm": "တခြားနေရာမှာ",
       "translateEn": "Elsewhere",
       "example": {
         "paliMm": "ပထိကော အညတ္ထ ဝိဿမတိ။",
-        "paliRoman": "Pathikko aññattha vissamati.",
-        "translateMm": "ခရီးသည်သည် အခြားနေရာ၌ အနားယူ၏။",
+        "paliRoman": "Pathiko aññattha vissamati.",
+        "translateMm": "ခရီးသွားက တခြားနေရာမှာ အနားယူတယ်။",
         "translateEn": "The traveler rests elsewhere."
       }
     },
     {
       "paliMm": "သဗ္ဗတ္ထ",
       "paliRoman": "Sabbattha",
-      "translateMm": "ခပ်သိမ်းသော နေရာ၌",
+      "translateMm": "နေရာတိုင်းမှာ",
       "translateEn": "Everywhere",
       "example": {
         "paliMm": "ဗုဒ္ဓရံသီ သဗ္ဗတ္ထ ဖရတိ။",
         "paliRoman": "Buddharaṃsī sabbattha pharati.",
-        "translateMm": "ဘုရားရောင်ခြည်တော်သည် ခပ်သိမ်းသော နေရာသို့ ပျံ့နှံ့၏။",
+        "translateMm": "ဘုရားရောင်ခြည်တော်က နေရာတိုင်းကို ပျံ့နှံ့တယ်။",
         "translateEn": "The Buddha's rays spread everywhere."
       }
     },
     {
       "paliMm": "ကတ္ထ / ကုဟိံ",
       "paliRoman": "Kattha / Kuhiṃ",
-      "translateMm": "အဘယ်နေရာ၌",
+      "translateMm": "ဘယ်နေရာမှာ",
       "translateEn": "Where",
       "example": {
         "paliMm": "တွံ ကတ္ထ ဂစ္ဆသိ။",
         "paliRoman": "Tvaṃ kattha gacchasi.",
-        "translateMm": "သင်သည် အဘယ်နေရာသို့ သွားသနည်း။",
+        "translateMm": "မင်း ဘယ်နေရာကို သွားနေတာလဲ။",
         "translateEn": "Where are you going?"
       }
     },
     {
       "paliMm": "ဥပရိ",
       "paliRoman": "Upari",
-      "translateMm": "အထက်၌ / အပေါ်၌",
+      "translateMm": "အထက်မှာ / အပေါ်မှာ",
       "translateEn": "Above, on top of",
       "example": {
         "paliMm": "သကုဏော ရုက္ခဿ ဥပရိ နိသီဒတိ။",
         "paliRoman": "Sakuṇo rukkhassa upari nisīdati.",
-        "translateMm": "ငှက်သည် သစ်ပင်၏ အပေါ်၌ ထိုင်၏။",
+        "translateMm": "ငှက်က သစ်ပင်အပေါ်မှာ နားနေတယ်။",
         "translateEn": "The bird sits on top of the tree."
       }
     },
     {
       "paliMm": "အဓော",
       "paliRoman": "Adho",
-      "translateMm": "အောက်၌",
+      "translateMm": "အောက်မှာ",
       "translateEn": "Below, underneath",
       "example": {
         "paliMm": "ပုရိသော ရုက္ခဿ အဓော တိဋ္ဌတိ။",
         "paliRoman": "Puriso rukkhassa adho tiṭṭhati.",
-        "translateMm": "ယောက်ျားသည် သစ်ပင်၏ အောက်၌ ရပ်နား၏။",
+        "translateMm": "ယောက်ျားက သစ်ပင်အောက်မှာ ရပ်နေတယ်။",
         "translateEn": "The man stands under the tree."
       }
     },
     {
       "paliMm": "အန္တော",
       "paliRoman": "Anto",
-      "translateMm": "အတွင်း၌",
+      "translateMm": "အထဲမှာ",
       "translateEn": "Inside, within",
       "example": {
         "paliMm": "ဇနာ ဝိဟာရဿ အန္တော နိသီဒန္တိ။",
         "paliRoman": "Janā vihārassa anto nisīdanti.",
-        "translateMm": "လူတို့သည် ကျောင်းတိုက်၏ အတွင်း၌ ထိုင်ကြ၏။",
+        "translateMm": "လူတွေ ကျောင်းတိုက်အထဲမှာ ထိုင်နေကြတယ်။",
         "translateEn": "People sit inside the monastery."
       }
     },
     {
       "paliMm": "ဗဟိ",
       "paliRoman": "Bahi",
-      "translateMm": "အပြင်၌",
+      "translateMm": "အပြင်မှာ",
       "translateEn": "Outside",
       "example": {
         "paliMm": "ဒါရကော ဂဟဿ ဗဟိ ကီဠတိ။",
         "paliRoman": "Dārako gahassa bahi kīḷati.",
-        "translateMm": "ကလေးသည် အိမ်၏ အပြင်၌ ဆော့ကစား၏။",
+        "translateMm": "ကလေးက အိမ်အပြင်မှာ ဆော့ကစားနေတယ်။",
         "translateEn": "The child plays outside the house."
       }
     },
     {
       "paliMm": "သမန္တာ",
       "paliRoman": "Samantā",
-      "translateMm": "ပတ်ဝန်းကျင်၌ / အနီးအပါး၌",
+      "translateMm": "ပတ်ဝန်းကျင်မှာ / ပတ်ပတ်လည်မှာ",
       "translateEn": "All around, everywhere around",
       "example": {
-        "paliMm": "သမန္တာ ရမ္မဏီယာ ဝနရာဇီ ပဿတိ။",
-        "paliRoman": "Samantā ramaṇīyā vanarājī passati.",
-        "translateMm": "ပတ်ဝန်းကျင်၌ သာယာဖွယ်ရာ တောအုပ်တန်းကို မြင်တွေ့ရ၏။",
-        "translateEn": "One sees pleasant forest ranges all around."
+        "paliMm": "သမန္တာ ရမဏီယာ ဝနရာဇီ ဒိဿတိ။",
+        "paliRoman": "Samantā ramaṇīyā vanarājī dissati.",
+        "translateMm": "ပတ်ပတ်လည်မှာ သာယာတဲ့ တောအုပ်တန်းကို မြင်တွေ့ရတယ်။",
+        "translateEn": "You see pleasant forest ranges all around."
       }
     }
   ]

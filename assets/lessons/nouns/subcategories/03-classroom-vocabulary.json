@@ -9,8 +9,8 @@
       "translateEn": "Student",
       "example": {
         "paliMm": "သိဿော ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
-        "paliRoman": "Sisso satthālayaṃ gacchati.",
-        "translateMm": "ကျောင်းသားသည် ကျောင်းသို့ သွား၏။",
+        "paliRoman": "Sisso vijjālayaṃ gacchati.",
+        "translateMm": "ကျောင်းသားက ကျောင်းကို သွားနေတယ်။",
         "translateEn": "The student goes to school."
       }
     },
@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "အာစရိယော သိဿာနံ ဗျာကရဏံ ဝါစေတိ။",
         "paliRoman": "Ācariyo sissānaṃ byākaraṇaṃ vāceti.",
-        "translateMm": "ဆရာသည် ကျောင်းသားတို့အား သဒ္ဒါကျမ်းကို သင်ကြားပေး၏။",
+        "translateMm": "ဆရာက ကျောင်းသားတွေကို သဒ္ဒါကျမ်း သင်ကြားပေးနေတယ်။",
         "translateEn": "The teacher teaches grammar to the students."
       }
     },
@@ -34,7 +34,7 @@
       "example": {
         "paliMm": "သိဿော ပေါတ္ထကံ ဥပဓာရေတိ။",
         "paliRoman": "Sisso potthakaṃ upadhāreti.",
-        "translateMm": "ကျောင်းသားသည် စာအုပ်ကို လေ့လာကြည့်ရှု၏။",
+        "translateMm": "ကျောင်းသားက စာအုပ်ကို လေ့လာကြည့်ရှုနေတယ်။",
         "translateEn": "The student studies the book."
       }
     },
@@ -46,8 +46,8 @@
       "example": {
         "paliMm": "အဟံ လေခနိယာ လိခါမိ။",
         "paliRoman": "Ahaṃ lekhaniyā likhāmi.",
-        "translateMm": "ငါသည် ဖောင်တိန်ဖြင့် စာရေး၏။",
-        "translateEn": "I write a letter with a pen."
+        "translateMm": "ငါ ဖောင်တိန်နဲ့ စာရေးတယ်။",
+        "translateEn": "I write with a pen."
       }
     },
     {
@@ -58,19 +58,19 @@
       "example": {
         "paliMm": "အာစရိယော ဖလကေ အက္ခရာနိ လိခတိ။",
         "paliRoman": "Ācariyo phalake akkharāni likhati.",
-        "translateMm": "ဆရာသည် ကျောက်သင်ပုန်း/ဘုတ်ပြားပေါ်၌ စာလုံးများကို ရေး၏။",
+        "translateMm": "ဆရာက ကျောက်သင်ပုန်း/ဘုတ်ပြားပေါ်မှာ စာလုံးတွေ ရေးနေတယ်။",
         "translateEn": "The teacher writes letters on the board."
       }
     },
     {
       "paliMm": "ဝိဇ္ဇာလယော (ပု)",
-      "paliRoman": "Satthālayo / Vijjālayo (M)",
+      "paliRoman": "Vijjālayo (M)",
       "translateMm": "ကောလိပ်/တက္ကသိုလ်",
       "translateEn": "University",
       "example": {
         "paliMm": "ဗဟူ သိဿာ ဝိဇ္ဇာလယေ သိက္ခန္တိ။",
         "paliRoman": "Bahū sissā vijjālaye sikkhanti.",
-        "translateMm": "များစွာသော ကျောင်းသားတို့သည် တက္ကသိုလ်၌ ပညာသင်ယူကြ၏။",
+        "translateMm": "ကျောင်းသားအများကြီးက တက္ကသိုလ်မှာ ပညာသင်ယူနေကြတယ်။",
         "translateEn": "Many students study at the university."
       }
     }

@@ -5,228 +5,228 @@
     {
       "paliMm": "သိက္ခတိ",
       "paliRoman": "Sikkhati",
-      "translateMm": "သင်ယူ၏ / လေ့လာ၏",
+      "translateMm": "သင်ယူတယ် / လေ့လာတယ်",
       "translateEn": "Learns / Studies",
       "example": {
         "paliMm": "သိဿော ဝိဇ္ဇာလယေ ပါဠိဘာသံ သိက္ခတိ။",
         "paliRoman": "Sisso vijjālaye pāḷibhāsaṃ sikkhati.",
-        "translateMm": "ကျောင်းသားသည် တက္ကသိုလ်၌ ပါဠိဘာသာစကားကို သင်ယူ၏။",
+        "translateMm": "ကျောင်းသားက တက္ကသိုလ်မှာ ပါဠိဘာသာစကားကို သင်ယူနေတယ်။",
         "translateEn": "The student learns the Pali language at the university."
       }
     },
     {
       "paliMm": "ဥပဓာရေတိ",
       "paliRoman": "Upadhāreti",
-      "translateMm": "စဉ်းစားဆင်ခြင်၏",
+      "translateMm": "စဉ်းစားဆင်ခြင်တယ်",
       "translateEn": "Examines / Considers",
       "example": {
         "paliMm": "ပဏ္ဍိတော နယံ သုဋ္ဌု ဥပဓာရေတိ။",
         "paliRoman": "Paṇḍito nayaṃ suṭṭhu upadhāreti.",
-        "translateMm": "ပညာရှိသည် နည်းလမ်းကို ကောင်းစွာ စဉ်းစားဆင်ခြင်၏။",
+        "translateMm": "ပညာရှိက နည်းလမ်းကို ကောင်းကောင်း စဉ်းစားဆင်ခြင်တယ်။",
         "translateEn": "The wise person carefully examines the method."
       }
     },
     {
       "paliMm": "ဝါစေတိ",
       "paliRoman": "Vāceti",
-      "translateMm": "သင်ကြားပေး၏",
+      "translateMm": "သင်ကြားပေးတယ်",
       "translateEn": "Teaches",
       "example": {
         "paliMm": "အာစရိယော သိဿာနံ သုတ္တန္တံ ဝါစေတိ။",
         "paliRoman": "Ācariyo sissānaṃ suttantaṃ vāceti.",
-        "translateMm": "ဆရာသည် ကျောင်းသားတို့အား သုတ်ဒေသနာကို သင်ကြားပေး၏",
+        "translateMm": "ဆရာက ကျောင်းသားတွေကို သုတ်ဒေသနာ သင်ကြားပေးတယ်။",
         "translateEn": "The teacher teaches the discourse to the students."
       }
     },
     {
       "paliMm": "ပုစ္ဆတိ",
       "paliRoman": "Pucchati",
-      "translateMm": "မေးမြန်း၏",
+      "translateMm": "မေးမြန်းတယ်",
       "translateEn": "Asks",
       "example": {
-        "paliMm": "သိဿော အာစရိယံ ပဥှံ ပုစ္ဆတိ။",
+        "paliMm": "သိဿော အာစရိယံ ပဉှံ ပုစ္ဆတိ။",
         "paliRoman": "Sisso ācariyaṃ pañhaṃ pucchati.",
-        "translateMm": "ကျောင်းသားသည် ဆရာ့ကို မေးခွန်းကို မေးမြန်း၏။",
+        "translateMm": "ကျောင်းသားက ဆရာ့ကို မေးခွန်းမေးတယ်။",
         "translateEn": "The student asks the teacher a question."
       }
     },
     {
       "paliMm": "ဝိဿဇ္ဇေတိ",
       "paliRoman": "Vissajjeti",
-      "translateMm": "ဖြေဆို၏",
+      "translateMm": "ဖြေဆိုတယ်",
       "translateEn": "Answers",
       "example": {
-        "paliMm": "အာစရိယော ပဥှံ သမ္မာ ဝိဿဇ္ဇေတိ။",
+        "paliMm": "အာစရိယော ပဉှံ သမ္မာ ဝိဿဇ္ဇေတိ။",
         "paliRoman": "Ācariyo pañhaṃ sammā vissajjeti.",
-        "translateMm": "ဆရာသည် မေးခွန်းကို ကောင်းစွာ ဖြေဆို၏။",
+        "translateMm": "ဆရာက မေးခွန်းကို ကောင်းကောင်း ဖြေပေးတယ်။",
         "translateEn": "The teacher answers the question correctly."
       }
     },
     {
       "paliMm": "လိခတိ",
       "paliRoman": "Likhati",
-      "translateMm": "ရေးသားပြုစုသည်",
+      "translateMm": "ရေးသားပြုစုတယ်",
       "translateEn": "Writes / composes",
       "example": {
         "paliMm": "လေခကော သာရတ္ထံ လိခတိ။",
         "paliRoman": "Lekhako sāratthaṃ likhati.",
-        "translateMm": "စာရေးသူသည် အနှစ်သာရကို ရေးသားပြုစု၏။",
+        "translateMm": "စာရေးသူက အနှစ်သာရကို ရေးသားပြုစုနေတယ်။",
         "translateEn": "The writer composes the core concept."
       }
     },
     {
       "paliMm": "ပဿတိ",
       "paliRoman": "Passati",
-      "translateMm": "လေ့လာသုံးသပ်သည်",
+      "translateMm": "လေ့လာသုံးသပ်တယ်",
       "translateEn": "Observes / analyzes",
       "example": {
         "paliMm": "ဝိညူ ဓမ္မံ သုဋ္ဌု ပဿတိ။",
         "paliRoman": "Viññū dhammaṃ suṭṭhu passati.",
-        "translateMm": "ပညာရှိသည် သဘောတရားကို ကောင်းစွာ လေ့လာသုံးသပ်၏။",
+        "translateMm": "ပညာရှိက သဘောတရားကို ကောင်းကောင်း လေ့လာသုံးသပ်တယ်။",
         "translateEn": "The wise person observes/analyzes the phenomenon thoroughly."
       }
     },
     {
       "paliMm": "ဝိစိနာတိ",
       "paliRoman": "Vicināti",
-      "translateMm": "သုတေသနပြုသည် / စိစစ်စုံစမ်းသည်",
+      "translateMm": "သုတေသနပြုတယ် / စိစစ်စုံစမ်းတယ်",
       "translateEn": "Investigates / researches",
       "example": {
         "paliMm": "ပဏ္ဍိတော အတ္ထံ သဏိကံ ဝိစိနာတိ။",
         "paliRoman": "Paṇḍito atthaṃ saṇikaṃ vicināti.",
-        "translateMm": "ပညာရှိသည် အဓိပ္ပာယ်ကို ဖြည်းဖြည်းစိစစ်၍ သုတေသနပြု၏။",
+        "translateMm": "ပညာရှိက အဓိပ္ပာယ်ကို ဖြည်းဖြည်းချင်း စိစစ်လေ့လာတယ်။",
         "translateEn": "The scholar investigates the meaning carefully."
       }
     },
     {
       "paliMm": "နိဇ္ဈာယတိ",
       "paliRoman": "Nijjhāyati",
-      "translateMm": "တွေးခေါ်ကြံဆသည်",
+      "translateMm": "တွေးခေါ်ကြံဆတယ်",
       "translateEn": "Contemplates / reflects",
       "example": {
         "paliMm": "သိဿော ကာရဏံ နိဇ္ဈာယတိ။",
         "paliRoman": "Sisso kāraṇaṃ nijjhāyati.",
-        "translateMm": "ကျောင်းသားသည် အကြောင်းအရင်းကို တွေးခေါ်ကြံဆ၏။",
+        "translateMm": "ကျောင်းသားက အကြောင်းအရင်းကို တွေးခေါ်ကြံဆနေတယ်။",
         "translateEn": "The student contemplates the reason."
       }
     },
     {
       "paliMm": "ဝိဘဇတိ",
       "paliRoman": "Vibhajati",
-      "translateMm": "ခွဲခြားစိတ်ဖြာသည်",
+      "translateMm": "ခွဲခြားစိတ်ဖြာတယ်",
       "translateEn": "Classifies / analyzes",
       "example": {
         "paliMm": "အာစရိယော ဓမ္မေ ဝိဘဇတိ။",
         "paliRoman": "Ācariyo dhamme vibhajati.",
-        "translateMm": "ဆရာသည် သဘောတရားများကို ခွဲခြားစိတ်ဖြာပြ၏။",
+        "translateMm": "ဆရာက သဘောတရားတွေကို ခွဲခြားစိတ်ဖြာပြတယ်။",
         "translateEn": "The teacher classifies/analyzes the phenomena."
       }
     },
     {
       "paliMm": "ဥပနိဓေတိ",
       "paliRoman": "Upanidheti",
-      "translateMm": "နှိုင်းယှဉ်သည်",
+      "translateMm": "နှိုင်းယှဉ်တယ်",
       "translateEn": "Compares",
       "example": {
         "paliMm": "ဝိညူ အညေန အညံ ဥပနိဓေတိ။",
         "paliRoman": "Viññū aññena aññaṃ upanidheti.",
-        "translateMm": "ပညာရှိသည် အကြောင်းအရာတစ်ခုနှင့် အခြားအကြောင်းအရာတစ်ခုကို နှိုင်းယှဉ်၏။",
+        "translateMm": "ပညာရှိက အကြောင်းအရာတစ်ခုနဲ့ တခြားအကြောင်းအရာတစ်ခုကို နှိုင်းယှဉ်တယ်။",
         "translateEn": "The scholar compares one detail with another."
       }
     },
     {
       "paliMm": "နိဒ္ဒိသတိ",
       "paliRoman": "Niddisati",
-      "translateMm": "ညွှန်ပြဖော်ပြသည်",
+      "translateMm": "ညွှန်ပြဖော်ပြတယ်",
       "translateEn": "Indicates / points out",
       "example": {
         "paliMm": "ဂန္ထကာရော သစ္စံ နိဒ္ဒိသတိ။",
         "paliRoman": "Ganthakāro saccaṃ niddisati.",
-        "translateMm": "စာရေးဆရာသည် အမှန်တရားကို ညွှန်ပြဖော်ပြ၏။",
+        "translateMm": "စာရေးဆရာက အမှန်တရားကို ညွှန်ပြဖော်ပြတယ်။",
         "translateEn": "The author indicates the truth."
       }
     },
     {
       "paliMm": "သာဓေတိ",
       "paliRoman": "Sādheti",
-      "translateMm": "သက်သေထူသည် / စိစစ်ပြသသည်",
+      "translateMm": "သက်သေထူတယ် / စိစစ်ပြသတယ်",
       "translateEn": "Proves / establishes",
       "example": {
         "paliMm": "သုတဝါ သကနယံ သာဓေတိ။",
         "paliRoman": "Sutavā sakanayaṃ sādheti.",
-        "translateMm": "အကြားအမြင်ရှိသူသည် မိမိ၏ နည်းလမ်းကို သက်သေထူ၏။",
+        "translateMm": "အကြားအမြင်ရှိသူက သူ့ရဲ့ နည်းလမ်းကို သက်သေထူတယ်။",
         "translateEn": "The learned person proves his theory."
       }
     },
     {
       "paliMm": "ပကာသေတိ",
       "paliRoman": "Pakāseti",
-      "translateMm": "ရှင်းလင်းထုတ်ဖော်သည်",
+      "translateMm": "ရှင်းလင်းထုတ်ဖော်တယ်",
       "translateEn": "Explains / illustrates",
       "example": {
         "paliMm": "အာစရိယော ပါဠိအတ္ထံ ပကာသေတိ။",
         "paliRoman": "Ācariyo pāḷiatthaṃ pakāseti.",
-        "translateMm": "ဆရာသည် ပါဠိအဓိပ္ပာယ်ကို ရှင်းလင်းထုတ်ဖော်၏။",
+        "translateMm": "ဆရာက ပါဠိအဓိပ္ပာယ်ကို ရှင်းလင်းထုတ်ဖော်ပြတယ်။",
         "translateEn": "The teacher explains/illustrates the meaning of the Pali text."
       }
     },
     {
       "paliMm": "သံဟရတိ",
       "paliRoman": "Saṃharati",
-      "translateMm": "စုစည်းသည်",
-      "translateEn": "Collect",
+      "translateMm": "စုစည်းတယ်",
+      "translateEn": "Collects",
       "example": {
         "paliMm": "သိဿော ကထံ သံဟရတိ။",
         "paliRoman": "Sisso kathaṃ saṃharati.",
-        "translateMm": "ကျောင်းသားသည် စကား/အကြောင်းအရာကို စုစည်း၏။",
+        "translateMm": "ကျောင်းသားက အကြောင်းအရာတွေကို စုစည်းနေတယ်။",
         "translateEn": "The student collects the content."
       }
     },
     {
       "paliMm": "ပဌတိ",
       "paliRoman": "Paṭhati",
-      "translateMm": "ဖတ်ရှုလေ့လာသည်",
+      "translateMm": "ဖတ်ရှုလေ့လာတယ်",
       "translateEn": "Reads / studies text",
       "example": {
         "paliMm": "သိဿော ဂန္ထံ ပဌတိ။",
         "paliRoman": "Sisso ganthaṃ paṭhati.",
-        "translateMm": "ကျောင်းသားသည် ကျမ်းဂန်ကို ဖတ်ရှုလေ့လာ၏။",
+        "translateMm": "ကျောင်းသားက ကျမ်းဂန်ကို ဖတ်ရှုလေ့လာနေတယ်။",
         "translateEn": "The student reads the text."
       }
     },
     {
       "paliMm": "သာရေတိ",
       "paliRoman": "Sāreti",
-      "translateMm": "အမှတ်ရစေသည် / ပြန်လည်သုံးသပ်သည်",
+      "translateMm": "အမှတ်ရစေတယ် / ပြန်လည်သုံးသပ်တယ်",
       "translateEn": "Recalls / reviews",
       "example": {
         "paliMm": "ပဏ္ဍိတော ပုဗ္ဗဗုဒ္ဓိံ သာရေတိ။",
         "paliRoman": "Paṇḍito pubbabuddhiṃ sāreti.",
-        "translateMm": "ပညာရှိသည် ရှေးအသိပညာကို ပြန်လည်သုံးသပ်၏။",
+        "translateMm": "ပညာရှိက အရင်က အသိပညာကို ပြန်လည်သုံးသပ်တယ်။",
         "translateEn": "The scholar recalls/reviews prior knowledge."
       }
     },
     {
       "paliMm": "သောဓေတိ",
       "paliRoman": "Sodheti",
-      "translateMm": "ပြင်ဆင်တည်းဖြတ်သည်",
+      "translateMm": "ပြင်ဆင်တည်းဖြတ်တယ်",
       "translateEn": "Corrects / edits / verifies",
       "example": {
         "paliMm": "သောဓကော လေခနံ သောဓေတိ။",
         "paliRoman": "Sodhako lekhanaṃ sodheti.",
-        "translateMm": "စာပြင်သူသည် စာမူကို ပြင်ဆင်တည်းဖြတ်၏။",
+        "translateMm": "စာပြင်သူက စာမူကို ပြင်ဆင်တည်းဖြတ်နေတယ်။",
         "translateEn": "The editor corrects/edits the text."
       }
     },
     {
       "paliMm": "သမ္ပာဒေတိ",
       "paliRoman": "Sampādeti",
-      "translateMm": "ပြီးမြောက်အောင် ဆောင်ရွက်သည်",
+      "translateMm": "ပြီးမြောက်အောင် ဆောင်ရွက်တယ်",
       "translateEn": "Completes / executes",
       "example": {
         "paliMm": "သိဿော ကိစ္စံ သမ္ပာဒေတိ။",
         "paliRoman": "Sisso kiccaṃ sampādeti.",
-        "translateMm": "ကျောင်းသားသည် အလုပ်/တာဝန်ကို ပြီးမြောက်အောင် ဆောင်ရွက်၏။",
+        "translateMm": "ကျောင်းသားက တာဝန်ကို ပြီးမြောက်အောင် လုပ်နေတယ်။",
         "translateEn": "The student completes the assignment."
       }
     }

@@ -5,49 +5,49 @@
     {
       "paliMm": "အဟံ",
       "paliRoman": "Ahaṃ",
-      "translateMm": "ငါ၊ ကျွန်ုပ်",
+      "translateMm": "ငါ",
       "translateEn": "I",
       "example": {
         "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခာမိ။",
         "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhāmi.",
         "translateMm": "ငါ ပါဠိဘာသာကို သင်ယူနေတယ်။",
-        "translateEn": "I am learning the Pāḷi language."
+        "translateEn": "I'm learning the Pāḷi language."
       }
     },
     {
       "paliMm": "မယံ",
       "paliRoman": "Mayaṃ",
-      "translateMm": "ငါတို့၊ ကျွန်ုပ်တို့",
+      "translateMm": "ငါတို့",
       "translateEn": "We",
       "example": {
         "paliMm": "မယံ ဝိဟာရံ ဂစ္ဆာမ။",
         "paliRoman": "Mayaṃ vihāraṃ gacchāma.",
         "translateMm": "ငါတို့ ကျောင်းတိုက်ကို သွားနေကြတယ်။",
-        "translateEn": "We are going to the monastery."
+        "translateEn": "We're going to the monastery."
       }
     },
     {
       "paliMm": "တွံ",
       "paliRoman": "Tvaṃ",
-      "translateMm": "မင်း၊ သင်",
+      "translateMm": "မင်း",
       "translateEn": "You (singular)",
       "example": {
         "paliMm": "တွံ ကုဟိံ ဂစ္ဆသိ။",
         "paliRoman": "Tvaṃ kuhiṃ gacchasi?",
-        "translateMm": "မင်း ဘယ်ကို သွားနေသလဲ။",
+        "translateMm": "မင်း ဘယ်ကို သွားနေလဲ။",
         "translateEn": "Where are you going?"
       }
     },
     {
       "paliMm": "တုမှေ",
       "paliRoman": "Tumhe",
-      "translateMm": "သင်တို့",
+      "translateMm": "မင်းတို့",
       "translateEn": "You (plural)",
       "example": {
         "paliMm": "တုမှေ ဓမ္မံ သုဏာထ။",
         "paliRoman": "Tumhe dhammaṃ suṇātha.",
-        "translateMm": "သင်တို့ တရားတော်ကို နာကြားကြပါ။",
-        "translateEn": "You all listen to the Dhamma."
+        "translateMm": "မင်းတို့ တရားတော်ကို နာကြားကြ။",
+        "translateEn": "Listen to the Dhamma!"
       }
     },
     {
@@ -59,7 +59,7 @@
         "paliMm": "သော ပေါတ္ထကံ ပဌတိ။",
         "paliRoman": "So potthakaṃ paṭhati.",
         "translateMm": "သူ စာအုပ်ဖတ်နေတယ်။",
-        "translateEn": "He is reading a book."
+        "translateEn": "He's reading a book."
       }
     },
     {
@@ -71,13 +71,13 @@
         "paliMm": "သာ ပုပ္ဖာနိ ဩစိနာတိ။",
         "paliRoman": "Sā pupphāni ocināti.",
         "translateMm": "သူမ ပန်းတွေ ခူးနေတယ်။",
-        "translateEn": "She is picking flowers."
+        "translateEn": "She's picking flowers."
       }
     },
     {
       "paliMm": "တံ",
       "paliRoman": "Taṃ",
-      "translateMm": "ထိုအရာ (နပုလ္လိင်)",
+      "translateMm": "အဲဒီအရာ (နပုလ္လိင်)",
       "translateEn": "It, That (neuter)",
       "example": {
         "paliMm": "တံ ဖလံ မဓုရံ ဟောတိ။",

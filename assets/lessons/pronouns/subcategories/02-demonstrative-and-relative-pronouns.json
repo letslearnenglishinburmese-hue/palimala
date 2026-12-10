@@ -5,7 +5,7 @@
     {
       "paliMm": "အယံ",
       "paliRoman": "Ayaṃ",
-      "translateMm": "ဤသူ၊ ဤအရာ (ပု/ထီ)",
+      "translateMm": "ဒီသူ၊ ဒီအရာ (ပု/ထီ)",
       "translateEn": "This (masculine/feminine)",
       "example": {
         "paliMm": "အယံ ပုရိသော ပဏ္ဍိတော ဟောတိ။",
@@ -17,7 +17,7 @@
     {
       "paliMm": "ဣဒံ",
       "paliRoman": "Idaṃ",
-      "translateMm": "ဤအရာ (နပုလ္လိင်)",
+      "translateMm": "ဒီအရာ (နပုလ္လိင်)",
       "translateEn": "This (neuter)",
       "example": {
         "paliMm": "ဣဒံ ဥဒကံ သီတလံ ဟောတိ။",
@@ -29,7 +29,7 @@
     {
       "paliMm": "ဧသော",
       "paliRoman": "Eso",
-      "translateMm": "ဤသူ (အနီး — ပုလ္လိင်)",
+      "translateMm": "ဒီသူ (အနီး — ပုလ္လိင်)",
       "translateEn": "This one (masculine)",
       "example": {
         "paliMm": "ဧသော မယှံ မိတ္တော ဟောတိ။",
@@ -41,7 +41,7 @@
     {
       "paliMm": "ဧသာ",
       "paliRoman": "Esā",
-      "translateMm": "ဤသူမ (အနီး — ဣတ္ထိလိင်)",
+      "translateMm": "ဒီသူမ (အနီး — ဣတ္ထိလိင်)",
       "translateEn": "This one (feminine)",
       "example": {
         "paliMm": "ဧသာ မယှံ ဘဂိနီ ဟောတိ။",
@@ -65,37 +65,37 @@
     {
       "paliMm": "ယော",
       "paliRoman": "Yo",
-      "translateMm": "အကြင်သူ (ပုလ္လိင်)",
+      "translateMm": "ဘယ်သူမဆို၊ ...တဲ့သူ (ပုလ္လိင်)",
       "translateEn": "Who, Whoever (masculine relative)",
       "example": {
         "paliMm": "ယော ဓမ္မံ ပဿတိ၊ သော မံ ပဿတိ။",
         "paliRoman": "Yo dhammaṃ passati, so maṃ passati.",
-        "translateMm": "အကြင်သူသည် တရားကို မြင်၏၊ ထိုသူသည် ငါဘုရားကို မြင်၏။",
+        "translateMm": "တရားကို မြင်တဲ့သူက ငါဘုရားကို မြင်တယ်။",
         "translateEn": "Whoever sees the Dhamma sees me."
       }
     },
     {
       "paliMm": "ယာ",
       "paliRoman": "Yā",
-      "translateMm": "အကြင်သူမ (ဣတ္ထိလိင်)",
+      "translateMm": "ဘယ်သူမဆို၊ ...တဲ့သူမ (ဣတ္ထိလိင်)",
       "translateEn": "Who, Whoever (feminine relative)",
       "example": {
         "paliMm": "ယာ သီလံ ရက္ခတိ၊ သာ သုခံ လဘတိ။",
         "paliRoman": "Yā sīlaṃ rakkhati, sā sukhaṃ labhati.",
-        "translateMm": "အကြင်အမျိုးသမီးသည် သီလကို စောင့်ထိန်း၏၊ ထိုသူမသည် ချမ်းသာကို ရ၏။",
+        "translateMm": "သီလကို စောင့်ထိန်းတဲ့ အမျိုးသမီးက ချမ်းသာကို ရတယ်။",
         "translateEn": "She who keeps the precepts attains happiness."
       }
     },
     {
       "paliMm": "ယံ",
       "paliRoman": "Yaṃ",
-      "translateMm": "အကြင်အရာ (နပုလ္လိင်)",
+      "translateMm": "ဘယ်အရာမဆို၊ ...တဲ့အရာ (နပုလ္လိင်)",
       "translateEn": "Which, Whatever (neuter relative)",
       "example": {
         "paliMm": "ယံ ကမ္မံ ကုသလံ၊ တံ ကာတဗ္ဗံ။",
         "paliRoman": "Yaṃ kammaṃ kusalaṃ, taṃ kātabbaṃ.",
-        "translateMm": "အကြင်အမှုသည် ကုသိုလ်ဖြစ်၏၊ ထိုအမှုကို ပြုလုပ်သင့်၏။",
-        "translateEn": "Whatever deed is wholesome, that should be done."
+        "translateMm": "ကုသိုလ်ဖြစ်တဲ့ အလုပ်ကို လုပ်သင့်တယ်။",
+        "translateEn": "Whatever deed is wholesome, you should do it."
       }
     }
   ]

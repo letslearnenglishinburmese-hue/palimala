@@ -8,7 +8,7 @@
       "translateMm": "ဆရာ",
       "translateEn": "Teacher",
       "example": {
-        "paliMm": "အာစရိယော သီဿေ သာသတိ။",
+        "paliMm": "အာစရိယော သိဿေ သာသတိ။",
         "paliRoman": "Ācariyo sisse sāsati.",
         "translateMm": "ဆရာက ကျောင်းသားတွေကို သင်ပြ ဆုံးမနေတယ်။",
         "translateEn": "The teacher instructs the students."
@@ -28,12 +28,12 @@
     },
     {
       "paliMm": "ဝါဏိဇ (ပု)",
-      "paliRoman": "Bāṇija (M)",
+      "paliRoman": "Vāṇija (M)",
       "translateMm": "ကုန်သည်",
       "translateEn": "Merchant, Trader",
       "example": {
         "paliMm": "ဝါဏိဇော အာပဏေ ဝတ္ထုံ ဝိက္ကိဏာတိ။",
-        "paliRoman": "Bāṇijo āpaṇe vatthuṃ vikkiṇāti.",
+        "paliRoman": "Vāṇijo āpaṇe vatthuṃ vikkiṇāti.",
         "translateMm": "ကုန်သည်က ဈေးထဲမှာ ပစ္စည်းတွေကို ရောင်းချနေတယ်။",
         "translateEn": "The merchant sells goods in the market."
       }
@@ -153,19 +153,19 @@
       "translateEn": "Potter",
       "example": {
         "paliMm": "ကုမ္ဘကာရော မတ္တိကာယ ကုမ္ဘံ ကရောတိ။",
-        "paliRoman": "Kumbhakāro mattikāya kumbaṃ karoti.",
+        "paliRoman": "Kumbhakāro mattikāya kumbhaṃ karoti.",
         "translateMm": "အိုးထိန်းသည်က ရွံ့စေး/မြေကြီးနဲ့ အိုးကို ပြုလုပ်နေတယ်။",
         "translateEn": "The potter makes a pot out of clay."
       }
     },
     {
       "paliMm": "ဝဍ္ဎကီ (ပု)",
-      "paliRoman": "Vaḍḍhaki (M)",
+      "paliRoman": "Vaḍḍhakī (M)",
       "translateMm": "လက်သမား",
       "translateEn": "Carpenter",
       "example": {
         "paliMm": "ဝဍ္ဎကီ ကဋ္ဌေန ပီဌံ ကရောတိ။",
-        "paliRoman": "Vaḍḍhaki kaṭṭhena pīṭhaṃ karoti.",
+        "paliRoman": "Vaḍḍhakī kaṭṭhena pīṭhaṃ karoti.",
         "translateMm": "လက်သမားက သစ်သားနဲ့ ခုံ/ကုလားထိုင် ပြုလုပ်နေတယ်။",
         "translateEn": "The carpenter makes a chair out of wood."
       }
@@ -188,7 +188,7 @@
       "translateMm": "သူတောင်းစား",
       "translateEn": "Beggar",
       "example": {
-        "paliMm": "ယာစကော မဂ္ဂေ အာဟာရံ ယာစာတိ။",
+        "paliMm": "ယာစကော မဂ္ဂေ အာဟာရံ ယာစတိ။",
         "paliRoman": "Yācako magge āhāraṃ yācati.",
         "translateMm": "သူတောင်းစားက လမ်းပေါ်မှာ အစားအသောက် တောင်းခံနေတယ်။",
         "translateEn": "The beggar begs for food on the road."
@@ -227,7 +227,7 @@
         "paliMm": "ဒူတော ရာဇိနော သာသနံ အာနယတိ။",
         "paliRoman": "Dūto rājino sāsanaṃ ānayati.",
         "translateMm": "သံတမန်က မင်းကြီးရဲ့ သဝဏ်လွှာ/သတင်းကို ယူဆောင်လာတယ်။",
-        "translateEn": "The messenger brings the king’s message."
+        "translateEn": "The messenger brings the king's message."
       }
     },
     {

@@ -2,7 +2,7 @@
   "contentType": "story",
   "schemaVersion": 1,
   "titleMm": "ဓမ္မိကော ကဿကော (တရားရှိသော လယ်သမား)",
-  "titleEn": "The Truthful Farmer",
+  "titleEn": "The Virtuous Farmer",
   "storyList": [
     {
       "paliMm": "ဧကသ္မိံ ဂါမေ ဧကော ကဿကော ဝသတိ။",
@@ -11,8 +11,8 @@
       "translateEn": "A farmer lived in a certain village."
     },
     {
-      "paliMm": "သော နိစ္စံ သစ္စံ ဝဒတိ၊ ဓမ္မေန စ ခေတ္တံ ကမ္မံ ကရောတိ။",
-      "paliRoman": "So niccaṃ saccaṃ vadati, dhammena ca khettaṃ kammaṃ karoti.",
+      "paliMm": "သော နိစ္စံ သစ္စံ ဝဒတိ၊ ဓမ္မေန စ ခေတ္တကမ္မံ ကရောတိ။",
+      "paliRoman": "So niccaṃ saccaṃ vadati, dhammena ca khettakammaṃ karoti.",
       "translateMm": "သူက အမြဲတမ်း သစ္စာစကားကို ဆိုတယ်၊ တရားသဖြင့်လည်း လယ်ယာလုပ်ငန်းကို လုပ်ကိုင်တယ်။",
       "translateEn": "He always speaks the truth and does his farm work righteously."
     },
@@ -23,16 +23,16 @@
       "translateEn": "One day, that farmer brought a lot of grain and kept it in the house."
     },
     {
-      "paliMm": "တဒါ ဧကော လောဘီ စောရော တဿ ဂေဟံ ပဝိသိတွာ ဓနံ ထေနိတုံ ဥပသင်္ကမတိ။",
-      "paliRoman": "Tadā eko lobhī coro tassa gehaṃ pavisitvā dhanaṃ thenituṃ upasaṅkamati.",
+      "paliMm": "တဒါ ဧကော လောဘီ စောရော တဿ ဂေဟံ ပဝိသိတွာ ဓနံ ထေနေတုံ ဥပသင်္ကမတိ။",
+      "paliRoman": "Tadā eko lobhī coro tassa gehaṃ pavisitvā dhanaṃ thenetuṃ upasaṅkamati.",
       "translateMm": "အဲဒီအချိန်မှာ လောဘကြီးတဲ့ ခိုးသူတစ်ယောက်က သူ့အိမ်ထဲကို ဝင်ရောက်ပြီး ဓနဥစ္စာကို ခိုးယူဖို့ ချဉ်းကပ်လာတယ်။",
       "translateEn": "At that time, a greedy thief entered his house and approached to steal the wealth."
     },
     {
-      "paliMm": "ကဿကော ပန တံ စောရံ ပဿတိ၊ တွံ ဘဏ္ဍံ မာ ထေနေဟိတိ မုဒုနာ ဝစနေန ဝဒတိ။",
-      "paliRoman": "Kassako pana taṃ coraṃ passati, tvaṃ bhaṇḍaṃ mā thenehīti mudunā vacanena vadati.",
-      "translateMm": "ဒါပေမဲ့ လယ်သမားက အဲဒီခိုးသူကို မြင်ပြီး “ပစ္စည်းတွေကို မခိုးပါနဲ့” လို့ ချိုသာတဲ့စကားနဲ့ ပြောတယ်။",
-      "translateEn": "But the farmer saw the thief and spoke gently: “Do not steal the goods.”"
+      "paliMm": "ကဿကော ပန တံ စောရံ ပဿတိ၊ တွံ ဘဏ္ဍံ မာ ထေနေသီတိ မုဒုနာ ဝစနေန ဝဒတိ။",
+      "paliRoman": "Kassako pana taṃ coraṃ passati, tvaṃ bhaṇḍaṃ mā thenesīti mudunā vacanena vadati.",
+      "translateMm": "ဒါပေမဲ့ လယ်သမားက အဲဒီခိုးသူကို မြင်ပြီး “ပစ္စည်းတွေကို မခိုးနဲ့” လို့ ချိုသာတဲ့စကားနဲ့ ပြောတယ်။",
+      "translateEn": "But the farmer saw the thief and spoke gently: “Don't steal the goods.”"
     },
     {
       "paliMm": "စောရော တဿ မေတ္တံ ဝစနံ သုတွာ လဇ္ဇိတော ဟောတိ၊ စောရကမ္မံ စ ဇဟတိ။",
@@ -50,7 +50,7 @@
       "paliMm": "သစ္စေန ခလု လောကေ သုခံ ဝိန္ဒတိ၊ မေတ္တာ စ သဗ္ဗေ သတ္တေ ရက္ခတိ။",
       "paliRoman": "Saccena khalu loke sukhaṃ vindati, mettā ca sabbe satte rakkhati.",
       "translateMm": "လောကမှာ သစ္စာတရားနဲ့သာ ချမ်းသာသုခကို ခံစားရတယ်၊ မေတ္တာတရားကလည်း သတ္တဝါအားလုံးကို စောင့်ရှောက်တယ်။",
-      "translateEn": "Indeed, one experiences happiness in the world through truth, and loving-kindness protects all beings."
+      "translateEn": "Indeed, you experience happiness in the world through truth, and loving-kindness protects all beings."
     }
   ]
 }

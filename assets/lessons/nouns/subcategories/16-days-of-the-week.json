@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "သာ စန္ဒဝါရေ ကမ္မံ အာရဘတိ။",
         "paliRoman": "Sā candavāre kammaṃ ārabhati.",
-        "translateMm": "သူငယ်မလေးက တနင်္လာနေ့မှာ အလုပ် စလုပ်တယ်။",
+        "translateMm": "သူမက တနင်္လာနေ့မှာ အလုပ် စလုပ်တယ်။",
         "translateEn": "She starts working on Monday."
       }
     },
@@ -32,8 +32,8 @@
       "translateMm": "အင်္ဂါနေ့",
       "translateEn": "Tuesday",
       "example": {
-        "paliMm": "သော အင်္ဂါရဝါရေ ပုတ္ထကံ ကိဏာတိ။",
-        "paliRoman": "So aṅgāravāre putthakaṃ kiṇāti.",
+        "paliMm": "သော အင်္ဂါရဝါရေ ပေါတ္ထကံ ကိဏာတိ။",
+        "paliRoman": "So aṅgāravāre potthakaṃ kiṇāti.",
         "translateMm": "သူ အင်္ဂါနေ့မှာ စာအုပ် ဝယ်ယူတယ်။",
         "translateEn": "He buys a book on Tuesday."
       }
@@ -44,15 +44,15 @@
       "translateMm": "ဗုဒ္ဓဟူးနေ့",
       "translateEn": "Wednesday",
       "example": {
-        "paliMm": "သီဿာ ဗုဓဝါရေ ပါဠိံ သိက္ခန္တိ။",
+        "paliMm": "သိဿာ ဗုဓဝါရေ ပါဠိံ သိက္ခန္တိ။",
         "paliRoman": "Sissā budhavāre pāḷiṃ sikkhanti.",
         "translateMm": "ကျောင်းသားတွေ ဗုဒ္ဓဟူးနေ့မှာ ပါဠိစာ သင်ယူကြတယ်။",
         "translateEn": "Students study Pāḷi on Wednesday."
       }
     },
     {
-      "paliMm": "ဂုရုဝါရ / ဗြဟပ္ပတိဝါရ (ပု)",
-      "paliRoman": "Guruvāra / Brahassapativāra (M)",
+      "paliMm": "ဂုရုဝါရ / ဗဟသ္ပတိဝါရ (ပု)",
+      "paliRoman": "Guruvāra / Bahaspativāra (M)",
       "translateMm": "ကြာသပတေးနေ့",
       "translateEn": "Thursday",
       "example": {

@@ -122,10 +122,10 @@ void main() {
         'Potthakaṃ',
         'Lekhanī',
         'Phalakaṃ',
-        'Satthālayo / Vijjālayo',
+        'Vijjālayo',
       ]),
     );
-    expect(classroom.first.example?.paliRoman, 'Sisso satthālayaṃ gacchati.');
+    expect(classroom.first.example?.paliRoman, 'Sisso vijjālayaṃ gacchati.');
   });
 
   test('Travel dialogue has eight alternating quadruple-line turns', () {
@@ -235,7 +235,7 @@ void main() {
         'Jambīra',
         'Siṅgivera',
         'Alābu',
-        'Kakkarī',
+        'Kakkārī',
         'Kālinda',
         'Udumbara',
         'Āmalaka',
@@ -321,7 +321,7 @@ void main() {
         'Mañca',
         'Patta',
         'Kaṭāha',
-        'Kumba',
+        'Kumbha',
         'Saraka / Casaka',
         'Sucī',
         'Sattha / Satthaka',
@@ -330,7 +330,7 @@ void main() {
       'ရာသီဥတုနှင့် သဘာဝအရာများ': [
         'Sūriya / Ādicca',
         'Canda / Candima',
-        'Megha / Vallāhaka',
+        'Megha / Valāhaka',
         'Vassa / Vuṭṭhi',
         'Vāta / Anila',
         'Ākāsa / Gagana',
@@ -356,7 +356,7 @@ void main() {
         'Divasa / Aha',
         'Ratti',
         'Pubbaṇha',
-        'Majjhanha',
+        'Majjhaṇha',
         'Sāyaṇha',
         'Māsa',
         'Saṃvacchara / Vassa',
@@ -368,20 +368,20 @@ void main() {
         'Candavāra',
         'Aṅgāravāra',
         'Budhavāra',
-        'Guruvāra / Brahassapativāra',
+        'Guruvāra / Bahaspativāra',
         'Sukkavāra',
         'Sanivāra',
       ],
       'ရာသီများ': [
-        'Gimhautu / Gimha',
-        'Vassānautu / Vassāna',
-        'Hemantautu / Hemanta',
-        'Saradautu / Sarada',
+        'Gimhutu / Gimha',
+        'Vassānutu / Vassāna',
+        'Hemantutu / Hemanta',
+        'Saradutu / Sarada',
       ],
       'အသက်မွေးဝမ်းကျောင်းနှင့် လူပုဂ္ဂိုလ်များ': [
         'Ācariya',
         'Sissa',
-        'Bāṇija',
+        'Vāṇija',
         'Kassaka',
         'Vejja',
         'Bhūpāla / Rājā',
@@ -392,7 +392,7 @@ void main() {
         'Cora',
         'Nāvika',
         'Kumbhakāra',
-        'Vaḍḍhaki',
+        'Vaḍḍhakī',
         'Yodha',
         'Yācaka',
         'Mālākāra',
@@ -473,7 +473,7 @@ void main() {
         'Anuddayati',
         'Pasādeti',
         'Visīdati',
-        'Assāseti',
+        'Assasati',
       ]),
     );
     expect(emotionalVerbs.every((item) => item.example != null), isTrue);
@@ -516,8 +516,8 @@ void main() {
           'Abhirūhati',
           'Tarati',
           'Nivattati',
-          'Vāsitaṃ karoti / Vasati',
-          'Pariyessati',
+          'Vāsaṃ kappeti / Vasati',
+          'Pariyesati',
           'Parivajjeti',
           'Anugacchati',
           'Vissamati',
@@ -840,7 +840,7 @@ void main() {
           .firstWhere((item) => item.paliRoman == 'Sayaṃ')
           .example
           ?.paliRoman,
-      'Lekhako sayaṃ cāmūṃ likhati.',
+      'Lekhako sayaṃ potthakaṃ likhati.',
     );
     expect(
       placeParticles
@@ -973,7 +973,7 @@ void main() {
 
       expect(find.text('ပိတာ ဂေဟံ အာဂစ္ဆတိ။'), findsOneWidget);
       expect(find.text('Pitā gehaṃ āgacchati.'), findsNothing);
-      expect(find.text('အဖေသည် အိမ်သို့ လာ၏။'), findsOneWidget);
+      expect(find.text('အဖေက အိမ်ကို လာတယ်။'), findsOneWidget);
       expect(find.byTooltip('သိမ်းရန်'), findsWidgets);
       expect(find.byTooltip('အသံနားထောင်ရန်'), findsWidgets);
       expect(find.byTooltip('စာကြောင်းအသံနားထောင်ရန်'), findsWidgets);
@@ -994,7 +994,7 @@ void main() {
       expect(find.byIcon(Icons.language_rounded), findsOneWidget);
       expect(find.text('ပိတာ ဂေဟံ အာဂစ္ဆတိ။'), findsNothing);
       expect(find.text('Pitā gehaṃ āgacchati.'), findsOneWidget);
-      expect(find.text('အဖေသည် အိမ်သို့ လာ၏။'), findsNothing);
+      expect(find.text('အဖေက အိမ်ကို လာတယ်။'), findsNothing);
       expect(find.text('The father comes home.'), findsOneWidget);
     },
   );
@@ -1014,7 +1014,7 @@ void main() {
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ralitives and Family Members'), findsOneWidget);
+    expect(find.text('Relatives and Family Members'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
 
     await _tapNavigationIcon(tester, Icons.search_rounded);

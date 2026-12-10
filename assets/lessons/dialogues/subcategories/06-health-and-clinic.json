@@ -5,9 +5,9 @@
     {
       "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
       "speakerEn": "Vejjo (Doctor)",
-      "paliMm": "အာဂစ္ဆဟိ၊ ဣဓ နိသီဒဟိ။ တုယှံ ကော ရောဂေါ ဥပ္ပန္နော?",
-      "paliRoman": "Āgacchahi, idha nisīdahi. Tuyhaṃ ko rogo uppanno?",
-      "translateMm": "လာပါ၊ ဒီမှာထိုင်ပါ။ ခင်ဗျား ဘာဝေဒနာ ဖြစ်နေပါသလဲ။",
+      "paliMm": "အာဂစ္ဆာဟိ၊ ဣဓ နိသီဒါဟိ။ တုယှံ ကော ရောဂေါ ဥပ္ပန္နော?",
+      "paliRoman": "Āgacchāhi, idha nisīdāhi. Tuyhaṃ ko rogo uppanno?",
+      "translateMm": "လာပါ၊ ဒီမှာထိုင်ပါ။ ခင်ဗျား ဘာဝေဒနာ ဖြစ်နေလဲ။",
       "translateEn": "Come in, please sit here. What illness are you experiencing?"
     },
     {
@@ -15,15 +15,15 @@
       "speakerEn": "Gilāno (Patient)",
       "paliMm": "အာစရိယ၊ ဟိယျော ပဋ္ဌာယ မယှံ သီသရောဂေါ စ ဍာဟော စ ဥပ္ပဇ္ဇတိ။",
       "paliRoman": "Ācariya, hiyyo paṭṭhāya mayhaṃ sīsarogo ca ḍāho ca uppajjati.",
-      "translateMm": "ဆရာ၊ မနေ့ကစပြီး ကျွန်တော် ခေါင်းကိုက်ပြီး ကိုယ်ပူဖျားနေပါတယ်။",
-      "translateEn": "Doctor, since yesterday I have been having a headache and a fever."
+      "translateMm": "ဆရာ၊ မနေ့ကစပြီး ကျွန်တော် ခေါင်းကိုက်ပြီး ကိုယ်ပူဖျားနေတယ်။",
+      "translateEn": "Doctor, since yesterday I've been having a headache and a fever."
     },
     {
       "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
       "speakerEn": "Vejjo (Doctor)",
       "paliMm": "ကာသောပိ အတ္ထိ နု ခေါ?",
       "paliRoman": "Kāsopi atthi nu kho?",
-      "translateMm": "ချောင်းဆိုးတာရော ရှိပါသေးလား။",
+      "translateMm": "ချောင်းဆိုးတာရော ရှိသေးလား။",
       "translateEn": "Do you also have a cough?"
     },
     {
@@ -31,7 +31,7 @@
       "speakerEn": "Gilāno (Patient)",
       "paliMm": "အာမ၊ ရတ္တိယံ အပ္ပကော ကာသော ဟောတိ၊ သရီရံ စ ဒုဗ္ဗလံ ဟောတိ။",
       "paliRoman": "Āma, rattiyaṃ appako kāso hoti, sarīraṃ ca dubbalaṃ hoti.",
-      "translateMm": "ဟုတ်ကဲ့၊ ညဘက်မှာ ချောင်းနည်းနည်းဆိုးပြီး ကိုယ်လက်လည်း နုံးချည့်နေပါတယ်။",
+      "translateMm": "ဟုတ်ကဲ့၊ ညဘက်မှာ ချောင်းနည်းနည်းဆိုးပြီး ကိုယ်လက်လည်း နုံးချည့်နေတယ်။",
       "translateEn": "Yes, I have a slight cough at night, and my body feels weak."
     },
     {
@@ -39,8 +39,8 @@
       "speakerEn": "Vejjo (Doctor)",
       "paliMm": "မာ စိန္တယိ။ အယံ သာမညဍာဟော ဧဝ။ အဟံ တုယှံ ဘေသဇ္ဇံ ဒဿာမိ။",
       "paliRoman": "Mā cintayi. Ayaṃ sāmaññaḍāho eva. Ahaṃ tuyhaṃ bhesajjaṃ dassāmi.",
-      "translateMm": "မစိုးရိမ်ပါနဲ့။ ဒါက သာမန်အဖျားပဲ ဖြစ်ပါတယ်။ ကျွန်တော် ဆေးပေးလိုက်ပါ့မယ်။",
-      "translateEn": "Do not worry. This is just an ordinary fever. I will give you medicine."
+      "translateMm": "မစိုးရိမ်ပါနဲ့။ ဒါက သာမန်အဖျားပဲ။ ကျွန်တော် ဆေးပေးလိုက်မယ်။",
+      "translateEn": "Don't worry. This is just an ordinary fever. I'll give you medicine."
     },
     {
       "speakerMm": "ဂိလာနော (လူနာ)",
@@ -53,8 +53,8 @@
     {
       "speakerMm": "ဝေဇ္ဇော (ဆရာဝန်)",
       "speakerEn": "Vejjo (Doctor)",
-      "paliMm": "ဘတ္တံ ဘုဉ္ဇိတွာ ပါတော စ သာယနှေ စ ပိဝဟိ။ ဥဏှံ ဥဒကံ စ ပိဝိတွာ ဝိဿမဟိ။",
-      "paliRoman": "Bhattaṃ bhuñjitvā pāto ca sāyanhe ca pivahi. Uṇhaṃ udakaṃ ca pivitvā vissamahi.",
+      "paliMm": "ဘတ္တံ ဘုဉ္ဇိတွာ ပါတော စ သာယနှေ စ ပိဝါဟိ။ ဥဏှံ ဥဒကံ စ ပိဝိတွာ ဝိဿမာဟိ။",
+      "paliRoman": "Bhattaṃ bhuñjitvā pāto ca sāyanhe ca pivāhi. Uṇhaṃ udakaṃ ca pivitvā vissamāhi.",
       "translateMm": "ထမင်းစားပြီး မနက်တစ်ကြိမ်၊ ညနေတစ်ကြိမ် သောက်ပါ။ ရေနွေးလေးသောက်ပြီး ကောင်းကောင်းအနားယူပါ။",
       "translateEn": "Take it in the morning and evening after meals. Drink warm water and get plenty of rest."
     },
@@ -63,7 +63,7 @@
       "speakerEn": "Gilāno (Patient)",
       "paliMm": "သာဓု အာစရိယ၊ ဗဟုကာရော အသိ။",
       "paliRoman": "Sādhu ācariya, bahukāro asi.",
-      "translateMm": "ဟုတ်ကဲ့ပါ ဆရာ၊ ကျေးဇူးအများကြီးတင်ပါတယ်။",
+      "translateMm": "ဟုတ်ကဲ့ ဆရာ၊ ကျေးဇူးအများကြီးတင်တယ်။",
       "translateEn": "Thank you very much, Doctor."
     }
   ]

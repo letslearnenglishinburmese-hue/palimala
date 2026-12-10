@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "သာ မုခံ ဓောဝိတွာ တုဿတိ။",
         "paliRoman": "Sā mukhaṃ dhovitvā tussati.",
-        "translateMm": "သူငယ်မလေးက မျက်နှာသစ်ပြီး လန်းဆန်းသွားတယ်။",
+        "translateMm": "သူမက မျက်နှာသစ်ပြီး လန်းဆန်းသွားတယ်။",
         "translateEn": "She washes her face and feels refreshed."
       }
     },
@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "သာ နာသိကာယ ဂန္ဓံ ဃာယတိ။",
         "paliRoman": "Sā nāsikāya gandhaṃ ghāyati.",
-        "translateMm": "သူငယ်မလေးက နှာခေါင်းနဲ့ အနံ့ခံကြည့်တယ်။",
+        "translateMm": "သူမက နှာခေါင်းနဲ့ အနံ့ခံကြည့်တယ်။",
         "translateEn": "She smells the fragrance with her nose."
       }
     },
@@ -80,8 +80,8 @@
       "translateMm": "လက်",
       "translateEn": "Hand",
       "example": {
-        "paliMm": "သော ဟတ္ထေန ပုတ္ထကံ ဂဏှာတိ။",
-        "paliRoman": "So hatthena putthakaṃ gaṇhāti.",
+        "paliMm": "သော ဟတ္ထေန ပေါတ္ထကံ ဂဏှာတိ။",
+        "paliRoman": "So hatthena potthakaṃ gaṇhāti.",
         "translateMm": "သူ လက်နဲ့ စာအုပ်ကို ကိုင်ယူလိုက်တယ်။",
         "translateEn": "He takes the book with his hand."
       }

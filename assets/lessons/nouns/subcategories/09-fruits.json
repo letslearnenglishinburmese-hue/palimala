@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "သာ ကဒလိံ အာပဏတော ကိဏာတိ။",
         "paliRoman": "Sā kadaliṃ āpaṇato kiṇāti.",
-        "translateMm": "သူငယ်မလေးက ဈေးကနေ ငှက်ပျောသီး ဝယ်လာတယ်။",
+        "translateMm": "သူမက ဈေးကနေ ငှက်ပျောသီး ဝယ်လာတယ်။",
         "translateEn": "She buys a banana from the market."
       }
     },
@@ -70,7 +70,7 @@
       "example": {
         "paliMm": "သာ အမ္ဗိလံ ဗဒရံ ခါဒတိ။",
         "paliRoman": "Sā ambilaṃ badaraṃ khādati.",
-        "translateMm": "သူငယ်မလေးက အချဉ်ဇီးသီး စားနေတယ်။",
+        "translateMm": "သူမက အချဉ်ဇီးသီး စားနေတယ်။",
         "translateEn": "She eats a sour jujube."
       }
     },
@@ -94,7 +94,7 @@
       "example": {
         "paliMm": "သာ ရတ္တံ ဒါဠိမဖလံ အာနယတိ။",
         "paliRoman": "Sā rattaṃ dāḷimaphalaṃ ānayati.",
-        "translateMm": "သူငယ်မလေးက အနီရောင် သလဲသီးကို ယူလာတယ်။",
+        "translateMm": "သူမက အနီရောင် သလဲသီးကို ယူလာတယ်။",
         "translateEn": "She brings a red pomegranate."
       }
     },
@@ -116,8 +116,8 @@
       "translateMm": "စပျစ်သီး",
       "translateEn": "Grape",
       "example": {
-        "paliMm": "သော မုဒ္ဒိကာဖလံ ခါဒိတုံ ရုစိယတိ။",
-        "paliRoman": "So muddikāphalaṃ khādituṃ ruciyati.",
+        "paliMm": "တဿ မုဒ္ဒိကာဖလံ ခါဒိတုံ ရုစ္စတိ။",
+        "paliRoman": "Tassa muddikāphalaṃ khādituṃ ruccati.",
         "translateMm": "သူ စပျစ်သီး စားရတာကို ကြိုက်တယ်။",
         "translateEn": "He likes to eat grapes."
       }
@@ -130,7 +130,7 @@
       "example": {
         "paliMm": "သာ ဇမ္ဗီရရသံ ပိဝတိ။",
         "paliRoman": "Sā jambīrarasaṃ pivati.",
-        "translateMm": "သူငယ်မလေးက သံပရာရည် သောက်နေတယ်။",
+        "translateMm": "သူမက သံပရာရည် သောက်နေတယ်။",
         "translateEn": "She drinks lime juice."
       }
     },
@@ -142,7 +142,7 @@
       "example": {
         "paliMm": "သာ သိင်္ဂိဝေရံ သူပေ ဌပေတိ။",
         "paliRoman": "Sā siṅgiveraṃ sūpe ṭhapeti.",
-        "translateMm": "သူငယ်မလေးက ဂျင်းကို ဟင်းထဲ ထည့်လိုက်တယ်။",
+        "translateMm": "သူမက ချင်းကို ဟင်းထဲ ထည့်လိုက်တယ်။",
         "translateEn": "She puts ginger into the curry."
       }
     },
@@ -159,13 +159,13 @@
       }
     },
     {
-      "paliMm": "ကက္ကရီ (ထီ)",
-      "paliRoman": "Kakkarī (F)",
+      "paliMm": "ကက္ကာရီ (ထီ)",
+      "paliRoman": "Kakkārī (F)",
       "translateMm": "သခွားသီး",
       "translateEn": "Cucumber",
       "example": {
-        "paliMm": "သော သီတလံ ကက္ကရိံ ခါဒတိ။",
-        "paliRoman": "So sītalaṃ kakkariṃ khādati.",
+        "paliMm": "သော သီတလံ ကက္ကာရိံ ခါဒတိ။",
+        "paliRoman": "So sītalaṃ kakkāriṃ khādati.",
         "translateMm": "သူ အေးမြတဲ့ သခွားသီးကို စားနေတယ်။",
         "translateEn": "He eats a cool cucumber."
       }
@@ -202,7 +202,7 @@
       "example": {
         "paliMm": "သာ အာမလကံ ဩသဓတ္ထာယ ဂဏှာတိ။",
         "paliRoman": "Sā āmalakaṃ osadhatthāya gaṇhāti.",
-        "translateMm": "သူငယ်မလေးက ဆေးဝါးအတွက် သျှစ်သျှားသီးကို ယူလိုက်တယ်။",
+        "translateMm": "သူမက ဆေးဝါးအတွက် သျှစ်သျှားသီးကို ယူလိုက်တယ်။",
         "translateEn": "She takes gooseberry for medicine."
       }
     },
@@ -221,25 +221,25 @@
     {
       "paliMm": "ဝိဘီဋကဖလ (န)",
       "paliRoman": "Vibhīṭakaphala (N)",
-      "translateMm": "သစ်ကြားသီး",
-      "translateEn": "Walnut",
+      "translateMm": "သစ်ဆိမ့်သီး",
+      "translateEn": "Beleric myrobalan",
       "example": {
         "paliMm": "သော ဝိဘီဋကဖလံ ဘိန္ဒိတွာ ခါဒတိ။",
         "paliRoman": "So vibhīṭakaphalaṃ bhinditvā khādati.",
-        "translateMm": "သူ သစ်ကြားသီးကို ခွဲပြီး စားတယ်။",
-        "translateEn": "He breaks open and eats the walnut."
+        "translateMm": "သူ သစ်ဆိမ့်သီးကို ခွဲပြီး စားတယ်။",
+        "translateEn": "He breaks open and eats the beleric myrobalan."
       }
     },
     {
       "paliMm": "သီတာဖလ (န)",
       "paliRoman": "Sītāphala (N)",
-      "translateMm": "ပန်းသီး",
-      "translateEn": "Apple",
+      "translateMm": "ဩဇာသီး",
+      "translateEn": "Custard apple",
       "example": {
-        "paliMm": "သာ ရတ္တံ သီတာဖလံ ကိဏာတိ။",
-        "paliRoman": "Sā rattaṃ sītāphalaṃ kiṇāti.",
-        "translateMm": "သူငယ်မလေးက အနီရောင် ပန်းသီးကို ဝယ်ယူနေတယ်။",
-        "translateEn": "She buys a red apple."
+        "paliMm": "သာ မဓုရံ သီတာဖလံ ကိဏာတိ။",
+        "paliRoman": "Sā madhuraṃ sītāphalaṃ kiṇāti.",
+        "translateMm": "သူမက ချိုတဲ့ ဩဇာသီးကို ဝယ်နေတယ်။",
+        "translateEn": "She buys a sweet custard apple."
       }
     }
   ]

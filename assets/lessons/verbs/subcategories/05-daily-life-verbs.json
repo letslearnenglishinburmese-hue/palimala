@@ -8,8 +8,8 @@
       "translateMm": "စားသည်",
       "translateEn": "Eats",
       "example": {
-        "paliMm": "သော သာဒုံ ဘောဇနံ ဘုဉ္ဇတိ။",
-        "paliRoman": "So sāduṃ bhojanaṃ bhuñjati.",
+        "paliMm": "သော သာဒု ဘောဇနံ ဘုဉ္ဇတိ။",
+        "paliRoman": "So sādu bhojanaṃ bhuñjati.",
         "translateMm": "သူ အရသာရှိတဲ့ အစားအစာကို စားနေတယ်။",
         "translateEn": "He eats delicious food."
       }
@@ -56,7 +56,7 @@
       "translateMm": "ထိုင်သည်",
       "translateEn": "Sits",
       "example": {
-        "paliMm": "သီဿော ပီဌေ နိသီဒတိ။",
+        "paliMm": "သိဿော ပီဌေ နိသီဒတိ။",
         "paliRoman": "Sisso pīṭhe nisīdati.",
         "translateMm": "ကျောင်းသားက ထိုင်ခုံပေါ်မှာ ထိုင်နေတယ်။",
         "translateEn": "The student sits on the chair."
@@ -88,12 +88,12 @@
     },
     {
       "paliMm": "ဓောဝတိ",
-      "paliRoman": "Dhōvati",
+      "paliRoman": "Dhovati",
       "translateMm": "ဆေးကြောသည်",
       "translateEn": "Washes",
       "example": {
         "paliMm": "သာ ဝတ္ထံ ဓောဝတိ။",
-        "paliRoman": "Sā vatthaṃ dhōvati.",
+        "paliRoman": "Sā vatthaṃ dhovati.",
         "translateMm": "သူငယ်မလေးက အဝတ်အထည်ကို ဆေးကြော လျှော်ဖွတ်နေတယ်။",
         "translateEn": "She washes the clothes."
       }
@@ -104,7 +104,7 @@
       "translateMm": "ချက်ပြုတ်သည်",
       "translateEn": "Cooks",
       "example": {
-        "paliMm": "သာ မဟိဠာ သြဒနံ ပစတိ။",
+        "paliMm": "သာ မဟိဠာ ဩဒနံ ပစတိ။",
         "paliRoman": "Sā mahiḷā odanaṃ pacati.",
         "translateMm": "အမျိုးသမီးက ထမင်း ချက်ပြုတ်နေတယ်။",
         "translateEn": "The woman cooks rice."
@@ -116,8 +116,8 @@
       "translateMm": "ကြည့်သည်၊ မြင်သည်",
       "translateEn": "Sees, Looks",
       "example": {
-        "paliMm": "သော ရုပ်ပတ္တံ ပဿတိ။",
-        "paliRoman": "So rūpattaṃ passati.",
+        "paliMm": "သော ရူပံ ပဿတိ။",
+        "paliRoman": "So rūpaṃ passati.",
         "translateMm": "သူ ရုပ်ရှင်/ရုပ်ပုံကို ကြည့်နေတယ်။",
         "translateEn": "He looks at the picture."
       }
@@ -164,7 +164,7 @@
       "translateMm": "ရေးသားသည်",
       "translateEn": "Writes",
       "example": {
-        "paliMm": "သီဿော ပဏ္ဏံ လိခတိ။",
+        "paliMm": "သိဿော ပဏ္ဏံ လိခတိ။",
         "paliRoman": "Sisso paṇṇaṃ likhati.",
         "translateMm": "ကျောင်းသားက စာရေးနေတယ်။",
         "translateEn": "The student writes a letter."
@@ -224,8 +224,8 @@
       "translateMm": "ယူသည်၊ ကိုင်တွယ်သည်",
       "translateEn": "Takes, Holds",
       "example": {
-        "paliMm": "သော ပုတ္ထကံ ဟတ္ထေန ဂဏှာတိ။",
-        "paliRoman": "So putthakaṃ hatthena gaṇhāti.",
+        "paliMm": "သော ပေါတ္ထကံ ဟတ္ထေန ဂဏှာတိ။",
+        "paliRoman": "So potthakaṃ hatthena gaṇhāti.",
         "translateMm": "သူ စာအုပ်ကို လက်နဲ့ ကိုင်ယူလိုက်တယ်။",
         "translateEn": "He takes the book with his hand."
       }

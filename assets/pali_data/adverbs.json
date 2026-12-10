@@ -15,7 +15,7 @@
           "example": {
             "paliMm": "မဂ္ဂိကော သီဃံ ဂစ္ဆတိ။",
             "paliRoman": "Maggiko sīghaṃ gacchati.",
-            "translateMm": "ခရီးသွားသည် လျင်မြန်စွာ သွား၏။",
+            "translateMm": "ခရီးသွားက မြန်မြန်သွားတယ်။",
             "translateEn": "The traveler goes quickly."
           }
         },
@@ -26,8 +26,8 @@
           "translateEn": "Slowly, softly",
           "example": {
             "paliMm": "ထေရော သဏိကံ အာဂစ္ဆတိ။",
-            "paliRoman": "Theraṃ saṇikaṃ āgacchati.",
-            "translateMm": "မထေရ်မြတ်သည် ဖြည်းညှင်းစွာ ကြွလာ၏။",
+            "paliRoman": "Thero saṇikaṃ āgacchati.",
+            "translateMm": "မထေရ်မြတ်က ဖြည်းဖြည်းချင်း ကြွလာတယ်။",
             "translateEn": "The elder monk comes slowly."
           }
         },
@@ -37,9 +37,9 @@
           "translateMm": "ရိုသေစွာ၊ ရိုရိုသေသေ",
           "translateEn": "Respectfully, carefully",
           "example": {
-            "paliMm": "သိဿော သက္ကစ္စံ ဓမ္မံ သုဏောတိ။",
+            "paliMm": "သိဿော သက္ကစ္စံ ဓမ္မံ သုဏာတိ။",
             "paliRoman": "Sisso sakkaccaṃ dhammaṃ suṇāti.",
-            "translateMm": "ကျောင်းသားသည် ရိုသေစွာ တရားနား၏။",
+            "translateMm": "ကျောင်းသားက ရိုရိုသေသေ တရားနာတယ်။",
             "translateEn": "The student listens to the Dhamma respectfully."
           }
         },
@@ -51,7 +51,7 @@
           "example": {
             "paliMm": "သော သာဓုကံ မနသိ ကရောတိ။",
             "paliRoman": "So sādhukaṃ manasi karoti.",
-            "translateMm": "သူသည် ကောင်းမွန်စွာ နှလုံးသွင်း၏။",
+            "translateMm": "သူ ကောင်းကောင်းမွန်မွန် နှလုံးသွင်းတယ်။",
             "translateEn": "He attends to it thoroughly."
           }
         },
@@ -63,7 +63,7 @@
           "example": {
             "paliMm": "ဝါဏိဇော မန္ဒံ စရတိ။",
             "paliRoman": "Vāṇijo mandaṃ carati.",
-            "translateMm": "ကုန်သည်သည် နှေးနှေးဖြည်းဖြည်း သွားလာ၏။",
+            "translateMm": "ကုန်သည်က နှေးနှေးဖြည်းဖြည်း လျှောက်သွားတယ်။",
             "translateEn": "The merchant walks slowly."
           }
         },
@@ -75,8 +75,8 @@
           "example": {
             "paliMm": "သော ဖရုသံ န ဘာသတိ။",
             "paliRoman": "So pharusaṃ na bhāsati.",
-            "translateMm": "သူသည် ကြမ်းတမ်းစွာ စကားမပြော။",
-            "translateEn": "He does not speak harshly."
+            "translateMm": "သူ ကြမ်းကြမ်းတမ်းတမ်း မပြောဘူး။",
+            "translateEn": "He doesn't speak harshly."
           }
         },
         {
@@ -87,7 +87,7 @@
           "example": {
             "paliMm": "ယာနံ သလ္လဟုကံ ဓာဝတိ။",
             "paliRoman": "Yānaṃ sallahukaṃ dhāvati.",
-            "translateMm": "ယာဉ်သည် ပေါ့ပါးစွာ ပြေးလွှား၏။",
+            "translateMm": "ယာဉ်က ပေါ့ပေါ့ပါးပါး ပြေးနေတယ်။",
             "translateEn": "The vehicle runs lightly."
           }
         },
@@ -99,7 +99,7 @@
           "example": {
             "paliMm": "သော ဒုဋ္ဌု ဘာသတိ။",
             "paliRoman": "So duṭṭhu bhāsati.",
-            "translateMm": "သူသည် မကောင်းမွန်စွာ/လွဲမှားစွာ ပြောဆို၏။",
+            "translateMm": "သူ မှားမှားယွင်းယွင်း ပြောတယ်။",
             "translateEn": "He speaks badly / wrongly."
           }
         },
@@ -111,7 +111,7 @@
           "example": {
             "paliMm": "စိတ္တံ ဒန္တံ သုခါဝဟံ ဟောတိ။",
             "paliRoman": "Cittaṃ dantaṃ sukhāvahaṃ hoti.",
-            "translateMm": "ဆုံးမပြီးသော စိတ်သည် ချမ်းသာကို ဆောင်ရွက်စွာ ဖြစ်၏။",
+            "translateMm": "ဆုံးမပြီးသား စိတ်က ချမ်းသာကို ဆောင်ကြဉ်းပေးတယ်။",
             "translateEn": "The tamed mind functions to bring happiness blissfully."
           }
         },
@@ -123,7 +123,7 @@
           "example": {
             "paliMm": "သုဇနော ဧတံ ကိစ္စံ သုကရံ ကရောတိ။",
             "paliRoman": "Sujano etaṃ kiccaṃ sukaraṃ karoti.",
-            "translateMm": "သူတော်ကောင်းသည် ဤကိစ္စကို လွယ်ကူစွာ ပြုလုပ်၏။",
+            "translateMm": "သူတော်ကောင်းက ဒီကိစ္စကို လွယ်လွယ်ကူကူ လုပ်တယ်။",
             "translateEn": "The virtuous person performs this task easily."
           }
         },
@@ -135,7 +135,7 @@
           "example": {
             "paliMm": "သော သစ္စံ ဘာသတိ။",
             "paliRoman": "So saccaṃ bhāsati.",
-            "translateMm": "သူသည် အမှန်အတိုင်း ပြောဆို၏။",
+            "translateMm": "သူ အမှန်အတိုင်း ပြောတယ်။",
             "translateEn": "He speaks truthfully."
           }
         },
@@ -147,7 +147,7 @@
           "example": {
             "paliMm": "ကညာ မဓုရံ ဂါယတိ။",
             "paliRoman": "Kaññā madhuraṃ gāyati.",
-            "translateMm": "အမျိုးသမီးငယ်သည် သာယာစွာ သီဆို၏။",
+            "translateMm": "ကောင်မလေးက သာသာယာယာ သီဆိုနေတယ်။",
             "translateEn": "The maiden sings sweetly."
           }
         },
@@ -159,7 +159,7 @@
           "example": {
             "paliMm": "ဆန္ဒော ဣတ္ထံ ဝဒတိ။",
             "paliRoman": "Chando itthaṃ vadati.",
-            "translateMm": "ဆန္ဒသည် ဤသို့သော အခြင်းအရာအားဖြင့် ပြောဆို၏။",
+            "translateMm": "ဆန္ဒက ဒီလိုမျိုး ပြောတယ်။",
             "translateEn": "Chanda speaks in this manner."
           }
         },
@@ -171,7 +171,7 @@
           "example": {
             "paliMm": "အာစရိယော ဧဝံ ဩဝဒတိ။",
             "paliRoman": "Ācariyo evaṃ ovadati.",
-            "translateMm": "ဆရာသည် ဤသို့ ဆုံးမ၏။",
+            "translateMm": "ဆရာက ဒီလို ဆုံးမတယ်။",
             "translateEn": "The teacher advises thus."
           }
         },
@@ -183,7 +183,7 @@
           "example": {
             "paliMm": "တွံ ကထံ ဇာနာသိ။",
             "paliRoman": "Tvaṃ kathaṃ jānāsi.",
-            "translateMm": "သင်သည် အဘယ်သို့သော အခြင်းအရာအားဖြင့် သိသနည်း။",
+            "translateMm": "မင်း ဘယ်လိုလုပ် သိတာလဲ။",
             "translateEn": "How do you know?"
           }
         },
@@ -195,7 +195,7 @@
           "example": {
             "paliMm": "ရာဇာ သမံ ဓမ္မံ စရတိ။",
             "paliRoman": "Rājā samaṃ dhammaṃ carati.",
-            "translateMm": "မင်းကြီးသည် ညီမျှစွာ တရားကျင့်၏။",
+            "translateMm": "မင်းကြီးက မျှမျှတတ တရားကျင့်တယ်။",
             "translateEn": "The king practices the Dhamma justly."
           }
         },
@@ -207,7 +207,7 @@
           "example": {
             "paliMm": "သော ဝိသမံ ကမ္မံ ကရောတိ။",
             "paliRoman": "So visamaṃ kammaṃ karoti.",
-            "translateMm": "သူသည် မညီမမျှ လွဲမှားစွာ အလုပ်ကို ပြု၏။",
+            "translateMm": "သူ မညီမမျှ လွဲမှားစွာ အလုပ်လုပ်တယ်။",
             "translateEn": "He acts improperly / unevenly."
           }
         },
@@ -219,7 +219,7 @@
           "example": {
             "paliMm": "သိဿော အနုပုဗ္ဗံ သိက္ခတိ။",
             "paliRoman": "Sisso anupubbaṃ sikkhati.",
-            "translateMm": "ကျောင်းသားသည် အစဉ်အတိုင်း သင်ယူ၏။",
+            "translateMm": "ကျောင်းသားက အစဉ်အတိုင်း သင်ယူတယ်။",
             "translateEn": "The student learns gradually / in order."
           }
         },
@@ -231,7 +231,7 @@
           "example": {
             "paliMm": "မုနိ အဘိဏှံ ဈာယတိ။",
             "paliRoman": "Muni abhiṇhaṃ jhāyati.",
-            "translateMm": "ရဟန်းသည် အမြဲမပြတ် ကမ္မဋ္ဌာန်း စီးဖြန်း၏။",
+            "translateMm": "ရဟန်းက အမြဲမပြတ် တရားရှုမှတ်နေတယ်။",
             "translateEn": "The sage meditates constantly."
           }
         },
@@ -243,7 +243,7 @@
           "example": {
             "paliMm": "ပဏ္ဍိတော ပကာရေန ဓမ္မံ ဒေသေတိ။",
             "paliRoman": "Paṇḍito pakārena dhammaṃ deseti.",
-            "translateMm": "ပညာရှိသည် ထူးခြားသော အခြင်းအရာအားဖြင့် တရားဟော၏။",
+            "translateMm": "ပညာရှိက ထူးထူးခြားခြား ခွဲခြမ်းစိတ်ဖြာပြီး တရားဟောတယ်။",
             "translateEn": "The wise scholar teaches the Dhamma distinctly."
           }
         }
@@ -345,8 +345,8 @@
           "example": {
             "paliMm": "သော ထောကံ သုပတိ။",
             "paliRoman": "So thokaṃ supati.",
-            "translateMm": "သူ နည်းနည်းပါးပါးပဲ အိပ်လိုက်ရတယ်။",
-            "translateEn": "He only slept for a tiny bit."
+            "translateMm": "သူ နည်းနည်းပါးပါးပဲ အိပ်တယ်။",
+            "translateEn": "He only sleeps a tiny bit."
           }
         },
         {
@@ -513,15 +513,15 @@
           "example": {
             "paliMm": "သော ယောဇနံ ဧတိ။",
             "paliRoman": "So yojanaṃ eti.",
-            "translateMm": "သူ တစ်ယူဇနာလောက် လမ်းလျှောက်လာတာ။",
-            "translateEn": "He walked for about a yojana."
+            "translateMm": "သူ တစ်ယူဇနာလောက် လမ်းလျှောက်လာတယ်။",
+            "translateEn": "He walks for about a yojana."
           }
         },
         {
           "paliMm": "ကောသံ",
           "paliRoman": "Kosaṃ",
           "translateMm": "တစ်ကောသလောက်",
-          "translateEn": "For a kos (about 2 miles)",
+          "translateEn": "For a kosa (about 0.5 mile)",
           "example": {
             "paliMm": "မဂ္ဂိကော ကောသံ ဂစ္ဆတိ။",
             "paliRoman": "Maggiko kosaṃ gacchati.",
@@ -544,7 +544,7 @@
         {
           "paliMm": "ဥသဘံ",
           "paliRoman": "Usabhaṃ",
-          "translateMm": "ဥသဘပေါင်းများစွာ",
+          "translateMm": "တစ်ဥသဘလောက်",
           "translateEn": "For an usabha distance",
           "example": {
             "paliMm": "ယာနံ ဥသဘံ သရတိ။",
@@ -559,16 +559,16 @@
           "translateMm": "လေးတစ်ဓနူးအကွာ",
           "translateEn": "For a bow-shot distance",
           "example": {
-            "paliMm": "သော ဓနုံ ပတတိ။",
-            "paliRoman": "So dhanuṃ patati.",
+            "paliMm": "သရော ဓနုံ ပတတိ။",
+            "paliRoman": "Saro dhanuṃ patati.",
             "translateMm": "မြှားက လေးတစ်ဓနူးစာလောက် အကွာကို ကျသွားတယ်။",
-            "translateEn": "It falls a bow-shot distance away."
+            "translateEn": "The arrow falls a bow-shot distance away."
           }
         },
         {
           "paliMm": "ဟတ္ထံ",
           "paliRoman": "Hatthaṃ",
-          "translateMm": "တစ်တောင်မက",
+          "translateMm": "တစ်တောင်လောက်",
           "translateEn": "For a cubit length",
           "example": {
             "paliMm": "သော ဟတ္ထံ ခနတိ။",
@@ -651,8 +651,8 @@
           "example": {
             "paliMm": "သော ဖရုသံ ဘာသတိ။",
             "paliRoman": "So pharusaṃ bhāsati.",
-            "translateMm": "သူက နားမခံသာဖြစ်သွားအောင် ကြမ်းကြမ်းတမ်းတမ်း ပြောလိုက်တယ်။",
-            "translateEn": "He spoke so harshly that it sounded offensive."
+            "translateMm": "သူ နားမခံသာဖြစ်သွားအောင် ကြမ်းကြမ်းတမ်းတမ်း ပြောတယ်။",
+            "translateEn": "He speaks so harshly that it sounds offensive."
           }
         },
         {
@@ -682,7 +682,7 @@
         {
           "paliMm": "စုဏ္ဏံ",
           "paliRoman": "Cuṇṇaṃ",
-          "translateMm": "အမှုန့်ဖြစ်သွားအောင် / အစိန်းစိန်းညှက်သွားအောင်",
+          "translateMm": "အမှုန့်ဖြစ်သွားအောင် / ညက်ညက်ကြေသွားအောင်",
           "translateEn": "To powder, to dust",
           "example": {
             "paliMm": "သော ပါသာဏံ စုဏ္ဏံ ပေါထေတိ။",
@@ -745,8 +745,8 @@
           "translateMm": "ရှင်းရှင်းလင်းလင်းဖြစ်သွားအောင်",
           "translateEn": "Clearly, distinctly",
           "example": {
-            "paliMm": "အာစရိယော အတ္ထံ ဝိသဒံ ဓမ္မံ ဒေသေတိ။",
-            "paliRoman": "Ācariyo atthaṃ visadaṃ dhammaṃ deseti.",
+            "paliMm": "အာစရိယော ဝိသဒံ ဓမ္မဿ အတ္ထံ ဒေသေတိ။",
+            "paliRoman": "Ācariyo visadaṃ dhammassa atthaṃ deseti.",
             "translateMm": "ဆရာတော်က အဓိပ္ပါယ် ရှင်းရှင်းလင်းလင်းဖြစ်သွားအောင် တရားဟောပေးတယ်။",
             "translateEn": "The teacher expounds the Dhamma so clearly that the meaning becomes obvious."
           }
@@ -784,7 +784,7 @@
         {
           "paliMm": "သာဓုကံ",
           "paliRoman": "Sādhukaṃ",
-          "translateMm": "သေချာဂရုစိုက်ပြီး / သေချာပေါက်",
+          "translateMm": "သေချာဂရုစိုက်ပြီး / ကောင်းကောင်းမွန်မွန်",
           "translateEn": "Carefully, attentively",
           "example": {
             "paliMm": "သော သာဓုကံ မနသိ ကရောတိ။",
@@ -801,8 +801,8 @@
           "example": {
             "paliMm": "သော အနတ္တမနံ ဘာသတိ။",
             "paliRoman": "So anattamanaṃ bhāsati.",
-            "translateMm": "သူ စိတ်မသာမယာနဲ့ ပြောလိုက်တယ်။",
-            "translateEn": "He spoke discontentedly."
+            "translateMm": "သူ စိတ်မသာမယာနဲ့ ပြောတယ်။",
+            "translateEn": "He speaks discontentedly."
           }
         },
         {
@@ -825,8 +825,8 @@
           "example": {
             "paliMm": "သော ကုဒ္ဓံ ဩဝဒတိ။",
             "paliRoman": "So kuddhaṃ ovadati.",
-            "translateMm": "သူ ဒေါသတကြီးနဲ့ ဆူပူလိုက်တယ်။",
-            "translateEn": "He scolded angrily."
+            "translateMm": "သူ ဒေါသတကြီးနဲ့ ဆူပူတယ်။",
+            "translateEn": "He scolds angrily."
           }
         },
         {
@@ -844,13 +844,13 @@
         {
           "paliMm": "တုရိတံ",
           "paliRoman": "Turitaṃ",
-          "translateMm": "လောလောလောလောနဲ့ / အာရုံများပြီး",
+          "translateMm": "အလျင်စလို / မြန်မြန်ဆန်ဆန်",
           "translateEn": "In a hurry, hastily",
           "example": {
             "paliMm": "သော တုရိတံ အာဂစ္ဆတိ။",
             "paliRoman": "So turitaṃ āgacchati.",
-            "translateMm": "သူ လောလောလောလောနဲ့ ရောက်လာတယ်။",
-            "translateEn": "He came in a great hurry."
+            "translateMm": "သူ အလျင်စလို ရောက်လာတယ်။",
+            "translateEn": "He arrives in a great hurry."
           }
         },
         {

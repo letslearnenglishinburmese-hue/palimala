@@ -5,8 +5,8 @@
   "descriptionEn": "Pattern — Verb + hi (sg.) / tha (pl.) / tu (3rd sg. imperative)\nMeaning — please do something / may someone do something.",
   "vocabList": [
     {
-      "paliMm": "တွံ ဣဓ နိသီဒဟိ။",
-      "paliRoman": "Tvaṃ idha nisīdahi.",
+      "paliMm": "တွံ ဣဓ နိသီဒါဟိ။",
+      "paliRoman": "Tvaṃ idha nisīdāhi.",
       "translateMm": "မင်း ဒီမှာ ထိုင်ပါ။",
       "translateEn": "Please sit here."
     },
@@ -19,12 +19,12 @@
     {
       "paliMm": "တုမှေ သာဓုကံ ဓမ္မံ သုဏာထ။",
       "paliRoman": "Tumhe sādhukaṃ dhammaṃ suṇātha.",
-      "translateMm": "သင်တို့ တရားတော်ကို ကောင်းစွာ နာကြားကြပါ။",
+      "translateMm": "မင်းတို့ တရားတော်ကို သေချာ နာကြားကြပါ။",
       "translateEn": "Please listen carefully to the Dhamma."
     },
     {
-      "paliMm": "ဘန္တေ၊ ဓမ္မံ ဒေသေတု။",
-      "paliRoman": "Bhante, dhammaṃ desetu.",
+      "paliMm": "ဘန္တေ၊ ဓမ္မံ ဒေသေထ။",
+      "paliRoman": "Bhante, dhammaṃ desetha.",
       "translateMm": "အရှင်ဘုရား၊ တရားတော်ကို ဟောကြားတော်မူပါ။",
       "translateEn": "Venerable Sir, please teach the Dhamma."
     },

@@ -5,144 +5,144 @@
     {
       "paliMm": "ပမောဒတိ",
       "paliRoman": "Pamodati",
-      "translateMm": "ဝမ်းမြောက်သည်",
+      "translateMm": "ဝမ်းမြောက်တယ်",
       "translateEn": "Rejoices / Is joyful",
       "example": {
         "paliMm": "ဥပါသကော တဿ ပုတ္တဿ သုစရိတေန ပမောဒတိ။",
         "paliRoman": "Upāsako tassa puttassa sucaritena pamodati.",
-        "translateMm": "ဥပါသကာသည် သားဖြစ်သူ၏ ကောင်းမွန်သော အကျင့်ကြောင့် ဝမ်းမြောက်၏။",
-        "translateEn": "The lay devotee rejoices in good conduct."
+        "translateMm": "ဒကာက သူ့သားရဲ့ ကောင်းတဲ့အကျင့်ကြောင့် ဝမ်းမြောက်နေတယ်။",
+        "translateEn": "The lay devotee rejoices in his son's good conduct."
       }
     },
     {
       "paliMm": "ကုဇ္ဈတိ",
       "paliRoman": "Kujjhati",
-      "translateMm": "စိတ်ဆိုးသည်",
+      "translateMm": "စိတ်ဆိုးတယ်",
       "translateEn": "Gets angry",
       "example": {
         "paliMm": "ဗာလော နိစ္စံ ကုဇ္ဈတိ။",
         "paliRoman": "Bālo niccaṃ kujjhati.",
-        "translateMm": "လူမိုက်သည် အမြဲ စိတ်ဆိုး၏။",
+        "translateMm": "လူမိုက်က အမြဲ စိတ်ဆိုးတယ်။",
         "translateEn": "The foolish person always gets angry."
       }
     },
     {
       "paliMm": "သောစတိ",
       "paliRoman": "Socati",
-      "translateMm": "စိုးရိမ်ပူဆွေးသည်",
+      "translateMm": "စိုးရိမ်ပူဆွေးတယ်",
       "translateEn": "Grieves / Sorrows",
       "example": {
         "paliMm": "မာတာ ပုတ္တဿ ဝိယောဂေန သောစတိ။",
         "paliRoman": "Mātā puttassa viyogena socati.",
-        "translateMm": "အမေသည် သားနှင့် ခွဲခွာရသဖြင့် စိုးရိမ်ပူဆွေး၏။",
+        "translateMm": "အမေက သားနဲ့ ခွဲခွာရလို့ စိုးရိမ်ပူဆွေးနေတယ်။",
         "translateEn": "The mother grieves due to separation from her son."
       }
     },
     {
       "paliMm": "ဘာယတိ",
       "paliRoman": "Bhāyati",
-      "translateMm": "ကြောက်ရွံ့သည်",
+      "translateMm": "ကြောက်ရွံ့တယ်",
       "translateEn": "Fears / Is afraid",
       "example": {
         "paliMm": "သိဿော အဓမ္မတော ဘာယတိ။",
         "paliRoman": "Sisso adhammato bhāyati.",
-        "translateMm": "ကျောင်းသားသည် မတရားမှုကို ကြောက်ရွံ့၏။",
+        "translateMm": "ကျောင်းသားက မတရားမှုကို ကြောက်ရွံ့တယ်။",
         "translateEn": "The student fears unrighteousness."
       }
     },
     {
       "paliMm": "ကင်္ခတိ",
       "paliRoman": "Kaṅkhati",
-      "translateMm": "သံသယဖြစ်သည် / ဇဝေဇဝါဖြစ်သည်",
+      "translateMm": "သံသယဖြစ်တယ် / ဇဝေဇဝါဖြစ်တယ်",
       "translateEn": "Doubts / Hesitates",
       "example": {
         "paliMm": "သော မဂ္ဂေ ကင်္ခတိ။",
         "paliRoman": "So magge kaṅkhati.",
-        "translateMm": "သူသည် လမ်းခရီး၌ သံသယဖြစ်၏ / ဇဝေဇဝါဖြစ်၏။",
+        "translateMm": "သူ လမ်းခရီးမှာ သံသယဖြစ်နေတယ်။",
         "translateEn": "He doubts about the path."
       }
     },
     {
       "paliMm": "သိနေဟေတိ",
       "paliRoman": "Sineheti",
-      "translateMm": "ချစ်ခင်သည်",
+      "translateMm": "ချစ်ခင်တယ်",
       "translateEn": "Loves / Cherishes",
       "example": {
         "paliMm": "ပိတာ ပုတ္တံ သိနေဟေတိ။",
         "paliRoman": "Pitā puttaṃ sineheti.",
-        "translateMm": "အဖေသည် သားကို ချစ်ခင်၏။",
+        "translateMm": "အဖေက သားကို ချစ်ခင်တယ်။",
         "translateEn": "The father loves his son."
       }
     },
     {
       "paliMm": "ဇိဂုစ္ဆတိ",
       "paliRoman": "Jigucchati",
-      "translateMm": "စက်ဆုပ်သည် / ရွံရှာသည်",
+      "translateMm": "စက်ဆုပ်တယ် / ရွံရှာတယ်",
       "translateEn": "Loathes / Feels disgust",
       "example": {
         "paliMm": "သုစိတ္တော ပါပကမ္မံ ဇိဂုစ္ဆတိ။",
         "paliRoman": "Sucitto pāpakammaṃ jigucchati.",
-        "translateMm": "စိတ်ကောင်းရှိသူသည် မကောင်းမှုကို စက်ဆုပ်ရွံရှာ၏။",
+        "translateMm": "စိတ်ကောင်းရှိသူက မကောင်းမှုကို စက်ဆုပ်ရွံရှာတယ်။",
         "translateEn": "The pure-minded person loathes evil deeds."
       }
     },
     {
       "paliMm": "ဣဿယတိ",
       "paliRoman": "Issayati",
-      "translateMm": "မနာလိုဖြစ်သည် / ငြူစူသည်",
-      "translateEn": "Envy",
+      "translateMm": "မနာလိုဖြစ်တယ် / ငြူစူတယ်",
+      "translateEn": "Envies",
       "example": {
         "paliMm": "အသုဇနော ပရဿ သမ္ပတ္တိံ ဣဿယတိ။",
         "paliRoman": "Asujano parassa sampattiṃ issayati.",
-        "translateMm": "သူယုတ်မာသည် သူတစ်ပါး၏ ချမ်းသာကြွယ်ဝမှုကို ငြူစူမနာလိုဖြစ်၏။",
+        "translateMm": "လူဆိုးက သူများရဲ့ ချမ်းသာကြွယ်ဝမှုကို ငြူစူမနာလိုဖြစ်နေတယ်။",
         "translateEn": "The bad person envies another's prosperity."
       }
     },
     {
       "paliMm": "အနုဒ္ဒယတိ",
       "paliRoman": "Anuddayati",
-      "translateMm": "သနားကရုဏာသက်သည်",
+      "translateMm": "သနားကရုဏာသက်တယ်",
       "translateEn": "Sympathizes / Pities",
       "example": {
         "paliMm": "သုဇနော ဒုက္ခိတံ သတ္တံ အနုဒ္ဒယတိ။",
         "paliRoman": "Sujano dukkhitaṃ sattaṃ anuddayati.",
-        "translateMm": "သူတော်ကောင်းသည် ဆင်းရဲဒုက္ခရောက်သူကို သနားကရုဏာသက်၏။",
+        "translateMm": "သူတော်ကောင်းက ဆင်းရဲဒုက္ခရောက်နေသူကို သနားကရုဏာသက်တယ်။",
         "translateEn": "The virtuous person pities the suffering being."
       }
     },
     {
       "paliMm": "ပသာဒေတိ",
       "paliRoman": "Pasādeti",
-      "translateMm": "ကြည်ညိုသည် / သဒ္ဓါတိုးသည်",
+      "translateMm": "ကြည်ညိုတယ် / သဒ္ဓါတိုးတယ်",
       "translateEn": "Feels devotion / Admires",
       "example": {
         "paliMm": "ဥပါသိကာ ဗုဒ္ဓဂုဏေ စိတ္တံ ပသာဒေတိ။",
         "paliRoman": "Upāsikā buddhaguṇe cittaṃ pasādeti.",
-        "translateMm": "ဥပါသကာမသည် မြတ်စွာဘုရား၏ ဂုဏ်တော်၌ စိတ်ကို ကြည်ညိုစေ၏။",
+        "translateMm": "ဒကာမက မြတ်စွာဘုရားရဲ့ ဂုဏ်တော်မှာ စိတ်ကို ကြည်ညိုစေတယ်။",
         "translateEn": "The female devotee feels devotion towards the virtues of the Buddha."
       }
     },
     {
       "paliMm": "ဝိသီဒတိ",
       "paliRoman": "Visīdati",
-      "translateMm": "အားလျှော့သည်/လက်လျှော့သည်",
+      "translateMm": "အားလျှော့တယ် / လက်လျှော့တယ်",
       "translateEn": "Is discouraged",
       "example": {
         "paliMm": "သိဿော ပရိဿမေန န ဝိသီဒတိ။",
         "paliRoman": "Sisso parissamena na visīdati.",
-        "translateMm": "ကျောင်းသားသည် ပင်ပန်းမှုကြောင့် လက်မလျှော့ပါ/အားမလျှော့ပါ။",
-        "translateEn": "The student does not get discouraged by hardship."
+        "translateMm": "ကျောင်းသားက ပင်ပန်းပေမဲ့ လက်မလျှော့ဘူး။",
+        "translateEn": "The student doesn't get discouraged by hardship."
       }
     },
     {
-      "paliMm": "အဿာသေတိ",
-      "paliRoman": "Assāseti",
-      "translateMm": "စိတ်သက်သာရာရ၏",
+      "paliMm": "အဿသတိ",
+      "paliRoman": "Assasati",
+      "translateMm": "စိတ်သက်သာရာရတယ်",
       "translateEn": "Breathes freely / Is relieved",
       "example": {
-        "paliMm": "ဇနော ဘယတော မုတ္တော အဿာသေတိ။",
-        "paliRoman": "Jano bhayato mutto assāseti.",
-        "translateMm": "လူသည် ဘေးအန္တရာယ်မှ လွတ်မြောက်၍ စိတ်သက်သာရာရ၏။",
+        "paliMm": "ဇနော ဘယတော မုတ္တော အဿသတိ။",
+        "paliRoman": "Jano bhayato mutto assasati.",
+        "translateMm": "လူက ဘေးအန္တရာယ်ကနေ လွတ်မြောက်ပြီး စိတ်သက်သာရာရသွားတယ်။",
         "translateEn": "The person is relieved having escaped from danger."
       }
     }

@@ -1,5 +1,5 @@
 {
-  "titleMm": "ကုန်နေတိရိစ္ဆာန်များ",
+  "titleMm": "ကုန်းနေတိရိစ္ဆာန်များ",
   "titleEn": "Land Animals",
   "vocabList": [
     {
@@ -10,7 +10,7 @@
       "example": {
         "paliMm": "သီဟော ဝနေ နဒတိ။",
         "paliRoman": "Sīho vane nadati.",
-        "translateMm": "ခြင်္သေ့သည် တော၌ ဟိန်းဟောက်၏။",
+        "translateMm": "ခြင်္သေ့က တောထဲမှာ ဟိန်းဟောက်နေတယ်။",
         "translateEn": "The lion roars in the forest."
       }
     },
@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "ဗျဂ္ဃော ပဗ္ဗတေ စရတိ။",
         "paliRoman": "Byaggho pabbate carati.",
-        "translateMm": "ကျားသည် တောင်ပေါ်၌ လှည့်လည်၏။",
+        "translateMm": "ကျားက တောင်ပေါ်မှာ လှည့်လည်သွားလာနေတယ်။",
         "translateEn": "The tiger roams on the mountain."
       }
     },
@@ -34,7 +34,7 @@
       "example": {
         "paliMm": "ဟတ္ထီ ဝိပိနေ ပဏ္ဏာနိ ခါဒတိ။",
         "paliRoman": "Hatthī vipine paṇṇāni khādati.",
-        "translateMm": "ဆင်သည် တောအုပ်အတွင်း၌ သစ်ရွက်များကို စား၏။",
+        "translateMm": "ဆင်က တောအုပ်ထဲမှာ သစ်ရွက်တွေ စားနေတယ်။",
         "translateEn": "The elephant eats leaves in the forest."
       }
     },
@@ -46,7 +46,7 @@
       "example": {
         "paliMm": "အဿော မဂ္ဂေ သီဃံ ဓာဝတိ။",
         "paliRoman": "Asso magge sīghaṃ dhāvati.",
-        "translateMm": "မြင်းသည် လမ်း၌ မြန်မြန် ပြေး၏။",
+        "translateMm": "မြင်းက လမ်းပေါ်မှာ မြန်မြန် ပြေးနေတယ်။",
         "translateEn": "The horse runs fast on the road."
       }
     },
@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "ဂေါနော ခေတ္တေ တိဏံ ခါဒတိ။",
         "paliRoman": "Gono khette tiṇaṃ khādati.",
-        "translateMm": "နွားသည် လယ်ကွင်း၌ မြက်ကို စား၏။",
+        "translateMm": "နွားက လယ်ကွင်းထဲမှာ မြက်စားနေတယ်။",
         "translateEn": "The ox eats grass in the field."
       }
     },
@@ -68,9 +68,9 @@
       "translateMm": "ခွေး",
       "translateEn": "Dog",
       "example": {
-        "paliMm": "သုနခေါ ဂဟေ ဝသတိ။",
-        "paliRoman": "Sunakho gahe vasati.",
-        "translateMm": "ခွေးသည် အိမ်၌ နေ၏။",
+        "paliMm": "သုနခေါ ဂေဟေ ဝသတိ။",
+        "paliRoman": "Sunakho gehe vasati.",
+        "translateMm": "ခွေးက အိမ်မှာ နေတယ်။",
         "translateEn": "The dog lives at home."
       }
     }

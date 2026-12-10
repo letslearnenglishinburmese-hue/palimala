@@ -10,7 +10,7 @@
       "example": {
         "paliMm": "လောဘော ဒုက္ခဿ မူလံ ဟောတိ။",
         "paliRoman": "Lobho dukkhassa mūlaṃ hoti.",
-        "translateMm": "လောဘသည် ဆင်းရဲဒုက္ခ၏ အရင်းအမြစ် ဖြစ်တယ်။",
+        "translateMm": "လောဘက ဆင်းရဲဒုက္ခရဲ့ အရင်းအမြစ် ဖြစ်တယ်။",
         "translateEn": "Greed is the root of suffering."
       }
     },
@@ -106,7 +106,7 @@
       "example": {
         "paliMm": "သန္တောသော ပရမံ သုခံ ဟောတိ။",
         "paliRoman": "Santoso paramaṃ sukhaṃ hoti.",
-        "translateMm": "ရောင့်ရဲတင်းတိမ်ခြင်းသည် အမြတ်ဆုံး ချမ်းသာဖြစ်တယ်။",
+        "translateMm": "ရောင့်ရဲတင်းတိမ်ခြင်းက အမြတ်ဆုံး ချမ်းသာဖြစ်တယ်။",
         "translateEn": "Contentment is the highest happiness."
       }
     },
@@ -119,7 +119,7 @@
         "paliMm": "သဗ္ဗေ သတ္တာ ဒုက္ခံ န ဣစ္ဆန္တိ။",
         "paliRoman": "Sabbe sattā dukkhaṃ na icchanti.",
         "translateMm": "သတ္တဝါအားလုံးက ဆင်းရဲဒုက္ခကို မလိုလားကြဘူး။",
-        "translateEn": "All beings do not wish for suffering."
+        "translateEn": "All beings don't wish for suffering."
       }
     },
     {
@@ -142,7 +142,7 @@
       "example": {
         "paliMm": "ကုမာရဿ အန္ဓကာရေ ဘယံ ဥပ္ပဇ္ဇတိ။",
         "paliRoman": "Kumārassa andhakāre bhayaṃ uppajjati.",
-        "translateMm": "ကလေးငယ်မှာ အမှောင်ထဲ၌ ကြောက်ရွံ့မှု ဖြစ်ပေါ်တယ်။",
+        "translateMm": "ကလေးလေးမှာ အမှောင်ထဲ ကြောက်စိတ် ဖြစ်ပေါ်တယ်။",
         "translateEn": "Fear arises in the child in the dark."
       }
     },
@@ -154,8 +154,8 @@
       "example": {
         "paliMm": "အက္ကောဓေန ကောဓံ ဇိနေယျ။",
         "paliRoman": "Akkodhena kodhaṃ jineyya.",
-        "translateMm": "အမျက်မထွက်ခြင်းဖြင့် အမျက်ဒေါသကို အောင်နိုင်ရာ၏။",
-        "translateEn": "One should conquer anger with non-anger."
+        "translateMm": "အမျက်မထွက်ခြင်းနဲ့ အမျက်ဒေါသကို အောင်နိုင်တယ်။",
+        "translateEn": "You should conquer anger with non-anger."
       }
     },
     {
@@ -166,7 +166,7 @@
       "example": {
         "paliMm": "သဒ္ဓါ ဗီဇံ ဝိယ ဟောတိ။",
         "paliRoman": "Saddhā bījaṃ viya hoti.",
-        "translateMm": "သဒ္ဓါတရားသည် မျိုးစေ့နှင့် တူ၏။",
+        "translateMm": "သဒ္ဓါတရားက မျိုးစေ့နဲ့ တူတယ်။",
         "translateEn": "Faith is like a seed."
       }
     },
@@ -178,7 +178,7 @@
       "example": {
         "paliMm": "သဗ္ဗတ္ထ သတိ သာဓု ဟောတိ။",
         "paliRoman": "Sabbattha sati sādhu hoti.",
-        "translateMm": "နေရာတိုင်းမှာ သတိရှိခြင်းသည် ကောင်းမြတ်၏။",
+        "translateMm": "နေရာတိုင်းမှာ သတိရှိတာ ကောင်းတယ်။",
         "translateEn": "Mindfulness is beneficial everywhere."
       }
     },
@@ -190,7 +190,7 @@
       "example": {
         "paliMm": "ပညာ နရာနံ ရတနံ ဟောတိ။",
         "paliRoman": "Paññā narānaṃ ratanaṃ hoti.",
-        "translateMm": "ပညာသည် လူတို့၏ ရတနာဖြစ်တယ်။",
+        "translateMm": "ပညာက လူတွေရဲ့ ရတနာဖြစ်တယ်။",
         "translateEn": "Wisdom is the jewel of human beings."
       }
     },
@@ -202,7 +202,7 @@
       "example": {
         "paliMm": "ခန္တီ ပရမံ တပေါ ဟောတိ။",
         "paliRoman": "Khantī paramaṃ tapo hoti.",
-        "translateMm": "သည်းခံခြင်းသည် အမြတ်ဆုံး အကျင့်ဖြစ်တယ်။",
+        "translateMm": "သည်းခံခြင်းက အမြတ်ဆုံး အကျင့်ဖြစ်တယ်။",
         "translateEn": "Patience is the highest spiritual practice."
       }
     },
@@ -214,8 +214,8 @@
       "example": {
         "paliMm": "ဝီရိယေန ဒုက္ခံ အစ္စေတိ။",
         "paliRoman": "Vīriyena dukkhaṃ acceti.",
-        "translateMm": "လုံ့လဝီရိယဖြင့် ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်တယ်။",
-        "translateEn": "Through effort one overcomes suffering."
+        "translateMm": "လုံ့လဝီရိယနဲ့ ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်တယ်။",
+        "translateEn": "Through effort, you can overcome suffering."
       }
     },
     {
@@ -227,7 +227,7 @@
         "paliMm": "သပ္ပုရိသော မာနံ န ကရောတိ။",
         "paliRoman": "Sappuriso mānaṃ na karoti.",
         "translateMm": "သူတော်ကောင်းက မာနမထောင်လွှားဘူး။",
-        "translateEn": "A virtuous person does not harbor conceit."
+        "translateEn": "A virtuous person doesn't harbor conceit."
       }
     },
     {

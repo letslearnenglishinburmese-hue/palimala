@@ -10,49 +10,49 @@
         {
           "paliMm": "အဟံ",
           "paliRoman": "Ahaṃ",
-          "translateMm": "ငါ၊ ကျွန်ုပ်",
+          "translateMm": "ငါ",
           "translateEn": "I",
           "example": {
             "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခာမိ။",
             "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhāmi.",
             "translateMm": "ငါ ပါဠိဘာသာကို သင်ယူနေတယ်။",
-            "translateEn": "I am learning the Pāḷi language."
+            "translateEn": "I'm learning the Pāḷi language."
           }
         },
         {
           "paliMm": "မယံ",
           "paliRoman": "Mayaṃ",
-          "translateMm": "ငါတို့၊ ကျွန်ုပ်တို့",
+          "translateMm": "ငါတို့",
           "translateEn": "We",
           "example": {
             "paliMm": "မယံ ဝိဟာရံ ဂစ္ဆာမ။",
             "paliRoman": "Mayaṃ vihāraṃ gacchāma.",
             "translateMm": "ငါတို့ ကျောင်းတိုက်ကို သွားနေကြတယ်။",
-            "translateEn": "We are going to the monastery."
+            "translateEn": "We're going to the monastery."
           }
         },
         {
           "paliMm": "တွံ",
           "paliRoman": "Tvaṃ",
-          "translateMm": "မင်း၊ သင်",
+          "translateMm": "မင်း",
           "translateEn": "You (singular)",
           "example": {
             "paliMm": "တွံ ကုဟိံ ဂစ္ဆသိ။",
             "paliRoman": "Tvaṃ kuhiṃ gacchasi?",
-            "translateMm": "မင်း ဘယ်ကို သွားနေသလဲ။",
+            "translateMm": "မင်း ဘယ်ကို သွားနေလဲ။",
             "translateEn": "Where are you going?"
           }
         },
         {
           "paliMm": "တုမှေ",
           "paliRoman": "Tumhe",
-          "translateMm": "သင်တို့",
+          "translateMm": "မင်းတို့",
           "translateEn": "You (plural)",
           "example": {
             "paliMm": "တုမှေ ဓမ္မံ သုဏာထ။",
             "paliRoman": "Tumhe dhammaṃ suṇātha.",
-            "translateMm": "သင်တို့ တရားတော်ကို နာကြားကြပါ။",
-            "translateEn": "You all listen to the Dhamma."
+            "translateMm": "မင်းတို့ တရားတော်ကို နာကြားကြ။",
+            "translateEn": "Listen to the Dhamma!"
           }
         },
         {
@@ -64,7 +64,7 @@
             "paliMm": "သော ပေါတ္ထကံ ပဌတိ။",
             "paliRoman": "So potthakaṃ paṭhati.",
             "translateMm": "သူ စာအုပ်ဖတ်နေတယ်။",
-            "translateEn": "He is reading a book."
+            "translateEn": "He's reading a book."
           }
         },
         {
@@ -76,13 +76,13 @@
             "paliMm": "သာ ပုပ္ဖာနိ ဩစိနာတိ။",
             "paliRoman": "Sā pupphāni ocināti.",
             "translateMm": "သူမ ပန်းတွေ ခူးနေတယ်။",
-            "translateEn": "She is picking flowers."
+            "translateEn": "She's picking flowers."
           }
         },
         {
           "paliMm": "တံ",
           "paliRoman": "Taṃ",
-          "translateMm": "ထိုအရာ (နပုလ္လိင်)",
+          "translateMm": "အဲဒီအရာ (နပုလ္လိင်)",
           "translateEn": "It, That (neuter)",
           "example": {
             "paliMm": "တံ ဖလံ မဓုရံ ဟောတိ။",
@@ -112,7 +112,7 @@
         {
           "paliMm": "အယံ",
           "paliRoman": "Ayaṃ",
-          "translateMm": "ဤသူ၊ ဤအရာ (ပု/ထီ)",
+          "translateMm": "ဒီသူ၊ ဒီအရာ (ပု/ထီ)",
           "translateEn": "This (masculine/feminine)",
           "example": {
             "paliMm": "အယံ ပုရိသော ပဏ္ဍိတော ဟောတိ။",
@@ -124,7 +124,7 @@
         {
           "paliMm": "ဣဒံ",
           "paliRoman": "Idaṃ",
-          "translateMm": "ဤအရာ (နပုလ္လိင်)",
+          "translateMm": "ဒီအရာ (နပုလ္လိင်)",
           "translateEn": "This (neuter)",
           "example": {
             "paliMm": "ဣဒံ ဥဒကံ သီတလံ ဟောတိ။",
@@ -136,7 +136,7 @@
         {
           "paliMm": "ဧသော",
           "paliRoman": "Eso",
-          "translateMm": "ဤသူ (အနီး — ပုလ္လိင်)",
+          "translateMm": "ဒီသူ (အနီး — ပုလ္လိင်)",
           "translateEn": "This one (masculine)",
           "example": {
             "paliMm": "ဧသော မယှံ မိတ္တော ဟောတိ။",
@@ -148,7 +148,7 @@
         {
           "paliMm": "ဧသာ",
           "paliRoman": "Esā",
-          "translateMm": "ဤသူမ (အနီး — ဣတ္ထိလိင်)",
+          "translateMm": "ဒီသူမ (အနီး — ဣတ္ထိလိင်)",
           "translateEn": "This one (feminine)",
           "example": {
             "paliMm": "ဧသာ မယှံ ဘဂိနီ ဟောတိ။",
@@ -172,37 +172,37 @@
         {
           "paliMm": "ယော",
           "paliRoman": "Yo",
-          "translateMm": "အကြင်သူ (ပုလ္လိင်)",
+          "translateMm": "ဘယ်သူမဆို၊ ...တဲ့သူ (ပုလ္လိင်)",
           "translateEn": "Who, Whoever (masculine relative)",
           "example": {
             "paliMm": "ယော ဓမ္မံ ပဿတိ၊ သော မံ ပဿတိ။",
             "paliRoman": "Yo dhammaṃ passati, so maṃ passati.",
-            "translateMm": "အကြင်သူသည် တရားကို မြင်၏၊ ထိုသူသည် ငါဘုရားကို မြင်၏။",
+            "translateMm": "တရားကို မြင်တဲ့သူက ငါဘုရားကို မြင်တယ်။",
             "translateEn": "Whoever sees the Dhamma sees me."
           }
         },
         {
           "paliMm": "ယာ",
           "paliRoman": "Yā",
-          "translateMm": "အကြင်သူမ (ဣတ္ထိလိင်)",
+          "translateMm": "ဘယ်သူမဆို၊ ...တဲ့သူမ (ဣတ္ထိလိင်)",
           "translateEn": "Who, Whoever (feminine relative)",
           "example": {
             "paliMm": "ယာ သီလံ ရက္ခတိ၊ သာ သုခံ လဘတိ။",
             "paliRoman": "Yā sīlaṃ rakkhati, sā sukhaṃ labhati.",
-            "translateMm": "အကြင်အမျိုးသမီးသည် သီလကို စောင့်ထိန်း၏၊ ထိုသူမသည် ချမ်းသာကို ရ၏။",
+            "translateMm": "သီလကို စောင့်ထိန်းတဲ့ အမျိုးသမီးက ချမ်းသာကို ရတယ်။",
             "translateEn": "She who keeps the precepts attains happiness."
           }
         },
         {
           "paliMm": "ယံ",
           "paliRoman": "Yaṃ",
-          "translateMm": "အကြင်အရာ (နပုလ္လိင်)",
+          "translateMm": "ဘယ်အရာမဆို၊ ...တဲ့အရာ (နပုလ္လိင်)",
           "translateEn": "Which, Whatever (neuter relative)",
           "example": {
             "paliMm": "ယံ ကမ္မံ ကုသလံ၊ တံ ကာတဗ္ဗံ။",
             "paliRoman": "Yaṃ kammaṃ kusalaṃ, taṃ kātabbaṃ.",
-            "translateMm": "အကြင်အမှုသည် ကုသိုလ်ဖြစ်၏၊ ထိုအမှုကို ပြုလုပ်သင့်၏။",
-            "translateEn": "Whatever deed is wholesome, that should be done."
+            "translateMm": "ကုသိုလ်ဖြစ်တဲ့ အလုပ်ကို လုပ်သင့်တယ်။",
+            "translateEn": "Whatever deed is wholesome, you should do it."
           }
         }
       ]
@@ -219,8 +219,8 @@
           "example": {
             "paliMm": "ကော တတ္ထ တိဋ္ဌတိ။",
             "paliRoman": "Ko tattha tiṭṭhati?",
-            "translateMm": "ဟိုမှာ ဘယ်သူ ရပ်နေသလဲ။",
-            "translateEn": "Who is standing there?"
+            "translateMm": "ဟိုမှာ ဘယ်သူ ရပ်နေလဲ။",
+            "translateEn": "Who's standing there?"
           }
         },
         {
@@ -231,19 +231,19 @@
           "example": {
             "paliMm": "ကာ ဣမံ ဂီတံ ဂါယတိ။",
             "paliRoman": "Kā imaṃ gītaṃ gāyati?",
-            "translateMm": "ဒီသီချင်းကို ဘယ်အမျိုးသမီး ဆိုနေသလဲ။",
-            "translateEn": "Who (which woman) is singing this song?"
+            "translateMm": "ဒီသီချင်းကို ဘယ်အမျိုးသမီး ဆိုနေလဲ။",
+            "translateEn": "Which woman's singing this song?"
           }
         },
         {
           "paliMm": "ကိံ",
           "paliRoman": "Kiṃ",
-          "translateMm": "ဘာ၊ အဘယ်အရာ",
+          "translateMm": "ဘာ၊ ဘာလဲ",
           "translateEn": "What?",
           "example": {
             "paliMm": "တွံ ကိံ ပဌသိ။",
             "paliRoman": "Tvaṃ kiṃ paṭhasi?",
-            "translateMm": "မင်း ဘာဖတ်နေသလဲ။",
+            "translateMm": "မင်း ဘာဖတ်နေလဲ။",
             "translateEn": "What are you reading?"
           }
         },
@@ -262,7 +262,7 @@
         {
           "paliMm": "အည",
           "paliRoman": "Añña",
-          "translateMm": "အခြား၊ တစ်ပါး",
+          "translateMm": "တခြား၊ အခြား",
           "translateEn": "Other, Another",
           "example": {
             "paliMm": "သော အညံ ဂါမံ ဂစ္ဆတိ။",
@@ -274,23 +274,23 @@
         {
           "paliMm": "ဧကစ္စ",
           "paliRoman": "Ekacca",
-          "translateMm": "အချို့",
+          "translateMm": "တချို့၊ အချို့",
           "translateEn": "Some, Certain",
           "example": {
             "paliMm": "ဧကစ္စေ ဇနာ ဥယျာနေ ဝိစရန္တိ။",
             "paliRoman": "Ekacce janā uyyāne vicaranti.",
-            "translateMm": "လူအချို့က ဥယျာဉ်ထဲမှာ လမ်းလျှောက်နေကြတယ်။",
+            "translateMm": "လူတချို့က ဥယျာဉ်ထဲမှာ လမ်းလျှောက်နေကြတယ်။",
             "translateEn": "Some people walk around in the park."
           }
         },
         {
-          "paliMm": "ဥဘယ",
-          "paliRoman": "Ubhaya",
+          "paliMm": "ဥဘယ / ဥဘော",
+          "paliRoman": "Ubhaya / Ubho",
           "translateMm": "နှစ်ဦးလုံး၊ နှစ်ခုလုံး",
           "translateEn": "Both",
           "example": {
-            "paliMm": "ဥဘယေ မိတ္တာ သဟ ဂစ္ဆန္တိ။",
-            "paliRoman": "Ubhaye mittā saha gacchanti.",
+            "paliMm": "ဥဘော မိတ္တာ သဟ ဂစ္ဆန္တိ။",
+            "paliRoman": "Ubho mittā saha gacchanti.",
             "translateMm": "မိတ်ဆွေနှစ်ဦးလုံး အတူတကွ သွားကြတယ်။",
             "translateEn": "Both friends go together."
           }
@@ -298,12 +298,12 @@
         {
           "paliMm": "ကတမ",
           "paliRoman": "Katama",
-          "translateMm": "ဘယ်တစ်ခု (အများထဲမှ)",
+          "translateMm": "ဘယ်တစ်ခု (အများထဲက)",
           "translateEn": "Which one (of many)?",
           "example": {
             "paliMm": "ကတမံ ပေါတ္ထကံ တုယှံ ရုစ္စတိ။",
             "paliRoman": "Katamaṃ potthakaṃ tuyhaṃ ruccati?",
-            "translateMm": "ဘယ်စာအုပ်ကို မင်း နှစ်သက်သလဲ။",
+            "translateMm": "ဘယ်စာအုပ်ကို မင်း နှစ်သက်လဲ။",
             "translateEn": "Which book do you like?"
           }
         }

@@ -5,7 +5,7 @@
   "subCategories": [
     {
       "titleMm": "ဆွေမျိုးများ",
-      "titleEn": "Ralitives and Family Members",
+      "titleEn": "Relatives and Family Members",
       "vocabList": [
         {
           "paliMm": "ပိတာ (ပု)",
@@ -15,7 +15,7 @@
           "example": {
             "paliMm": "ပိတာ ဂေဟံ အာဂစ္ဆတိ။",
             "paliRoman": "Pitā gehaṃ āgacchati.",
-            "translateMm": "အဖေသည် အိမ်သို့ လာ၏။",
+            "translateMm": "အဖေက အိမ်ကို လာတယ်။",
             "translateEn": "The father comes home."
           }
         },
@@ -27,7 +27,7 @@
           "example": {
             "paliMm": "မာတာ ပုတ္တံ သိနေဟတိ။",
             "paliRoman": "Mātā puttaṃ sinehati.",
-            "translateMm": "အမေသည် သားကို ချစ်ခင်၏။",
+            "translateMm": "အမေက သားကို ချစ်ခင်တယ်။",
             "translateEn": "The mother loves her son."
           }
         },
@@ -39,19 +39,19 @@
           "example": {
             "paliMm": "ပုတ္တော ပေါတ္ထကံ ပဌတိ။",
             "paliRoman": "Putto potthakaṃ paṭhati.",
-            "translateMm": "သားသည် စာအုပ်ကို ဖတ်၏။",
+            "translateMm": "သားက စာအုပ်ကို ဖတ်တယ်။",
             "translateEn": "The son reads a book."
           }
         },
         {
-          "paliMm": "ဓီတာ (ထီ)",
+          "paliMm": "ဓီတာ / ဓီတု (ထီ)",
           "paliRoman": "Dhītā / Dhītu (F)",
           "translateMm": "သမီး",
           "translateEn": "Daughter",
           "example": {
             "paliMm": "ဓီတာ ပုပ္ဖံ အာဟရတိ။",
             "paliRoman": "Dhītā pupphaṃ āharati.",
-            "translateMm": "သမီးသည် ပန်းကို ဆောင်ယူခဲ့၏။",
+            "translateMm": "သမီးက ပန်းကို ယူလာတယ်။",
             "translateEn": "The daughter brings a flower."
           }
         },
@@ -63,7 +63,7 @@
           "example": {
             "paliMm": "ဘာတာ ဝိဟာရံ ဂစ္ဆတိ။",
             "paliRoman": "Bhātā vihāraṃ gacchati.",
-            "translateMm": "ညီအစ်ကို/မောင်သည် ကျောင်းတိုက်သို့ သွား၏။",
+            "translateMm": "ညီအစ်ကို/မောင်က ကျောင်းတိုက်ကို သွားတယ်။",
             "translateEn": "The brother goes to the monastery."
           }
         },
@@ -75,7 +75,7 @@
           "example": {
             "paliMm": "ဘဂိနီ အာဟာရံ ပစတိ။",
             "paliRoman": "Bhaginī āhāraṃ pacati.",
-            "translateMm": "အစ်မ/နှမသည် အာဟာရကို ချက်ပြုတ်၏။",
+            "translateMm": "အစ်မ/နှမက ထမင်းဟင်း ချက်တယ်။",
             "translateEn": "The sister cooks food."
           }
         },
@@ -87,7 +87,7 @@
           "example": {
             "paliMm": "ပိတာမဟော ဓမ္မံ သုဏာတိ။",
             "paliRoman": "Pitāmaho dhammaṃ suṇāti.",
-            "translateMm": "အဘိုးသည် တရားတော်ကို နာယူ၏။",
+            "translateMm": "အဘိုးက တရားတော်ကို နာယူတယ်။",
             "translateEn": "The paternal grandfather listens to the Dhamma."
           }
         },
@@ -99,7 +99,7 @@
           "example": {
             "paliMm": "မာတာမဟီ ဒါနံ ဒေတိ။",
             "paliRoman": "Mātāmahī dānaṃ deti.",
-            "translateMm": "အဘွားသည် အလှူဒါန ပေး၏။",
+            "translateMm": "အဘွားက အလှူဒါန ပေးတယ်။",
             "translateEn": "The maternal grandmother gives alms."
           }
         },
@@ -111,7 +111,7 @@
           "example": {
             "paliMm": "ဇေဋ္ဌဘာတာ ဂေဟံ ပါလေတိ။",
             "paliRoman": "Jeṭṭhabhātā gehaṃ pāleti.",
-            "translateMm": "အစ်ကိုကြီးသည် အိမ်ကို စောင့်ရှောက်၏။",
+            "translateMm": "အစ်ကိုကြီးက အိမ်ကို စောင့်ရှောက်တယ်။",
             "translateEn": "The elder brother takes care of the house."
           }
         },
@@ -123,7 +123,7 @@
           "example": {
             "paliMm": "ကနိဋ္ဌဘာတာ ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
             "paliRoman": "Kaniṭṭhabhātā vijjālayaṃ gacchati.",
-            "translateMm": "ညီကလေးသည် ကျောင်းသို့ သွား၏။",
+            "translateMm": "ညီကလေးက ကျောင်းကို သွားတယ်။",
             "translateEn": "The younger brother goes to school."
           }
         },
@@ -135,7 +135,7 @@
           "example": {
             "paliMm": "ဇေဋ္ဌဘဂိနီ အာဟာရံ ပစတိ။",
             "paliRoman": "Jeṭṭhabhaginī āhāraṃ pacati.",
-            "translateMm": "အစ်မကြီးသည် အာဟာရကို ချက်ပြုတ်၏။",
+            "translateMm": "အစ်မကြီးက ထမင်းဟင်း ချက်တယ်။",
             "translateEn": "The elder sister cooks food."
           }
         },
@@ -147,7 +147,7 @@
           "example": {
             "paliMm": "ကနိဋ္ဌဘဂိနီ ပေါတ္ထကံ ပဌတိ။",
             "paliRoman": "Kaniṭṭhabhaginī potthakaṃ paṭhati.",
-            "translateMm": "ညီမလေးသည် စာအုပ်ကို ဖတ်၏။",
+            "translateMm": "ညီမလေးက စာအုပ်ကို ဖတ်တယ်။",
             "translateEn": "The younger sister reads a book."
           }
         },
@@ -157,9 +157,9 @@
           "translateMm": "မြေး",
           "translateEn": "Grandson",
           "example": {
-            "paliMm": "နတ္တာ အယျကံ ဥပဋ္ဌာဟတိ။",
-            "paliRoman": "Nattā ayyakaṃ upaṭṭhāhati.",
-            "translateMm": "မြေးသည် အဘိုးကို လုပ်ကျွေးပြုစု၏။",
+            "paliMm": "နတ္တာ အယျကံ ဥပဋ္ဌဟတိ။",
+            "paliRoman": "Nattā ayyakaṃ upaṭṭhahati.",
+            "translateMm": "မြေးက အဘိုးကို ပြုစုစောင့်ရှောက်တယ်။",
             "translateEn": "The grandson serves his grandfather."
           }
         },
@@ -171,7 +171,7 @@
           "example": {
             "paliMm": "ဘတ္တာ ကမ္မံ ကရောတိ။",
             "paliRoman": "Bhattā kammaṃ karoti.",
-            "translateMm": "လင်သည် အလုပ်ကို ပြုလုပ်၏။",
+            "translateMm": "ခင်ပွန်းက အလုပ်လုပ်တယ်။",
             "translateEn": "The husband works."
           }
         },
@@ -183,7 +183,7 @@
           "example": {
             "paliMm": "ဘရိယာ ဂေဟံ ပဋိဇဂ္ဂတိ။",
             "paliRoman": "Bhariyā gehaṃ paṭijaggati.",
-            "translateMm": "မယားသည် အိမ်ကို ထိန်းသိမ်းစောင့်ရှောက်၏။",
+            "translateMm": "ဇနီးက အိမ်ကို ထိန်းသိမ်းစောင့်ရှောက်တယ်။",
             "translateEn": "The wife takes care of the home."
           }
         },
@@ -193,9 +193,9 @@
           "translateMm": "ဘကြီး",
           "translateEn": "Paternal uncle (father's elder brother)",
           "example": {
-            "paliMm": "မဟာပိတာ ဓမ္မံ သုဏောတိ။",
+            "paliMm": "မဟာပိတာ ဓမ္မံ သုဏာတိ။",
             "paliRoman": "Mahāpitā dhammaṃ suṇāti.",
-            "translateMm": "ဘကြီးသည် တရားတော်ကို နာယူ၏။",
+            "translateMm": "ဘကြီးက တရားတော်ကို နာယူတယ်။",
             "translateEn": "The paternal uncle (father's elder brother) listens to the Dhamma."
           }
         },
@@ -207,7 +207,7 @@
           "example": {
             "paliMm": "စူဠပိတာ ခေတ္တံ ဂစ္ဆတိ။",
             "paliRoman": "Cūḷapitā khettaṃ gacchati.",
-            "translateMm": "ဘထွေးသည် လယ်ကွင်းသို့ သွား၏။",
+            "translateMm": "ဘထွေးက လယ်ကွင်းကို သွားတယ်။",
             "translateEn": "The paternal uncle (father's younger brother) goes to the field."
           }
         },
@@ -219,7 +219,7 @@
           "example": {
             "paliMm": "မာတုလော နဂရတော အာဂစ္ဆတိ။",
             "paliRoman": "Mātulo nagarato āgacchati.",
-            "translateMm": "ဦးလေးသည် မြို့မှ လာ၏။",
+            "translateMm": "ဦးလေးက မြို့ကနေ လာတယ်။",
             "translateEn": "The maternal uncle comes from the city."
           }
         },
@@ -231,8 +231,8 @@
           "example": {
             "paliMm": "မာတုလာနီ ဒါနံ ဒေတိ။",
             "paliRoman": "Mātulānī dānaṃ deti.",
-            "translateMm": "အဒွေးသည် အလှူဒါန ပေး၏။",
-            "translateEn": "The aunt (uncle’s wife) gives alms."
+            "translateMm": "အဒွေးက အလှူဒါန ပေးတယ်။",
+            "translateEn": "The aunt (uncle's wife) gives alms."
           }
         },
         {
@@ -243,7 +243,7 @@
           "example": {
             "paliMm": "မာတုစ္ဆာ ဗာလံ သိနေဟေတိ။",
             "paliRoman": "Mātucchā bālaṃ sineheti.",
-            "translateMm": "မိထွေးသည် ကလေးကို ချစ်ခင်၏။",
+            "translateMm": "မိထွေးက ကလေးကို ချစ်ခင်တယ်။",
             "translateEn": "The mother's sister loves the child."
           }
         },
@@ -255,7 +255,7 @@
           "example": {
             "paliMm": "ပိတုစ္ဆာ ဝိဟာရံ ဂစ္ဆတိ။",
             "paliRoman": "Pitucchā vihāraṃ gacchati.",
-            "translateMm": "အရီးသည် ကျောင်းတိုက်သို့ သွား၏။",
+            "translateMm": "အရီးက ကျောင်းတိုက်ကို သွားတယ်။",
             "translateEn": "The father's sister goes to the monastery."
           }
         },
@@ -267,7 +267,7 @@
           "example": {
             "paliMm": "ဇာမာတာ သဿုရံ ဝန္ဒတိ။",
             "paliRoman": "Jāmātā sassuraṃ vandati.",
-            "translateMm": "သမက်သည် ယောက္ခမကို ရှိခိုး၏။",
+            "translateMm": "သမက်က ယောက္ခမကို ရှိခိုးတယ်။",
             "translateEn": "The son-in-law respects his father-in-law."
           }
         },
@@ -277,9 +277,9 @@
           "translateMm": "ချွေးမ",
           "translateEn": "Daughter-in-law",
           "example": {
-            "paliMm": "သုဏိသာ သဿုံ ဥပဋ္ဌာဟတိ။",
-            "paliRoman": "Suṇisā sassuṃ upaṭṭhāhati.",
-            "translateMm": "ချွေးမသည် ယောက္ခမကို လုပ်ကျွေးပြုစု၏။",
+            "paliMm": "သုဏိသာ သဿုံ ဥပဋ္ဌဟတိ။",
+            "paliRoman": "Suṇisā sassuṃ upaṭṭhahati.",
+            "translateMm": "ချွေးမက ယောက္ခမကို ပြုစုစောင့်ရှောက်တယ်။",
             "translateEn": "The daughter-in-law serves her mother-in-law."
           }
         },
@@ -291,7 +291,7 @@
           "example": {
             "paliMm": "သာလော မိတ္တေန သဒ္ဓိံ သမ္ဘာသတိ။",
             "paliRoman": "Sālo mittena saddhiṃ sambhāsati.",
-            "translateMm": "ယောက်ဖသည် မိတ်ဆွေနှင့်အတူ စကားပြောဆို၏။",
+            "translateMm": "ယောက်ဖက မိတ်ဆွေနဲ့အတူ စကားပြောနေတယ်။",
             "translateEn": "The brother-in-law talks with a friend."
           }
         },
@@ -303,7 +303,7 @@
           "example": {
             "paliMm": "နနန္ဒာ ပုပ္ဖံ သဉ္စိနာတိ။",
             "paliRoman": "Nanandā pupphaṃ sañcināti.",
-            "translateMm": "ယောက်မသည် ပန်းကို ဆုဆောင်း၏/သီကုံး၏။",
+            "translateMm": "ယောက်မက ပန်းတွေ စုဆောင်းတယ်/သီကုံးတယ်။",
             "translateEn": "The sister-in-law collects flowers."
           }
         },
@@ -315,8 +315,8 @@
           "example": {
             "paliMm": "ဘာဂိနေယျော ပါဠိဘာသံ သိက္ခတိ။",
             "paliRoman": "Bhāgineyyo pāḷibhāsaṃ sikkhati.",
-            "translateMm": "တူသည် ပါဠိဘာသာကို သင်ယူ၏။",
-            "translateEn": "The nephew learns the Pali language."
+            "translateMm": "တူက ပါဠိဘာသာကို သင်ယူနေတယ်။",
+            "translateEn": "The nephew learns the Pāḷi language."
           }
         },
         {
@@ -327,7 +327,7 @@
           "example": {
             "paliMm": "ဘာဂိနေယျာ ပဏ္ဏံ လိခတိ။",
             "paliRoman": "Bhāgineyyā paṇṇaṃ likhati.",
-            "translateMm": "တူမသည် စာတစ်စောင် ရေး၏။",
+            "translateMm": "တူမက စာတစ်စောင် ရေးနေတယ်။",
             "translateEn": "The niece writes a letter."
           }
         },
@@ -339,7 +339,7 @@
           "example": {
             "paliMm": "အယျကော ဂေဟေ နိသီဒတိ။",
             "paliRoman": "Ayyako gehe nisīdati.",
-            "translateMm": "အဘိုးသည် အိမ်၌ ထိုင်၏။",
+            "translateMm": "အဘိုးက အိမ်မှာ ထိုင်နေတယ်။",
             "translateEn": "The grandfather sits at home."
           }
         },
@@ -351,8 +351,8 @@
           "example": {
             "paliMm": "အယျိကာ ဇာတကံ ဝဒတိ။",
             "paliRoman": "Ayyikā jātakaṃ vadati.",
-            "translateMm": "အဘွားသည် ဇာတ်တော်ကို ပြောပြ၏။",
-            "translateEn": "The grandmother tells a Jataka story."
+            "translateMm": "အဘွားက ဇာတ်တော်ကို ပြောပြနေတယ်။",
+            "translateEn": "The grandmother tells a Jātaka story."
           }
         },
         {
@@ -363,7 +363,7 @@
           "example": {
             "paliMm": "သဿု သုဏိသံ သာဓု ပဋိဇဂ္ဂတိ။",
             "paliRoman": "Sassu suṇisaṃ sādhu paṭijaggati.",
-            "translateMm": "ယောက္ခမသည် ချွေးမကို ကောင်းစွာ စောင့်ရှောက်၏။",
+            "translateMm": "ယောက္ခမက ချွေးမကို ကောင်းကောင်း စောင့်ရှောက်တယ်။",
             "translateEn": "The mother-in-law takes good care of the daughter-in-law."
           }
         },
@@ -375,7 +375,7 @@
           "example": {
             "paliMm": "သဿုရော ဇာမာတရာ သဒ္ဓိံ စရတိ။",
             "paliRoman": "Sassuro jāmātarā saddhiṃ carati.",
-            "translateMm": "ယောက္ခမသည် သမက်နှင့်အတူ လှည့်လည်၏။",
+            "translateMm": "ယောက္ခမက သမက်နဲ့အတူ လမ်းလျှောက်ထွက်တယ်။",
             "translateEn": "The father-in-law walks together with his son-in-law."
           }
         }
@@ -393,7 +393,7 @@
           "example": {
             "paliMm": "ရတ္တံ ပုပ္ဖံ ဝိကသတိ။",
             "paliRoman": "Rattaṃ pupphaṃ vikasati.",
-            "translateMm": "အနီရောင်ပန်းသည် ပွင့်၏။",
+            "translateMm": "အနီရောင်ပန်းက ပွင့်နေတယ်။",
             "translateEn": "The red flower blooms."
           }
         },
@@ -403,9 +403,9 @@
           "translateMm": "အပြာရောင်",
           "translateEn": "Blue",
           "example": {
-            "paliMm": "နီလံ အာကသံ သုန္ဒရံ ဟောတိ။",
-            "paliRoman": "Nīlaṃ ākasaṃ sundaraṃ hoti.",
-            "translateMm": "အပြာရောင် ကောင်းကင်သည် လှပ၏။",
+            "paliMm": "နီလော အာကာသော သုန္ဒရော ဟောတိ။",
+            "paliRoman": "Nīlo ākāso sundaro hoti.",
+            "translateMm": "အပြာရောင် ကောင်းကင်က လှပတယ်။",
             "translateEn": "The blue sky is beautiful."
           }
         },
@@ -415,9 +415,9 @@
           "translateMm": "အဝါရောင်",
           "translateEn": "Yellow",
           "example": {
-            "paliMm": "သမဏော ပီတံ စီဝရံ ပာရုပတိ။",
+            "paliMm": "သမဏော ပီတံ စီဝရံ ပါရုပတိ။",
             "paliRoman": "Samaṇo pītaṃ cīvaraṃ pārupati.",
-            "translateMm": "ရဟန်းသည် အဝါရောင် သင်္ကန်းကို ဝတ်ရုံ၏။",
+            "translateMm": "ရဟန်းတော်က အဝါရောင် သင်္ကန်းကို ဝတ်ရုံတော်မူတယ်။",
             "translateEn": "The monk wears a yellow robe."
           }
         },
@@ -427,9 +427,9 @@
           "translateMm": "အဖြူရောင်",
           "translateEn": "White",
           "example": {
-            "paliMm": "သေတော ဟံသော သရောသိံ နဟာယတိ။",
-            "paliRoman": "Seto haṃso sarasiṃ nahāyati.",
-            "translateMm": "အဖြူရောင် ငန်းသည် ရေကန်၌ ရေချိုး၏။",
+            "paliMm": "သေတော ဟံသော သရသိ နဟာယတိ။",
+            "paliRoman": "Seto haṃso sarasi nahāyati.",
+            "translateMm": "အဖြူရောင် ငန်းက ရေကန်မှာ ရေချိုးနေတယ်။",
             "translateEn": "The white swan bathes in the lake."
           }
         },
@@ -441,7 +441,7 @@
           "example": {
             "paliMm": "ကဏှော ကာကော ရုက္ခေ နိသီဒတိ။",
             "paliRoman": "Kaṇho kāko rukkhe nisīdati.",
-            "translateMm": "အနက်ရောင် ကျီးကန်းသည် သစ်ပင်၌ ထိုင်၏/နား၏။",
+            "translateMm": "အနက်ရောင် ကျီးကန်းက သစ်ပင်ပေါ်မှာ နားနေတယ်။",
             "translateEn": "The black crow sits on the tree."
           }
         },
@@ -453,7 +453,7 @@
           "example": {
             "paliMm": "ဟရိတံ ပဏ္ဏံ ရုက္ခာ ပတတိ။",
             "paliRoman": "Haritaṃ paṇṇaṃ rukkhā patati.",
-            "translateMm": "အစိမ်းရောင် သစ်ရွက်သည် သစ်ပင်မှ ကြွေကျ၏။",
+            "translateMm": "အစိမ်းရောင် သစ်ရွက်က သစ်ပင်ကနေ ကြွေကျတယ်။",
             "translateEn": "The green leaf falls from the tree."
           }
         }
@@ -470,8 +470,8 @@
           "translateEn": "Student",
           "example": {
             "paliMm": "သိဿော ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
-            "paliRoman": "Sisso satthālayaṃ gacchati.",
-            "translateMm": "ကျောင်းသားသည် ကျောင်းသို့ သွား၏။",
+            "paliRoman": "Sisso vijjālayaṃ gacchati.",
+            "translateMm": "ကျောင်းသားက ကျောင်းကို သွားနေတယ်။",
             "translateEn": "The student goes to school."
           }
         },
@@ -483,7 +483,7 @@
           "example": {
             "paliMm": "အာစရိယော သိဿာနံ ဗျာကရဏံ ဝါစေတိ။",
             "paliRoman": "Ācariyo sissānaṃ byākaraṇaṃ vāceti.",
-            "translateMm": "ဆရာသည် ကျောင်းသားတို့အား သဒ္ဒါကျမ်းကို သင်ကြားပေး၏။",
+            "translateMm": "ဆရာက ကျောင်းသားတွေကို သဒ္ဒါကျမ်း သင်ကြားပေးနေတယ်။",
             "translateEn": "The teacher teaches grammar to the students."
           }
         },
@@ -495,7 +495,7 @@
           "example": {
             "paliMm": "သိဿော ပေါတ္ထကံ ဥပဓာရေတိ။",
             "paliRoman": "Sisso potthakaṃ upadhāreti.",
-            "translateMm": "ကျောင်းသားသည် စာအုပ်ကို လေ့လာကြည့်ရှု၏။",
+            "translateMm": "ကျောင်းသားက စာအုပ်ကို လေ့လာကြည့်ရှုနေတယ်။",
             "translateEn": "The student studies the book."
           }
         },
@@ -507,8 +507,8 @@
           "example": {
             "paliMm": "အဟံ လေခနိယာ လိခါမိ။",
             "paliRoman": "Ahaṃ lekhaniyā likhāmi.",
-            "translateMm": "ငါသည် ဖောင်တိန်ဖြင့် စာရေး၏။",
-            "translateEn": "I write a letter with a pen."
+            "translateMm": "ငါ ဖောင်တိန်နဲ့ စာရေးတယ်။",
+            "translateEn": "I write with a pen."
           }
         },
         {
@@ -519,19 +519,19 @@
           "example": {
             "paliMm": "အာစရိယော ဖလကေ အက္ခရာနိ လိခတိ။",
             "paliRoman": "Ācariyo phalake akkharāni likhati.",
-            "translateMm": "ဆရာသည် ကျောက်သင်ပုန်း/ဘုတ်ပြားပေါ်၌ စာလုံးများကို ရေး၏။",
+            "translateMm": "ဆရာက ကျောက်သင်ပုန်း/ဘုတ်ပြားပေါ်မှာ စာလုံးတွေ ရေးနေတယ်။",
             "translateEn": "The teacher writes letters on the board."
           }
         },
         {
           "paliMm": "ဝိဇ္ဇာလယော (ပု)",
-          "paliRoman": "Satthālayo / Vijjālayo (M)",
+          "paliRoman": "Vijjālayo (M)",
           "translateMm": "ကောလိပ်/တက္ကသိုလ်",
           "translateEn": "University",
           "example": {
             "paliMm": "ဗဟူ သိဿာ ဝိဇ္ဇာလယေ သိက္ခန္တိ။",
             "paliRoman": "Bahū sissā vijjālaye sikkhanti.",
-            "translateMm": "များစွာသော ကျောင်းသားတို့သည် တက္ကသိုလ်၌ ပညာသင်ယူကြ၏။",
+            "translateMm": "ကျောင်းသားအများကြီးက တက္ကသိုလ်မှာ ပညာသင်ယူနေကြတယ်။",
             "translateEn": "Many students study at the university."
           }
         }
@@ -555,7 +555,7 @@
           "example": {
             "paliMm": "ကုမ္ဘီလော နဒိယံ ဝသတိ။",
             "paliRoman": "Kumbhīlo nadiyaṃ vasati.",
-            "translateMm": "မိကျောင်းသည် မြစ်၌ နေ၏။",
+            "translateMm": "မိကျောင်းက မြစ်ထဲမှာ နေတယ်။",
             "translateEn": "The crocodile lives in the river."
           }
         },
@@ -565,9 +565,9 @@
           "translateMm": "လိပ်",
           "translateEn": "Turtle",
           "example": {
-            "paliMm": "ကစ္ဆပေါ သရောသိံ သနိကံ ဂစ္ဆတိ။",
-            "paliRoman": "Kacchapo sarasiṃ sanikaṃ gacchati.",
-            "translateMm": "လိပ်သည် ရေကန်သို့ ဖြေးဖြေး သွား၏။",
+            "paliMm": "ကစ္ဆပေါ သရံ သနိကံ ဂစ္ဆတိ။",
+            "paliRoman": "Kacchapo saraṃ sanikaṃ gacchati.",
+            "translateMm": "လိပ်က ရေကန်ကို ဖြည်းဖြည်း သွားနေတယ်။",
             "translateEn": "The turtle goes slowly to the pond."
           }
         },
@@ -579,26 +579,26 @@
           "example": {
             "paliMm": "ကက္ကဋကော ရဟဒေ စရတိ။",
             "paliRoman": "Kakkaṭako rahade carati.",
-            "translateMm": "ဂဏန်းသည် အိုင်၌ လှည့်လည်၏။",
+            "translateMm": "ဂဏန်းက ရေအိုင်ထဲမှာ သွားလာနေတယ်။",
             "translateEn": "The crab walks in the pool."
           }
         },
         {
-          "paliMm": "သံသုမာရော (ပု)",
+          "paliMm": "သုံသုမာရော (ပု)",
           "paliRoman": "Suṃsumāro (M)",
           "translateMm": "ရေဝက်/လင်းပိုင်",
           "translateEn": "Porpoise / Dolphin",
           "example": {
-            "paliMm": "သံသုမာရော မဟာသမုဒ္ဒေ ဥပ္ပတတိ။",
+            "paliMm": "သုံသုမာရော မဟာသမုဒ္ဒေ ဥပ္ပတတိ။",
             "paliRoman": "Suṃsumāro mahāsamudde uppatati.",
-            "translateMm": "ရေဝက်/လင်းပိုင်သည် သမုဒ္ဒရာကြီး၌ ခုန်ပျံ၏။",
+            "translateMm": "ရေဝက်/လင်းပိုင်က သမုဒ္ဒရာကြီးထဲမှာ ခုန်ပျံနေတယ်။",
             "translateEn": "The dolphin leaps in the ocean."
           }
         }
       ]
     },
     {
-      "titleMm": "ကုန်နေတိရိစ္ဆာန်များ",
+      "titleMm": "ကုန်းနေတိရိစ္ဆာန်များ",
       "titleEn": "Land Animals",
       "vocabList": [
         {
@@ -609,7 +609,7 @@
           "example": {
             "paliMm": "သီဟော ဝနေ နဒတိ။",
             "paliRoman": "Sīho vane nadati.",
-            "translateMm": "ခြင်္သေ့သည် တော၌ ဟိန်းဟောက်၏။",
+            "translateMm": "ခြင်္သေ့က တောထဲမှာ ဟိန်းဟောက်နေတယ်။",
             "translateEn": "The lion roars in the forest."
           }
         },
@@ -621,7 +621,7 @@
           "example": {
             "paliMm": "ဗျဂ္ဃော ပဗ္ဗတေ စရတိ။",
             "paliRoman": "Byaggho pabbate carati.",
-            "translateMm": "ကျားသည် တောင်ပေါ်၌ လှည့်လည်၏။",
+            "translateMm": "ကျားက တောင်ပေါ်မှာ လှည့်လည်သွားလာနေတယ်။",
             "translateEn": "The tiger roams on the mountain."
           }
         },
@@ -633,7 +633,7 @@
           "example": {
             "paliMm": "ဟတ္ထီ ဝိပိနေ ပဏ္ဏာနိ ခါဒတိ။",
             "paliRoman": "Hatthī vipine paṇṇāni khādati.",
-            "translateMm": "ဆင်သည် တောအုပ်အတွင်း၌ သစ်ရွက်များကို စား၏။",
+            "translateMm": "ဆင်က တောအုပ်ထဲမှာ သစ်ရွက်တွေ စားနေတယ်။",
             "translateEn": "The elephant eats leaves in the forest."
           }
         },
@@ -645,7 +645,7 @@
           "example": {
             "paliMm": "အဿော မဂ္ဂေ သီဃံ ဓာဝတိ။",
             "paliRoman": "Asso magge sīghaṃ dhāvati.",
-            "translateMm": "မြင်းသည် လမ်း၌ မြန်မြန် ပြေး၏။",
+            "translateMm": "မြင်းက လမ်းပေါ်မှာ မြန်မြန် ပြေးနေတယ်။",
             "translateEn": "The horse runs fast on the road."
           }
         },
@@ -657,7 +657,7 @@
           "example": {
             "paliMm": "ဂေါနော ခေတ္တေ တိဏံ ခါဒတိ။",
             "paliRoman": "Gono khette tiṇaṃ khādati.",
-            "translateMm": "နွားသည် လယ်ကွင်း၌ မြက်ကို စား၏။",
+            "translateMm": "နွားက လယ်ကွင်းထဲမှာ မြက်စားနေတယ်။",
             "translateEn": "The ox eats grass in the field."
           }
         },
@@ -667,9 +667,9 @@
           "translateMm": "ခွေး",
           "translateEn": "Dog",
           "example": {
-            "paliMm": "သုနခေါ ဂဟေ ဝသတိ။",
-            "paliRoman": "Sunakho gahe vasati.",
-            "translateMm": "ခွေးသည် အိမ်၌ နေ၏။",
+            "paliMm": "သုနခေါ ဂေဟေ ဝသတိ။",
+            "paliRoman": "Sunakho gehe vasati.",
+            "translateMm": "ခွေးက အိမ်မှာ နေတယ်။",
             "translateEn": "The dog lives at home."
           }
         }
@@ -685,9 +685,9 @@
           "translateMm": "ငှက်",
           "translateEn": "Bird",
           "example": {
-            "paliMm": "သကုဏော အာကသေ ဍေတိ။",
-            "paliRoman": "Sakuṇo ākase ḍeti.",
-            "translateMm": "ငှက်သည် ကောင်းကင်၌ ပျံသန်း၏။",
+            "paliMm": "သကုဏော အာကာသေ ဍေတိ။",
+            "paliRoman": "Sakuṇo ākāse ḍeti.",
+            "translateMm": "ငှက်က ကောင်းကင်မှာ ပျံသန်းနေတယ်။",
             "translateEn": "The bird flies in the sky."
           }
         },
@@ -699,7 +699,7 @@
           "example": {
             "paliMm": "ကာကော ရုက္ခသာခါယံ နိသီဒတိ။",
             "paliRoman": "Kāko rukkhasākhāyaṃ nisīdati.",
-            "translateMm": "ကျီးကန်းသည် သစ်ခက်၌ ထိုင်၏/နား၏။",
+            "translateMm": "ကျီးကန်းက သစ်ကိုင်းပေါ်မှာ နားနေတယ်။",
             "translateEn": "The crow sits on the tree branch."
           }
         },
@@ -711,7 +711,7 @@
           "example": {
             "paliMm": "မယူရော ပဗ္ဗတေ နစ္စတိ။",
             "paliRoman": "Mayūro pabbate naccati.",
-            "translateMm": "ဥဒေါင်းသည် တောင်ပေါ်၌ ကခုန်၏။",
+            "translateMm": "ဥဒေါင်းက တောင်ပေါ်မှာ ကခုန်နေတယ်။",
             "translateEn": "The peacock dances on the mountain."
           }
         },
@@ -721,9 +721,9 @@
           "translateMm": "ဟင်္သာ/ငန်း",
           "translateEn": "Swan / Goose",
           "example": {
-            "paliMm": "ဟံသော ပဒုမသရသိံ နဟာယတိ။",
-            "paliRoman": "Haṃso padumasarasiṃ nahāyati.",
-            "translateMm": "ဟင်္သာ/ငန်းသည် ကြာကန်၌ ရေချိုး၏။",
+            "paliMm": "ဟံသော ပဒုမသရသိ နဟာယတိ။",
+            "paliRoman": "Haṃso padumasarasi nahāyati.",
+            "translateMm": "ဟင်္သာ/ငန်းက ကြာကန်မှာ ရေချိုးနေတယ်။",
             "translateEn": "The swan bathes in the lotus pond."
           }
         },
@@ -735,7 +735,7 @@
           "example": {
             "paliMm": "မက္ခိကာ ဖလေ ဍေတိ။",
             "paliRoman": "Makkhikā phale ḍeti.",
-            "translateMm": "ယင်ကောင်သည် သစ်သီးပေါ်၌ ပျံသန်း၏။",
+            "translateMm": "ယင်ကောင်က သစ်သီးပေါ်မှာ ပျံဝဲနေတယ်။",
             "translateEn": "The fly flies over the fruit."
           }
         },
@@ -747,7 +747,7 @@
           "example": {
             "paliMm": "ဘမရော ပုပ္ဖေ မဓုံ သဉ္စိနာတိ။",
             "paliRoman": "Bhamaro pupphe madhuṃ sañcināti.",
-            "translateMm": "ပျားသည် ပန်း၌ ပျားရည်ကို ဆည်းပူး၏။",
+            "translateMm": "ပျားက ပန်းပွင့်ကနေ ပျားရည် စုဆောင်းနေတယ်။",
             "translateEn": "The bee collects honey from the flower."
           }
         }
@@ -763,9 +763,9 @@
           "translateMm": "အဝတ်",
           "translateEn": "Cloth / dress",
           "example": {
-            "paliMm": "သီသေန သုဒ္ဓံ ဝတ္ထံ ဓာရီယတိ။",
-            "paliRoman": "Sissena suddhaṃ vatthaṃ dhārīyati.",
-            "translateMm": "ကျောင်းသားသည် သန့်ရှင်းသော အဝတ်ကို ဝတ်ဆင်၏။",
+            "paliMm": "သိဿော သုဒ္ဓံ ဝတ္ထံ ဓာရေတိ။",
+            "paliRoman": "Sisso suddhaṃ vatthaṃ dhāreti.",
+            "translateMm": "ကျောင်းသားက သန့်ရှင်းတဲ့ အဝတ်ကို ဝတ်ဆင်တယ်။",
             "translateEn": "The student wears clean cloth/dress."
           }
         },
@@ -777,7 +777,7 @@
           "example": {
             "paliMm": "အဟံ ကပ္ပါသိကံ ဝတ္ထံ ဣစ္ဆာမိ။",
             "paliRoman": "Ahaṃ kappāsikaṃ vatthaṃ icchāmi.",
-            "translateMm": "ငါသည် ဝါချည်အဝတ်ကို လိုချင်၏။",
+            "translateMm": "ငါ ဝါချည်အဝတ်ကို လိုချင်တယ်။",
             "translateEn": "I want cotton cloth."
           }
         },
@@ -789,7 +789,7 @@
           "example": {
             "paliMm": "ကောသေယျံ ဝတ္ထံ မဟဂ္ဃံ ဟောတိ။",
             "paliRoman": "Koseyyaṃ vatthaṃ mahagghaṃ hoti.",
-            "translateMm": "ပိုးချည်အဝတ်သည် အဖိုးတန်/ဈေးကြီး၏။",
+            "translateMm": "ပိုးချည်အဝတ်က အဖိုးတန်/ဈေးကြီးတယ်။",
             "translateEn": "Silk cloth is expensive."
           }
         },
@@ -801,7 +801,7 @@
           "example": {
             "paliMm": "သမဏော သုန္ဒရံ နိဝါသနံ နိဝါသေတိ။",
             "paliRoman": "Samaṇo sundaraṃ nivāsanaṃ nivāseti.",
-            "translateMm": "ရဟန်းသည် လှပသော ခါးဝတ်ကို ဝတ်ရုံ၏။",
+            "translateMm": "ရဟန်းတော်က လှပတဲ့ ခါးဝတ်ကို ဝတ်ရုံတော်မူတယ်။",
             "translateEn": "The monk wears a proper lower garment."
           }
         },
@@ -813,7 +813,7 @@
           "example": {
             "paliMm": "ဥပါသကော သေတံ ဥတ္တရီယံ ပါရုပတိ။",
             "paliRoman": "Upāsako setaṃ uttarīyaṃ pārupati.",
-            "translateMm": "ဥပါသကာသည် အဖြူရောင် အပေါ်ရုံကို ခြုံရုံ၏။",
+            "translateMm": "ဥပါသကာက အဖြူရောင် အပေါ်ရုံကို ခြုံရုံတယ်။",
             "translateEn": "The lay devotee wears a white upper garment."
           }
         },
@@ -825,7 +825,7 @@
           "example": {
             "paliMm": "ပုရိသော ရတ္တံ ကဉ္စုကံ ပရိဒဟာတိ။",
             "paliRoman": "Puriso rattaṃ kañcukaṃ paridahāti.",
-            "translateMm": "ယောက်ျားသည် အနီရောင် အင်္ကျီကို ဝတ်ဆင်၏။",
+            "translateMm": "ယောက်ျားက အနီရောင် အင်္ကျီကို ဝတ်ဆင်တယ်။",
             "translateEn": "The man wears a red jacket/coat."
           }
         },
@@ -835,21 +835,21 @@
           "translateMm": "ရှပ်အင်္ကျီ",
           "translateEn": "Shirt",
           "example": {
-            "paliMm": "သတ္ထာရစာရီ သုက္ကံ အန္တရကဉ္စုကံ ဓာရေတိ။",
-            "paliRoman": "Satthāracārī sukkaṃ antarakañcukaṃ dhāreti.",
-            "translateMm": "ကျောင်းသားသည် အဖြူရောင် ရှပ်အင်္ကျီကို ဝတ်ဆင်၏။",
+            "paliMm": "သိဿော သုက္ကံ အန္တရကဉ္စုကံ ဓာရေတိ။",
+            "paliRoman": "Sisso sukkaṃ antarakañcukaṃ dhāreti.",
+            "translateMm": "ကျောင်းသားက အဖြူရောင် ရှပ်အင်္ကျီကို ဝတ်ဆင်တယ်။",
             "translateEn": "The student wears a white shirt."
           }
         },
         {
-          "paliMm": "ကမ္ဗလံ (ပု)",
-          "paliRoman": "Kambalaṃ (M)",
-          "translateMm": "သကလတ်၊ စောင်းပါး",
+          "paliMm": "ကမ္ဗလံ (န)",
+          "paliRoman": "Kambalaṃ (N)",
+          "translateMm": "သကလတ်၊ စောင်ပါး",
           "translateEn": "Blanket / woolen cloth",
           "example": {
             "paliMm": "သီတကာလေ အဟံ ကမ္ဗလံ ပါရုပါမိ။",
             "paliRoman": "Sītakāle ahaṃ kambalaṃ pārupāmi.",
-            "translateMm": "ဆောင်းရာသီ၌ ငါသည် သကလတ်/စောင်းပါးကို ခြုံ၏။",
+            "translateMm": "ဆောင်းရာသီမှာ ငါ သကလတ်/စောင်ပါးကို ခြုံတယ်။",
             "translateEn": "In the cold season, I cover myself with a blanket."
           }
         },
@@ -861,7 +861,7 @@
           "example": {
             "paliMm": "ကဉ္စုကဿ ဂီဝေယျံ သုန္ဒရံ ဟောတိ။",
             "paliRoman": "Kañcukassa gīveyyaṃ sundaraṃ hoti.",
-            "translateMm": "အင်္ကျီ၏ လည်ပတ်သည် လှပ၏။",
+            "translateMm": "အင်္ကျီရဲ့ လည်ပတ်က လှပတယ်။",
             "translateEn": "The collar of the jacket is beautiful."
           }
         },
@@ -873,7 +873,7 @@
           "example": {
             "paliMm": "သော ကဉ္စုကေ ဂဏ္ဌိံ ဗန္ဓတိ။",
             "paliRoman": "So kañcuke gaṇṭhiṃ bandhati.",
-            "translateMm": "သူသည် အင်္ကျီ၌ ကြယ်သီးကို တပ်၏။",
+            "translateMm": "သူ အင်္ကျီမှာ ကြယ်သီးတပ်နေတယ်။",
             "translateEn": "He fastens the button on the coat."
           }
         },
@@ -885,7 +885,7 @@
           "example": {
             "paliMm": "ပုရိသော သီသေ နာလိပဋ္ဋံ ဓာရေတိ။",
             "paliRoman": "Puriso sīse nālipaṭṭaṃ dhāreti.",
-            "translateMm": "ယောက်ျားသည် ခေါင်းပေါ်၌ ဦးထုပ်ကို ဆောင်း၏။",
+            "translateMm": "ယောက်ျားက ခေါင်းပေါ်မှာ ဦးထုပ်ဆောင်းထားတယ်။",
             "translateEn": "The man wears a hat on his head."
           }
         },
@@ -897,7 +897,7 @@
           "example": {
             "paliMm": "ရာဇာ သုဝဏ္ဏမယံ သီသဝေဌနံ ဗန္ဓတိ။",
             "paliRoman": "Rājā suvaṇṇamayaṃ sīsaveṭhanaṃ bandhati.",
-            "translateMm": "မင်းသည် ရွှေဖြင့်ပြီးသော ဦးရစ်ခေါင်းပေါင်းကို ပေါင်း၏။",
+            "translateMm": "ဘုရင်က ရွှေနဲ့လုပ်ထားတဲ့ ဦးရစ်ခေါင်းပေါင်းကို ပေါင်းထားတယ်။",
             "translateEn": "The king binds a golden turban on his head."
           }
         },
@@ -909,7 +909,7 @@
           "example": {
             "paliMm": "ရာဇာ မုဒ္ဓနိ ကိရီဋံ ဓာရေတိ။",
             "paliRoman": "Rājā muddhani kirīṭaṃ dhāreti.",
-            "translateMm": "မင်းသည် ဦးခေါင်းထက်၌ သရဖူကို ဆောင်း၏။",
+            "translateMm": "ဘုရင်က ဦးခေါင်းထက်မှာ သရဖူဆောင်းထားတယ်။",
             "translateEn": "The king wears a crown on his head."
           }
         },
@@ -921,7 +921,7 @@
           "example": {
             "paliMm": "ရာဇဒေဝီ သုဝဏ္ဏမယံ ဥဏှီသံ ဓာရေတိ။",
             "paliRoman": "Rājadevī suvaṇṇamayaṃ uṇhīsaṃ dhāreti.",
-            "translateMm": "မိဖုရားကြီးသည် ရွှေဖြင့်ပြီးသော သင်းကျစ်ကို ဆင်မြန်း၏။",
+            "translateMm": "မိဖုရားကြီးက ရွှေနဲ့လုပ်ထားတဲ့ သင်းကျစ်ကို ဆင်မြန်းထားတယ်။",
             "translateEn": "The queen wears a golden frontlet."
           }
         },
@@ -933,7 +933,7 @@
           "example": {
             "paliMm": "ကညာ ကဏ္ဏေသု ကုဏ္ဍလာနိ ဓာရေတိ။",
             "paliRoman": "Kaññā kaṇṇesu kuṇḍalāni dhāreti.",
-            "translateMm": "အမျိုးသမီးငယ်သည် နားနှစ်ဖက်တို့၌ နားတောင်း/နားဆွဲများကို ဆင်မြန်း၏။",
+            "translateMm": "အမျိုးသမီးငယ်က နားနှစ်ဖက်မှာ နားတောင်း/နားဆွဲတွေ ဆင်မြန်းထားတယ်။",
             "translateEn": "The maiden wears earrings in her ears."
           }
         },
@@ -944,8 +944,8 @@
           "translateEn": "Bracelet",
           "example": {
             "paliMm": "နာရီ ဟတ္ထေ ဝလယံ ဓာရေတိ။",
-            "paliRoman": "Nārī hatte valayaṃ dhāreti.",
-            "translateMm": "အမျိုးသမီးသည် လက်၌ လက်ကောက်ကို ဆင်မြန်း၏။",
+            "paliRoman": "Nārī hatthe valayaṃ dhāreti.",
+            "translateMm": "အမျိုးသမီးက လက်မှာ လက်ကောက်ဝတ်ထားတယ်။",
             "translateEn": "The woman wears a bracelet on her hand."
           }
         },
@@ -957,7 +957,7 @@
           "example": {
             "paliMm": "ဒေဝီ ဂီဝါယံ ကဏ္ဌာဘူသနံ ဓာရေတိ။",
             "paliRoman": "Devī gīvāyaṃ kaṇṭhābhūsanaṃ dhāreti.",
-            "translateMm": "မိဖုရားသည် လည်ပင်း၌ လည်ဆွဲတန်ဆာကို ဆင်မြန်း၏။",
+            "translateMm": "မိဖုရားက လည်ပင်းမှာ လည်ဆွဲတန်ဆာ ဆင်မြန်းထားတယ်။",
             "translateEn": "The queen wears a necklace on her neck."
           }
         },
@@ -969,7 +969,7 @@
           "example": {
             "paliMm": "သာ မုတ္တာဝလိံ ကဏ္ဌေ ဓာရေတိ။",
             "paliRoman": "Sā muttāvaliṃ kaṇṭhe dhāreti.",
-            "translateMm": "သူမသည် လည်ပင်း၌ ပုလဲသွယ်ကို ဆင်မြန်း၏။",
+            "translateMm": "သူမက လည်ပင်းမှာ ပုလဲသွယ် ဆင်မြန်းထားတယ်။",
             "translateEn": "She wears a pearl necklace around her neck."
           }
         },
@@ -981,7 +981,7 @@
           "example": {
             "paliMm": "ရာဇာ အင်္ဂုလိယာ သုဝဏ္ဏမယံ မုဒ္ဒိကံ ဓာရေတိ။",
             "paliRoman": "Rājā aṅguliyā suvaṇṇamayaṃ muddikaṃ dhāreti.",
-            "translateMm": "မင်းသည် လက်ချောင်း၌ ရွှေဖြင့်ပြီးသော လက်စွပ်/တံဆိပ်လက်စွပ်ကို ဝတ်ဆင်၏။",
+            "translateMm": "ဘုရင်က လက်ချောင်းမှာ ရွှေနဲ့လုပ်ထားတဲ့ လက်စွပ်/တံဆိပ်လက်စွပ်ကို ဝတ်ထားတယ်။",
             "translateEn": "The king wears a golden signet ring on his finger."
           }
         },
@@ -993,7 +993,7 @@
           "example": {
             "paliMm": "သမဏော ကာယဗန္ဓနံ ဗန္ဓတိ။",
             "paliRoman": "Samaṇo kāyabandhanaṃ bandhati.",
-            "translateMm": "ရဟန်းသည် ခါးပတ်ကို ဖွဲ့ချည်၏။",
+            "translateMm": "ရဟန်းတော်က ခါးပတ်ကို ဖွဲ့ချည်တော်မူတယ်။",
             "translateEn": "The monk ties a waist band."
           }
         },
@@ -1005,7 +1005,7 @@
           "example": {
             "paliMm": "ကညာ ကဋိယံ မေခလံ ဓာရေတိ။",
             "paliRoman": "Kaññā kaṭiyaṃ mekhalaṃ dhāreti.",
-            "translateMm": "အမျိုးသမီးငယ်သည် ခါး၌ ခါးကြိုးတန်ဆာကို ဆင်မြန်း၏။",
+            "translateMm": "အမျိုးသမီးငယ်က ခါးမှာ ခါးကြိုးတန်ဆာ ဆင်မြန်းထားတယ်။",
             "translateEn": "The maiden wears a girdle around her waist."
           }
         },
@@ -1017,7 +1017,7 @@
           "example": {
             "paliMm": "ဒေဝီ ပါဒေသု ပါဒဒံ ဓာရေတိ။",
             "paliRoman": "Devī pādesu pādadaṃ dhāreti.",
-            "translateMm": "မိဖုရားသည် ခြေထောက်တို့၌ ခြေကျင်းကို ဆင်မြန်း၏။",
+            "translateMm": "မိဖုရားက ခြေထောက်တွေမှာ ခြေကျင်းဆင်မြန်းထားတယ်။",
             "translateEn": "The queen wears anklets on her feet."
           }
         },
@@ -1029,7 +1029,7 @@
           "example": {
             "paliMm": "ပုရိသော ပါဒေဟိ ဥပါဟနံ ပဋိမုဉ္စတိ။",
             "paliRoman": "Puriso pādehi upāhanaṃ paṭimuñcati.",
-            "translateMm": "ယောက်ျားသည် ခြေတို့၌ ဖိနပ်ကို စီး၏။",
+            "translateMm": "ယောက်ျားက ခြေထောက်မှာ ဖိနပ်စီးထားတယ်။",
             "translateEn": "The man wears shoes on his feet."
           }
         },
@@ -1039,9 +1039,9 @@
           "translateMm": "ခြေနင်း",
           "translateEn": "Slipper",
           "example": {
-            "paliMm": "သော ဂဟေ ပါဒုကံ အာရောဟတိ။",
-            "paliRoman": "So gahe pādukaṃ ārohati.",
-            "translateMm": "သူသည် အိမ်၌ ခြေနင်း/ခုံဖိနပ်ကို စီး၏။",
+            "paliMm": "သော ဂေဟေ ပါဒုကံ အာရောဟတိ။",
+            "paliRoman": "So gehe pādukaṃ ārohati.",
+            "translateMm": "သူ အိမ်ထဲမှာ ခြေနင်း/ခုံဖိနပ် စီးတယ်။",
             "translateEn": "He wears slippers inside the house."
           }
         },
@@ -1053,7 +1053,7 @@
           "example": {
             "paliMm": "ဥပါသကော အာတပေ ဆတ္တံ ဓာရေတိ။",
             "paliRoman": "Upāsako ātape chattaṃ dhāreti.",
-            "translateMm": "ဥပါသကာသည် နေပူထဲ၌ ထီးကို ဆောင်း၏။",
+            "translateMm": "ဥပါသကာက နေပူထဲမှာ ထီးဆောင်းထားတယ်။",
             "translateEn": "The devotee holds an umbrella in the sun."
           }
         },
@@ -1065,7 +1065,7 @@
           "example": {
             "paliMm": "သော ဟတ္ထပုဉ္ဆနေန ဟတ္ထေ ပုဉ္ဆတိ။",
             "paliRoman": "So hatthapuñchanena hatthe puñchati.",
-            "translateMm": "သူသည် လက်သုတ်ပဝါဖြင့် လက်များကို သုတ်၏။",
+            "translateMm": "သူ လက်သုတ်ပဝါနဲ့ လက်တွေကို သုတ်နေတယ်။",
             "translateEn": "He wipes his hands with a handkerchief."
           }
         },
@@ -1077,7 +1077,7 @@
           "example": {
             "paliMm": "သိဿော မုခပုဉ္ဆနေန မုခံ ပုဉ္ဆတိ။",
             "paliRoman": "Sisso mukhapuñchanena mukhaṃ puñchati.",
-            "translateMm": "ကျောင်းသားသည် မျက်နှာသုတ်ပဝါဖြင့် မျက်နှာကို သုတ်၏။",
+            "translateMm": "ကျောင်းသားက မျက်နှာသုတ်ပဝါနဲ့ မျက်နှာကို သုတ်နေတယ်။",
             "translateEn": "The student wipes his face with a towel."
           }
         }
@@ -1100,15 +1100,15 @@
           }
         },
         {
-          "paliMm": "သြဒန (ပု)",
+          "paliMm": "ဩဒန (ပု)",
           "paliRoman": "Odana (M)",
           "translateMm": "ထမင်း",
           "translateEn": "Cooked rice",
           "example": {
-            "paliMm": "သာ သြဒနံ ပစတိ။",
+            "paliMm": "သာ ဩဒနံ ပစတိ။",
             "paliRoman": "Sā odanaṃ pacati.",
-            "translateMm": "သူငယ်မလေးက ထမင်းချက်နေတယ်။",
-            "translateEn": "She is cooking rice."
+            "translateMm": "သူမက ထမင်းချက်နေတယ်။",
+            "translateEn": "She's cooking rice."
           }
         },
         {
@@ -1117,8 +1117,8 @@
           "translateMm": "ဟင်း",
           "translateEn": "Curry",
           "example": {
-            "paliMm": "ဣဒံ သောနိတံ သူပံ သာဒု ဟောတိ။",
-            "paliRoman": "Idaṃ sonitaṃ sūpaṃ sādu hoti.",
+            "paliMm": "အယံ ပစိတော သူပေါ သာဒု ဟောတိ။",
+            "paliRoman": "Ayaṃ pacito sūpo sādu hoti.",
             "translateMm": "ဒီချက်ထားတဲ့ဟင်းက အရသာရှိတယ်။",
             "translateEn": "This cooked curry is delicious."
           }
@@ -1132,7 +1132,7 @@
             "paliMm": "သော ဘတ္တံ ဘုဉ္ဇတိ။",
             "paliRoman": "So bhattaṃ bhuñjati.",
             "translateMm": "သူ အစာ/ထမင်း စားနေတယ်။",
-            "translateEn": "He is eating a meal."
+            "translateEn": "He's eating a meal."
           }
         },
         {
@@ -1141,9 +1141,9 @@
           "translateMm": "နံနက်စာ",
           "translateEn": "Breakfast",
           "example": {
-            "paliMm": "အမှံ ပါတရာသံ သဇ္ဇိတံ ဟောတိ။",
-            "paliRoman": "Amhaṃ pātarāsaṃ saajjitaṃ hoti.",
-            "translateMm": "ငါတို့ရဲ့ နံနက်စာ ပြင်ဆင်ပြီးပါပြီ။",
+            "paliMm": "အမှာကံ ပါတရာသော သဇ္ဇိတော ဟောတိ။",
+            "paliRoman": "Amhākaṃ pātarāso sajjito hoti.",
+            "translateMm": "ငါတို့ရဲ့ မနက်စာ ပြင်ဆင်ပြီးပြီ။",
             "translateEn": "Our breakfast is prepared."
           }
         },
@@ -1156,18 +1156,18 @@
             "paliMm": "သော ရတ္တိဘောဇနံ ဘုဉ္ဇတိ။",
             "paliRoman": "So rattibhojanaṃ bhuñjati.",
             "translateMm": "သူ ညစာ စားနေတယ်။",
-            "translateEn": "He is eating dinner."
+            "translateEn": "He's eating dinner."
           }
         },
         {
           "paliMm": "ယာဂု (ထီ)",
           "paliRoman": "Yāgu (F)",
-          "translateMm": "ရက်မုန့်",
+          "translateMm": "ဆန်ပြုတ်",
           "translateEn": "Gruel",
           "example": {
             "paliMm": "သာ ယာဂုံ ပိဝတိ။",
             "paliRoman": "Sā yāguṃ pivati.",
-            "translateMm": "သူငယ်မလေးက ဆန်ပြုတ်/ရက်မုန့် သောက်နေတယ်။",
+            "translateMm": "သူမက ဆန်ပြုတ် သောက်နေတယ်။",
             "translateEn": "She drinks gruel."
           }
         },
@@ -1263,7 +1263,7 @@
           "example": {
             "paliMm": "မရိစံ တိက္ခံ ဟောတိ။",
             "paliRoman": "Maricaṃ tikkhaṃ hoti.",
-            "translateMm": "ငရုတ်သီးက စပ်ပါတယ်။",
+            "translateMm": "ငရုတ်သီးက စပ်တယ်။",
             "translateEn": "Chilli is spicy."
           }
         },
@@ -1275,7 +1275,7 @@
           "example": {
             "paliMm": "သာ သက္ခရံ ခါဒတိ။",
             "paliRoman": "Sā sakkharaṃ khādati.",
-            "translateMm": "သူငယ်မလေးက သကြား စားနေတယ်။",
+            "translateMm": "သူမက သကြား စားနေတယ်။",
             "translateEn": "She eats sugar."
           }
         },
@@ -1340,13 +1340,13 @@
           }
         },
         {
-          "paliMm": "ကာလိက / စောလင်္ဂ (န)",
-          "paliRoman": "Kālika / Colaṅga (N)",
+          "paliMm": "မူလက / ကန္ဒ (န)",
+          "paliRoman": "Mūlaka / Kanda (N)",
           "translateMm": "မုန်လာဥ၊ သစ်ဥသစ်ဖု",
           "translateEn": "Yam, Radish",
           "example": {
-            "paliMm": "သော ကာလိကံ ခနိတွာ အာနယတိ။",
-            "paliRoman": "So kālikaṃ khanitvā ānayati.",
+            "paliMm": "သော မူလကံ ခနိတွာ အာနယတိ။",
+            "paliRoman": "So mūlakaṃ khanitvā ānayati.",
             "translateMm": "သူ တူးဖော်ပြီး သစ်ဥ/မုန်လာဥကို ယူလာတယ်။",
             "translateEn": "He digs up and brings the yam/radish."
           }
@@ -1359,7 +1359,7 @@
           "example": {
             "paliMm": "သာ မုဂ္ဂံ ပစိတွာ ဘုဉ္ဇတိ။",
             "paliRoman": "Sā muggaṃ pacitvā bhuñjati.",
-            "translateMm": "သူငယ်မလေးက ပဲနောက်ကို ချက်ပြုတ်ပြီး စားတယ်။",
+            "translateMm": "သူမက ပဲနောက်ကို ချက်ပြုတ်ပြီး စားတယ်။",
             "translateEn": "She cooks and eats green peas."
           }
         },
@@ -1381,8 +1381,8 @@
           "translateMm": "ကုလားပဲ",
           "translateEn": "Gram, Pea",
           "example": {
-            "paliMm": "သော ကလာယံ ဘုဉ္ဇိတုံ ရုစိယတိ။",
-            "paliRoman": "So kalāyaṃ bhuñjituṃ ruciyasi.",
+            "paliMm": "တဿ ကလာယံ ဘုဉ္ဇိတုံ ရုစ္စတိ။",
+            "paliRoman": "Tassa kalāyaṃ bhuñjituṃ ruccati.",
             "translateMm": "သူ ကုလားပဲ စားရတာကို ကြိုက်တယ်။",
             "translateEn": "He likes to eat gram/peas."
           }
@@ -1393,8 +1393,8 @@
           "translateMm": "တင်လဲရည်၊ ထန်းလျက်",
           "translateEn": "Treacle, Jaggery",
           "example": {
-            "paliMm": "သော ဖာဏိတံ ယာဂုယာ မေလေတိ။",
-            "paliRoman": "So phāṇitaṃ yāguyā meleti.",
+            "paliMm": "သော ဖာဏိတံ ယာဂုယာ မိဿေတိ။",
+            "paliRoman": "So phāṇitaṃ yāguyā misseti.",
             "translateMm": "သူ တင်လဲရည်ကို ဆန်ပြုတ်ထဲ ရောထည့်လိုက်တယ်။",
             "translateEn": "He mixes treacle into the gruel."
           }
@@ -1407,8 +1407,8 @@
           "example": {
             "paliMm": "ပဏ္ဍိတော သုရံ န ပိဝတိ။",
             "paliRoman": "Paṇḍito suraṃ na pivati.",
-            "translateMm": "ပညာရှိသူက သေရည်သေရက်ကို မသောက်ပါဘူး။",
-            "translateEn": "The wise person does not drink liquor."
+            "translateMm": "ပညာရှိက သေရည်သေရက်ကို မသောက်ဘူး။",
+            "translateEn": "A wise person doesn't drink liquor."
           }
         },
         {
@@ -1419,7 +1419,7 @@
           "example": {
             "paliMm": "သာ အမ္ဗိလံ သူပေ အာသိဉ္စတိ။",
             "paliRoman": "Sā ambilaṃ sūpe āsiñcati.",
-            "translateMm": "သူငယ်မလေးက ဟင်းထဲကို ပုံးရည်/အချဉ် ထည့်လိုက်တယ်။",
+            "translateMm": "သူမက ဟင်းထဲကို ပုံးရည်/အချဉ် ထည့်လိုက်တယ်။",
             "translateEn": "She pours vinegar into the curry."
           }
         },
@@ -1432,7 +1432,7 @@
             "paliMm": "ဒါရကော ပူဝံ ခါဒတိ။",
             "paliRoman": "Dārako pūvaṃ khādati.",
             "translateMm": "ကလေးလေးက မုန့် စားနေတယ်။",
-            "translateEn": "The child is eating cake/sweetmeat."
+            "translateEn": "The child's eating cake/sweetmeat."
           }
         },
         {
@@ -1448,14 +1448,14 @@
           }
         },
         {
-          "paliMm": "သတ္တု (န)",
-          "paliRoman": "Sattu (N)",
-          "translateMm": "အမှုန့်၊ ပဲနုချော",
+          "paliMm": "သတ္တု (ပု)",
+          "paliRoman": "Sattu (M)",
+          "translateMm": "မုန့်ညက် / ဆန်လှော်မှုန့်",
           "translateEn": "Parched flour",
           "example": {
-            "paliMm": "သော သတ္တုံ ဥဒကေန မေလေတွာ ပိဝတိ။",
-            "paliRoman": "So meletvā pivati.",
-            "translateMm": "သူ ပဲမှုန့်/အမှုန့်ကို ရေနဲ့ဖျော်ပြီး သောက်တယ်။",
+            "paliMm": "သော သတ္တုံ ဥဒကေန မိဿေတွာ ပိဝတိ။",
+            "paliRoman": "So sattuṃ udakena missetvā pivati.",
+            "translateMm": "သူ မုန့်ညက်/ဆန်လှော်မှုန့်ကို ရေနဲ့ဖျော်ပြီး သောက်တယ်။",
             "translateEn": "He mixes parched flour with water and drinks it."
           }
         },
@@ -1479,7 +1479,7 @@
           "example": {
             "paliMm": "သာ သပ္ပိံ ဘောဇနေ အာသိဉ္စတိ။",
             "paliRoman": "Sā sappiṃ bhojane āsiñcati.",
-            "translateMm": "သူငယ်မလေးက အစားအစာထဲ ထောပတ် ထည့်လိုက်တယ်။",
+            "translateMm": "သူမက အစားအစာထဲ ထောပတ် ထည့်လိုက်တယ်။",
             "translateEn": "She adds clarified butter to the food."
           }
         },
@@ -1503,7 +1503,7 @@
           "example": {
             "paliMm": "သာ နဝနီတံ ပတ္တေ ဌပေတိ။",
             "paliRoman": "Sā navanītaṃ patte ṭhapeti.",
-            "translateMm": "သူငယ်မလေးက ခွက်ထဲမှာ ဆီဦးကို ထည့်ထားတယ်။",
+            "translateMm": "သူမက ခွက်ထဲမှာ ဆီဦးကို ထည့်ထားတယ်။",
             "translateEn": "She puts fresh butter in the bowl."
           }
         },
@@ -1515,7 +1515,7 @@
           "example": {
             "paliMm": "သာ သာကံ အာနယတိ။",
             "paliRoman": "Sā sākaṃ ānayati.",
-            "translateMm": "သူငယ်မလေးက ဟင်းရွက်တွေကို ယူလာတယ်။",
+            "translateMm": "သူမက ဟင်းရွက်တွေကို ယူလာတယ်။",
             "translateEn": "She brings leafy vegetables."
           }
         },
@@ -1528,7 +1528,7 @@
             "paliMm": "သော သူပေယျပဏ္ဏဖလံ ကိဏာတိ။",
             "paliRoman": "So sūpeyyapaṇṇaphalaṃ kiṇāti.",
             "translateMm": "သူ ဟင်းသီးဟင်းရွက်တွေကို ဝယ်ယူနေတယ်။",
-            "translateEn": "He is buying vegetables."
+            "translateEn": "He's buying vegetables."
           }
         },
         {
@@ -1539,7 +1539,7 @@
           "example": {
             "paliMm": "သာ ကောလကံ သူပေ အာသိဉ္စတိ။",
             "paliRoman": "Sā kolakaṃ sūpe āsiñcati.",
-            "translateMm": "သူငယ်မလေးက ဟင်းထဲကို ငရုတ်ကောင်း ထည့်လိုက်တယ်။",
+            "translateMm": "သူမက ဟင်းထဲကို ငရုတ်ကောင်း ထည့်လိုက်တယ်။",
             "translateEn": "She adds pepper to the curry."
           }
         },
@@ -1552,7 +1552,7 @@
             "paliMm": "သော ပလဏ္ဍုံ ကန္တတိ။",
             "paliRoman": "So palaṇḍuṃ kantati.",
             "translateMm": "သူ ကြက်သွန်နီကို လှီးဖြတ်နေတယ်။",
-            "translateEn": "He is cutting onions."
+            "translateEn": "He's cutting onions."
           }
         },
         {
@@ -1563,7 +1563,7 @@
           "example": {
             "paliMm": "သာ လသုဏံ ပိသိတွာ သူပေ ဌပေတိ။",
             "paliRoman": "Sā lasuṇaṃ pisitvā sūpe ṭhapeti.",
-            "translateMm": "သူငယ်မလေးက ကြက်သွန်ဖြူကို ထောင်းပြီး ဟင်းထဲ ထည့်လိုက်တယ်။",
+            "translateMm": "သူမက ကြက်သွန်ဖြူကို ထောင်းပြီး ဟင်းထဲ ထည့်လိုက်တယ်။",
             "translateEn": "She crushes garlic and adds it to the curry."
           }
         },
@@ -1573,8 +1573,8 @@
           "translateMm": "နနွင်း",
           "translateEn": "Turmeric",
           "example": {
-            "paliMm": "သော ဟလိဒ္ဒိံ မံသေ မေလေတိ။",
-            "paliRoman": "So haliddiṃ maṃse meleti.",
+            "paliMm": "သော ဟလိဒ္ဒိံ မံသေ မိဿေတိ။",
+            "paliRoman": "So haliddiṃ maṃse misseti.",
             "translateMm": "သူ အသားထဲကို နနွင်း ရောနယ်လိုက်တယ်။",
             "translateEn": "He mixes turmeric with the meat."
           }
@@ -1605,7 +1605,7 @@
           "example": {
             "paliMm": "သာ ကဒလိံ အာပဏတော ကိဏာတိ။",
             "paliRoman": "Sā kadaliṃ āpaṇato kiṇāti.",
-            "translateMm": "သူငယ်မလေးက ဈေးကနေ ငှက်ပျောသီး ဝယ်လာတယ်။",
+            "translateMm": "သူမက ဈေးကနေ ငှက်ပျောသီး ဝယ်လာတယ်။",
             "translateEn": "She buys a banana from the market."
           }
         },
@@ -1653,7 +1653,7 @@
           "example": {
             "paliMm": "သာ အမ္ဗိလံ ဗဒရံ ခါဒတိ။",
             "paliRoman": "Sā ambilaṃ badaraṃ khādati.",
-            "translateMm": "သူငယ်မလေးက အချဉ်ဇီးသီး စားနေတယ်။",
+            "translateMm": "သူမက အချဉ်ဇီးသီး စားနေတယ်။",
             "translateEn": "She eats a sour jujube."
           }
         },
@@ -1677,7 +1677,7 @@
           "example": {
             "paliMm": "သာ ရတ္တံ ဒါဠိမဖလံ အာနယတိ။",
             "paliRoman": "Sā rattaṃ dāḷimaphalaṃ ānayati.",
-            "translateMm": "သူငယ်မလေးက အနီရောင် သလဲသီးကို ယူလာတယ်။",
+            "translateMm": "သူမက အနီရောင် သလဲသီးကို ယူလာတယ်။",
             "translateEn": "She brings a red pomegranate."
           }
         },
@@ -1699,8 +1699,8 @@
           "translateMm": "စပျစ်သီး",
           "translateEn": "Grape",
           "example": {
-            "paliMm": "သော မုဒ္ဒိကာဖလံ ခါဒိတုံ ရုစိယတိ။",
-            "paliRoman": "So muddikāphalaṃ khādituṃ ruciyati.",
+            "paliMm": "တဿ မုဒ္ဒိကာဖလံ ခါဒိတုံ ရုစ္စတိ။",
+            "paliRoman": "Tassa muddikāphalaṃ khādituṃ ruccati.",
             "translateMm": "သူ စပျစ်သီး စားရတာကို ကြိုက်တယ်။",
             "translateEn": "He likes to eat grapes."
           }
@@ -1713,7 +1713,7 @@
           "example": {
             "paliMm": "သာ ဇမ္ဗီရရသံ ပိဝတိ။",
             "paliRoman": "Sā jambīrarasaṃ pivati.",
-            "translateMm": "သူငယ်မလေးက သံပရာရည် သောက်နေတယ်။",
+            "translateMm": "သူမက သံပရာရည် သောက်နေတယ်။",
             "translateEn": "She drinks lime juice."
           }
         },
@@ -1725,7 +1725,7 @@
           "example": {
             "paliMm": "သာ သိင်္ဂိဝေရံ သူပေ ဌပေတိ။",
             "paliRoman": "Sā siṅgiveraṃ sūpe ṭhapeti.",
-            "translateMm": "သူငယ်မလေးက ဂျင်းကို ဟင်းထဲ ထည့်လိုက်တယ်။",
+            "translateMm": "သူမက ချင်းကို ဟင်းထဲ ထည့်လိုက်တယ်။",
             "translateEn": "She puts ginger into the curry."
           }
         },
@@ -1742,13 +1742,13 @@
           }
         },
         {
-          "paliMm": "ကက္ကရီ (ထီ)",
-          "paliRoman": "Kakkarī (F)",
+          "paliMm": "ကက္ကာရီ (ထီ)",
+          "paliRoman": "Kakkārī (F)",
           "translateMm": "သခွားသီး",
           "translateEn": "Cucumber",
           "example": {
-            "paliMm": "သော သီတလံ ကက္ကရိံ ခါဒတိ။",
-            "paliRoman": "So sītalaṃ kakkariṃ khādati.",
+            "paliMm": "သော သီတလံ ကက္ကာရိံ ခါဒတိ။",
+            "paliRoman": "So sītalaṃ kakkāriṃ khādati.",
             "translateMm": "သူ အေးမြတဲ့ သခွားသီးကို စားနေတယ်။",
             "translateEn": "He eats a cool cucumber."
           }
@@ -1785,7 +1785,7 @@
           "example": {
             "paliMm": "သာ အာမလကံ ဩသဓတ္ထာယ ဂဏှာတိ။",
             "paliRoman": "Sā āmalakaṃ osadhatthāya gaṇhāti.",
-            "translateMm": "သူငယ်မလေးက ဆေးဝါးအတွက် သျှစ်သျှားသီးကို ယူလိုက်တယ်။",
+            "translateMm": "သူမက ဆေးဝါးအတွက် သျှစ်သျှားသီးကို ယူလိုက်တယ်။",
             "translateEn": "She takes gooseberry for medicine."
           }
         },
@@ -1804,25 +1804,25 @@
         {
           "paliMm": "ဝိဘီဋကဖလ (န)",
           "paliRoman": "Vibhīṭakaphala (N)",
-          "translateMm": "သစ်ကြားသီး",
-          "translateEn": "Walnut",
+          "translateMm": "သစ်ဆိမ့်သီး",
+          "translateEn": "Beleric myrobalan",
           "example": {
             "paliMm": "သော ဝိဘီဋကဖလံ ဘိန္ဒိတွာ ခါဒတိ။",
             "paliRoman": "So vibhīṭakaphalaṃ bhinditvā khādati.",
-            "translateMm": "သူ သစ်ကြားသီးကို ခွဲပြီး စားတယ်။",
-            "translateEn": "He breaks open and eats the walnut."
+            "translateMm": "သူ သစ်ဆိမ့်သီးကို ခွဲပြီး စားတယ်။",
+            "translateEn": "He breaks open and eats the beleric myrobalan."
           }
         },
         {
           "paliMm": "သီတာဖလ (န)",
           "paliRoman": "Sītāphala (N)",
-          "translateMm": "ပန်းသီး",
-          "translateEn": "Apple",
+          "translateMm": "ဩဇာသီး",
+          "translateEn": "Custard apple",
           "example": {
-            "paliMm": "သာ ရတ္တံ သီတာဖလံ ကိဏာတိ။",
-            "paliRoman": "Sā rattaṃ sītāphalaṃ kiṇāti.",
-            "translateMm": "သူငယ်မလေးက အနီရောင် ပန်းသီးကို ဝယ်ယူနေတယ်။",
-            "translateEn": "She buys a red apple."
+            "paliMm": "သာ မဓုရံ သီတာဖလံ ကိဏာတိ။",
+            "paliRoman": "Sā madhuraṃ sītāphalaṃ kiṇāti.",
+            "translateMm": "သူမက ချိုတဲ့ ဩဇာသီးကို ဝယ်နေတယ်။",
+            "translateEn": "She buys a sweet custard apple."
           }
         }
       ]
@@ -1861,8 +1861,8 @@
           "translateMm": "နွယ်ပင်",
           "translateEn": "Creeper, Vine",
           "example": {
-            "paliMm": "လတာ ရုက္ခံ ပရိဗ္ဗယောတိ။",
-            "paliRoman": "Latā rukkhaṃ paribbayoti.",
+            "paliMm": "လတာ ရုက္ခံ ပရိဝါရေတိ။",
+            "paliRoman": "Latā rukkhaṃ parivāreti.",
             "translateMm": "နွယ်ပင်က သစ်ပင်ကို ရစ်ပတ်ထားတယ်။",
             "translateEn": "The creeper twines around the tree."
           }
@@ -1887,7 +1887,7 @@
           "example": {
             "paliMm": "သာ သုဂန္ဓိံ ပုပ္ဖံ အာနယတိ။",
             "paliRoman": "Sā sugandhiṃ pupphaṃ ānayati.",
-            "translateMm": "သူငယ်မလေးက မွှေးကြိုင်တဲ့ ပန်းကို ယူလာတယ်။",
+            "translateMm": "သူမက မွှေးကြိုင်တဲ့ ပန်းကို ယူလာတယ်။",
             "translateEn": "She brings a fragrant flower."
           }
         },
@@ -1897,8 +1897,8 @@
           "translateMm": "သစ်ခက်၊ သစ်ခက်သစ်နွယ်",
           "translateEn": "Branch",
           "example": {
-            "paliMm": "မက္ကဋော ရုက္ခဿ သာခါယံ ခိဍ္ဍတိ။",
-            "paliRoman": "Makkaṭo rukkhassa sākhāyaṃ khiḍḍati.",
+            "paliMm": "မက္ကဋော ရုက္ခဿ သာခါယံ ကီဠတိ။",
+            "paliRoman": "Makkaṭo rukkhassa sākhāyaṃ kīḷati.",
             "translateMm": "မျောက်က သစ်ပင်ရဲ့ သစ်ခက်ပေါ်မှာ ဆော့ကစားနေတယ်။",
             "translateEn": "The monkey plays on the branch of the tree."
           }
@@ -1946,7 +1946,7 @@
           "translateEn": "Bush",
           "example": {
             "paliMm": "သသကော ဂစ္ဆသ္မိံ နိလီယတိ။",
-            "paliRoman": "Sasakako gacchasmiṃ nilīyati.",
+            "paliRoman": "Sasako gacchasmiṃ nilīyati.",
             "translateMm": "ယုန်လေးက ခြုံပုတ်ထဲမှာ ပုန်းနေတယ်။",
             "translateEn": "The rabbit hides in the bush."
           }
@@ -1977,7 +1977,7 @@
           "example": {
             "paliMm": "သာ မုခံ ဓောဝိတွာ တုဿတိ။",
             "paliRoman": "Sā mukhaṃ dhovitvā tussati.",
-            "translateMm": "သူငယ်မလေးက မျက်နှာသစ်ပြီး လန်းဆန်းသွားတယ်။",
+            "translateMm": "သူမက မျက်နှာသစ်ပြီး လန်းဆန်းသွားတယ်။",
             "translateEn": "She washes her face and feels refreshed."
           }
         },
@@ -2013,7 +2013,7 @@
           "example": {
             "paliMm": "သာ နာသိကာယ ဂန္ဓံ ဃာယတိ။",
             "paliRoman": "Sā nāsikāya gandhaṃ ghāyati.",
-            "translateMm": "သူငယ်မလေးက နှာခေါင်းနဲ့ အနံ့ခံကြည့်တယ်။",
+            "translateMm": "သူမက နှာခေါင်းနဲ့ အနံ့ခံကြည့်တယ်။",
             "translateEn": "She smells the fragrance with her nose."
           }
         },
@@ -2035,8 +2035,8 @@
           "translateMm": "လက်",
           "translateEn": "Hand",
           "example": {
-            "paliMm": "သော ဟတ္ထေန ပုတ္ထကံ ဂဏှာတိ။",
-            "paliRoman": "So hatthena putthakaṃ gaṇhāti.",
+            "paliMm": "သော ဟတ္ထေန ပေါတ္ထကံ ဂဏှာတိ။",
+            "paliRoman": "So hatthena potthakaṃ gaṇhāti.",
             "translateMm": "သူ လက်နဲ့ စာအုပ်ကို ကိုင်ယူလိုက်တယ်။",
             "translateEn": "He takes the book with his hand."
           }
@@ -2139,19 +2139,19 @@
           "example": {
             "paliMm": "သာ ကဋာဟေ အာဟာရံ ပစတိ။",
             "paliRoman": "Sā kaṭāhe āhāraṃ pacati.",
-            "translateMm": "သူငယ်မလေးက ဒယ်အိုးထဲမှာ အစားအသောက် ချက်ပြုတ်နေတယ်။",
+            "translateMm": "သူမက ဒယ်အိုးထဲမှာ အစားအသောက် ချက်ပြုတ်နေတယ်။",
             "translateEn": "She cooks food in the frying pan."
           }
         },
         {
           "paliMm": "ကုမ္ဘ (ပု)",
-          "paliRoman": "Kumba (M)",
+          "paliRoman": "Kumbha (M)",
           "translateMm": "ရေအိုး၊ အိုး",
           "translateEn": "Pot, Pitcher",
           "example": {
             "paliMm": "သာ ကုမ္ဘံ ဥဒကေန ပူရေတိ။",
-            "paliRoman": "Sā kumbaṃ udakena pūreti.",
-            "translateMm": "သူငယ်မလေးက အိုးထဲကို ရေဖြည့်လိုက်တယ်။",
+            "paliRoman": "Sā kumbhaṃ udakena pūreti.",
+            "translateMm": "သူမက အိုးထဲကို ရေဖြည့်လိုက်တယ်။",
             "translateEn": "She fills the pot with water."
           }
         },
@@ -2175,7 +2175,7 @@
           "example": {
             "paliMm": "သာ သုစိယာ ဝတ္ထံ သိဗ္ဗေတိ။",
             "paliRoman": "Sā suciyā vatthaṃ sibbeti.",
-            "translateMm": "သူငယ်မလေးက အပ်နဲ့ အဝတ်ချုပ်နေတယ်။",
+            "translateMm": "သူမက အပ်နဲ့ အဝတ်ချုပ်နေတယ်။",
             "translateEn": "She sews clothes with a needle."
           }
         },
@@ -2234,13 +2234,13 @@
           }
         },
         {
-          "paliMm": "မေဃ / ဝလ္လာဟက (ပု)",
-          "paliRoman": "Megha / Vallāhaka (M)",
+          "paliMm": "မေဃ / ဝလာဟက (ပု)",
+          "paliRoman": "Megha / Valāhaka (M)",
           "translateMm": "မိုးတိမ်",
           "translateEn": "Cloud",
           "example": {
-            "paliMm": "မဟာ မေဃော အာကာသေ ဥဋ္ဌာတိ။",
-            "paliRoman": "Mahā megho ākāse uṭṭhāti.",
+            "paliMm": "မဟာမေဃော အာကာသေ ဥဋ္ဌာတိ။",
+            "paliRoman": "Mahāmegho ākāse uṭṭhāti.",
             "translateMm": "မိုးတိမ်ကြီးက ကောင်းကင်မှာ တက်လာတယ်။",
             "translateEn": "A large cloud rises in the sky."
           }
@@ -2251,8 +2251,8 @@
           "translateMm": "မိုး၊ မိုးရေ",
           "translateEn": "Rain",
           "example": {
-            "paliMm": "မဟာ ဝုဋ္ဌိ ဘူမိယံ ပတတိ။",
-            "paliRoman": "Mahā vuṭṭhi bhūmiyaṃ patati.",
+            "paliMm": "မဟာဝုဋ္ဌိ ဘူမိယံ ပတတိ။",
+            "paliRoman": "Mahāvuṭṭhi bhūmiyaṃ patati.",
             "translateMm": "မိုးသည်းထန်စွာ မြေကြီးပေါ် ရွာကျလာတယ်။",
             "translateEn": "Heavy rain falls on the ground."
           }
@@ -2313,7 +2313,7 @@
           "example": {
             "paliMm": "မဟန္တော သမုဒ္ဒေါ ဂမ္ဘီရော ဟောတိ။",
             "paliRoman": "Mahanto samuddo gambhīro hoti.",
-            "translateMm": "သမုဒ္ဒရာကြီးက အလွန် နက်ရှိုင်းတယ်။",
+            "translateMm": "သမုဒ္ဒရာကြီးက အရမ်းနက်တယ်။",
             "translateEn": "The vast ocean is deep."
           }
         },
@@ -2379,7 +2379,7 @@
           "example": {
             "paliMm": "သာ အာပဏတော ဖလံ ကိဏာတိ။",
             "paliRoman": "Sā āpaṇato phalaṃ kiṇāti.",
-            "translateMm": "သူငယ်မလေးက ဈေးကနေ အသီး ဝယ်နေတယ်။",
+            "translateMm": "သူမက ဈေးကနေ အသီး ဝယ်နေတယ်။",
             "translateEn": "She buys fruit from the market."
           }
         },
@@ -2449,8 +2449,8 @@
           "translateMm": "ဥယျာဉ်၊ ပန်းခြံ",
           "translateEn": "Park, Garden",
           "example": {
-            "paliMm": "ဒါရကာ သုန္ဒရေ ဥယျာနေ ခိဍ္ဍန္တိ။",
-            "paliRoman": "Dārakā sundare uyyāne khiḍḍanti.",
+            "paliMm": "ဒါရကာ သုန္ဒရေ ဥယျာနေ ကီဠန္တိ။",
+            "paliRoman": "Dārakā sundare uyyāne kīḷanti.",
             "translateMm": "ကလေးတွေ သာယာလှပတဲ့ ဥယျာဉ်ထဲမှာ ဆော့ကစားနေကြတယ်။",
             "translateEn": "Children play in the beautiful park."
           }
@@ -2510,14 +2510,14 @@
           }
         },
         {
-          "paliMm": "မဇ္ဈနှ (ပု)",
-          "paliRoman": "Majjhanha (M)",
+          "paliMm": "မဇ္ဈဏှ (ပု)",
+          "paliRoman": "Majjhaṇha (M)",
           "translateMm": "မွန်းလွဲ၊ နေ့လယ်",
           "translateEn": "Midday, Noon",
           "example": {
-            "paliMm": "မဇ္ဈနှေ သူရိယော တပတိ။",
-            "paliRoman": "Majjhanhe sūriyo tapati.",
-            "translateMm": "နေ့လယ်မွန်းတည့်မှာ နေပူရှိန်းလှတယ်။",
+            "paliMm": "မဇ္ဈဏှေ သူရိယော တပတိ။",
+            "paliRoman": "Majjhaṇhe sūriyo tapati.",
+            "translateMm": "နေ့လယ်မွန်းတည့်မှာ နေပူရှိန်ပြင်းတယ်။",
             "translateEn": "The sun shines brightly at midday."
           }
         },
@@ -2565,7 +2565,7 @@
           "example": {
             "paliMm": "သော ဧကံ ခဏံ တိဋ္ဌတိ။",
             "paliRoman": "So ekaṃ khaṇaṃ tiṭṭhati.",
-            "translateMm": "သူ ခဏမျှ ရပ်တန့်လိုက်တယ်။",
+            "translateMm": "သူ ခဏလောက် ရပ်လိုက်တယ်။",
             "translateEn": "He stops for a moment."
           }
         },
@@ -2575,8 +2575,8 @@
           "translateMm": "ရာသီ၊ ဥတု",
           "translateEn": "Season",
           "example": {
-            "paliMm": "ဟေမန္တဥတု သီတလော ဟောတိ။",
-            "paliRoman": "Hemantautu sītalo hoti.",
+            "paliMm": "ဟေမန္တုတု သီတလော ဟောတိ။",
+            "paliRoman": "Hemantutu sītalo hoti.",
             "translateMm": "ဆောင်းရာသီက အေးမြတယ်။",
             "translateEn": "The winter season is cold."
           }
@@ -2607,7 +2607,7 @@
           "example": {
             "paliMm": "သာ စန္ဒဝါရေ ကမ္မံ အာရဘတိ။",
             "paliRoman": "Sā candavāre kammaṃ ārabhati.",
-            "translateMm": "သူငယ်မလေးက တနင်္လာနေ့မှာ အလုပ် စလုပ်တယ်။",
+            "translateMm": "သူမက တနင်္လာနေ့မှာ အလုပ် စလုပ်တယ်။",
             "translateEn": "She starts working on Monday."
           }
         },
@@ -2617,8 +2617,8 @@
           "translateMm": "အင်္ဂါနေ့",
           "translateEn": "Tuesday",
           "example": {
-            "paliMm": "သော အင်္ဂါရဝါရေ ပုတ္ထကံ ကိဏာတိ။",
-            "paliRoman": "So aṅgāravāre putthakaṃ kiṇāti.",
+            "paliMm": "သော အင်္ဂါရဝါရေ ပေါတ္ထကံ ကိဏာတိ။",
+            "paliRoman": "So aṅgāravāre potthakaṃ kiṇāti.",
             "translateMm": "သူ အင်္ဂါနေ့မှာ စာအုပ် ဝယ်ယူတယ်။",
             "translateEn": "He buys a book on Tuesday."
           }
@@ -2629,15 +2629,15 @@
           "translateMm": "ဗုဒ္ဓဟူးနေ့",
           "translateEn": "Wednesday",
           "example": {
-            "paliMm": "သီဿာ ဗုဓဝါရေ ပါဠိံ သိက္ခန္တိ။",
+            "paliMm": "သိဿာ ဗုဓဝါရေ ပါဠိံ သိက္ခန္တိ။",
             "paliRoman": "Sissā budhavāre pāḷiṃ sikkhanti.",
             "translateMm": "ကျောင်းသားတွေ ဗုဒ္ဓဟူးနေ့မှာ ပါဠိစာ သင်ယူကြတယ်။",
             "translateEn": "Students study Pāḷi on Wednesday."
           }
         },
         {
-          "paliMm": "ဂုရုဝါရ / ဗြဟပ္ပတိဝါရ (ပု)",
-          "paliRoman": "Guruvāra / Brahassapativāra (M)",
+          "paliMm": "ဂုရုဝါရ / ဗဟသ္ပတိဝါရ (ပု)",
+          "paliRoman": "Guruvāra / Bahaspativāra (M)",
           "translateMm": "ကြာသပတေးနေ့",
           "translateEn": "Thursday",
           "example": {
@@ -2678,49 +2678,49 @@
       "titleEn": "Seasons",
       "vocabList": [
         {
-          "paliMm": "ဂိမှဥတု / ဂိမှ (ပု)",
-          "paliRoman": "Gimhautu / Gimha (M)",
+          "paliMm": "ဂိမှုတု / ဂိမှ (ပု)",
+          "paliRoman": "Gimhutu / Gimha (M)",
           "translateMm": "နွေရာသီ",
           "translateEn": "Summer, Hot season",
           "example": {
-            "paliMm": "ဂိမှဥတုမှိ သူရိယော ဗလဝံ တပတိ။",
-            "paliRoman": "Gimhautumhi sūriyo balavaṃ tapati.",
+            "paliMm": "ဂိမှုတုမှိ သူရိယော ဗလဝံ တပတိ။",
+            "paliRoman": "Gimhutumhi sūriyo balavaṃ tapati.",
             "translateMm": "နွေရာသီမှာ နေမင်းက ပြင်းပြင်းထန်ထန် ပူပြင်းတယ်။",
             "translateEn": "The sun shines strongly in the summer season."
           }
         },
         {
-          "paliMm": "ဝဿာနဥတု / ဝဿာန (ပု)",
-          "paliRoman": "Vassānautu / Vassāna (M)",
+          "paliMm": "ဝဿာနုတု / ဝဿာန (ပု)",
+          "paliRoman": "Vassānutu / Vassāna (M)",
           "translateMm": "မိုးရာသီ",
           "translateEn": "Rainy season",
           "example": {
-            "paliMm": "ဝဿာနဥတုမှိ မဟာ ဝုဋ္ဌိ ပတတိ။",
-            "paliRoman": "Vassānautumhi mahā vuṭṭhi patati.",
+            "paliMm": "ဝဿာနုတုမှိ မဟာဝုဋ္ဌိ ပတတိ။",
+            "paliRoman": "Vassānutumhi mahāvuṭṭhi patati.",
             "translateMm": "မိုးရာသီမှာ မိုးသည်းထန်စွာ ရွာသွန်းတယ်။",
             "translateEn": "Heavy rain falls in the rainy season."
           }
         },
         {
-          "paliMm": "ဟေမန္တဥတု / ဟေမန္တ (ပု)",
-          "paliRoman": "Hemantautu / Hemanta (M)",
+          "paliMm": "ဟေမန္တုတု / ဟေမန္တ (ပု)",
+          "paliRoman": "Hemantutu / Hemanta (M)",
           "translateMm": "ဆောင်းရာသီ",
           "translateEn": "Winter, Cold season",
           "example": {
-            "paliMm": "ဟေမန္တဥတုမှိ သီတလော ဝါတော ဝါယတိ။",
-            "paliRoman": "Hemantautumhi sītalo vāto vāyati.",
+            "paliMm": "ဟေမန္တုတုမှိ သီတလော ဝါတော ဝါယတိ။",
+            "paliRoman": "Hemantutumhi sītalo vāto vāyati.",
             "translateMm": "ဆောင်းရာသီမှာ အေးမြတဲ့ လေတိုက်ခတ်တယ်။",
             "translateEn": "A cold wind blows in the winter season."
           }
         },
         {
-          "paliMm": "သရဒဥတု / သရဒ (ပု/န)",
-          "paliRoman": "Saradautu / Sarada (M/N)",
+          "paliMm": "သရဒုတု / သရဒ (ပု/န)",
+          "paliRoman": "Saradutu / Sarada (M/N)",
           "translateMm": "သရဒဥတု၊ မိုးအကုန် ဆောင်းအကူးရာသီ",
           "translateEn": "Autumn",
           "example": {
-            "paliMm": "သရဒဥတုမှိ အာကာသော ဝိမလော ဟောတိ။",
-            "paliRoman": "Saradautumhi ākāso vimalo hoti.",
+            "paliMm": "သရဒုတုမှိ အာကာသော ဝိမလော ဟောတိ။",
+            "paliRoman": "Saradutumhi ākāso vimalo hoti.",
             "translateMm": "သရဒဥတု (ဆောင်းဦးပေါက်) မှာ ကောင်းကင်ကြီး ကြည်လင်နေတယ်။",
             "translateEn": "The sky is clear in the autumn season."
           }
@@ -2737,7 +2737,7 @@
           "translateMm": "ဆရာ",
           "translateEn": "Teacher",
           "example": {
-            "paliMm": "အာစရိယော သီဿေ သာသတိ။",
+            "paliMm": "အာစရိယော သိဿေ သာသတိ။",
             "paliRoman": "Ācariyo sisse sāsati.",
             "translateMm": "ဆရာက ကျောင်းသားတွေကို သင်ပြ ဆုံးမနေတယ်။",
             "translateEn": "The teacher instructs the students."
@@ -2757,12 +2757,12 @@
         },
         {
           "paliMm": "ဝါဏိဇ (ပု)",
-          "paliRoman": "Bāṇija (M)",
+          "paliRoman": "Vāṇija (M)",
           "translateMm": "ကုန်သည်",
           "translateEn": "Merchant, Trader",
           "example": {
             "paliMm": "ဝါဏိဇော အာပဏေ ဝတ္ထုံ ဝိက္ကိဏာတိ။",
-            "paliRoman": "Bāṇijo āpaṇe vatthuṃ vikkiṇāti.",
+            "paliRoman": "Vāṇijo āpaṇe vatthuṃ vikkiṇāti.",
             "translateMm": "ကုန်သည်က ဈေးထဲမှာ ပစ္စည်းတွေကို ရောင်းချနေတယ်။",
             "translateEn": "The merchant sells goods in the market."
           }
@@ -2882,19 +2882,19 @@
           "translateEn": "Potter",
           "example": {
             "paliMm": "ကုမ္ဘကာရော မတ္တိကာယ ကုမ္ဘံ ကရောတိ။",
-            "paliRoman": "Kumbhakāro mattikāya kumbaṃ karoti.",
+            "paliRoman": "Kumbhakāro mattikāya kumbhaṃ karoti.",
             "translateMm": "အိုးထိန်းသည်က ရွံ့စေး/မြေကြီးနဲ့ အိုးကို ပြုလုပ်နေတယ်။",
             "translateEn": "The potter makes a pot out of clay."
           }
         },
         {
           "paliMm": "ဝဍ္ဎကီ (ပု)",
-          "paliRoman": "Vaḍḍhaki (M)",
+          "paliRoman": "Vaḍḍhakī (M)",
           "translateMm": "လက်သမား",
           "translateEn": "Carpenter",
           "example": {
             "paliMm": "ဝဍ္ဎကီ ကဋ္ဌေန ပီဌံ ကရောတိ။",
-            "paliRoman": "Vaḍḍhaki kaṭṭhena pīṭhaṃ karoti.",
+            "paliRoman": "Vaḍḍhakī kaṭṭhena pīṭhaṃ karoti.",
             "translateMm": "လက်သမားက သစ်သားနဲ့ ခုံ/ကုလားထိုင် ပြုလုပ်နေတယ်။",
             "translateEn": "The carpenter makes a chair out of wood."
           }
@@ -2917,7 +2917,7 @@
           "translateMm": "သူတောင်းစား",
           "translateEn": "Beggar",
           "example": {
-            "paliMm": "ယာစကော မဂ္ဂေ အာဟာရံ ယာစာတိ။",
+            "paliMm": "ယာစကော မဂ္ဂေ အာဟာရံ ယာစတိ။",
             "paliRoman": "Yācako magge āhāraṃ yācati.",
             "translateMm": "သူတောင်းစားက လမ်းပေါ်မှာ အစားအသောက် တောင်းခံနေတယ်။",
             "translateEn": "The beggar begs for food on the road."
@@ -2956,7 +2956,7 @@
             "paliMm": "ဒူတော ရာဇိနော သာသနံ အာနယတိ။",
             "paliRoman": "Dūto rājino sāsanaṃ ānayati.",
             "translateMm": "သံတမန်က မင်းကြီးရဲ့ သဝဏ်လွှာ/သတင်းကို ယူဆောင်လာတယ်။",
-            "translateEn": "The messenger brings the king’s message."
+            "translateEn": "The messenger brings the king's message."
           }
         },
         {
@@ -3100,7 +3100,7 @@
       ]
     },
     {
-      "titleMm": "အိမ်၏အစိတ်အပိုင်းများ",
+      "titleMm": "အိမ်ရဲ့ အစိတ်အပိုင်းများ",
       "titleEn": "Parts of a House",
       "vocabList": [
         {
@@ -3116,13 +3116,13 @@
           }
         },
         {
-          "paliMm": "သယနိဂ္ဂဟံ",
-          "paliRoman": "Sayani-ggahaṃ",
+          "paliMm": "သယနဂဟံ",
+          "paliRoman": "Sayanagahaṃ",
           "translateMm": "အိပ်ခန်း",
           "translateEn": "Bedroom",
           "example": {
-            "paliMm": "ဒါရကော သယနိဂ္ဂဟေ သုပတိ။",
-            "paliRoman": "Dārako sayani-ggahe supati.",
+            "paliMm": "ဒါရကော သယနဂဟေ သုပတိ။",
+            "paliRoman": "Dārako sayanagahe supati.",
             "translateMm": "ကလေးလေးက အိပ်ခန်းထဲမှာ အိပ်စက်နေတယ်။",
             "translateEn": "The child sleeps in the bedroom."
           }
@@ -3157,7 +3157,7 @@
           "translateMm": "ဧည့်ခန်း၊ ဧည့်ခံခန်း",
           "translateEn": "Drawing room",
           "example": {
-            "paliMm": "အဂန္တုကော ပဋိက္ကမနေ တိဋ္ဌတိ။",
+            "paliMm": "အာဂန္တုကော ပဋိက္ကမနေ တိဋ္ဌတိ။",
             "paliRoman": "Āgantuko paṭikkamane tiṭṭhati.",
             "translateMm": "ဧည့်သည်က ဧည့်ခန်းမှာ ရပ်/နေတယ်။",
             "translateEn": "The visitor stays in the drawing room."
@@ -3172,7 +3172,7 @@
             "paliMm": "သော အာလိန္ဒေ ဌိတော ဟောတိ။",
             "paliRoman": "So ālinde ṭhito hoti.",
             "translateMm": "သူ အိမ်ဦးဆင်ဝင်မှာ ရပ်နေတယ်။",
-            "translateEn": "He is standing on the porch."
+            "translateEn": "He's standing on the porch."
           }
         },
         {
@@ -3193,7 +3193,7 @@
           "translateMm": "အိမ်သာ",
           "translateEn": "Latrine, Lavatory",
           "example": {
-            "paliMm": "ဝစ္စကုဋိ ဂေဟတော ဘဟိဒ္ဓါ အတ္ထိ။",
+            "paliMm": "ဝစ္စကုဋိ ဂေဟတော ဗဟိဒ္ဓါ အတ္ထိ။",
             "paliRoman": "Vaccakuṭi gehato bahiddhā atthi.",
             "translateMm": "အိမ်သာက အိမ်ရဲ့အပြင်ဘက်မှာ ရှိတယ်။",
             "translateEn": "The latrine is outside the house."
@@ -3241,8 +3241,8 @@
           "translateMm": "တံခါးပေါင်",
           "translateEn": "Door frame",
           "example": {
-            "paliMm": "တက္ခကော ဒွါရဗာဟံ ကရောတိ။",
-            "paliRoman": "Takkako dvārabāhaṃ karoti.",
+            "paliMm": "တစ္ဆကော ဒွါရဗာဟံ ကရောတိ။",
+            "paliRoman": "Tacchako dvārabāhaṃ karoti.",
             "translateMm": "လက်သမားက တံခါးပေါင်ကို ပြုလုပ်နေတယ်။",
             "translateEn": "The carpenter makes the door frame."
           }
@@ -3255,30 +3255,30 @@
           "example": {
             "paliMm": "ဝိတာနံ သုန္ဒရံ ဒိဿတိ။",
             "paliRoman": "Vitānaṃ sundaraṃ dissati.",
-            "translateMm": "မျက်နှာကြက်က လှပစွာ ထင်ရှားနေတယ်။",
+            "translateMm": "မျက်နှာကြက်က လှလှပပ မြင်နေရတယ်။",
             "translateEn": "The ceiling canopy looks beautiful."
           }
         },
         {
           "paliMm": "ဆဒနံ",
-          "paliRoman": "Sadanaṃ",
+          "paliRoman": "Chadanaṃ",
           "translateMm": "အမိုး",
           "translateEn": "Roof",
           "example": {
             "paliMm": "ဝုဋ္ဌိယာ ဆဒနံ အဘိဝဿတိ။",
-            "paliRoman": "Vuṭṭhiyā sadanaṃ abhivassati.",
+            "paliRoman": "Vuṭṭhiyā chadanaṃ abhivassati.",
             "translateMm": "မိုးက အမိုးပေါ်ကို ရွာသွန်းနေတယ်။",
             "translateEn": "The rain falls on the roof."
           }
         },
         {
           "paliMm": "ထမ္ဘော",
-          "paliRoman": "Thambo",
+          "paliRoman": "Thambho",
           "translateMm": "တိုင်",
           "translateEn": "Pillar, Post",
           "example": {
             "paliMm": "ဂေဟသ္မိံ မဟန္တော ထမ္ဘော အတ္ထိ။",
-            "paliRoman": "Gehasmiṃ mahanto thambo atthi.",
+            "paliRoman": "Gehasmiṃ mahanto thambho atthi.",
             "translateMm": "အိမ်မှာ ကြီးမားတဲ့တိုင် တစ်တိုင် ရှိတယ်။",
             "translateEn": "There is a large pillar in the house."
           }
@@ -3301,10 +3301,10 @@
           "translateMm": "နံရံ၊ စည်းရိုး",
           "translateEn": "Wall",
           "example": {
-            "paliMm": "ဘိတ္တိယာ စိတ္တံ လိမ္ပတိ။",
-            "paliRoman": "Bhittiyā cittaṃ limpati.",
-            "translateMm": "နံရံပေါ်မှာ ဆေးသုတ်လိမ်းထားတယ်။",
-            "translateEn": "Paint is smeared on the wall."
+            "paliMm": "ဘိတ္တိယံ စိတ္တံ လိခတိ။",
+            "paliRoman": "Bhittiyaṃ cittaṃ likhati.",
+            "translateMm": "နံရံပေါ်မှာ ပန်းချီဆွဲနေတယ်။",
+            "translateEn": "Someone's painting a picture on the wall."
           }
         },
         {
@@ -3325,8 +3325,8 @@
           "translateMm": "သော့",
           "translateEn": "Key",
           "example": {
-            "paliMm": "သော ကုဉ္စိကာယ ဒွါရံ အာဝဋေတိ။",
-            "paliRoman": "So kuñcikāya dvāraṃ āvaṭeti.",
+            "paliMm": "သော ကုဉ္စိကာယ ဒွါရံ ဝိဝရတိ။",
+            "paliRoman": "So kuñcikāya dvāraṃ vivarati.",
             "translateMm": "သူ သော့နဲ့ တံခါးကို ဖွင့်လိုက်တယ်။",
             "translateEn": "He opens the door with a key."
           }
@@ -3334,7 +3334,7 @@
       ]
     },
     {
-      "titleMm": "ဂေဟဘဏ္ဍာနိ",
+      "titleMm": "အိမ်ထောင်ပရိဘောဂများ",
       "titleEn": "Furniture",
       "vocabList": [
         {
@@ -3369,7 +3369,7 @@
           "example": {
             "paliMm": "သာ သုန္ဒရံ သေယျံ သဇ္ဇေတိ။",
             "paliRoman": "Sā sundaraṃ seyyaṃ sajjeti.",
-            "translateMm": "သူငယ်မလေးက လှပတဲ့ အိပ်ရာကို ပြင်ဆင်နေတယ်။",
+            "translateMm": "သူမက လှပတဲ့ အိပ်ရာကို ပြင်ဆင်နေတယ်။",
             "translateEn": "She prepares a beautiful bed."
           }
         },
@@ -3429,7 +3429,7 @@
           "example": {
             "paliMm": "သာ သေယျာယံ အတ္ထရဏံ အတ္ထရတိ။",
             "paliRoman": "Sā seyyāyaṃ attharaṇaṃ attharati.",
-            "translateMm": "သူငယ်မလေးက အိပ်ရာပေါ်မှာ အခင်း ခင်းနေတယ်။",
+            "translateMm": "သူမက အိပ်ရာပေါ်မှာ အခင်း ခင်းနေတယ်။",
             "translateEn": "She spreads a sheet on the bed."
           }
         },
@@ -3477,7 +3477,7 @@
           "example": {
             "paliMm": "သာ စာဋိယာ ဥဒကံ အာနယတိ။",
             "paliRoman": "Sā cāṭiyā udakaṃ ānayati.",
-            "translateMm": "သူငယ်မလေးက အိုးနဲ့ ရေ ယူလာတယ်။",
+            "translateMm": "သူမက အိုးနဲ့ ရေ ယူလာတယ်။",
             "translateEn": "She brings water in a pot."
           }
         },
@@ -3523,7 +3523,7 @@
           "translateMm": "ရေအိုး",
           "translateEn": "Water pot",
           "example": {
-            "paliMm": "ဒါရိကာ ဃဋေန ဥဒကံ အာဟာရတိ။",
+            "paliMm": "ဒါရိကာ ဃဋေန ဥဒကံ အာဟရတိ။",
             "paliRoman": "Dārikā ghaṭena udakaṃ āharati.",
             "translateMm": "မိန်းကလေးက ရေအိုးနဲ့ ရေ ခတ်လာတယ်။",
             "translateEn": "The girl fetches water with a water pot."
@@ -3537,7 +3537,7 @@
           "example": {
             "paliMm": "သာ ပစ္ဆိယံ ဖလာနိ ဌပေတိ။",
             "paliRoman": "Sā pacchiyaṃ phalāni ṭhapeti.",
-            "translateMm": "သူငယ်မလေးက တောင်းထဲမှာ အသီးအနှံတွေ ထည့်ထားတယ်။",
+            "translateMm": "သူမက တောင်းထဲမှာ အသီးအနှံတွေ ထည့်ထားတယ်။",
             "translateEn": "She keeps fruits in the basket."
           }
         },
@@ -3573,7 +3573,7 @@
           "example": {
             "paliMm": "သာ အာဒါသေ မုခံ ပဿတိ။",
             "paliRoman": "Sā ādāse mukhaṃ passati.",
-            "translateMm": "သူငယ်မလေးက မှန်ထဲမှာ မျက်နှာ ကြည့်နေတယ်။",
+            "translateMm": "သူမက မှန်ထဲမှာ မျက်နှာ ကြည့်နေတယ်။",
             "translateEn": "She looks at her face in the mirror."
           }
         }
@@ -3649,8 +3649,8 @@
           "translateMm": "တော်သလင်းလ",
           "translateEn": "Poṭṭhapāda (August–September)",
           "example": {
-            "paliMm": "ပေါဋ္ဌပါဒမာသေ နဒီဥဒကံ သန္တံ ဟောတိ။",
-            "paliRoman": "Poṭṭhapādamāse nadīudakaṃ santaṃ hoti.",
+            "paliMm": "ပေါဋ္ဌပါဒမာသေ နဒူဒကံ သန္တံ ဟောတိ။",
+            "paliRoman": "Poṭṭhapādamāse nadūdakaṃ santaṃ hoti.",
             "translateMm": "တော်သလင်းလမှာ မြစ်ရေပြင်က ငြိမ်သက်နေတယ်။",
             "translateEn": "The river water is calm in the month of Poṭṭhapāda."
           }
@@ -3673,10 +3673,10 @@
           "translateMm": "တန်ဆောင်မုန်းလ",
           "translateEn": "Kattika (October–November)",
           "example": {
-            "paliMm": "ဥပါသကာ ကတ္တိကမာသေ ကထိနစီဝရံ ဒေန္တိ။",
-            "paliRoman": "Upāsakā kattikamāse kathinacīvaraṃ denti.",
+            "paliMm": "ဥပါသကာ ကတ္တိကမာသေ ကဌိနစီဝရံ ဒေန္တိ။",
+            "paliRoman": "Upāsakā kattikamāse kaṭhinacīvaraṃ denti.",
             "translateMm": "ဥပါသကာတွေ တန်ဆောင်မုန်းလမှာ ကထိန်သင်္ကန်း လှူဒါန်းကြတယ်။",
-            "translateEn": "Lay devotees offer Kathina robes in the month of Kattika."
+            "translateEn": "Lay devotees offer Kaṭhina robes in the month of Kattika."
           }
         },
         {
@@ -3711,7 +3711,7 @@
           "example": {
             "paliMm": "မာဃမာသေ ရတ္တိယော အတိဝိယ သီတာ ဟောန္တိ။",
             "paliRoman": "Māghamāse rattiyo ativiya sītā honti.",
-            "translateMm": "တပို့တွဲလမှာ ညဘက်တွေ အလွန်အေးမြတယ်။",
+            "translateMm": "တပို့တွဲလမှာ ညဘက်တွေ အရမ်းအေးတယ်။",
             "translateEn": "Nights are very cold in the month of Māgha."
           }
         },
@@ -3789,7 +3789,7 @@
           "example": {
             "paliMm": "ဘိက္ခု ပတ္တံ အာဒါယ ဂါမံ ပဝိသတိ။",
             "paliRoman": "Bhikkhu pattaṃ ādāya gāmaṃ pavisati.",
-            "translateMm": "ရဟန်းတော်က သပိတ်ကို ယူဆောင်ပြီး ရွာထဲသို့ ဝင်တော်မူတယ်။",
+            "translateMm": "ရဟန်းတော်က သပိတ်ကို ယူဆောင်ပြီး ရွာထဲကို ဝင်တော်မူတယ်။",
             "translateEn": "Taking the alms bowl, the monk enters the village."
           }
         },
@@ -3854,15 +3854,15 @@
           }
         },
         {
-          "paliMm": "ကထိန (န)",
-          "paliRoman": "Kathina (N)",
+          "paliMm": "ကဌိန (န)",
+          "paliRoman": "Kaṭhina (N)",
           "translateMm": "ကထိန်သင်္ကန်း",
-          "translateEn": "Kathina robe offering",
+          "translateEn": "Kaṭhina robe offering",
           "example": {
-            "paliMm": "ဒါယကာ သံဃဿ ကထိနံ ဒေန္တိ။",
-            "paliRoman": "Dāyakā saṅghassa kathinaṃ denti.",
+            "paliMm": "ဒါယကာ သံဃဿ ကဌိနံ ဒေန္တိ။",
+            "paliRoman": "Dāyakā saṅghassa kaṭhinaṃ denti.",
             "translateMm": "အလှူရှင်တွေက သံဃာတော်အား ကထိန်သင်္ကန်း လှူဒါန်းကြတယ်။",
-            "translateEn": "Donors offer the Kathina robe to the Saṅgha."
+            "translateEn": "Donors offer the Kaṭhina robe to the Saṅgha."
           }
         },
         {
@@ -3897,7 +3897,7 @@
           "example": {
             "paliMm": "သီလံ လောကေ အနုတ္တရံ ဟောတိ။",
             "paliRoman": "Sīlaṃ loke anuttaraṃ hoti.",
-            "translateMm": "သီလသည် လောက၌ အမြတ်ဆုံး ဖြစ်တယ်။",
+            "translateMm": "သီလက လောကမှာ အမြတ်ဆုံး ဖြစ်တယ်။",
             "translateEn": "Morality is supreme in the world."
           }
         },
@@ -3919,8 +3919,8 @@
           "translateMm": "ပရိတ်တရားတော်",
           "translateEn": "Protective chanting",
           "example": {
-            "paliMm": "ဘိက္ခဝေါ သာယနှေ ပရိတ္တံ သဇ္ဈာယန္တိ။",
-            "paliRoman": "Bhikkhavo sāyanhe parittaṃ sajjhāyanti.",
+            "paliMm": "ဘိက္ခဝေါ သာယဏှေ ပရိတ္တံ သဇ္ဈာယန္တိ။",
+            "paliRoman": "Bhikkhavo sāyaṇhe parittaṃ sajjhāyanti.",
             "translateMm": "ရဟန်းတော်တွေ ညနေခင်းမှာ ပရိတ်တရားတော် ရွတ်ဖတ်တော်မူကြတယ်။",
             "translateEn": "The monks recite protective chants in the evening."
           }
@@ -4144,7 +4144,7 @@
             "paliMm": "နာဝါ ပတ္တနေ တိဋ္ဌတိ။",
             "paliRoman": "Nāvā pattane tiṭṭhati.",
             "translateMm": "သင်္ဘောက ဆိပ်ကမ်းမှာ ဆိုက်ကပ်ရပ်နားနေတယ်။",
-            "translateEn": "The ship is docked at the harbor."
+            "translateEn": "The ship's docked at the harbor."
           }
         },
         {
@@ -4173,7 +4173,7 @@
           "example": {
             "paliMm": "လောဘော ဒုက္ခဿ မူလံ ဟောတိ။",
             "paliRoman": "Lobho dukkhassa mūlaṃ hoti.",
-            "translateMm": "လောဘသည် ဆင်းရဲဒုက္ခ၏ အရင်းအမြစ် ဖြစ်တယ်။",
+            "translateMm": "လောဘက ဆင်းရဲဒုက္ခရဲ့ အရင်းအမြစ် ဖြစ်တယ်။",
             "translateEn": "Greed is the root of suffering."
           }
         },
@@ -4269,7 +4269,7 @@
           "example": {
             "paliMm": "သန္တောသော ပရမံ သုခံ ဟောတိ။",
             "paliRoman": "Santoso paramaṃ sukhaṃ hoti.",
-            "translateMm": "ရောင့်ရဲတင်းတိမ်ခြင်းသည် အမြတ်ဆုံး ချမ်းသာဖြစ်တယ်။",
+            "translateMm": "ရောင့်ရဲတင်းတိမ်ခြင်းက အမြတ်ဆုံး ချမ်းသာဖြစ်တယ်။",
             "translateEn": "Contentment is the highest happiness."
           }
         },
@@ -4282,7 +4282,7 @@
             "paliMm": "သဗ္ဗေ သတ္တာ ဒုက္ခံ န ဣစ္ဆန္တိ။",
             "paliRoman": "Sabbe sattā dukkhaṃ na icchanti.",
             "translateMm": "သတ္တဝါအားလုံးက ဆင်းရဲဒုက္ခကို မလိုလားကြဘူး။",
-            "translateEn": "All beings do not wish for suffering."
+            "translateEn": "All beings don't wish for suffering."
           }
         },
         {
@@ -4305,7 +4305,7 @@
           "example": {
             "paliMm": "ကုမာရဿ အန္ဓကာရေ ဘယံ ဥပ္ပဇ္ဇတိ။",
             "paliRoman": "Kumārassa andhakāre bhayaṃ uppajjati.",
-            "translateMm": "ကလေးငယ်မှာ အမှောင်ထဲ၌ ကြောက်ရွံ့မှု ဖြစ်ပေါ်တယ်။",
+            "translateMm": "ကလေးလေးမှာ အမှောင်ထဲ ကြောက်စိတ် ဖြစ်ပေါ်တယ်။",
             "translateEn": "Fear arises in the child in the dark."
           }
         },
@@ -4317,8 +4317,8 @@
           "example": {
             "paliMm": "အက္ကောဓေန ကောဓံ ဇိနေယျ။",
             "paliRoman": "Akkodhena kodhaṃ jineyya.",
-            "translateMm": "အမျက်မထွက်ခြင်းဖြင့် အမျက်ဒေါသကို အောင်နိုင်ရာ၏။",
-            "translateEn": "One should conquer anger with non-anger."
+            "translateMm": "အမျက်မထွက်ခြင်းနဲ့ အမျက်ဒေါသကို အောင်နိုင်တယ်။",
+            "translateEn": "You should conquer anger with non-anger."
           }
         },
         {
@@ -4329,7 +4329,7 @@
           "example": {
             "paliMm": "သဒ္ဓါ ဗီဇံ ဝိယ ဟောတိ။",
             "paliRoman": "Saddhā bījaṃ viya hoti.",
-            "translateMm": "သဒ္ဓါတရားသည် မျိုးစေ့နှင့် တူ၏။",
+            "translateMm": "သဒ္ဓါတရားက မျိုးစေ့နဲ့ တူတယ်။",
             "translateEn": "Faith is like a seed."
           }
         },
@@ -4341,7 +4341,7 @@
           "example": {
             "paliMm": "သဗ္ဗတ္ထ သတိ သာဓု ဟောတိ။",
             "paliRoman": "Sabbattha sati sādhu hoti.",
-            "translateMm": "နေရာတိုင်းမှာ သတိရှိခြင်းသည် ကောင်းမြတ်၏။",
+            "translateMm": "နေရာတိုင်းမှာ သတိရှိတာ ကောင်းတယ်။",
             "translateEn": "Mindfulness is beneficial everywhere."
           }
         },
@@ -4353,7 +4353,7 @@
           "example": {
             "paliMm": "ပညာ နရာနံ ရတနံ ဟောတိ။",
             "paliRoman": "Paññā narānaṃ ratanaṃ hoti.",
-            "translateMm": "ပညာသည် လူတို့၏ ရတနာဖြစ်တယ်။",
+            "translateMm": "ပညာက လူတွေရဲ့ ရတနာဖြစ်တယ်။",
             "translateEn": "Wisdom is the jewel of human beings."
           }
         },
@@ -4365,7 +4365,7 @@
           "example": {
             "paliMm": "ခန္တီ ပရမံ တပေါ ဟောတိ။",
             "paliRoman": "Khantī paramaṃ tapo hoti.",
-            "translateMm": "သည်းခံခြင်းသည် အမြတ်ဆုံး အကျင့်ဖြစ်တယ်။",
+            "translateMm": "သည်းခံခြင်းက အမြတ်ဆုံး အကျင့်ဖြစ်တယ်။",
             "translateEn": "Patience is the highest spiritual practice."
           }
         },
@@ -4377,8 +4377,8 @@
           "example": {
             "paliMm": "ဝီရိယေန ဒုက္ခံ အစ္စေတိ။",
             "paliRoman": "Vīriyena dukkhaṃ acceti.",
-            "translateMm": "လုံ့လဝီရိယဖြင့် ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်တယ်။",
-            "translateEn": "Through effort one overcomes suffering."
+            "translateMm": "လုံ့လဝီရိယနဲ့ ဆင်းရဲဒုက္ခကို လွန်မြောက်နိုင်တယ်။",
+            "translateEn": "Through effort, you can overcome suffering."
           }
         },
         {
@@ -4390,7 +4390,7 @@
             "paliMm": "သပ္ပုရိသော မာနံ န ကရောတိ။",
             "paliRoman": "Sappuriso mānaṃ na karoti.",
             "translateMm": "သူတော်ကောင်းက မာနမထောင်လွှားဘူး။",
-            "translateEn": "A virtuous person does not harbor conceit."
+            "translateEn": "A virtuous person doesn't harbor conceit."
           }
         },
         {

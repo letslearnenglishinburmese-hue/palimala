@@ -15,47 +15,47 @@
       "speakerEn": "Ānando (Ānanda)",
       "paliMm": "မင်္ဂလံ ဟောတု။ အာမ၊ အဟံ အရောဂေါ အသ္မိ။ တွံ ပန ကထံ အသိ?",
       "paliRoman": "Maṅgalaṃ hotu. Āma, ahaṃ arogo asmi. Tvaṃ pana kathaṃ asi?",
-      "translateMm": "မင်္ဂလာပါ။ ဟုတ်ကဲ့၊ ကျွန်တော် နေကောင်းပါတယ်။ ခင်ဗျားရော ဘယ်လိုနေလဲ။",
-      "translateEn": "Hello. Yes, I am well. And how are you?"
+      "translateMm": "မင်္ဂလာပါ။ ဟုတ်ကဲ့၊ ကျွန်တော် နေကောင်းတယ်။ ခင်ဗျားရော ဘယ်လိုနေလဲ။",
+      "translateEn": "Hello. Yes, I'm well. And how are you?"
     },
     {
       "speakerMm": "သုမနော (သုမန)",
       "speakerEn": "Sumano (Sumana)",
-      "paliMm": "အဟမ္ပိ သုခီ အသ္မိ။ တုယှံ နာမံ ကိံ ဟောတိ?",
-      "paliRoman": "Ahampi sukhī asmi. Tuyhaṃ nāmaṃ kiṃ hoti?",
-      "translateMm": "ကျွန်တော်လည်း နေကောင်းပါတယ်။ ခင်ဗျားနာမည် ဘယ်လိုခေါ်ပါသလဲ။",
-      "translateEn": "I am also well. What is your name?"
+      "paliMm": "အဟမ္ပိ သုခီ အသ္မိ။ ကိံ တေ နာမံ?",
+      "paliRoman": "Ahampi sukhī asmi. Kiṃ te nāmaṃ?",
+      "translateMm": "ကျွန်တော်လည်း နေကောင်းတယ်။ ခင်ဗျားနာမည် ဘယ်လိုခေါ်လဲ။",
+      "translateEn": "I'm also well. What's your name?"
     },
     {
       "speakerMm": "အာနန္ဒော (အာနန္ဒာ)",
       "speakerEn": "Ānando (Ānanda)",
-      "paliMm": "မယှံ နာမံ အာနန္ဒော ဟောတိ။ တုယှံ နာမံ ကိံ?",
-      "paliRoman": "Mayhaṃ nāmaṃ Ānando hoti. Tuyhaṃ nāmaṃ kiṃ?",
-      "translateMm": "ကျွန်တော့်နာမည် အာနန္ဒာ ဖြစ်ပါတယ်။ ခင်ဗျားနာမည်ကရော။",
-      "translateEn": "My name is Ānanda. What is your name?"
+      "paliMm": "အာနန္ဒော တိ မေ နာမံ။ တုယှံ နာမံ ကိံ?",
+      "paliRoman": "Ānando ti me nāmaṃ. Tuyhaṃ nāmaṃ kiṃ?",
+      "translateMm": "ကျွန်တော့်နာမည် အာနန္ဒာပါ။ ခင်ဗျားနာမည်ကရော။",
+      "translateEn": "My name's Ānanda. What's your name?"
     },
     {
       "speakerMm": "သုမနော (သုမန)",
       "speakerEn": "Sumano (Sumana)",
       "paliMm": "အဟံ သုမနော အသ္မိ။ တွံ ကုဟိံ ဝသသိ?",
       "paliRoman": "Ahaṃ Sumano asmi. Tvaṃ kuhiṃ vasasi?",
-      "translateMm": "ကျွန်တော်က သုမန ဖြစ်ပါတယ်။ ခင်ဗျား ဘယ်မှာ နေထိုင်ပါသလဲ။",
-      "translateEn": "I am Sumana. Where do you live?"
+      "translateMm": "ကျွန်တော်က သုမနပါ။ ခင်ဗျား ဘယ်မှာ နေလဲ။",
+      "translateEn": "I'm Sumana. Where do you live?"
     },
     {
       "speakerMm": "အာနန္ဒော (အာနန္ဒာ)",
       "speakerEn": "Ānando (Ānanda)",
       "paliMm": "အဟံ ဣမသ္မိံ နဂရေ ဝသာမိ၊ ပါဠိဘာသံ စ သိက္ခာမိ။",
       "paliRoman": "Ahaṃ imasmiṃ nagare vasāmi, pāḷibhāsaṃ ca sikkhāmi.",
-      "translateMm": "ကျွန်တော် ဒီမြို့မှာ နေထိုင်ပြီး ပါဠိဘာသာကို သင်ယူနေပါတယ်။",
-      "translateEn": "I live in this city and I am studying the Pāḷi language."
+      "translateMm": "ကျွန်တော် ဒီမြို့မှာ နေပြီး ပါဠိဘာသာကို သင်ယူနေတယ်။",
+      "translateEn": "I live in this city and I'm studying the Pāḷi language."
     },
     {
       "speakerMm": "သုမနော (သုမန)",
       "speakerEn": "Sumano (Sumana)",
       "paliMm": "သာဓု၊ တယာ သဒ္ဓိံ သမာဂမော မယှံ အတိဝိယ ပီတိကရော ဟောတိ။",
       "paliRoman": "Sādhu, tayā saddhiṃ samāgamo mayhaṃ ativiya pītikaro hoti.",
-      "translateMm": "ကောင်းလိုက်တာ၊ ခင်ဗျားနဲ့ တွေ့ဆုံရတာ ကျွန်တော် အရမ်းဝမ်းသာပါတယ်။",
+      "translateMm": "ကောင်းလိုက်တာ၊ ခင်ဗျားနဲ့ တွေ့ဆုံရတာ ကျွန်တော် အရမ်းဝမ်းသာတယ်။",
       "translateEn": "Wonderful! Meeting you brings me great joy."
     },
     {

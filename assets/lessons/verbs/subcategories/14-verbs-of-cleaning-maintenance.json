@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "သော မတ္တိကာယ သာလံ အာလိမ္ပတိ။",
         "paliRoman": "So mattikāya sālaṃ ālimpati.",
-        "translateMm": "သူ မြေညှင်းနဲ့ အဆောက်အအုံကို သုတ်လိမ်းနေတယ်။",
+        "translateMm": "သူ မြေညက်နဲ့ အဆောက်အအုံကို သုတ်လိမ်းနေတယ်။",
         "translateEn": "He plasters the hall with clay."
       }
     },
@@ -135,13 +135,13 @@
       }
     },
     {
-      "paliMm": "နိဟာရေတိ",
-      "paliRoman": "Nihāreti",
+      "paliMm": "နီဟရတိ",
+      "paliRoman": "Nīharati",
       "translateMm": "အမှိုက်သရိုက်များကို ဖယ်ရှားသည်",
       "translateEn": "Removes / Clears away",
       "example": {
-        "paliMm": "သော ဂေဟတော ကစဝရံ နိဟာရေတိ။",
-        "paliRoman": "So gehato kacavaraṃ nihāreti.",
+        "paliMm": "သော ဂေဟတော ကစဝရံ နီဟရတိ။",
+        "paliRoman": "So gehato kacavaraṃ nīharati.",
         "translateMm": "သူ အိမ်ထဲကနေ အမှိုက်တွေကို ရှင်းလင်းထုတ်ပစ်တယ်။",
         "translateEn": "He removes the rubbish from the house."
       }
@@ -171,13 +171,13 @@
       }
     },
     {
-      "paliMm": "ပရိဟာရေတိ",
-      "paliRoman": "Parihāreti",
+      "paliMm": "ပရိဟရတိ",
+      "paliRoman": "Pariharati",
       "translateMm": "စောင့်ရှောက်ထိန်းသိမ်းသည်",
       "translateEn": "Maintains / Takes care of",
       "example": {
-        "paliMm": "သော သကံ သရီရံ သမ္မာ ပရိဟာရေတိ။",
-        "paliRoman": "So sakaṃ sarīraṃ sammā parihāreti.",
+        "paliMm": "သော သကံ သရီရံ သမ္မာ ပရိဟရတိ။",
+        "paliRoman": "So sakaṃ sarīraṃ sammā pariharati.",
         "translateMm": "သူ မိမိရဲ့ ခန္ဓာကိုယ်ကို စနစ်တကျ ပြုစုထိန်းသိမ်းတယ်။",
         "translateEn": "He properly maintains his body."
       }
@@ -212,8 +212,8 @@
       "translateMm": "ဆေးကြောသန့်စင်သည်",
       "translateEn": "Rinses / Washes clean",
       "example": {
-        "paliMm": "သာ ပါတ္တံ ဝိက္ခာလေတိ။",
-        "paliRoman": "Sā pāttaṃ vikkhāleti.",
+        "paliMm": "သာ ပတ္တံ ဝိက္ခာလေတိ။",
+        "paliRoman": "Sā pattaṃ vikkhāleti.",
         "translateMm": "သူငယ်မလေးက ခွက်ကို ဆေးကြောသန့်စင်နေတယ်။",
         "translateEn": "She rinses the bowl."
       }
@@ -231,13 +231,13 @@
       }
     },
     {
-      "paliMm": "မလံ နိဟာရေတိ",
-      "paliRoman": "Malaṃ nihāreti",
+      "paliMm": "မလံ နီဟရတိ",
+      "paliRoman": "Malaṃ nīharati",
       "translateMm": "အညစ်အကြေးကို ဖယ်ရှားသည်",
       "translateEn": "Removes dirt / Stains",
       "example": {
-        "paliMm": "သော ဝတ္ထတော မလံ နိဟာရေတိ။",
-        "paliRoman": "So vatthato malaṃ nihāreti.",
+        "paliMm": "သော ဝတ္ထတော မလံ နီဟရတိ။",
+        "paliRoman": "So vatthato malaṃ nīharati.",
         "translateMm": "သူ အဝတ်ပေါ်က အညစ်အကြေးကို ဖယ်ရှားသန့်စင်တယ်။",
         "translateEn": "He removes dirt from the cloth."
       }

@@ -8,9 +8,9 @@
       "translateMm": "ငှက်",
       "translateEn": "Bird",
       "example": {
-        "paliMm": "သကုဏော အာကသေ ဍေတိ။",
-        "paliRoman": "Sakuṇo ākase ḍeti.",
-        "translateMm": "ငှက်သည် ကောင်းကင်၌ ပျံသန်း၏။",
+        "paliMm": "သကုဏော အာကာသေ ဍေတိ။",
+        "paliRoman": "Sakuṇo ākāse ḍeti.",
+        "translateMm": "ငှက်က ကောင်းကင်မှာ ပျံသန်းနေတယ်။",
         "translateEn": "The bird flies in the sky."
       }
     },
@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "ကာကော ရုက္ခသာခါယံ နိသီဒတိ။",
         "paliRoman": "Kāko rukkhasākhāyaṃ nisīdati.",
-        "translateMm": "ကျီးကန်းသည် သစ်ခက်၌ ထိုင်၏/နား၏။",
+        "translateMm": "ကျီးကန်းက သစ်ကိုင်းပေါ်မှာ နားနေတယ်။",
         "translateEn": "The crow sits on the tree branch."
       }
     },
@@ -34,7 +34,7 @@
       "example": {
         "paliMm": "မယူရော ပဗ္ဗတေ နစ္စတိ။",
         "paliRoman": "Mayūro pabbate naccati.",
-        "translateMm": "ဥဒေါင်းသည် တောင်ပေါ်၌ ကခုန်၏။",
+        "translateMm": "ဥဒေါင်းက တောင်ပေါ်မှာ ကခုန်နေတယ်။",
         "translateEn": "The peacock dances on the mountain."
       }
     },
@@ -44,9 +44,9 @@
       "translateMm": "ဟင်္သာ/ငန်း",
       "translateEn": "Swan / Goose",
       "example": {
-        "paliMm": "ဟံသော ပဒုမသရသိံ နဟာယတိ။",
-        "paliRoman": "Haṃso padumasarasiṃ nahāyati.",
-        "translateMm": "ဟင်္သာ/ငန်းသည် ကြာကန်၌ ရေချိုး၏။",
+        "paliMm": "ဟံသော ပဒုမသရသိ နဟာယတိ။",
+        "paliRoman": "Haṃso padumasarasi nahāyati.",
+        "translateMm": "ဟင်္သာ/ငန်းက ကြာကန်မှာ ရေချိုးနေတယ်။",
         "translateEn": "The swan bathes in the lotus pond."
       }
     },
@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "မက္ခိကာ ဖလေ ဍေတိ။",
         "paliRoman": "Makkhikā phale ḍeti.",
-        "translateMm": "ယင်ကောင်သည် သစ်သီးပေါ်၌ ပျံသန်း၏။",
+        "translateMm": "ယင်ကောင်က သစ်သီးပေါ်မှာ ပျံဝဲနေတယ်။",
         "translateEn": "The fly flies over the fruit."
       }
     },
@@ -70,7 +70,7 @@
       "example": {
         "paliMm": "ဘမရော ပုပ္ဖေ မဓုံ သဉ္စိနာတိ။",
         "paliRoman": "Bhamaro pupphe madhuṃ sañcināti.",
-        "translateMm": "ပျားသည် ပန်း၌ ပျားရည်ကို ဆည်းပူး၏။",
+        "translateMm": "ပျားက ပန်းပွင့်ကနေ ပျားရည် စုဆောင်းနေတယ်။",
         "translateEn": "The bee collects honey from the flower."
       }
     }

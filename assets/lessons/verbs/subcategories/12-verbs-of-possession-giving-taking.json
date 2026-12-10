@@ -20,8 +20,8 @@
       "translateMm": "ယူသည်၊ ကိုင်ဆုပ်သည်",
       "translateEn": "Takes / Holds",
       "example": {
-        "paliMm": "သော ဟတ္ထေန ပုတ္ထကံ ဂဏှာတိ။",
-        "paliRoman": "So hatthena putthakaṃ gaṇhāti.",
+        "paliMm": "သော ဟတ္ထေန ပေါတ္ထကံ ဂဏှာတိ။",
+        "paliRoman": "So hatthena potthakaṃ gaṇhāti.",
         "translateMm": "သူ လက်နဲ့ စာအုပ်ကို ယူလိုက်တယ်။",
         "translateEn": "He takes the book with his hand."
       }
@@ -118,7 +118,7 @@
       "example": {
         "paliMm": "သော ဓနံ ဂေဟံ နေတိ။",
         "paliRoman": "So dhanaṃ gehaṃ neti.",
-        "translateMm": "သူ ပစ္စည်းဥစ္စာကို အိမ်သို့ ယူဆောင်သွားတယ်။",
+        "translateMm": "သူ ပစ္စည်းဥစ္စာကို အိမ်ကို ယူဆောင်သွားတယ်။",
         "translateEn": "He takes the wealth home."
       }
     },

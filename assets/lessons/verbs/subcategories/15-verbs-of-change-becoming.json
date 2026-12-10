@@ -147,13 +147,13 @@
       }
     },
     {
-      "paliMm": "ပစတိ",
-      "paliRoman": "Pacati",
+      "paliMm": "ပစ္စတိ",
+      "paliRoman": "Paccati",
       "translateMm": "ကျက်သည်၊ မှည့်သည်",
       "translateEn": "Ripens / Cooks",
       "example": {
-        "paliMm": "ရုက္ခသ္မိံ ဖလံ ပစတိ။",
-        "paliRoman": "Rukkhasmiṃ phalaṃ pacati.",
+        "paliMm": "ရုက္ခသ္မိံ ဖလံ ပစ္စတိ။",
+        "paliRoman": "Rukkhasmiṃ phalaṃ paccati.",
         "translateMm": "သစ်ပင်မှာ အသီးက မှည့်ဝင်းလာတယ်။",
         "translateEn": "The fruit ripens on the tree."
       }

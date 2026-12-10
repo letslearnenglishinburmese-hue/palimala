@@ -101,12 +101,12 @@
     {
       "paliMm": "ဧကဒေသ",
       "paliRoman": "Ekadesa",
-      "translateMm": "အချို့သော အအစိတ်အပိုင်း",
+      "translateMm": "အချို့သော အစိတ်အပိုင်း",
       "translateEn": "A part of, Some portion",
       "example": {
-        "paliMm": "သော ဧကဒေသံ ကမ္မံ နိဋ္ဌာပေတိ။",
-        "paliRoman": "So ekadesaṃ kammaṃ niṭṭhāpeti.",
-        "translateMm": "သူ အလုပ်ရဲ့ အအစိတ်အပိုင်း အချို့ကို ပြီးစီးအောင် လုပ်လိုက်တယ်။",
+        "paliMm": "သော ကမ္မဿ ဧကဒေသံ နိဋ္ဌာပေတိ။",
+        "paliRoman": "So kammassa ekadesaṃ niṭṭhāpeti.",
+        "translateMm": "သူ အလုပ်ရဲ့ အစိတ်အပိုင်းတစ်ခုကို ပြီးစီးအောင် လုပ်လိုက်တယ်။",
         "translateEn": "He completes a portion of the work."
       }
     },
@@ -209,7 +209,7 @@
     {
       "paliMm": "ဦန",
       "paliRoman": "Ūna",
-      "translateMm": "လိုအပ်သော၊ လျော့နည်းသော",
+      "translateMm": "လိုနေသော၊ လျော့နည်းသော",
       "translateEn": "Deficient, Less",
       "example": {
         "paliMm": "ဣမသ္မိံ ပတ္တေ ဦနံ ဘောဇနံ အတ္ထိ။",

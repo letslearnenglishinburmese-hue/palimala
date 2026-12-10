@@ -5,33 +5,33 @@
   "descriptionEn": "Pattern — Kiṃ (what) / Kuhiṃ (where) / Kadā (when) / Ko (who) + clause\nMeaning — asking everyday questions in Pāḷi.",
   "vocabList": [
     {
-      "paliMm": "တွံ ကိံ ကရောသိ။",
+      "paliMm": "တွံ ကိံ ကရောသိ?",
       "paliRoman": "Tvaṃ kiṃ karosi?",
-      "translateMm": "မင်း ဘာလုပ်နေသလဲ။",
+      "translateMm": "မင်း ဘာလုပ်နေလဲ။",
       "translateEn": "What are you doing?"
     },
     {
-      "paliMm": "တွံ ကုဟိံ ဂစ္ဆသိ။",
+      "paliMm": "တွံ ကုဟိံ ဂစ္ဆသိ?",
       "paliRoman": "Tvaṃ kuhiṃ gacchasi?",
-      "translateMm": "မင်း ဘယ်ကို သွားနေသလဲ။",
+      "translateMm": "မင်း ဘယ်ကို သွားနေလဲ။",
       "translateEn": "Where are you going?"
     },
     {
-      "paliMm": "သော ကဒါ အာဂမိဿတိ။",
+      "paliMm": "သော ကဒါ အာဂမိဿတိ?",
       "paliRoman": "So kadā āgamissati?",
       "translateMm": "သူ ဘယ်အချိန် ပြန်လာမလဲ။",
       "translateEn": "When will he come?"
     },
     {
-      "paliMm": "တုယှံ နာမံ ကိံ ဟောတိ။",
+      "paliMm": "တုယှံ နာမံ ကိံ ဟောတိ?",
       "paliRoman": "Tuyhaṃ nāmaṃ kiṃ hoti?",
-      "translateMm": "မင်းရဲ့ နာမည် ဘယ်သူလဲ (ဘာလဲ)။",
-      "translateEn": "What is your name?"
+      "translateMm": "မင်းနာမည် ဘယ်လိုခေါ်လဲ။",
+      "translateEn": "What's your name?"
     },
     {
-      "paliMm": "ကော ဣဒံ ပေါတ္ထကံ လိခိ။",
+      "paliMm": "ကော ဣဒံ ပေါတ္ထကံ လိခိ?",
       "paliRoman": "Ko idaṃ potthakaṃ likhi?",
-      "translateMm": "ဒီစာအုပ်ကို ဘယ်သူ ရေးခဲ့သလဲ။",
+      "translateMm": "ဒီစာအုပ်ကို ဘယ်သူ ရေးခဲ့လဲ။",
       "translateEn": "Who wrote this book?"
     }
   ]

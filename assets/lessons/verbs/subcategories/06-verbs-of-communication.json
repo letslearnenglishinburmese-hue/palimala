@@ -8,7 +8,7 @@
       "translateMm": "မေးမြန်းသည်",
       "translateEn": "Asks",
       "example": {
-        "paliMm": "သီဿော အာစရိယံ ပဉှံ ပုစ္ဆတိ။",
+        "paliMm": "သိဿော အာစရိယံ ပဉှံ ပုစ္ဆတိ။",
         "paliRoman": "Sisso ācariyaṃ pañhaṃ pucchati.",
         "translateMm": "ကျောင်းသားက ဆရာ့ကို မေးခွန်း မေးနေတယ်။",
         "translateEn": "The student asks the teacher a question."
@@ -140,7 +140,7 @@
       "translateMm": "ချီးမွမ်းသည်",
       "translateEn": "Praises",
       "example": {
-        "paliMm": "သော သီဿဿ သီလံ ထောမေတိ။",
+        "paliMm": "သော သိဿဿ သီလံ ထောမေတိ။",
         "paliRoman": "So sissassa sīlaṃ thometi.",
         "translateMm": "သူက ကျောင်းသားရဲ့ အကျင့်သီလကို ချီးမွမ်းတယ်။",
         "translateEn": "He praises the student's virtue."
@@ -159,12 +159,12 @@
       }
     },
     {
-      "paliMm": "သညပေတိ",
+      "paliMm": "သညာပေတိ",
       "paliRoman": "Saññāpeti",
       "translateMm": "နားလည်အောင် ရှင်းပြသည်၊ ဖျောင်းဖျသည်",
       "translateEn": "Persuades, Convinces",
       "example": {
-        "paliMm": "သော မိတ္တံ သညပေတိ။",
+        "paliMm": "သော မိတ္တံ သညာပေတိ။",
         "paliRoman": "So mittaṃ saññāpeti.",
         "translateMm": "သူက သူငယ်ချင်း နားလည်အောင် ရှင်းပြ ဖျောင်းဖျတယ်။",
         "translateEn": "He convinces his friend."

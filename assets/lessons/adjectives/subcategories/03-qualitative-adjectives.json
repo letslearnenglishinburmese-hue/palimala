@@ -128,7 +128,7 @@
       "translateMm": "ခါးသော",
       "translateEn": "Bitter",
       "example": {
-        "paliMm": "ဂိလာနော တိတ္တကံ ဩသဓံ အဇ္စျောဟရတိ။",
+        "paliMm": "ဂိလာနော တိတ္တကံ ဩသဓံ အဇ္ဈောဟရတိ။",
         "paliRoman": "Gilāno tittakaṃ osadhaṃ ajjhoharati.",
         "translateMm": "လူနာက ခါးတဲ့ဆေးကို သောက်ရတယ်။",
         "translateEn": "The sick person takes the bitter medicine."
@@ -197,13 +197,13 @@
     {
       "paliMm": "မူဠှ",
       "paliRoman": "Mūḷha",
-      "translateMm": "တွေ့ဝေသော၊ မိုက်မဲသော",
+      "translateMm": "တွေဝေသော၊ မိုက်မဲသော",
       "translateEn": "Foolish, Confused",
       "example": {
-        "paliMm": "မူဠှော နရော မဂ္ဂံ အပဿတိ။",
-        "paliRoman": "Mūḷho naro maggaṃ apassati.",
+        "paliMm": "မူဠှော နရော မဂ္ဂံ န ပဿတိ။",
+        "paliRoman": "Mūḷho naro maggaṃ na passati.",
         "translateMm": "တွေဝေနေတဲ့သူက လမ်းကို မမြင်ဘူး။",
-        "translateEn": "The confused person does not see the path."
+        "translateEn": "The confused person doesn't see the path."
       }
     },
     {
@@ -219,7 +219,7 @@
       }
     },
     {
-      "paliMm": "ဝုဍ္ဎော",
+      "paliMm": "ဝုဍ္ဎ",
       "paliRoman": "Vuḍḍha",
       "translateMm": "ကြီးရင့်သော၊ အသက်ကြီးသော",
       "translateEn": "Old, Aged",
@@ -236,8 +236,8 @@
       "translateMm": "သန့်ရှင်းသော၊ စင်ကြယ်သော",
       "translateEn": "Pure, Clean",
       "example": {
-        "paliMm": "သုစိံ ဇလံ နဒိယံ ဝဟတိ။",
-        "paliRoman": "Suciṃ jalaṃ nadiyaṃ vahati.",
+        "paliMm": "သုစိ ဇလံ နဒိယံ ဝဟတိ။",
+        "paliRoman": "Suci jalaṃ nadiyaṃ vahati.",
         "translateMm": "စင်ကြယ်တဲ့ ရေက မြစ်ထဲမှာ စီးဆင်းနေတယ်။",
         "translateEn": "Clean water flows in the river."
       }

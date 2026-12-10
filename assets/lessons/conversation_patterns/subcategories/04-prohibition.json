@@ -1,38 +1,38 @@
 {
   "titleMm": "မ...ပါနဲ့ (တားမြစ်ပုံစံ)",
-  "titleEn": "Do not... (Prohibition)",
-  "descriptionMm": "ပုံစံ — မာ + ကြိယာ (အဇ္ဇတနီ/ပဉ္စမီ)\nအဓိပ္ပာယ် — မ(လုပ်)ပါနဲ့။",
-  "descriptionEn": "Pattern — Mā + verb (aorist or imperative)\nMeaning — do not do something.",
+  "titleEn": "Don't... (Prohibition)",
+  "descriptionMm": "ပုံစံ — မာ + ကြိယာ (အဇ္ဇတနီ/ပဉ္စမီ)\nအဓိပ္ပာယ် — မ(လုပ်)နဲ့။",
+  "descriptionEn": "Pattern — Mā + verb (aorist or imperative)\nMeaning — don't do something.",
   "vocabList": [
     {
       "paliMm": "တွံ ပါပံ ကမ္မံ မာ ကရောဟိ။",
       "paliRoman": "Tvaṃ pāpaṃ kammaṃ mā karohi.",
-      "translateMm": "မင်း မကောင်းမှုကို မပြုလုပ်ပါနဲ့။",
-      "translateEn": "Do not do evil deeds."
+      "translateMm": "မင်း မကောင်းမှုကို မလုပ်နဲ့။",
+      "translateEn": "Don't do evil deeds."
     },
     {
-      "paliMm": "တွံ မုသာ မာ ဝဒေဟိ။",
-      "paliRoman": "Tvaṃ musā mā vadehi.",
-      "translateMm": "မင်း မုသားစကား မပြောပါနဲ့။",
-      "translateEn": "Do not tell lies."
+      "paliMm": "တွံ မုသာ မာ ဝဒိ။",
+      "paliRoman": "Tvaṃ musā mā vadi.",
+      "translateMm": "မင်း မုသားစကား မပြောနဲ့။",
+      "translateEn": "Don't tell lies."
     },
     {
       "paliMm": "တုမှေ မာ စိန္တယိတ္ထ။",
       "paliRoman": "Tumhe mā cintayittha.",
-      "translateMm": "သင်တို့ မစိုးရိမ်ကြပါနဲ့။",
-      "translateEn": "Do not worry."
+      "translateMm": "မင်းတို့ မစိုးရိမ်ကြနဲ့။",
+      "translateEn": "Don't worry."
     },
     {
       "paliMm": "တွံ ဘဏ္ဍံ မာ ထေနေဟိ။",
       "paliRoman": "Tvaṃ bhaṇḍaṃ mā thenehi.",
-      "translateMm": "မင်း ပစ္စည်းကို မခိုးပါနဲ့။",
-      "translateEn": "Do not steal the goods."
+      "translateMm": "မင်း ပစ္စည်းကို မခိုးနဲ့။",
+      "translateEn": "Don't steal the goods."
     },
     {
       "paliMm": "တုမှေ ပမာဒံ မာ အာပဇ္ဇထ။",
       "paliRoman": "Tumhe pamādaṃ mā āpajjatha.",
-      "translateMm": "သင်တို့ မေ့လျော့ခြင်းသို့ မရောက်ကြပါနဲ့။",
-      "translateEn": "Do not fall into negligence."
+      "translateMm": "မင်းတို့ မပေါ့ဆကြနဲ့ (မေ့လျော့မှုထဲ မရောက်ကြနဲ့)။",
+      "translateEn": "Don't fall into negligence."
     }
   ]
 }

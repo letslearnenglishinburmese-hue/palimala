@@ -22,8 +22,8 @@
       "example": {
         "paliMm": "သော ဖရုသံ ဘာသတိ။",
         "paliRoman": "So pharusaṃ bhāsati.",
-        "translateMm": "သူက နားမခံသာဖြစ်သွားအောင် ကြမ်းကြမ်းတမ်းတမ်း ပြောလိုက်တယ်။",
-        "translateEn": "He spoke so harshly that it sounded offensive."
+        "translateMm": "သူ နားမခံသာဖြစ်သွားအောင် ကြမ်းကြမ်းတမ်းတမ်း ပြောတယ်။",
+        "translateEn": "He speaks so harshly that it sounds offensive."
       }
     },
     {
@@ -53,7 +53,7 @@
     {
       "paliMm": "စုဏ္ဏံ",
       "paliRoman": "Cuṇṇaṃ",
-      "translateMm": "အမှုန့်ဖြစ်သွားအောင် / အစိန်းစိန်းညှက်သွားအောင်",
+      "translateMm": "အမှုန့်ဖြစ်သွားအောင် / ညက်ညက်ကြေသွားအောင်",
       "translateEn": "To powder, to dust",
       "example": {
         "paliMm": "သော ပါသာဏံ စုဏ္ဏံ ပေါထေတိ။",
@@ -116,8 +116,8 @@
       "translateMm": "ရှင်းရှင်းလင်းလင်းဖြစ်သွားအောင်",
       "translateEn": "Clearly, distinctly",
       "example": {
-        "paliMm": "အာစရိယော အတ္ထံ ဝိသဒံ ဓမ္မံ ဒေသေတိ။",
-        "paliRoman": "Ācariyo atthaṃ visadaṃ dhammaṃ deseti.",
+        "paliMm": "အာစရိယော ဝိသဒံ ဓမ္မဿ အတ္ထံ ဒေသေတိ။",
+        "paliRoman": "Ācariyo visadaṃ dhammassa atthaṃ deseti.",
         "translateMm": "ဆရာတော်က အဓိပ္ပါယ် ရှင်းရှင်းလင်းလင်းဖြစ်သွားအောင် တရားဟောပေးတယ်။",
         "translateEn": "The teacher expounds the Dhamma so clearly that the meaning becomes obvious."
       }

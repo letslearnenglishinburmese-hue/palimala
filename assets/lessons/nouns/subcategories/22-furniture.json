@@ -1,5 +1,5 @@
 {
-  "titleMm": "ဂေဟဘဏ္ဍာနိ",
+  "titleMm": "အိမ်ထောင်ပရိဘောဂများ",
   "titleEn": "Furniture",
   "vocabList": [
     {
@@ -34,7 +34,7 @@
       "example": {
         "paliMm": "သာ သုန္ဒရံ သေယျံ သဇ္ဇေတိ။",
         "paliRoman": "Sā sundaraṃ seyyaṃ sajjeti.",
-        "translateMm": "သူငယ်မလေးက လှပတဲ့ အိပ်ရာကို ပြင်ဆင်နေတယ်။",
+        "translateMm": "သူမက လှပတဲ့ အိပ်ရာကို ပြင်ဆင်နေတယ်။",
         "translateEn": "She prepares a beautiful bed."
       }
     },
@@ -94,7 +94,7 @@
       "example": {
         "paliMm": "သာ သေယျာယံ အတ္ထရဏံ အတ္ထရတိ။",
         "paliRoman": "Sā seyyāyaṃ attharaṇaṃ attharati.",
-        "translateMm": "သူငယ်မလေးက အိပ်ရာပေါ်မှာ အခင်း ခင်းနေတယ်။",
+        "translateMm": "သူမက အိပ်ရာပေါ်မှာ အခင်း ခင်းနေတယ်။",
         "translateEn": "She spreads a sheet on the bed."
       }
     },
@@ -142,7 +142,7 @@
       "example": {
         "paliMm": "သာ စာဋိယာ ဥဒကံ အာနယတိ။",
         "paliRoman": "Sā cāṭiyā udakaṃ ānayati.",
-        "translateMm": "သူငယ်မလေးက အိုးနဲ့ ရေ ယူလာတယ်။",
+        "translateMm": "သူမက အိုးနဲ့ ရေ ယူလာတယ်။",
         "translateEn": "She brings water in a pot."
       }
     },
@@ -188,7 +188,7 @@
       "translateMm": "ရေအိုး",
       "translateEn": "Water pot",
       "example": {
-        "paliMm": "ဒါရိကာ ဃဋေန ဥဒကံ အာဟာရတိ။",
+        "paliMm": "ဒါရိကာ ဃဋေန ဥဒကံ အာဟရတိ။",
         "paliRoman": "Dārikā ghaṭena udakaṃ āharati.",
         "translateMm": "မိန်းကလေးက ရေအိုးနဲ့ ရေ ခတ်လာတယ်။",
         "translateEn": "The girl fetches water with a water pot."
@@ -202,7 +202,7 @@
       "example": {
         "paliMm": "သာ ပစ္ဆိယံ ဖလာနိ ဌပေတိ။",
         "paliRoman": "Sā pacchiyaṃ phalāni ṭhapeti.",
-        "translateMm": "သူငယ်မလေးက တောင်းထဲမှာ အသီးအနှံတွေ ထည့်ထားတယ်။",
+        "translateMm": "သူမက တောင်းထဲမှာ အသီးအနှံတွေ ထည့်ထားတယ်။",
         "translateEn": "She keeps fruits in the basket."
       }
     },
@@ -238,7 +238,7 @@
       "example": {
         "paliMm": "သာ အာဒါသေ မုခံ ပဿတိ။",
         "paliRoman": "Sā ādāse mukhaṃ passati.",
-        "translateMm": "သူငယ်မလေးက မှန်ထဲမှာ မျက်နှာ ကြည့်နေတယ်။",
+        "translateMm": "သူမက မှန်ထဲမှာ မျက်နှာ ကြည့်နေတယ်။",
         "translateEn": "She looks at her face in the mirror."
       }
     }

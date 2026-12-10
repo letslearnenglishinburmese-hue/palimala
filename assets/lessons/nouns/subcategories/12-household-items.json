@@ -58,19 +58,19 @@
       "example": {
         "paliMm": "သာ ကဋာဟေ အာဟာရံ ပစတိ။",
         "paliRoman": "Sā kaṭāhe āhāraṃ pacati.",
-        "translateMm": "သူငယ်မလေးက ဒယ်အိုးထဲမှာ အစားအသောက် ချက်ပြုတ်နေတယ်။",
+        "translateMm": "သူမက ဒယ်အိုးထဲမှာ အစားအသောက် ချက်ပြုတ်နေတယ်။",
         "translateEn": "She cooks food in the frying pan."
       }
     },
     {
       "paliMm": "ကုမ္ဘ (ပု)",
-      "paliRoman": "Kumba (M)",
+      "paliRoman": "Kumbha (M)",
       "translateMm": "ရေအိုး၊ အိုး",
       "translateEn": "Pot, Pitcher",
       "example": {
         "paliMm": "သာ ကုမ္ဘံ ဥဒကေန ပူရေတိ။",
-        "paliRoman": "Sā kumbaṃ udakena pūreti.",
-        "translateMm": "သူငယ်မလေးက အိုးထဲကို ရေဖြည့်လိုက်တယ်။",
+        "paliRoman": "Sā kumbhaṃ udakena pūreti.",
+        "translateMm": "သူမက အိုးထဲကို ရေဖြည့်လိုက်တယ်။",
         "translateEn": "She fills the pot with water."
       }
     },
@@ -94,7 +94,7 @@
       "example": {
         "paliMm": "သာ သုစိယာ ဝတ္ထံ သိဗ္ဗေတိ။",
         "paliRoman": "Sā suciyā vatthaṃ sibbeti.",
-        "translateMm": "သူငယ်မလေးက အပ်နဲ့ အဝတ်ချုပ်နေတယ်။",
+        "translateMm": "သူမက အပ်နဲ့ အဝတ်ချုပ်နေတယ်။",
         "translateEn": "She sews clothes with a needle."
       }
     },

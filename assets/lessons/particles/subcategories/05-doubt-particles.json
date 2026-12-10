@@ -5,121 +5,121 @@
     {
       "paliMm": "နူန",
       "paliRoman": "Nūna",
-      "translateMm": "ဖြစ်ကောင်းဖြစ်နိုင်သည်",
+      "translateMm": "ဖြစ်နိုင်တယ် / ...မယ်ထင်တယ်",
       "translateEn": "Perhaps",
       "example": {
         "paliMm": "သော နူန ဓမ္မိကော ဟောတိ။",
         "paliRoman": "So nūna dhammiko hoti.",
-        "translateMm": "သူသည် စင်စစ် တရားစောင့်သောသူ ဖြစ်ပေလိမ့်မည်။",
+        "translateMm": "သူ တရားစောင့်တဲ့သူ ဖြစ်လိမ့်မယ်ထင်တယ်။",
         "translateEn": "He is perhaps righteous."
       }
     },
     {
       "paliMm": "အပ္ပေဝ",
       "paliRoman": "Appeva",
-      "translateMm": "ထိုသို့လည်း ဖြစ်နိုင်၏",
+      "translateMm": "ဖြစ်နိုင်ပါတယ် / ...ကောင်း ...လိမ့်မယ်",
       "translateEn": "Perhaps, maybe",
       "example": {
         "paliMm": "အပ္ပေဝ သော သုဝေ အာဂစ္ဆေယျ။",
         "paliRoman": "Appeva so suve āgaccheyya.",
-        "translateMm": "သူသည် မနက်ဖြန်၌ လာကောင်း လာပေလိမ့်မည်။",
+        "translateMm": "သူ မနက်ဖြန် လာကောင်း လာလိမ့်မယ်။",
         "translateEn": "Perhaps he might come tomorrow."
       }
     },
     {
       "paliMm": "မညေ",
       "paliRoman": "Maññe",
-      "translateMm": "ထင်၏၊ ဖြစ်ပုံရ၏",
-      "translateEn": "Methinks, it seems",
+      "translateMm": "ထင်တယ် / ဖြစ်ပုံရတယ်",
+      "translateEn": "I think, it seems",
       "example": {
         "paliMm": "သော ပဏ္ဍိတော မညေ။",
         "paliRoman": "So paṇḍito maññe.",
-        "translateMm": "သူသည် ပညာရှိ ဖြစ်ဟန်တူ၏ (ဟု ထင်၏)။",
-        "translateEn": "Methinks he is a scholar."
+        "translateMm": "သူ ပညာရှိ ဖြစ်မယ်ထင်တယ်။",
+        "translateEn": "I think he's a scholar."
       }
     },
     {
       "paliMm": "အပ္ပေဝ နာမ",
       "paliRoman": "Appeva nāma",
-      "translateMm": "ဖြစ်နိုင်ကောင်းပါ၏",
+      "translateMm": "ဖြစ်နိုင်ကောင်းပါတယ်",
       "translateEn": "It may well be",
       "example": {
         "paliMm": "အပ္ပေဝ နာမ မယံ တတ္ထ ပါပုဏေယျာမ။",
         "paliRoman": "Appeva nāma mayaṃ tattha pāpuṇeyyāma.",
-        "translateMm": "ငါတို့သည် ထိုနေရာသို့ ရောက်နိုင်ကောင်းပါ၏။",
+        "translateMm": "ငါတို့ အဲဒီကို ရောက်နိုင်ကောင်းပါတယ်။",
         "translateEn": "It may well be that we reach there."
       }
     },
     {
       "paliMm": "ကိဉ္စာပိ",
       "paliRoman": "Kiñcāpi",
-      "translateMm": "သို့သော်လည်း",
+      "translateMm": "ပေမယ့် / သော်လည်း",
       "translateEn": "Although, maybe",
       "example": {
         "paliMm": "သော ကိဉ္စာပိ ဂစ္ဆတိ၊ သုခံ န လဘတိ။",
         "paliRoman": "So kiñcāpi gacchati, sukhaṃ na labhati.",
-        "translateMm": "သူသည် သွားစေကာမူ ချမ်းသာကို မရ။",
-        "translateEn": "Although he goes, he does not get happiness."
+        "translateMm": "သူ သွားပေမယ့် ချမ်းသာကို မရဘူး။",
+        "translateEn": "Although he goes, he doesn't get happiness."
       }
     },
     {
       "paliMm": "ယဒိ",
       "paliRoman": "Yadi",
-      "translateMm": "အကယ်၍၊ ဖြစ်ခဲ့လျှင်",
+      "translateMm": "အကယ်၍ / ...ရင်",
       "translateEn": "If, in case",
       "example": {
         "paliMm": "ယဒိ သော အာဂစ္ဆတိ၊ အဟံ ဂစ္ဆာမိ။",
         "paliRoman": "Yadi so āgacchati, ahaṃ gacchāmi.",
-        "translateMm": "အကယ်၍ သူ လာပါက ငါ သွားမည်။",
-        "translateEn": "If he comes, I will go."
+        "translateMm": "အကယ်၍ သူ လာရင် ငါ သွားမယ်။",
+        "translateEn": "If he comes, I'll go."
       }
     },
     {
       "paliMm": "သစေ",
       "paliRoman": "Sace",
-      "translateMm": "အကယ်၍",
+      "translateMm": "အကယ်၍ / ...ရင်",
       "translateEn": "If",
       "example": {
         "paliMm": "သစေ တွံ သိက္ခသိ၊ ပဏ္ဍိတော ဘဝိဿသိ။",
         "paliRoman": "Sace tvaṃ sikkhasi, paṇḍito bhavissasi.",
-        "translateMm": "အကယ်၍ သင် သင်ယူပါက ပညာရှိ ဖြစ်လိမ့်မည်။",
-        "translateEn": "If you learn, you will become wise."
+        "translateMm": "အကယ်၍ မင်း သင်ယူရင် ပညာရှိ ဖြစ်လာလိမ့်မယ်။",
+        "translateEn": "If you learn, you'll become wise."
       }
     },
     {
       "paliMm": "စေ",
       "paliRoman": "Ce",
-      "translateMm": "အကယ်၍",
+      "translateMm": "အကယ်၍ / ...ရင်",
       "translateEn": "If",
       "example": {
         "paliMm": "သော စေ ဝါယမတိ၊ သိဇ္ဈတိ။",
-        "paliRoman": "So ce vāyamati, sizzhati.",
-        "translateMm": "သူသည် အကယ်၍ ကြိုးစားပါက အောင်မြင်၏။",
+        "paliRoman": "So ce vāyamati, sijjhati.",
+        "translateMm": "သူ ကြိုးစားရင် အောင်မြင်တယ်။",
         "translateEn": "If he strives, he succeeds."
       }
     },
     {
       "paliMm": "ကစ္စိ",
       "paliRoman": "Kacci",
-      "translateMm": "အဘယ်သို့နည်း၊ ကောင်းစွာ ရှိပါစ၏လော",
+      "translateMm": "အဆင်ပြေရဲ့လား / ကျန်းမာရဲ့လား",
       "translateEn": "I hope, is it that",
       "example": {
-        "paliMm": "ကစ္စိ တွံ အာရောဂေါ ဟောသိ။",
-        "paliRoman": "Kacci tvaṃ ārogo hosi.",
-        "translateMm": "သင်သည် ကျန်းကျန်းမာမာ ရှိပါစ၏လော။",
-        "translateEn": "I hope you are in good health."
+        "paliMm": "ကစ္စိ တွံ အာရောဂေါ ဟောသိ?",
+        "paliRoman": "Kacci tvaṃ ārogo hosi?",
+        "translateMm": "မင်း ကျန်းကျန်းမာမာ ရှိရဲ့လား။",
+        "translateEn": "I hope you're in good health?"
       }
     },
     {
       "paliMm": "ဥဒါဟု",
       "paliRoman": "Udāhu",
-      "translateMm": "သို့မဟုတ်ပါက၊ အဘယ်သို့နည်း",
+      "translateMm": "ဒါမှမဟုတ် / ...လား",
       "translateEn": "Or else, is it not",
       "example": {
         "paliMm": "သော အာဂစ္ဆတိ ဥဒါဟု န အာဂစ္ဆတိ။",
         "paliRoman": "So āgacchati udāhu na āgacchati.",
-        "translateMm": "သူသည် လာသလော သို့မဟုတ် မလာပေသလော။",
-        "translateEn": "Is he coming or is he not?"
+        "translateMm": "သူ လာနေတာလား ဒါမှမဟုတ် မလာဘူးလား။",
+        "translateEn": "Is he coming or not?"
       }
     }
   ]

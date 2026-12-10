@@ -27,13 +27,13 @@
       }
     },
     {
-      "paliMm": "မေဃ / ဝလ္လာဟက (ပု)",
-      "paliRoman": "Megha / Vallāhaka (M)",
+      "paliMm": "မေဃ / ဝလာဟက (ပု)",
+      "paliRoman": "Megha / Valāhaka (M)",
       "translateMm": "မိုးတိမ်",
       "translateEn": "Cloud",
       "example": {
-        "paliMm": "မဟာ မေဃော အာကာသေ ဥဋ္ဌာတိ။",
-        "paliRoman": "Mahā megho ākāse uṭṭhāti.",
+        "paliMm": "မဟာမေဃော အာကာသေ ဥဋ္ဌာတိ။",
+        "paliRoman": "Mahāmegho ākāse uṭṭhāti.",
         "translateMm": "မိုးတိမ်ကြီးက ကောင်းကင်မှာ တက်လာတယ်။",
         "translateEn": "A large cloud rises in the sky."
       }
@@ -44,8 +44,8 @@
       "translateMm": "မိုး၊ မိုးရေ",
       "translateEn": "Rain",
       "example": {
-        "paliMm": "မဟာ ဝုဋ္ဌိ ဘူမိယံ ပတတိ။",
-        "paliRoman": "Mahā vuṭṭhi bhūmiyaṃ patati.",
+        "paliMm": "မဟာဝုဋ္ဌိ ဘူမိယံ ပတတိ။",
+        "paliRoman": "Mahāvuṭṭhi bhūmiyaṃ patati.",
         "translateMm": "မိုးသည်းထန်စွာ မြေကြီးပေါ် ရွာကျလာတယ်။",
         "translateEn": "Heavy rain falls on the ground."
       }
@@ -106,7 +106,7 @@
       "example": {
         "paliMm": "မဟန္တော သမုဒ္ဒေါ ဂမ္ဘီရော ဟောတိ။",
         "paliRoman": "Mahanto samuddo gambhīro hoti.",
-        "translateMm": "သမုဒ္ဒရာကြီးက အလွန် နက်ရှိုင်းတယ်။",
+        "translateMm": "သမုဒ္ဒရာကြီးက အရမ်းနက်တယ်။",
         "translateEn": "The vast ocean is deep."
       }
     },

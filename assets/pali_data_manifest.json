@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09T17:53:58.745939Z",
+  "version": "2026-12-10T11:44:10.345293Z",
   "datasets": [
     {
       "id": "nouns",
@@ -8,8 +8,8 @@
       "icon": "menu_book_rounded",
       "asset": "assets/pali_data/nouns.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/nouns.json",
-      "sha256": "23f2c157a4287b1a9ef27a041989383c6af9c23738609fc5f5c61ffea200964e",
-      "bytes": 219488
+      "sha256": "81f8be46e25596b1d3f11df9eefc4a1cb37f2beb271be0315b53d6d21c1a47b1",
+      "bytes": 219160
     },
     {
       "id": "verbs",
@@ -18,8 +18,8 @@
       "icon": "directions_run_rounded",
       "asset": "assets/pali_data/verbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/verbs.json",
-      "sha256": "7186a629744d2fd5f45ca248e85577ea5dffe295fe306c3376d9ffd130e0b305",
-      "bytes": 215354
+      "sha256": "cf9eff0b72377b80ab30eeb33bcbddc137599182c93f577429ab91b59a09e76d",
+      "bytes": 215434
     },
     {
       "id": "adjectives",
@@ -28,8 +28,8 @@
       "icon": "auto_awesome_rounded",
       "asset": "assets/pali_data/adjectives.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/adjectives.json",
-      "sha256": "d21cde8fb97261015d16eedce7d92d3b74a175ad6eb21f856766896dee2eccbb",
-      "bytes": 41719
+      "sha256": "2be28a637e325d7524c7534633adbe9d5051e38a3a8089586f3da7cf692e939e",
+      "bytes": 41564
     },
     {
       "id": "adverbs",
@@ -38,8 +38,8 @@
       "icon": "speed_rounded",
       "asset": "assets/pali_data/adverbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/adverbs.json",
-      "sha256": "d6f17743a728fa4fb0b0739d9bfda789c10892e8b6448ba77d08c5a267011652",
-      "bytes": 43914
+      "sha256": "9801151d9cb32c14dc3bfc808b37c7c417d77d5aef2f2731157b2c0a98ecacd3",
+      "bytes": 43688
     },
     {
       "id": "particles",
@@ -48,8 +48,8 @@
       "icon": "auto_awesome_mosaic_rounded",
       "asset": "assets/pali_data/particles.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/particles.json",
-      "sha256": "2edab7bbf43c1acc4e7a10cdb87fb7f8a06ab6c3306aa602e3bffcef7ff6f420",
-      "bytes": 58230
+      "sha256": "ec078f776f613bdb61d57969c1b1e133303054417797d11892270b4a7aa7073a",
+      "bytes": 56569
     },
     {
       "id": "dialogues",
@@ -58,8 +58,8 @@
       "icon": "record_voice_over_rounded",
       "asset": "assets/pali_data/dialogues.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/dialogues.json",
-      "sha256": "749c7801fc35ada6b06f311400ce416ea27e8cecedf65b5564df72e9f2a1f4de",
-      "bytes": 43548
+      "sha256": "35fac57ea8d94e425f1f526bac3a0e219dde0474c4a12d40267b2d8ff0ab03f8",
+      "bytes": 42844
     },
     {
       "id": "pali_sentence_writing",
@@ -78,8 +78,8 @@
       "icon": "auto_awesome_mosaic_rounded",
       "asset": "assets/pali_data/prefixes.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/prefixes.json",
-      "sha256": "c69f2d382dd86949beea3f2379a234ad68af43e2889a2d998fa7734bbff05aff",
-      "bytes": 15144
+      "sha256": "8cff899cf28277af99a0c0d3134c44e057a39b905e7be3e8f0c0c60cd166e658",
+      "bytes": 15100
     },
     {
       "id": "everyday_phrases",
@@ -88,8 +88,8 @@
       "icon": "record_voice_over_rounded",
       "asset": "assets/pali_data/everyday_phrases.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/everyday_phrases.json",
-      "sha256": "1b4752cb883918f5c981504d380de421c6e66757d4c1852459510eedf97f56c6",
-      "bytes": 6344
+      "sha256": "8a99f2320220ea42174ee811536c38e44e08bf0ca895702e600ec36dde09e60c",
+      "bytes": 6301
     },
     {
       "id": "conversation_patterns",
@@ -98,8 +98,8 @@
       "icon": "school_rounded",
       "asset": "assets/pali_data/conversation_patterns.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/conversation_patterns.json",
-      "sha256": "2bd6e1ea4b3c27acf8a613111ac8ba9dce13b13d9875bfc3ceffa51509bfdedd",
-      "bytes": 29876
+      "sha256": "a2005e4b6cb91387b8472cd4b79408dd3fd204100558078d32dadd6a4339e0d0",
+      "bytes": 29524
     },
     {
       "id": "pali_stories",
@@ -108,8 +108,8 @@
       "icon": "menu_book_rounded",
       "asset": "assets/pali_data/pali_stories.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_stories.json",
-      "sha256": "ffdaa3a062fe0b61e75aa8b40c3f1fc2c1f3f61e16f6af14b8d7c187fe8b2e25",
-      "bytes": 37244
+      "sha256": "356ba9a8c37b69eea580c63cf5fb92fcd1654d9a985f9d1f81f56ac3831ffcd5",
+      "bytes": 37166
     },
     {
       "id": "pronouns",
@@ -118,8 +118,8 @@
       "icon": "category_rounded",
       "asset": "assets/pali_data/pronouns.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pronouns.json",
-      "sha256": "649b99a3f1e4565227ec4e1b1d3c5736177d0d27963abcea25a358b10a36fb05",
-      "bytes": 14181
+      "sha256": "9b281b7d7df0bb68336c21e5066a24ee285cb11150fd7b205b6ccd19f966e110",
+      "bytes": 14073
     },
     {
       "id": "pali_proverbs",
@@ -128,8 +128,8 @@
       "icon": "auto_awesome_rounded",
       "asset": "assets/pali_data/pali_proverbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_proverbs.json",
-      "sha256": "544d00494176df8c1226142c5568efaeb505f3551ffec73d825e8bf97b0c9416",
-      "bytes": 9696
+      "sha256": "b7d2e47a1e73bb9cc2ef8273ffbaaad6ff9f85c5960513bc35b3198269719b1c",
+      "bytes": 9834
     }
   ]
 }

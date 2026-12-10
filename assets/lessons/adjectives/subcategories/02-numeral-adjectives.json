@@ -116,7 +116,7 @@
       "translateMm": "ဆယ်ခု",
       "translateEn": "Ten",
       "example": {
-        "paliMm": "ဒသ သီဿာ ပဉှံ ပုစ္ဆန္တိ။",
+        "paliMm": "ဒသ သိဿာ ပဉှံ ပုစ္ဆန္တိ။",
         "paliRoman": "Dasa sissā pañhaṃ pucchanti.",
         "translateMm": "ကျောင်းသားဆယ်ယောက် မေးခွန်းမေးနေကြတယ်။",
         "translateEn": "Ten students ask questions."
@@ -125,12 +125,12 @@
     {
       "paliMm": "ပဌမ",
       "paliRoman": "Paṭhama",
-      "translateMm": "ပထမမြောက်",
+      "translateMm": "ပထမ",
       "translateEn": "First",
       "example": {
         "paliMm": "ပဌမော ပရိစ္ဆေဒေါ နိဋ္ဌိတော။",
         "paliRoman": "Paṭhamo paricchedo niṭṭhito.",
-        "translateMm": "ပထမမြောက် အပိုင်း ပြီးဆုံးသွားပြီ။",
+        "translateMm": "ပထမ အပိုင်း ပြီးဆုံးသွားပြီ။",
         "translateEn": "The first section is finished."
       }
     },
@@ -152,7 +152,7 @@
       "translateMm": "တတိယမြောက်",
       "translateEn": "Third",
       "example": {
-        "paliMm": "တတိယော ဇနော သဒ္ဓမ္မံ သုဏောတိ။",
+        "paliMm": "တတိယော ဇနော သဒ္ဓမ္မံ သုဏာတိ။",
         "paliRoman": "Tatiyo jano saddhammaṃ suṇāti.",
         "translateMm": "တတိယမြောက်လူက တရားကောင်းကို နားထောင်တယ်။",
         "translateEn": "The third person listens to the true Dhamma."
@@ -188,7 +188,7 @@
       "translateMm": "ဆဋ္ဌမြောက်",
       "translateEn": "Sixth",
       "example": {
-        "paliMm": "ဆဋ္ဌော သီဿော သာဓုကံ စိန္တေတိ။",
+        "paliMm": "ဆဋ္ဌော သိဿော သာဓုကံ စိန္တေတိ။",
         "paliRoman": "Chaṭṭho sisso sādhukaṃ cinteti.",
         "translateMm": "ခြောက်ယောက်မြောက် ကျောင်းသားက သေချာ စဉ်းစားတယ်။",
         "translateEn": "The sixth student thinks carefully."
@@ -200,10 +200,10 @@
       "translateMm": "သတ္တမမြောက်",
       "translateEn": "Seventh",
       "example": {
-        "paliMm": "သတ္တမော ဗုဒ္ဓေါ သိခီ နာမ အာသိ။",
-        "paliRoman": "Sattamo buddho sikhī nāma āsi.",
-        "translateMm": "ခုနစ်ဆူမြောက် ဘုရားရှင်၏ ဘွဲ့တော်မှာ သိခီ ဖြစ်ခဲ့တယ်။",
-        "translateEn": "The seventh Buddha was named Sikhī."
+        "paliMm": "သတ္တမော ဗုဒ္ဓေါ ဂေါတမော နာမ အာသိ။",
+        "paliRoman": "Sattamo buddho gotamo nāma āsi.",
+        "translateMm": "ခုနစ်ဆူမြောက် ဘုရားရှင်ရဲ့ ဘွဲ့တော်က ဂေါတမ ဖြစ်ခဲ့တယ်။",
+        "translateEn": "The seventh Buddha was named Gotamo."
       }
     },
     {
@@ -212,10 +212,10 @@
       "translateMm": "အဋ္ဌမမြောက်",
       "translateEn": "Eighth",
       "example": {
-        "paliMm": "အဋ္ဌမော မဂ္ဂေါ အရိယော ဟောတိ။",
-        "paliRoman": "Aṭṭhamo maggo ariyo hoti.",
-        "translateMm": "ရှစ်ခုမြောက် လမ်းကြောင်းက မြင့်မြတ်တဲ့ လမ်းကြောင်းဖြစ်တယ်။",
-        "translateEn": "The eighth path is noble."
+        "paliMm": "အဋ္ဌမော ဒိဝသော ဥပေါသထော ဟောတိ။",
+        "paliRoman": "Aṭṭhamo divaso uposatho hoti.",
+        "translateMm": "ရှစ်ရက်မြောက်နေ့က ဥပုသ်နေ့ဖြစ်တယ်။",
+        "translateEn": "The eighth day is an observance day."
       }
     },
     {

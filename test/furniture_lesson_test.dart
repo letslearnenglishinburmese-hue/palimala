@@ -15,7 +15,7 @@ void main() {
       final categories = await AppDataRepository.loadBundled();
       final nouns = categories.firstWhere((category) => category.id == 'nouns');
       final lesson = nouns.subCategories.firstWhere(
-        (category) => category.titleMm == 'ဂေဟဘဏ္ဍာနိ',
+        (category) => category.titleMm == 'အိမ်ထောင်ပရိဘောဂများ',
       );
       final vocab = lesson.vocabList!;
 
@@ -82,7 +82,7 @@ void main() {
           [
             'သာ သုန္ဒရံ သေယျံ သဇ္ဇေတိ။',
             'Sā sundaraṃ seyyaṃ sajjeti.',
-            'သူငယ်မလေးက လှပတဲ့ အိပ်ရာကို ပြင်ဆင်နေတယ်။',
+            'သူမက လှပတဲ့ အိပ်ရာကို ပြင်ဆင်နေတယ်။',
             'She prepares a beautiful bed.',
           ],
           [
@@ -112,7 +112,7 @@ void main() {
           [
             'သာ သေယျာယံ အတ္ထရဏံ အတ္ထရတိ။',
             'Sā seyyāyaṃ attharaṇaṃ attharati.',
-            'သူငယ်မလေးက အိပ်ရာပေါ်မှာ အခင်း ခင်းနေတယ်။',
+            'သူမက အိပ်ရာပေါ်မှာ အခင်း ခင်းနေတယ်။',
             'She spreads a sheet on the bed.',
           ],
           [
@@ -136,7 +136,7 @@ void main() {
           [
             'သာ စာဋိယာ ဥဒကံ အာနယတိ။',
             'Sā cāṭiyā udakaṃ ānayati.',
-            'သူငယ်မလေးက အိုးနဲ့ ရေ ယူလာတယ်။',
+            'သူမက အိုးနဲ့ ရေ ယူလာတယ်။',
             'She brings water in a pot.',
           ],
           [
@@ -158,7 +158,7 @@ void main() {
             'He drinks soup from the bowl/dish.',
           ],
           [
-            'ဒါရိကာ ဃဋေန ဥဒကံ အာဟာရတိ။',
+            'ဒါရိကာ ဃဋေန ဥဒကံ အာဟရတိ။',
             'Dārikā ghaṭena udakaṃ āharati.',
             'မိန်းကလေးက ရေအိုးနဲ့ ရေ ခတ်လာတယ်။',
             'The girl fetches water with a water pot.',
@@ -166,7 +166,7 @@ void main() {
           [
             'သာ ပစ္ဆိယံ ဖလာနိ ဌပေတိ။',
             'Sā pacchiyaṃ phalāni ṭhapeti.',
-            'သူငယ်မလေးက တောင်းထဲမှာ အသီးအနှံတွေ ထည့်ထားတယ်။',
+            'သူမက တောင်းထဲမှာ အသီးအနှံတွေ ထည့်ထားတယ်။',
             'She keeps fruits in the basket.',
           ],
           [
@@ -184,7 +184,7 @@ void main() {
           [
             'သာ အာဒါသေ မုခံ ပဿတိ။',
             'Sā ādāse mukhaṃ passati.',
-            'သူငယ်မလေးက မှန်ထဲမှာ မျက်နှာ ကြည့်နေတယ်။',
+            'သူမက မှန်ထဲမှာ မျက်နှာ ကြည့်နေတယ်။',
             'She looks at her face in the mirror.',
           ],
         ]),

@@ -5,31 +5,31 @@
     {
       "paliMm": "ပ",
       "paliRoman": "Pa",
-      "translateMm": "ရှေ့သို့၊ အထူး၊ စတင်ခြင်း (ဥပမာ — ပဝိသတိ = ဝင်ရောက်သည်)",
+      "translateMm": "ရှေ့ကို၊ အထူး၊ စတင်ခြင်း (ဥပမာ — ပဝိသတိ = ဝင်ရောက်တယ်)",
       "translateEn": "Forward, Forth, Intensively (e.g., pavisati = enters)",
       "example": {
         "paliMm": "ဘိက္ခု ဂါမံ ပဝိသတိ။",
         "paliRoman": "Bhikkhu gāmaṃ pavisati.",
-        "translateMm": "ရဟန်းတော်က ရွာထဲသို့ ဝင်ရောက်တော်မူတယ်။",
+        "translateMm": "ရဟန်းတော်က ရွာထဲကို ဝင်ရောက်တော်မူတယ်။",
         "translateEn": "The monk enters the village."
       }
     },
     {
       "paliMm": "ပရာ",
       "paliRoman": "Parā",
-      "translateMm": "ဆန့်ကျင်ဘက်၊ ရှုံးနိမ့်ခြင်း (ဥပမာ — ပရာဇေတိ = ရှုံးနိမ့်သည်)",
-      "translateEn": "Away, Opposite, Back (e.g., parājeti = is defeated)",
+      "translateMm": "ဆန့်ကျင်ဘက်၊ ရှုံးနိမ့်ခြင်း (ဥပမာ — ပရာဇိယတိ = ရှုံးနိမ့်တယ်)",
+      "translateEn": "Away, Opposite, Back (e.g., parājiyati = is defeated)",
       "example": {
-        "paliMm": "အဓမ္မော နိစ္စံ ပရာဇေတိ။",
-        "paliRoman": "Adhammo niccaṃ parājeti.",
-        "translateMm": "မတရားမှုသည် အမြဲတမ်း ရှုံးနိမ့်တယ်။",
+        "paliMm": "အဓမ္မော နိစ္စံ ပရာဇိယတိ။",
+        "paliRoman": "Adhammo niccaṃ parājiyati.",
+        "translateMm": "မတရားမှုက အမြဲတမ်း ရှုံးနိမ့်တယ်။",
         "translateEn": "Unrighteousness is always defeated."
       }
     },
     {
       "paliMm": "နိ",
       "paliRoman": "Ni",
-      "translateMm": "အောက်သို့၊ အတွင်းသို့ (ဥပမာ — နိသီဒတိ = ထိုင်ချသည်)",
+      "translateMm": "အောက်ကို၊ အတွင်းကို (ဥပမာ — နိသီဒတိ = ထိုင်ချတယ်)",
       "translateEn": "Down, Into (e.g., nisīdati = sits down)",
       "example": {
         "paliMm": "သိဿော အာသနေ နိသီဒတိ။",
@@ -41,7 +41,7 @@
     {
       "paliMm": "နီ / နိရ်",
       "paliRoman": "Nī / Nir",
-      "translateMm": "အပြင်သို့၊ ကင်းခြင်း (ဥပမာ — နိက္ခမတိ = ထွက်ခွာသည်)",
+      "translateMm": "အပြင်ကို၊ ကင်းခြင်း (ဥပမာ — နိက္ခမတိ = ထွက်ခွာတယ်)",
       "translateEn": "Out, Without, Free from (e.g., nikkhamati = goes forth)",
       "example": {
         "paliMm": "သော ဂေဟာ နိက္ခမတိ။",
@@ -53,31 +53,31 @@
     {
       "paliMm": "ဥ",
       "paliRoman": "U",
-      "translateMm": "အထက်သို့၊ မြင့်တက်ခြင်း (ဥပမာ — ဥဋ္ဌာတိ = ထရပ်သည်)",
+      "translateMm": "အထက်ကို၊ မြင့်တက်ခြင်း (ဥပမာ — ဥဋ္ဌာတိ = ထရပ်တယ်)",
       "translateEn": "Up, Above, Rising (e.g., uṭṭhāti = stands up)",
       "example": {
         "paliMm": "သိဿော ပါတော ဥဋ္ဌာတိ။",
         "paliRoman": "Sisso pāto uṭṭhāti.",
-        "translateMm": "ကျောင်းသားက မနက်စောစော အိပ်ရာမှ ထတယ်။",
+        "translateMm": "ကျောင်းသားက မနက်စောစော အိပ်ရာကနေ ထတယ်။",
         "translateEn": "The student gets up early in the morning."
       }
     },
     {
       "paliMm": "ဒု",
       "paliRoman": "Du",
-      "translateMm": "ခက်ခဲခြင်း၊ မကောင်းခြင်း (ဥပမာ — ဒုလ္လဘ = ရခဲသော)",
+      "translateMm": "ခက်ခဲခြင်း၊ မကောင်းခြင်း (ဥပမာ — ဒုလ္လဘ = ရခဲတဲ့)",
       "translateEn": "Bad, Difficult, Hard (e.g., dullabha = hard to obtain)",
       "example": {
         "paliMm": "မနုဿတ္တဘာဝေါ ဒုလ္လဘော ဟောတိ။",
         "paliRoman": "Manussattabhāvo dullabho hoti.",
-        "translateMm": "လူ့ဘဝသည် အလွန်ရခဲ၏။",
+        "translateMm": "လူ့ဘဝက ရခဲတယ်။",
         "translateEn": "Human birth is hard to obtain."
       }
     },
     {
       "paliMm": "သံ",
       "paliRoman": "Saṃ",
-      "translateMm": "ကောင်းစွာ၊ အတူတကွ (ဥပမာ — သမာဂစ္ဆတိ = စုဝေးသည်)",
+      "translateMm": "ကောင်းကောင်း၊ အတူတကွ (ဥပမာ — သမာဂစ္ဆတိ = စုဝေးတယ်)",
       "translateEn": "Together, Thoroughly, Well (e.g., samāgacchati = assembles)",
       "example": {
         "paliMm": "ဇနာ ဓမ္မသာလာယံ သမာဂစ္ဆန္တိ။",
@@ -89,7 +89,7 @@
     {
       "paliMm": "ဝိ",
       "paliRoman": "Vi",
-      "translateMm": "အထူး၊ ကွဲပြားခြင်း (ဥပမာ — ဝိဇာနာတိ = အထူးသိမြင်သည်)",
+      "translateMm": "အထူး၊ ကွဲပြားခြင်း (ဥပမာ — ဝိဇာနာတိ = အထူးသိမြင်တယ်)",
       "translateEn": "Apart, Distinctly, Specially (e.g., vijānāti = understands clearly)",
       "example": {
         "paliMm": "ပဏ္ဍိတော သစ္စံ ဝိဇာနာတိ။",
@@ -101,24 +101,24 @@
     {
       "paliMm": "အဝ / ဩ",
       "paliRoman": "Ava / O",
-      "translateMm": "အောက်သို့၊ ဆင်းသက်ခြင်း (ဥပမာ — ဩတရတိ = ဆင်းသက်သည်)",
+      "translateMm": "အောက်ကို၊ ဆင်းသက်ခြင်း (ဥပမာ — ဩတရတိ = ဆင်းသက်တယ်)",
       "translateEn": "Down, Off, Away (e.g., otarati = descends)",
       "example": {
         "paliMm": "ပုရိသော နဒိံ ဩတရတိ။",
         "paliRoman": "Puriso nadiṃ otarati.",
-        "translateMm": "ယောက်ျားက မြစ်ထဲသို့ ဆင်းသက်တယ်။",
+        "translateMm": "ယောက်ျားက မြစ်ထဲကို ဆင်းသက်တယ်။",
         "translateEn": "The man descends into the river."
       }
     },
     {
       "paliMm": "အနု",
       "paliRoman": "Anu",
-      "translateMm": "နောက်သို့၊ အလျော်အတိုင်း (ဥပမာ — အနုဂစ္ဆတိ = နောက်မှလိုက်သည်)",
+      "translateMm": "နောက်ကို၊ အလျော်အတိုင်း (ဥပမာ — အနုဂစ္ဆတိ = နောက်ကလိုက်တယ်)",
       "translateEn": "After, Along, Following (e.g., anugacchati = follows)",
       "example": {
         "paliMm": "သိဿော အာစရိယံ အနုဂစ္ဆတိ။",
         "paliRoman": "Sisso ācariyaṃ anugacchati.",
-        "translateMm": "တပည့်က ဆရာ့နောက်မှ လိုက်သွားတယ်။",
+        "translateMm": "တပည့်က ဆရာ့နောက်ကနေ လိုက်သွားတယ်။",
         "translateEn": "The student follows the teacher."
       }
     }

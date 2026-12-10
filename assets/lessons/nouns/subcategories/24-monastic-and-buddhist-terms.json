@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "ဘိက္ခု ပတ္တံ အာဒါယ ဂါမံ ပဝိသတိ။",
         "paliRoman": "Bhikkhu pattaṃ ādāya gāmaṃ pavisati.",
-        "translateMm": "ရဟန်းတော်က သပိတ်ကို ယူဆောင်ပြီး ရွာထဲသို့ ဝင်တော်မူတယ်။",
+        "translateMm": "ရဟန်းတော်က သပိတ်ကို ယူဆောင်ပြီး ရွာထဲကို ဝင်တော်မူတယ်။",
         "translateEn": "Taking the alms bowl, the monk enters the village."
       }
     },
@@ -123,15 +123,15 @@
       }
     },
     {
-      "paliMm": "ကထိန (န)",
-      "paliRoman": "Kathina (N)",
+      "paliMm": "ကဌိန (န)",
+      "paliRoman": "Kaṭhina (N)",
       "translateMm": "ကထိန်သင်္ကန်း",
-      "translateEn": "Kathina robe offering",
+      "translateEn": "Kaṭhina robe offering",
       "example": {
-        "paliMm": "ဒါယကာ သံဃဿ ကထိနံ ဒေန္တိ။",
-        "paliRoman": "Dāyakā saṅghassa kathinaṃ denti.",
+        "paliMm": "ဒါယကာ သံဃဿ ကဌိနံ ဒေန္တိ။",
+        "paliRoman": "Dāyakā saṅghassa kaṭhinaṃ denti.",
         "translateMm": "အလှူရှင်တွေက သံဃာတော်အား ကထိန်သင်္ကန်း လှူဒါန်းကြတယ်။",
-        "translateEn": "Donors offer the Kathina robe to the Saṅgha."
+        "translateEn": "Donors offer the Kaṭhina robe to the Saṅgha."
       }
     },
     {
@@ -166,7 +166,7 @@
       "example": {
         "paliMm": "သီလံ လောကေ အနုတ္တရံ ဟောတိ။",
         "paliRoman": "Sīlaṃ loke anuttaraṃ hoti.",
-        "translateMm": "သီလသည် လောက၌ အမြတ်ဆုံး ဖြစ်တယ်။",
+        "translateMm": "သီလက လောကမှာ အမြတ်ဆုံး ဖြစ်တယ်။",
         "translateEn": "Morality is supreme in the world."
       }
     },
@@ -188,8 +188,8 @@
       "translateMm": "ပရိတ်တရားတော်",
       "translateEn": "Protective chanting",
       "example": {
-        "paliMm": "ဘိက္ခဝေါ သာယနှေ ပရိတ္တံ သဇ္ဈာယန္တိ။",
-        "paliRoman": "Bhikkhavo sāyanhe parittaṃ sajjhāyanti.",
+        "paliMm": "ဘိက္ခဝေါ သာယဏှေ ပရိတ္တံ သဇ္ဈာယန္တိ။",
+        "paliRoman": "Bhikkhavo sāyaṇhe parittaṃ sajjhāyanti.",
         "translateMm": "ရဟန်းတော်တွေ ညနေခင်းမှာ ပရိတ်တရားတော် ရွတ်ဖတ်တော်မူကြတယ်။",
         "translateEn": "The monks recite protective chants in the evening."
       }

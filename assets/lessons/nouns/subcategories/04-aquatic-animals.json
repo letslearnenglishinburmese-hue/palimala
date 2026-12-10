@@ -16,7 +16,7 @@
       "example": {
         "paliMm": "ကုမ္ဘီလော နဒိယံ ဝသတိ။",
         "paliRoman": "Kumbhīlo nadiyaṃ vasati.",
-        "translateMm": "မိကျောင်းသည် မြစ်၌ နေ၏။",
+        "translateMm": "မိကျောင်းက မြစ်ထဲမှာ နေတယ်။",
         "translateEn": "The crocodile lives in the river."
       }
     },
@@ -26,9 +26,9 @@
       "translateMm": "လိပ်",
       "translateEn": "Turtle",
       "example": {
-        "paliMm": "ကစ္ဆပေါ သရောသိံ သနိကံ ဂစ္ဆတိ။",
-        "paliRoman": "Kacchapo sarasiṃ sanikaṃ gacchati.",
-        "translateMm": "လိပ်သည် ရေကန်သို့ ဖြေးဖြေး သွား၏။",
+        "paliMm": "ကစ္ဆပေါ သရံ သနိကံ ဂစ္ဆတိ။",
+        "paliRoman": "Kacchapo saraṃ sanikaṃ gacchati.",
+        "translateMm": "လိပ်က ရေကန်ကို ဖြည်းဖြည်း သွားနေတယ်။",
         "translateEn": "The turtle goes slowly to the pond."
       }
     },
@@ -40,19 +40,19 @@
       "example": {
         "paliMm": "ကက္ကဋကော ရဟဒေ စရတိ။",
         "paliRoman": "Kakkaṭako rahade carati.",
-        "translateMm": "ဂဏန်းသည် အိုင်၌ လှည့်လည်၏။",
+        "translateMm": "ဂဏန်းက ရေအိုင်ထဲမှာ သွားလာနေတယ်။",
         "translateEn": "The crab walks in the pool."
       }
     },
     {
-      "paliMm": "သံသုမာရော (ပု)",
+      "paliMm": "သုံသုမာရော (ပု)",
       "paliRoman": "Suṃsumāro (M)",
       "translateMm": "ရေဝက်/လင်းပိုင်",
       "translateEn": "Porpoise / Dolphin",
       "example": {
-        "paliMm": "သံသုမာရော မဟာသမုဒ္ဒေ ဥပ္ပတတိ။",
+        "paliMm": "သုံသုမာရော မဟာသမုဒ္ဒေ ဥပ္ပတတိ။",
         "paliRoman": "Suṃsumāro mahāsamudde uppatati.",
-        "translateMm": "ရေဝက်/လင်းပိုင်သည် သမုဒ္ဒရာကြီး၌ ခုန်ပျံ၏။",
+        "translateMm": "ရေဝက်/လင်းပိုင်က သမုဒ္ဒရာကြီးထဲမှာ ခုန်ပျံနေတယ်။",
         "translateEn": "The dolphin leaps in the ocean."
       }
     }

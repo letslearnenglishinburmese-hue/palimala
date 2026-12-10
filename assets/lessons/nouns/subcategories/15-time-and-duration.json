@@ -51,14 +51,14 @@
       }
     },
     {
-      "paliMm": "မဇ္ဈနှ (ပု)",
-      "paliRoman": "Majjhanha (M)",
+      "paliMm": "မဇ္ဈဏှ (ပု)",
+      "paliRoman": "Majjhaṇha (M)",
       "translateMm": "မွန်းလွဲ၊ နေ့လယ်",
       "translateEn": "Midday, Noon",
       "example": {
-        "paliMm": "မဇ္ဈနှေ သူရိယော တပတိ။",
-        "paliRoman": "Majjhanhe sūriyo tapati.",
-        "translateMm": "နေ့လယ်မွန်းတည့်မှာ နေပူရှိန်းလှတယ်။",
+        "paliMm": "မဇ္ဈဏှေ သူရိယော တပတိ။",
+        "paliRoman": "Majjhaṇhe sūriyo tapati.",
+        "translateMm": "နေ့လယ်မွန်းတည့်မှာ နေပူရှိန်ပြင်းတယ်။",
         "translateEn": "The sun shines brightly at midday."
       }
     },
@@ -106,7 +106,7 @@
       "example": {
         "paliMm": "သော ဧကံ ခဏံ တိဋ္ဌတိ။",
         "paliRoman": "So ekaṃ khaṇaṃ tiṭṭhati.",
-        "translateMm": "သူ ခဏမျှ ရပ်တန့်လိုက်တယ်။",
+        "translateMm": "သူ ခဏလောက် ရပ်လိုက်တယ်။",
         "translateEn": "He stops for a moment."
       }
     },
@@ -116,8 +116,8 @@
       "translateMm": "ရာသီ၊ ဥတု",
       "translateEn": "Season",
       "example": {
-        "paliMm": "ဟေမန္တဥတု သီတလော ဟောတိ။",
-        "paliRoman": "Hemantautu sītalo hoti.",
+        "paliMm": "ဟေမန္တုတု သီတလော ဟောတိ။",
+        "paliRoman": "Hemantutu sītalo hoti.",
         "translateMm": "ဆောင်းရာသီက အေးမြတယ်။",
         "translateEn": "The winter season is cold."
       }

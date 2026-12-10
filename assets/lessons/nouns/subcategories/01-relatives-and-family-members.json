@@ -1,6 +1,6 @@
 {
   "titleMm": "ဆွေမျိုးများ",
-  "titleEn": "Ralitives and Family Members",
+  "titleEn": "Relatives and Family Members",
   "vocabList": [
     {
       "paliMm": "ပိတာ (ပု)",
@@ -10,7 +10,7 @@
       "example": {
         "paliMm": "ပိတာ ဂေဟံ အာဂစ္ဆတိ။",
         "paliRoman": "Pitā gehaṃ āgacchati.",
-        "translateMm": "အဖေသည် အိမ်သို့ လာ၏။",
+        "translateMm": "အဖေက အိမ်ကို လာတယ်။",
         "translateEn": "The father comes home."
       }
     },
@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "မာတာ ပုတ္တံ သိနေဟတိ။",
         "paliRoman": "Mātā puttaṃ sinehati.",
-        "translateMm": "အမေသည် သားကို ချစ်ခင်၏။",
+        "translateMm": "အမေက သားကို ချစ်ခင်တယ်။",
         "translateEn": "The mother loves her son."
       }
     },
@@ -34,19 +34,19 @@
       "example": {
         "paliMm": "ပုတ္တော ပေါတ္ထကံ ပဌတိ။",
         "paliRoman": "Putto potthakaṃ paṭhati.",
-        "translateMm": "သားသည် စာအုပ်ကို ဖတ်၏။",
+        "translateMm": "သားက စာအုပ်ကို ဖတ်တယ်။",
         "translateEn": "The son reads a book."
       }
     },
     {
-      "paliMm": "ဓီတာ (ထီ)",
+      "paliMm": "ဓီတာ / ဓီတု (ထီ)",
       "paliRoman": "Dhītā / Dhītu (F)",
       "translateMm": "သမီး",
       "translateEn": "Daughter",
       "example": {
         "paliMm": "ဓီတာ ပုပ္ဖံ အာဟရတိ။",
         "paliRoman": "Dhītā pupphaṃ āharati.",
-        "translateMm": "သမီးသည် ပန်းကို ဆောင်ယူခဲ့၏။",
+        "translateMm": "သမီးက ပန်းကို ယူလာတယ်။",
         "translateEn": "The daughter brings a flower."
       }
     },
@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "ဘာတာ ဝိဟာရံ ဂစ္ဆတိ။",
         "paliRoman": "Bhātā vihāraṃ gacchati.",
-        "translateMm": "ညီအစ်ကို/မောင်သည် ကျောင်းတိုက်သို့ သွား၏။",
+        "translateMm": "ညီအစ်ကို/မောင်က ကျောင်းတိုက်ကို သွားတယ်။",
         "translateEn": "The brother goes to the monastery."
       }
     },
@@ -70,7 +70,7 @@
       "example": {
         "paliMm": "ဘဂိနီ အာဟာရံ ပစတိ။",
         "paliRoman": "Bhaginī āhāraṃ pacati.",
-        "translateMm": "အစ်မ/နှမသည် အာဟာရကို ချက်ပြုတ်၏။",
+        "translateMm": "အစ်မ/နှမက ထမင်းဟင်း ချက်တယ်။",
         "translateEn": "The sister cooks food."
       }
     },
@@ -82,7 +82,7 @@
       "example": {
         "paliMm": "ပိတာမဟော ဓမ္မံ သုဏာတိ။",
         "paliRoman": "Pitāmaho dhammaṃ suṇāti.",
-        "translateMm": "အဘိုးသည် တရားတော်ကို နာယူ၏။",
+        "translateMm": "အဘိုးက တရားတော်ကို နာယူတယ်။",
         "translateEn": "The paternal grandfather listens to the Dhamma."
       }
     },
@@ -94,7 +94,7 @@
       "example": {
         "paliMm": "မာတာမဟီ ဒါနံ ဒေတိ။",
         "paliRoman": "Mātāmahī dānaṃ deti.",
-        "translateMm": "အဘွားသည် အလှူဒါန ပေး၏။",
+        "translateMm": "အဘွားက အလှူဒါန ပေးတယ်။",
         "translateEn": "The maternal grandmother gives alms."
       }
     },
@@ -106,7 +106,7 @@
       "example": {
         "paliMm": "ဇေဋ္ဌဘာတာ ဂေဟံ ပါလေတိ။",
         "paliRoman": "Jeṭṭhabhātā gehaṃ pāleti.",
-        "translateMm": "အစ်ကိုကြီးသည် အိမ်ကို စောင့်ရှောက်၏။",
+        "translateMm": "အစ်ကိုကြီးက အိမ်ကို စောင့်ရှောက်တယ်။",
         "translateEn": "The elder brother takes care of the house."
       }
     },
@@ -118,7 +118,7 @@
       "example": {
         "paliMm": "ကနိဋ္ဌဘာတာ ဝိဇ္ဇာလယံ ဂစ္ဆတိ။",
         "paliRoman": "Kaniṭṭhabhātā vijjālayaṃ gacchati.",
-        "translateMm": "ညီကလေးသည် ကျောင်းသို့ သွား၏။",
+        "translateMm": "ညီကလေးက ကျောင်းကို သွားတယ်။",
         "translateEn": "The younger brother goes to school."
       }
     },
@@ -130,7 +130,7 @@
       "example": {
         "paliMm": "ဇေဋ္ဌဘဂိနီ အာဟာရံ ပစတိ။",
         "paliRoman": "Jeṭṭhabhaginī āhāraṃ pacati.",
-        "translateMm": "အစ်မကြီးသည် အာဟာရကို ချက်ပြုတ်၏။",
+        "translateMm": "အစ်မကြီးက ထမင်းဟင်း ချက်တယ်။",
         "translateEn": "The elder sister cooks food."
       }
     },
@@ -142,7 +142,7 @@
       "example": {
         "paliMm": "ကနိဋ္ဌဘဂိနီ ပေါတ္ထကံ ပဌတိ။",
         "paliRoman": "Kaniṭṭhabhaginī potthakaṃ paṭhati.",
-        "translateMm": "ညီမလေးသည် စာအုပ်ကို ဖတ်၏။",
+        "translateMm": "ညီမလေးက စာအုပ်ကို ဖတ်တယ်။",
         "translateEn": "The younger sister reads a book."
       }
     },
@@ -152,9 +152,9 @@
       "translateMm": "မြေး",
       "translateEn": "Grandson",
       "example": {
-        "paliMm": "နတ္တာ အယျကံ ဥပဋ္ဌာဟတိ။",
-        "paliRoman": "Nattā ayyakaṃ upaṭṭhāhati.",
-        "translateMm": "မြေးသည် အဘိုးကို လုပ်ကျွေးပြုစု၏။",
+        "paliMm": "နတ္တာ အယျကံ ဥပဋ္ဌဟတိ။",
+        "paliRoman": "Nattā ayyakaṃ upaṭṭhahati.",
+        "translateMm": "မြေးက အဘိုးကို ပြုစုစောင့်ရှောက်တယ်။",
         "translateEn": "The grandson serves his grandfather."
       }
     },
@@ -166,7 +166,7 @@
       "example": {
         "paliMm": "ဘတ္တာ ကမ္မံ ကရောတိ။",
         "paliRoman": "Bhattā kammaṃ karoti.",
-        "translateMm": "လင်သည် အလုပ်ကို ပြုလုပ်၏။",
+        "translateMm": "ခင်ပွန်းက အလုပ်လုပ်တယ်။",
         "translateEn": "The husband works."
       }
     },
@@ -178,7 +178,7 @@
       "example": {
         "paliMm": "ဘရိယာ ဂေဟံ ပဋိဇဂ္ဂတိ။",
         "paliRoman": "Bhariyā gehaṃ paṭijaggati.",
-        "translateMm": "မယားသည် အိမ်ကို ထိန်းသိမ်းစောင့်ရှောက်၏။",
+        "translateMm": "ဇနီးက အိမ်ကို ထိန်းသိမ်းစောင့်ရှောက်တယ်။",
         "translateEn": "The wife takes care of the home."
       }
     },
@@ -188,9 +188,9 @@
       "translateMm": "ဘကြီး",
       "translateEn": "Paternal uncle (father's elder brother)",
       "example": {
-        "paliMm": "မဟာပိတာ ဓမ္မံ သုဏောတိ။",
+        "paliMm": "မဟာပိတာ ဓမ္မံ သုဏာတိ။",
         "paliRoman": "Mahāpitā dhammaṃ suṇāti.",
-        "translateMm": "ဘကြီးသည် တရားတော်ကို နာယူ၏။",
+        "translateMm": "ဘကြီးက တရားတော်ကို နာယူတယ်။",
         "translateEn": "The paternal uncle (father's elder brother) listens to the Dhamma."
       }
     },
@@ -202,7 +202,7 @@
       "example": {
         "paliMm": "စူဠပိတာ ခေတ္တံ ဂစ္ဆတိ။",
         "paliRoman": "Cūḷapitā khettaṃ gacchati.",
-        "translateMm": "ဘထွေးသည် လယ်ကွင်းသို့ သွား၏။",
+        "translateMm": "ဘထွေးက လယ်ကွင်းကို သွားတယ်။",
         "translateEn": "The paternal uncle (father's younger brother) goes to the field."
       }
     },
@@ -214,7 +214,7 @@
       "example": {
         "paliMm": "မာတုလော နဂရတော အာဂစ္ဆတိ။",
         "paliRoman": "Mātulo nagarato āgacchati.",
-        "translateMm": "ဦးလေးသည် မြို့မှ လာ၏။",
+        "translateMm": "ဦးလေးက မြို့ကနေ လာတယ်။",
         "translateEn": "The maternal uncle comes from the city."
       }
     },
@@ -226,8 +226,8 @@
       "example": {
         "paliMm": "မာတုလာနီ ဒါနံ ဒေတိ။",
         "paliRoman": "Mātulānī dānaṃ deti.",
-        "translateMm": "အဒွေးသည် အလှူဒါန ပေး၏။",
-        "translateEn": "The aunt (uncle’s wife) gives alms."
+        "translateMm": "အဒွေးက အလှူဒါန ပေးတယ်။",
+        "translateEn": "The aunt (uncle's wife) gives alms."
       }
     },
     {
@@ -238,7 +238,7 @@
       "example": {
         "paliMm": "မာတုစ္ဆာ ဗာလံ သိနေဟေတိ။",
         "paliRoman": "Mātucchā bālaṃ sineheti.",
-        "translateMm": "မိထွေးသည် ကလေးကို ချစ်ခင်၏။",
+        "translateMm": "မိထွေးက ကလေးကို ချစ်ခင်တယ်။",
         "translateEn": "The mother's sister loves the child."
       }
     },
@@ -250,7 +250,7 @@
       "example": {
         "paliMm": "ပိတုစ္ဆာ ဝိဟာရံ ဂစ္ဆတိ။",
         "paliRoman": "Pitucchā vihāraṃ gacchati.",
-        "translateMm": "အရီးသည် ကျောင်းတိုက်သို့ သွား၏။",
+        "translateMm": "အရီးက ကျောင်းတိုက်ကို သွားတယ်။",
         "translateEn": "The father's sister goes to the monastery."
       }
     },
@@ -262,7 +262,7 @@
       "example": {
         "paliMm": "ဇာမာတာ သဿုရံ ဝန္ဒတိ။",
         "paliRoman": "Jāmātā sassuraṃ vandati.",
-        "translateMm": "သမက်သည် ယောက္ခမကို ရှိခိုး၏။",
+        "translateMm": "သမက်က ယောက္ခမကို ရှိခိုးတယ်။",
         "translateEn": "The son-in-law respects his father-in-law."
       }
     },
@@ -272,9 +272,9 @@
       "translateMm": "ချွေးမ",
       "translateEn": "Daughter-in-law",
       "example": {
-        "paliMm": "သုဏိသာ သဿုံ ဥပဋ္ဌာဟတိ။",
-        "paliRoman": "Suṇisā sassuṃ upaṭṭhāhati.",
-        "translateMm": "ချွေးမသည် ယောက္ခမကို လုပ်ကျွေးပြုစု၏။",
+        "paliMm": "သုဏိသာ သဿုံ ဥပဋ္ဌဟတိ။",
+        "paliRoman": "Suṇisā sassuṃ upaṭṭhahati.",
+        "translateMm": "ချွေးမက ယောက္ခမကို ပြုစုစောင့်ရှောက်တယ်။",
         "translateEn": "The daughter-in-law serves her mother-in-law."
       }
     },
@@ -286,7 +286,7 @@
       "example": {
         "paliMm": "သာလော မိတ္တေန သဒ္ဓိံ သမ္ဘာသတိ။",
         "paliRoman": "Sālo mittena saddhiṃ sambhāsati.",
-        "translateMm": "ယောက်ဖသည် မိတ်ဆွေနှင့်အတူ စကားပြောဆို၏။",
+        "translateMm": "ယောက်ဖက မိတ်ဆွေနဲ့အတူ စကားပြောနေတယ်။",
         "translateEn": "The brother-in-law talks with a friend."
       }
     },
@@ -298,7 +298,7 @@
       "example": {
         "paliMm": "နနန္ဒာ ပုပ္ဖံ သဉ္စိနာတိ။",
         "paliRoman": "Nanandā pupphaṃ sañcināti.",
-        "translateMm": "ယောက်မသည် ပန်းကို ဆုဆောင်း၏/သီကုံး၏။",
+        "translateMm": "ယောက်မက ပန်းတွေ စုဆောင်းတယ်/သီကုံးတယ်။",
         "translateEn": "The sister-in-law collects flowers."
       }
     },
@@ -310,8 +310,8 @@
       "example": {
         "paliMm": "ဘာဂိနေယျော ပါဠိဘာသံ သိက္ခတိ။",
         "paliRoman": "Bhāgineyyo pāḷibhāsaṃ sikkhati.",
-        "translateMm": "တူသည် ပါဠိဘာသာကို သင်ယူ၏။",
-        "translateEn": "The nephew learns the Pali language."
+        "translateMm": "တူက ပါဠိဘာသာကို သင်ယူနေတယ်။",
+        "translateEn": "The nephew learns the Pāḷi language."
       }
     },
     {
@@ -322,7 +322,7 @@
       "example": {
         "paliMm": "ဘာဂိနေယျာ ပဏ္ဏံ လိခတိ။",
         "paliRoman": "Bhāgineyyā paṇṇaṃ likhati.",
-        "translateMm": "တူမသည် စာတစ်စောင် ရေး၏။",
+        "translateMm": "တူမက စာတစ်စောင် ရေးနေတယ်။",
         "translateEn": "The niece writes a letter."
       }
     },
@@ -334,7 +334,7 @@
       "example": {
         "paliMm": "အယျကော ဂေဟေ နိသီဒတိ။",
         "paliRoman": "Ayyako gehe nisīdati.",
-        "translateMm": "အဘိုးသည် အိမ်၌ ထိုင်၏။",
+        "translateMm": "အဘိုးက အိမ်မှာ ထိုင်နေတယ်။",
         "translateEn": "The grandfather sits at home."
       }
     },
@@ -346,8 +346,8 @@
       "example": {
         "paliMm": "အယျိကာ ဇာတကံ ဝဒတိ။",
         "paliRoman": "Ayyikā jātakaṃ vadati.",
-        "translateMm": "အဘွားသည် ဇာတ်တော်ကို ပြောပြ၏။",
-        "translateEn": "The grandmother tells a Jataka story."
+        "translateMm": "အဘွားက ဇာတ်တော်ကို ပြောပြနေတယ်။",
+        "translateEn": "The grandmother tells a Jātaka story."
       }
     },
     {
@@ -358,7 +358,7 @@
       "example": {
         "paliMm": "သဿု သုဏိသံ သာဓု ပဋိဇဂ္ဂတိ။",
         "paliRoman": "Sassu suṇisaṃ sādhu paṭijaggati.",
-        "translateMm": "ယောက္ခမသည် ချွေးမကို ကောင်းစွာ စောင့်ရှောက်၏။",
+        "translateMm": "ယောက္ခမက ချွေးမကို ကောင်းကောင်း စောင့်ရှောက်တယ်။",
         "translateEn": "The mother-in-law takes good care of the daughter-in-law."
       }
     },
@@ -370,7 +370,7 @@
       "example": {
         "paliMm": "သဿုရော ဇာမာတရာ သဒ္ဓိံ စရတိ။",
         "paliRoman": "Sassuro jāmātarā saddhiṃ carati.",
-        "translateMm": "ယောက္ခမသည် သမက်နှင့်အတူ လှည့်လည်၏။",
+        "translateMm": "ယောက္ခမက သမက်နဲ့အတူ လမ်းလျှောက်ထွက်တယ်။",
         "translateEn": "The father-in-law walks together with his son-in-law."
       }
     }

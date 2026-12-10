@@ -5,9 +5,9 @@
     {
       "speakerMm": "ပထဝိကော (ခရီးသွား)",
       "speakerEn": "Pathaviko (Traveler)",
-      "paliMm": "အဟံ ဂါမန္တရံ ဂန္တုမိစ္ဆာမိ။ ဣတော မဂ္ဂေါ ကတမော?",
-      "paliRoman": "Ahaṃ gāmantaraṃ gantum icchāmi. Ito maggo katamo?",
-      "translateMm": "ကျွန်တော် တခြားရွာကို သွားချင်ပါတယ်။ ဒီကနေ သွားရမယ့်လမ်းက ဘယ်လမ်းလဲ။",
+      "paliMm": "အဟံ ဂါမန္တရံ ဂန္တုံ ဣစ္ဆာမိ။ ဣတော မဂ္ဂေါ ကတမော?",
+      "paliRoman": "Ahaṃ gāmantaraṃ gantuṃ icchāmi. Ito maggo katamo?",
+      "translateMm": "ကျွန်တော် တခြားရွာကို သွားချင်တယ်။ ဒီကနေ သွားရမယ့်လမ်းက ဘယ်လမ်းလဲ။",
       "translateEn": "I wish to go to another village. Which way should I take from here?"
     },
     {
@@ -29,17 +29,17 @@
     {
       "speakerMm": "မာဂ္ဂိကော (ဒေသခံ/လမ်းပြ)",
       "speakerEn": "Māggiko (Local Guide)",
-      "paliMm": "ဒွေ ယောဇနာနိ ဧဝ။ တတ္ထ ပေါက္ခရဏီ အတ္ထိ။",
-      "paliRoman": "Dve yojanāni eva. Tattha pokkharaṇī atthi.",
-      "translateMm": "နှစ်ယူဇနာပဲ ရှိပါတယ်။ အဲဒီမှာ ရေကန်တစ်ကန် ရှိတယ်။",
-      "translateEn": "It is only two yojanas. There is a pond there."
+      "paliMm": "ဒွေ ယောဇနာနေဝ။ တတ္ထ ပေါက္ခရဏီ အတ္ထိ။",
+      "paliRoman": "Dve yojanāneva. Tattha pokkharaṇī atthi.",
+      "translateMm": "နှစ်ယူဇနာပဲ ရှိတယ်။ အဲဒီမှာ ရေကန်တစ်ကန် ရှိတယ်။",
+      "translateEn": "It's only two yojanas. There's a pond there."
     },
     {
       "speakerMm": "ပထဝိကော (ခရီးသွား)",
       "speakerEn": "Pathaviko (Traveler)",
-      "paliMm": "အဟံ ခိပ္ပံ ဂန္တုမိစ္ဆာမိ။ မဂ္ဂေ ဝိဿမနဋ္ဌာနံ အတ္ထိ ကိံ?",
-      "paliRoman": "Ahaṃ khippaṃ gantum icchāmi. Magge vissamanaṭṭhānaṃ atthi kiṃ?",
-      "translateMm": "ကျွန်တော် အမြန်သွားချင်ပါတယ်။ လမ်းမှာ နားစရာနေရာ ရှိပါသလား။",
+      "paliMm": "အဟံ ခိပ္ပံ ဂန္တုံ ဣစ္ဆာမိ။ မဂ္ဂေ ဝိဿမနဋ္ဌာနံ အတ္ထိ နု ခေါ?",
+      "paliRoman": "Ahaṃ khippaṃ gantuṃ icchāmi. Magge vissamanaṭṭhānaṃ atthi nu kho?",
+      "translateMm": "ကျွန်တော် အမြန်သွားချင်တယ်။ လမ်းမှာ နားစရာနေရာ ရှိလား။",
       "translateEn": "I would like to travel quickly. Is there a place to rest along the way?"
     },
     {
@@ -47,23 +47,23 @@
       "speakerEn": "Māggiko (Local Guide)",
       "paliMm": "အာမ၊ မဂ္ဂမဇ္ဈေ မဟာသာလာ အတ္ထိ။ တတ္ထ တွံ ဝိဿမာဟိ။",
       "paliRoman": "Āma, maggamajjhe mahāsālā atthi. Tattha tvaṃ vissamāhi.",
-      "translateMm": "ဟုတ်ပါတယ်။ လမ်းအလယ်မှာ ဇရပ်ကြီးတစ်ဆောင် ရှိတယ်။ အဲဒီမှာ အနားယူပါ။",
-      "translateEn": "Yes. There is a large rest hall midway along the road. You can rest there."
+      "translateMm": "ဟုတ်တယ်၊ လမ်းအလယ်မှာ ဇရပ်ကြီးတစ်ဆောင် ရှိတယ်။ အဲဒီမှာ အနားယူပါ။",
+      "translateEn": "Yes. There's a large rest hall midway along the road. You can rest there."
     },
     {
       "speakerMm": "ပထဝိကော (ခရီးသွား)",
       "speakerEn": "Pathaviko (Traveler)",
       "paliMm": "သာဓု၊ တဝ အနုဂ္ဂဟေန အဟံ သုခေန ဂစ္ဆာမိ။",
       "paliRoman": "Sādhu, tava anuggahena ahaṃ sukhena gacchāmi.",
-      "translateMm": "ကျေးဇူးပါပဲ။ ခင်ဗျားရဲ့ အကူအညီကြောင့် ကျွန်တော် အဆင်ပြေပြေ သွားနိုင်ပါပြီ။ သွားတော့မယ်နော်။",
-      "translateEn": "Thank you. With your help, I can travel comfortably. I must be going now."
+      "translateMm": "ကျေးဇူးပဲ။ ခင်ဗျားရဲ့ အကူအညီကြောင့် ကျွန်တော် အဆင်ပြေပြေ သွားနိုင်ပြီ။",
+      "translateEn": "Thank you. With your help, I can travel comfortably."
     },
     {
       "speakerMm": "မာဂ္ဂိကော (ဒေသခံ/လမ်းပြ)",
       "speakerEn": "Māggiko (Local Guide)",
       "paliMm": "တထေဝ၊ တဝ အဒ္ဓါနံ ခေမံ ဟောတု။",
       "paliRoman": "Tatheva, tava addhānaṃ khemaṃ hotu.",
-      "translateMm": "ဟုတ်ကဲ့ပါ။ ခင်ဗျားရဲ့ ခရီးလမ်း ဘေးကင်းပါစေ။",
+      "translateMm": "အတူတူပါပဲ။ ခင်ဗျားရဲ့ ခရီးလမ်း ဘေးကင်းပါစေ။",
       "translateEn": "Likewise, may your journey be safe and auspicious."
     }
   ]

@@ -8,9 +8,9 @@
       "translateMm": "အဝတ်",
       "translateEn": "Cloth / dress",
       "example": {
-        "paliMm": "သီသေန သုဒ္ဓံ ဝတ္ထံ ဓာရီယတိ။",
-        "paliRoman": "Sissena suddhaṃ vatthaṃ dhārīyati.",
-        "translateMm": "ကျောင်းသားသည် သန့်ရှင်းသော အဝတ်ကို ဝတ်ဆင်၏။",
+        "paliMm": "သိဿော သုဒ္ဓံ ဝတ္ထံ ဓာရေတိ။",
+        "paliRoman": "Sisso suddhaṃ vatthaṃ dhāreti.",
+        "translateMm": "ကျောင်းသားက သန့်ရှင်းတဲ့ အဝတ်ကို ဝတ်ဆင်တယ်။",
         "translateEn": "The student wears clean cloth/dress."
       }
     },
@@ -22,7 +22,7 @@
       "example": {
         "paliMm": "အဟံ ကပ္ပါသိကံ ဝတ္ထံ ဣစ္ဆာမိ။",
         "paliRoman": "Ahaṃ kappāsikaṃ vatthaṃ icchāmi.",
-        "translateMm": "ငါသည် ဝါချည်အဝတ်ကို လိုချင်၏။",
+        "translateMm": "ငါ ဝါချည်အဝတ်ကို လိုချင်တယ်။",
         "translateEn": "I want cotton cloth."
       }
     },
@@ -34,7 +34,7 @@
       "example": {
         "paliMm": "ကောသေယျံ ဝတ္ထံ မဟဂ္ဃံ ဟောတိ။",
         "paliRoman": "Koseyyaṃ vatthaṃ mahagghaṃ hoti.",
-        "translateMm": "ပိုးချည်အဝတ်သည် အဖိုးတန်/ဈေးကြီး၏။",
+        "translateMm": "ပိုးချည်အဝတ်က အဖိုးတန်/ဈေးကြီးတယ်။",
         "translateEn": "Silk cloth is expensive."
       }
     },
@@ -46,7 +46,7 @@
       "example": {
         "paliMm": "သမဏော သုန္ဒရံ နိဝါသနံ နိဝါသေတိ။",
         "paliRoman": "Samaṇo sundaraṃ nivāsanaṃ nivāseti.",
-        "translateMm": "ရဟန်းသည် လှပသော ခါးဝတ်ကို ဝတ်ရုံ၏။",
+        "translateMm": "ရဟန်းတော်က လှပတဲ့ ခါးဝတ်ကို ဝတ်ရုံတော်မူတယ်။",
         "translateEn": "The monk wears a proper lower garment."
       }
     },
@@ -58,7 +58,7 @@
       "example": {
         "paliMm": "ဥပါသကော သေတံ ဥတ္တရီယံ ပါရုပတိ။",
         "paliRoman": "Upāsako setaṃ uttarīyaṃ pārupati.",
-        "translateMm": "ဥပါသကာသည် အဖြူရောင် အပေါ်ရုံကို ခြုံရုံ၏။",
+        "translateMm": "ဥပါသကာက အဖြူရောင် အပေါ်ရုံကို ခြုံရုံတယ်။",
         "translateEn": "The lay devotee wears a white upper garment."
       }
     },
@@ -70,7 +70,7 @@
       "example": {
         "paliMm": "ပုရိသော ရတ္တံ ကဉ္စုကံ ပရိဒဟာတိ။",
         "paliRoman": "Puriso rattaṃ kañcukaṃ paridahāti.",
-        "translateMm": "ယောက်ျားသည် အနီရောင် အင်္ကျီကို ဝတ်ဆင်၏။",
+        "translateMm": "ယောက်ျားက အနီရောင် အင်္ကျီကို ဝတ်ဆင်တယ်။",
         "translateEn": "The man wears a red jacket/coat."
       }
     },
@@ -80,21 +80,21 @@
       "translateMm": "ရှပ်အင်္ကျီ",
       "translateEn": "Shirt",
       "example": {
-        "paliMm": "သတ္ထာရစာရီ သုက္ကံ အန္တရကဉ္စုကံ ဓာရေတိ။",
-        "paliRoman": "Satthāracārī sukkaṃ antarakañcukaṃ dhāreti.",
-        "translateMm": "ကျောင်းသားသည် အဖြူရောင် ရှပ်အင်္ကျီကို ဝတ်ဆင်၏။",
+        "paliMm": "သိဿော သုက္ကံ အန္တရကဉ္စုကံ ဓာရေတိ။",
+        "paliRoman": "Sisso sukkaṃ antarakañcukaṃ dhāreti.",
+        "translateMm": "ကျောင်းသားက အဖြူရောင် ရှပ်အင်္ကျီကို ဝတ်ဆင်တယ်။",
         "translateEn": "The student wears a white shirt."
       }
     },
     {
-      "paliMm": "ကမ္ဗလံ (ပု)",
-      "paliRoman": "Kambalaṃ (M)",
-      "translateMm": "သကလတ်၊ စောင်းပါး",
+      "paliMm": "ကမ္ဗလံ (န)",
+      "paliRoman": "Kambalaṃ (N)",
+      "translateMm": "သကလတ်၊ စောင်ပါး",
       "translateEn": "Blanket / woolen cloth",
       "example": {
         "paliMm": "သီတကာလေ အဟံ ကမ္ဗလံ ပါရုပါမိ။",
         "paliRoman": "Sītakāle ahaṃ kambalaṃ pārupāmi.",
-        "translateMm": "ဆောင်းရာသီ၌ ငါသည် သကလတ်/စောင်းပါးကို ခြုံ၏။",
+        "translateMm": "ဆောင်းရာသီမှာ ငါ သကလတ်/စောင်ပါးကို ခြုံတယ်။",
         "translateEn": "In the cold season, I cover myself with a blanket."
       }
     },
@@ -106,7 +106,7 @@
       "example": {
         "paliMm": "ကဉ္စုကဿ ဂီဝေယျံ သုန္ဒရံ ဟောတိ။",
         "paliRoman": "Kañcukassa gīveyyaṃ sundaraṃ hoti.",
-        "translateMm": "အင်္ကျီ၏ လည်ပတ်သည် လှပ၏။",
+        "translateMm": "အင်္ကျီရဲ့ လည်ပတ်က လှပတယ်။",
         "translateEn": "The collar of the jacket is beautiful."
       }
     },
@@ -118,7 +118,7 @@
       "example": {
         "paliMm": "သော ကဉ္စုကေ ဂဏ္ဌိံ ဗန္ဓတိ။",
         "paliRoman": "So kañcuke gaṇṭhiṃ bandhati.",
-        "translateMm": "သူသည် အင်္ကျီ၌ ကြယ်သီးကို တပ်၏။",
+        "translateMm": "သူ အင်္ကျီမှာ ကြယ်သီးတပ်နေတယ်။",
         "translateEn": "He fastens the button on the coat."
       }
     },
@@ -130,7 +130,7 @@
       "example": {
         "paliMm": "ပုရိသော သီသေ နာလိပဋ္ဋံ ဓာရေတိ။",
         "paliRoman": "Puriso sīse nālipaṭṭaṃ dhāreti.",
-        "translateMm": "ယောက်ျားသည် ခေါင်းပေါ်၌ ဦးထုပ်ကို ဆောင်း၏။",
+        "translateMm": "ယောက်ျားက ခေါင်းပေါ်မှာ ဦးထုပ်ဆောင်းထားတယ်။",
         "translateEn": "The man wears a hat on his head."
       }
     },
@@ -142,7 +142,7 @@
       "example": {
         "paliMm": "ရာဇာ သုဝဏ္ဏမယံ သီသဝေဌနံ ဗန္ဓတိ။",
         "paliRoman": "Rājā suvaṇṇamayaṃ sīsaveṭhanaṃ bandhati.",
-        "translateMm": "မင်းသည် ရွှေဖြင့်ပြီးသော ဦးရစ်ခေါင်းပေါင်းကို ပေါင်း၏။",
+        "translateMm": "ဘုရင်က ရွှေနဲ့လုပ်ထားတဲ့ ဦးရစ်ခေါင်းပေါင်းကို ပေါင်းထားတယ်။",
         "translateEn": "The king binds a golden turban on his head."
       }
     },
@@ -154,7 +154,7 @@
       "example": {
         "paliMm": "ရာဇာ မုဒ္ဓနိ ကိရီဋံ ဓာရေတိ။",
         "paliRoman": "Rājā muddhani kirīṭaṃ dhāreti.",
-        "translateMm": "မင်းသည် ဦးခေါင်းထက်၌ သရဖူကို ဆောင်း၏။",
+        "translateMm": "ဘုရင်က ဦးခေါင်းထက်မှာ သရဖူဆောင်းထားတယ်။",
         "translateEn": "The king wears a crown on his head."
       }
     },
@@ -166,7 +166,7 @@
       "example": {
         "paliMm": "ရာဇဒေဝီ သုဝဏ္ဏမယံ ဥဏှီသံ ဓာရေတိ။",
         "paliRoman": "Rājadevī suvaṇṇamayaṃ uṇhīsaṃ dhāreti.",
-        "translateMm": "မိဖုရားကြီးသည် ရွှေဖြင့်ပြီးသော သင်းကျစ်ကို ဆင်မြန်း၏။",
+        "translateMm": "မိဖုရားကြီးက ရွှေနဲ့လုပ်ထားတဲ့ သင်းကျစ်ကို ဆင်မြန်းထားတယ်။",
         "translateEn": "The queen wears a golden frontlet."
       }
     },
@@ -178,7 +178,7 @@
       "example": {
         "paliMm": "ကညာ ကဏ္ဏေသု ကုဏ္ဍလာနိ ဓာရေတိ။",
         "paliRoman": "Kaññā kaṇṇesu kuṇḍalāni dhāreti.",
-        "translateMm": "အမျိုးသမီးငယ်သည် နားနှစ်ဖက်တို့၌ နားတောင်း/နားဆွဲများကို ဆင်မြန်း၏။",
+        "translateMm": "အမျိုးသမီးငယ်က နားနှစ်ဖက်မှာ နားတောင်း/နားဆွဲတွေ ဆင်မြန်းထားတယ်။",
         "translateEn": "The maiden wears earrings in her ears."
       }
     },
@@ -189,8 +189,8 @@
       "translateEn": "Bracelet",
       "example": {
         "paliMm": "နာရီ ဟတ္ထေ ဝလယံ ဓာရေတိ။",
-        "paliRoman": "Nārī hatte valayaṃ dhāreti.",
-        "translateMm": "အမျိုးသမီးသည် လက်၌ လက်ကောက်ကို ဆင်မြန်း၏။",
+        "paliRoman": "Nārī hatthe valayaṃ dhāreti.",
+        "translateMm": "အမျိုးသမီးက လက်မှာ လက်ကောက်ဝတ်ထားတယ်။",
         "translateEn": "The woman wears a bracelet on her hand."
       }
     },
@@ -202,7 +202,7 @@
       "example": {
         "paliMm": "ဒေဝီ ဂီဝါယံ ကဏ္ဌာဘူသနံ ဓာရေတိ။",
         "paliRoman": "Devī gīvāyaṃ kaṇṭhābhūsanaṃ dhāreti.",
-        "translateMm": "မိဖုရားသည် လည်ပင်း၌ လည်ဆွဲတန်ဆာကို ဆင်မြန်း၏။",
+        "translateMm": "မိဖုရားက လည်ပင်းမှာ လည်ဆွဲတန်ဆာ ဆင်မြန်းထားတယ်။",
         "translateEn": "The queen wears a necklace on her neck."
       }
     },
@@ -214,7 +214,7 @@
       "example": {
         "paliMm": "သာ မုတ္တာဝလိံ ကဏ္ဌေ ဓာရေတိ။",
         "paliRoman": "Sā muttāvaliṃ kaṇṭhe dhāreti.",
-        "translateMm": "သူမသည် လည်ပင်း၌ ပုလဲသွယ်ကို ဆင်မြန်း၏။",
+        "translateMm": "သူမက လည်ပင်းမှာ ပုလဲသွယ် ဆင်မြန်းထားတယ်။",
         "translateEn": "She wears a pearl necklace around her neck."
       }
     },
@@ -226,7 +226,7 @@
       "example": {
         "paliMm": "ရာဇာ အင်္ဂုလိယာ သုဝဏ္ဏမယံ မုဒ္ဒိကံ ဓာရေတိ။",
         "paliRoman": "Rājā aṅguliyā suvaṇṇamayaṃ muddikaṃ dhāreti.",
-        "translateMm": "မင်းသည် လက်ချောင်း၌ ရွှေဖြင့်ပြီးသော လက်စွပ်/တံဆိပ်လက်စွပ်ကို ဝတ်ဆင်၏။",
+        "translateMm": "ဘုရင်က လက်ချောင်းမှာ ရွှေနဲ့လုပ်ထားတဲ့ လက်စွပ်/တံဆိပ်လက်စွပ်ကို ဝတ်ထားတယ်။",
         "translateEn": "The king wears a golden signet ring on his finger."
       }
     },
@@ -238,7 +238,7 @@
       "example": {
         "paliMm": "သမဏော ကာယဗန္ဓနံ ဗန္ဓတိ။",
         "paliRoman": "Samaṇo kāyabandhanaṃ bandhati.",
-        "translateMm": "ရဟန်းသည် ခါးပတ်ကို ဖွဲ့ချည်၏။",
+        "translateMm": "ရဟန်းတော်က ခါးပတ်ကို ဖွဲ့ချည်တော်မူတယ်။",
         "translateEn": "The monk ties a waist band."
       }
     },
@@ -250,7 +250,7 @@
       "example": {
         "paliMm": "ကညာ ကဋိယံ မေခလံ ဓာရေတိ။",
         "paliRoman": "Kaññā kaṭiyaṃ mekhalaṃ dhāreti.",
-        "translateMm": "အမျိုးသမီးငယ်သည် ခါး၌ ခါးကြိုးတန်ဆာကို ဆင်မြန်း၏။",
+        "translateMm": "အမျိုးသမီးငယ်က ခါးမှာ ခါးကြိုးတန်ဆာ ဆင်မြန်းထားတယ်။",
         "translateEn": "The maiden wears a girdle around her waist."
       }
     },
@@ -262,7 +262,7 @@
       "example": {
         "paliMm": "ဒေဝီ ပါဒေသု ပါဒဒံ ဓာရေတိ။",
         "paliRoman": "Devī pādesu pādadaṃ dhāreti.",
-        "translateMm": "မိဖုရားသည် ခြေထောက်တို့၌ ခြေကျင်းကို ဆင်မြန်း၏။",
+        "translateMm": "မိဖုရားက ခြေထောက်တွေမှာ ခြေကျင်းဆင်မြန်းထားတယ်။",
         "translateEn": "The queen wears anklets on her feet."
       }
     },
@@ -274,7 +274,7 @@
       "example": {
         "paliMm": "ပုရိသော ပါဒေဟိ ဥပါဟနံ ပဋိမုဉ္စတိ။",
         "paliRoman": "Puriso pādehi upāhanaṃ paṭimuñcati.",
-        "translateMm": "ယောက်ျားသည် ခြေတို့၌ ဖိနပ်ကို စီး၏။",
+        "translateMm": "ယောက်ျားက ခြေထောက်မှာ ဖိနပ်စီးထားတယ်။",
         "translateEn": "The man wears shoes on his feet."
       }
     },
@@ -284,9 +284,9 @@
       "translateMm": "ခြေနင်း",
       "translateEn": "Slipper",
       "example": {
-        "paliMm": "သော ဂဟေ ပါဒုကံ အာရောဟတိ။",
-        "paliRoman": "So gahe pādukaṃ ārohati.",
-        "translateMm": "သူသည် အိမ်၌ ခြေနင်း/ခုံဖိနပ်ကို စီး၏။",
+        "paliMm": "သော ဂေဟေ ပါဒုကံ အာရောဟတိ။",
+        "paliRoman": "So gehe pādukaṃ ārohati.",
+        "translateMm": "သူ အိမ်ထဲမှာ ခြေနင်း/ခုံဖိနပ် စီးတယ်။",
         "translateEn": "He wears slippers inside the house."
       }
     },
@@ -298,7 +298,7 @@
       "example": {
         "paliMm": "ဥပါသကော အာတပေ ဆတ္တံ ဓာရေတိ။",
         "paliRoman": "Upāsako ātape chattaṃ dhāreti.",
-        "translateMm": "ဥပါသကာသည် နေပူထဲ၌ ထီးကို ဆောင်း၏။",
+        "translateMm": "ဥပါသကာက နေပူထဲမှာ ထီးဆောင်းထားတယ်။",
         "translateEn": "The devotee holds an umbrella in the sun."
       }
     },
@@ -310,7 +310,7 @@
       "example": {
         "paliMm": "သော ဟတ္ထပုဉ္ဆနေန ဟတ္ထေ ပုဉ္ဆတိ။",
         "paliRoman": "So hatthapuñchanena hatthe puñchati.",
-        "translateMm": "သူသည် လက်သုတ်ပဝါဖြင့် လက်များကို သုတ်၏။",
+        "translateMm": "သူ လက်သုတ်ပဝါနဲ့ လက်တွေကို သုတ်နေတယ်။",
         "translateEn": "He wipes his hands with a handkerchief."
       }
     },
@@ -322,7 +322,7 @@
       "example": {
         "paliMm": "သိဿော မုခပုဉ္ဆနေန မုခံ ပုဉ္ဆတိ။",
         "paliRoman": "Sisso mukhapuñchanena mukhaṃ puñchati.",
-        "translateMm": "ကျောင်းသားသည် မျက်နှာသုတ်ပဝါဖြင့် မျက်နှာကို သုတ်၏။",
+        "translateMm": "ကျောင်းသားက မျက်နှာသုတ်ပဝါနဲ့ မျက်နှာကို သုတ်နေတယ်။",
         "translateEn": "The student wipes his face with a towel."
       }
     }

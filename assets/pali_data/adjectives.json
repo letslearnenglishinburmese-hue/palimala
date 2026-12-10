@@ -106,12 +106,12 @@
         {
           "paliMm": "ဧကဒေသ",
           "paliRoman": "Ekadesa",
-          "translateMm": "အချို့သော အအစိတ်အပိုင်း",
+          "translateMm": "အချို့သော အစိတ်အပိုင်း",
           "translateEn": "A part of, Some portion",
           "example": {
-            "paliMm": "သော ဧကဒေသံ ကမ္မံ နိဋ္ဌာပေတိ။",
-            "paliRoman": "So ekadesaṃ kammaṃ niṭṭhāpeti.",
-            "translateMm": "သူ အလုပ်ရဲ့ အအစိတ်အပိုင်း အချို့ကို ပြီးစီးအောင် လုပ်လိုက်တယ်။",
+            "paliMm": "သော ကမ္မဿ ဧကဒေသံ နိဋ္ဌာပေတိ။",
+            "paliRoman": "So kammassa ekadesaṃ niṭṭhāpeti.",
+            "translateMm": "သူ အလုပ်ရဲ့ အစိတ်အပိုင်းတစ်ခုကို ပြီးစီးအောင် လုပ်လိုက်တယ်။",
             "translateEn": "He completes a portion of the work."
           }
         },
@@ -214,7 +214,7 @@
         {
           "paliMm": "ဦန",
           "paliRoman": "Ūna",
-          "translateMm": "လိုအပ်သော၊ လျော့နည်းသော",
+          "translateMm": "လိုနေသော၊ လျော့နည်းသော",
           "translateEn": "Deficient, Less",
           "example": {
             "paliMm": "ဣမသ္မိံ ပတ္တေ ဦနံ ဘောဇနံ အတ္ထိ။",
@@ -355,7 +355,7 @@
           "translateMm": "ဆယ်ခု",
           "translateEn": "Ten",
           "example": {
-            "paliMm": "ဒသ သီဿာ ပဉှံ ပုစ္ဆန္တိ။",
+            "paliMm": "ဒသ သိဿာ ပဉှံ ပုစ္ဆန္တိ။",
             "paliRoman": "Dasa sissā pañhaṃ pucchanti.",
             "translateMm": "ကျောင်းသားဆယ်ယောက် မေးခွန်းမေးနေကြတယ်။",
             "translateEn": "Ten students ask questions."
@@ -364,12 +364,12 @@
         {
           "paliMm": "ပဌမ",
           "paliRoman": "Paṭhama",
-          "translateMm": "ပထမမြောက်",
+          "translateMm": "ပထမ",
           "translateEn": "First",
           "example": {
             "paliMm": "ပဌမော ပရိစ္ဆေဒေါ နိဋ္ဌိတော။",
             "paliRoman": "Paṭhamo paricchedo niṭṭhito.",
-            "translateMm": "ပထမမြောက် အပိုင်း ပြီးဆုံးသွားပြီ။",
+            "translateMm": "ပထမ အပိုင်း ပြီးဆုံးသွားပြီ။",
             "translateEn": "The first section is finished."
           }
         },
@@ -391,7 +391,7 @@
           "translateMm": "တတိယမြောက်",
           "translateEn": "Third",
           "example": {
-            "paliMm": "တတိယော ဇနော သဒ္ဓမ္မံ သုဏောတိ။",
+            "paliMm": "တတိယော ဇနော သဒ္ဓမ္မံ သုဏာတိ။",
             "paliRoman": "Tatiyo jano saddhammaṃ suṇāti.",
             "translateMm": "တတိယမြောက်လူက တရားကောင်းကို နားထောင်တယ်။",
             "translateEn": "The third person listens to the true Dhamma."
@@ -427,7 +427,7 @@
           "translateMm": "ဆဋ္ဌမြောက်",
           "translateEn": "Sixth",
           "example": {
-            "paliMm": "ဆဋ္ဌော သီဿော သာဓုကံ စိန္တေတိ။",
+            "paliMm": "ဆဋ္ဌော သိဿော သာဓုကံ စိန္တေတိ။",
             "paliRoman": "Chaṭṭho sisso sādhukaṃ cinteti.",
             "translateMm": "ခြောက်ယောက်မြောက် ကျောင်းသားက သေချာ စဉ်းစားတယ်။",
             "translateEn": "The sixth student thinks carefully."
@@ -439,10 +439,10 @@
           "translateMm": "သတ္တမမြောက်",
           "translateEn": "Seventh",
           "example": {
-            "paliMm": "သတ္တမော ဗုဒ္ဓေါ သိခီ နာမ အာသိ။",
-            "paliRoman": "Sattamo buddho sikhī nāma āsi.",
-            "translateMm": "ခုနစ်ဆူမြောက် ဘုရားရှင်၏ ဘွဲ့တော်မှာ သိခီ ဖြစ်ခဲ့တယ်။",
-            "translateEn": "The seventh Buddha was named Sikhī."
+            "paliMm": "သတ္တမော ဗုဒ္ဓေါ ဂေါတမော နာမ အာသိ။",
+            "paliRoman": "Sattamo buddho gotamo nāma āsi.",
+            "translateMm": "ခုနစ်ဆူမြောက် ဘုရားရှင်ရဲ့ ဘွဲ့တော်က ဂေါတမ ဖြစ်ခဲ့တယ်။",
+            "translateEn": "The seventh Buddha was named Gotamo."
           }
         },
         {
@@ -451,10 +451,10 @@
           "translateMm": "အဋ္ဌမမြောက်",
           "translateEn": "Eighth",
           "example": {
-            "paliMm": "အဋ္ဌမော မဂ္ဂေါ အရိယော ဟောတိ။",
-            "paliRoman": "Aṭṭhamo maggo ariyo hoti.",
-            "translateMm": "ရှစ်ခုမြောက် လမ်းကြောင်းက မြင့်မြတ်တဲ့ လမ်းကြောင်းဖြစ်တယ်။",
-            "translateEn": "The eighth path is noble."
+            "paliMm": "အဋ္ဌမော ဒိဝသော ဥပေါသထော ဟောတိ။",
+            "paliRoman": "Aṭṭhamo divaso uposatho hoti.",
+            "translateMm": "ရှစ်ရက်မြောက်နေ့က ဥပုသ်နေ့ဖြစ်တယ်။",
+            "translateEn": "The eighth day is an observance day."
           }
         },
         {
@@ -613,7 +613,7 @@
           "translateMm": "ခါးသော",
           "translateEn": "Bitter",
           "example": {
-            "paliMm": "ဂိလာနော တိတ္တကံ ဩသဓံ အဇ္စျောဟရတိ။",
+            "paliMm": "ဂိလာနော တိတ္တကံ ဩသဓံ အဇ္ဈောဟရတိ။",
             "paliRoman": "Gilāno tittakaṃ osadhaṃ ajjhoharati.",
             "translateMm": "လူနာက ခါးတဲ့ဆေးကို သောက်ရတယ်။",
             "translateEn": "The sick person takes the bitter medicine."
@@ -682,13 +682,13 @@
         {
           "paliMm": "မူဠှ",
           "paliRoman": "Mūḷha",
-          "translateMm": "တွေ့ဝေသော၊ မိုက်မဲသော",
+          "translateMm": "တွေဝေသော၊ မိုက်မဲသော",
           "translateEn": "Foolish, Confused",
           "example": {
-            "paliMm": "မူဠှော နရော မဂ္ဂံ အပဿတိ။",
-            "paliRoman": "Mūḷho naro maggaṃ apassati.",
+            "paliMm": "မူဠှော နရော မဂ္ဂံ န ပဿတိ။",
+            "paliRoman": "Mūḷho naro maggaṃ na passati.",
             "translateMm": "တွေဝေနေတဲ့သူက လမ်းကို မမြင်ဘူး။",
-            "translateEn": "The confused person does not see the path."
+            "translateEn": "The confused person doesn't see the path."
           }
         },
         {
@@ -704,7 +704,7 @@
           }
         },
         {
-          "paliMm": "ဝုဍ္ဎော",
+          "paliMm": "ဝုဍ္ဎ",
           "paliRoman": "Vuḍḍha",
           "translateMm": "ကြီးရင့်သော၊ အသက်ကြီးသော",
           "translateEn": "Old, Aged",
@@ -721,8 +721,8 @@
           "translateMm": "သန့်ရှင်းသော၊ စင်ကြယ်သော",
           "translateEn": "Pure, Clean",
           "example": {
-            "paliMm": "သုစိံ ဇလံ နဒိယံ ဝဟတိ။",
-            "paliRoman": "Suciṃ jalaṃ nadiyaṃ vahati.",
+            "paliMm": "သုစိ ဇလံ နဒိယံ ဝဟတိ။",
+            "paliRoman": "Suci jalaṃ nadiyaṃ vahati.",
             "translateMm": "စင်ကြယ်တဲ့ ရေက မြစ်ထဲမှာ စီးဆင်းနေတယ်။",
             "translateEn": "Clean water flows in the river."
           }
@@ -758,7 +758,7 @@
           }
         },
         {
-          "paliMm": "သုက္က",
+          "paliMm": "သုက္က / သေတ",
           "paliRoman": "Sukka / Seta",
           "translateMm": "အဖြူရောင်",
           "translateEn": "White",
@@ -770,7 +770,7 @@
           }
         },
         {
-          "paliMm": "ပိတ",
+          "paliMm": "ပီတ",
           "paliRoman": "Pīta",
           "translateMm": "အဝါရောင်",
           "translateEn": "Yellow",
@@ -782,7 +782,7 @@
           }
         },
         {
-          "paliMm": "ကဏှ",
+          "paliMm": "ကဏှ / ကာဠ",
           "paliRoman": "Kaṇha / Kāḷa",
           "translateMm": "အနက်ရောင်",
           "translateEn": "Black, Dark",
@@ -808,13 +808,13 @@
         {
           "paliMm": "မဉ္ဇိဋ္ဌ",
           "paliRoman": "Mañjiṭṭha",
-          "translateMm": "ခရမ်းရောင်၊ မဲနယ်ရောင်",
-          "translateEn": "Crimson, Purple",
+          "translateMm": "ကြက်သွေးရောင်",
+          "translateEn": "Crimson",
           "example": {
             "paliMm": "သာ မဉ္ဇိဋ္ဌံ ဝတ္ထံ နိဝါသေတိ။",
             "paliRoman": "Sā mañjiṭṭhaṃ vatthaṃ nivāseti.",
-            "translateMm": "သူငယ်မလေးက ခရမ်းရောင်အဝတ်ကို ဝတ်ဆင်တယ်။",
-            "translateEn": "She wears purple clothing."
+            "translateMm": "ကောင်မလေးက ကြက်သွေးရောင်အဝတ်ကို ဝတ်ဆင်တယ်။",
+            "translateEn": "She wears crimson clothes."
           }
         },
         {
@@ -849,7 +849,7 @@
           "example": {
             "paliMm": "ဗုဒ္ဓဿ သုဝဏ္ဏဝဏ္ဏော ကာယော သောဘတိ။",
             "paliRoman": "Buddhassa suvaṇṇavaṇṇo kāyo sobhati.",
-            "translateMm": "မြတ်စွာဘုရား၏ ရွှေရောင်ဝင်းသော သပ္ပါယ်တော်မူသော သရီရကိုယ်တော်သည် တင့်တယ်တော်မူ၏။",
+            "translateMm": "မြတ်စွာဘုရားရဲ့ ရွှေရောင်ဝင်းတဲ့ ကိုယ်တော်က တင့်တယ်သပ္ပါယ်တယ်။",
             "translateEn": "The Buddha's golden-colored body shines beautifully."
           }
         }

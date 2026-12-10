@@ -153,17 +153,17 @@ void main() {
     );
   });
 
-  test('bundles The Truthful Farmer as a complete Pali story', () async {
+  test('bundles The Virtuous Farmer as a complete Pali story', () async {
     final categories = await AppDataRepository.loadBundled();
     final stories = categories.singleWhere(
       (category) => category.id == 'pali_stories',
     );
     final story = stories.subCategories.firstWhere(
-      (item) => item.titleEn == 'The Truthful Farmer',
+      (item) => item.titleEn == 'The Virtuous Farmer',
     );
 
     expect(stories.subCategories, hasLength(7));
-    expect(story.titleEn, 'The Truthful Farmer');
+    expect(story.titleEn, 'The Virtuous Farmer');
     expect(story.titleMm, contains('ဓမ္မိကော ကဿကော'));
     expect(story.story!.sentences, hasLength(8));
     expect(

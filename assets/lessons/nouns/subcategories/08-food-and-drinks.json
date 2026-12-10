@@ -15,15 +15,15 @@
       }
     },
     {
-      "paliMm": "သြဒန (ပု)",
+      "paliMm": "ဩဒန (ပု)",
       "paliRoman": "Odana (M)",
       "translateMm": "ထမင်း",
       "translateEn": "Cooked rice",
       "example": {
-        "paliMm": "သာ သြဒနံ ပစတိ။",
+        "paliMm": "သာ ဩဒနံ ပစတိ။",
         "paliRoman": "Sā odanaṃ pacati.",
-        "translateMm": "သူငယ်မလေးက ထမင်းချက်နေတယ်။",
-        "translateEn": "She is cooking rice."
+        "translateMm": "သူမက ထမင်းချက်နေတယ်။",
+        "translateEn": "She's cooking rice."
       }
     },
     {
@@ -32,8 +32,8 @@
       "translateMm": "ဟင်း",
       "translateEn": "Curry",
       "example": {
-        "paliMm": "ဣဒံ သောနိတံ သူပံ သာဒု ဟောတိ။",
-        "paliRoman": "Idaṃ sonitaṃ sūpaṃ sādu hoti.",
+        "paliMm": "အယံ ပစိတော သူပေါ သာဒု ဟောတိ။",
+        "paliRoman": "Ayaṃ pacito sūpo sādu hoti.",
         "translateMm": "ဒီချက်ထားတဲ့ဟင်းက အရသာရှိတယ်။",
         "translateEn": "This cooked curry is delicious."
       }
@@ -47,7 +47,7 @@
         "paliMm": "သော ဘတ္တံ ဘုဉ္ဇတိ။",
         "paliRoman": "So bhattaṃ bhuñjati.",
         "translateMm": "သူ အစာ/ထမင်း စားနေတယ်။",
-        "translateEn": "He is eating a meal."
+        "translateEn": "He's eating a meal."
       }
     },
     {
@@ -56,9 +56,9 @@
       "translateMm": "နံနက်စာ",
       "translateEn": "Breakfast",
       "example": {
-        "paliMm": "အမှံ ပါတရာသံ သဇ္ဇိတံ ဟောတိ။",
-        "paliRoman": "Amhaṃ pātarāsaṃ saajjitaṃ hoti.",
-        "translateMm": "ငါတို့ရဲ့ နံနက်စာ ပြင်ဆင်ပြီးပါပြီ။",
+        "paliMm": "အမှာကံ ပါတရာသော သဇ္ဇိတော ဟောတိ။",
+        "paliRoman": "Amhākaṃ pātarāso sajjito hoti.",
+        "translateMm": "ငါတို့ရဲ့ မနက်စာ ပြင်ဆင်ပြီးပြီ။",
         "translateEn": "Our breakfast is prepared."
       }
     },
@@ -71,18 +71,18 @@
         "paliMm": "သော ရတ္တိဘောဇနံ ဘုဉ္ဇတိ။",
         "paliRoman": "So rattibhojanaṃ bhuñjati.",
         "translateMm": "သူ ညစာ စားနေတယ်။",
-        "translateEn": "He is eating dinner."
+        "translateEn": "He's eating dinner."
       }
     },
     {
       "paliMm": "ယာဂု (ထီ)",
       "paliRoman": "Yāgu (F)",
-      "translateMm": "ရက်မုန့်",
+      "translateMm": "ဆန်ပြုတ်",
       "translateEn": "Gruel",
       "example": {
         "paliMm": "သာ ယာဂုံ ပိဝတိ။",
         "paliRoman": "Sā yāguṃ pivati.",
-        "translateMm": "သူငယ်မလေးက ဆန်ပြုတ်/ရက်မုန့် သောက်နေတယ်။",
+        "translateMm": "သူမက ဆန်ပြုတ် သောက်နေတယ်။",
         "translateEn": "She drinks gruel."
       }
     },
@@ -178,7 +178,7 @@
       "example": {
         "paliMm": "မရိစံ တိက္ခံ ဟောတိ။",
         "paliRoman": "Maricaṃ tikkhaṃ hoti.",
-        "translateMm": "ငရုတ်သီးက စပ်ပါတယ်။",
+        "translateMm": "ငရုတ်သီးက စပ်တယ်။",
         "translateEn": "Chilli is spicy."
       }
     },
@@ -190,7 +190,7 @@
       "example": {
         "paliMm": "သာ သက္ခရံ ခါဒတိ။",
         "paliRoman": "Sā sakkharaṃ khādati.",
-        "translateMm": "သူငယ်မလေးက သကြား စားနေတယ်။",
+        "translateMm": "သူမက သကြား စားနေတယ်။",
         "translateEn": "She eats sugar."
       }
     },
@@ -255,13 +255,13 @@
       }
     },
     {
-      "paliMm": "ကာလိက / စောလင်္ဂ (န)",
-      "paliRoman": "Kālika / Colaṅga (N)",
+      "paliMm": "မူလက / ကန္ဒ (န)",
+      "paliRoman": "Mūlaka / Kanda (N)",
       "translateMm": "မုန်လာဥ၊ သစ်ဥသစ်ဖု",
       "translateEn": "Yam, Radish",
       "example": {
-        "paliMm": "သော ကာလိကံ ခနိတွာ အာနယတိ။",
-        "paliRoman": "So kālikaṃ khanitvā ānayati.",
+        "paliMm": "သော မူလကံ ခနိတွာ အာနယတိ။",
+        "paliRoman": "So mūlakaṃ khanitvā ānayati.",
         "translateMm": "သူ တူးဖော်ပြီး သစ်ဥ/မုန်လာဥကို ယူလာတယ်။",
         "translateEn": "He digs up and brings the yam/radish."
       }
@@ -274,7 +274,7 @@
       "example": {
         "paliMm": "သာ မုဂ္ဂံ ပစိတွာ ဘုဉ္ဇတိ။",
         "paliRoman": "Sā muggaṃ pacitvā bhuñjati.",
-        "translateMm": "သူငယ်မလေးက ပဲနောက်ကို ချက်ပြုတ်ပြီး စားတယ်။",
+        "translateMm": "သူမက ပဲနောက်ကို ချက်ပြုတ်ပြီး စားတယ်။",
         "translateEn": "She cooks and eats green peas."
       }
     },
@@ -296,8 +296,8 @@
       "translateMm": "ကုလားပဲ",
       "translateEn": "Gram, Pea",
       "example": {
-        "paliMm": "သော ကလာယံ ဘုဉ္ဇိတုံ ရုစိယတိ။",
-        "paliRoman": "So kalāyaṃ bhuñjituṃ ruciyasi.",
+        "paliMm": "တဿ ကလာယံ ဘုဉ္ဇိတုံ ရုစ္စတိ။",
+        "paliRoman": "Tassa kalāyaṃ bhuñjituṃ ruccati.",
         "translateMm": "သူ ကုလားပဲ စားရတာကို ကြိုက်တယ်။",
         "translateEn": "He likes to eat gram/peas."
       }
@@ -308,8 +308,8 @@
       "translateMm": "တင်လဲရည်၊ ထန်းလျက်",
       "translateEn": "Treacle, Jaggery",
       "example": {
-        "paliMm": "သော ဖာဏိတံ ယာဂုယာ မေလေတိ။",
-        "paliRoman": "So phāṇitaṃ yāguyā meleti.",
+        "paliMm": "သော ဖာဏိတံ ယာဂုယာ မိဿေတိ။",
+        "paliRoman": "So phāṇitaṃ yāguyā misseti.",
         "translateMm": "သူ တင်လဲရည်ကို ဆန်ပြုတ်ထဲ ရောထည့်လိုက်တယ်။",
         "translateEn": "He mixes treacle into the gruel."
       }
@@ -322,8 +322,8 @@
       "example": {
         "paliMm": "ပဏ္ဍိတော သုရံ န ပိဝတိ။",
         "paliRoman": "Paṇḍito suraṃ na pivati.",
-        "translateMm": "ပညာရှိသူက သေရည်သေရက်ကို မသောက်ပါဘူး။",
-        "translateEn": "The wise person does not drink liquor."
+        "translateMm": "ပညာရှိက သေရည်သေရက်ကို မသောက်ဘူး။",
+        "translateEn": "A wise person doesn't drink liquor."
       }
     },
     {
@@ -334,7 +334,7 @@
       "example": {
         "paliMm": "သာ အမ္ဗိလံ သူပေ အာသိဉ္စတိ။",
         "paliRoman": "Sā ambilaṃ sūpe āsiñcati.",
-        "translateMm": "သူငယ်မလေးက ဟင်းထဲကို ပုံးရည်/အချဉ် ထည့်လိုက်တယ်။",
+        "translateMm": "သူမက ဟင်းထဲကို ပုံးရည်/အချဉ် ထည့်လိုက်တယ်။",
         "translateEn": "She pours vinegar into the curry."
       }
     },
@@ -347,7 +347,7 @@
         "paliMm": "ဒါရကော ပူဝံ ခါဒတိ။",
         "paliRoman": "Dārako pūvaṃ khādati.",
         "translateMm": "ကလေးလေးက မုန့် စားနေတယ်။",
-        "translateEn": "The child is eating cake/sweetmeat."
+        "translateEn": "The child's eating cake/sweetmeat."
       }
     },
     {
@@ -363,14 +363,14 @@
       }
     },
     {
-      "paliMm": "သတ္တု (န)",
-      "paliRoman": "Sattu (N)",
-      "translateMm": "အမှုန့်၊ ပဲနုချော",
+      "paliMm": "သတ္တု (ပု)",
+      "paliRoman": "Sattu (M)",
+      "translateMm": "မုန့်ညက် / ဆန်လှော်မှုန့်",
       "translateEn": "Parched flour",
       "example": {
-        "paliMm": "သော သတ္တုံ ဥဒကေန မေလေတွာ ပိဝတိ။",
-        "paliRoman": "So meletvā pivati.",
-        "translateMm": "သူ ပဲမှုန့်/အမှုန့်ကို ရေနဲ့ဖျော်ပြီး သောက်တယ်။",
+        "paliMm": "သော သတ္တုံ ဥဒကေန မိဿေတွာ ပိဝတိ။",
+        "paliRoman": "So sattuṃ udakena missetvā pivati.",
+        "translateMm": "သူ မုန့်ညက်/ဆန်လှော်မှုန့်ကို ရေနဲ့ဖျော်ပြီး သောက်တယ်။",
         "translateEn": "He mixes parched flour with water and drinks it."
       }
     },
@@ -394,7 +394,7 @@
       "example": {
         "paliMm": "သာ သပ္ပိံ ဘောဇနေ အာသိဉ္စတိ။",
         "paliRoman": "Sā sappiṃ bhojane āsiñcati.",
-        "translateMm": "သူငယ်မလေးက အစားအစာထဲ ထောပတ် ထည့်လိုက်တယ်။",
+        "translateMm": "သူမက အစားအစာထဲ ထောပတ် ထည့်လိုက်တယ်။",
         "translateEn": "She adds clarified butter to the food."
       }
     },
@@ -418,7 +418,7 @@
       "example": {
         "paliMm": "သာ နဝနီတံ ပတ္တေ ဌပေတိ။",
         "paliRoman": "Sā navanītaṃ patte ṭhapeti.",
-        "translateMm": "သူငယ်မလေးက ခွက်ထဲမှာ ဆီဦးကို ထည့်ထားတယ်။",
+        "translateMm": "သူမက ခွက်ထဲမှာ ဆီဦးကို ထည့်ထားတယ်။",
         "translateEn": "She puts fresh butter in the bowl."
       }
     },
@@ -430,7 +430,7 @@
       "example": {
         "paliMm": "သာ သာကံ အာနယတိ။",
         "paliRoman": "Sā sākaṃ ānayati.",
-        "translateMm": "သူငယ်မလေးက ဟင်းရွက်တွေကို ယူလာတယ်။",
+        "translateMm": "သူမက ဟင်းရွက်တွေကို ယူလာတယ်။",
         "translateEn": "She brings leafy vegetables."
       }
     },
@@ -443,7 +443,7 @@
         "paliMm": "သော သူပေယျပဏ္ဏဖလံ ကိဏာတိ။",
         "paliRoman": "So sūpeyyapaṇṇaphalaṃ kiṇāti.",
         "translateMm": "သူ ဟင်းသီးဟင်းရွက်တွေကို ဝယ်ယူနေတယ်။",
-        "translateEn": "He is buying vegetables."
+        "translateEn": "He's buying vegetables."
       }
     },
     {
@@ -454,7 +454,7 @@
       "example": {
         "paliMm": "သာ ကောလကံ သူပေ အာသိဉ္စတိ။",
         "paliRoman": "Sā kolakaṃ sūpe āsiñcati.",
-        "translateMm": "သူငယ်မလေးက ဟင်းထဲကို ငရုတ်ကောင်း ထည့်လိုက်တယ်။",
+        "translateMm": "သူမက ဟင်းထဲကို ငရုတ်ကောင်း ထည့်လိုက်တယ်။",
         "translateEn": "She adds pepper to the curry."
       }
     },
@@ -467,7 +467,7 @@
         "paliMm": "သော ပလဏ္ဍုံ ကန္တတိ။",
         "paliRoman": "So palaṇḍuṃ kantati.",
         "translateMm": "သူ ကြက်သွန်နီကို လှီးဖြတ်နေတယ်။",
-        "translateEn": "He is cutting onions."
+        "translateEn": "He's cutting onions."
       }
     },
     {
@@ -478,7 +478,7 @@
       "example": {
         "paliMm": "သာ လသုဏံ ပိသိတွာ သူပေ ဌပေတိ။",
         "paliRoman": "Sā lasuṇaṃ pisitvā sūpe ṭhapeti.",
-        "translateMm": "သူငယ်မလေးက ကြက်သွန်ဖြူကို ထောင်းပြီး ဟင်းထဲ ထည့်လိုက်တယ်။",
+        "translateMm": "သူမက ကြက်သွန်ဖြူကို ထောင်းပြီး ဟင်းထဲ ထည့်လိုက်တယ်။",
         "translateEn": "She crushes garlic and adds it to the curry."
       }
     },
@@ -488,8 +488,8 @@
       "translateMm": "နနွင်း",
       "translateEn": "Turmeric",
       "example": {
-        "paliMm": "သော ဟလိဒ္ဒိံ မံသေ မေလေတိ။",
-        "paliRoman": "So haliddiṃ maṃse meleti.",
+        "paliMm": "သော ဟလိဒ္ဒိံ မံသေ မိဿေတိ။",
+        "paliRoman": "So haliddiṃ maṃse misseti.",
         "translateMm": "သူ အသားထဲကို နနွင်း ရောနယ်လိုက်တယ်။",
         "translateEn": "He mixes turmeric with the meat."
       }

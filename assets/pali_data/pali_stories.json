@@ -7,7 +7,7 @@
       "contentType": "story",
       "schemaVersion": 1,
       "titleMm": "ဓမ္မိကော ကဿကော (တရားရှိသော လယ်သမား)",
-      "titleEn": "The Truthful Farmer",
+      "titleEn": "The Virtuous Farmer",
       "storyList": [
         {
           "paliMm": "ဧကသ္မိံ ဂါမေ ဧကော ကဿကော ဝသတိ။",
@@ -16,8 +16,8 @@
           "translateEn": "A farmer lived in a certain village."
         },
         {
-          "paliMm": "သော နိစ္စံ သစ္စံ ဝဒတိ၊ ဓမ္မေန စ ခေတ္တံ ကမ္မံ ကရောတိ။",
-          "paliRoman": "So niccaṃ saccaṃ vadati, dhammena ca khettaṃ kammaṃ karoti.",
+          "paliMm": "သော နိစ္စံ သစ္စံ ဝဒတိ၊ ဓမ္မေန စ ခေတ္တကမ္မံ ကရောတိ။",
+          "paliRoman": "So niccaṃ saccaṃ vadati, dhammena ca khettakammaṃ karoti.",
           "translateMm": "သူက အမြဲတမ်း သစ္စာစကားကို ဆိုတယ်၊ တရားသဖြင့်လည်း လယ်ယာလုပ်ငန်းကို လုပ်ကိုင်တယ်။",
           "translateEn": "He always speaks the truth and does his farm work righteously."
         },
@@ -28,16 +28,16 @@
           "translateEn": "One day, that farmer brought a lot of grain and kept it in the house."
         },
         {
-          "paliMm": "တဒါ ဧကော လောဘီ စောရော တဿ ဂေဟံ ပဝိသိတွာ ဓနံ ထေနိတုံ ဥပသင်္ကမတိ။",
-          "paliRoman": "Tadā eko lobhī coro tassa gehaṃ pavisitvā dhanaṃ thenituṃ upasaṅkamati.",
+          "paliMm": "တဒါ ဧကော လောဘီ စောရော တဿ ဂေဟံ ပဝိသိတွာ ဓနံ ထေနေတုံ ဥပသင်္ကမတိ။",
+          "paliRoman": "Tadā eko lobhī coro tassa gehaṃ pavisitvā dhanaṃ thenetuṃ upasaṅkamati.",
           "translateMm": "အဲဒီအချိန်မှာ လောဘကြီးတဲ့ ခိုးသူတစ်ယောက်က သူ့အိမ်ထဲကို ဝင်ရောက်ပြီး ဓနဥစ္စာကို ခိုးယူဖို့ ချဉ်းကပ်လာတယ်။",
           "translateEn": "At that time, a greedy thief entered his house and approached to steal the wealth."
         },
         {
-          "paliMm": "ကဿကော ပန တံ စောရံ ပဿတိ၊ တွံ ဘဏ္ဍံ မာ ထေနေဟိတိ မုဒုနာ ဝစနေန ဝဒတိ။",
-          "paliRoman": "Kassako pana taṃ coraṃ passati, tvaṃ bhaṇḍaṃ mā thenehīti mudunā vacanena vadati.",
-          "translateMm": "ဒါပေမဲ့ လယ်သမားက အဲဒီခိုးသူကို မြင်ပြီး “ပစ္စည်းတွေကို မခိုးပါနဲ့” လို့ ချိုသာတဲ့စကားနဲ့ ပြောတယ်။",
-          "translateEn": "But the farmer saw the thief and spoke gently: “Do not steal the goods.”"
+          "paliMm": "ကဿကော ပန တံ စောရံ ပဿတိ၊ တွံ ဘဏ္ဍံ မာ ထေနေသီတိ မုဒုနာ ဝစနေန ဝဒတိ။",
+          "paliRoman": "Kassako pana taṃ coraṃ passati, tvaṃ bhaṇḍaṃ mā thenesīti mudunā vacanena vadati.",
+          "translateMm": "ဒါပေမဲ့ လယ်သမားက အဲဒီခိုးသူကို မြင်ပြီး “ပစ္စည်းတွေကို မခိုးနဲ့” လို့ ချိုသာတဲ့စကားနဲ့ ပြောတယ်။",
+          "translateEn": "But the farmer saw the thief and spoke gently: “Don't steal the goods.”"
         },
         {
           "paliMm": "စောရော တဿ မေတ္တံ ဝစနံ သုတွာ လဇ္ဇိတော ဟောတိ၊ စောရကမ္မံ စ ဇဟတိ။",
@@ -55,7 +55,7 @@
           "paliMm": "သစ္စေန ခလု လောကေ သုခံ ဝိန္ဒတိ၊ မေတ္တာ စ သဗ္ဗေ သတ္တေ ရက္ခတိ။",
           "paliRoman": "Saccena khalu loke sukhaṃ vindati, mettā ca sabbe satte rakkhati.",
           "translateMm": "လောကမှာ သစ္စာတရားနဲ့သာ ချမ်းသာသုခကို ခံစားရတယ်၊ မေတ္တာတရားကလည်း သတ္တဝါအားလုံးကို စောင့်ရှောက်တယ်။",
-          "translateEn": "Indeed, one experiences happiness in the world through truth, and loving-kindness protects all beings."
+          "translateEn": "Indeed, you experience happiness in the world through truth, and loving-kindness protects all beings."
         }
       ]
     },
@@ -84,10 +84,10 @@
           "translateEn": "The lion woke up angry and caught the mouse with his paw."
         },
         {
-          "paliMm": "မူသိကော ဘီတော ဟုတွာ “ဒေဝ၊ မံ မုဉ္စဟိ၊ အဟံ တုယှံ ဥပကာရံ ကရိဿာမိ” တိ ယာစတိ။",
-          "paliRoman": "Mūsiko bhīto hutvā “deva, maṃ muñcahi, ahaṃ tuyhaṃ upakāraṃ karissāmi” ti yācati.",
-          "translateMm": "ကြွက်ကလေးက ကြောက်လန့်ပြီး “အရှင်၊ ကျွန်တော့်ကို လွှတ်ပေးပါ၊ တစ်နေ့ကျရင် အရှင့်ကို ကျေးဇူးပြန်ဆပ်ပါ့မယ်” လို့ တောင်းပန်တယ်။",
-          "translateEn": "Frightened, the mouse begged: “Lord, release me; I will help you one day.”"
+          "paliMm": "မူသိကော ဘီတော ဟုတွာ “ဒေဝ၊ မံ မုဉ္စာဟိ၊ အဟံ ကဒါစိ တုယှံ ဥပကာရံ ကရိဿာမိ” တိ ယာစတိ။",
+          "paliRoman": "Mūsiko bhīto hutvā “deva, maṃ muñcāhi, ahaṃ kadāci tuyhaṃ upakāraṃ karissāmi” ti yācati.",
+          "translateMm": "ကြွက်ကလေးက ကြောက်လန့်ပြီး “အရှင်၊ ကျွန်တော့်ကို လွှတ်ပေးပါ၊ တစ်နေ့ကျရင် အရှင့်ကို ကျေးဇူးပြန်ဆပ်မယ်” လို့ တောင်းပန်တယ်။",
+          "translateEn": "Frightened, the mouse begged: “Lord, release me; I'll help you one day.”"
         },
         {
           "paliMm": "သီဟော ကရုဏာယ တံ မူသိကံ မုဉ္စတိ။",
@@ -110,7 +110,7 @@
         {
           "paliMm": "ခုဒ္ဒကောပိ မိတ္တော မဟန္တံ ဥပကာရံ ကာတုံ သက္ကောတိ။",
           "paliRoman": "Khuddakopi mitto mahantaṃ upakāraṃ kātuṃ sakkoti.",
-          "translateMm": "သေးငယ်တဲ့ မိတ်ဆွေတစ်ဦးကပင် ကြီးမားတဲ့ ကျေးဇူးအကူအညီကို ပြုလုပ်နိုင်တယ်။",
+          "translateMm": "သေးငယ်တဲ့ မိတ်ဆွေတစ်ဦးကတောင် ကြီးမားတဲ့ ကျေးဇူးအကူအညီကို ပြုလုပ်နိုင်တယ်။",
           "translateEn": "Even a small friend can render great help."
         }
       ]
@@ -134,8 +134,8 @@
           "translateEn": "They promised to protect each other in times of danger."
         },
         {
-          "paliMm": "တဒါ ဧကော မဟာအစ္ဆော တေသံ သမ္မုခါ အာဂစ္ဆတိ။",
-          "paliRoman": "Tadā eko mahāaccho tesaṃ sammukhā āgacchati.",
+          "paliMm": "တဒါ ဧကော မဟာစ္ဆော တေသံ သမ္မုခါ အာဂစ္ဆတိ။",
+          "paliRoman": "Tadā eko mahāccho tesaṃ sammukhā āgacchati.",
           "translateMm": "အဲဒီအချိန်မှာ ဝက်ဝံကြီးတစ်ကောင်က သူတို့ရှေ့တည့်တည့်ကနေ ထွက်လာတယ်။",
           "translateEn": "Just then, a big bear came toward them."
         },
@@ -149,25 +149,25 @@
           "paliMm": "ဒုတိယော မိတ္တော ရုက္ခံ အာရုဟိတုံ န သက္ကောတိ၊ တသ္မာ မတော ဝိယ ဘူမိယံ နိပဇ္ဇတိ။",
           "paliRoman": "Dutiyo mitto rukkhaṃ āruhituṃ na sakkoti, tasmā mato viya bhūmiyaṃ nipajjati.",
           "translateMm": "ဒုတိယမိတ်ဆွေက သစ်ပင်မတက်တတ်တာကြောင့် သေချင်ယောင်ဆောင်ပြီး မြေပြင်မှာ လဲလျောင်းနေလိုက်တယ်။",
-          "translateEn": "The second friend could not climb the tree, so he lay down on the ground as if dead."
+          "translateEn": "The second friend couldn't climb the tree, so he lay down on the ground as if dead."
         },
         {
           "paliMm": "အစ္ဆော အာဂန္တွာ တံ ဃာယိတွာ “အယံ မတော” တိ မညမာနော ဝနံ ပက္ကမတိ။",
           "paliRoman": "Accho āgantvā taṃ ghāyitvā “ayaṃ mato” ti maññamāno vanaṃ pakkamati.",
           "translateMm": "ဝက်ဝံက ရောက်လာပြီး သူ့ကို အနံ့ခံကြည့်ကာ “ဒီလူ သေနေပြီ” လို့ ထင်ပြီး တောထဲ ပြန်ထွက်သွားတယ်။",
-          "translateEn": "The bear came, sniffed him, thought “He is dead,” and walked away into the forest."
+          "translateEn": "The bear came, sniffed him, thought “He's dead,” and walked away into the forest."
         },
         {
           "paliMm": "တတော ပဌမော မိတ္တော ရုက္ခာ ဩတရိတွာ “အစ္ဆော တုယှံ ကဏ္ဏေ ကိံ အဝေါစ” တိ ပုစ္ဆတိ။",
           "paliRoman": "Tato paṭhamo mitto rukkhā otaritvā “accho tuyhaṃ kaṇṇe kiṃ avoca” ti pucchati.",
-          "translateMm": "အဲဒီနောက် ပထမမိတ်ဆွေက သစ်ပင်ပေါ်က ဆင်းလာပြီး “ဝက်ဝံက မင်းနားထဲမှာ ဘာပြောသွားသလဲ” လို့ မေးတယ်။",
-          "translateEn": "Then the first friend came down from the tree and asked, “What did the bear whisper in your ear?”"
+          "translateMm": "အဲဒီနောက် ပထမမိတ်ဆွေက သစ်ပင်ပေါ်က ဆင်းလာပြီး “ဝက်ဝံက မင်းနားထဲမှာ ဘာပြောသွားလဲ” လို့ မေးတယ်။",
+          "translateEn": "Then the first friend came down from the tree and asked, “What did the bear say in your ear?”"
         },
         {
-          "paliMm": "ဒုတိယော “ဘယကာလေ ဇဟန္တေန အသတ္ထုမိတ္တေန သဟ မာ ဂစ္ဆာဟီတိ အဝေါစ” တိ ဝဒတိ။",
-          "paliRoman": "Dutiyo “bhayakāle jahantena asatthumittena saha mā gacchāhīti avoca” ti vadati.",
-          "translateMm": "ဒုတိယမိတ်ဆွေက “ဘေးအန္တရာယ်ကြုံချိန်မှာ စွန့်ပစ်တတ်တဲ့ မိတ်ဆွေတုနဲ့ အတူမသွားပါနဲ့လို့ ပြောသွားတယ်” လို့ ပြန်ဖြေလိုက်တယ်။",
-          "translateEn": "The second replied, “He said: Do not travel with a false friend who abandons you in danger.”"
+          "paliMm": "ဒုတိယော “ဘယကာလေ ဇဟန္တေန ပါပမိတ္တေန သဟ မာ ဂမီတိ အဝေါစ” တိ ဝဒတိ။",
+          "paliRoman": "Dutiyo “bhayakāle jahantena pāpamittena saha mā gamīti avoca” ti vadati.",
+          "translateMm": "ဒုတိယမိတ်ဆွေက “ဘေးအန္တရာယ်ကြုံချိန်မှာ စွန့်ပစ်တတ်တဲ့ မိတ်ဆွေတုနဲ့ အတူမသွားနဲ့လို့ ပြောသွားတယ်” လို့ ပြန်ဖြေလိုက်တယ်။",
+          "translateEn": "The second replied, “He said: Don't travel with a bad friend who abandons you in danger.”"
         }
       ]
     },
@@ -190,16 +190,16 @@
           "translateEn": "Searching for water, he flew here and there."
         },
         {
-          "paliMm": "အန္တေ သော ဥယျာနေ ဧကံ ဥဒကဃဋံ ပဿတိ။",
-          "paliRoman": "Ante so uyyāne ekaṃ udakaghaṭaṃ passati.",
-          "translateMm": "နောက်ဆုံးမှာ သူက ဥယျာဉ်ထဲ၌ ရေအိုးတစ်လုံးကို တွေ့မြင်လိုက်တယ်။",
+          "paliMm": "အဝသာနေ သော ဥယျာနေ ဧကံ ဥဒကဃဋံ ပဿတိ။",
+          "paliRoman": "Avasāne so uyyāne ekaṃ udakaghaṭaṃ passati.",
+          "translateMm": "နောက်ဆုံးမှာ သူက ဥယျာဉ်ထဲမှာ ရေအိုးတစ်လုံးကို တွေ့မြင်လိုက်တယ်။",
           "translateEn": "At last, he saw a water pot in a garden."
         },
         {
           "paliMm": "တသ္မိံ ဃဋေ ဥဒကံ အပ္ပကံ ဧဝ အတ္ထိ၊ ကာကဿ စ တုဏ္ဍံ ဥဒကံ န ပါပုဏာတိ။",
           "paliRoman": "Tasmiṃ ghaṭe udakaṃ appakaṃ eva atthi, kākassa ca tuṇḍaṃ udakaṃ na pāpuṇāti.",
           "translateMm": "အဲဒီရေအိုးထဲမှာ ရေက နည်းနည်းလေးပဲ ရှိပြီး ကျီးကန်းရဲ့ နှုတ်သီးက ရေကို မမီနိုင်ဘူး။",
-          "translateEn": "There was very little water in the pot, and the crow's beak could not reach it."
+          "translateEn": "There was very little water in the pot, and the crow's beak couldn't reach it."
         },
         {
           "paliMm": "တဒါ ပညဝါ ကာကော ဧကံ ဥပါယံ စိန္တေတိ။",
@@ -222,7 +222,7 @@
         {
           "paliMm": "ပညာယ စ ဝီရိယေန စ သဗ္ဗံ ကမ္မံ သိဇ္ဈတိ။",
           "paliRoman": "Paññāya ca vīriyena ca sabbaṃ kammaṃ sijjhati.",
-          "translateMm": "ပညာဉာဏ်နှင့် လုံ့လဝီရိယတို့ဖြင့် အလုပ်အားလုံး အောင်မြင်ပြီးမြောက်နိုင်တယ်။",
+          "translateMm": "ပညာဉာဏ်နဲ့ လုံ့လဝီရိယကြောင့် အလုပ်အားလုံး အောင်မြင်ပြီးမြောက်နိုင်တယ်။",
           "translateEn": "With wisdom and effort, every task succeeds."
         }
       ]
@@ -240,8 +240,8 @@
           "translateEn": "In the past, in a certain forest, a wise hare lived with three friends."
         },
         {
-          "paliMm": "သော နိစ္စံ မိတ္တာနံ ဒါနံ စ သီလံ စ ဩဝဒတိ။",
-          "paliRoman": "So niccaṃ mittānaṃ dānaṃ ca sīlaṃ ca ovadati.",
+          "paliMm": "သော နိစ္စံ မိတ္တေ ဒါနံ ဒါတုံ သီလံ ရက္ခိတုံ ဩဝဒတိ။",
+          "paliRoman": "So niccaṃ mitte dānaṃ dātuṃ sīlaṃ rakkhituṃ ovadati.",
           "translateMm": "သူက မိတ်ဆွေတွေကို အမြဲတမ်း ဒါနပြုဖို့နဲ့ သီလစောင့်ထိန်းဖို့ ဆုံးမလေ့ရှိတယ်။",
           "translateEn": "He always advised his friends to practice generosity and morality."
         },
@@ -255,7 +255,7 @@
           "paliMm": "သသပဏ္ဍိတော “မယှံ တိဏာနိ ဧဝ သန္တိ၊ သစေ ယာစကော အာဂစ္ဆတိ၊ အတ္တနော မံသံ ဒဿာမိ” တိ စိန္တေတိ။",
           "paliRoman": "Sasapaṇḍito “mayhaṃ tiṇāni eva santi, sace yācako āgacchati, attano maṃsaṃ dassāmi” ti cinteti.",
           "translateMm": "ပညာရှိယုန်မင်းက “ငါ့မှာ မြက်တွေပဲ ရှိတယ်၊ အကယ်၍ အလှူခံရောက်လာရင် ငါ့ခန္ဓာကိုယ်အသားကိုပဲ လှူမယ်” လို့ ကြံစည်တယ်။",
-          "translateEn": "The wise hare thought, “I only have grass; if a beggar comes, I will offer my own flesh.”"
+          "translateEn": "The wise hare thought, “I only have grass; if a beggar comes, I'll offer my own flesh.”"
         },
         {
           "paliMm": "တဒါ သက္ကော ဒေဝရာဇာ ဗြာဟ္မဏဝေသေန တဿ သီလံ ဝီမံသိတုံ အာဂစ္ဆတိ။",
@@ -267,7 +267,7 @@
           "paliMm": "သသပဏ္ဍိတော ပသန္နစိတ္တော ဟုတွာ အဂ္ဂိမှိ ပက္ခန္ဒတိ၊ အဂ္ဂိ ပန တဿ လောမမ္ပိ န ဍဟတိ။",
           "paliRoman": "Sasapaṇḍito pasannacitto hutvā aggimhi pakkhandati, aggi pana tassa lomampi na ḍahati.",
           "translateMm": "ပညာရှိယုန်မင်းက ကြည်လင်တဲ့စိတ်နဲ့ မီးပုံထဲ ခုန်ဆင်းလိုက်ပေမဲ့ မီးက သူ့အမွေးတစ်ပင်ကိုတောင် မလောင်ကျွမ်းဘူး။",
-          "translateEn": "With a joyful heart, the wise hare leaped into the fire, yet the fire did not burn even a single hair."
+          "translateEn": "With a joyful heart, the wise hare leaped into the fire, yet the fire didn't burn even a single hair."
         },
         {
           "paliMm": "သက္ကော တုဋ္ဌော ဟုတွာ စန္ဒမဏ္ဍလေ သသလက္ခဏံ အာလိခတိ။",
@@ -276,9 +276,9 @@
           "translateEn": "Pleased, Sakka drew the image of the hare upon the orb of the moon."
         },
         {
-          "paliMm": "ပရမတ္ထဒါနံ လောကေ စိရံ ပကာသတိ။",
-          "paliRoman": "Paramatthadānaṃ loke ciraṃ pakāsati.",
-          "translateMm": "မွန်မြတ်လှတဲ့ အလှူဒါနသည် လောကမှာ ကာလရှည်ကြာ ထင်ရှားတောက်ပနေတယ်။",
+          "paliMm": "ပရမဒါနံ လောကေ စိရံ ပကာသတိ။",
+          "paliRoman": "Paramadānaṃ loke ciraṃ pakāsati.",
+          "translateMm": "မွန်မြတ်လှတဲ့ အလှူဒါနက လောကမှာ ကာလရှည်ကြာ ထင်ရှားတောက်ပနေတယ်။",
           "translateEn": "Supreme generosity shines forth in the world for a long time."
         }
       ]
@@ -326,8 +326,8 @@
           "translateEn": "One day, the king saw both parrots and was amazed."
         },
         {
-          "paliMm": "တဒါ ဣသိ “သပ္ပုရိသသံသဂ္ဂေန သတ္တာ သုစရိတာ ဟောန္တိ” တိ ရညော ဓမ္မံ ဒေသေတိ။",
-          "paliRoman": "Tadā isi “sappurisasaṃsaggena sattā sucaritā honti” ti rañño dhammaṃ deseti.",
+          "paliMm": "တဒါ ဣသိ “သပ္ပုရိသသံသဂ္ဂေန သတ္တာ သီလဝန္တာ ဟောန္တိ” တိ ရညော ဓမ္မံ ဒေသေတိ။",
+          "paliRoman": "Tadā isi “sappurisasaṃsaggena sattā sīlavantā honti” ti rañño dhammaṃ deseti.",
           "translateMm": "အဲဒီအခါ ရသေ့ကြီးက “သူတော်ကောင်းတွေနဲ့ ပေါင်းသင်းခြင်းကြောင့် သတ္တဝါတွေဟာ အကျင့်ကောင်းသူတွေ ဖြစ်လာကြတယ်” လို့ မင်းကြီးကို တရားဟောကြားတယ်။",
           "translateEn": "Then the sage taught the king, “Through association with the wise, beings become virtuous.”"
         },
@@ -335,7 +335,7 @@
           "paliMm": "တသ္မာ နိစ္စံ ကလျာဏမိတ္တေ ဧဝ သေဝေယျ။",
           "paliRoman": "Tasmā niccaṃ kalyāṇamitte eva seveyya.",
           "translateMm": "ဒါကြောင့် အမြဲတမ်း မိတ်ဆွေကောင်းတွေကိုသာ ပေါင်းသင်းဆည်းကပ်သင့်တယ်။",
-          "translateEn": "Therefore, one should always associate with noble friends."
+          "translateEn": "Therefore, you should always associate with noble friends."
         }
       ]
     },
@@ -382,10 +382,10 @@
           "translateEn": "Seeing his noble conduct, the villagers praised him greatly."
         },
         {
-          "paliMm": "မာတာပိတု ဥပဋ္ဌာနံ ဟိ ဥတ္တမံ မင်္ဂလံ ဟောတိ။",
-          "paliRoman": "Mātāpitu upaṭṭhānaṃ hi uttamaṃ maṅgalaṃ hoti.",
-          "translateMm": "မိဘနှစ်ပါးကို ပြုစုလုပ်ကျွေးခြင်းသည် အမြတ်ဆုံး မင်္ဂလာတရား ဖြစ်ပေတယ်။",
-          "translateEn": "Indeed, supporting one's mother and father is the highest blessing."
+          "paliMm": "မာတာပိတုပဋ္ဌာနံ ဟိ ဥတ္တမံ မင်္ဂလံ ဟောတိ။",
+          "paliRoman": "Mātāpitupaṭṭhānaṃ hi uttamaṃ maṅgalaṃ hoti.",
+          "translateMm": "မိဘနှစ်ပါးကို ပြုစုလုပ်ကျွေးတာက အမြတ်ဆုံး မင်္ဂလာတရားပဲ။",
+          "translateEn": "Indeed, caring for your parents is the highest blessing."
         }
       ]
     }
