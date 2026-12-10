@@ -1991,48 +1991,56 @@ class _HomeScreenState extends State<HomeScreen> {
               ];
 
               return Scaffold(
-                drawer: _buildDrawer(context, isMm),
-                appBar: AppBar(
-                  leading: Builder(
-                    builder: (context) => IconButton(
-                      icon: const Icon(Icons.menu_rounded),
-                      tooltip: isMm ? 'မီနူး' : 'Menu',
-                      onPressed: () => Scaffold.of(context).openDrawer(),
-                    ),
-                  ),
-                  title: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Image.asset(
-                        'assets/pali_bank_logo.png',
-                        width: 32,
-                        height: 32,
-                        fit: BoxFit.contain,
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          titles[selectedIndex],
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                          overflow: TextOverflow.ellipsis,
+                drawer: selectedIndex == 2 ? null : _buildDrawer(context, isMm),
+                appBar: selectedIndex == 2
+                    ? null
+                    : AppBar(
+                        leading: Builder(
+                          builder: (context) => IconButton(
+                            icon: const Icon(Icons.menu_rounded),
+                            tooltip: isMm ? 'မီနူး' : 'Menu',
+                            onPressed: () => Scaffold.of(context).openDrawer(),
+                          ),
                         ),
+                        title: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                              'assets/pali_bank_logo.png',
+                              width: 32,
+                              height: 32,
+                              fit: BoxFit.contain,
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                titles[selectedIndex],
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                        centerTitle: true,
+                        actions: [
+                          LanguageModeSwitcher(
+                            currentLang: widget.currentLang,
+                            onLanguageToggle: widget.onLanguageToggle,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  centerTitle: true,
-                  actions: [
-                    LanguageModeSwitcher(
-                      currentLang: widget.currentLang,
-                      onLanguageToggle: widget.onLanguageToggle,
-                    ),
-                  ],
-                ),
                 body: selectedIndex == 0
                     ? _buildHome(isMm)
                     : selectedIndex == 1
                     ? _buildSearch(isMm)
                     : selectedIndex == 2
-                    ? PaliChatScreen(isMyanmar: isMm, embedded: true)
+                    ? PaliChatScreen(
+                        isMyanmar: isMm,
+                        embedded: true,
+                        onBack: () => widget.selectedTab.value = 0,
+                      )
                     : selectedIndex == 3
                     ? _buildSavedWords(isMm)
                     : _buildSettings(isMm),

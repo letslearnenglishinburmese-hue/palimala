@@ -64,7 +64,7 @@ void main() {
   });
 
   group('PaliChatScreen Widget Tests', () {
-    testWidgets('renders study rooms, quick phrases, and diacritic toolbar', (
+    testWidgets('renders clean chat header, quick phrases, and diacritic toolbar', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -74,18 +74,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Study rooms
-      expect(find.text('ပါဠိစကားပြောခန်း'), findsWidgets);
-      expect(find.text('သဒ္ဒါနှင့် ဝါကျအမေးအဖြေ'), findsOneWidget);
-      expect(find.text('ဓမ္မစာပေ ဆွေးနွေးခန်း'), findsOneWidget);
-
-      // Switch room
-      await tester.tap(find.text('သဒ္ဒါနှင့် ဝါကျအမေးအဖြေ'));
-      await tester.pumpAndSettle();
-      expect(
-        find.textContaining('ဝိဘတ်၊ အာချာတ်'),
-        findsOneWidget,
-      );
+      // Clean profile header without sub-room clutter
+      expect(find.text('ပါဠိစကားပြောခန်း'), findsOneWidget);
+      expect(find.text('သဒ္ဒါနှင့် ဝါကျအမေးအဖြေ'), findsNothing);
+      expect(find.text('ဓမ္မစာပေ ဆွေးနွေးခန်း'), findsNothing);
 
       // Tap quick phrase and diacritic key to insert into composer
       await tester.tap(find.text('Namo Buddhāya'));
@@ -173,8 +165,13 @@ void main() {
       await tester.tap(find.byIcon(Icons.forum_outlined));
       await tester.pumpAndSettle();
 
+      expect(find.byType(NavigationBar), findsNothing);
       expect(find.text('ပါဠိစကားပြောခန်း'), findsWidgets);
       expect(find.text('Namo Buddhāya'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsOneWidget);
     });
   });
 }

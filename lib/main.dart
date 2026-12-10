@@ -554,7 +554,9 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
           ),
           bottomNavigationBar: ValueListenableBuilder<int>(
             valueListenable: _selectedTab,
-            builder: (context, selectedIndex, _) => NavigationBar(
+            builder: (context, selectedIndex, _) => selectedIndex == 2
+                ? const SizedBox.shrink()
+                : NavigationBar(
               selectedIndex: selectedIndex,
               height: 60,
               labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,

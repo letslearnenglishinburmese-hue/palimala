@@ -14,12 +14,14 @@ class PaliChatScreen extends StatefulWidget {
   final bool isMyanmar;
   final String initialRoomId;
   final bool embedded;
+  final VoidCallback? onBack;
 
   const PaliChatScreen({
     super.key,
     required this.isMyanmar,
     this.initialRoomId = 'general',
     this.embedded = false,
+    this.onBack,
   });
 
   @override
@@ -1115,12 +1117,16 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   Widget _buildScopeAndRoomSelector(BuildContext context, bool isMm) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final room = _currentRoom;
     final myUid = PaliChatService.currentUid ?? '';
 
     return Container(
       color: colors.surfaceContainerLow,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+      padding: EdgeInsets.fromLTRB(
+        12,
+        8,
+        12,
+        _scope == ChatScope.publicRoom ? 8 : 10,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1169,41 +1175,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 8),
-          if (_scope == ChatScope.publicRoom) ...[
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final r in kPaliChatRooms)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        avatar: Icon(r.icon, size: 16),
-                        label: Text(isMm ? r.titleMm : r.titleEn),
-                        selected: _selectedRoomId == r.id,
-                        onSelected: (_) {
-                          setState(() {
-                            _selectedRoomId = r.id;
-                            _replyTo = null;
-                            _editingMessage = null;
-                            _isCorrectionMode = false;
-                            _messageLimit = _pageSize;
-                          });
-                        },
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              isMm ? room.descriptionMm : room.descriptionEn,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
-            ),
-          ] else if (_scope == ChatScope.directMessage) ...[
+          if (_scope != ChatScope.publicRoom) const SizedBox(height: 8),
+          if (_scope == ChatScope.directMessage) ...[
             StreamBuilder<List<DmRoomSummary>>(
               stream: PaliChatService.watchMyDmRooms(),
               builder: (context, snapshot) {
@@ -1392,28 +1365,6 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
     final body = Column(
       children: [
-        if (widget.embedded)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  _displayName != null
-                      ? (isMm ? 'အမည်: $_displayName' : 'Name: $_displayName')
-                      : (isMm ? 'အမည် မသတ်မှတ်ရသေးပါ' : 'No display name set'),
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () => _promptDisplayName(force: true),
-                  icon: const Icon(Icons.badge_outlined, size: 16),
-                  label: Text(isMm ? 'အမည်ပြောင်းရန်' : 'Set name'),
-                ),
-              ],
-            ),
-          ),
         // Scope & Room selector bar
         _buildScopeAndRoomSelector(context, isMm),
         const Divider(height: 1),
@@ -1687,15 +1638,90 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         if (activeRoomId != null) _buildComposer(context, isMm),
       ],
     );
-    if (widget.embedded) return body;
+    final profileName = _displayName?.trim();
+    final hasProfile = profileName != null && profileName.isNotEmpty;
+    final initialChar = hasProfile
+        ? profileName.characters.first.toUpperCase()
+        : 'P';
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Community Chat',
+        leading: IconButton(
+          tooltip: isMm ? 'နောက်သို့' : 'Back',
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () {
+            if (widget.onBack != null) {
+              widget.onBack!();
+            } else {
+              Navigator.maybePop(context);
+            }
+          },
+        ),
+        titleSpacing: 0,
+        title: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => _promptDisplayName(force: true),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 17,
+                  backgroundColor: colors.primaryContainer,
+                  child: hasProfile
+                      ? Text(
+                          initialChar,
+                          style: TextStyle(
+                            color: colors.onPrimaryContainer,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        )
+                      : Icon(
+                          Icons.person_rounded,
+                          size: 18,
+                          color: colors.onPrimaryContainer,
+                        ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        hasProfile
+                            ? profileName
+                            : (isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Chat'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        hasProfile
+                            ? (isMm
+                                  ? 'ပါဠိစကားပြောခန်း • Profile ပြင်ရန် နှိပ်ပါ'
+                                  : 'Pāḷi Chat • Tap to edit profile')
+                            : (isMm
+                                  ? 'အမည်နှင့် Profile သတ်မှတ်ရန် နှိပ်ပါ'
+                                  : 'Tap to set your display name'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
         actions: [
           IconButton(
-            tooltip: isMm ? 'အမည်ပြောင်းရန်' : 'Set display name',
+            tooltip: isMm ? 'Profile နှင့် အမည်ပြောင်းရန်' : 'Profile & name',
             icon: const Icon(Icons.badge_outlined),
             onPressed: () => _promptDisplayName(force: true),
           ),
