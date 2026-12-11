@@ -32,8 +32,8 @@
       "translateMm": "နာမကျန်းဖြစ်သော / နေမကောင်းသော",
       "translateEn": "Sick, ill",
       "example": {
-        "paliMm": "မယံ ဂိလာနံ သဟာယကံ ပဿိတုံ အာရောဂျသာလံ ဂစ္ဆာမ။",
-        "paliRoman": "Mayaṃ gilānaṃ sahāyakaṃ passituṃ ārogyasālaṃ gacchāma.",
+        "paliMm": "မယံ ဂိလာနံ သဟာယကံ ပဿိတုံ ဂိလာနသာလံ ဂစ္ဆာမ။",
+        "paliRoman": "Mayaṃ gilānaṃ sahāyakaṃ passituṃ gilānasālaṃ gacchāma.",
         "translateMm": "ငါတို့ နေမကောင်းတဲ့ သူငယ်ချင်းကို သွားကြည့်ဖို့ ဆေးရုံသွားကြမယ်။",
         "translateEn": "We're going to the hospital to visit our sick friend."
       }
@@ -80,8 +80,8 @@
       "translateMm": "ကြောက်ရွံ့ထိတ်လန့်သော",
       "translateEn": "Afraid, frightened",
       "example": {
-        "paliMm": "အန္ဓကာရေ ဝနမဇ္ဈေ ဘီတော ဒါရကော မာတရံ ပက္ကောသတိ။",
-        "paliRoman": "Andhakāre vanamajjhe bhīto dārako mātaraṃ pakkosati.",
+        "paliMm": "အန္ဓကာရေ ဝနမဇ္ဈေ ဘီတော ဒါရကော မာတရံ အာမန္တေတိ။",
+        "paliRoman": "Andhakāre vanamajjhe bhīto dārako mātaraṃ āmanteti.",
         "translateMm": "မှောင်နေတဲ့ တောအုပ်ထဲမှာ ကြောက်လန့်နေတဲ့ ကလေးက အမေ့ကို လှမ်းခေါ်တယ်။",
         "translateEn": "Afraid in the dark forest, the child calls out to his mother."
       }

@@ -865,7 +865,7 @@
           "translateMm": "သဒ္ဓါတရားရှိသော / ယုံကြည်မှုရှိသော",
           "translateEn": "Faithful, trusting",
           "example": {
-            "paliMm": "သဒ္ဓေါ ဥပါသကော နိစ္စံ ဝိဟာရံ ဂန္တွာ ဓမ္မံ သုဏာတိ။",
+            "paliMm": "သဒ္ဓော ဥပါသကော နိစ္စံ ဝိဟာရံ ဂန္တွာ ဓမ္မံ သုဏာတိ။",
             "paliRoman": "Saddho upāsako niccaṃ vihāraṃ gantvā dhammaṃ suṇāti.",
             "translateMm": "သဒ္ဓါတရားရှိတဲ့ ဒကာဟာ အမြဲတမ်း ကျောင်းကိုသွားပြီး တရားနာတယ်။",
             "translateEn": "The faithful lay follower always goes to the monastery and listens to the Dhamma."
@@ -901,8 +901,8 @@
           "translateMm": "သနားကြင်နာတတ်သော",
           "translateEn": "Compassionate, kind",
           "example": {
-            "paliMm": "ဒယာလု ဝေဇ္ဇော ဂိလာနေ မနုေဿ သာဓုကံ တိကိစ္ဆတိ။",
-            "paliRoman": "Dayālu vejjo gilāne manusse sādhukaṃ tikicchati.",
+            "paliMm": "ဒယာလု ဘိသက္ကော ဂိလာနေ မနုဿေ သာဓုကံ တိကိစ္ဆတိ။",
+            "paliRoman": "Dayālu bhisakko gilāne manusse sādhukaṃ tikicchati.",
             "translateMm": "ကြင်နာတတ်တဲ့ ဆရာဝန်က လူနာတွေကို စေတနာထားပြီး ကုသပေးတယ်။",
             "translateEn": "The kind doctor carefully treats the sick people."
           }
@@ -913,7 +913,7 @@
           "translateMm": "မမေ့လျော့သော / သတိရှိသော",
           "translateEn": "Heedful, diligent",
           "example": {
-            "paliMm": "အပ္ပမတ္တော သိေဿာ ဒိဝသေ ဒိဝသေ သိပ္ပံ ဥဂ္ဂဏှာတိ။",
+            "paliMm": "အပ္ပမတ္တော သိဿော ဒိဝသေ ဒိဝသေ သိပ္ပံ ဥဂ္ဂဏှာတိ။",
             "paliRoman": "Appamatto sisso divase divase sippaṃ uggaṇhāti.",
             "translateMm": "သတိရှိပြီး မမေ့လျော့တဲ့ တပည့်ဟာ နေ့တိုင်း ပညာသင်ယူတယ်။",
             "translateEn": "The diligent student learns skills day by day."
@@ -973,8 +973,8 @@
           "translateMm": "သည်းခံတတ်သော",
           "translateEn": "Patient, forgiving",
           "example": {
-            "paliMm": "ခမော အာစရိယော သိဿာနံ အပရာဓံ မေတ္တာယ ခမတိ။",
-            "paliRoman": "Khamo ācariyo sissānaṃ aparādhaṃ mettāya khamati.",
+            "paliMm": "ခမော အာစရိယော သိဿာနံ ဒေါသံ မေတ္တာယ ခမတိ။",
+            "paliRoman": "Khamo ācariyo sissānaṃ dosaṃ mettāya khamati.",
             "translateMm": "သည်းခံတတ်တဲ့ ဆရာဟာ တပည့်တွေရဲ့ အမှားကို မေတ္တာနဲ့ ခွင့်လွှတ်တယ်။",
             "translateEn": "The patient teacher forgives the students' mistakes with loving-kindness."
           }
@@ -1027,7 +1027,7 @@
           "translateMm": "နိမ့်သော",
           "translateEn": "Low, humble",
           "example": {
-            "paliMm": "နဝကော သိေဿာ နီစေ အာသနေ နိသီဒိတွာ ဂရုံ ဝန္ဒတိ။",
+            "paliMm": "နဝကော သိဿော နီစေ အာသနေ နိသီဒိတွာ ဂရုံ ဝန္ဒတိ။",
             "paliRoman": "Navako sisso nīce āsane nisīditvā garuṃ vandati.",
             "translateMm": "တပည့်အသစ်က နိမ့်တဲ့နေရာမှာ ထိုင်ပြီး ဆရာကို ရှိခိုးတယ်။",
             "translateEn": "The new student sits on a low seat and pays respect to the teacher."
@@ -1099,8 +1099,8 @@
           "translateMm": "နီးကပ်သော",
           "translateEn": "Near, close",
           "example": {
-            "paliMm": "မမ ဃရဿ သန္တိကေ ဧကံ ရမဏီယံ ပေါက္ခရဏီ အတ္ထိ။",
-            "paliRoman": "Mama gharassa santike ekaṃ ramaṇīyaṃ pokkharaṇī atthi.",
+            "paliMm": "မမ ဃရဿ သန္တိကေ ဧကာ ရမဏီယာ ပေါက္ခရဏီ အတ္ထိ။",
+            "paliRoman": "Mama gharassa santike ekā ramaṇīyā pokkharaṇī atthi.",
             "translateMm": "ငါ့အိမ်နားမှာ သာယာလှပတဲ့ ရေကန်တစ်ကန် ရှိတယ်။",
             "translateEn": "Near my house, there's a lovely lotus pond."
           }
@@ -1129,10 +1129,10 @@
           "translateMm": "ချဉ်သော",
           "translateEn": "Sour",
           "example": {
-            "paliMm": "အပက္ကံ ဇမ္ဗီရဖလံ အတိဝိယ အမ္ဗိလံ ဟောတိ။",
-            "paliRoman": "Apakkaṃ jambīraphalaṃ ativiya ambilaṃ hoti.",
-            "translateMm": "မမှည့်သေးတဲ့ သံပရာသီးက အရမ်းချဉ်တယ်။",
-            "translateEn": "An unripe lime is very sour."
+            "paliMm": "အပက္ကံ အမ္ဗဖလံ အတိဝိယ အမ္ဗိလံ ဟောတိ။",
+            "paliRoman": "Apakkaṃ ambaphalaṃ ativiya ambilaṃ hoti.",
+            "translateMm": "မမှည့်သေးတဲ့ သရက်သီးက အရမ်းချဉ်တယ်။",
+            "translateEn": "An unripe mango is very sour."
           }
         },
         {
@@ -1177,10 +1177,10 @@
           "translateMm": "ဖန်သော",
           "translateEn": "Astringent",
           "example": {
-            "paliMm": "တိဖလာနံ ရသော ကသာဝေါ ဟောတိ၊ ကာယဿ ဗလံ ဒေတိ။",
-            "paliRoman": "Tiphalānaṃ raso kasāvo hoti, kāyassa balaṃ deti.",
-            "translateMm": "တိဖလာဆေးသီးတွေရဲ့ အရသာက ဖန်ပြီး ခန္ဓာကိုယ်ကို အားရှိစေတယ်။",
-            "translateEn": "The taste of those medicinal fruits is astringent and strengthens the body."
+            "paliMm": "အာမလကဿ ရသော ကသာဝေါ ဟောတိ၊ ကာယဿ ဗလံ ဒေတိ။",
+            "paliRoman": "Āmalakassa raso kasāvo hoti, kāyassa balaṃ deti.",
+            "translateMm": "ဆီးဖြူသီးရဲ့ အရသာက ဖန်ပြီး ခန္ဓာကိုယ်ကို အားရှိစေတယ်။",
+            "translateEn": "The taste of gooseberry is astringent and strengthens the body."
           }
         },
         {
@@ -1189,7 +1189,7 @@
           "translateMm": "ပူနွေးသော / ပူသော",
           "translateEn": "Hot, warm",
           "example": {
-            "paliMm": "ပါတောဝ ဥဏှံ ဥဒကံ ပိဝန္တော မနုေဿာ အရောဂေါ ဟောတိ။",
+            "paliMm": "ပါတောဝ ဥဏှံ ဥဒကံ ပိဝန္တော မနုဿော အရောဂေါ ဟောတိ။",
             "paliRoman": "Pātova uṇhaṃ udakaṃ pivanto manusso arogo hoti.",
             "translateMm": "မနက်စောစော ရေနွေးသောက်တဲ့သူဟာ ကျန်းမာတယ်။",
             "translateEn": "A person who drinks warm water early in the morning stays healthy."
@@ -1213,8 +1213,8 @@
           "translateMm": "ကြမ်းတမ်းသော",
           "translateEn": "Rough, harsh",
           "example": {
-            "paliMm": "ခရာယ သိလာယ နိသီဒိတုံ ဖာသုကံ န ဟောတိ။",
-            "paliRoman": "Kharāya silāya nisīdituṃ phāsukaṃ na hoti.",
+            "paliMm": "ခရာယ သိလာယ နိသီဒိတုံ သုခံ န ဟောတိ။",
+            "paliRoman": "Kharāya silāya nisīdituṃ sukhaṃ na hoti.",
             "translateMm": "ကြမ်းတမ်းတဲ့ ကျောက်တုံးပေါ်မှာ ထိုင်ရတာ သက်သောင့်သက်သာ မရှိဘူး။",
             "translateEn": "It's not comfortable to sit on a rough stone."
           }
@@ -1237,7 +1237,7 @@
           "translateMm": "ပေါ့ပါးသော / မြန်ဆန်သော",
           "translateEn": "Light, quick",
           "example": {
-            "paliMm": "ဣဒံ လဟုကံ ဝတ္ထံ ခိပ္ပံ ဓေါဝိတွာ သုက္ခာပေတုံ သက္ကာ။",
+            "paliMm": "ဣဒံ လဟုကံ ဝတ္ထံ ခိပ္ပံ ဓောဝိတွာ သုက္ခာပေတုံ သက္ကာ။",
             "paliRoman": "Idaṃ lahukaṃ vatthaṃ khippaṃ dhovitvā sukkhāpetuṃ sakkā.",
             "translateMm": "ဒီပေါ့ပါးတဲ့ အဝတ်ကို မြန်မြန်လျှော်ပြီး အခြောက်လှန်းလို့ ရတယ်။",
             "translateEn": "This light cloth can be washed and dried quickly."
@@ -1381,8 +1381,8 @@
           "translateMm": "နာမကျန်းဖြစ်သော / နေမကောင်းသော",
           "translateEn": "Sick, ill",
           "example": {
-            "paliMm": "မယံ ဂိလာနံ သဟာယကံ ပဿိတုံ အာရောဂျသာလံ ဂစ္ဆာမ။",
-            "paliRoman": "Mayaṃ gilānaṃ sahāyakaṃ passituṃ ārogyasālaṃ gacchāma.",
+            "paliMm": "မယံ ဂိလာနံ သဟာယကံ ပဿိတုံ ဂိလာနသာလံ ဂစ္ဆာမ။",
+            "paliRoman": "Mayaṃ gilānaṃ sahāyakaṃ passituṃ gilānasālaṃ gacchāma.",
             "translateMm": "ငါတို့ နေမကောင်းတဲ့ သူငယ်ချင်းကို သွားကြည့်ဖို့ ဆေးရုံသွားကြမယ်။",
             "translateEn": "We're going to the hospital to visit our sick friend."
           }
@@ -1429,8 +1429,8 @@
           "translateMm": "ကြောက်ရွံ့ထိတ်လန့်သော",
           "translateEn": "Afraid, frightened",
           "example": {
-            "paliMm": "အန္ဓကာရေ ဝနမဇ္ဈေ ဘီတော ဒါရကော မာတရံ ပက္ကောသတိ။",
-            "paliRoman": "Andhakāre vanamajjhe bhīto dārako mātaraṃ pakkosati.",
+            "paliMm": "အန္ဓကာရေ ဝနမဇ္ဈေ ဘီတော ဒါရကော မာတရံ အာမန္တေတိ။",
+            "paliRoman": "Andhakāre vanamajjhe bhīto dārako mātaraṃ āmanteti.",
             "translateMm": "မှောင်နေတဲ့ တောအုပ်ထဲမှာ ကြောက်လန့်နေတဲ့ ကလေးက အမေ့ကို လှမ်းခေါ်တယ်။",
             "translateEn": "Afraid in the dark forest, the child calls out to his mother."
           }

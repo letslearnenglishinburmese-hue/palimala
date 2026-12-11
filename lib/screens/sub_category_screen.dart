@@ -230,6 +230,21 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
       if (text.contains('numeral')) return Icons.pin_rounded;
       if (text.contains('qualit')) return Icons.star_outline_rounded;
       if (text.contains('color')) return Icons.palette_rounded;
+      if (text.contains('character') || text.contains('moral')) {
+        return Icons.volunteer_activism_rounded;
+      }
+      if (text.contains('size') || text.contains('shape') || text.contains('spatial')) {
+        return Icons.straighten_rounded;
+      }
+      if (text.contains('taste') || text.contains('texture') || text.contains('sensory')) {
+        return Icons.restaurant_menu_rounded;
+      }
+      if (text.contains('comparative') || text.contains('superlative')) {
+        return Icons.trending_up_rounded;
+      }
+      if (text.contains('state') || text.contains('emotion')) {
+        return Icons.mood_rounded;
+      }
       return Icons.auto_awesome_rounded;
     }
     if (catId == 'adverbs') {

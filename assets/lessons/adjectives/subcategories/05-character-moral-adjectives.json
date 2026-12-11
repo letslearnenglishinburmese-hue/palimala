@@ -8,7 +8,7 @@
       "translateMm": "သဒ္ဓါတရားရှိသော / ယုံကြည်မှုရှိသော",
       "translateEn": "Faithful, trusting",
       "example": {
-        "paliMm": "သဒ္ဓေါ ဥပါသကော နိစ္စံ ဝိဟာရံ ဂန္တွာ ဓမ္မံ သုဏာတိ။",
+        "paliMm": "သဒ္ဓော ဥပါသကော နိစ္စံ ဝိဟာရံ ဂန္တွာ ဓမ္မံ သုဏာတိ။",
         "paliRoman": "Saddho upāsako niccaṃ vihāraṃ gantvā dhammaṃ suṇāti.",
         "translateMm": "သဒ္ဓါတရားရှိတဲ့ ဒကာဟာ အမြဲတမ်း ကျောင်းကိုသွားပြီး တရားနာတယ်။",
         "translateEn": "The faithful lay follower always goes to the monastery and listens to the Dhamma."
@@ -44,8 +44,8 @@
       "translateMm": "သနားကြင်နာတတ်သော",
       "translateEn": "Compassionate, kind",
       "example": {
-        "paliMm": "ဒယာလု ဝေဇ္ဇော ဂိလာနေ မနုေဿ သာဓုကံ တိကိစ္ဆတိ။",
-        "paliRoman": "Dayālu vejjo gilāne manusse sādhukaṃ tikicchati.",
+        "paliMm": "ဒယာလု ဘိသက္ကော ဂိလာနေ မနုဿေ သာဓုကံ တိကိစ္ဆတိ။",
+        "paliRoman": "Dayālu bhisakko gilāne manusse sādhukaṃ tikicchati.",
         "translateMm": "ကြင်နာတတ်တဲ့ ဆရာဝန်က လူနာတွေကို စေတနာထားပြီး ကုသပေးတယ်။",
         "translateEn": "The kind doctor carefully treats the sick people."
       }
@@ -56,7 +56,7 @@
       "translateMm": "မမေ့လျော့သော / သတိရှိသော",
       "translateEn": "Heedful, diligent",
       "example": {
-        "paliMm": "အပ္ပမတ္တော သိေဿာ ဒိဝသေ ဒိဝသေ သိပ္ပံ ဥဂ္ဂဏှာတိ။",
+        "paliMm": "အပ္ပမတ္တော သိဿော ဒိဝသေ ဒိဝသေ သိပ္ပံ ဥဂ္ဂဏှာတိ။",
         "paliRoman": "Appamatto sisso divase divase sippaṃ uggaṇhāti.",
         "translateMm": "သတိရှိပြီး မမေ့လျော့တဲ့ တပည့်ဟာ နေ့တိုင်း ပညာသင်ယူတယ်။",
         "translateEn": "The diligent student learns skills day by day."
@@ -116,8 +116,8 @@
       "translateMm": "သည်းခံတတ်သော",
       "translateEn": "Patient, forgiving",
       "example": {
-        "paliMm": "ခမော အာစရိယော သိဿာနံ အပရာဓံ မေတ္တာယ ခမတိ။",
-        "paliRoman": "Khamo ācariyo sissānaṃ aparādhaṃ mettāya khamati.",
+        "paliMm": "ခမော အာစရိယော သိဿာနံ ဒေါသံ မေတ္တာယ ခမတိ။",
+        "paliRoman": "Khamo ācariyo sissānaṃ dosaṃ mettāya khamati.",
         "translateMm": "သည်းခံတတ်တဲ့ ဆရာဟာ တပည့်တွေရဲ့ အမှားကို မေတ္တာနဲ့ ခွင့်လွှတ်တယ်။",
         "translateEn": "The patient teacher forgives the students' mistakes with loving-kindness."
       }

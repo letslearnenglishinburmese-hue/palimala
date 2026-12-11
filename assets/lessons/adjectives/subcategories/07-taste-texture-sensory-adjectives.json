@@ -20,10 +20,10 @@
       "translateMm": "ချဉ်သော",
       "translateEn": "Sour",
       "example": {
-        "paliMm": "အပက္ကံ ဇမ္ဗီရဖလံ အတိဝိယ အမ္ဗိလံ ဟောတိ။",
-        "paliRoman": "Apakkaṃ jambīraphalaṃ ativiya ambilaṃ hoti.",
-        "translateMm": "မမှည့်သေးတဲ့ သံပရာသီးက အရမ်းချဉ်တယ်။",
-        "translateEn": "An unripe lime is very sour."
+        "paliMm": "အပက္ကံ အမ္ဗဖလံ အတိဝိယ အမ္ဗိလံ ဟောတိ။",
+        "paliRoman": "Apakkaṃ ambaphalaṃ ativiya ambilaṃ hoti.",
+        "translateMm": "မမှည့်သေးတဲ့ သရက်သီးက အရမ်းချဉ်တယ်။",
+        "translateEn": "An unripe mango is very sour."
       }
     },
     {
@@ -68,10 +68,10 @@
       "translateMm": "ဖန်သော",
       "translateEn": "Astringent",
       "example": {
-        "paliMm": "တိဖလာနံ ရသော ကသာဝေါ ဟောတိ၊ ကာယဿ ဗလံ ဒေတိ။",
-        "paliRoman": "Tiphalānaṃ raso kasāvo hoti, kāyassa balaṃ deti.",
-        "translateMm": "တိဖလာဆေးသီးတွေရဲ့ အရသာက ဖန်ပြီး ခန္ဓာကိုယ်ကို အားရှိစေတယ်။",
-        "translateEn": "The taste of those medicinal fruits is astringent and strengthens the body."
+        "paliMm": "အာမလကဿ ရသော ကသာဝေါ ဟောတိ၊ ကာယဿ ဗလံ ဒေတိ။",
+        "paliRoman": "Āmalakassa raso kasāvo hoti, kāyassa balaṃ deti.",
+        "translateMm": "ဆီးဖြူသီးရဲ့ အရသာက ဖန်ပြီး ခန္ဓာကိုယ်ကို အားရှိစေတယ်။",
+        "translateEn": "The taste of gooseberry is astringent and strengthens the body."
       }
     },
     {
@@ -80,7 +80,7 @@
       "translateMm": "ပူနွေးသော / ပူသော",
       "translateEn": "Hot, warm",
       "example": {
-        "paliMm": "ပါတောဝ ဥဏှံ ဥဒကံ ပိဝန္တော မနုေဿာ အရောဂေါ ဟောတိ။",
+        "paliMm": "ပါတောဝ ဥဏှံ ဥဒကံ ပိဝန္တော မနုဿော အရောဂေါ ဟောတိ။",
         "paliRoman": "Pātova uṇhaṃ udakaṃ pivanto manusso arogo hoti.",
         "translateMm": "မနက်စောစော ရေနွေးသောက်တဲ့သူဟာ ကျန်းမာတယ်။",
         "translateEn": "A person who drinks warm water early in the morning stays healthy."
@@ -104,8 +104,8 @@
       "translateMm": "ကြမ်းတမ်းသော",
       "translateEn": "Rough, harsh",
       "example": {
-        "paliMm": "ခရာယ သိလာယ နိသီဒိတုံ ဖာသုကံ န ဟောတိ။",
-        "paliRoman": "Kharāya silāya nisīdituṃ phāsukaṃ na hoti.",
+        "paliMm": "ခရာယ သိလာယ နိသီဒိတုံ သုခံ န ဟောတိ။",
+        "paliRoman": "Kharāya silāya nisīdituṃ sukhaṃ na hoti.",
         "translateMm": "ကြမ်းတမ်းတဲ့ ကျောက်တုံးပေါ်မှာ ထိုင်ရတာ သက်သောင့်သက်သာ မရှိဘူး။",
         "translateEn": "It's not comfortable to sit on a rough stone."
       }
@@ -128,7 +128,7 @@
       "translateMm": "ပေါ့ပါးသော / မြန်ဆန်သော",
       "translateEn": "Light, quick",
       "example": {
-        "paliMm": "ဣဒံ လဟုကံ ဝတ္ထံ ခိပ္ပံ ဓေါဝိတွာ သုက္ခာပေတုံ သက္ကာ။",
+        "paliMm": "ဣဒံ လဟုကံ ဝတ္ထံ ခိပ္ပံ ဓောဝိတွာ သုက္ခာပေတုံ သက္ကာ။",
         "paliRoman": "Idaṃ lahukaṃ vatthaṃ khippaṃ dhovitvā sukkhāpetuṃ sakkā.",
         "translateMm": "ဒီပေါ့ပါးတဲ့ အဝတ်ကို မြန်မြန်လျှော်ပြီး အခြောက်လှန်းလို့ ရတယ်။",
         "translateEn": "This light cloth can be washed and dried quickly."
