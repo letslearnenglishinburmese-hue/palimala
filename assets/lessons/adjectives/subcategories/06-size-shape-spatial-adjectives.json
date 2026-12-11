@@ -1,0 +1,126 @@
+{
+  "titleMm": "အရွယ်အစား၊ ပုံသဏ္ဌာန်နှင့် အကွာအဝေးပြ နာမဝိသေသနများ",
+  "titleEn": "Size, Shape & Spatial Adjectives",
+  "vocabList": [
+    {
+      "paliMm": "ဒီဃ",
+      "paliRoman": "Dīgha",
+      "translateMm": "ရှည်လျားသော",
+      "translateEn": "Long",
+      "example": {
+        "paliMm": "ဝါဏိဇာ ဒီဃေန မဂ္ဂေန ဂန္တွာ နဂရံ ပါပုဏန္တိ။",
+        "paliRoman": "Vāṇijā dīghena maggena gantvā nagaraṃ pāpuṇanti.",
+        "translateMm": "ကုန်သည်တွေဟာ ရှည်လျားတဲ့ လမ်းခရီးအတိုင်း သွားပြီး မြို့ကို ရောက်ကြတယ်။",
+        "translateEn": "The merchants travel along the long road and reach the city."
+      }
+    },
+    {
+      "paliMm": "ရဿ",
+      "paliRoman": "Rassa",
+      "translateMm": "တိုသော / ပုသော",
+      "translateEn": "Short",
+      "example": {
+        "paliMm": "အယံ ရုက္ခော ရဿော ဟောတိ၊ ပန ဗဟူနိ ပုပ္ဖာနိ ဓာရေတိ။",
+        "paliRoman": "Ayaṃ rukkho rasso hoti, pana bahūni pupphāni dhāreti.",
+        "translateMm": "ဒီသစ်ပင်က ပုပေမယ့် ပန်းတွေအများကြီး ပွင့်နေတယ်။",
+        "translateEn": "This tree is short, yet it bears many flowers."
+      }
+    },
+    {
+      "paliMm": "ဥစ္စ",
+      "paliRoman": "Ucca",
+      "translateMm": "မြင့်မားသော",
+      "translateEn": "High, tall",
+      "example": {
+        "paliMm": "တသ္မိံ ပဗ္ဗတေ ဥစ္စော စေတိယော သူရိယရသ္မိယာ ဝိရောစတိ။",
+        "paliRoman": "Tasmiṃ pabbate ucco cetiyo sūriyarasmiyā virocati.",
+        "translateMm": "အဲဒီတောင်ပေါ်က မြင့်မားတဲ့ စေတီတော်ဟာ နေရောင်အောက်မှာ တင့်တယ်နေတယ်။",
+        "translateEn": "The tall stupa on that mountain shines in the sunlight."
+      }
+    },
+    {
+      "paliMm": "နီစ",
+      "paliRoman": "Nīca",
+      "translateMm": "နိမ့်သော",
+      "translateEn": "Low, humble",
+      "example": {
+        "paliMm": "နဝကော သိေဿာ နီစေ အာသနေ နိသီဒိတွာ ဂရုံ ဝန္ဒတိ။",
+        "paliRoman": "Navako sisso nīce āsane nisīditvā garuṃ vandati.",
+        "translateMm": "တပည့်အသစ်က နိမ့်တဲ့နေရာမှာ ထိုင်ပြီး ဆရာကို ရှိခိုးတယ်။",
+        "translateEn": "The new student sits on a low seat and pays respect to the teacher."
+      }
+    },
+    {
+      "paliMm": "ဝိတ္ထတ",
+      "paliRoman": "Vitthata",
+      "translateMm": "ကျယ်ပြန့်သော",
+      "translateEn": "Wide, spacious",
+      "example": {
+        "paliMm": "နဂရဿ မဇ္ဈေ ဝိတ္ထတံ ဥယျာနံ ဇနာနံ ဝိဿမနဋ္ဌာနံ ဟောတိ။",
+        "paliRoman": "Nagarassa majjhe vitthataṃ uyyānaṃ janānaṃ vissamanaṭṭhānaṃ hoti.",
+        "translateMm": "မြို့လယ်က ကျယ်ပြန့်တဲ့ ဥယျာဉ်ဟာ လူတွေ အနားယူရာနေရာ ဖြစ်တယ်။",
+        "translateEn": "The spacious park in the center of the city is a resting place for people."
+      }
+    },
+    {
+      "paliMm": "သမ္ဗာဓ",
+      "paliRoman": "Sambādha",
+      "translateMm": "ကျဉ်းမြောင်းသော",
+      "translateEn": "Narrow, crowded",
+      "example": {
+        "paliMm": "သမ္ဗာဓေ မဂ္ဂေ ရထာ စ မနုဿာ စ ကိစ္ဆေန ဂစ္ဆန္တိ။",
+        "paliRoman": "Sambādhe magge rathā ca manussā ca kicchena gacchanti.",
+        "translateMm": "ကျဉ်းမြောင်းတဲ့ လမ်းပေါ်မှာ ရထားတွေရော လူတွေပါ ခက်ခက်ခဲခဲ သွားလာနေရတယ်။",
+        "translateEn": "On the narrow road, both carts and people move with difficulty."
+      }
+    },
+    {
+      "paliMm": "ဝဋ္ဋ",
+      "paliRoman": "Vaṭṭa",
+      "translateMm": "ဝိုင်းစက်သော",
+      "translateEn": "Round, circular",
+      "example": {
+        "paliMm": "ပုဏ္ဏမာယ ရတ္တိယာ ဝဋ္ဋော စန္ဒော အာကာသေ သောဘတိ။",
+        "paliRoman": "Puṇṇamāya rattiyā vaṭṭo cando ākāse sobhati.",
+        "translateMm": "လပြည့်ညမှာ ဝိုင်းစက်နေတဲ့ လမင်းကြီးဟာ ကောင်းကင်မှာ လှပနေတယ်။",
+        "translateEn": "On the full moon night, the round moon shines in the sky."
+      }
+    },
+    {
+      "paliMm": "ဂမ္ဘီရ",
+      "paliRoman": "Gambhīra",
+      "translateMm": "နက်ရှိုင်းသော / နက်နဲသော",
+      "translateEn": "Deep, profound",
+      "example": {
+        "paliMm": "တဿာ နဒိယာ ဥဒကံ ဂမ္ဘီရံ စ သီတလဉ္စ ဟောတိ။",
+        "paliRoman": "Tassā nadiyā udakaṃ gambhīraṃ ca sītalañca hoti.",
+        "translateMm": "အဲဒီမြစ်ရဲ့ ရေက နက်လည်းနက်သလို အေးလည်းအေးတယ်။",
+        "translateEn": "The water of that river is both deep and cool."
+      }
+    },
+    {
+      "paliMm": "ဒူရ",
+      "paliRoman": "Dūra",
+      "translateMm": "ဝေးလံသော",
+      "translateEn": "Far, distant",
+      "example": {
+        "paliMm": "အမှာကံ ဂါမော ဒူရေ ပစ္စန္တဒေသေ ပတိဋ္ဌိတော အတ္ထိ။",
+        "paliRoman": "Amhākaṃ gāmo dūre paccantadese patiṭṭhito atthi.",
+        "translateMm": "ငါတို့ရွာဟာ ဝေးလံတဲ့ နယ်စွန်ဒေသမှာ တည်ရှိတယ်။",
+        "translateEn": "Our village is located in a distant border region."
+      }
+    },
+    {
+      "paliMm": "သန္တိက",
+      "paliRoman": "Santika",
+      "translateMm": "နီးကပ်သော",
+      "translateEn": "Near, close",
+      "example": {
+        "paliMm": "မမ ဃရဿ သန္တိကေ ဧကံ ရမဏီယံ ပေါက္ခရဏီ အတ္ထိ။",
+        "paliRoman": "Mama gharassa santike ekaṃ ramaṇīyaṃ pokkharaṇī atthi.",
+        "translateMm": "ငါ့အိမ်နားမှာ သာယာလှပတဲ့ ရေကန်တစ်ကန် ရှိတယ်။",
+        "translateEn": "Near my house, there's a lovely lotus pond."
+      }
+    }
+  ]
+}

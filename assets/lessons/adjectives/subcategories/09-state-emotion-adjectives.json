@@ -1,0 +1,126 @@
+{
+  "titleMm": "အခြေအနေနှင့် ခံစားချက်ပြ နာမဝိသေသနများ",
+  "titleEn": "State, Health & Emotion Adjectives",
+  "vocabList": [
+    {
+      "paliMm": "သုခိတ",
+      "paliRoman": "Sukhita",
+      "translateMm": "ချမ်းသာပျော်ရွှင်သော",
+      "translateEn": "Happy, at ease",
+      "example": {
+        "paliMm": "ကုသလံ ကတွာ သဗ္ဗေ သတ္တာ သုခိတာ ဘဝန္တု။",
+        "paliRoman": "Kusalaṃ katvā sabbe sattā sukhitā bhavantu.",
+        "translateMm": "ကုသိုလ်ကောင်းမှုတွေ ပြုလုပ်ပြီး သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+        "translateEn": "May all beings do good deeds and be happy."
+      }
+    },
+    {
+      "paliMm": "ဒုက္ခိတ",
+      "paliRoman": "Dukkhita",
+      "translateMm": "ဆင်းရဲဒုက္ခရောက်သော",
+      "translateEn": "Suffering, distressed",
+      "example": {
+        "paliMm": "သပ္ပုရိသာ ဒုက္ခိတေ ဇနေ ဒိသွာ ခိပ္ပံ သဟာယံ ကရောန္တိ။",
+        "paliRoman": "Sappurisā dukkhite jane disvā khippaṃ sahāyaṃ karonti.",
+        "translateMm": "သူတော်ကောင်းတွေက ဒုက္ခရောက်နေသူတွေကို မြင်ရင် ချက်ချင်း ကူညီကြတယ်။",
+        "translateEn": "Good people quickly help when they see someone in distress."
+      }
+    },
+    {
+      "paliMm": "ဂိလာန",
+      "paliRoman": "Gilāna",
+      "translateMm": "နာမကျန်းဖြစ်သော / နေမကောင်းသော",
+      "translateEn": "Sick, ill",
+      "example": {
+        "paliMm": "မယံ ဂိလာနံ သဟာယကံ ပဿိတုံ အာရောဂျသာလံ ဂစ္ဆာမ။",
+        "paliRoman": "Mayaṃ gilānaṃ sahāyakaṃ passituṃ ārogyasālaṃ gacchāma.",
+        "translateMm": "ငါတို့ နေမကောင်းတဲ့ သူငယ်ချင်းကို သွားကြည့်ဖို့ ဆေးရုံသွားကြမယ်။",
+        "translateEn": "We're going to the hospital to visit our sick friend."
+      }
+    },
+    {
+      "paliMm": "အရောဂ",
+      "paliRoman": "Aroga",
+      "translateMm": "ကျန်းမာသော / ရောဂါကင်းသော",
+      "translateEn": "Healthy, free from illness",
+      "example": {
+        "paliMm": "နိယမေန ဝါယာမံ ကရောန္တော ပုရိသော နိစ္စံ အရောဂေါ ဟောတိ။",
+        "paliRoman": "Niyamena vāyāmaṃ karonto puriso niccaṃ arogo hoti.",
+        "translateMm": "ပုံမှန် လေ့ကျင့်ခန်းလုပ်တဲ့သူဟာ အမြဲတမ်း ကျန်းမာနေတယ်။",
+        "translateEn": "A person who exercises regularly stays healthy."
+      }
+    },
+    {
+      "paliMm": "ကိလန္တ",
+      "paliRoman": "Kilanta",
+      "translateMm": "ပင်ပန်းနွမ်းနယ်သော",
+      "translateEn": "Tired, exhausted",
+      "example": {
+        "paliMm": "ဒီဃံ အဒ္ဓါနံ ဂန္တွာ ကိလန္တော ပထိကော ඡာယာယ ဝိဿမတိ။",
+        "paliRoman": "Dīghaṃ addhānaṃ gantvā kilanto pathiko chāyāya vissamati.",
+        "translateMm": "ခရီးဝေးကြီး လျှောက်လာလို့ ပင်ပန်းနေတဲ့ ခရီးသည်ဟာ အရိပ်အောက်မှာ နားနေတယ်။",
+        "translateEn": "Having walked a long distance, the tired traveler rests in the shade."
+      }
+    },
+    {
+      "paliMm": "တုဋ္ဌ",
+      "paliRoman": "Tuṭṭha",
+      "translateMm": "ဝမ်းမြောက်ကျေနပ်သော",
+      "translateEn": "Pleased, delighted",
+      "example": {
+        "paliMm": "သိဿဿ သုဘာသိတံ သုတွာ အာစရိယော အတိဝိယ တုဋ္ဌော အဟောသိ။",
+        "paliRoman": "Sissassa subhāsitaṃ sutvā ācariyo ativiya tuṭṭho ahosi.",
+        "translateMm": "တပည့်ရဲ့ ကောင်းမွန်တဲ့အဖြေကို ကြားရလို့ ဆရာက အရမ်းဝမ်းသာသွားတယ်။",
+        "translateEn": "Hearing the student's thoughtful reply, the teacher was delighted."
+      }
+    },
+    {
+      "paliMm": "ဘီတ",
+      "paliRoman": "Bhīta",
+      "translateMm": "ကြောက်ရွံ့ထိတ်လန့်သော",
+      "translateEn": "Afraid, frightened",
+      "example": {
+        "paliMm": "အန္ဓကာရေ ဝနမဇ္ဈေ ဘီတော ဒါရကော မာတရံ ပက္ကောသတိ။",
+        "paliRoman": "Andhakāre vanamajjhe bhīto dārako mātaraṃ pakkosati.",
+        "translateMm": "မှောင်နေတဲ့ တောအုပ်ထဲမှာ ကြောက်လန့်နေတဲ့ ကလေးက အမေ့ကို လှမ်းခေါ်တယ်။",
+        "translateEn": "Afraid in the dark forest, the child calls out to his mother."
+      }
+    },
+    {
+      "paliMm": "သန္တ",
+      "paliRoman": "Santa",
+      "translateMm": "ငြိမ်းအေးတည်ငြိမ်သော",
+      "translateEn": "Peaceful, calm",
+      "example": {
+        "paliMm": "သန္တစိတ္တော မုနိ ဝိဝိတ္တေ အရညေ ဧကကော ဝိဟရတိ။",
+        "paliRoman": "Santacitto muni vivitte araññe ekako viharati.",
+        "translateMm": "စိတ်နှလုံး ငြိမ်းအေးတဲ့ ရဟန်းတော်ဟာ ဆိတ်ငြိမ်တဲ့ တောအုပ်ထဲမှာ တစ်ပါးတည်း သီတင်းသုံးတယ်။",
+        "translateEn": "The peaceful sage dwells alone in the quiet forest."
+      }
+    },
+    {
+      "paliMm": "သုဒ္ဓ",
+      "paliRoman": "Suddha",
+      "translateMm": "စင်ကြယ်သန့်ရှင်းသော",
+      "translateEn": "Pure, clean",
+      "example": {
+        "paliMm": "သုဒ္ဓေန စိတ္တေန ကတံ ပုညကမ္မံ မဟပ္ဖလံ ဟောတိ။",
+        "paliRoman": "Suddhena cittena kataṃ puññakammaṃ mahapphalaṃ hoti.",
+        "translateMm": "စင်ကြယ်တဲ့ စိတ်ထားနဲ့ ပြုလုပ်တဲ့ ကုသိုလ်က အကျိုးကြီးမားတယ်။",
+        "translateEn": "A good deed done with a pure heart brings great reward."
+      }
+    },
+    {
+      "paliMm": "ပုဏ္ဏ",
+      "paliRoman": "Puṇṇa",
+      "translateMm": "ပြည့်နှက်နေသော",
+      "translateEn": "Full, complete",
+      "example": {
+        "paliMm": "ဝဿကာလေ သဗ္ဗာ ပေါက္ခရဏိယော သီတလေန ဥဒကေန ပုဏ္ဏာ ဟောန္တိ။",
+        "paliRoman": "Vassakāle sabbā pokkharaṇiyo sītalena udakena puṇṇā honti.",
+        "translateMm": "မိုးရာသီမှာ ရေကန်အားလုံး အေးမြတဲ့ရေတွေနဲ့ ပြည့်လျှံနေတယ်။",
+        "translateEn": "In the rainy season, all the ponds are full of cool water."
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "titleMm": "နှိုင်းယှဉ်နှင့် အထူးပြု နာမဝိသေသနများ",
+  "titleEn": "Comparative & Superlative Adjectives",
+  "vocabList": [
+    {
+      "paliMm": "သေယျ",
+      "paliRoman": "Seyya",
+      "translateMm": "ပို၍မြတ်သော / သာလွန်သော",
+      "translateEn": "Better, superior",
+      "example": {
+        "paliMm": "ဗာလေန သဟ ဝါသတော ဧကကဿ ဝါသော သေယျော ဟောတိ။",
+        "paliRoman": "Bālena saha vāsato ekakassa vāso seyyo hoti.",
+        "translateMm": "လူမိုက်နဲ့ အတူနေရတာထက် တစ်ယောက်တည်း နေရတာက ပိုမြတ်တယ်။",
+        "translateEn": "Living alone is better than living with a fool."
+      }
+    },
+    {
+      "paliMm": "သေဋ္ဌ",
+      "paliRoman": "Seṭṭha",
+      "translateMm": "အမြတ်ဆုံးသော / အကောင်းဆုံး",
+      "translateEn": "Best, foremost",
+      "example": {
+        "paliMm": "သဗ္ဗေသု ဒါနေသု ဓမ္မဒါနံ သေဋ္ဌံ ဟောတိ။",
+        "paliRoman": "Sabbesu dānesu dhammadānaṃ seṭṭhaṃ hoti.",
+        "translateMm": "အလှူအားလုံးထဲမှာ တရားအလှူက အမြတ်ဆုံးပဲ။",
+        "translateEn": "Among all gifts, the gift of Dhamma is the best."
+      }
+    },
+    {
+      "paliMm": "ဥတ္တမ",
+      "paliRoman": "Uttama",
+      "translateMm": "အမြတ်ဆုံး / အထွတ်အမြတ်",
+      "translateEn": "Highest, supreme",
+      "example": {
+        "paliMm": "သမ္မာပဋိပတ္တိယာ ဥတ္တမံ သန္တိသုခံ ပါပုဏိတုံ သက္ကာ။",
+        "paliRoman": "Sammāpaṭipattiyā uttamaṃ santisukhaṃ pāpuṇituṃ sakkā.",
+        "translateMm": "မှန်ကန်တဲ့ အကျင့်နဲ့ အမြတ်ဆုံး ငြိမ်းချမ်းမှုကို ရရှိနိုင်တယ်။",
+        "translateEn": "Through right practice, one can attain the highest peace."
+      }
+    },
+    {
+      "paliMm": "အဓမ",
+      "paliRoman": "Adhama",
+      "translateMm": "အနိမ့်ဆုံး / အယုတ်ဆုံး",
+      "translateEn": "Lowest, inferior",
+      "example": {
+        "paliMm": "မုသာဝါဒေါ သဗ္ဗေသု ဝစီကမ္မေသု အဓမံ ကမ္မံ ဟောတိ။",
+        "paliRoman": "Musāvādo sabbesu vacīkammesu adhamaṃ kammaṃ hoti.",
+        "translateMm": "လိမ်ညာပြောဆိုခြင်းဟာ နှုတ်အမှုအားလုံးထဲမှာ အနိမ့်ကျဆုံးပဲ။",
+        "translateEn": "Lying is the lowest among all verbal actions."
+      }
+    },
+    {
+      "paliMm": "ဇေဋ္ဌ",
+      "paliRoman": "Jeṭṭha",
+      "translateMm": "အကြီးဆုံး / အသက်အကြီးဆုံး",
+      "translateEn": "Oldest, eldest",
+      "example": {
+        "paliMm": "မမ ဇေဋ္ဌော ဘာတာ ကုလဿ ဓုရံ သာဓုကံ ဝဟတိ။",
+        "paliRoman": "Mama jeṭṭho bhātā kulassa dhuraṃ sādhukaṃ vahati.",
+        "translateMm": "ငါ့အစ်ကိုအကြီးဆုံးက မိသားစုတာဝန်ကို ကောင်းကောင်း ထမ်းဆောင်တယ်။",
+        "translateEn": "My eldest brother carries the family responsibilities well."
+      }
+    },
+    {
+      "paliMm": "ကနိဋ္ဌ",
+      "paliRoman": "Kaniṭṭha",
+      "translateMm": "အငယ်ဆုံး",
+      "translateEn": "Youngest",
+      "example": {
+        "paliMm": "ကနိဋ္ဌာ ဘဂိနီ ပါတောဝ ဥဋ္ဌာယ မာတရံ ဥပဋ္ဌဟတိ။",
+        "paliRoman": "Kaniṭṭhā bhaginī pātova uṭṭhāya mātaraṃ upaṭṭhahati.",
+        "translateMm": "ညီမအငယ်ဆုံးက မနက်စောစောထပြီး အမေ့ကို ပြုစုတယ်။",
+        "translateEn": "The youngest sister wakes up early and takes care of her mother."
+      }
+    },
+    {
+      "paliMm": "ပရမ",
+      "paliRoman": "Parama",
+      "translateMm": "အလွန်မြတ်သော / အထူးဆုံး",
+      "translateEn": "Supreme, utmost",
+      "example": {
+        "paliMm": "အာရောဂျံ ပရမာ လာဘာ၊ သန္တုဋ္ဌိ ပရမံ ဓနံ။",
+        "paliRoman": "Ārogyaṃ paramā lābhā, santuṭṭhi paramaṃ dhanaṃ.",
+        "translateMm": "ကျန်းမာခြင်းဟာ အမြတ်ဆုံးလာဘ်ဖြစ်ပြီး ရောင့်ရဲခြင်းဟာ အမြတ်ဆုံးဥစ္စာပဲ။",
+        "translateEn": "Health is the greatest gain, and contentment is the greatest wealth."
+      }
+    },
+    {
+      "paliMm": "ပိယတရ",
+      "paliRoman": "Piyatara",
+      "translateMm": "ပို၍ချစ်ခင်ဖွယ်ကောင်းသော",
+      "translateEn": "Dearer, more beloved",
+      "example": {
+        "paliMm": "သစ္စဝါဒီ မိတ္တော အညေဟိ ဇနေဟိ ပိယတရော ဟောတိ။",
+        "paliRoman": "Saccavādī mitto aññehi janehi piyataro hoti.",
+        "translateMm": "အမှန်အတိုင်းပြောတတ်တဲ့ မိတ်ဆွေဟာ တခြားသူတွေထက် ပိုချစ်ခင်စရာကောင်းတယ်။",
+        "translateEn": "A truthful friend is dearer than other people."
+      }
+    }
+  ]
+}

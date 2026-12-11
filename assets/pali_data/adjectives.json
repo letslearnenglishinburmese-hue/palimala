@@ -854,6 +854,624 @@
           }
         }
       ]
+    },
+    {
+      "titleMm": "စိတ်နေသဘောထားနှင့် ကိုယ်ကျင့်တရားပြ နာမဝိသေသနများ",
+      "titleEn": "Character & Moral Adjectives",
+      "vocabList": [
+        {
+          "paliMm": "သဒ္ဓ",
+          "paliRoman": "Saddha",
+          "translateMm": "သဒ္ဓါတရားရှိသော / ယုံကြည်မှုရှိသော",
+          "translateEn": "Faithful, trusting",
+          "example": {
+            "paliMm": "သဒ္ဓေါ ဥပါသကော နိစ္စံ ဝိဟာရံ ဂန္တွာ ဓမ္မံ သုဏာတိ။",
+            "paliRoman": "Saddho upāsako niccaṃ vihāraṃ gantvā dhammaṃ suṇāti.",
+            "translateMm": "သဒ္ဓါတရားရှိတဲ့ ဒကာဟာ အမြဲတမ်း ကျောင်းကိုသွားပြီး တရားနာတယ်။",
+            "translateEn": "The faithful lay follower always goes to the monastery and listens to the Dhamma."
+          }
+        },
+        {
+          "paliMm": "သီလဝန္တ",
+          "paliRoman": "Sīlavanta",
+          "translateMm": "သီလရှိသော / ကိုယ်ကျင့်တရားကောင်းသော",
+          "translateEn": "Virtuous, moral",
+          "example": {
+            "paliMm": "သီလဝန္တော ပုရိသော သဗ္ဗေဟိ ဇနေဟိ ပူဇိတော ဟောတိ။",
+            "paliRoman": "Sīlavanto puriso sabbehi janehi pūjito hoti.",
+            "translateMm": "သီလရှိတဲ့ သူကို လူတိုင်းက လေးစားချီးမွမ်းကြတယ်။",
+            "translateEn": "A virtuous person is respected by everyone."
+          }
+        },
+        {
+          "paliMm": "ပညာဝန္တ",
+          "paliRoman": "Paññavanta",
+          "translateMm": "ပညာရှိသော / ဉာဏ်ကောင်းသော",
+          "translateEn": "Wise, intelligent",
+          "example": {
+            "paliMm": "ပညာဝန္တော ဇနော အတ္တနော စ ပရေသဉ္စ ဟိတံ ကရောတိ။",
+            "paliRoman": "Paññavanto jano attano ca paresañca hitaṃ karoti.",
+            "translateMm": "ပညာရှိတဲ့သူဟာ ကိုယ့်အကျိုးရော သူတစ်ပါးအကျိုးပါ ဆောင်ရွက်တယ်။",
+            "translateEn": "A wise person works for both their own good and the good of others."
+          }
+        },
+        {
+          "paliMm": "ဒယာလု",
+          "paliRoman": "Dayālu",
+          "translateMm": "သနားကြင်နာတတ်သော",
+          "translateEn": "Compassionate, kind",
+          "example": {
+            "paliMm": "ဒယာလု ဝေဇ္ဇော ဂိလာနေ မနုေဿ သာဓုကံ တိကိစ္ဆတိ။",
+            "paliRoman": "Dayālu vejjo gilāne manusse sādhukaṃ tikicchati.",
+            "translateMm": "ကြင်နာတတ်တဲ့ ဆရာဝန်က လူနာတွေကို စေတနာထားပြီး ကုသပေးတယ်။",
+            "translateEn": "The kind doctor carefully treats the sick people."
+          }
+        },
+        {
+          "paliMm": "အပ္ပမတ္တ",
+          "paliRoman": "Appamatta",
+          "translateMm": "မမေ့လျော့သော / သတိရှိသော",
+          "translateEn": "Heedful, diligent",
+          "example": {
+            "paliMm": "အပ္ပမတ္တော သိေဿာ ဒိဝသေ ဒိဝသေ သိပ္ပံ ဥဂ္ဂဏှာတိ။",
+            "paliRoman": "Appamatto sisso divase divase sippaṃ uggaṇhāti.",
+            "translateMm": "သတိရှိပြီး မမေ့လျော့တဲ့ တပည့်ဟာ နေ့တိုင်း ပညာသင်ယူတယ်။",
+            "translateEn": "The diligent student learns skills day by day."
+          }
+        },
+        {
+          "paliMm": "ပမတ္တ",
+          "paliRoman": "Pamatta",
+          "translateMm": "မေ့လျော့သော / ပေါ့ဆသော",
+          "translateEn": "Heedless, careless",
+          "example": {
+            "paliMm": "ပမတ္တော ပုဂ္ဂလော အတ္တနော ကမ္မံ ကာလေန န နိဋ္ဌာပေတိ။",
+            "paliRoman": "Pamatto puggalo attano kammaṃ kālena na niṭṭhāpeti.",
+            "translateMm": "ပေါ့ဆတဲ့သူက ကိုယ့်အလုပ်ကို အချိန်မီ မပြီးစီးနိုင်ဘူး။",
+            "translateEn": "A careless person doesn't finish their work on time."
+          }
+        },
+        {
+          "paliMm": "ကောဓန",
+          "paliRoman": "Kodhana",
+          "translateMm": "ဒေါသကြီးသော / စိတ်တိုတတ်သော",
+          "translateEn": "Angry, short-tempered",
+          "example": {
+            "paliMm": "ကောဓနော နရော အပ္ပကေနပိ ဝစနေန ခိပ္ပံ ကုဇ္ဈတိ။",
+            "paliRoman": "Kodhano naro appakenapi vacanena khippaṃ kujjhati.",
+            "translateMm": "ဒေါသကြီးတဲ့သူဟာ စကားနည်းနည်းလေးနဲ့တောင် မြန်မြန် စိတ်ဆိုးတတ်တယ်။",
+            "translateEn": "A short-tempered person gets angry quickly even at a small remark."
+          }
+        },
+        {
+          "paliMm": "မုဒု",
+          "paliRoman": "Mudu",
+          "translateMm": "နူးညံ့သိမ်မွေ့သော",
+          "translateEn": "Gentle, soft",
+          "example": {
+            "paliMm": "မုဒု ဝါစာ သဗ္ဗေသံ သောတူနံ စိတ္တံ ပသာဒေတိ။",
+            "paliRoman": "Mudu vācā sabbesaṃ sotūnaṃ cittaṃ pasādeti.",
+            "translateMm": "နူးညံ့ချိုသာတဲ့ စကားဟာ နားထောင်သူတိုင်းရဲ့ စိတ်ကို ကြည်လင်စေတယ်။",
+            "translateEn": "Gentle speech brings calm and joy to everyone who hears it."
+          }
+        },
+        {
+          "paliMm": "ဥဇု",
+          "paliRoman": "Uju",
+          "translateMm": "ဖြောင့်မတ်သော / ရိုးသားသော",
+          "translateEn": "Upright, honest",
+          "example": {
+            "paliMm": "ဥဇု စိတ္တော မိတ္တော ကဒါစိပိ မုသာ န ဘာသတိ။",
+            "paliRoman": "Uju citto mitto kadācipi musā na bhāsati.",
+            "translateMm": "စိတ်သဘောထား ဖြောင့်မတ်တဲ့ မိတ်ဆွေဟာ ဘယ်တော့မှ လိမ်မပြောဘူး။",
+            "translateEn": "An honest friend never tells lies."
+          }
+        },
+        {
+          "paliMm": "ခမ",
+          "paliRoman": "Khama",
+          "translateMm": "သည်းခံတတ်သော",
+          "translateEn": "Patient, forgiving",
+          "example": {
+            "paliMm": "ခမော အာစရိယော သိဿာနံ အပရာဓံ မေတ္တာယ ခမတိ။",
+            "paliRoman": "Khamo ācariyo sissānaṃ aparādhaṃ mettāya khamati.",
+            "translateMm": "သည်းခံတတ်တဲ့ ဆရာဟာ တပည့်တွေရဲ့ အမှားကို မေတ္တာနဲ့ ခွင့်လွှတ်တယ်။",
+            "translateEn": "The patient teacher forgives the students' mistakes with loving-kindness."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အရွယ်အစား၊ ပုံသဏ္ဌာန်နှင့် အကွာအဝေးပြ နာမဝိသေသနများ",
+      "titleEn": "Size, Shape & Spatial Adjectives",
+      "vocabList": [
+        {
+          "paliMm": "ဒီဃ",
+          "paliRoman": "Dīgha",
+          "translateMm": "ရှည်လျားသော",
+          "translateEn": "Long",
+          "example": {
+            "paliMm": "ဝါဏိဇာ ဒီဃေန မဂ္ဂေန ဂန္တွာ နဂရံ ပါပုဏန္တိ။",
+            "paliRoman": "Vāṇijā dīghena maggena gantvā nagaraṃ pāpuṇanti.",
+            "translateMm": "ကုန်သည်တွေဟာ ရှည်လျားတဲ့ လမ်းခရီးအတိုင်း သွားပြီး မြို့ကို ရောက်ကြတယ်။",
+            "translateEn": "The merchants travel along the long road and reach the city."
+          }
+        },
+        {
+          "paliMm": "ရဿ",
+          "paliRoman": "Rassa",
+          "translateMm": "တိုသော / ပုသော",
+          "translateEn": "Short",
+          "example": {
+            "paliMm": "အယံ ရုက္ခော ရဿော ဟောတိ၊ ပန ဗဟူနိ ပုပ္ဖာနိ ဓာရေတိ။",
+            "paliRoman": "Ayaṃ rukkho rasso hoti, pana bahūni pupphāni dhāreti.",
+            "translateMm": "ဒီသစ်ပင်က ပုပေမယ့် ပန်းတွေအများကြီး ပွင့်နေတယ်။",
+            "translateEn": "This tree is short, yet it bears many flowers."
+          }
+        },
+        {
+          "paliMm": "ဥစ္စ",
+          "paliRoman": "Ucca",
+          "translateMm": "မြင့်မားသော",
+          "translateEn": "High, tall",
+          "example": {
+            "paliMm": "တသ္မိံ ပဗ္ဗတေ ဥစ္စော စေတိယော သူရိယရသ္မိယာ ဝိရောစတိ။",
+            "paliRoman": "Tasmiṃ pabbate ucco cetiyo sūriyarasmiyā virocati.",
+            "translateMm": "အဲဒီတောင်ပေါ်က မြင့်မားတဲ့ စေတီတော်ဟာ နေရောင်အောက်မှာ တင့်တယ်နေတယ်။",
+            "translateEn": "The tall stupa on that mountain shines in the sunlight."
+          }
+        },
+        {
+          "paliMm": "နီစ",
+          "paliRoman": "Nīca",
+          "translateMm": "နိမ့်သော",
+          "translateEn": "Low, humble",
+          "example": {
+            "paliMm": "နဝကော သိေဿာ နီစေ အာသနေ နိသီဒိတွာ ဂရုံ ဝန္ဒတိ။",
+            "paliRoman": "Navako sisso nīce āsane nisīditvā garuṃ vandati.",
+            "translateMm": "တပည့်အသစ်က နိမ့်တဲ့နေရာမှာ ထိုင်ပြီး ဆရာကို ရှိခိုးတယ်။",
+            "translateEn": "The new student sits on a low seat and pays respect to the teacher."
+          }
+        },
+        {
+          "paliMm": "ဝိတ္ထတ",
+          "paliRoman": "Vitthata",
+          "translateMm": "ကျယ်ပြန့်သော",
+          "translateEn": "Wide, spacious",
+          "example": {
+            "paliMm": "နဂရဿ မဇ္ဈေ ဝိတ္ထတံ ဥယျာနံ ဇနာနံ ဝိဿမနဋ္ဌာနံ ဟောတိ။",
+            "paliRoman": "Nagarassa majjhe vitthataṃ uyyānaṃ janānaṃ vissamanaṭṭhānaṃ hoti.",
+            "translateMm": "မြို့လယ်က ကျယ်ပြန့်တဲ့ ဥယျာဉ်ဟာ လူတွေ အနားယူရာနေရာ ဖြစ်တယ်။",
+            "translateEn": "The spacious park in the center of the city is a resting place for people."
+          }
+        },
+        {
+          "paliMm": "သမ္ဗာဓ",
+          "paliRoman": "Sambādha",
+          "translateMm": "ကျဉ်းမြောင်းသော",
+          "translateEn": "Narrow, crowded",
+          "example": {
+            "paliMm": "သမ္ဗာဓေ မဂ္ဂေ ရထာ စ မနုဿာ စ ကိစ္ဆေန ဂစ္ဆန္တိ။",
+            "paliRoman": "Sambādhe magge rathā ca manussā ca kicchena gacchanti.",
+            "translateMm": "ကျဉ်းမြောင်းတဲ့ လမ်းပေါ်မှာ ရထားတွေရော လူတွေပါ ခက်ခက်ခဲခဲ သွားလာနေရတယ်။",
+            "translateEn": "On the narrow road, both carts and people move with difficulty."
+          }
+        },
+        {
+          "paliMm": "ဝဋ္ဋ",
+          "paliRoman": "Vaṭṭa",
+          "translateMm": "ဝိုင်းစက်သော",
+          "translateEn": "Round, circular",
+          "example": {
+            "paliMm": "ပုဏ္ဏမာယ ရတ္တိယာ ဝဋ္ဋော စန္ဒော အာကာသေ သောဘတိ။",
+            "paliRoman": "Puṇṇamāya rattiyā vaṭṭo cando ākāse sobhati.",
+            "translateMm": "လပြည့်ညမှာ ဝိုင်းစက်နေတဲ့ လမင်းကြီးဟာ ကောင်းကင်မှာ လှပနေတယ်။",
+            "translateEn": "On the full moon night, the round moon shines in the sky."
+          }
+        },
+        {
+          "paliMm": "ဂမ္ဘီရ",
+          "paliRoman": "Gambhīra",
+          "translateMm": "နက်ရှိုင်းသော / နက်နဲသော",
+          "translateEn": "Deep, profound",
+          "example": {
+            "paliMm": "တဿာ နဒိယာ ဥဒကံ ဂမ္ဘီရံ စ သီတလဉ္စ ဟောတိ။",
+            "paliRoman": "Tassā nadiyā udakaṃ gambhīraṃ ca sītalañca hoti.",
+            "translateMm": "အဲဒီမြစ်ရဲ့ ရေက နက်လည်းနက်သလို အေးလည်းအေးတယ်။",
+            "translateEn": "The water of that river is both deep and cool."
+          }
+        },
+        {
+          "paliMm": "ဒူရ",
+          "paliRoman": "Dūra",
+          "translateMm": "ဝေးလံသော",
+          "translateEn": "Far, distant",
+          "example": {
+            "paliMm": "အမှာကံ ဂါမော ဒူရေ ပစ္စန္တဒေသေ ပတိဋ္ဌိတော အတ္ထိ။",
+            "paliRoman": "Amhākaṃ gāmo dūre paccantadese patiṭṭhito atthi.",
+            "translateMm": "ငါတို့ရွာဟာ ဝေးလံတဲ့ နယ်စွန်ဒေသမှာ တည်ရှိတယ်။",
+            "translateEn": "Our village is located in a distant border region."
+          }
+        },
+        {
+          "paliMm": "သန္တိက",
+          "paliRoman": "Santika",
+          "translateMm": "နီးကပ်သော",
+          "translateEn": "Near, close",
+          "example": {
+            "paliMm": "မမ ဃရဿ သန္တိကေ ဧကံ ရမဏီယံ ပေါက္ခရဏီ အတ္ထိ။",
+            "paliRoman": "Mama gharassa santike ekaṃ ramaṇīyaṃ pokkharaṇī atthi.",
+            "translateMm": "ငါ့အိမ်နားမှာ သာယာလှပတဲ့ ရေကန်တစ်ကန် ရှိတယ်။",
+            "translateEn": "Near my house, there's a lovely lotus pond."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အရသာ၊ အထိအတွေ့နှင့် ရုပ်ပိုင်းဆိုင်ရာ နာမဝိသေသနများ",
+      "titleEn": "Taste, Texture & Sensory Adjectives",
+      "vocabList": [
+        {
+          "paliMm": "မဓုရ",
+          "paliRoman": "Madhura",
+          "translateMm": "ချိုမြိန်သော",
+          "translateEn": "Sweet",
+          "example": {
+            "paliMm": "ပက္ကာနိ အမ္ဗဖလာနိ မဓုရရသာနိ စ သုဂန္ဓာနိ စ ဟောန္တိ။",
+            "paliRoman": "Pakkāni ambaphalāni madhurarasāni ca sugandhāni ca honti.",
+            "translateMm": "မှည့်နေတဲ့ သရက်သီးတွေက ချိုမြိန်တဲ့အရသာရှိပြီး အနံ့လည်း မွှေးတယ်။",
+            "translateEn": "Ripe mangoes have a sweet taste and a pleasant fragrance."
+          }
+        },
+        {
+          "paliMm": "အမ္ဗိလ",
+          "paliRoman": "Ambila",
+          "translateMm": "ချဉ်သော",
+          "translateEn": "Sour",
+          "example": {
+            "paliMm": "အပက္ကံ ဇမ္ဗီရဖလံ အတိဝိယ အမ္ဗိလံ ဟောတိ။",
+            "paliRoman": "Apakkaṃ jambīraphalaṃ ativiya ambilaṃ hoti.",
+            "translateMm": "မမှည့်သေးတဲ့ သံပရာသီးက အရမ်းချဉ်တယ်။",
+            "translateEn": "An unripe lime is very sour."
+          }
+        },
+        {
+          "paliMm": "တိတ္တက",
+          "paliRoman": "Tittaka",
+          "translateMm": "ခါးသော",
+          "translateEn": "Bitter",
+          "example": {
+            "paliMm": "တိတ္တကံ ဘေသဇ္ဇံ ရောဂါနံ ဝူပသမာယ အတိဝိယ ဟိတံ ဟောတိ။",
+            "paliRoman": "Tittakaṃ bhesajjaṃ rogānaṃ vūpasamāya ativiya hitaṃ hoti.",
+            "translateMm": "ခါးတဲ့ဆေးဟာ ရောဂါတွေ ပျောက်ကင်းဖို့အတွက် အလွန်အကျိုးရှိတယ်။",
+            "translateEn": "Bitter medicine is very helpful for curing illnesses."
+          }
+        },
+        {
+          "paliMm": "ကဋုက",
+          "paliRoman": "Kaṭuka",
+          "translateMm": "စပ်သော / ထက်မြက်သော",
+          "translateEn": "Spicy, pungent",
+          "example": {
+            "paliMm": "ကဋုကော ဗျဉ္ဇနရသော ဥဏှေ ကာလေ ပိပါသံ ဇနေတိ။",
+            "paliRoman": "Kaṭuko byañjanaraso uṇhe kāle pipāsaṃ janeti.",
+            "translateMm": "စပ်တဲ့ဟင်းအရသာက ပူတဲ့အချိန်မှာ ရေဆာစေတယ်။",
+            "translateEn": "Spicy food makes you thirsty in hot weather."
+          }
+        },
+        {
+          "paliMm": "လောဏိက",
+          "paliRoman": "Loṇika",
+          "translateMm": "ငန်သော",
+          "translateEn": "Salty",
+          "example": {
+            "paliMm": "မဟာသမုဒ္ဒဿ ဇလံ လောဏိကံ ဟောတိ၊ ပိဝိတုံ န သက္ကာ။",
+            "paliRoman": "Mahāsamuddassa jalaṃ loṇikaṃ hoti, pivituṃ na sakkā.",
+            "translateMm": "ပင်လယ်ရေက ငန်တဲ့အတွက် သောက်လို့ မရဘူး။",
+            "translateEn": "Ocean water is salty, so you can't drink it."
+          }
+        },
+        {
+          "paliMm": "ကသာဝ",
+          "paliRoman": "Kasāva",
+          "translateMm": "ဖန်သော",
+          "translateEn": "Astringent",
+          "example": {
+            "paliMm": "တိဖလာနံ ရသော ကသာဝေါ ဟောတိ၊ ကာယဿ ဗလံ ဒေတိ။",
+            "paliRoman": "Tiphalānaṃ raso kasāvo hoti, kāyassa balaṃ deti.",
+            "translateMm": "တိဖလာဆေးသီးတွေရဲ့ အရသာက ဖန်ပြီး ခန္ဓာကိုယ်ကို အားရှိစေတယ်။",
+            "translateEn": "The taste of those medicinal fruits is astringent and strengthens the body."
+          }
+        },
+        {
+          "paliMm": "ဥဏှ",
+          "paliRoman": "Uṇha",
+          "translateMm": "ပူနွေးသော / ပူသော",
+          "translateEn": "Hot, warm",
+          "example": {
+            "paliMm": "ပါတောဝ ဥဏှံ ဥဒကံ ပိဝန္တော မနုေဿာ အရောဂေါ ဟောတိ။",
+            "paliRoman": "Pātova uṇhaṃ udakaṃ pivanto manusso arogo hoti.",
+            "translateMm": "မနက်စောစော ရေနွေးသောက်တဲ့သူဟာ ကျန်းမာတယ်။",
+            "translateEn": "A person who drinks warm water early in the morning stays healthy."
+          }
+        },
+        {
+          "paliMm": "သီတ",
+          "paliRoman": "Sīta",
+          "translateMm": "အေးမြသော",
+          "translateEn": "Cool, cold",
+          "example": {
+            "paliMm": "ဂိမှာနေ ကာလေ သီတော ဝါတော ရုက္ခမူလေ နိသိန္နာနံ သုခံ ဒေတိ။",
+            "paliRoman": "Gimhāne kāle sīto vāto rukkhamūle nisinnānaṃ sukhaṃ deti.",
+            "translateMm": "နွေရာသီမှာ တိုက်ခတ်တဲ့ လေအေးလေးက သစ်ပင်အောက်ထိုင်သူတွေကို ချမ်းသာစေတယ်။",
+            "translateEn": "In summer, the cool breeze brings comfort to those sitting under the trees."
+          }
+        },
+        {
+          "paliMm": "ခရ",
+          "paliRoman": "Khara",
+          "translateMm": "ကြမ်းတမ်းသော",
+          "translateEn": "Rough, harsh",
+          "example": {
+            "paliMm": "ခရာယ သိလာယ နိသီဒိတုံ ဖာသုကံ န ဟောတိ။",
+            "paliRoman": "Kharāya silāya nisīdituṃ phāsukaṃ na hoti.",
+            "translateMm": "ကြမ်းတမ်းတဲ့ ကျောက်တုံးပေါ်မှာ ထိုင်ရတာ သက်သောင့်သက်သာ မရှိဘူး။",
+            "translateEn": "It's not comfortable to sit on a rough stone."
+          }
+        },
+        {
+          "paliMm": "ဂရုက",
+          "paliRoman": "Garuka",
+          "translateMm": "လေးလံသော / အရေးကြီးသော",
+          "translateEn": "Heavy, important",
+          "example": {
+            "paliMm": "ဗလဝါ ပုရိသော ဂရုကံ ဘာရံ ဥက္ခိပိတွာ ဃရံ နေတိ။",
+            "paliRoman": "Balavā puriso garukaṃ bhāraṃ ukkhipitvā gharaṃ neti.",
+            "translateMm": "သန်မာတဲ့သူက လေးလံတဲ့ဝန်ထုပ်ကို မပြီး အိမ်ကို သယ်သွားတယ်။",
+            "translateEn": "The strong man lifts the heavy load and carries it home."
+          }
+        },
+        {
+          "paliMm": "လဟုက",
+          "paliRoman": "Lahuka",
+          "translateMm": "ပေါ့ပါးသော / မြန်ဆန်သော",
+          "translateEn": "Light, quick",
+          "example": {
+            "paliMm": "ဣဒံ လဟုကံ ဝတ္ထံ ခိပ္ပံ ဓေါဝိတွာ သုက္ခာပေတုံ သက္ကာ။",
+            "paliRoman": "Idaṃ lahukaṃ vatthaṃ khippaṃ dhovitvā sukkhāpetuṃ sakkā.",
+            "translateMm": "ဒီပေါ့ပါးတဲ့ အဝတ်ကို မြန်မြန်လျှော်ပြီး အခြောက်လှန်းလို့ ရတယ်။",
+            "translateEn": "This light cloth can be washed and dried quickly."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "နှိုင်းယှဉ်နှင့် အထူးပြု နာမဝိသေသနများ",
+      "titleEn": "Comparative & Superlative Adjectives",
+      "vocabList": [
+        {
+          "paliMm": "သေယျ",
+          "paliRoman": "Seyya",
+          "translateMm": "ပို၍မြတ်သော / သာလွန်သော",
+          "translateEn": "Better, superior",
+          "example": {
+            "paliMm": "ဗာလေန သဟ ဝါသတော ဧကကဿ ဝါသော သေယျော ဟောတိ။",
+            "paliRoman": "Bālena saha vāsato ekakassa vāso seyyo hoti.",
+            "translateMm": "လူမိုက်နဲ့ အတူနေရတာထက် တစ်ယောက်တည်း နေရတာက ပိုမြတ်တယ်။",
+            "translateEn": "Living alone is better than living with a fool."
+          }
+        },
+        {
+          "paliMm": "သေဋ္ဌ",
+          "paliRoman": "Seṭṭha",
+          "translateMm": "အမြတ်ဆုံးသော / အကောင်းဆုံး",
+          "translateEn": "Best, foremost",
+          "example": {
+            "paliMm": "သဗ္ဗေသု ဒါနေသု ဓမ္မဒါနံ သေဋ္ဌံ ဟောတိ။",
+            "paliRoman": "Sabbesu dānesu dhammadānaṃ seṭṭhaṃ hoti.",
+            "translateMm": "အလှူအားလုံးထဲမှာ တရားအလှူက အမြတ်ဆုံးပဲ။",
+            "translateEn": "Among all gifts, the gift of Dhamma is the best."
+          }
+        },
+        {
+          "paliMm": "ဥတ္တမ",
+          "paliRoman": "Uttama",
+          "translateMm": "အမြတ်ဆုံး / အထွတ်အမြတ်",
+          "translateEn": "Highest, supreme",
+          "example": {
+            "paliMm": "သမ္မာပဋိပတ္တိယာ ဥတ္တမံ သန္တိသုခံ ပါပုဏိတုံ သက္ကာ။",
+            "paliRoman": "Sammāpaṭipattiyā uttamaṃ santisukhaṃ pāpuṇituṃ sakkā.",
+            "translateMm": "မှန်ကန်တဲ့ အကျင့်နဲ့ အမြတ်ဆုံး ငြိမ်းချမ်းမှုကို ရရှိနိုင်တယ်။",
+            "translateEn": "Through right practice, one can attain the highest peace."
+          }
+        },
+        {
+          "paliMm": "အဓမ",
+          "paliRoman": "Adhama",
+          "translateMm": "အနိမ့်ဆုံး / အယုတ်ဆုံး",
+          "translateEn": "Lowest, inferior",
+          "example": {
+            "paliMm": "မုသာဝါဒေါ သဗ္ဗေသု ဝစီကမ္မေသု အဓမံ ကမ္မံ ဟောတိ။",
+            "paliRoman": "Musāvādo sabbesu vacīkammesu adhamaṃ kammaṃ hoti.",
+            "translateMm": "လိမ်ညာပြောဆိုခြင်းဟာ နှုတ်အမှုအားလုံးထဲမှာ အနိမ့်ကျဆုံးပဲ။",
+            "translateEn": "Lying is the lowest among all verbal actions."
+          }
+        },
+        {
+          "paliMm": "ဇေဋ္ဌ",
+          "paliRoman": "Jeṭṭha",
+          "translateMm": "အကြီးဆုံး / အသက်အကြီးဆုံး",
+          "translateEn": "Oldest, eldest",
+          "example": {
+            "paliMm": "မမ ဇေဋ္ဌော ဘာတာ ကုလဿ ဓုရံ သာဓုကံ ဝဟတိ။",
+            "paliRoman": "Mama jeṭṭho bhātā kulassa dhuraṃ sādhukaṃ vahati.",
+            "translateMm": "ငါ့အစ်ကိုအကြီးဆုံးက မိသားစုတာဝန်ကို ကောင်းကောင်း ထမ်းဆောင်တယ်။",
+            "translateEn": "My eldest brother carries the family responsibilities well."
+          }
+        },
+        {
+          "paliMm": "ကနိဋ္ဌ",
+          "paliRoman": "Kaniṭṭha",
+          "translateMm": "အငယ်ဆုံး",
+          "translateEn": "Youngest",
+          "example": {
+            "paliMm": "ကနိဋ္ဌာ ဘဂိနီ ပါတောဝ ဥဋ္ဌာယ မာတရံ ဥပဋ္ဌဟတိ။",
+            "paliRoman": "Kaniṭṭhā bhaginī pātova uṭṭhāya mātaraṃ upaṭṭhahati.",
+            "translateMm": "ညီမအငယ်ဆုံးက မနက်စောစောထပြီး အမေ့ကို ပြုစုတယ်။",
+            "translateEn": "The youngest sister wakes up early and takes care of her mother."
+          }
+        },
+        {
+          "paliMm": "ပရမ",
+          "paliRoman": "Parama",
+          "translateMm": "အလွန်မြတ်သော / အထူးဆုံး",
+          "translateEn": "Supreme, utmost",
+          "example": {
+            "paliMm": "အာရောဂျံ ပရမာ လာဘာ၊ သန္တုဋ္ဌိ ပရမံ ဓနံ။",
+            "paliRoman": "Ārogyaṃ paramā lābhā, santuṭṭhi paramaṃ dhanaṃ.",
+            "translateMm": "ကျန်းမာခြင်းဟာ အမြတ်ဆုံးလာဘ်ဖြစ်ပြီး ရောင့်ရဲခြင်းဟာ အမြတ်ဆုံးဥစ္စာပဲ။",
+            "translateEn": "Health is the greatest gain, and contentment is the greatest wealth."
+          }
+        },
+        {
+          "paliMm": "ပိယတရ",
+          "paliRoman": "Piyatara",
+          "translateMm": "ပို၍ချစ်ခင်ဖွယ်ကောင်းသော",
+          "translateEn": "Dearer, more beloved",
+          "example": {
+            "paliMm": "သစ္စဝါဒီ မိတ္တော အညေဟိ ဇနေဟိ ပိယတရော ဟောတိ။",
+            "paliRoman": "Saccavādī mitto aññehi janehi piyataro hoti.",
+            "translateMm": "အမှန်အတိုင်းပြောတတ်တဲ့ မိတ်ဆွေဟာ တခြားသူတွေထက် ပိုချစ်ခင်စရာကောင်းတယ်။",
+            "translateEn": "A truthful friend is dearer than other people."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အခြေအနေနှင့် ခံစားချက်ပြ နာမဝိသေသနများ",
+      "titleEn": "State, Health & Emotion Adjectives",
+      "vocabList": [
+        {
+          "paliMm": "သုခိတ",
+          "paliRoman": "Sukhita",
+          "translateMm": "ချမ်းသာပျော်ရွှင်သော",
+          "translateEn": "Happy, at ease",
+          "example": {
+            "paliMm": "ကုသလံ ကတွာ သဗ္ဗေ သတ္တာ သုခိတာ ဘဝန္တု။",
+            "paliRoman": "Kusalaṃ katvā sabbe sattā sukhitā bhavantu.",
+            "translateMm": "ကုသိုလ်ကောင်းမှုတွေ ပြုလုပ်ပြီး သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+            "translateEn": "May all beings do good deeds and be happy."
+          }
+        },
+        {
+          "paliMm": "ဒုက္ခိတ",
+          "paliRoman": "Dukkhita",
+          "translateMm": "ဆင်းရဲဒုက္ခရောက်သော",
+          "translateEn": "Suffering, distressed",
+          "example": {
+            "paliMm": "သပ္ပုရိသာ ဒုက္ခိတေ ဇနေ ဒိသွာ ခိပ္ပံ သဟာယံ ကရောန္တိ။",
+            "paliRoman": "Sappurisā dukkhite jane disvā khippaṃ sahāyaṃ karonti.",
+            "translateMm": "သူတော်ကောင်းတွေက ဒုက္ခရောက်နေသူတွေကို မြင်ရင် ချက်ချင်း ကူညီကြတယ်။",
+            "translateEn": "Good people quickly help when they see someone in distress."
+          }
+        },
+        {
+          "paliMm": "ဂိလာန",
+          "paliRoman": "Gilāna",
+          "translateMm": "နာမကျန်းဖြစ်သော / နေမကောင်းသော",
+          "translateEn": "Sick, ill",
+          "example": {
+            "paliMm": "မယံ ဂိလာနံ သဟာယကံ ပဿိတုံ အာရောဂျသာလံ ဂစ္ဆာမ။",
+            "paliRoman": "Mayaṃ gilānaṃ sahāyakaṃ passituṃ ārogyasālaṃ gacchāma.",
+            "translateMm": "ငါတို့ နေမကောင်းတဲ့ သူငယ်ချင်းကို သွားကြည့်ဖို့ ဆေးရုံသွားကြမယ်။",
+            "translateEn": "We're going to the hospital to visit our sick friend."
+          }
+        },
+        {
+          "paliMm": "အရောဂ",
+          "paliRoman": "Aroga",
+          "translateMm": "ကျန်းမာသော / ရောဂါကင်းသော",
+          "translateEn": "Healthy, free from illness",
+          "example": {
+            "paliMm": "နိယမေန ဝါယာမံ ကရောန္တော ပုရိသော နိစ္စံ အရောဂေါ ဟောတိ။",
+            "paliRoman": "Niyamena vāyāmaṃ karonto puriso niccaṃ arogo hoti.",
+            "translateMm": "ပုံမှန် လေ့ကျင့်ခန်းလုပ်တဲ့သူဟာ အမြဲတမ်း ကျန်းမာနေတယ်။",
+            "translateEn": "A person who exercises regularly stays healthy."
+          }
+        },
+        {
+          "paliMm": "ကိလန္တ",
+          "paliRoman": "Kilanta",
+          "translateMm": "ပင်ပန်းနွမ်းနယ်သော",
+          "translateEn": "Tired, exhausted",
+          "example": {
+            "paliMm": "ဒီဃံ အဒ္ဓါနံ ဂန္တွာ ကိလန္တော ပထိကော ඡာယာယ ဝိဿမတိ။",
+            "paliRoman": "Dīghaṃ addhānaṃ gantvā kilanto pathiko chāyāya vissamati.",
+            "translateMm": "ခရီးဝေးကြီး လျှောက်လာလို့ ပင်ပန်းနေတဲ့ ခရီးသည်ဟာ အရိပ်အောက်မှာ နားနေတယ်။",
+            "translateEn": "Having walked a long distance, the tired traveler rests in the shade."
+          }
+        },
+        {
+          "paliMm": "တုဋ္ဌ",
+          "paliRoman": "Tuṭṭha",
+          "translateMm": "ဝမ်းမြောက်ကျေနပ်သော",
+          "translateEn": "Pleased, delighted",
+          "example": {
+            "paliMm": "သိဿဿ သုဘာသိတံ သုတွာ အာစရိယော အတိဝိယ တုဋ္ဌော အဟောသိ။",
+            "paliRoman": "Sissassa subhāsitaṃ sutvā ācariyo ativiya tuṭṭho ahosi.",
+            "translateMm": "တပည့်ရဲ့ ကောင်းမွန်တဲ့အဖြေကို ကြားရလို့ ဆရာက အရမ်းဝမ်းသာသွားတယ်။",
+            "translateEn": "Hearing the student's thoughtful reply, the teacher was delighted."
+          }
+        },
+        {
+          "paliMm": "ဘီတ",
+          "paliRoman": "Bhīta",
+          "translateMm": "ကြောက်ရွံ့ထိတ်လန့်သော",
+          "translateEn": "Afraid, frightened",
+          "example": {
+            "paliMm": "အန္ဓကာရေ ဝနမဇ္ဈေ ဘီတော ဒါရကော မာတရံ ပက္ကောသတိ။",
+            "paliRoman": "Andhakāre vanamajjhe bhīto dārako mātaraṃ pakkosati.",
+            "translateMm": "မှောင်နေတဲ့ တောအုပ်ထဲမှာ ကြောက်လန့်နေတဲ့ ကလေးက အမေ့ကို လှမ်းခေါ်တယ်။",
+            "translateEn": "Afraid in the dark forest, the child calls out to his mother."
+          }
+        },
+        {
+          "paliMm": "သန္တ",
+          "paliRoman": "Santa",
+          "translateMm": "ငြိမ်းအေးတည်ငြိမ်သော",
+          "translateEn": "Peaceful, calm",
+          "example": {
+            "paliMm": "သန္တစိတ္တော မုနိ ဝိဝိတ္တေ အရညေ ဧကကော ဝိဟရတိ။",
+            "paliRoman": "Santacitto muni vivitte araññe ekako viharati.",
+            "translateMm": "စိတ်နှလုံး ငြိမ်းအေးတဲ့ ရဟန်းတော်ဟာ ဆိတ်ငြိမ်တဲ့ တောအုပ်ထဲမှာ တစ်ပါးတည်း သီတင်းသုံးတယ်။",
+            "translateEn": "The peaceful sage dwells alone in the quiet forest."
+          }
+        },
+        {
+          "paliMm": "သုဒ္ဓ",
+          "paliRoman": "Suddha",
+          "translateMm": "စင်ကြယ်သန့်ရှင်းသော",
+          "translateEn": "Pure, clean",
+          "example": {
+            "paliMm": "သုဒ္ဓေန စိတ္တေန ကတံ ပုညကမ္မံ မဟပ္ဖလံ ဟောတိ။",
+            "paliRoman": "Suddhena cittena kataṃ puññakammaṃ mahapphalaṃ hoti.",
+            "translateMm": "စင်ကြယ်တဲ့ စိတ်ထားနဲ့ ပြုလုပ်တဲ့ ကုသိုလ်က အကျိုးကြီးမားတယ်။",
+            "translateEn": "A good deed done with a pure heart brings great reward."
+          }
+        },
+        {
+          "paliMm": "ပုဏ္ဏ",
+          "paliRoman": "Puṇṇa",
+          "translateMm": "ပြည့်နှက်နေသော",
+          "translateEn": "Full, complete",
+          "example": {
+            "paliMm": "ဝဿကာလေ သဗ္ဗာ ပေါက္ခရဏိယော သီတလေန ဥဒကေန ပုဏ္ဏာ ဟောန္တိ။",
+            "paliRoman": "Vassakāle sabbā pokkharaṇiyo sītalena udakena puṇṇā honti.",
+            "translateMm": "မိုးရာသီမှာ ရေကန်အားလုံး အေးမြတဲ့ရေတွေနဲ့ ပြည့်လျှံနေတယ်။",
+            "translateEn": "In the rainy season, all the ponds are full of cool water."
+          }
+        }
+      ]
     }
   ]
 }

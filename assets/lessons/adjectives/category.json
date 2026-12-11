@@ -6,6 +6,11 @@
     "subcategories/01-quantitative-adjectives.json",
     "subcategories/02-numeral-adjectives.json",
     "subcategories/03-qualitative-adjectives.json",
-    "subcategories/04-adjectives-of-color-time.json"
+    "subcategories/04-adjectives-of-color-time.json",
+    "subcategories/05-character-moral-adjectives.json",
+    "subcategories/06-size-shape-spatial-adjectives.json",
+    "subcategories/07-taste-texture-sensory-adjectives.json",
+    "subcategories/08-comparative-superlative-adjectives.json",
+    "subcategories/09-state-emotion-adjectives.json"
   ]
 }

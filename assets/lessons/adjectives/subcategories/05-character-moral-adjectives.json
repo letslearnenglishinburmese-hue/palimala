@@ -1,0 +1,126 @@
+{
+  "titleMm": "စိတ်နေသဘောထားနှင့် ကိုယ်ကျင့်တရားပြ နာမဝိသေသနများ",
+  "titleEn": "Character & Moral Adjectives",
+  "vocabList": [
+    {
+      "paliMm": "သဒ္ဓ",
+      "paliRoman": "Saddha",
+      "translateMm": "သဒ္ဓါတရားရှိသော / ယုံကြည်မှုရှိသော",
+      "translateEn": "Faithful, trusting",
+      "example": {
+        "paliMm": "သဒ္ဓေါ ဥပါသကော နိစ္စံ ဝိဟာရံ ဂန္တွာ ဓမ္မံ သုဏာတိ။",
+        "paliRoman": "Saddho upāsako niccaṃ vihāraṃ gantvā dhammaṃ suṇāti.",
+        "translateMm": "သဒ္ဓါတရားရှိတဲ့ ဒကာဟာ အမြဲတမ်း ကျောင်းကိုသွားပြီး တရားနာတယ်။",
+        "translateEn": "The faithful lay follower always goes to the monastery and listens to the Dhamma."
+      }
+    },
+    {
+      "paliMm": "သီလဝန္တ",
+      "paliRoman": "Sīlavanta",
+      "translateMm": "သီလရှိသော / ကိုယ်ကျင့်တရားကောင်းသော",
+      "translateEn": "Virtuous, moral",
+      "example": {
+        "paliMm": "သီလဝန္တော ပုရိသော သဗ္ဗေဟိ ဇနေဟိ ပူဇိတော ဟောတိ။",
+        "paliRoman": "Sīlavanto puriso sabbehi janehi pūjito hoti.",
+        "translateMm": "သီလရှိတဲ့ သူကို လူတိုင်းက လေးစားချီးမွမ်းကြတယ်။",
+        "translateEn": "A virtuous person is respected by everyone."
+      }
+    },
+    {
+      "paliMm": "ပညာဝန္တ",
+      "paliRoman": "Paññavanta",
+      "translateMm": "ပညာရှိသော / ဉာဏ်ကောင်းသော",
+      "translateEn": "Wise, intelligent",
+      "example": {
+        "paliMm": "ပညာဝန္တော ဇနော အတ္တနော စ ပရေသဉ္စ ဟိတံ ကရောတိ။",
+        "paliRoman": "Paññavanto jano attano ca paresañca hitaṃ karoti.",
+        "translateMm": "ပညာရှိတဲ့သူဟာ ကိုယ့်အကျိုးရော သူတစ်ပါးအကျိုးပါ ဆောင်ရွက်တယ်။",
+        "translateEn": "A wise person works for both their own good and the good of others."
+      }
+    },
+    {
+      "paliMm": "ဒယာလု",
+      "paliRoman": "Dayālu",
+      "translateMm": "သနားကြင်နာတတ်သော",
+      "translateEn": "Compassionate, kind",
+      "example": {
+        "paliMm": "ဒယာလု ဝေဇ္ဇော ဂိလာနေ မနုေဿ သာဓုကံ တိကိစ္ဆတိ။",
+        "paliRoman": "Dayālu vejjo gilāne manusse sādhukaṃ tikicchati.",
+        "translateMm": "ကြင်နာတတ်တဲ့ ဆရာဝန်က လူနာတွေကို စေတနာထားပြီး ကုသပေးတယ်။",
+        "translateEn": "The kind doctor carefully treats the sick people."
+      }
+    },
+    {
+      "paliMm": "အပ္ပမတ္တ",
+      "paliRoman": "Appamatta",
+      "translateMm": "မမေ့လျော့သော / သတိရှိသော",
+      "translateEn": "Heedful, diligent",
+      "example": {
+        "paliMm": "အပ္ပမတ္တော သိေဿာ ဒိဝသေ ဒိဝသေ သိပ္ပံ ဥဂ္ဂဏှာတိ။",
+        "paliRoman": "Appamatto sisso divase divase sippaṃ uggaṇhāti.",
+        "translateMm": "သတိရှိပြီး မမေ့လျော့တဲ့ တပည့်ဟာ နေ့တိုင်း ပညာသင်ယူတယ်။",
+        "translateEn": "The diligent student learns skills day by day."
+      }
+    },
+    {
+      "paliMm": "ပမတ္တ",
+      "paliRoman": "Pamatta",
+      "translateMm": "မေ့လျော့သော / ပေါ့ဆသော",
+      "translateEn": "Heedless, careless",
+      "example": {
+        "paliMm": "ပမတ္တော ပုဂ္ဂလော အတ္တနော ကမ္မံ ကာလေန န နိဋ္ဌာပေတိ။",
+        "paliRoman": "Pamatto puggalo attano kammaṃ kālena na niṭṭhāpeti.",
+        "translateMm": "ပေါ့ဆတဲ့သူက ကိုယ့်အလုပ်ကို အချိန်မီ မပြီးစီးနိုင်ဘူး။",
+        "translateEn": "A careless person doesn't finish their work on time."
+      }
+    },
+    {
+      "paliMm": "ကောဓန",
+      "paliRoman": "Kodhana",
+      "translateMm": "ဒေါသကြီးသော / စိတ်တိုတတ်သော",
+      "translateEn": "Angry, short-tempered",
+      "example": {
+        "paliMm": "ကောဓနော နရော အပ္ပကေနပိ ဝစနေန ခိပ္ပံ ကုဇ္ဈတိ။",
+        "paliRoman": "Kodhano naro appakenapi vacanena khippaṃ kujjhati.",
+        "translateMm": "ဒေါသကြီးတဲ့သူဟာ စကားနည်းနည်းလေးနဲ့တောင် မြန်မြန် စိတ်ဆိုးတတ်တယ်။",
+        "translateEn": "A short-tempered person gets angry quickly even at a small remark."
+      }
+    },
+    {
+      "paliMm": "မုဒု",
+      "paliRoman": "Mudu",
+      "translateMm": "နူးညံ့သိမ်မွေ့သော",
+      "translateEn": "Gentle, soft",
+      "example": {
+        "paliMm": "မုဒု ဝါစာ သဗ္ဗေသံ သောတူနံ စိတ္တံ ပသာဒေတိ။",
+        "paliRoman": "Mudu vācā sabbesaṃ sotūnaṃ cittaṃ pasādeti.",
+        "translateMm": "နူးညံ့ချိုသာတဲ့ စကားဟာ နားထောင်သူတိုင်းရဲ့ စိတ်ကို ကြည်လင်စေတယ်။",
+        "translateEn": "Gentle speech brings calm and joy to everyone who hears it."
+      }
+    },
+    {
+      "paliMm": "ဥဇု",
+      "paliRoman": "Uju",
+      "translateMm": "ဖြောင့်မတ်သော / ရိုးသားသော",
+      "translateEn": "Upright, honest",
+      "example": {
+        "paliMm": "ဥဇု စိတ္တော မိတ္တော ကဒါစိပိ မုသာ န ဘာသတိ။",
+        "paliRoman": "Uju citto mitto kadācipi musā na bhāsati.",
+        "translateMm": "စိတ်သဘောထား ဖြောင့်မတ်တဲ့ မိတ်ဆွေဟာ ဘယ်တော့မှ လိမ်မပြောဘူး။",
+        "translateEn": "An honest friend never tells lies."
+      }
+    },
+    {
+      "paliMm": "ခမ",
+      "paliRoman": "Khama",
+      "translateMm": "သည်းခံတတ်သော",
+      "translateEn": "Patient, forgiving",
+      "example": {
+        "paliMm": "ခမော အာစရိယော သိဿာနံ အပရာဓံ မေတ္တာယ ခမတိ။",
+        "paliRoman": "Khamo ācariyo sissānaṃ aparādhaṃ mettāya khamati.",
+        "translateMm": "သည်းခံတတ်တဲ့ ဆရာဟာ တပည့်တွေရဲ့ အမှားကို မေတ္တာနဲ့ ခွင့်လွှတ်တယ်။",
+        "translateEn": "The patient teacher forgives the students' mistakes with loving-kindness."
+      }
+    }
+  ]
+}

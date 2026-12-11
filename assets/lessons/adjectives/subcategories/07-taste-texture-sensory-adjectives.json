@@ -1,0 +1,138 @@
+{
+  "titleMm": "အရသာ၊ အထိအတွေ့နှင့် ရုပ်ပိုင်းဆိုင်ရာ နာမဝိသေသနများ",
+  "titleEn": "Taste, Texture & Sensory Adjectives",
+  "vocabList": [
+    {
+      "paliMm": "မဓုရ",
+      "paliRoman": "Madhura",
+      "translateMm": "ချိုမြိန်သော",
+      "translateEn": "Sweet",
+      "example": {
+        "paliMm": "ပက္ကာနိ အမ္ဗဖလာနိ မဓုရရသာနိ စ သုဂန္ဓာနိ စ ဟောန္တိ။",
+        "paliRoman": "Pakkāni ambaphalāni madhurarasāni ca sugandhāni ca honti.",
+        "translateMm": "မှည့်နေတဲ့ သရက်သီးတွေက ချိုမြိန်တဲ့အရသာရှိပြီး အနံ့လည်း မွှေးတယ်။",
+        "translateEn": "Ripe mangoes have a sweet taste and a pleasant fragrance."
+      }
+    },
+    {
+      "paliMm": "အမ္ဗိလ",
+      "paliRoman": "Ambila",
+      "translateMm": "ချဉ်သော",
+      "translateEn": "Sour",
+      "example": {
+        "paliMm": "အပက္ကံ ဇမ္ဗီရဖလံ အတိဝိယ အမ္ဗိလံ ဟောတိ။",
+        "paliRoman": "Apakkaṃ jambīraphalaṃ ativiya ambilaṃ hoti.",
+        "translateMm": "မမှည့်သေးတဲ့ သံပရာသီးက အရမ်းချဉ်တယ်။",
+        "translateEn": "An unripe lime is very sour."
+      }
+    },
+    {
+      "paliMm": "တိတ္တက",
+      "paliRoman": "Tittaka",
+      "translateMm": "ခါးသော",
+      "translateEn": "Bitter",
+      "example": {
+        "paliMm": "တိတ္တကံ ဘေသဇ္ဇံ ရောဂါနံ ဝူပသမာယ အတိဝိယ ဟိတံ ဟောတိ။",
+        "paliRoman": "Tittakaṃ bhesajjaṃ rogānaṃ vūpasamāya ativiya hitaṃ hoti.",
+        "translateMm": "ခါးတဲ့ဆေးဟာ ရောဂါတွေ ပျောက်ကင်းဖို့အတွက် အလွန်အကျိုးရှိတယ်။",
+        "translateEn": "Bitter medicine is very helpful for curing illnesses."
+      }
+    },
+    {
+      "paliMm": "ကဋုက",
+      "paliRoman": "Kaṭuka",
+      "translateMm": "စပ်သော / ထက်မြက်သော",
+      "translateEn": "Spicy, pungent",
+      "example": {
+        "paliMm": "ကဋုကော ဗျဉ္ဇနရသော ဥဏှေ ကာလေ ပိပါသံ ဇနေတိ။",
+        "paliRoman": "Kaṭuko byañjanaraso uṇhe kāle pipāsaṃ janeti.",
+        "translateMm": "စပ်တဲ့ဟင်းအရသာက ပူတဲ့အချိန်မှာ ရေဆာစေတယ်။",
+        "translateEn": "Spicy food makes you thirsty in hot weather."
+      }
+    },
+    {
+      "paliMm": "လောဏိက",
+      "paliRoman": "Loṇika",
+      "translateMm": "ငန်သော",
+      "translateEn": "Salty",
+      "example": {
+        "paliMm": "မဟာသမုဒ္ဒဿ ဇလံ လောဏိကံ ဟောတိ၊ ပိဝိတုံ န သက္ကာ။",
+        "paliRoman": "Mahāsamuddassa jalaṃ loṇikaṃ hoti, pivituṃ na sakkā.",
+        "translateMm": "ပင်လယ်ရေက ငန်တဲ့အတွက် သောက်လို့ မရဘူး။",
+        "translateEn": "Ocean water is salty, so you can't drink it."
+      }
+    },
+    {
+      "paliMm": "ကသာဝ",
+      "paliRoman": "Kasāva",
+      "translateMm": "ဖန်သော",
+      "translateEn": "Astringent",
+      "example": {
+        "paliMm": "တိဖလာနံ ရသော ကသာဝေါ ဟောတိ၊ ကာယဿ ဗလံ ဒေတိ။",
+        "paliRoman": "Tiphalānaṃ raso kasāvo hoti, kāyassa balaṃ deti.",
+        "translateMm": "တိဖလာဆေးသီးတွေရဲ့ အရသာက ဖန်ပြီး ခန္ဓာကိုယ်ကို အားရှိစေတယ်။",
+        "translateEn": "The taste of those medicinal fruits is astringent and strengthens the body."
+      }
+    },
+    {
+      "paliMm": "ဥဏှ",
+      "paliRoman": "Uṇha",
+      "translateMm": "ပူနွေးသော / ပူသော",
+      "translateEn": "Hot, warm",
+      "example": {
+        "paliMm": "ပါတောဝ ဥဏှံ ဥဒကံ ပိဝန္တော မနုေဿာ အရောဂေါ ဟောတိ။",
+        "paliRoman": "Pātova uṇhaṃ udakaṃ pivanto manusso arogo hoti.",
+        "translateMm": "မနက်စောစော ရေနွေးသောက်တဲ့သူဟာ ကျန်းမာတယ်။",
+        "translateEn": "A person who drinks warm water early in the morning stays healthy."
+      }
+    },
+    {
+      "paliMm": "သီတ",
+      "paliRoman": "Sīta",
+      "translateMm": "အေးမြသော",
+      "translateEn": "Cool, cold",
+      "example": {
+        "paliMm": "ဂိမှာနေ ကာလေ သီတော ဝါတော ရုက္ခမူလေ နိသိန္နာနံ သုခံ ဒေတိ။",
+        "paliRoman": "Gimhāne kāle sīto vāto rukkhamūle nisinnānaṃ sukhaṃ deti.",
+        "translateMm": "နွေရာသီမှာ တိုက်ခတ်တဲ့ လေအေးလေးက သစ်ပင်အောက်ထိုင်သူတွေကို ချမ်းသာစေတယ်။",
+        "translateEn": "In summer, the cool breeze brings comfort to those sitting under the trees."
+      }
+    },
+    {
+      "paliMm": "ခရ",
+      "paliRoman": "Khara",
+      "translateMm": "ကြမ်းတမ်းသော",
+      "translateEn": "Rough, harsh",
+      "example": {
+        "paliMm": "ခရာယ သိလာယ နိသီဒိတုံ ဖာသုကံ န ဟောတိ။",
+        "paliRoman": "Kharāya silāya nisīdituṃ phāsukaṃ na hoti.",
+        "translateMm": "ကြမ်းတမ်းတဲ့ ကျောက်တုံးပေါ်မှာ ထိုင်ရတာ သက်သောင့်သက်သာ မရှိဘူး။",
+        "translateEn": "It's not comfortable to sit on a rough stone."
+      }
+    },
+    {
+      "paliMm": "ဂရုက",
+      "paliRoman": "Garuka",
+      "translateMm": "လေးလံသော / အရေးကြီးသော",
+      "translateEn": "Heavy, important",
+      "example": {
+        "paliMm": "ဗလဝါ ပုရိသော ဂရုကံ ဘာရံ ဥက္ခိပိတွာ ဃရံ နေတိ။",
+        "paliRoman": "Balavā puriso garukaṃ bhāraṃ ukkhipitvā gharaṃ neti.",
+        "translateMm": "သန်မာတဲ့သူက လေးလံတဲ့ဝန်ထုပ်ကို မပြီး အိမ်ကို သယ်သွားတယ်။",
+        "translateEn": "The strong man lifts the heavy load and carries it home."
+      }
+    },
+    {
+      "paliMm": "လဟုက",
+      "paliRoman": "Lahuka",
+      "translateMm": "ပေါ့ပါးသော / မြန်ဆန်သော",
+      "translateEn": "Light, quick",
+      "example": {
+        "paliMm": "ဣဒံ လဟုကံ ဝတ္ထံ ခိပ္ပံ ဓေါဝိတွာ သုက္ခာပေတုံ သက္ကာ။",
+        "paliRoman": "Idaṃ lahukaṃ vatthaṃ khippaṃ dhovitvā sukkhāpetuṃ sakkā.",
+        "translateMm": "ဒီပေါ့ပါးတဲ့ အဝတ်ကို မြန်မြန်လျှော်ပြီး အခြောက်လှန်းလို့ ရတယ်။",
+        "translateEn": "This light cloth can be washed and dried quickly."
+      }
+    }
+  ]
+}
