@@ -113,8 +113,8 @@ void main() {
     );
 
     expect(find.text('စမ်းသပ်ပုံပြင်'), findsOneWidget);
-    expect(find.text('ပုံပြင်အပြည့်အစုံ · Full story'), findsOneWidget);
-    expect(find.text('စာကြောင်းအလိုက် · Sentence by sentence'), findsOneWidget);
+    expect(find.text('ပုံပြင်အပြည့်အစုံ'), findsOneWidget);
+    expect(find.text('စာကြောင်းအလိုက်'), findsOneWidget);
     expect(find.text('တေသ္ဋ်-ဝါကျံ ဧကံ။'), findsOneWidget);
     expect(
       find.text('ဤသည် စမ်းသပ်ရန် ဖန်တီးထားသော စာကြောင်းဖြစ်သည်။'),
@@ -125,8 +125,8 @@ void main() {
       find.text('This sentence was created only for testing.'),
       findsNothing,
     );
-    expect(find.text('ပါဠိ'), findsWidgets);
-    expect(find.text('မြန်မာဘာသာပြန်'), findsWidgets);
+    expect(find.text('ပါဠိ'), findsNothing);
+    expect(find.text('မြန်မာဘာသာပြန်'), findsNothing);
 
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
@@ -141,8 +141,8 @@ void main() {
       find.text('ဤသည် စမ်းသပ်ရန် ဖန်တီးထားသော စာကြောင်းဖြစ်သည်။'),
       findsNothing,
     );
-    expect(find.text('Roman Pāḷi'), findsWidgets);
-    expect(find.text('English translation'), findsWidgets);
+    expect(find.text('Roman Pāḷi'), findsNothing);
+    expect(find.text('English translation'), findsNothing);
 
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
@@ -192,11 +192,11 @@ void main() {
     );
 
     expect(
-      find.text('တစ်ပုဒ်လုံး နားထောင်ရန် · Play full story'),
+      find.text('တစ်ပုဒ်လုံး နားထောင်ရန်'),
       findsOneWidget,
     );
     final sentenceAudio = find.byTooltip(
-      'ဤစာကြောင်းကို နားထောင်ရန် · Listen to this sentence',
+      'ဤစာကြောင်းကို နားထောင်ရန်',
     );
     for (final sentence in _storyFixture['storyList'] as List<dynamic>) {
       final paliMm = (sentence as Map<String, dynamic>)['paliMm'] as String;

@@ -203,7 +203,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                   maxLength: 100,
                   maxLines: 2,
                   decoration: InputDecoration(
-                    labelText: isMm ? 'ကိုယ်ရေးအကျဉ်း (Bio)' : 'Bio / Status',
+                    labelText: isMm ? 'ကိုယ်ရေးအကျဉ်း' : 'Bio / Status',
                     hintText: isMm
                         ? 'ဥပမာ - ပါဠိစကားပြော လေ့ကျင့်နေသူ'
                         : 'e.g. Practicing daily Pāḷi conversation',
@@ -299,7 +299,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                       SwitchListTile.adaptive(
                         title: Text(
                           isMm
-                              ? 'သီးသန့်စာ (DM) လက်ခံမည်'
+                              ? 'သီးသန့်စာ လက်ခံမည်'
                               : 'Allow Direct Messages',
                         ),
                         subtitle: Text(
@@ -314,14 +314,16 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                         const Divider(height: 1),
                         ListTile(
                           leading: const Icon(Icons.fingerprint_rounded),
-                          title: Text(isMm ? 'အသုံးပြုသူ ID' : 'User ID'),
+                          title: Text(
+                            isMm ? 'အသုံးပြုသူ အမှတ်' : 'User ID',
+                          ),
                           subtitle: Text(
                             uid.length >= 12
                                 ? '${uid.substring(0, 12)}...'
                                 : uid,
                           ),
                           trailing: IconButton(
-                            tooltip: isMm ? 'Copy ကူးရန်' : 'Copy ID',
+                            tooltip: isMm ? 'ကူးယူရန်' : 'Copy ID',
                             icon: const Icon(Icons.copy_rounded, size: 18),
                             onPressed: () async {
                               await Clipboard.setData(ClipboardData(text: uid));
@@ -329,7 +331,9 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    isMm ? 'ID Copy ကူးပြီးပါပြီ။' : 'Copied ID.',
+                                    isMm
+                                        ? 'အမှတ်ကို ကူးယူပြီးပါပြီ။'
+                                        : 'Copied ID.',
                                   ),
                                 ),
                               );

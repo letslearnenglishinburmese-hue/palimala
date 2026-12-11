@@ -127,11 +127,11 @@ void main() {
       await tester.pump();
       expect(textField.controller?.text, 'ဗုဒ္ဓော');
 
-      // Script toggle chip in Room AppBar switches between မြန်မာ and Roman
+      // Script toggle chip in Room AppBar switches between မြန်မာ and ရိုမာန်
       expect(find.text('မြန်မာ'), findsOneWidget);
       await tester.tap(find.text('မြန်မာ'));
       await tester.pumpAndSettle();
-      expect(find.text('Roman'), findsOneWidget);
+      expect(find.text('ရိုမာန်'), findsOneWidget);
     });
 
     testWidgets('opens dedicated ChatProfileScreen from inbox avatar and saves profile', (tester) async {
@@ -152,11 +152,11 @@ void main() {
 
       await tester.enterText(find.byType(TextField).first, 'Sīlānanda');
       await tester.scrollUntilVisible(
-        find.text('သီးသန့်စာ (DM) လက်ခံမည်'),
+        find.text('သီးသန့်စာ လက်ခံမည်'),
         200,
         scrollable: find.byType(Scrollable).last,
       );
-      expect(find.text('သီးသန့်စာ (DM) လက်ခံမည်'), findsOneWidget);
+      expect(find.text('သီးသန့်စာ လက်ခံမည်'), findsOneWidget);
       await tester.tap(find.text('သိမ်းမည်'));
       await tester.pumpAndSettle();
 

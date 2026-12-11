@@ -570,10 +570,10 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                   label: Text(
                     _isAutoPlaying && !_isAutoPlayPaused
                         ? (isMm
-                              ? 'Auto-Play ဖွင့်နေသည် (ခေတ္တရပ်ရန်)'
+                              ? 'အလိုအလျောက် ဖွင့်နေသည် (ခေတ္တရပ်ရန်)'
                               : 'Auto-Playing (Tap to pause)')
                         : (isMm
-                              ? 'တစ်ခန်းလုံး နားထောင်မည် (Auto-Play)'
+                              ? 'တစ်ခန်းလုံး နားထောင်မည်'
                               : 'Auto-Play Chapter Audio'),
                   ),
                 ),
@@ -591,9 +591,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                     ),
                     icon: const Icon(Icons.extension_rounded, size: 18),
                     label: Text(
-                      isMm
-                          ? 'ဝါကျစီ လေ့ကျင့်မည် (Sentence Builder)'
-                          : 'Sentence Builder Practice',
+                      isMm ? 'ဝါကျစီ လေ့ကျင့်မည်' : 'Sentence Builder Practice',
                     ),
                   ),
                 ],
@@ -621,23 +619,14 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
           ),
         if (widget.subCategory.descriptionMm != null ||
             widget.subCategory.descriptionEn != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: Card(
-              color: Theme.of(context).colorScheme.surfaceContainerLow,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  isMm
-                      ? widget.subCategory.descriptionMm ??
-                            widget.subCategory.descriptionEn!
-                      : widget.subCategory.descriptionEn ??
-                            widget.subCategory.descriptionMm!,
-                  style: Theme.of(context).textTheme.bodyLarge
-                      ?.copyWith(height: 1.6),
-                ),
-              ),
-            ),
+          _buildDescriptionBanner(
+            context,
+            isMm
+                ? widget.subCategory.descriptionMm ??
+                      widget.subCategory.descriptionEn!
+                : widget.subCategory.descriptionEn ??
+                      widget.subCategory.descriptionMm!,
+            isMm,
           ),
         Expanded(
           child: widget.subCategory.story != null
@@ -668,7 +657,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ပုံပြင်အပြည့်အစုံ · Full story',
+                  isMm ? 'ပုံပြင်အပြည့်အစုံ' : 'Full story',
                   style: textTheme.titleMedium?.copyWith(
                     color: colors.primary,
                     fontWeight: FontWeight.bold,
@@ -688,8 +677,10 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                             isMm,
                           ),
                           icon: const Icon(Icons.volume_up_rounded),
-                          label: const Text(
-                            'တစ်ပုဒ်လုံး နားထောင်ရန် · Play full story',
+                          label: Text(
+                            isMm
+                                ? 'တစ်ပုဒ်လုံး နားထောင်ရန်'
+                                : 'Play full story',
                           ),
                         ),
                         if (speaking)
@@ -728,12 +719,12 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
           child: Text(
-            'စာကြောင်းအလိုက် · Sentence by sentence',
+            isMm ? 'စာကြောင်းအလိုက်' : 'Sentence by sentence',
             style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
         ),
         for (var index = 0; index < story.sentences.length; index++)
-          _buildStorySentenceCard(context, story.sentences[index], index, isMm),
+          _buildStorySentenceCard(context, story.sentences[index], isMm),
       ],
     );
   }
@@ -741,53 +732,38 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
   Widget _buildStorySentenceCard(
     BuildContext context,
     StorySentence sentence,
-    int index,
     bool isMm,
   ) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    Widget line(String label, String value, {bool primary = false}) => Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: textTheme.labelMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 3),
-          SelectableText(
-            value,
-            style: textTheme.bodyLarge?.copyWith(
-              height: 1.65,
-              color: primary ? colors.primary : colors.onSurface,
-              fontWeight: primary ? FontWeight.w600 : null,
-            ),
-          ),
-        ],
-      ),
-    );
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 14, 12, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SelectableText(
+              isMm ? sentence.paliMm : sentence.paliRoman,
+              style: textTheme.bodyLarge?.copyWith(
+                height: 1.65,
+                color: colors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            SelectableText(
+              isMm ? sentence.translateMm : sentence.translateEn,
+              style: textTheme.bodyLarge?.copyWith(
+                height: 1.65,
+                color: colors.onSurface,
+              ),
+            ),
+            const SizedBox(height: 6),
             Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Expanded(
-                  child: Text(
-                    '${index + 1}',
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colors.secondary,
-                    ),
-                  ),
-                ),
                 IconButton(
                   tooltip: isMm ? 'စကားလုံး အဓိပ္ပာယ်ရှာရန်' : 'Look up words',
                   icon: const Icon(Icons.manage_search_rounded),
@@ -800,21 +776,13 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                   ),
                 ),
                 IconButton(
-                  tooltip:
-                      'ဤစာကြောင်းကို နားထောင်ရန် · Listen to this sentence',
+                  tooltip: isMm
+                      ? 'ဤစာကြောင်းကို နားထောင်ရန်'
+                      : 'Listen to this sentence',
                   icon: const Icon(Icons.volume_up_rounded),
                   onPressed: () => TtsService.speakPali(sentence.paliRoman),
                 ),
               ],
-            ),
-            line(
-              isMm ? 'ပါဠိ' : 'Roman Pāḷi',
-              isMm ? sentence.paliMm : sentence.paliRoman,
-              primary: true,
-            ),
-            line(
-              isMm ? 'မြန်မာဘာသာပြန်' : 'English translation',
-              isMm ? sentence.translateMm : sentence.translateEn,
             ),
           ],
         ),
@@ -832,118 +800,109 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     return null;
   }
 
-  String _verbEmojiForItem(VocabItem item) {
-    final text = '${item.paliRoman} ${item.translateEn} ${item.translateMm}'
-        .toLowerCase();
-    if (text.contains('learn') ||
-        text.contains('study') ||
-        text.contains('သင်')) {
-      return '📚';
-    }
-    if (text.contains('teach') || text.contains('သင်ကြား')) {
-      return '🧑‍🏫';
-    }
-    if (text.contains('ask') ||
-        text.contains('question') ||
-        text.contains('မေး')) {
-      return '❓';
-    }
-    if (text.contains('answer') || text.contains('ဖြေ')) {
-      return '💬';
-    }
-    if (text.contains('write') ||
-        text.contains('compose') ||
-        text.contains('ရေး')) {
-      return '✍️';
-    }
-    if (text.contains('read') || text.contains('ဖတ်')) {
-      return '📖';
-    }
-    if (text.contains('walk') ||
-        text.contains('အကွင်း') ||
-        text.contains('လမ်း')) {
-      return '🚶';
-    }
-    if (text.contains('run') || text.contains('ပြေး')) {
-      return '🏃';
-    }
-    if (text.contains('cook') ||
-        text.contains('စား') ||
-        text.contains('ချက်')) {
-      return '🍳';
-    }
-    if (text.contains('eat') || text.contains('စား')) {
-      return '🍽️';
-    }
-    if (text.contains('drink') || text.contains('သောက်')) {
-      return '🥤';
-    }
-    if (text.contains('sleep') ||
-        text.contains('rest') ||
-        text.contains('အိပ်')) {
-      return '🛏️';
-    }
-    if (text.contains('sit') || text.contains('ထိုင်')) {
-      return '🪑';
-    }
-    if (text.contains('stand') || text.contains('ရပ်')) {
-      return '🧍';
-    }
-    if (text.contains('listen') ||
-        text.contains('hear') ||
-        text.contains('နား')) {
-      return '👂';
-    }
-    if (text.contains('speak') ||
-        text.contains('talk') ||
-        text.contains('ပြော')) {
-      return '🗣️';
-    }
-    if (text.contains('give') || text.contains('ပေး')) {
-      return '🎁';
-    }
-    if (text.contains('take') ||
-        text.contains('receive') ||
-        text.contains('ယူ')) {
-      return '🤲';
-    }
-    if (text.contains('buy') || text.contains('ဝယ်')) {
-      return '🛒';
-    }
-    if (text.contains('sell') || text.contains('ရောင်း')) {
-      return '🏪';
-    }
-    if (text.contains('clean') ||
-        text.contains('cleaning') ||
-        text.contains('သန့်')) {
-      return '🧹';
-    }
-    if (text.contains('build') ||
-        text.contains('make') ||
-        text.contains('တည်')) {
-      return '🏗️';
-    }
-    if (text.contains('think') ||
-        text.contains('contemplate') ||
-        text.contains('တွေး')) {
-      return '🧠';
-    }
-    if (text.contains('see') ||
-        text.contains('observe') ||
-        text.contains('ကြည့်')) {
-      return '👁️';
-    }
-    if (text.contains('pray') ||
-        text.contains('meditate') ||
-        text.contains('ဘုရား')) {
-      return '🧘';
-    }
-    if (text.contains('travel') ||
-        text.contains('go') ||
-        text.contains('သွား')) {
-      return '🚗';
-    }
-    return '🏃';
+  String _toMyanmarDigits(int value) {
+    const digits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+    return value
+        .toString()
+        .split('')
+        .map((c) => digits[int.parse(c)])
+        .join();
+  }
+
+  Widget _buildDescriptionBanner(
+    BuildContext context,
+    String text,
+    bool isMm,
+  ) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final lines = text
+        .split('\n')
+        .map((l) => l.trim())
+        .where((l) => l.isNotEmpty)
+        .toList();
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              colors.primaryContainer.withValues(alpha: 0.45),
+              colors.secondaryContainer.withValues(alpha: 0.3),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: colors.primary.withValues(alpha: 0.25),
+          ),
+        ),
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = 0; i < lines.length; i++) ...[
+              if (i > 0) const SizedBox(height: 8),
+              Builder(
+                builder: (context) {
+                  final line = lines[i];
+                  final sepIdx = line.indexOf('—');
+                  if (sepIdx > 0) {
+                    final label = line.substring(0, sepIdx).trim();
+                    final body = line.substring(sepIdx + 1).trim();
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: i == 0
+                                ? colors.primary
+                                : colors.secondaryContainer,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            label,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: i == 0
+                                  ? colors.onPrimary
+                                  : colors.onSecondaryContainer,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            body,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: i == 0
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: colors.onSurface,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+                  return Text(
+                    line,
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.55),
+                  );
+                },
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildHighlightedExampleText({
@@ -1003,9 +962,10 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     final list = widget.subCategory.vocabList ?? [];
     final colors = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
-    final isVerbChapter = widget.subCategory.titleEn.toLowerCase().contains(
-      'verb',
-    );
+    final isPatternChapter =
+        widget.subCategory.titleMm.contains('ပုံစံ') ||
+        (widget.subCategory.descriptionMm?.startsWith('ပုံစံ') ?? false) ||
+        (widget.subCategory.descriptionEn?.startsWith('Pattern') ?? false);
 
     return ListView.builder(
       controller: _scrollController,
@@ -1017,6 +977,9 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
         final isHidden = _hideMeanings && !_revealedIndices.contains(index);
         final posTag = _extractPosTag(item.paliRoman, isMm);
         final primaryWord = isMm ? item.paliMm : item.paliRoman;
+        final displayTitle = isPatternChapter
+            ? '${isMm ? '${_toMyanmarDigits(index + 1)}။ ' : '${index + 1}. '}$primaryWord'
+            : primaryWord;
         final itemKey = _itemKeys.putIfAbsent(index, () => GlobalKey());
 
         return Card(
@@ -1048,78 +1011,26 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                   }
                 : null,
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.fromLTRB(16, 14, 14, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Top metadata row: POS/Gender tag + Active indicator + Actions
+                  // Top row: Main word/sentence aligned with Audio icon
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      if (posTag != null) ...[
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colors.secondaryContainer.withValues(
-                              alpha: 0.7,
-                            ),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            posTag,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: colors.onSecondaryContainer,
-                            ),
+                      Expanded(
+                        child: Text(
+                          displayTitle,
+                          style: TextStyle(
+                            fontSize: isPatternChapter ? 17.5 : 22,
+                            fontWeight: FontWeight.bold,
+                            color: colors.primary,
+                            height: 1.35,
                           ),
                         ),
-                      ],
-                      if (isActive) ...[
-                        const SizedBox(width: 6),
-                        Icon(
-                          Icons.graphic_eq_rounded,
-                          size: 16,
-                          color: colors.primary,
-                        ),
-                      ],
-                      const Spacer(),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: isMm ? 'မျှဝေရန်' : 'Share word',
-                        icon: const Icon(Icons.share_outlined, size: 20),
-                        onPressed: () {
-                          showDialog<void>(
-                            context: context,
-                            builder: (dialogContext) => WordShareDialog(
-                              word: item,
-                              isMyanmar: isMm,
-                              categoryTitle: isMm
-                                  ? widget.subCategory.titleMm
-                                  : widget.subCategory.titleEn,
-                            ),
-                          );
-                        },
                       ),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: widget.savedWords.contains(item.paliRoman)
-                            ? (isMm
-                                  ? 'မှတ်ထားမှုမှ ဖယ်ရန်'
-                                  : 'Remove saved word')
-                            : (isMm ? 'သိမ်းရန်' : 'Save word'),
-                        icon: Icon(
-                          widget.savedWords.contains(item.paliRoman)
-                              ? Icons.bookmark_rounded
-                              : Icons.bookmark_border_rounded,
-                        ),
-                        onPressed: () {
-                          widget.onSavedWordToggle(item);
-                          setState(() {});
-                        },
-                      ),
+                      const SizedBox(width: 8),
                       IconButton.filledTonal(
                         visualDensity: VisualDensity.compact,
                         tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
@@ -1128,41 +1039,6 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                           _speakWithCheck(item.paliRoman, isMm);
                         },
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          primaryWord,
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: colors.primary,
-                            height: 1.3,
-                          ),
-                        ),
-                      ),
-                      if (isVerbChapter) ...[
-                        const SizedBox(width: 10),
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: colors.secondaryContainer.withValues(
-                              alpha: 0.75,
-                            ),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Text(
-                            _verbEmojiForItem(item),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 26),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -1279,6 +1155,77 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       ),
                     ),
                   ],
+                  const SizedBox(height: 6),
+                  // Bottom row: POS tag / active indicator + Share & Save icons
+                  Row(
+                    children: [
+                      if (posTag != null) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: colors.secondaryContainer.withValues(
+                              alpha: 0.7,
+                            ),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            posTag,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: colors.onSecondaryContainer,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (isActive) ...[
+                        const SizedBox(width: 6),
+                        Icon(
+                          Icons.graphic_eq_rounded,
+                          size: 16,
+                          color: colors.primary,
+                        ),
+                      ],
+                      const Spacer(),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: isMm ? 'မျှဝေရန်' : 'Share word',
+                        icon: const Icon(Icons.share_outlined, size: 20),
+                        onPressed: () {
+                          showDialog<void>(
+                            context: context,
+                            builder: (dialogContext) => WordShareDialog(
+                              word: item,
+                              isMyanmar: isMm,
+                              categoryTitle: isMm
+                                  ? widget.subCategory.titleMm
+                                  : widget.subCategory.titleEn,
+                            ),
+                          );
+                        },
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: widget.savedWords.contains(item.paliRoman)
+                            ? (isMm
+                                  ? 'မှတ်ထားမှုမှ ဖယ်ရန်'
+                                  : 'Remove saved word')
+                            : (isMm ? 'သိမ်းရန်' : 'Save word'),
+                        icon: Icon(
+                          widget.savedWords.contains(item.paliRoman)
+                              ? Icons.bookmark_rounded
+                              : Icons.bookmark_border_rounded,
+                        ),
+                        onPressed: () {
+                          widget.onSavedWordToggle(item);
+                          setState(() {});
+                        },
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),

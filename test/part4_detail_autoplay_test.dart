@@ -120,7 +120,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Start Auto-Play
-      await tester.tap(find.text('တစ်ခန်းလုံး နားထောင်မည် (Auto-Play)'));
+      await tester.tap(find.text('တစ်ခန်းလုံး နားထောင်မည်'));
       await tester.pump();
 
       // Mini-Player bar appears with controls and inline speed chips

@@ -70,7 +70,7 @@ void main() {
     );
 
     expect(find.textContaining('ကတ္တား + ကြိယာအရင်း'), findsOneWidget);
-    expect(find.text('သော ပေါတ္ထကံ ပဌိတုံ သက္ကောတိ။'), findsOneWidget);
+    expect(find.text('၁။ သော ပေါတ္ထကံ ပဌိတုံ သက္ကောတိ။'), findsOneWidget);
     expect(find.text('သူ စာအုပ်ဖတ်နိုင်တယ်။'), findsOneWidget);
     expect(find.byTooltip('အသံနားထောင်ရန်'), findsWidgets);
   });
