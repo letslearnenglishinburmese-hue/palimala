@@ -388,5 +388,11 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false;
     }
+
+    // Admin announcements are publicly readable; client writes are denied.
+    match /admin_notifications/{noticeId} {
+      allow read: if true;
+      allow write: if false;
+    }
   }
 }

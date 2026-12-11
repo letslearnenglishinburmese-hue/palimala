@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app_data.dart';
 import 'remote_app_config.dart';
 import 'screens/home_screen.dart';
+import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
 import 'shorebird_update_service.dart';
 
@@ -109,6 +110,12 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     _loadSettings();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_checkForShorebirdUpdate());
+      unawaited(
+        NotificationService.rescheduleVocabNotifications(
+          categories: AppDataRepository.categories,
+          isMyanmar: currentLang == AppLanguage.myanmar,
+        ),
+      );
     });
   }
 

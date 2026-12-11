@@ -1,0 +1,455 @@
+import 'dart:math';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' hide Category;
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
+
+import '../app_data.dart';
+
+enum VocabNotiContentMode {
+  wordOnly,
+  wordWithTranslation,
+  wordWithExample,
+}
+
+class VocabNotificationPrefs {
+  final bool enabled;
+  final List<String> categoryIds;
+  final VocabNotiContentMode contentMode;
+  final int startMinutes;
+  final int endMinutes;
+  final int dailyCount;
+
+  const VocabNotificationPrefs({
+    this.enabled = false,
+    this.categoryIds = const [],
+    this.contentMode = VocabNotiContentMode.wordWithExample,
+    this.startMinutes = 8 * 60,
+    this.endMinutes = 20 * 60,
+    this.dailyCount = 3,
+  });
+
+  VocabNotificationPrefs copyWith({
+    bool? enabled,
+    List<String>? categoryIds,
+    VocabNotiContentMode? contentMode,
+    int? startMinutes,
+    int? endMinutes,
+    int? dailyCount,
+  }) {
+    return VocabNotificationPrefs(
+      enabled: enabled ?? this.enabled,
+      categoryIds: categoryIds ?? this.categoryIds,
+      contentMode: contentMode ?? this.contentMode,
+      startMinutes: startMinutes ?? this.startMinutes,
+      endMinutes: endMinutes ?? this.endMinutes,
+      dailyCount: dailyCount ?? this.dailyCount,
+    );
+  }
+}
+
+class AdminAnnouncement {
+  final String id;
+  final String titleMm;
+  final String titleEn;
+  final String bodyMm;
+  final String bodyEn;
+  final DateTime createdAt;
+
+  const AdminAnnouncement({
+    required this.id,
+    required this.titleMm,
+    required this.titleEn,
+    required this.bodyMm,
+    required this.bodyEn,
+    required this.createdAt,
+  });
+
+  factory AdminAnnouncement.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final ts = data['createdAt'];
+    return AdminAnnouncement(
+      id: doc.id,
+      titleMm: (data['titleMm'] as String?) ?? (data['title'] as String?) ?? '',
+      titleEn: (data['titleEn'] as String?) ?? (data['title'] as String?) ?? '',
+      bodyMm: (data['bodyMm'] as String?) ?? (data['body'] as String?) ?? '',
+      bodyEn: (data['bodyEn'] as String?) ?? (data['body'] as String?) ?? '',
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // Background FCM messages are displayed automatically by Android when
+  // the notification payload is present.
+}
+
+class NotificationService {
+  static const _enabledKey = 'noti_vocab_enabled';
+  static const _categoriesKey = 'noti_vocab_categories';
+  static const _contentModeKey = 'noti_vocab_content_mode';
+  static const _startMinutesKey = 'noti_vocab_start_minutes';
+  static const _endMinutesKey = 'noti_vocab_end_minutes';
+  static const _dailyCountKey = 'noti_vocab_daily_count';
+  static const _seenAdminIdsKey = 'noti_seen_admin_ids';
+
+  static const _vocabChannelId = 'palimala_vocab';
+  static const _adminChannelId = 'palimala_admin';
+  static const _adminTopic = 'palimala_announcements';
+  static const int _vocabIdBase = 1000;
+  static const int _maxScheduledVocabIds = 60;
+
+  static final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+  static bool _initialized = false;
+  static bool _tzInitialized = false;
+
+  static Future<void> initialize() async {
+    if (_initialized) return;
+    _initialized = true;
+    try {
+      if (!_tzInitialized) {
+        tz_data.initializeTimeZones();
+        _tzInitialized = true;
+      }
+      const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const darwinInit = DarwinInitializationSettings();
+      await _plugin.initialize(
+        settings: const InitializationSettings(
+          android: androidInit,
+          iOS: darwinInit,
+          macOS: darwinInit,
+        ),
+      );
+      final androidImpl = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      await androidImpl?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          _vocabChannelId,
+          'Pāḷi Vocabulary Reminders',
+          description: 'Scheduled Pāḷi words and example sentences',
+          importance: Importance.defaultImportance,
+        ),
+      );
+      await androidImpl?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          _adminChannelId,
+          'PaliMala Announcements',
+          description: 'Official announcements and updates from PaliMala',
+          importance: Importance.high,
+        ),
+      );
+    } on Object catch (e) {
+      debugPrint('Local notifications init skipped: $e');
+    }
+
+    try {
+      if (Firebase.apps.isNotEmpty) {
+        FirebaseMessaging.onBackgroundMessage(
+          firebaseMessagingBackgroundHandler,
+        );
+        final messaging = FirebaseMessaging.instance;
+        await messaging.requestPermission();
+        await messaging.subscribeToTopic(_adminTopic);
+        FirebaseMessaging.onMessage.listen((message) {
+          final n = message.notification;
+          if (n != null) {
+            showImmediateNotification(
+              id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+              title: n.title ?? 'PaliMala',
+              body: n.body ?? '',
+              channelId: _adminChannelId,
+              channelName: 'PaliMala Announcements',
+            );
+          }
+        });
+      }
+    } on Object catch (e) {
+      debugPrint('FCM setup skipped: $e');
+    }
+  }
+
+  static Future<bool> requestPermissions() async {
+    await initialize();
+    try {
+      final androidImpl = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      final granted = await androidImpl?.requestNotificationsPermission();
+      return granted ?? true;
+    } on Object {
+      return false;
+    }
+  }
+
+  static Future<VocabNotificationPrefs> loadPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    final modeIndex = prefs.getInt(_contentModeKey) ?? 2;
+    final mode = VocabNotiContentMode
+        .values[modeIndex.clamp(0, VocabNotiContentMode.values.length - 1)];
+    return VocabNotificationPrefs(
+      enabled: prefs.getBool(_enabledKey) ?? false,
+      categoryIds: prefs.getStringList(_categoriesKey) ?? const [],
+      contentMode: mode,
+      startMinutes: prefs.getInt(_startMinutesKey) ?? 8 * 60,
+      endMinutes: prefs.getInt(_endMinutesKey) ?? 20 * 60,
+      dailyCount: (prefs.getInt(_dailyCountKey) ?? 3).clamp(1, 8),
+    );
+  }
+
+  static Future<void> savePrefs(VocabNotificationPrefs value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_enabledKey, value.enabled);
+    await prefs.setStringList(_categoriesKey, value.categoryIds);
+    await prefs.setInt(_contentModeKey, value.contentMode.index);
+    await prefs.setInt(_startMinutesKey, value.startMinutes);
+    await prefs.setInt(_endMinutesKey, value.endMinutes);
+    await prefs.setInt(_dailyCountKey, value.dailyCount);
+  }
+
+  static List<VocabItem> collectCandidateVocab({
+    required List<MainCategory> categories,
+    required List<String> selectedCategoryIds,
+  }) {
+    final items = <VocabItem>[];
+    for (final cat in categories) {
+      if (selectedCategoryIds.isNotEmpty &&
+          !selectedCategoryIds.contains(cat.id)) {
+        continue;
+      }
+      for (final sub in cat.subCategories) {
+        if (sub.vocabList != null) {
+          items.addAll(sub.vocabList!);
+        }
+      }
+    }
+    return items;
+  }
+
+  static ({String title, String body}) formatVocabMessage({
+    required VocabItem item,
+    required VocabNotiContentMode mode,
+    required bool isMyanmar,
+  }) {
+    final word = isMyanmar ? item.paliMm : item.paliRoman;
+    final translation = isMyanmar ? item.translateMm : item.translateEn;
+    switch (mode) {
+      case VocabNotiContentMode.wordOnly:
+        return (
+          title: isMyanmar ? 'နေ့စဉ် ပါဠိဝေါဟာရ' : 'Daily Pāḷi Word',
+          body: word,
+        );
+      case VocabNotiContentMode.wordWithTranslation:
+        return (title: word, body: translation);
+      case VocabNotiContentMode.wordWithExample:
+        final ex = item.example;
+        if (ex == null) {
+          return (title: word, body: translation);
+        }
+        final exPali = isMyanmar ? ex.paliMm : ex.paliRoman;
+        final exTr = isMyanmar ? ex.translateMm : ex.translateEn;
+        return (
+          title: '$word — $translation',
+          body: '$exPali\n$exTr',
+        );
+    }
+  }
+
+  /// Computes evenly spaced minute-of-day slots inside [startMinutes, endMinutes].
+  static List<int> computeDailySlots({
+    required int startMinutes,
+    required int endMinutes,
+    required int count,
+  }) {
+    final safeStart = startMinutes.clamp(0, 23 * 60 + 59);
+    final safeEnd = endMinutes.clamp(safeStart, 23 * 60 + 59);
+    final safeCount = count.clamp(1, 8);
+    if (safeCount == 1 || safeEnd == safeStart) {
+      return [safeStart];
+    }
+    final span = safeEnd - safeStart;
+    return List.generate(safeCount, (i) {
+      return safeStart + ((span * i) / (safeCount - 1)).round();
+    });
+  }
+
+  static Future<void> rescheduleVocabNotifications({
+    required List<MainCategory> categories,
+    required bool isMyanmar,
+  }) async {
+    await initialize();
+    for (var id = _vocabIdBase; id < _vocabIdBase + _maxScheduledVocabIds; id++) {
+      try {
+        await _plugin.cancel(id: id);
+      } on Object {
+        // Ignore in test environments
+      }
+    }
+
+    final prefs = await loadPrefs();
+    if (!prefs.enabled) return;
+
+    var pool = collectCandidateVocab(
+      categories: categories,
+      selectedCategoryIds: prefs.categoryIds,
+    );
+    if (pool.isEmpty) return;
+
+    if (prefs.contentMode == VocabNotiContentMode.wordWithExample) {
+      final withEx = pool.where((v) => v.example != null).toList();
+      if (withEx.isNotEmpty) pool = withEx;
+    }
+
+    final slots = computeDailySlots(
+      startMinutes: prefs.startMinutes,
+      endMinutes: prefs.endMinutes,
+      count: prefs.dailyCount,
+    );
+
+    final rng = Random();
+    final now = DateTime.now();
+    var nextId = _vocabIdBase;
+
+    for (var dayOffset = 0; dayOffset < 5; dayOffset++) {
+      final day = DateTime(now.year, now.month, now.day + dayOffset);
+      for (final slotMin in slots) {
+        if (nextId >= _vocabIdBase + _maxScheduledVocabIds) break;
+        final scheduled = day.add(Duration(minutes: slotMin));
+        if (!scheduled.isAfter(now)) continue;
+        final item = pool[rng.nextInt(pool.length)];
+        final msg = formatVocabMessage(
+          item: item,
+          mode: prefs.contentMode,
+          isMyanmar: isMyanmar,
+        );
+        try {
+          await _plugin.zonedSchedule(
+            id: nextId++,
+            title: msg.title,
+            body: msg.body,
+            scheduledDate: tz.TZDateTime.from(scheduled, tz.local),
+            notificationDetails: NotificationDetails(
+              android: AndroidNotificationDetails(
+                _vocabChannelId,
+                'Pāḷi Vocabulary Reminders',
+                importance: Importance.defaultImportance,
+                priority: Priority.defaultPriority,
+                styleInformation: BigTextStyleInformation(msg.body),
+              ),
+              iOS: const DarwinNotificationDetails(),
+            ),
+            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          );
+        } on Object catch (e) {
+          debugPrint('Schedule vocab noti error: $e');
+        }
+      }
+    }
+  }
+
+  static Future<void> sendTestVocabNotification({
+    required List<MainCategory> categories,
+    required bool isMyanmar,
+  }) async {
+    await requestPermissions();
+    final prefs = await loadPrefs();
+    var pool = collectCandidateVocab(
+      categories: categories,
+      selectedCategoryIds: prefs.categoryIds,
+    );
+    if (pool.isEmpty) {
+      pool = collectCandidateVocab(
+        categories: categories,
+        selectedCategoryIds: const [],
+      );
+    }
+    if (pool.isEmpty) return;
+    if (prefs.contentMode == VocabNotiContentMode.wordWithExample) {
+      final withEx = pool.where((v) => v.example != null).toList();
+      if (withEx.isNotEmpty) pool = withEx;
+    }
+    final item = pool[Random().nextInt(pool.length)];
+    final msg = formatVocabMessage(
+      item: item,
+      mode: prefs.contentMode,
+      isMyanmar: isMyanmar,
+    );
+    await showImmediateNotification(
+      id: 999,
+      title: msg.title,
+      body: msg.body,
+      channelId: _vocabChannelId,
+      channelName: 'Pāḷi Vocabulary Reminders',
+    );
+  }
+
+  static Future<void> showImmediateNotification({
+    required int id,
+    required String title,
+    required String body,
+    String channelId = _vocabChannelId,
+    String channelName = 'Pāḷi Vocabulary Reminders',
+  }) async {
+    await initialize();
+    try {
+      await _plugin.show(
+        id: id,
+        title: title,
+        body: body,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            channelId,
+            channelName,
+            importance: Importance.high,
+            priority: Priority.high,
+            styleInformation: BigTextStyleInformation(body),
+          ),
+          iOS: const DarwinNotificationDetails(),
+        ),
+      );
+    } on Object catch (e) {
+      debugPrint('Show notification skipped: $e');
+    }
+  }
+
+  static Stream<List<AdminAnnouncement>> watchAdminAnnouncements() {
+    if (Firebase.apps.isEmpty) {
+      return Stream.value(const []);
+    }
+    return FirebaseFirestore.instance
+        .collection('admin_notifications')
+        .where('active', isEqualTo: true)
+        .orderBy('createdAt', descending: true)
+        .limit(20)
+        .snapshots()
+        .map(
+          (snap) => snap.docs
+              .map(AdminAnnouncement.fromFirestore)
+              .where((a) => a.titleMm.isNotEmpty || a.titleEn.isNotEmpty)
+              .toList(),
+        );
+  }
+
+  static Future<Set<String>> getSeenAdminNoticeIds() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_seenAdminIdsKey) ?? const []).toSet();
+  }
+
+  static Future<void> markAdminNoticesSeen(Iterable<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    final current = (prefs.getStringList(_seenAdminIdsKey) ?? const []).toSet()
+      ..addAll(ids);
+    await prefs.setStringList(_seenAdminIdsKey, current.toList());
+  }
+}

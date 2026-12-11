@@ -9,6 +9,7 @@ import '../main.dart' show AppLanguage, appData, appDataLoadFailed;
 import '../pali_transliteration.dart';
 import '../remote_app_config.dart';
 import '../services/learning_stats_service.dart';
+import '../services/notification_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/language_mode_switcher.dart';
 import '../widgets/word_share_dialog.dart';
@@ -75,6 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Set<String>? _selectedDailyCategoryIds;
   bool _isRetryingLessonData = false;
   String? _lessonRetryError;
+  VocabNotificationPrefs _notiPrefs = const VocabNotificationPrefs();
+  Set<String> _seenAdminIds = {};
 
   List<MainCategory> get _dailyLearningCategories => appData
       .where((category) => !_dailyLearningExcludedIds.contains(category.id))
@@ -89,7 +92,270 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     unawaited(_loadDailyLearningCategories());
+    unawaited(_loadNotificationState());
     unawaited(LearningStatsService.recordDailyActive());
+  }
+
+  Future<void> _loadNotificationState() async {
+    final prefs = await NotificationService.loadPrefs();
+    final seen = await NotificationService.getSeenAdminNoticeIds();
+    if (!mounted) return;
+    setState(() {
+      _notiPrefs = prefs;
+      _seenAdminIds = seen;
+    });
+  }
+
+  Future<void> _updateNotiPrefs(VocabNotificationPrefs next, bool isMm) async {
+    setState(() => _notiPrefs = next);
+    await NotificationService.savePrefs(next);
+    if (next.enabled) {
+      await NotificationService.requestPermissions();
+    }
+    await NotificationService.rescheduleVocabNotifications(
+      categories: AppDataRepository.categories,
+      isMyanmar: isMm,
+    );
+  }
+
+  String _formatMinutes(int totalMinutes) {
+    final h = (totalMinutes ~/ 60).toString().padLeft(2, '0');
+    final m = (totalMinutes % 60).toString().padLeft(2, '0');
+    return '$h:$m';
+  }
+
+  String _notiContentModeLabel(VocabNotiContentMode mode, bool isMm) =>
+      switch (mode) {
+        VocabNotiContentMode.wordOnly =>
+          isMm ? 'စကားလုံးသက်သက်' : 'Word only',
+        VocabNotiContentMode.wordWithTranslation =>
+          isMm ? 'စကားလုံး + မြန်မာပြန်' : 'Word + Translation',
+        VocabNotiContentMode.wordWithExample =>
+          isMm ? 'စကားလုံး + မြန်မာပြန် + နမူနာဝါကျ' : 'Word + Example & Meaning',
+      };
+
+  Future<void> _showNotificationCategoriesSheet(bool isMm) async {
+    final categories = _dailyLearningCategories;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        var selected = _notiPrefs.categoryIds.toSet();
+        return StatefulBuilder(
+          builder: (sheetContext, setSheetState) {
+            final theme = Theme.of(sheetContext);
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            isMm
+                                ? 'အသိပေးချက် အခန်းများ ရွေးချယ်ရန်'
+                                : 'Notification Categories',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            setSheetState(() => selected.clear());
+                          },
+                          child: Text(isMm ? 'အားလုံး' : 'All'),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      isMm
+                          ? 'သတ်မှတ်မထားပါက အခန်းအားလုံးမှ စကားလုံးများကို ပို့ပေးပါမည်။'
+                          : 'Leave unchecked to receive words from all categories.',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 8),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 320),
+                      child: ListView(
+                        shrinkWrap: true,
+                        children: [
+                          for (final cat in categories)
+                            CheckboxListTile(
+                              value: selected.contains(cat.id),
+                              title: Text(isMm ? cat.titleMm : cat.titleEn),
+                              onChanged: (checked) {
+                                setSheetState(() {
+                                  if (checked == true) {
+                                    selected.add(cat.id);
+                                  } else {
+                                    selected.remove(cat.id);
+                                  }
+                                });
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        onPressed: () {
+                          Navigator.pop(sheetContext);
+                          _updateNotiPrefs(
+                            _notiPrefs.copyWith(
+                              categoryIds: selected.toList(),
+                            ),
+                            isMm,
+                          );
+                        },
+                        child: Text(isMm ? 'သိမ်းဆည်းမည်' : 'Save'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _showAdminAnnouncementsSheet(bool isMm) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final theme = Theme.of(sheetContext);
+        final colors = theme.colorScheme;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isMm ? 'စီမံခန့်ခွဲသူ အသိပေးချက်များ' : 'Announcements',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 380),
+                  child: StreamBuilder<List<AdminAnnouncement>>(
+                    stream: NotificationService.watchAdminAnnouncements(),
+                    builder: (context, snapshot) {
+                      final items =
+                          snapshot.data ?? const <AdminAnnouncement>[];
+                      if (items.isEmpty) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 28),
+                          child: Center(
+                            child: Text(
+                              isMm
+                                  ? 'လက်ရှိ အသိပေးချက် အသစ် မရှိသေးပါ။'
+                                  : 'No announcements yet.',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                      unawaited(
+                        NotificationService.markAdminNoticesSeen(
+                          items.map((e) => e.id),
+                        ).then((_) {
+                          if (mounted) {
+                            setState(() {
+                              _seenAdminIds.addAll(items.map((e) => e.id));
+                            });
+                          }
+                        }),
+                      );
+                      return ListView.separated(
+                        shrinkWrap: true,
+                        itemCount: items.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          final title = isMm
+                              ? (item.titleMm.isNotEmpty
+                                    ? item.titleMm
+                                    : item.titleEn)
+                              : (item.titleEn.isNotEmpty
+                                    ? item.titleEn
+                                    : item.titleMm);
+                          final body = isMm
+                              ? (item.bodyMm.isNotEmpty
+                                    ? item.bodyMm
+                                    : item.bodyEn)
+                              : (item.bodyEn.isNotEmpty
+                                    ? item.bodyEn
+                                    : item.bodyMm);
+                          final dateStr =
+                              '${item.createdAt.day}/${item.createdAt.month}/${item.createdAt.year}';
+                          return Card(
+                            elevation: 0,
+                            color: colors.surfaceContainerLow,
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          title,
+                                          style: theme.textTheme.titleSmall
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                color: colors.primary,
+                                              ),
+                                        ),
+                                      ),
+                                      Text(
+                                        dateStr,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                              color: colors.onSurfaceVariant,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                  if (body.isNotEmpty) ...[
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      body,
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(height: 1.45),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _loadDailyLearningCategories() async {
@@ -1442,6 +1708,195 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ]),
         _buildSettingsSectionHeader(
+          isMm ? 'အသိပေးချက်များ' : 'Notifications',
+        ),
+        _buildSettingsCard([
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: Text(
+              isMm
+                  ? 'နေ့စဉ် ပါဠိဝေါဟာရ အသိပေးချက်'
+                  : 'Daily Pāḷi Word Reminders',
+            ),
+            subtitle: Text(
+              isMm
+                  ? 'သတ်မှတ်ထားသော အချိန်အတွင်း စကားလုံးနှင့် ဝါကျများ ပို့ပေးပါမည်'
+                  : 'Receive scheduled Pāḷi words & examples',
+            ),
+            value: _notiPrefs.enabled,
+            onChanged: (val) =>
+                _updateNotiPrefs(_notiPrefs.copyWith(enabled: val), isMm),
+          ),
+          ListTile(
+            leading: const Icon(Icons.category_outlined),
+            title: Text(
+              isMm ? 'အသိပေးချက် အခန်းများ' : 'Selected categories',
+            ),
+            subtitle: Text(
+              _notiPrefs.categoryIds.isEmpty
+                  ? (isMm ? 'အခန်းအားလုံး' : 'All categories')
+                  : '${_notiPrefs.categoryIds.length} ${isMm ? 'ခန်း ရွေးထားသည်' : 'selected'}',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => _showNotificationCategoriesSheet(isMm),
+          ),
+          ListTile(
+            leading: const Icon(Icons.article_outlined),
+            title: Text(isMm ? 'အသိပေးချက် ပုံစံ' : 'Content format'),
+            subtitle: Text(
+              _notiContentModeLabel(_notiPrefs.contentMode, isMm),
+            ),
+            trailing: DropdownButton<VocabNotiContentMode>(
+              value: _notiPrefs.contentMode,
+              underline: const SizedBox.shrink(),
+              items: [
+                for (final mode in VocabNotiContentMode.values)
+                  DropdownMenuItem(
+                    value: mode,
+                    child: Text(
+                      mode == VocabNotiContentMode.wordOnly
+                          ? (isMm ? 'စကားလုံးသက်သက်' : 'Word only')
+                          : mode == VocabNotiContentMode.wordWithTranslation
+                          ? (isMm ? 'စကားလုံး + အနက်' : 'Word + Meaning')
+                          : (isMm
+                                ? 'နမူနာဝါကျပါ'
+                                : 'With Example'),
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+              ],
+              onChanged: (mode) {
+                if (mode != null) {
+                  _updateNotiPrefs(
+                    _notiPrefs.copyWith(contentMode: mode),
+                    isMm,
+                  );
+                }
+              },
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.schedule_rounded),
+            title: Text(isMm ? 'အချိန်အပိုင်းအခြား' : 'Active time window'),
+            subtitle: Text(
+              '${_formatMinutes(_notiPrefs.startMinutes)} – ${_formatMinutes(_notiPrefs.endMinutes)}',
+            ),
+            trailing: Wrap(
+              spacing: 6,
+              children: [
+                ActionChip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text(_formatMinutes(_notiPrefs.startMinutes)),
+                  onPressed: () async {
+                    final picked = await showTimePicker(
+                      context: context,
+                      initialTime: TimeOfDay(
+                        hour: _notiPrefs.startMinutes ~/ 60,
+                        minute: _notiPrefs.startMinutes % 60,
+                      ),
+                    );
+                    if (picked != null && mounted) {
+                      final mins = picked.hour * 60 + picked.minute;
+                      final endMins = mins > _notiPrefs.endMinutes
+                          ? mins
+                          : _notiPrefs.endMinutes;
+                      await _updateNotiPrefs(
+                        _notiPrefs.copyWith(
+                          startMinutes: mins,
+                          endMinutes: endMins,
+                        ),
+                        isMm,
+                      );
+                    }
+                  },
+                ),
+                ActionChip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text(_formatMinutes(_notiPrefs.endMinutes)),
+                  onPressed: () async {
+                    final picked = await showTimePicker(
+                      context: context,
+                      initialTime: TimeOfDay(
+                        hour: _notiPrefs.endMinutes ~/ 60,
+                        minute: _notiPrefs.endMinutes % 60,
+                      ),
+                    );
+                    if (picked != null && mounted) {
+                      final mins = picked.hour * 60 + picked.minute;
+                      final startMins = mins < _notiPrefs.startMinutes
+                          ? mins
+                          : _notiPrefs.startMinutes;
+                      await _updateNotiPrefs(
+                        _notiPrefs.copyWith(
+                          startMinutes: startMins,
+                          endMinutes: mins,
+                        ),
+                        isMm,
+                      );
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isMm
+                      ? 'တစ်နေ့လျှင် အကြိမ်အရေအတွက်'
+                      : 'Reminders per day',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final count in [1, 2, 3, 4, 6])
+                      ChoiceChip(
+                        visualDensity: VisualDensity.compact,
+                        label: Text(isMm ? '$count ကြိမ်' : '${count}x'),
+                        selected: _notiPrefs.dailyCount == count,
+                        onSelected: (_) => _updateNotiPrefs(
+                          _notiPrefs.copyWith(dailyCount: count),
+                          isMm,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    await NotificationService.sendTestVocabNotification(
+                      categories: AppDataRepository.categories,
+                      isMyanmar: isMm,
+                    );
+                    if (!mounted) return;
+                    messenger.showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          isMm
+                              ? 'စမ်းသပ် အသိပေးချက် ပို့လိုက်ပါပြီ။'
+                              : 'Test notification sent.',
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.notifications_none_rounded, size: 18),
+                  label: Text(
+                    isMm
+                        ? 'စမ်းသပ် အသိပေးချက် ပို့ကြည့်မည်'
+                        : 'Send test notification',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ]),
+        _buildSettingsSectionHeader(
           isMm ? 'ဒေတာနှင့် အပ်ဒိတ်' : 'Data & Updates',
         ),
         _buildSettingsCard([
@@ -1522,7 +1977,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(isMm ? 'ဗားရှင်း' : 'Version'),
-            subtitle: const Text('PaliMala v1.0.3+4'),
+            subtitle: const Text('PaliMala v1.0.4+5'),
           ),
         ]),
       ],
@@ -1960,7 +2415,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 Text(
-                  'v1.0.3+4',
+                  'v1.0.4+5',
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
@@ -2025,6 +2480,44 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         centerTitle: true,
                         actions: [
+                          StreamBuilder<List<AdminAnnouncement>>(
+                            stream: NotificationService.watchAdminAnnouncements(),
+                            builder: (context, snapshot) {
+                              final items =
+                                  snapshot.data ?? const <AdminAnnouncement>[];
+                              final hasUnread = items.any(
+                                (a) => !_seenAdminIds.contains(a.id),
+                              );
+                              return IconButton(
+                                tooltip: isMm
+                                    ? 'အသိပေးချက်များ'
+                                    : 'Announcements',
+                                onPressed: () =>
+                                    _showAdminAnnouncementsSheet(isMm),
+                                icon: Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    const Icon(Icons.notifications_outlined),
+                                    if (hasUnread)
+                                      Positioned(
+                                        right: -1,
+                                        top: -1,
+                                        child: Container(
+                                          width: 8,
+                                          height: 8,
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .error,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
                           LanguageModeSwitcher(
                             currentLang: widget.currentLang,
                             onLanguageToggle: widget.onLanguageToggle,
