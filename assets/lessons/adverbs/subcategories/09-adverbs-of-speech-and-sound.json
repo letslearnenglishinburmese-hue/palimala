@@ -1,0 +1,126 @@
+{
+  "titleMm": "အပြောအဆိုနှင့် အသံပြ ကြိယာဝိသေသနများ",
+  "titleEn": "Adverbs of Speech and Sound",
+  "vocabList": [
+    {
+      "paliMm": "ဥစ္စံ",
+      "paliRoman": "Uccaṃ",
+      "translateMm": "ကျယ်လောင်စွာ၊ အသံကျယ်ကျယ်",
+      "translateEn": "Loudly",
+      "example": {
+        "paliMm": "ဒါရကော ဥစ္စံ ရောဒတိ။",
+        "paliRoman": "Dārako uccaṃ rodati.",
+        "translateMm": "ကလေးက အသံကျယ်ကျယ်နဲ့ ငိုနေတယ်။",
+        "translateEn": "The child cries loudly."
+      }
+    },
+    {
+      "paliMm": "နီစံ",
+      "paliRoman": "Nīcaṃ",
+      "translateMm": "တိုးတိုး၊ နိမ့်ချစွာ",
+      "translateEn": "Softly, in a low voice",
+      "example": {
+        "paliMm": "သိဿော ဂိလာနဿ သန္တိကေ နီစံ ဘာသတိ။",
+        "paliRoman": "Sisso gilānassa santike nīcaṃ bhāsati.",
+        "translateMm": "တပည့်က လူနာအနားမှာ တိုးတိုးလေး ပြောတယ်။",
+        "translateEn": "The student speaks softly near the sick person."
+      }
+    },
+    {
+      "paliMm": "တုဏှီ",
+      "paliRoman": "Tuṇhī",
+      "translateMm": "ဆိတ်ဆိတ်၊ တိတ်တဆိတ်",
+      "translateEn": "Silently, quietly",
+      "example": {
+        "paliMm": "ပရိသာ တုဏှီ နိသီဒတိ။",
+        "paliRoman": "Parisā tuṇhī nisīdati.",
+        "translateMm": "ပရိသတ်က တိတ်တိတ်ဆိတ်ဆိတ် ထိုင်နေတယ်။",
+        "translateEn": "The audience sits silently."
+      }
+    },
+    {
+      "paliMm": "ဝိသဒံ",
+      "paliRoman": "Visadaṃ",
+      "translateMm": "ရှင်းလင်းပြတ်သားစွာ",
+      "translateEn": "Clearly, distinctly",
+      "example": {
+        "paliMm": "အာစရိယော အတ္ထံ ဝိသဒံ ဒေသေတိ။",
+        "paliRoman": "Ācariyo atthaṃ visadaṃ deseti.",
+        "translateMm": "ဆရာက အနက်အဓိပ္ပာယ်ကို ရှင်းရှင်းလင်းလင်း ဟောပြောတယ်။",
+        "translateEn": "The teacher explains the meaning clearly."
+      }
+    },
+    {
+      "paliMm": "သဏှံ",
+      "paliRoman": "Saṇhaṃ",
+      "translateMm": "နူးညံ့သိမ်မွေ့စွာ",
+      "translateEn": "Gently, smoothly",
+      "example": {
+        "paliMm": "မာတာ ပုတ္တံ သဏှံ ဩဝဒတိ။",
+        "paliRoman": "Mātā puttaṃ saṇhaṃ ovadati.",
+        "translateMm": "အမေက သားကို နူးနူးညံ့ညံ့ ဆုံးမတယ်။",
+        "translateEn": "Mother advises her son gently."
+      }
+    },
+    {
+      "paliMm": "မုသာ",
+      "paliRoman": "Musā",
+      "translateMm": "မဟုတ်မမှန်၊ လိမ်လည်၍",
+      "translateEn": "Falsely",
+      "example": {
+        "paliMm": "လဇ္ဇီ ပုဂ္ဂလော မုသာ န ဘာသတိ။",
+        "paliRoman": "Lajjī puggalo musā na bhāsati.",
+        "translateMm": "အရှက်အကြောက်ရှိသူက မဟုတ်မမှန် မပြောဘူး။",
+        "translateEn": "A conscientious person does not speak falsely."
+      }
+    },
+    {
+      "paliMm": "သံခိတ္တေန",
+      "paliRoman": "Saṃkhittena",
+      "translateMm": "အကျဉ်းချုံး၍",
+      "translateEn": "Briefly, concisely",
+      "example": {
+        "paliMm": "ဝတ္တာ ဝတ္ထုံ သံခိတ္တေန ကထေတိ။",
+        "paliRoman": "Vattā vatthuṃ saṃkhittena katheti.",
+        "translateMm": "ဟောပြောသူက အကြောင်းအရာကို အကျဉ်းချုံးပြီး ပြောပြတယ်။",
+        "translateEn": "The speaker tells the story briefly."
+      }
+    },
+    {
+      "paliMm": "ဝိတ္ထာရေန",
+      "paliRoman": "Vitthārena",
+      "translateMm": "အကျယ်တဝင့်",
+      "translateEn": "In detail, extensively",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော သုတ္တံ ဝိတ္ထာရေန ဝဏ္ဏေတိ။",
+        "paliRoman": "Paṇḍito suttaṃ vitthārena vaṇṇeti.",
+        "translateMm": "ပညာရှိက သုတ္တန်ကို အကျယ်တဝင့် ဖွင့်ဆိုပြတယ်။",
+        "translateEn": "The wise person explains the discourse in detail."
+      }
+    },
+    {
+      "paliMm": "နိရန္တရံ",
+      "paliRoman": "Nirantaraṃ",
+      "translateMm": "မရပ်မနား",
+      "translateEn": "Unceasingly, without pause",
+      "example": {
+        "paliMm": "ဝဿံ ရတ္တိံ နိရန္တရံ ဝဿတိ။",
+        "paliRoman": "Vassaṃ rattiṃ nirantaraṃ vassati.",
+        "translateMm": "ညဘက်မှာ မိုးက မရပ်မနား ရွာနေတယ်။",
+        "translateEn": "It rains unceasingly at night."
+      }
+    },
+    {
+      "paliMm": "ဧကန္တေန",
+      "paliRoman": "Ekantena",
+      "translateMm": "စင်စစ်၊ အမှန်တကယ်",
+      "translateEn": "Certainly, surely",
+      "example": {
+        "paliMm": "ဝီရိယဝါ ပုရိသော ဧကန္တေန သိဇ္ဈတိ။",
+        "paliRoman": "Vīriyavā puriso ekantena sijjhati.",
+        "translateMm": "ဝီရိယရှိတဲ့သူက သေချာပေါက် အောင်မြင်တယ်။",
+        "translateEn": "A diligent person certainly succeeds."
+      }
+    }
+  ]
+}

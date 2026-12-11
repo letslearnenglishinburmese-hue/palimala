@@ -1,0 +1,126 @@
+{
+  "titleMm": "အကြောင်းပြချက်နှင့် အတူတကွပြ ကြိယာဝိသေသနများ",
+  "titleEn": "Adverbs of Reason and Companionship",
+  "vocabList": [
+    {
+      "paliMm": "ဧကကော",
+      "paliRoman": "Ekako",
+      "translateMm": "တစ်ယောက်တည်း",
+      "translateEn": "Alone, by oneself",
+      "example": {
+        "paliMm": "မုနိ အရညေ ဧကကော ဝိဟရတိ။",
+        "paliRoman": "Muni araññe ekako viharati.",
+        "translateMm": "ရဟန်းက တောထဲမှာ တစ်ပါးတည်း သီတင်းသုံးတယ်။",
+        "translateEn": "The monk dwells alone in the forest."
+      }
+    },
+    {
+      "paliMm": "သဟ",
+      "paliRoman": "Saha",
+      "translateMm": "အတူတကွ",
+      "translateEn": "Together with",
+      "example": {
+        "paliMm": "ပိတာ ပုတ္တေန သဟ နဂရံ ဂစ္ဆတိ။",
+        "paliRoman": "Pitā puttena saha nagaraṃ gacchati.",
+        "translateMm": "အဖေက သားနဲ့အတူ မြို့ကို သွားတယ်။",
+        "translateEn": "The father goes to the city together with his son."
+      }
+    },
+    {
+      "paliMm": "သဒ္ဓိံ",
+      "paliRoman": "Saddhiṃ",
+      "translateMm": "နှင့်အတူ",
+      "translateEn": "Along with, together with",
+      "example": {
+        "paliMm": "သိဿော မိတ္တေဟိ သဒ္ဓိံ သဇ္ဈာယတိ။",
+        "paliRoman": "Sisso mittehi saddhiṃ sajjhāyati.",
+        "translateMm": "တပည့်က သူငယ်ချင်းတွေနဲ့အတူ စာအံနေတယ်။",
+        "translateEn": "The student recites together with friends."
+      }
+    },
+    {
+      "paliMm": "ဝိနာ",
+      "paliRoman": "Vinā",
+      "translateMm": "မပါဘဲ၊ ကင်းလျက်",
+      "translateEn": "Without",
+      "example": {
+        "paliMm": "ဥဒကေန ဝိနာ မစ္ဆော န ဇီဝတိ။",
+        "paliRoman": "Udakena vinā maccho na jīvati.",
+        "translateMm": "ရေမရှိဘဲ ငါးက အသက်မရှင်နိုင်ဘူး။",
+        "translateEn": "Without water, a fish cannot live."
+      }
+    },
+    {
+      "paliMm": "ကသ္မာ",
+      "paliRoman": "Kasmā",
+      "translateMm": "အဘယ်ကြောင့်",
+      "translateEn": "Why, for what reason",
+      "example": {
+        "paliMm": "တွံ ကသ္မာ အဇ္ဇ ဝိလမ္ဗသိ?",
+        "paliRoman": "Tvaṃ kasmā ajja vilambasi?",
+        "translateMm": "မင်း ဒီနေ့ ဘာလို့ နောက်ကျနေတာလဲ။",
+        "translateEn": "Why are you late today?"
+      }
+    },
+    {
+      "paliMm": "တသ္မာ",
+      "paliRoman": "Tasmā",
+      "translateMm": "ထို့ကြောင့်",
+      "translateEn": "Therefore, for that reason",
+      "example": {
+        "paliMm": "သော ဂိလာနော၊ တသ္မာ နာဂစ္ဆတိ။",
+        "paliRoman": "So gilāno, tasmā nāgacchati.",
+        "translateMm": "သူ နေမကောင်းဘူး၊ ဒါကြောင့် မလာနိုင်တာ။",
+        "translateEn": "He is sick, therefore he doesn't come."
+      }
+    },
+    {
+      "paliMm": "သယံ",
+      "paliRoman": "Sayaṃ",
+      "translateMm": "ကိုယ်တိုင်",
+      "translateEn": "By oneself, personally",
+      "example": {
+        "paliMm": "ကဿကော သယံ ခေတ္တံ ကသတိ။",
+        "paliRoman": "Kassako sayaṃ khettaṃ kasati.",
+        "translateMm": "လယ်သမားက ကိုယ်တိုင် လယ်ထွန်တယ်။",
+        "translateEn": "The farmer plows the field himself."
+      }
+    },
+    {
+      "paliMm": "အညမညံ",
+      "paliRoman": "Aññamaññaṃ",
+      "translateMm": "အချင်းချင်း၊ အပြန်အလှန်",
+      "translateEn": "Mutually, with each other",
+      "example": {
+        "paliMm": "ဘာတရော အညမညံ မေတ္တံ ကရောန္တိ။",
+        "paliRoman": "Bhātaro aññamaññaṃ mettaṃ karonti.",
+        "translateMm": "ညီအစ်ကိုတွေက အချင်းချင်း မေတ္တာထားကြတယ်။",
+        "translateEn": "The brothers show loving-kindness to each other."
+      }
+    },
+    {
+      "paliMm": "မုဓာ",
+      "paliRoman": "Mudhā",
+      "translateMm": "အချည်းနှီး၊ အလကားသက်သက်",
+      "translateEn": "In vain, for nothing",
+      "example": {
+        "paliMm": "မာ ကာလံ မုဓာ ခေပေဟိ။",
+        "paliRoman": "Mā kālaṃ mudhā khepehi.",
+        "translateMm": "အချိန်ကို အလကား မဖြုန်းတီးပါနဲ့။",
+        "translateEn": "Don't waste time in vain."
+      }
+    },
+    {
+      "paliMm": "နာနာ",
+      "paliRoman": "Nānā",
+      "translateMm": "အမျိုးမျိုး၊ အသီးသီး",
+      "translateEn": "Variously, differently",
+      "example": {
+        "paliMm": "မနုဿာ နာနာ စိန္တေန္တိ။",
+        "paliRoman": "Manussā nānā cintenti.",
+        "translateMm": "လူတွေက အမျိုးမျိုး တွေးတောကြတယ်။",
+        "translateEn": "People think differently."
+      }
+    }
+  ]
+}

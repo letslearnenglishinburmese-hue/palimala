@@ -1,0 +1,126 @@
+{
+  "titleMm": "အကြိမ်အရေအတွက်နှင့် အစီအစဉ်ပြ ကြိယာဝိသေသနများ",
+  "titleEn": "Adverbs of Frequency and Order",
+  "vocabList": [
+    {
+      "paliMm": "သကိံ",
+      "paliRoman": "Sakiṃ",
+      "translateMm": "တစ်ကြိမ်၊ တစ်ခါ",
+      "translateEn": "Once",
+      "example": {
+        "paliMm": "သော ဒိဝသေ သကိံ ဘုဉ္ဇတိ။",
+        "paliRoman": "So divase sakiṃ bhuñjati.",
+        "translateMm": "သူက တစ်နေ့ကို တစ်ကြိမ်ပဲ စားတယ်။",
+        "translateEn": "He eats once a day."
+      }
+    },
+    {
+      "paliMm": "ဒွိက္ခတ္တုံ",
+      "paliRoman": "Dvikkhattuṃ",
+      "translateMm": "နှစ်ကြိမ်",
+      "translateEn": "Twice",
+      "example": {
+        "paliMm": "သိဿော ဣဒံ ပေါတ္ထကံ ဒွိက္ခတ္တုံ ပဌတိ။",
+        "paliRoman": "Sisso idaṃ potthakaṃ dvikkhattuṃ paṭhati.",
+        "translateMm": "တပည့်က ဒီစာအုပ်ကို နှစ်ခါ ဖတ်တယ်။",
+        "translateEn": "The student reads this book twice."
+      }
+    },
+    {
+      "paliMm": "တိက္ခတ္တုံ",
+      "paliRoman": "Tikkhattuṃ",
+      "translateMm": "သုံးကြိမ်",
+      "translateEn": "Three times",
+      "example": {
+        "paliMm": "ဥပါသကော ရတနတ္တယံ တိက္ခတ္တုံ ဝန္ဒတိ။",
+        "paliRoman": "Upāsako ratanattayaṃ tikkhattuṃ vandati.",
+        "translateMm": "ဥပါသကာက ရတနာသုံးပါးကို သုံးကြိမ် ရှိခိုးတယ်။",
+        "translateEn": "The lay follower pays homage to the Triple Gem three times."
+      }
+    },
+    {
+      "paliMm": "ပုနပ္ပုနံ",
+      "paliRoman": "Punappunaṃ",
+      "translateMm": "အဖန်ဖန်၊ ထပ်တလဲလဲ",
+      "translateEn": "Again and again, repeatedly",
+      "example": {
+        "paliMm": "ဗာလော ပုနပ္ပုနံ ဧကံ ဒေါသံ ကရောတိ။",
+        "paliRoman": "Bālo punappunaṃ ekaṃ dosaṃ karoti.",
+        "translateMm": "လူမိုက်က အမှားတစ်ခုတည်းကို ထပ်တလဲလဲ လုပ်နေတယ်။",
+        "translateEn": "A fool makes the same mistake again and again."
+      }
+    },
+    {
+      "paliMm": "သတတံ",
+      "paliRoman": "Satataṃ",
+      "translateMm": "အမြဲမပြတ်၊ စဉ်ဆက်မပြတ်",
+      "translateEn": "Constantly, continuously",
+      "example": {
+        "paliMm": "နဒီ သတတံ သမုဒ္ဒံ သန္ဒတိ။",
+        "paliRoman": "Nadī satataṃ samuddaṃ sandati.",
+        "translateMm": "မြစ်ရေက ပင်လယ်ထဲကို အမြဲမပြတ် စီးဆင်းနေတယ်။",
+        "translateEn": "The river flows continuously to the sea."
+      }
+    },
+    {
+      "paliMm": "နိစ္စံ",
+      "paliRoman": "Niccaṃ",
+      "translateMm": "အမြဲတမ်း",
+      "translateEn": "Always, perpetually",
+      "example": {
+        "paliMm": "သပ္ပုရိသော နိစ္စံ သစ္စံ ဘာသတိ။",
+        "paliRoman": "Sappuriso niccaṃ saccaṃ bhāsati.",
+        "translateMm": "သူတော်ကောင်းက အမြဲတမ်း အမှန်တရားကိုပဲ ပြောတယ်။",
+        "translateEn": "A good person always speaks the truth."
+      }
+    },
+    {
+      "paliMm": "ကဒါစိ",
+      "paliRoman": "Kadāci",
+      "translateMm": "တစ်ခါတစ်ရံ",
+      "translateEn": "Sometimes, occasionally",
+      "example": {
+        "paliMm": "မိတ္တော ကဒါစိ အမှာကံ ဂေဟံ အာဂစ္ဆတိ။",
+        "paliRoman": "Mitto kadāci amhākaṃ gehaṃ āgacchati.",
+        "translateMm": "သူငယ်ချင်းက တစ်ခါတစ်လေ ငါတို့အိမ်ကို လာလည်တယ်။",
+        "translateEn": "My friend sometimes visits our house."
+      }
+    },
+    {
+      "paliMm": "ပဌမံ",
+      "paliRoman": "Paṭhamaṃ",
+      "translateMm": "ပထမဦးစွာ၊ အရင်ဆုံး",
+      "translateEn": "First, at first",
+      "example": {
+        "paliMm": "တွံ ပဌမံ ဟတ္ထေ ဓောဝါဟိ။",
+        "paliRoman": "Tvaṃ paṭhamaṃ hatthe dhovāhi.",
+        "translateMm": "မင်း အရင်ဆုံး လက်ဆေးလိုက်ဦး။",
+        "translateEn": "Wash your hands first."
+      }
+    },
+    {
+      "paliMm": "ပစ္ဆာ",
+      "paliRoman": "Pacchā",
+      "translateMm": "နောက်မှ၊ နောက်ပိုင်း၌",
+      "translateEn": "Afterwards, later",
+      "example": {
+        "paliMm": "တေ ပစ္ဆာ သမ္မာ ဇာနန္တိ။",
+        "paliRoman": "Te pacchā sammā jānanti.",
+        "translateMm": "သူတို့ နောက်ပိုင်းကျမှ ကောင်းကောင်း သိလာကြတယ်။",
+        "translateEn": "They understand properly afterwards."
+      }
+    },
+    {
+      "paliMm": "ပဋိပါဋိယာ",
+      "paliRoman": "Paṭipāṭiyā",
+      "translateMm": "အစဉ်အတိုင်း၊ တစ်ခုပြီးတစ်ခု",
+      "translateEn": "In order, sequentially",
+      "example": {
+        "paliMm": "ဘိက္ခူ ပဋိပါဋိယာ ဝိဟာရံ ပဝိသန္တိ။",
+        "paliRoman": "Bhikkhū paṭipāṭiyā vihāraṃ pavisanti.",
+        "translateMm": "ရဟန်းတော်တွေက ကျောင်းတိုက်ထဲကို အစဉ်အတိုင်း ဝင်ကြွတော်မူကြတယ်။",
+        "translateEn": "The monks enter the monastery in order."
+      }
+    }
+  ]
+}

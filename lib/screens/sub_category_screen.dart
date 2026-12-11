@@ -280,6 +280,18 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
       if (text.contains('mental') || text.contains('attitude')) {
         return Icons.psychology_rounded;
       }
+      if (text.contains('place') || text.contains('direction')) {
+        return Icons.explore_rounded;
+      }
+      if (text.contains('frequency') || text.contains('order')) {
+        return Icons.repeat_rounded;
+      }
+      if (text.contains('speech') || text.contains('sound')) {
+        return Icons.record_voice_over_rounded;
+      }
+      if (text.contains('reason') || text.contains('companionship')) {
+        return Icons.group_rounded;
+      }
       return Icons.speed_rounded;
     }
     if (catId == 'particles') {

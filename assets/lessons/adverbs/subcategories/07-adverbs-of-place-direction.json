@@ -1,0 +1,126 @@
+{
+  "titleMm": "နေရာနှင့် ဦးတည်ရာပြ ကြိယာဝိသေသနများ",
+  "titleEn": "Adverbs of Place and Direction",
+  "vocabList": [
+    {
+      "paliMm": "အဂ္ဂတော",
+      "paliRoman": "Aggato",
+      "translateMm": "ရှေ့မှ၊ အရှေ့ဘက်၌",
+      "translateEn": "In front, ahead",
+      "example": {
+        "paliMm": "သေနာပတိ အဂ္ဂတော ဂစ္ဆတိ။",
+        "paliRoman": "Senāpati aggato gacchati.",
+        "translateMm": "စစ်သူကြီးက ရှေ့ကနေ သွားနေတယ်။",
+        "translateEn": "The general goes in front."
+      }
+    },
+    {
+      "paliMm": "ပစ္ဆတော",
+      "paliRoman": "Pacchato",
+      "translateMm": "နောက်မှ၊ အနောက်ဘက်၌",
+      "translateEn": "Behind, from behind",
+      "example": {
+        "paliMm": "သိဿော အာစရိယဿ ပစ္ဆတော အာဂစ္ဆတိ။",
+        "paliRoman": "Sisso ācariyassa pacchato āgacchati.",
+        "translateMm": "တပည့်က ဆရာ့နောက်ကနေ လိုက်လာတယ်။",
+        "translateEn": "The student follows behind the teacher."
+      }
+    },
+    {
+      "paliMm": "ဥပရိ",
+      "paliRoman": "Upari",
+      "translateMm": "အပေါ်၌၊ အထက်၌",
+      "translateEn": "Above, on top",
+      "example": {
+        "paliMm": "သကုဏော ရုက္ခဿ ဥပရိ နိသီဒတိ။",
+        "paliRoman": "Sakuṇo rukkhassa upari nisīdati.",
+        "translateMm": "ငှက်ကလေးက သစ်ပင်အပေါ်မှာ နားနေတယ်။",
+        "translateEn": "The bird perches on top of the tree."
+      }
+    },
+    {
+      "paliMm": "ဟေဋ္ဌာ",
+      "paliRoman": "Heṭṭhā",
+      "translateMm": "အောက်၌၊ အောက်ဘက်မှာ",
+      "translateEn": "Below, underneath",
+      "example": {
+        "paliMm": "ဗိဠာရော မဉ္စဿ ဟေဋ္ဌာ သယတိ။",
+        "paliRoman": "Biḷāro mañcassa heṭṭhā sayati.",
+        "translateMm": "ကြောင်က ခုတင်အောက်မှာ အိပ်နေတယ်။",
+        "translateEn": "The cat sleeps under the bed."
+      }
+    },
+    {
+      "paliMm": "အန္တော",
+      "paliRoman": "Anto",
+      "translateMm": "အတွင်း၌၊ အထဲမှာ",
+      "translateEn": "Inside, within",
+      "example": {
+        "paliMm": "မာတာ ဂေဟဿ အန္တော ဝသတိ။",
+        "paliRoman": "Mātā gehassa anto vasati.",
+        "translateMm": "အမေက အိမ်ထဲမှာ နေတယ်။",
+        "translateEn": "Mother stays inside the house."
+      }
+    },
+    {
+      "paliMm": "ဗဟိ",
+      "paliRoman": "Bahi",
+      "translateMm": "အပြင်၌၊ အပြင်ဘက်မှာ",
+      "translateEn": "Outside",
+      "example": {
+        "paliMm": "ဒါရကာ ဂါမတော ဗဟိ ကီဠန္တိ။",
+        "paliRoman": "Dārakā gāmato bahi kīḷanti.",
+        "translateMm": "ကလေးတွေက ရွာအပြင်ဘက်မှာ ကစားနေကြတယ်။",
+        "translateEn": "The children play outside the village."
+      }
+    },
+    {
+      "paliMm": "သမန္တာ",
+      "paliRoman": "Samantā",
+      "translateMm": "ပတ်ဝန်းကျင်၌၊ ထက်ဝန်းကျင်မှ",
+      "translateEn": "All around, everywhere around",
+      "example": {
+        "paliMm": "ပုပ္ဖာနိ ဥယျာနေ သမန္တာ ဝိကသန္တိ။",
+        "paliRoman": "Pupphāni uyyāne samantā vikasanti.",
+        "translateMm": "ပန်းတွေက ဥယျာဉ်ထဲမှာ ပတ်ပတ်လည် ပွင့်နေကြတယ်။",
+        "translateEn": "Flowers bloom all around in the garden."
+      }
+    },
+    {
+      "paliMm": "ဒက္ခိဏတော",
+      "paliRoman": "Dakkhiṇato",
+      "translateMm": "ညာဘက်မှ၊ တောင်ဘက်မှ",
+      "translateEn": "On the right, from the south",
+      "example": {
+        "paliMm": "သုနခေါ ဒက္ခိဏတော ဓာဝတိ။",
+        "paliRoman": "Sunakho dakkhiṇato dhāvati.",
+        "translateMm": "ခွေးက ညာဘက်ကနေ ပြေးလာတယ်။",
+        "translateEn": "The dog runs from the right side."
+      }
+    },
+    {
+      "paliMm": "ဝါမတော",
+      "paliRoman": "Vāmato",
+      "translateMm": "ဘယ်ဘက်မှ",
+      "translateEn": "On the left, from the left",
+      "example": {
+        "paliMm": "မဂ္ဂိကော ဝါမတော နိဝတ္တတိ။",
+        "paliRoman": "Maggiko vāmato nivattati.",
+        "translateMm": "ခရီးသွားက ဘယ်ဘက်ကို ကွေ့သွားတယ်။",
+        "translateEn": "The traveler turns to the left."
+      }
+    },
+    {
+      "paliMm": "တိရိယံ",
+      "paliRoman": "Tiriyaṃ",
+      "translateMm": "ကန့်လန့်၊ ဘေးတိုက်",
+      "translateEn": "Across, sideways",
+      "example": {
+        "paliMm": "နာဝါ နဒိံ တိရိယံ တရတိ။",
+        "paliRoman": "Nāvā nadiṃ tiriyaṃ tarati.",
+        "translateMm": "လှေက မြစ်ကို ကန့်လန့်ဖြတ်ကူးနေတယ်။",
+        "translateEn": "The boat crosses the river sideways."
+      }
+    }
+  ]
+}

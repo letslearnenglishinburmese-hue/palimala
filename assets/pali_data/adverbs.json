@@ -878,6 +878,510 @@
           }
         }
       ]
+    },
+    {
+      "titleMm": "နေရာနှင့် ဦးတည်ရာပြ ကြိယာဝိသေသနများ",
+      "titleEn": "Adverbs of Place and Direction",
+      "vocabList": [
+        {
+          "paliMm": "အဂ္ဂတော",
+          "paliRoman": "Aggato",
+          "translateMm": "ရှေ့မှ၊ အရှေ့ဘက်၌",
+          "translateEn": "In front, ahead",
+          "example": {
+            "paliMm": "သေနာပတိ အဂ္ဂတော ဂစ္ဆတိ။",
+            "paliRoman": "Senāpati aggato gacchati.",
+            "translateMm": "စစ်သူကြီးက ရှေ့ကနေ သွားနေတယ်။",
+            "translateEn": "The general goes in front."
+          }
+        },
+        {
+          "paliMm": "ပစ္ဆတော",
+          "paliRoman": "Pacchato",
+          "translateMm": "နောက်မှ၊ အနောက်ဘက်၌",
+          "translateEn": "Behind, from behind",
+          "example": {
+            "paliMm": "သိဿော အာစရိယဿ ပစ္ဆတော အာဂစ္ဆတိ။",
+            "paliRoman": "Sisso ācariyassa pacchato āgacchati.",
+            "translateMm": "တပည့်က ဆရာ့နောက်ကနေ လိုက်လာတယ်။",
+            "translateEn": "The student follows behind the teacher."
+          }
+        },
+        {
+          "paliMm": "ဥပရိ",
+          "paliRoman": "Upari",
+          "translateMm": "အပေါ်၌၊ အထက်၌",
+          "translateEn": "Above, on top",
+          "example": {
+            "paliMm": "သကုဏော ရုက္ခဿ ဥပရိ နိသီဒတိ။",
+            "paliRoman": "Sakuṇo rukkhassa upari nisīdati.",
+            "translateMm": "ငှက်ကလေးက သစ်ပင်အပေါ်မှာ နားနေတယ်။",
+            "translateEn": "The bird perches on top of the tree."
+          }
+        },
+        {
+          "paliMm": "ဟေဋ္ဌာ",
+          "paliRoman": "Heṭṭhā",
+          "translateMm": "အောက်၌၊ အောက်ဘက်မှာ",
+          "translateEn": "Below, underneath",
+          "example": {
+            "paliMm": "ဗိဠာရော မဉ္စဿ ဟေဋ္ဌာ သယတိ။",
+            "paliRoman": "Biḷāro mañcassa heṭṭhā sayati.",
+            "translateMm": "ကြောင်က ခုတင်အောက်မှာ အိပ်နေတယ်။",
+            "translateEn": "The cat sleeps under the bed."
+          }
+        },
+        {
+          "paliMm": "အန္တော",
+          "paliRoman": "Anto",
+          "translateMm": "အတွင်း၌၊ အထဲမှာ",
+          "translateEn": "Inside, within",
+          "example": {
+            "paliMm": "မာတာ ဂေဟဿ အန္တော ဝသတိ။",
+            "paliRoman": "Mātā gehassa anto vasati.",
+            "translateMm": "အမေက အိမ်ထဲမှာ နေတယ်။",
+            "translateEn": "Mother stays inside the house."
+          }
+        },
+        {
+          "paliMm": "ဗဟိ",
+          "paliRoman": "Bahi",
+          "translateMm": "အပြင်၌၊ အပြင်ဘက်မှာ",
+          "translateEn": "Outside",
+          "example": {
+            "paliMm": "ဒါရကာ ဂါမတော ဗဟိ ကီဠန္တိ။",
+            "paliRoman": "Dārakā gāmato bahi kīḷanti.",
+            "translateMm": "ကလေးတွေက ရွာအပြင်ဘက်မှာ ကစားနေကြတယ်။",
+            "translateEn": "The children play outside the village."
+          }
+        },
+        {
+          "paliMm": "သမန္တာ",
+          "paliRoman": "Samantā",
+          "translateMm": "ပတ်ဝန်းကျင်၌၊ ထက်ဝန်းကျင်မှ",
+          "translateEn": "All around, everywhere around",
+          "example": {
+            "paliMm": "ပုပ္ဖာနိ ဥယျာနေ သမန္တာ ဝိကသန္တိ။",
+            "paliRoman": "Pupphāni uyyāne samantā vikasanti.",
+            "translateMm": "ပန်းတွေက ဥယျာဉ်ထဲမှာ ပတ်ပတ်လည် ပွင့်နေကြတယ်။",
+            "translateEn": "Flowers bloom all around in the garden."
+          }
+        },
+        {
+          "paliMm": "ဒက္ခိဏတော",
+          "paliRoman": "Dakkhiṇato",
+          "translateMm": "ညာဘက်မှ၊ တောင်ဘက်မှ",
+          "translateEn": "On the right, from the south",
+          "example": {
+            "paliMm": "သုနခေါ ဒက္ခိဏတော ဓာဝတိ။",
+            "paliRoman": "Sunakho dakkhiṇato dhāvati.",
+            "translateMm": "ခွေးက ညာဘက်ကနေ ပြေးလာတယ်။",
+            "translateEn": "The dog runs from the right side."
+          }
+        },
+        {
+          "paliMm": "ဝါမတော",
+          "paliRoman": "Vāmato",
+          "translateMm": "ဘယ်ဘက်မှ",
+          "translateEn": "On the left, from the left",
+          "example": {
+            "paliMm": "မဂ္ဂိကော ဝါမတော နိဝတ္တတိ။",
+            "paliRoman": "Maggiko vāmato nivattati.",
+            "translateMm": "ခရီးသွားက ဘယ်ဘက်ကို ကွေ့သွားတယ်။",
+            "translateEn": "The traveler turns to the left."
+          }
+        },
+        {
+          "paliMm": "တိရိယံ",
+          "paliRoman": "Tiriyaṃ",
+          "translateMm": "ကန့်လန့်၊ ဘေးတိုက်",
+          "translateEn": "Across, sideways",
+          "example": {
+            "paliMm": "နာဝါ နဒိံ တိရိယံ တရတိ။",
+            "paliRoman": "Nāvā nadiṃ tiriyaṃ tarati.",
+            "translateMm": "လှေက မြစ်ကို ကန့်လန့်ဖြတ်ကူးနေတယ်။",
+            "translateEn": "The boat crosses the river sideways."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အကြိမ်အရေအတွက်နှင့် အစီအစဉ်ပြ ကြိယာဝိသေသနများ",
+      "titleEn": "Adverbs of Frequency and Order",
+      "vocabList": [
+        {
+          "paliMm": "သကိံ",
+          "paliRoman": "Sakiṃ",
+          "translateMm": "တစ်ကြိမ်၊ တစ်ခါ",
+          "translateEn": "Once",
+          "example": {
+            "paliMm": "သော ဒိဝသေ သကိံ ဘုဉ္ဇတိ။",
+            "paliRoman": "So divase sakiṃ bhuñjati.",
+            "translateMm": "သူက တစ်နေ့ကို တစ်ကြိမ်ပဲ စားတယ်။",
+            "translateEn": "He eats once a day."
+          }
+        },
+        {
+          "paliMm": "ဒွိက္ခတ္တုံ",
+          "paliRoman": "Dvikkhattuṃ",
+          "translateMm": "နှစ်ကြိမ်",
+          "translateEn": "Twice",
+          "example": {
+            "paliMm": "သိဿော ဣဒံ ပေါတ္ထကံ ဒွိက္ခတ္တုံ ပဌတိ။",
+            "paliRoman": "Sisso idaṃ potthakaṃ dvikkhattuṃ paṭhati.",
+            "translateMm": "တပည့်က ဒီစာအုပ်ကို နှစ်ခါ ဖတ်တယ်။",
+            "translateEn": "The student reads this book twice."
+          }
+        },
+        {
+          "paliMm": "တိက္ခတ္တုံ",
+          "paliRoman": "Tikkhattuṃ",
+          "translateMm": "သုံးကြိမ်",
+          "translateEn": "Three times",
+          "example": {
+            "paliMm": "ဥပါသကော ရတနတ္တယံ တိက္ခတ္တုံ ဝန္ဒတိ။",
+            "paliRoman": "Upāsako ratanattayaṃ tikkhattuṃ vandati.",
+            "translateMm": "ဥပါသကာက ရတနာသုံးပါးကို သုံးကြိမ် ရှိခိုးတယ်။",
+            "translateEn": "The lay follower pays homage to the Triple Gem three times."
+          }
+        },
+        {
+          "paliMm": "ပုနပ္ပုနံ",
+          "paliRoman": "Punappunaṃ",
+          "translateMm": "အဖန်ဖန်၊ ထပ်တလဲလဲ",
+          "translateEn": "Again and again, repeatedly",
+          "example": {
+            "paliMm": "ဗာလော ပုနပ္ပုနံ ဧကံ ဒေါသံ ကရောတိ။",
+            "paliRoman": "Bālo punappunaṃ ekaṃ dosaṃ karoti.",
+            "translateMm": "လူမိုက်က အမှားတစ်ခုတည်းကို ထပ်တလဲလဲ လုပ်နေတယ်။",
+            "translateEn": "A fool makes the same mistake again and again."
+          }
+        },
+        {
+          "paliMm": "သတတံ",
+          "paliRoman": "Satataṃ",
+          "translateMm": "အမြဲမပြတ်၊ စဉ်ဆက်မပြတ်",
+          "translateEn": "Constantly, continuously",
+          "example": {
+            "paliMm": "နဒီ သတတံ သမုဒ္ဒံ သန္ဒတိ။",
+            "paliRoman": "Nadī satataṃ samuddaṃ sandati.",
+            "translateMm": "မြစ်ရေက ပင်လယ်ထဲကို အမြဲမပြတ် စီးဆင်းနေတယ်။",
+            "translateEn": "The river flows continuously to the sea."
+          }
+        },
+        {
+          "paliMm": "နိစ္စံ",
+          "paliRoman": "Niccaṃ",
+          "translateMm": "အမြဲတမ်း",
+          "translateEn": "Always, perpetually",
+          "example": {
+            "paliMm": "သပ္ပုရိသော နိစ္စံ သစ္စံ ဘာသတိ။",
+            "paliRoman": "Sappuriso niccaṃ saccaṃ bhāsati.",
+            "translateMm": "သူတော်ကောင်းက အမြဲတမ်း အမှန်တရားကိုပဲ ပြောတယ်။",
+            "translateEn": "A good person always speaks the truth."
+          }
+        },
+        {
+          "paliMm": "ကဒါစိ",
+          "paliRoman": "Kadāci",
+          "translateMm": "တစ်ခါတစ်ရံ",
+          "translateEn": "Sometimes, occasionally",
+          "example": {
+            "paliMm": "မိတ္တော ကဒါစိ အမှာကံ ဂေဟံ အာဂစ္ဆတိ။",
+            "paliRoman": "Mitto kadāci amhākaṃ gehaṃ āgacchati.",
+            "translateMm": "သူငယ်ချင်းက တစ်ခါတစ်လေ ငါတို့အိမ်ကို လာလည်တယ်။",
+            "translateEn": "My friend sometimes visits our house."
+          }
+        },
+        {
+          "paliMm": "ပဌမံ",
+          "paliRoman": "Paṭhamaṃ",
+          "translateMm": "ပထမဦးစွာ၊ အရင်ဆုံး",
+          "translateEn": "First, at first",
+          "example": {
+            "paliMm": "တွံ ပဌမံ ဟတ္ထေ ဓောဝါဟိ။",
+            "paliRoman": "Tvaṃ paṭhamaṃ hatthe dhovāhi.",
+            "translateMm": "မင်း အရင်ဆုံး လက်ဆေးလိုက်ဦး။",
+            "translateEn": "Wash your hands first."
+          }
+        },
+        {
+          "paliMm": "ပစ္ဆာ",
+          "paliRoman": "Pacchā",
+          "translateMm": "နောက်မှ၊ နောက်ပိုင်း၌",
+          "translateEn": "Afterwards, later",
+          "example": {
+            "paliMm": "တေ ပစ္ဆာ သမ္မာ ဇာနန္တိ။",
+            "paliRoman": "Te pacchā sammā jānanti.",
+            "translateMm": "သူတို့ နောက်ပိုင်းကျမှ ကောင်းကောင်း သိလာကြတယ်။",
+            "translateEn": "They understand properly afterwards."
+          }
+        },
+        {
+          "paliMm": "ပဋိပါဋိယာ",
+          "paliRoman": "Paṭipāṭiyā",
+          "translateMm": "အစဉ်အတိုင်း၊ တစ်ခုပြီးတစ်ခု",
+          "translateEn": "In order, sequentially",
+          "example": {
+            "paliMm": "ဘိက္ခူ ပဋိပါဋိယာ ဝိဟာရံ ပဝိသန္တိ။",
+            "paliRoman": "Bhikkhū paṭipāṭiyā vihāraṃ pavisanti.",
+            "translateMm": "ရဟန်းတော်တွေက ကျောင်းတိုက်ထဲကို အစဉ်အတိုင်း ဝင်ကြွတော်မူကြတယ်။",
+            "translateEn": "The monks enter the monastery in order."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အပြောအဆိုနှင့် အသံပြ ကြိယာဝိသေသနများ",
+      "titleEn": "Adverbs of Speech and Sound",
+      "vocabList": [
+        {
+          "paliMm": "ဥစ္စံ",
+          "paliRoman": "Uccaṃ",
+          "translateMm": "ကျယ်လောင်စွာ၊ အသံကျယ်ကျယ်",
+          "translateEn": "Loudly",
+          "example": {
+            "paliMm": "ဒါရကော ဥစ္စံ ရောဒတိ။",
+            "paliRoman": "Dārako uccaṃ rodati.",
+            "translateMm": "ကလေးက အသံကျယ်ကျယ်နဲ့ ငိုနေတယ်။",
+            "translateEn": "The child cries loudly."
+          }
+        },
+        {
+          "paliMm": "နီစံ",
+          "paliRoman": "Nīcaṃ",
+          "translateMm": "တိုးတိုး၊ နိမ့်ချစွာ",
+          "translateEn": "Softly, in a low voice",
+          "example": {
+            "paliMm": "သိဿော ဂိလာနဿ သန္တိကေ နီစံ ဘာသတိ။",
+            "paliRoman": "Sisso gilānassa santike nīcaṃ bhāsati.",
+            "translateMm": "တပည့်က လူနာအနားမှာ တိုးတိုးလေး ပြောတယ်။",
+            "translateEn": "The student speaks softly near the sick person."
+          }
+        },
+        {
+          "paliMm": "တုဏှီ",
+          "paliRoman": "Tuṇhī",
+          "translateMm": "ဆိတ်ဆိတ်၊ တိတ်တဆိတ်",
+          "translateEn": "Silently, quietly",
+          "example": {
+            "paliMm": "ပရိသာ တုဏှီ နိသီဒတိ။",
+            "paliRoman": "Parisā tuṇhī nisīdati.",
+            "translateMm": "ပရိသတ်က တိတ်တိတ်ဆိတ်ဆိတ် ထိုင်နေတယ်။",
+            "translateEn": "The audience sits silently."
+          }
+        },
+        {
+          "paliMm": "ဝိသဒံ",
+          "paliRoman": "Visadaṃ",
+          "translateMm": "ရှင်းလင်းပြတ်သားစွာ",
+          "translateEn": "Clearly, distinctly",
+          "example": {
+            "paliMm": "အာစရိယော အတ္ထံ ဝိသဒံ ဒေသေတိ။",
+            "paliRoman": "Ācariyo atthaṃ visadaṃ deseti.",
+            "translateMm": "ဆရာက အနက်အဓိပ္ပာယ်ကို ရှင်းရှင်းလင်းလင်း ဟောပြောတယ်။",
+            "translateEn": "The teacher explains the meaning clearly."
+          }
+        },
+        {
+          "paliMm": "သဏှံ",
+          "paliRoman": "Saṇhaṃ",
+          "translateMm": "နူးညံ့သိမ်မွေ့စွာ",
+          "translateEn": "Gently, smoothly",
+          "example": {
+            "paliMm": "မာတာ ပုတ္တံ သဏှံ ဩဝဒတိ။",
+            "paliRoman": "Mātā puttaṃ saṇhaṃ ovadati.",
+            "translateMm": "အမေက သားကို နူးနူးညံ့ညံ့ ဆုံးမတယ်။",
+            "translateEn": "Mother advises her son gently."
+          }
+        },
+        {
+          "paliMm": "မုသာ",
+          "paliRoman": "Musā",
+          "translateMm": "မဟုတ်မမှန်၊ လိမ်လည်၍",
+          "translateEn": "Falsely",
+          "example": {
+            "paliMm": "လဇ္ဇီ ပုဂ္ဂလော မုသာ န ဘာသတိ။",
+            "paliRoman": "Lajjī puggalo musā na bhāsati.",
+            "translateMm": "အရှက်အကြောက်ရှိသူက မဟုတ်မမှန် မပြောဘူး။",
+            "translateEn": "A conscientious person does not speak falsely."
+          }
+        },
+        {
+          "paliMm": "သံခိတ္တေန",
+          "paliRoman": "Saṃkhittena",
+          "translateMm": "အကျဉ်းချုံး၍",
+          "translateEn": "Briefly, concisely",
+          "example": {
+            "paliMm": "ဝတ္တာ ဝတ္ထုံ သံခိတ္တေန ကထေတိ။",
+            "paliRoman": "Vattā vatthuṃ saṃkhittena katheti.",
+            "translateMm": "ဟောပြောသူက အကြောင်းအရာကို အကျဉ်းချုံးပြီး ပြောပြတယ်။",
+            "translateEn": "The speaker tells the story briefly."
+          }
+        },
+        {
+          "paliMm": "ဝိတ္ထာရေန",
+          "paliRoman": "Vitthārena",
+          "translateMm": "အကျယ်တဝင့်",
+          "translateEn": "In detail, extensively",
+          "example": {
+            "paliMm": "ပဏ္ဍိတော သုတ္တံ ဝိတ္ထာရေန ဝဏ္ဏေတိ။",
+            "paliRoman": "Paṇḍito suttaṃ vitthārena vaṇṇeti.",
+            "translateMm": "ပညာရှိက သုတ္တန်ကို အကျယ်တဝင့် ဖွင့်ဆိုပြတယ်။",
+            "translateEn": "The wise person explains the discourse in detail."
+          }
+        },
+        {
+          "paliMm": "နိရန္တရံ",
+          "paliRoman": "Nirantaraṃ",
+          "translateMm": "မရပ်မနား",
+          "translateEn": "Unceasingly, without pause",
+          "example": {
+            "paliMm": "ဝဿံ ရတ္တိံ နိရန္တရံ ဝဿတိ။",
+            "paliRoman": "Vassaṃ rattiṃ nirantaraṃ vassati.",
+            "translateMm": "ညဘက်မှာ မိုးက မရပ်မနား ရွာနေတယ်။",
+            "translateEn": "It rains unceasingly at night."
+          }
+        },
+        {
+          "paliMm": "ဧကန္တေန",
+          "paliRoman": "Ekantena",
+          "translateMm": "စင်စစ်၊ အမှန်တကယ်",
+          "translateEn": "Certainly, surely",
+          "example": {
+            "paliMm": "ဝီရိယဝါ ပုရိသော ဧကန္တေန သိဇ္ဈတိ။",
+            "paliRoman": "Vīriyavā puriso ekantena sijjhati.",
+            "translateMm": "ဝီရိယရှိတဲ့သူက သေချာပေါက် အောင်မြင်တယ်။",
+            "translateEn": "A diligent person certainly succeeds."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အကြောင်းပြချက်နှင့် အတူတကွပြ ကြိယာဝိသေသနများ",
+      "titleEn": "Adverbs of Reason and Companionship",
+      "vocabList": [
+        {
+          "paliMm": "ဧကကော",
+          "paliRoman": "Ekako",
+          "translateMm": "တစ်ယောက်တည်း",
+          "translateEn": "Alone, by oneself",
+          "example": {
+            "paliMm": "မုနိ အရညေ ဧကကော ဝိဟရတိ။",
+            "paliRoman": "Muni araññe ekako viharati.",
+            "translateMm": "ရဟန်းက တောထဲမှာ တစ်ပါးတည်း သီတင်းသုံးတယ်။",
+            "translateEn": "The monk dwells alone in the forest."
+          }
+        },
+        {
+          "paliMm": "သဟ",
+          "paliRoman": "Saha",
+          "translateMm": "အတူတကွ",
+          "translateEn": "Together with",
+          "example": {
+            "paliMm": "ပိတာ ပုတ္တေန သဟ နဂရံ ဂစ္ဆတိ။",
+            "paliRoman": "Pitā puttena saha nagaraṃ gacchati.",
+            "translateMm": "အဖေက သားနဲ့အတူ မြို့ကို သွားတယ်။",
+            "translateEn": "The father goes to the city together with his son."
+          }
+        },
+        {
+          "paliMm": "သဒ္ဓိံ",
+          "paliRoman": "Saddhiṃ",
+          "translateMm": "နှင့်အတူ",
+          "translateEn": "Along with, together with",
+          "example": {
+            "paliMm": "သိဿော မိတ္တေဟိ သဒ္ဓိံ သဇ္ဈာယတိ။",
+            "paliRoman": "Sisso mittehi saddhiṃ sajjhāyati.",
+            "translateMm": "တပည့်က သူငယ်ချင်းတွေနဲ့အတူ စာအံနေတယ်။",
+            "translateEn": "The student recites together with friends."
+          }
+        },
+        {
+          "paliMm": "ဝိနာ",
+          "paliRoman": "Vinā",
+          "translateMm": "မပါဘဲ၊ ကင်းလျက်",
+          "translateEn": "Without",
+          "example": {
+            "paliMm": "ဥဒကေန ဝိနာ မစ္ဆော န ဇီဝတိ။",
+            "paliRoman": "Udakena vinā maccho na jīvati.",
+            "translateMm": "ရေမရှိဘဲ ငါးက အသက်မရှင်နိုင်ဘူး။",
+            "translateEn": "Without water, a fish cannot live."
+          }
+        },
+        {
+          "paliMm": "ကသ္မာ",
+          "paliRoman": "Kasmā",
+          "translateMm": "အဘယ်ကြောင့်",
+          "translateEn": "Why, for what reason",
+          "example": {
+            "paliMm": "တွံ ကသ္မာ အဇ္ဇ ဝိလမ္ဗသိ?",
+            "paliRoman": "Tvaṃ kasmā ajja vilambasi?",
+            "translateMm": "မင်း ဒီနေ့ ဘာလို့ နောက်ကျနေတာလဲ။",
+            "translateEn": "Why are you late today?"
+          }
+        },
+        {
+          "paliMm": "တသ္မာ",
+          "paliRoman": "Tasmā",
+          "translateMm": "ထို့ကြောင့်",
+          "translateEn": "Therefore, for that reason",
+          "example": {
+            "paliMm": "သော ဂိလာနော၊ တသ္မာ နာဂစ္ဆတိ။",
+            "paliRoman": "So gilāno, tasmā nāgacchati.",
+            "translateMm": "သူ နေမကောင်းဘူး၊ ဒါကြောင့် မလာနိုင်တာ။",
+            "translateEn": "He is sick, therefore he doesn't come."
+          }
+        },
+        {
+          "paliMm": "သယံ",
+          "paliRoman": "Sayaṃ",
+          "translateMm": "ကိုယ်တိုင်",
+          "translateEn": "By oneself, personally",
+          "example": {
+            "paliMm": "ကဿကော သယံ ခေတ္တံ ကသတိ။",
+            "paliRoman": "Kassako sayaṃ khettaṃ kasati.",
+            "translateMm": "လယ်သမားက ကိုယ်တိုင် လယ်ထွန်တယ်။",
+            "translateEn": "The farmer plows the field himself."
+          }
+        },
+        {
+          "paliMm": "အညမညံ",
+          "paliRoman": "Aññamaññaṃ",
+          "translateMm": "အချင်းချင်း၊ အပြန်အလှန်",
+          "translateEn": "Mutually, with each other",
+          "example": {
+            "paliMm": "ဘာတရော အညမညံ မေတ္တံ ကရောန္တိ။",
+            "paliRoman": "Bhātaro aññamaññaṃ mettaṃ karonti.",
+            "translateMm": "ညီအစ်ကိုတွေက အချင်းချင်း မေတ္တာထားကြတယ်။",
+            "translateEn": "The brothers show loving-kindness to each other."
+          }
+        },
+        {
+          "paliMm": "မုဓာ",
+          "paliRoman": "Mudhā",
+          "translateMm": "အချည်းနှီး၊ အလကားသက်သက်",
+          "translateEn": "In vain, for nothing",
+          "example": {
+            "paliMm": "မာ ကာလံ မုဓာ ခေပေဟိ။",
+            "paliRoman": "Mā kālaṃ mudhā khepehi.",
+            "translateMm": "အချိန်ကို အလကား မဖြုန်းတီးပါနဲ့။",
+            "translateEn": "Don't waste time in vain."
+          }
+        },
+        {
+          "paliMm": "နာနာ",
+          "paliRoman": "Nānā",
+          "translateMm": "အမျိုးမျိုး၊ အသီးသီး",
+          "translateEn": "Variously, differently",
+          "example": {
+            "paliMm": "မနုဿာ နာနာ စိန္တေန္တိ။",
+            "paliRoman": "Manussā nānā cintenti.",
+            "translateMm": "လူတွေက အမျိုးမျိုး တွေးတောကြတယ်။",
+            "translateEn": "People think differently."
+          }
+        }
+      ]
     }
   ]
 }
