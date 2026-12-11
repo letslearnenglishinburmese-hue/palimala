@@ -9,6 +9,12 @@
     "subcategories/04-causal-particles.json",
     "subcategories/05-doubt-particles.json",
     "subcategories/06-quantity-degree-particles.json",
-    "subcategories/07-conjunctions-disjunctions.json"
+    "subcategories/07-conjunctions-disjunctions.json",
+    "subcategories/08-negative-prohibitive-particles.json",
+    "subcategories/09-interrogative-particles.json",
+    "subcategories/10-emphatic-limiting-particles.json",
+    "subcategories/11-comparative-simile-particles.json",
+    "subcategories/12-vocative-affirmation-particles.json",
+    "subcategories/13-conditional-discourse-particles.json"
   ]
 }

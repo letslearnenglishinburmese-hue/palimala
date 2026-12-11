@@ -1,0 +1,102 @@
+{
+  "titleMm": "အာလုပ်နှင့် ဝန်ခံပြ နိပါတ်ပုဒ်များ",
+  "titleEn": "Vocative & Affirmation Particles",
+  "vocabList": [
+    {
+      "paliMm": "ဘော",
+      "paliRoman": "Bho",
+      "translateMm": "အို / ဟေ့ မိတ်ဆွေ",
+      "translateEn": "O friend, hey",
+      "example": {
+        "paliMm": "ဘော ပုရိသ၊ ကဟံ ဂစ္ဆသိ။",
+        "paliRoman": "Bho purisa, kahaṃ gacchasi?",
+        "translateMm": "အို အဆွေ၊ ဘယ်ကို သွားမလို့လဲ။",
+        "translateEn": "Hey friend, where are you going?"
+      }
+    },
+    {
+      "paliMm": "အမ္ဘော",
+      "paliRoman": "Ambho",
+      "translateMm": "အို / ဟယ် (ခေါ်သံ)",
+      "translateEn": "Hey! Look here!",
+      "example": {
+        "paliMm": "အမ္ဘော၊ ဣဒံ ပဿထ။",
+        "paliRoman": "Ambho, idaṃ passatha.",
+        "translateMm": "ဟေ့လူတို့၊ ဒါကို ကြည့်ကြဦး။",
+        "translateEn": "Hey everyone, look at this!"
+      }
+    },
+    {
+      "paliMm": "အာမ",
+      "paliRoman": "Āma",
+      "translateMm": "ဟုတ်ပါတယ် / အင်း",
+      "translateEn": "Yes, indeed",
+      "example": {
+        "paliMm": "အာမ ဘန္တေ၊ ဧဝမေတံ။",
+        "paliRoman": "Āma bhante, evametaṃ.",
+        "translateMm": "မှန်ပါတယ် ဘုရား၊ အဲဒီအတိုင်းပါပဲ။",
+        "translateEn": "Yes, Venerable Sir, that's right."
+      }
+    },
+    {
+      "paliMm": "သာဓု",
+      "paliRoman": "Sādhu",
+      "translateMm": "ကောင်းပါပြီ / သာဓု",
+      "translateEn": "Good, well done, okay",
+      "example": {
+        "paliMm": "သာဓု သာဓု၊ သုဘာသိတံ တေ။",
+        "paliRoman": "Sādhu sādhu, subhāsitaṃ te.",
+        "translateMm": "သာဓု သာဓု၊ မင်းပြောတာ သိပ်ကောင်းတယ်။",
+        "translateEn": "Well done, well spoken!"
+      }
+    },
+    {
+      "paliMm": "သုဋ္ဌု",
+      "paliRoman": "Suṭṭhu",
+      "translateMm": "ကောင်းစွာ / သိပ်ကောင်းတယ်",
+      "translateEn": "Well, very good",
+      "example": {
+        "paliMm": "သုဋ္ဌု တွံ ဘာသသိ။",
+        "paliRoman": "Suṭṭhu tvaṃ bhāsasi.",
+        "translateMm": "မင်း သိပ်ကောင်းကောင်း ပြောတတ်တာပဲ။",
+        "translateEn": "You speak very well."
+      }
+    },
+    {
+      "paliMm": "အဟော",
+      "paliRoman": "Aho",
+      "translateMm": "ဪ / အံ့ဩစရာကောင်းလိုက်တာ",
+      "translateEn": "Oh! How wonderful!",
+      "example": {
+        "paliMm": "အဟော သုခံ ဝတ နိဗ္ဗာနံ။",
+        "paliRoman": "Aho sukhaṃ vata nibbānaṃ.",
+        "translateMm": "ဪ နိဗ္ဗာန်ဆိုတာ တကယ်ချမ်းသာလိုက်တာ။",
+        "translateEn": "Oh, how peaceful Nibbāna is!"
+      }
+    },
+    {
+      "paliMm": "ဟန္ဒ",
+      "paliRoman": "Handa",
+      "translateMm": "ကဲ / အခုပဲ",
+      "translateEn": "Well then, come on",
+      "example": {
+        "paliMm": "ဟန္ဒ ဒါနိ မယံ ဂစ္ဆာမ။",
+        "paliRoman": "Handa dāni mayaṃ gacchāma.",
+        "translateMm": "ကဲ အခု ငါတို့ သွားကြစို့။",
+        "translateEn": "Well then, let's go now."
+      }
+    },
+    {
+      "paliMm": "တဂ္ဃ",
+      "paliRoman": "Taggha",
+      "translateMm": "တကယ်ပဲ / မှန်ပါတယ်",
+      "translateEn": "Certainly, yes indeed",
+      "example": {
+        "paliMm": "တဂ္ဃ တွံ သစ္စံ ဝဒေသိ။",
+        "paliRoman": "Taggha tvaṃ saccaṃ vadesi.",
+        "translateMm": "မင်း တကယ် အမှန်အတိုင်း ပြောတာပဲ။",
+        "translateEn": "You're certainly telling the truth."
+      }
+    }
+  ]
+}

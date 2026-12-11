@@ -74,4 +74,45 @@ void main() {
     expect(find.text('သူ စာအုပ်ဖတ်နိုင်တယ်။'), findsOneWidget);
     expect(find.byTooltip('အသံနားထောင်ရန်'), findsWidgets);
   });
+
+  testWidgets('splits conversation patterns into Beginner, Intermediate, and Advanced levels', (
+    tester,
+  ) async {
+    final category = MainCategory(
+      id: 'conversation_patterns',
+      titleMm: 'ပါဠိစကားပြောပုံစံများ',
+      titleEn: 'Pali Conversation Patterns',
+      icon: Icons.school_rounded,
+      subCategories: [
+        SubCategory(
+          titleMm: '...တတ်တယ်၊ ...နိုင်တယ်',
+          titleEn: '...can / be able to do something',
+          vocabList: const [],
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SubCategoryScreen(
+          category: category,
+          currentLang: AppLanguage.myanmar,
+          onLanguageToggle: () {},
+          savedWords: const {},
+          onSavedWordToggle: (_) {},
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('အခြေခံ'), findsOneWidget);
+    expect(find.text('အလယ်အလတ်'), findsOneWidget);
+    expect(find.text('အဆင့်မြင့်'), findsOneWidget);
+
+    await tester.tap(find.text('အခြေခံ'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('...တတ်တယ်၊ ...နိုင်တယ်'), findsOneWidget);
+  });
 }

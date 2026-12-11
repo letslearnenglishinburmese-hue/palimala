@@ -1,0 +1,102 @@
+{
+  "titleMm": "ပရိကပ္ပနှင့် စကားဆက် နိပါတ်ပုဒ်များ",
+  "titleEn": "Conditional & Discourse Particles",
+  "vocabList": [
+    {
+      "paliMm": "သစေ",
+      "paliRoman": "Sace",
+      "translateMm": "အကယ်၍ / ...ရင်",
+      "translateEn": "If, supposing",
+      "example": {
+        "paliMm": "သစေ တွံ ဝါယမသိ၊ သိဇ္ဈတိ။",
+        "paliRoman": "Sace tvaṃ vāyamasi, sijjhati.",
+        "translateMm": "မင်း ကြိုးစားရင် အောင်မြင်မှာပါ။",
+        "translateEn": "If you try hard, you'll succeed."
+      }
+    },
+    {
+      "paliMm": "စေ",
+      "paliRoman": "Ce",
+      "translateMm": "အကယ်၍ / ...လျှင်",
+      "translateEn": "If (placed after first word)",
+      "example": {
+        "paliMm": "တွံ စေ ဂစ္ဆသိ၊ အဟမ္ပိ ဂစ္ဆာမိ။",
+        "paliRoman": "Tvaṃ ce gacchasi, ahampi gacchāmi.",
+        "translateMm": "မင်း သွားရင် ငါလည်း လိုက်မယ်။",
+        "translateEn": "If you go, I'll go too."
+      }
+    },
+    {
+      "paliMm": "ယဒိ",
+      "paliRoman": "Yadi",
+      "translateMm": "အကယ်၍ / ...ဆိုရင်",
+      "translateEn": "If, in case",
+      "example": {
+        "paliMm": "ယဒိ ဝဿတိ၊ သဿာနိ ဝဍ္ဎန္တိ။",
+        "paliRoman": "Yadi vassati, sassāni vaḍḍhanti.",
+        "translateMm": "မိုးရွာရင် ကောက်ပဲသီးနှံတွေ ဖြစ်ထွန်းတယ်။",
+        "translateEn": "If it rains, the crops grow."
+      }
+    },
+    {
+      "paliMm": "အထ",
+      "paliRoman": "Atha",
+      "translateMm": "ထို့နောက် / အဲဒီအခါ",
+      "translateEn": "Then, next, after that",
+      "example": {
+        "paliMm": "အထ သော ဃရံ ဂတော။",
+        "paliRoman": "Atha so gharaṃ gato.",
+        "translateMm": "အဲဒီနောက် သူ အိမ်ပြန်သွားတယ်။",
+        "translateEn": "Then he went home."
+      }
+    },
+    {
+      "paliMm": "အထ ခေါ",
+      "paliRoman": "Atha kho",
+      "translateMm": "ထိုအခါမှာတော့",
+      "translateEn": "Then, thereupon",
+      "example": {
+        "paliMm": "အထ ခေါ သော ဓမ္မံ ဒေသေသိ။",
+        "paliRoman": "Atha kho so dhammaṃ desesi.",
+        "translateMm": "အဲဒီအခါမှာ သူ တရားဟောပြောတယ်။",
+        "translateEn": "Thereupon he taught the Dhamma."
+      }
+    },
+    {
+      "paliMm": "တေန ဟိ",
+      "paliRoman": "Tena hi",
+      "translateMm": "ဒီလိုဆိုရင်တော့",
+      "translateEn": "In that case, well then",
+      "example": {
+        "paliMm": "တေန ဟိ သုဏောဟိ။",
+        "paliRoman": "Tena hi suṇohi.",
+        "translateMm": "ဒီလိုဆိုရင် သေချာနားထောင်ပါ။",
+        "translateEn": "In that case, listen carefully."
+      }
+    },
+    {
+      "paliMm": "တတော",
+      "paliRoman": "Tato",
+      "translateMm": "ထို့နောက် / အဲဒီကနေ",
+      "translateEn": "From there, after that",
+      "example": {
+        "paliMm": "တတော သော ဝနံ ပါဝိသိ။",
+        "paliRoman": "Tato so vanaṃ pāvisi.",
+        "translateMm": "အဲဒီကနေ သူ တောထဲ ဝင်သွားတယ်။",
+        "translateEn": "From there he entered the forest."
+      }
+    },
+    {
+      "paliMm": "ဧတ္ထ",
+      "paliRoman": "Ettha",
+      "translateMm": "ဒီနေရာမှာ / ဤအရာ၌",
+      "translateEn": "Here, in this matter",
+      "example": {
+        "paliMm": "ဧတ္ထ ကော သံသယော။",
+        "paliRoman": "Ettha ko saṃsayo?",
+        "translateMm": "ဒီနေရာမှာ ဘာသံသယရှိစရာ လိုသေးလဲ။",
+        "translateEn": "What doubt is there here?"
+      }
+    }
+  ]
+}

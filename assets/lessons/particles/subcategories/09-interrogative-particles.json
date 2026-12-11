@@ -1,0 +1,102 @@
+{
+  "titleMm": "ပုစ္ဆာပြ နိပါတ်ပုဒ်များ",
+  "titleEn": "Interrogative Particles",
+  "vocabList": [
+    {
+      "paliMm": "ကိံ",
+      "paliRoman": "Kiṃ",
+      "translateMm": "ဘာလဲ / ...သလား",
+      "translateEn": "What? Why?",
+      "example": {
+        "paliMm": "တွံ ကိံ ကရောသိ။",
+        "paliRoman": "Tvaṃ kiṃ karosi?",
+        "translateMm": "မင်း ဘာလုပ်နေတာလဲ။",
+        "translateEn": "What are you doing?"
+      }
+    },
+    {
+      "paliMm": "နု",
+      "paliRoman": "Nu",
+      "translateMm": "...လဲ / ...လား (အမေး)",
+      "translateEn": "Is it? (question marker)",
+      "example": {
+        "paliMm": "ကော နု တွံ အသိ။",
+        "paliRoman": "Ko nu tvaṃ asi?",
+        "translateMm": "မင်း ဘယ်သူလဲ။",
+        "translateEn": "Who are you?"
+      }
+    },
+    {
+      "paliMm": "နု ခေါ",
+      "paliRoman": "Nu kho",
+      "translateMm": "ဘာများလဲ / ...သလဲ",
+      "translateEn": "I wonder, really?",
+      "example": {
+        "paliMm": "ကိံ နု ခေါ ဧတံ။",
+        "paliRoman": "Kiṃ nu kho etaṃ?",
+        "translateMm": "ဒါ ဘာများလဲ။",
+        "translateEn": "What on earth is this?"
+      }
+    },
+    {
+      "paliMm": "ကစ္စိ",
+      "paliRoman": "Kacci",
+      "translateMm": "...ရဲ့လား / အဆင်ပြေရဲ့လား",
+      "translateEn": "I hope, is it that...?",
+      "example": {
+        "paliMm": "ကစ္စိ တေ ခမနီယံ။",
+        "paliRoman": "Kacci te khamanīyaṃ?",
+        "translateMm": "မင်း နေကောင်းကျန်းမာရဲ့လား။",
+        "translateEn": "Are you keeping well?"
+      }
+    },
+    {
+      "paliMm": "ကသ္မာ",
+      "paliRoman": "Kasmā",
+      "translateMm": "ဘာကြောင့်လဲ",
+      "translateEn": "Why? For what reason?",
+      "example": {
+        "paliMm": "တွံ ကသ္မာ ရောဒသိ။",
+        "paliRoman": "Tvaṃ kasmā rodasi?",
+        "translateMm": "မင်း ဘာလို့ ငိုနေတာလဲ။",
+        "translateEn": "Why are you crying?"
+      }
+    },
+    {
+      "paliMm": "ကုတော",
+      "paliRoman": "Kuto",
+      "translateMm": "ဘယ်ကလဲ / ဘယ်ကနေ",
+      "translateEn": "From where? How could?",
+      "example": {
+        "paliMm": "တွံ ကုတော အာဂစ္ဆသိ။",
+        "paliRoman": "Tvaṃ kuto āgacchasi?",
+        "translateMm": "မင်း ဘယ်က လာတာလဲ။",
+        "translateEn": "Where are you coming from?"
+      }
+    },
+    {
+      "paliMm": "ကဒါ",
+      "paliRoman": "Kadā",
+      "translateMm": "ဘယ်တော့လဲ / ဘယ်အချိန်",
+      "translateEn": "When?",
+      "example": {
+        "paliMm": "သော ကဒါ အာဂမိဿတိ။",
+        "paliRoman": "So kadā āgamissati?",
+        "translateMm": "သူ ဘယ်တော့ ပြန်လာမလဲ။",
+        "translateEn": "When will he come?"
+      }
+    },
+    {
+      "paliMm": "ကဟံ",
+      "paliRoman": "Kahaṃ",
+      "translateMm": "ဘယ်မှာလဲ / ဘယ်ကိုလဲ",
+      "translateEn": "Where? Whither?",
+      "example": {
+        "paliMm": "တဝ မိတ္တော ကဟံ ဂတော။",
+        "paliRoman": "Tava mitto kahaṃ gato?",
+        "translateMm": "မင်းသူငယ်ချင်း ဘယ်သွားတာလဲ။",
+        "translateEn": "Where did your friend go?"
+      }
+    }
+  ]
+}

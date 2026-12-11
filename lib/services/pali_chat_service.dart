@@ -896,6 +896,9 @@ class PaliChatService {
         'senderName': senderName,
         'text': trimmed,
         'createdAt': FieldValue.serverTimestamp(),
+        'expireAt': Timestamp.fromDate(
+          DateTime.now().add(const Duration(days: 30)),
+        ),
         if (replyTo != null) 'replyToId': replyTo.id,
         if (replyTo != null) 'replyToSender': replyTo.senderName,
         if (replyTo != null) 'replyToText': replyTo.text,

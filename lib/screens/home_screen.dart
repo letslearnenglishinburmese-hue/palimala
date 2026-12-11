@@ -1977,7 +1977,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(isMm ? 'ဗားရှင်း' : 'Version'),
-            subtitle: const Text('PaliMala v1.0.4+5'),
+            subtitle: const Text('PaliMala v1.0.5+6'),
           ),
         ]),
       ],
@@ -2073,46 +2073,58 @@ class _HomeScreenState extends State<HomeScreen> {
                     ? '၁။ သင်ခန်းစာနှင့် အသံထွက် လေ့လာခြင်း'
                     : '1. Lessons & Pronunciation',
                 isMm
-                    ? '• ပင်မစာမျက်နှာမှ ကြိုက်နှစ်သက်ရာ အမျိုးအစား (နာမ်၊ ကြိယာ၊ စကားပြောခန်း စသည်) ကို နှိပ်၍ ဝင်ရောက်လေ့လာနိုင်ပါတယ်။\n'
-                      '• ညာဘက်အပေါ်ရှိ ဘာသာစကားခလုတ်ဖြင့် မြန်မာ (ပါဠိ-မြန်မာ) နှင့် English (Roman Pāḷi) ကို အလွယ်တကူ ပြောင်းလဲနိုင်ပါတယ်။\n'
-                      '• စကားလုံးနှင့် ဝါကျဘေးရှိ စပီကာခလုတ်ကို နှိပ်၍ အသံထွက် နားထောင်နိုင်ပြီး Auto-Play ဖြင့်လည်း ဆက်တိုက်နားထောင်နိုင်ပါတယ်။'
+                    ? '• ပင်မစာမျက်နှာမှ ကြိုက်နှစ်သက်ရာ အခန်းကို ရွေးချယ်၍ စကားလုံးများနှင့် နမူနာဝါကျများကို ဖတ်ရှုနိုင်ပါသည်။\n'
+                      '• ညာဘက်ထိပ်ရှိ ဘာသာစကားခလုတ်ဖြင့် မြန်မာပါဠိနှင့် ရိုမာန်ပါဠိကို အလွယ်တကူ ပြောင်းလဲနိုင်ပါသည်။\n'
+                      '• စကားလုံးဘေးရှိ အသံခလုတ်ကို နှိပ်၍ နားထောင်နိုင်ပြီး "တစ်ခန်းလုံး နားထောင်မည်" ဖြင့်လည်း ဆက်တိုက်နားထောင်နိုင်ပါသည်။'
                     : '• Pick any category on Home (Nouns, Verbs, Dialogues, Stories, etc.) to start studying.\n'
                       '• Use the top-right language switcher to toggle between Myanmar script and Roman Pāḷi.\n'
                       '• Tap any speaker icon to hear Pāḷi pronunciation or use Auto-Play to listen hands-free.',
               ),
               _aboutSection(
                 isMm
-                    ? '၂။ လေ့ကျင့်ခန်းနှင့် နေ့စဉ်မှတ်တမ်း'
-                    : '2. Practice, Flashcards & Daily Goals',
+                    ? '၂။ အသံထွက်စနစ် (TTS) အဆင်မပြေပါက လုပ်ဆောင်ရန်'
+                    : '2. If Voice Pronunciation (TTS) Does Not Work',
                 isMm
-                    ? '• သင်ခန်းစာတိုင်းတွင် Flashcards (Spaced Repetition) နှင့် Quiz လေ့ကျင့်ခန်းများ ပါဝင်ပါတယ်။\n'
-                      '• ဝါကျတည်ဆောက်ပုံ (Sentence Builder) ဖြင့် ပါဠိဝါကျစီနည်းကို လက်တွေ့ကစားလေ့ကျင့်နိုင်ပါတယ်။\n'
-                      '• အရေးကြီးသော စကားလုံးများကို Bookmark နှိပ်၍ "မှတ်ထားသည်များ" Tab တွင် ပြန်လည်ကြည့်ရှုနိုင်ပါတယ်။'
-                    : '• Every chapter includes Flashcards (SRS) and interactive Quizzes.\n'
-                      '• Use Sentence Builder to practice arranging Pāḷi words into complete sentences.\n'
+                    ? '• ဖုန်း၏ Settings > Accessibility > Text-to-speech output သို့ ဝင်ရောက်ပါ။\n'
+                      '• Preferred engine တွင် "Speech Services by Google" ကို ရွေးချယ်ပါ။\n'
+                      '• ပါဠိအသံထွက်များ ပီသစွာ ထွက်ပေါ်စေရန် Google TTS အသံဒေတာ (Kannada) ကို ဒေါင်းလုဒ်ဆွဲထားပါ။\n'
+                      '• အသံမြန်/နှေး နေပါက App ၏ ဆက်တင် > အသံထွက်နှုန်း (0.3x, 0.45x, 0.6x) တွင် ချိန်ညှိနိုင်ပါသည်။'
+                    : '• Open Phone Settings > Accessibility > Text-to-speech output.\n'
+                      '• Select "Speech Services by Google" as the preferred engine.\n'
+                      '• Download the Kannada voice data in Google TTS for accurate Pāḷi phonetics.\n'
+                      '• Adjust speaking speed (0.3x, 0.45x, 0.6x) inside App Settings > Speech rate.',
+              ),
+              _aboutSection(
+                isMm
+                    ? '၃။ လေ့ကျင့်ခန်းနှင့် မှတ်သားမှုများ'
+                    : '3. Practice, Flashcards & Bookmarks',
+                isMm
+                    ? '• သင်ခန်းစာတိုင်းတွင် ကတ်ပြားလေ့ကျင့်ခန်း၊ စာမေးပွဲနှင့် ဝါကျစီလေ့ကျင့်ခန်းများ ပါဝင်ပါသည်။\n'
+                      '• အရေးကြီးသော စကားလုံးများကို Bookmark နှိပ်၍ "မှတ်ထားသည်များ" တွင် ပြန်လည်ကြည့်ရှုနိုင်ပါသည်။'
+                    : '• Every chapter includes Flashcards (SRS), Quizzes, and Sentence Builder.\n'
                       '• Bookmark useful words to review them anytime in the Saved Words tab.',
               ),
               _aboutSection(
                 isMm
-                    ? '၃။ ပါဠိစကားပြောခန်း (Community & Private)'
-                    : '3. Pāḷi Chat (Public, Direct & Private)',
+                    ? '၄။ ပါဠိစကားပြောခန်းနှင့် ပရိုဖိုင်'
+                    : '4. Pāḷi Chat & Profile',
                 isMm
-                    ? '• "ပါဠိစကားပြောခန်း" တွင် အများသုံး (Public) အခန်း ၃ ခန်း၌ ပါဠိလို နှုတ်ဆက်စကားပြောခြင်း၊ သဒ္ဒါမေးမြန်းခြင်းများ ပြုလုပ်နိုင်ပါတယ်။\n'
-                      '• "တစ်ဦးချင်း (Direct)" မှတစ်ဆင့် မိတ်ဆွေတစ်ဦးချင်းစီနှင့် သီးသန့်စကားပြောနိုင်ပြီး "ကိုယ်ပိုင်အခန်း (Private)" တွင် ကုဒ်ဖြင့် အဖွဲ့လိုက် သီးသန့်လေ့ကျင့်နိုင်ပါတယ်။\n'
-                      '• စကားပြောခန်းထဲက ပါဠိစကားလုံးကို နှိပ်ရုံဖြင့် အဘိဓာန်အနက်ကို ချက်ချင်းကြည့်နိုင်ပါတယ်။'
-                    : '• Join Public rooms to practice Pāḷi greetings, grammar Q&A, and Dhamma discussion.\n'
-                      '• Start 1-on-1 Direct chats or create/join Private rooms with a 6-character code.\n'
+                    ? '• စကားပြောခန်းတွင် အများသုံး၊ တစ်ဦးချင်းနှင့် ကုဒ်ဖြင့်ဝင်ရသော ကိုယ်ပိုင်အခန်းများ ပါဝင်ပါသည်။\n'
+                      '• ညာဘက်ထိပ်ရှိ ပရိုဖိုင်ပုံကို နှိပ်၍ မိမိအမည်၊ အဆင့်နှင့် ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ (မြန်မာ/ရိုမာန်) ကို သတ်မှတ်နိုင်ပါသည်။\n'
+                      '• စကားပြောခန်းထဲက ပါဠိစကားလုံးကို နှိပ်ရုံဖြင့် အဘိဓာန်အနက်ကို ချက်ချင်းကြည့်နိုင်ပါသည်။'
+                    : '• Practice Pāḷi in Public, 1-on-1 Direct, or code-protected Private rooms.\n'
+                      '• Tap your Profile avatar in the Chat inbox to set your name, level, and preferred reading script (Myanmar or Roman).\n'
                       '• Tap any Pāḷi word in chat for instant dictionary lookup.',
               ),
               _aboutSection(
                 isMm
-                    ? '၄။ အော့ဖ်လိုင်းနှင့် ဒေတာမွမ်းမံခြင်း'
-                    : '4. Offline Use & Data Updates',
+                    ? '၅။ နေ့စဉ် အသိပေးချက်နှင့် အော့ဖ်လိုင်းသုံးစွဲမှု'
+                    : '5. Daily Reminders & Offline Use',
                 isMm
-                    ? '• သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိဘဲ အော့ဖ်လိုင်းဖြင့် အချိန်မရွေး ဖတ်ရှုနိုင်ပါတယ်။\n'
-                      '• Settings > Data downloads မှတစ်ဆင့် သင်ခန်းစာအသစ်များကို ရယူနိုင်ပြီး Auto update ဖွင့်ထားပါက အလိုအလျောက် မွမ်းမံပေးပါမည်။'
-                    : '• All bundled and downloaded lessons work completely offline.\n'
-                      '• Visit Settings > Data downloads to check for new lessons or enable Auto update.',
+                    ? '• ဆက်တင် > အသိပေးချက်များ တွင် နေ့စဉ် ပါဠိဝေါဟာရနှင့် နမူနာဝါကျများ ပို့ပေးမည့် အချိန်နှင့် အခန်းများကို ချိန်ညှိနိုင်ပါသည်။\n'
+                      '• သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိဘဲ အော့ဖ်လိုင်းဖြင့် အချိန်မရွေး ဖတ်ရှုနိုင်ပါသည်။'
+                    : '• Configure daily Pāḷi word & example reminders in Settings > Notifications.\n'
+                      '• All bundled and downloaded lessons work completely offline.',
               ),
             ],
           ),
@@ -2140,31 +2152,33 @@ class _HomeScreenState extends State<HomeScreen> {
               _aboutSection(
                 isMm ? 'မိတ်ဆက်' : 'Overview',
                 isMm
-                    ? 'PaliMala (ပါဠိမာလာ) သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြောနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
+                    ? 'ပါဠိမာလာ (PaliMala) သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြောနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
                     : 'PaliMala is an educational app designed to help you learn Pāḷi systematically—from core vocabulary to everyday conversation and classical texts—with clear Myanmar and English explanations.',
               ),
               _aboutSection(
                 isMm ? 'ပါဝင်သော သင်ခန်းစာများ' : 'Curriculum & Content',
                 isMm
-                    ? 'နာမ်၊ ကြိယာ၊ နာမဝိသေသန၊ ကြိယာဝိသေသန၊ နိပါတ်၊ ဥပသာရ၊ နာမ်စားများအပြင် နေ့စဉ်သုံးစကားတိုများ၊ ဝါကျတည်ဆောက်ပုံစံများ၊ စကားပြောခန်းများ၊ ပါဠိပုံပြင်များနှင့် ဓမ္မပဒ/လောကနီတိ ဂါထာများ စုံလင်စွာ ပါဝင်ပါသည်။'
+                    ? 'နာမ်၊ ကြိယာ၊ နာမဝိသေသန၊ ကြိယာဝိသေသန၊ နိပါတ်၊ ဥပသာရ၊ နာမ်စားများအပြင် နေ့စဉ်သုံးစကားတိုများ၊ ပါဠိစကားပြောပုံစံများ (အခြေခံ/အလယ်အလတ်/အဆင့်မြင့်)၊ စကားပြောခန်းများ၊ ပါဠိပုံပြင်များနှင့် ဂါထာတိုများ စုံလင်စွာ ပါဝင်ပါသည်။'
                     : 'Includes Nouns, Verbs, Adjectives, Adverbs, Particles, Prefixes, Pronouns, Everyday Phrases, Conversation Patterns, Dialogues, Pāḷi Stories, and Proverbs/Verses.',
               ),
               _aboutSection(
                 isMm ? 'အဓိက လုပ်ဆောင်ချက်များ' : 'Key Features',
                 isMm
-                    ? '• ပါဠိအသံထွက် (TTS) နှင့် Auto-Play နားထောင်စနစ်\n'
-                      '• Flashcard (SRS)၊ Quiz နှင့် Sentence Builder လေ့ကျင့်ခန်းများ\n'
-                      '• ပါဠိသဒ္ဒါအညွှန်း (Grammar Reference) နှင့် Instant Word Lookup\n'
-                      '• Public, 1-on-1 Direct နှင့် Private ပါဠိစကားပြောခန်း'
+                    ? '• ပါဠိအသံထွက်စနစ် နှင့် တစ်ခန်းလုံး ဆက်တိုက်နားထောင်စနစ်\n'
+                      '• ကတ်ပြားလေ့ကျင့်ခန်း၊ စာမေးပွဲ နှင့် ဝါကျစီလေ့ကျင့်ခန်းများ\n'
+                      '• ပါဠိသဒ္ဒါအညွှန်း နှင့် စကားလုံးအဓိပ္ပာယ် ချက်ချင်းရှာဖွေစနစ်\n'
+                      '• နေ့စဉ် ပါဠိဝေါဟာရ အသိပေးချက်စနစ်\n'
+                      '• အများသုံး၊ တစ်ဦးချင်း နှင့် ကိုယ်ပိုင် ပါဠိစကားပြောခန်း'
                     : '• Pāḷi pronunciation (TTS) & hands-free Auto-Play\n'
                       '• Spaced-repetition Flashcards, Quizzes & Sentence Builder\n'
                       '• Built-in Grammar Reference & instant word lookup\n'
+                      '• Customizable daily Pāḷi word & example reminders\n'
                       '• Pāḷi Community Chat with Public, 1-on-1 Direct & Private rooms',
               ),
               _aboutSection(
                 isMm ? 'ဒေတာနှင့် အသုံးပြုမှု' : 'Offline & Updates',
                 isMm
-                    ? 'ဒေါင်းလုဒ်လုပ်ထားသော သင်ခန်းစာများကို အင်တာနက်မရှိချိန်တွင်လည်း အပြည့်အဝ အသုံးပြုနိုင်ပြီး Settings မှတစ်ဆင့် သင်ခန်းစာအသစ်များနှင့် App updates များကို အလွယ်တကူ ရယူနိုင်ပါသည်။'
+                    ? 'သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိချိန်တွင်လည်း အပြည့်အဝ အသုံးပြုနိုင်ပြီး ဆက်တင်မှတစ်ဆင့် သင်ခန်းစာအသစ်များနှင့် အက်ပ်အပ်ဒိတ်များကို အလွယ်တကူ ရယူနိုင်ပါသည်။'
                     : 'All bundled and downloaded lessons remain available offline, with seamless data and app updates in Settings.',
               ),
               _aboutSection(
@@ -2415,7 +2429,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 Text(
-                  'v1.0.4+5',
+                  'v1.0.5+6',
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),

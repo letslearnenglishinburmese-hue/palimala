@@ -13,6 +13,8 @@ class SubCategoryScreen extends StatefulWidget {
   final VoidCallback onLanguageToggle;
   final Set<String> savedWords;
   final ValueChanged<VocabItem> onSavedWordToggle;
+  final String? levelFilter;
+  final String? titleOverride;
 
   const SubCategoryScreen({
     super.key,
@@ -21,6 +23,8 @@ class SubCategoryScreen extends StatefulWidget {
     required this.onLanguageToggle,
     required this.savedWords,
     required this.onSavedWordToggle,
+    this.levelFilter,
+    this.titleOverride,
   });
 
   @override
@@ -326,9 +330,22 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
     final isMm = _currentLang == AppLanguage.myanmar;
     final colors = Theme.of(context).colorScheme;
 
+    final showPatternLevels =
+        widget.category.id == 'conversation_patterns' &&
+        widget.levelFilter == null &&
+        widget.category.subCategories.isNotEmpty;
+    final visibleSubCategories = widget.levelFilter == null
+        ? widget.category.subCategories
+        : widget.category.subCategories
+              .where((s) => (s.level ?? 'beginner') == widget.levelFilter)
+              .toList(growable: false);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(isMm ? widget.category.titleMm : widget.category.titleEn),
+        title: Text(
+          widget.titleOverride ??
+              (isMm ? widget.category.titleMm : widget.category.titleEn),
+        ),
         actions: [
           LanguageModeSwitcher(
             currentLang: _currentLang,
@@ -336,7 +353,9 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
           ),
         ],
       ),
-      body: widget.category.subCategories.isEmpty
+      body: showPatternLevels
+          ? _buildConversationPatternLevels(context, colors, isMm)
+          : visibleSubCategories.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -350,9 +369,13 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      isMm
-                          ? 'ဤအမျိုးအစားတွင် သင်ခန်းစာ မရှိသေးပါ။'
-                          : 'No lessons in this category yet.',
+                      widget.levelFilter != null
+                          ? (isMm
+                                ? 'ဤအဆင့်အတွက် သင်ခန်းစာများ မကြာမီ ထည့်သွင်းပါမည်။'
+                                : 'Lessons for this level are coming soon.')
+                          : (isMm
+                                ? 'ဤအမျိုးအစားတွင် သင်ခန်းစာ မရှိသေးပါ။'
+                                : 'No lessons in this category yet.'),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
@@ -369,7 +392,7 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
                     final masteredKeys = snapshot.data ?? const <String>{};
                     return GridView.builder(
                       padding: const EdgeInsets.all(14),
-                      itemCount: widget.category.subCategories.length,
+                      itemCount: visibleSubCategories.length,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
@@ -378,7 +401,7 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
                             childAspectRatio: 1.0,
                           ),
                       itemBuilder: (context, index) {
-                        final subCat = widget.category.subCategories[index];
+                        final subCat = visibleSubCategories[index];
                         final icon = _iconForSubCategory(subCat);
                         final vocab = subCat.vocabList;
                         final totalCount = vocab?.length ?? 0;
@@ -482,6 +505,120 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
                 );
               },
             ),
+    );
+  }
+
+  Widget _buildConversationPatternLevels(
+    BuildContext context,
+    ColorScheme colors,
+    bool isMm,
+  ) {
+    final all = widget.category.subCategories;
+    final beginner = all.where((s) => (s.level ?? 'beginner') == 'beginner').toList();
+    final intermediate = all.where((s) => s.level == 'intermediate').toList();
+    final advanced = all.where((s) => s.level == 'advanced').toList();
+
+    final levels = [
+      (
+        id: 'beginner',
+        titleMm: 'အခြေခံ',
+        titleEn: 'Beginner',
+        subtitleMm: 'အခြေခံ ပါဠိစကားပြောပုံစံများ (${beginner.length} ခန်း)',
+        subtitleEn: 'Essential Pāḷi conversation patterns (${beginner.length} lessons)',
+        icon: Icons.looks_one_rounded,
+        count: beginner.length,
+      ),
+      (
+        id: 'intermediate',
+        titleMm: 'အလယ်အလတ်',
+        titleEn: 'Intermediate',
+        subtitleMm: intermediate.isEmpty
+            ? 'မကြာမီ ထည့်သွင်းပါမည်'
+            : 'အလယ်အလတ် စကားပြောပုံစံများ (${intermediate.length} ခန်း)',
+        subtitleEn: intermediate.isEmpty
+            ? 'Coming soon'
+            : 'Intermediate patterns (${intermediate.length} lessons)',
+        icon: Icons.looks_two_rounded,
+        count: intermediate.length,
+      ),
+      (
+        id: 'advanced',
+        titleMm: 'အဆင့်မြင့်',
+        titleEn: 'Advanced',
+        subtitleMm: advanced.isEmpty
+            ? 'မကြာမီ ထည့်သွင်းပါမည်'
+            : 'အဆင့်မြင့် စကားပြောပုံစံများ (${advanced.length} ခန်း)',
+        subtitleEn: advanced.isEmpty
+            ? 'Coming soon'
+            : 'Advanced patterns (${advanced.length} lessons)',
+        icon: Icons.looks_3_rounded,
+        count: advanced.length,
+      ),
+    ];
+
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: levels.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (context, index) {
+        final lvl = levels[index];
+        return Card(
+          elevation: 1.5,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(
+              color: colors.outlineVariant.withValues(alpha: 0.45),
+            ),
+          ),
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 12,
+            ),
+            leading: Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: colors.secondaryContainer.withValues(alpha: 0.8),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(
+                lvl.icon,
+                size: 28,
+                color: colors.onSecondaryContainer,
+              ),
+            ),
+            title: Text(
+              isMm ? lvl.titleMm : lvl.titleEn,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 17,
+              ),
+            ),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(isMm ? lvl.subtitleMm : lvl.subtitleEn),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => SubCategoryScreen(
+                    category: widget.category,
+                    currentLang: _currentLang,
+                    onLanguageToggle: _toggleLanguage,
+                    savedWords: widget.savedWords,
+                    onSavedWordToggle: widget.onSavedWordToggle,
+                    levelFilter: lvl.id,
+                    titleOverride: isMm ? lvl.titleMm : lvl.titleEn,
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }

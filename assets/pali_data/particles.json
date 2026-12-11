@@ -1148,6 +1148,606 @@
           }
         }
       ]
+    },
+    {
+      "titleMm": "ပဋိသေဓပြ နိပါတ်ပုဒ်များ",
+      "titleEn": "Negative & Prohibitive Particles",
+      "vocabList": [
+        {
+          "paliMm": "န",
+          "paliRoman": "Na",
+          "translateMm": "မ...ဘူး / မဟုတ်ဘူး",
+          "translateEn": "Not, no",
+          "example": {
+            "paliMm": "ဗာလော ဓမ္မံ န ဇာနာတိ။",
+            "paliRoman": "Bālo dhammaṃ na jānāti.",
+            "translateMm": "လူမိုက်က တရားကို မသိဘူး။",
+            "translateEn": "A fool doesn't know the Dhamma."
+          }
+        },
+        {
+          "paliMm": "မာ",
+          "paliRoman": "Mā",
+          "translateMm": "မ...နဲ့ (တားမြစ်ခြင်း)",
+          "translateEn": "Do not (prohibitive)",
+          "example": {
+            "paliMm": "ပါပံ မာ ကရောဟိ။",
+            "paliRoman": "Pāpaṃ mā karohi.",
+            "translateMm": "မကောင်းမှုကို မလုပ်ပါနဲ့။",
+            "translateEn": "Don't do evil."
+          }
+        },
+        {
+          "paliMm": "နော",
+          "paliRoman": "No",
+          "translateMm": "မဟုတ်ဘူး / မ...ပါဘူး",
+          "translateEn": "No, not",
+          "example": {
+            "paliMm": "နော ဟေတံ ဘန္တေ။",
+            "paliRoman": "No hetaṃ bhante.",
+            "translateMm": "အရှင်ဘုရား၊ ဒါ မဟုတ်ပါဘူး။",
+            "translateEn": "No, Venerable Sir, that's not so."
+          }
+        },
+        {
+          "paliMm": "န ဟိ",
+          "paliRoman": "Na hi",
+          "translateMm": "မဟုတ်ပေ / ဘယ်တော့မှ မ...ဘူး",
+          "translateEn": "Certainly not, never",
+          "example": {
+            "paliMm": "န ဟိ ဝေရေန ဝေရာနိ သမ္မန္တိ။",
+            "paliRoman": "Na hi verena verāni sammanti.",
+            "translateMm": "ရန်ကို ရန်ချင်း တုံ့ပြန်လို့ ဘယ်တော့မှ မငြိမ်းအေးဘူး။",
+            "translateEn": "Hatred never ends by hatred."
+          }
+        },
+        {
+          "paliMm": "အလံ",
+          "paliRoman": "Alaṃ",
+          "translateMm": "တော်ပြီ / မလိုတော့ဘူး",
+          "translateEn": "Enough, no need",
+          "example": {
+            "paliMm": "အလံ မေ ဣမိနာ ဓနေန။",
+            "paliRoman": "Alaṃ me iminā dhanena.",
+            "translateMm": "ငါ့အတွက် ဒီဥစ္စာတွေနဲ့ တော်ပါပြီ။",
+            "translateEn": "I've had enough of this wealth."
+          }
+        },
+        {
+          "paliMm": "ဝိနာ",
+          "paliRoman": "Vinā",
+          "translateMm": "မပါဘဲ / ကြဉ်၍",
+          "translateEn": "Without, apart from",
+          "example": {
+            "paliMm": "မိတ္တေန ဝိနာ သုခံ နတ္ထိ။",
+            "paliRoman": "Mittena vinā sukhaṃ natthi.",
+            "translateMm": "မိတ်ဆွေမရှိဘဲ ပျော်ရွှင်မှု မရှိဘူး။",
+            "translateEn": "There's no happiness without a friend."
+          }
+        },
+        {
+          "paliMm": "အညတြ",
+          "paliRoman": "Aññatra",
+          "translateMm": "...မှတစ်ပါး / ...ကလွဲလို့",
+          "translateEn": "Except, apart from",
+          "example": {
+            "paliMm": "အညတြ ဓမ္မာ နတ္ထိ သရဏံ။",
+            "paliRoman": "Aññatra dhammā natthi saraṇaṃ.",
+            "translateMm": "တရားတော်ကလွဲလို့ အခြားအားကိုးရာ မရှိဘူး။",
+            "translateEn": "Apart from the Dhamma, there's no refuge."
+          }
+        },
+        {
+          "paliMm": "နေဝ",
+          "paliRoman": "Neva",
+          "translateMm": "...လည်း မဟုတ်",
+          "translateEn": "Neither, not even",
+          "example": {
+            "paliMm": "နေဝ ဗာလော န ပဏ္ဍိတော။",
+            "paliRoman": "Neva bālo na paṇḍito.",
+            "translateMm": "လူမိုက်လည်း မဟုတ်သလို ပညာရှိလည်း မဟုတ်ဘူး။",
+            "translateEn": "Neither a fool nor a wise person."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ပုစ္ဆာပြ နိပါတ်ပုဒ်များ",
+      "titleEn": "Interrogative Particles",
+      "vocabList": [
+        {
+          "paliMm": "ကိံ",
+          "paliRoman": "Kiṃ",
+          "translateMm": "ဘာလဲ / ...သလား",
+          "translateEn": "What? Why?",
+          "example": {
+            "paliMm": "တွံ ကိံ ကရောသိ။",
+            "paliRoman": "Tvaṃ kiṃ karosi?",
+            "translateMm": "မင်း ဘာလုပ်နေတာလဲ။",
+            "translateEn": "What are you doing?"
+          }
+        },
+        {
+          "paliMm": "နု",
+          "paliRoman": "Nu",
+          "translateMm": "...လဲ / ...လား (အမေး)",
+          "translateEn": "Is it? (question marker)",
+          "example": {
+            "paliMm": "ကော နု တွံ အသိ။",
+            "paliRoman": "Ko nu tvaṃ asi?",
+            "translateMm": "မင်း ဘယ်သူလဲ။",
+            "translateEn": "Who are you?"
+          }
+        },
+        {
+          "paliMm": "နု ခေါ",
+          "paliRoman": "Nu kho",
+          "translateMm": "ဘာများလဲ / ...သလဲ",
+          "translateEn": "I wonder, really?",
+          "example": {
+            "paliMm": "ကိံ နု ခေါ ဧတံ။",
+            "paliRoman": "Kiṃ nu kho etaṃ?",
+            "translateMm": "ဒါ ဘာများလဲ။",
+            "translateEn": "What on earth is this?"
+          }
+        },
+        {
+          "paliMm": "ကစ္စိ",
+          "paliRoman": "Kacci",
+          "translateMm": "...ရဲ့လား / အဆင်ပြေရဲ့လား",
+          "translateEn": "I hope, is it that...?",
+          "example": {
+            "paliMm": "ကစ္စိ တေ ခမနီယံ။",
+            "paliRoman": "Kacci te khamanīyaṃ?",
+            "translateMm": "မင်း နေကောင်းကျန်းမာရဲ့လား။",
+            "translateEn": "Are you keeping well?"
+          }
+        },
+        {
+          "paliMm": "ကသ္မာ",
+          "paliRoman": "Kasmā",
+          "translateMm": "ဘာကြောင့်လဲ",
+          "translateEn": "Why? For what reason?",
+          "example": {
+            "paliMm": "တွံ ကသ္မာ ရောဒသိ။",
+            "paliRoman": "Tvaṃ kasmā rodasi?",
+            "translateMm": "မင်း ဘာလို့ ငိုနေတာလဲ။",
+            "translateEn": "Why are you crying?"
+          }
+        },
+        {
+          "paliMm": "ကုတော",
+          "paliRoman": "Kuto",
+          "translateMm": "ဘယ်ကလဲ / ဘယ်ကနေ",
+          "translateEn": "From where? How could?",
+          "example": {
+            "paliMm": "တွံ ကုတော အာဂစ္ဆသိ။",
+            "paliRoman": "Tvaṃ kuto āgacchasi?",
+            "translateMm": "မင်း ဘယ်က လာတာလဲ။",
+            "translateEn": "Where are you coming from?"
+          }
+        },
+        {
+          "paliMm": "ကဒါ",
+          "paliRoman": "Kadā",
+          "translateMm": "ဘယ်တော့လဲ / ဘယ်အချိန်",
+          "translateEn": "When?",
+          "example": {
+            "paliMm": "သော ကဒါ အာဂမိဿတိ။",
+            "paliRoman": "So kadā āgamissati?",
+            "translateMm": "သူ ဘယ်တော့ ပြန်လာမလဲ။",
+            "translateEn": "When will he come?"
+          }
+        },
+        {
+          "paliMm": "ကဟံ",
+          "paliRoman": "Kahaṃ",
+          "translateMm": "ဘယ်မှာလဲ / ဘယ်ကိုလဲ",
+          "translateEn": "Where? Whither?",
+          "example": {
+            "paliMm": "တဝ မိတ္တော ကဟံ ဂတော။",
+            "paliRoman": "Tava mitto kahaṃ gato?",
+            "translateMm": "မင်းသူငယ်ချင်း ဘယ်သွားတာလဲ။",
+            "translateEn": "Where did your friend go?"
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အဝဓာရဏပြ နိပါတ်ပုဒ်များ",
+      "titleEn": "Emphatic & Limiting Particles",
+      "vocabList": [
+        {
+          "paliMm": "ဧဝ",
+          "paliRoman": "Eva",
+          "translateMm": "သာလျှင် / တကယ်ပဲ",
+          "translateEn": "Only, just, indeed",
+          "example": {
+            "paliMm": "သစ္စမေဝ ဇယတိ။",
+            "paliRoman": "Saccameva jayati.",
+            "translateMm": "အမှန်တရားသာလျှင် အောင်နိုင်တယ်။",
+            "translateEn": "Only the truth prevails."
+          }
+        },
+        {
+          "paliMm": "ယေဝ",
+          "paliRoman": "Yeva",
+          "translateMm": "ပဲ / သာလျှင်",
+          "translateEn": "Indeed, only (after vowels)",
+          "example": {
+            "paliMm": "အဇ္ဇ ယေဝ ဂစ္ဆာမိ။",
+            "paliRoman": "Ajja yeva gacchāmi.",
+            "translateMm": "ဒီနေ့ပဲ သွားတော့မယ်။",
+            "translateEn": "I'll go today itself."
+          }
+        },
+        {
+          "paliMm": "ခေါ",
+          "paliRoman": "Kho",
+          "translateMm": "တကယ်ပဲ / စင်စစ်",
+          "translateEn": "Indeed, truly",
+          "example": {
+            "paliMm": "ဒုက္ခော ခေါ ဗာလသင်္ဂမော။",
+            "paliRoman": "Dukkho kho bālasaṅgamo.",
+            "translateMm": "လူမိုက်နဲ့ ပေါင်းသင်းရတာ တကယ်ဆင်းရဲတယ်။",
+            "translateEn": "Associating with fools is truly painful."
+          }
+        },
+        {
+          "paliMm": "ခလု",
+          "paliRoman": "Khalu",
+          "translateMm": "စင်စစ် / အမှန်ပဲ",
+          "translateEn": "Indeed, surely",
+          "example": {
+            "paliMm": "ကာလော ခလု ဂစ္ဆတိ။",
+            "paliRoman": "Kālo khalu gacchati.",
+            "translateMm": "အချိန်တွေက တကယ်ပဲ ကုန်မြန်တယ်။",
+            "translateEn": "Time surely passes."
+          }
+        },
+        {
+          "paliMm": "ကိရ",
+          "paliRoman": "Kira",
+          "translateMm": "...တဲ့ / ကြားရတာတော့",
+          "translateEn": "It is said, apparently",
+          "example": {
+            "paliMm": "သော ကိရ ရာဇာ အဟောသိ။",
+            "paliRoman": "So kira rājā ahosi.",
+            "translateMm": "သူဟာ ဘုရင်ဖြစ်ခဲ့တယ်တဲ့။",
+            "translateEn": "It's said that he was a king."
+          }
+        },
+        {
+          "paliMm": "နနု",
+          "paliRoman": "Nanu",
+          "translateMm": "မဟုတ်ဘူးလား",
+          "translateEn": "Is it not so? Surely?",
+          "example": {
+            "paliMm": "နနု တွံ ပဏ္ဍိတော အသိ။",
+            "paliRoman": "Nanu tvaṃ paṇḍito asi?",
+            "translateMm": "မင်းက ပညာရှိတစ်ယောက် မဟုတ်ဘူးလား။",
+            "translateEn": "Aren't you a wise person?"
+          }
+        },
+        {
+          "paliMm": "ဟဝေ",
+          "paliRoman": "Have",
+          "translateMm": "တကယ်စင်စစ်",
+          "translateEn": "Truly, indeed",
+          "example": {
+            "paliMm": "ဓမ္မော ဟဝေ ရက္ခတိ ဓမ္မစာရိံ။",
+            "paliRoman": "Dhammo have rakkhati dhammacāriṃ.",
+            "translateMm": "တရားတော်က တရားကျင့်သူကို တကယ်စောင့်ရှောက်တယ်။",
+            "translateEn": "The Dhamma truly protects the one who practices it."
+          }
+        },
+        {
+          "paliMm": "ကိလ",
+          "paliRoman": "Kila",
+          "translateMm": "...သတတ် / ကြားသိရတာ",
+          "translateEn": "So it is said, reportedly",
+          "example": {
+            "paliMm": "ဧဝံ ကိလ ဝဒန္တိ။",
+            "paliRoman": "Evaṃ kila vadanti.",
+            "translateMm": "ဒီလို ပြောကြတာ ကြားရတယ်။",
+            "translateEn": "So they say, apparently."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ဥပမာပြ နိပါတ်ပုဒ်များ",
+      "titleEn": "Comparative & Simile Particles",
+      "vocabList": [
+        {
+          "paliMm": "ဝိယ",
+          "paliRoman": "Viya",
+          "translateMm": "...ကဲ့သို့ / ...လိုပဲ",
+          "translateEn": "Like, as",
+          "example": {
+            "paliMm": "စန္ဒော ဝိယ သောဘတိ။",
+            "paliRoman": "Cando viya sobhati.",
+            "translateMm": "လမင်းကြီးလိုပဲ တင့်တယ်တယ်။",
+            "translateEn": "It shines like the moon."
+          }
+        },
+        {
+          "paliMm": "ဣဝ",
+          "paliRoman": "Iva",
+          "translateMm": "...ကဲ့သို့ / ...အတိုင်း",
+          "translateEn": "Like, just as",
+          "example": {
+            "paliMm": "ဆာယာဝ အနပါယိနီ။",
+            "paliRoman": "Chāyāva anapāyinī.",
+            "translateMm": "မခွဲခွာတဲ့ အရိပ်လိုပဲ လိုက်ပါတယ်။",
+            "translateEn": "Like a shadow that never leaves."
+          }
+        },
+        {
+          "paliMm": "ယထာ",
+          "paliRoman": "Yathā",
+          "translateMm": "...သကဲ့သို့ / ...သလို",
+          "translateEn": "Just as, in the way that",
+          "example": {
+            "paliMm": "ယထာ ဝါစာ တထာ ကမ္မံ။",
+            "paliRoman": "Yathā vācā tathā kammaṃ.",
+            "translateMm": "ပြောတဲ့အတိုင်း အလုပ်နဲ့ သက်သေပြတယ်။",
+            "translateEn": "As the word is, so is the deed."
+          }
+        },
+        {
+          "paliMm": "တထာ",
+          "paliRoman": "Tathā",
+          "translateMm": "ထိုအတူ / အဲဒီလိုပဲ",
+          "translateEn": "So, likewise, in that way",
+          "example": {
+            "paliMm": "တထာ အဟမ္ပိ ကရောမိ။",
+            "paliRoman": "Tathā ahampi karomi.",
+            "translateMm": "အဲဒီလိုပဲ ငါလည်း လုပ်တယ်။",
+            "translateEn": "I do the same way too."
+          }
+        },
+        {
+          "paliMm": "သေယျထာပိ",
+          "paliRoman": "Seyyathāpi",
+          "translateMm": "ဥပမာပြောရရင်",
+          "translateEn": "Just as, for example",
+          "example": {
+            "paliMm": "သေယျထာပိ နာမ ပဒုမံ ဇလေ ဇာယတိ။",
+            "paliRoman": "Seyyathāpi nāma padumaṃ jale jāyati.",
+            "translateMm": "ဥပမာပြောရရင် ကြာပန်းဟာ ရေထဲမှာ ပေါက်သလိုပေါ့။",
+            "translateEn": "Just as a lotus grows in the water."
+          }
+        },
+        {
+          "paliMm": "သေယျထိဒံ",
+          "paliRoman": "Seyyathidaṃ",
+          "translateMm": "ဒါတွေက ဘာတွေလဲဆိုတော့",
+          "translateEn": "Namely, that is to say",
+          "example": {
+            "paliMm": "စတ္တာရိ အရိယသစ္စာနိ၊ သေယျထိဒံ ဒုက္ခံ...",
+            "paliRoman": "Cattāri ariyasaccāni, seyyathidaṃ dukkhaṃ...",
+            "translateMm": "အရိယသစ္စာလေးပါးဆိုတာ ဒါတွေပဲ — ဒုက္ခသစ္စာ...",
+            "translateEn": "The four noble truths, namely suffering..."
+          }
+        },
+        {
+          "paliMm": "ယထာ နာမ",
+          "paliRoman": "Yathā nāma",
+          "translateMm": "ပမာပြောရရင်",
+          "translateEn": "Just as, like",
+          "example": {
+            "paliMm": "ယထာ နာမ မာတာ ပုတ္တံ ရက္ခတိ။",
+            "paliRoman": "Yathā nāma mātā puttaṃ rakkhati.",
+            "translateMm": "မိခင်က သားကို စောင့်ရှောက်သလိုပေါ့။",
+            "translateEn": "Just as a mother protects her child."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အာလုပ်နှင့် ဝန်ခံပြ နိပါတ်ပုဒ်များ",
+      "titleEn": "Vocative & Affirmation Particles",
+      "vocabList": [
+        {
+          "paliMm": "ဘော",
+          "paliRoman": "Bho",
+          "translateMm": "အို / ဟေ့ မိတ်ဆွေ",
+          "translateEn": "O friend, hey",
+          "example": {
+            "paliMm": "ဘော ပုရိသ၊ ကဟံ ဂစ္ဆသိ။",
+            "paliRoman": "Bho purisa, kahaṃ gacchasi?",
+            "translateMm": "အို အဆွေ၊ ဘယ်ကို သွားမလို့လဲ။",
+            "translateEn": "Hey friend, where are you going?"
+          }
+        },
+        {
+          "paliMm": "အမ္ဘော",
+          "paliRoman": "Ambho",
+          "translateMm": "အို / ဟယ် (ခေါ်သံ)",
+          "translateEn": "Hey! Look here!",
+          "example": {
+            "paliMm": "အမ္ဘော၊ ဣဒံ ပဿထ။",
+            "paliRoman": "Ambho, idaṃ passatha.",
+            "translateMm": "ဟေ့လူတို့၊ ဒါကို ကြည့်ကြဦး။",
+            "translateEn": "Hey everyone, look at this!"
+          }
+        },
+        {
+          "paliMm": "အာမ",
+          "paliRoman": "Āma",
+          "translateMm": "ဟုတ်ပါတယ် / အင်း",
+          "translateEn": "Yes, indeed",
+          "example": {
+            "paliMm": "အာမ ဘန္တေ၊ ဧဝမေတံ။",
+            "paliRoman": "Āma bhante, evametaṃ.",
+            "translateMm": "မှန်ပါတယ် ဘုရား၊ အဲဒီအတိုင်းပါပဲ။",
+            "translateEn": "Yes, Venerable Sir, that's right."
+          }
+        },
+        {
+          "paliMm": "သာဓု",
+          "paliRoman": "Sādhu",
+          "translateMm": "ကောင်းပါပြီ / သာဓု",
+          "translateEn": "Good, well done, okay",
+          "example": {
+            "paliMm": "သာဓု သာဓု၊ သုဘာသိတံ တေ။",
+            "paliRoman": "Sādhu sādhu, subhāsitaṃ te.",
+            "translateMm": "သာဓု သာဓု၊ မင်းပြောတာ သိပ်ကောင်းတယ်။",
+            "translateEn": "Well done, well spoken!"
+          }
+        },
+        {
+          "paliMm": "သုဋ္ဌု",
+          "paliRoman": "Suṭṭhu",
+          "translateMm": "ကောင်းစွာ / သိပ်ကောင်းတယ်",
+          "translateEn": "Well, very good",
+          "example": {
+            "paliMm": "သုဋ္ဌု တွံ ဘာသသိ။",
+            "paliRoman": "Suṭṭhu tvaṃ bhāsasi.",
+            "translateMm": "မင်း သိပ်ကောင်းကောင်း ပြောတတ်တာပဲ။",
+            "translateEn": "You speak very well."
+          }
+        },
+        {
+          "paliMm": "အဟော",
+          "paliRoman": "Aho",
+          "translateMm": "ဪ / အံ့ဩစရာကောင်းလိုက်တာ",
+          "translateEn": "Oh! How wonderful!",
+          "example": {
+            "paliMm": "အဟော သုခံ ဝတ နိဗ္ဗာနံ။",
+            "paliRoman": "Aho sukhaṃ vata nibbānaṃ.",
+            "translateMm": "ဪ နိဗ္ဗာန်ဆိုတာ တကယ်ချမ်းသာလိုက်တာ။",
+            "translateEn": "Oh, how peaceful Nibbāna is!"
+          }
+        },
+        {
+          "paliMm": "ဟန္ဒ",
+          "paliRoman": "Handa",
+          "translateMm": "ကဲ / အခုပဲ",
+          "translateEn": "Well then, come on",
+          "example": {
+            "paliMm": "ဟန္ဒ ဒါနိ မယံ ဂစ္ဆာမ။",
+            "paliRoman": "Handa dāni mayaṃ gacchāma.",
+            "translateMm": "ကဲ အခု ငါတို့ သွားကြစို့။",
+            "translateEn": "Well then, let's go now."
+          }
+        },
+        {
+          "paliMm": "တဂ္ဃ",
+          "paliRoman": "Taggha",
+          "translateMm": "တကယ်ပဲ / မှန်ပါတယ်",
+          "translateEn": "Certainly, yes indeed",
+          "example": {
+            "paliMm": "တဂ္ဃ တွံ သစ္စံ ဝဒေသိ။",
+            "paliRoman": "Taggha tvaṃ saccaṃ vadesi.",
+            "translateMm": "မင်း တကယ် အမှန်အတိုင်း ပြောတာပဲ။",
+            "translateEn": "You're certainly telling the truth."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ပရိကပ္ပနှင့် စကားဆက် နိပါတ်ပုဒ်များ",
+      "titleEn": "Conditional & Discourse Particles",
+      "vocabList": [
+        {
+          "paliMm": "သစေ",
+          "paliRoman": "Sace",
+          "translateMm": "အကယ်၍ / ...ရင်",
+          "translateEn": "If, supposing",
+          "example": {
+            "paliMm": "သစေ တွံ ဝါယမသိ၊ သိဇ္ဈတိ။",
+            "paliRoman": "Sace tvaṃ vāyamasi, sijjhati.",
+            "translateMm": "မင်း ကြိုးစားရင် အောင်မြင်မှာပါ။",
+            "translateEn": "If you try hard, you'll succeed."
+          }
+        },
+        {
+          "paliMm": "စေ",
+          "paliRoman": "Ce",
+          "translateMm": "အကယ်၍ / ...လျှင်",
+          "translateEn": "If (placed after first word)",
+          "example": {
+            "paliMm": "တွံ စေ ဂစ္ဆသိ၊ အဟမ္ပိ ဂစ္ဆာမိ။",
+            "paliRoman": "Tvaṃ ce gacchasi, ahampi gacchāmi.",
+            "translateMm": "မင်း သွားရင် ငါလည်း လိုက်မယ်။",
+            "translateEn": "If you go, I'll go too."
+          }
+        },
+        {
+          "paliMm": "ယဒိ",
+          "paliRoman": "Yadi",
+          "translateMm": "အကယ်၍ / ...ဆိုရင်",
+          "translateEn": "If, in case",
+          "example": {
+            "paliMm": "ယဒိ ဝဿတိ၊ သဿာနိ ဝဍ္ဎန္တိ။",
+            "paliRoman": "Yadi vassati, sassāni vaḍḍhanti.",
+            "translateMm": "မိုးရွာရင် ကောက်ပဲသီးနှံတွေ ဖြစ်ထွန်းတယ်။",
+            "translateEn": "If it rains, the crops grow."
+          }
+        },
+        {
+          "paliMm": "အထ",
+          "paliRoman": "Atha",
+          "translateMm": "ထို့နောက် / အဲဒီအခါ",
+          "translateEn": "Then, next, after that",
+          "example": {
+            "paliMm": "အထ သော ဃရံ ဂတော။",
+            "paliRoman": "Atha so gharaṃ gato.",
+            "translateMm": "အဲဒီနောက် သူ အိမ်ပြန်သွားတယ်။",
+            "translateEn": "Then he went home."
+          }
+        },
+        {
+          "paliMm": "အထ ခေါ",
+          "paliRoman": "Atha kho",
+          "translateMm": "ထိုအခါမှာတော့",
+          "translateEn": "Then, thereupon",
+          "example": {
+            "paliMm": "အထ ခေါ သော ဓမ္မံ ဒေသေသိ။",
+            "paliRoman": "Atha kho so dhammaṃ desesi.",
+            "translateMm": "အဲဒီအခါမှာ သူ တရားဟောပြောတယ်။",
+            "translateEn": "Thereupon he taught the Dhamma."
+          }
+        },
+        {
+          "paliMm": "တေန ဟိ",
+          "paliRoman": "Tena hi",
+          "translateMm": "ဒီလိုဆိုရင်တော့",
+          "translateEn": "In that case, well then",
+          "example": {
+            "paliMm": "တေန ဟိ သုဏောဟိ။",
+            "paliRoman": "Tena hi suṇohi.",
+            "translateMm": "ဒီလိုဆိုရင် သေချာနားထောင်ပါ။",
+            "translateEn": "In that case, listen carefully."
+          }
+        },
+        {
+          "paliMm": "တတော",
+          "paliRoman": "Tato",
+          "translateMm": "ထို့နောက် / အဲဒီကနေ",
+          "translateEn": "From there, after that",
+          "example": {
+            "paliMm": "တတော သော ဝနံ ပါဝိသိ။",
+            "paliRoman": "Tato so vanaṃ pāvisi.",
+            "translateMm": "အဲဒီကနေ သူ တောထဲ ဝင်သွားတယ်။",
+            "translateEn": "From there he entered the forest."
+          }
+        },
+        {
+          "paliMm": "ဧတ္ထ",
+          "paliRoman": "Ettha",
+          "translateMm": "ဒီနေရာမှာ / ဤအရာ၌",
+          "translateEn": "Here, in this matter",
+          "example": {
+            "paliMm": "ဧတ္ထ ကော သံသယော။",
+            "paliRoman": "Ettha ko saṃsayo?",
+            "translateMm": "ဒီနေရာမှာ ဘာသံသယရှိစရာ လိုသေးလဲ။",
+            "translateEn": "What doubt is there here?"
+          }
+        }
+      ]
     }
   ]
 }

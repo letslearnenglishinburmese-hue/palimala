@@ -31,6 +31,7 @@ rules_version = '2';
 //   - replyToText: string (optional, immutable, <= 1000 chars)
 //   - editedAt: timestamp (optional on update only, must equal request.time)
 //   - reactions: map (optional on update only; keys in ['sadhu', 'like', 'helpful'], each list <= 200)
+//   - expireAt: timestamp (optional, immutable, 30-day Firestore TTL)
 //
 // Collection: dm_rooms
 // Document ID: {dmId}
@@ -112,7 +113,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'senderId', 'senderName', 'text', 'createdAt', 'isCorrection',
-          'replyToId', 'replyToSender', 'replyToText'
+          'replyToId', 'replyToSender', 'replyToText', 'expireAt'
         ])
         && data.senderId == request.auth.uid
         && data.senderName is string
@@ -123,6 +124,7 @@ service cloud.firestore {
         && data.text.size() <= 1000
         && data.createdAt == request.time
         && data.isCorrection is bool
+        && (!('expireAt' in data) || data.expireAt is timestamp)
         && getAfter(
           /databases/$(database)/documents/chat_rate_limits/$(request.auth.uid)
         ).data.lastMessageAt == request.time

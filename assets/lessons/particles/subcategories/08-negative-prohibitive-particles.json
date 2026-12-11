@@ -1,0 +1,102 @@
+{
+  "titleMm": "ပဋိသေဓပြ နိပါတ်ပုဒ်များ",
+  "titleEn": "Negative & Prohibitive Particles",
+  "vocabList": [
+    {
+      "paliMm": "န",
+      "paliRoman": "Na",
+      "translateMm": "မ...ဘူး / မဟုတ်ဘူး",
+      "translateEn": "Not, no",
+      "example": {
+        "paliMm": "ဗာလော ဓမ္မံ န ဇာနာတိ။",
+        "paliRoman": "Bālo dhammaṃ na jānāti.",
+        "translateMm": "လူမိုက်က တရားကို မသိဘူး။",
+        "translateEn": "A fool doesn't know the Dhamma."
+      }
+    },
+    {
+      "paliMm": "မာ",
+      "paliRoman": "Mā",
+      "translateMm": "မ...နဲ့ (တားမြစ်ခြင်း)",
+      "translateEn": "Do not (prohibitive)",
+      "example": {
+        "paliMm": "ပါပံ မာ ကရောဟိ။",
+        "paliRoman": "Pāpaṃ mā karohi.",
+        "translateMm": "မကောင်းမှုကို မလုပ်ပါနဲ့။",
+        "translateEn": "Don't do evil."
+      }
+    },
+    {
+      "paliMm": "နော",
+      "paliRoman": "No",
+      "translateMm": "မဟုတ်ဘူး / မ...ပါဘူး",
+      "translateEn": "No, not",
+      "example": {
+        "paliMm": "နော ဟေတံ ဘန္တေ။",
+        "paliRoman": "No hetaṃ bhante.",
+        "translateMm": "အရှင်ဘုရား၊ ဒါ မဟုတ်ပါဘူး။",
+        "translateEn": "No, Venerable Sir, that's not so."
+      }
+    },
+    {
+      "paliMm": "န ဟိ",
+      "paliRoman": "Na hi",
+      "translateMm": "မဟုတ်ပေ / ဘယ်တော့မှ မ...ဘူး",
+      "translateEn": "Certainly not, never",
+      "example": {
+        "paliMm": "န ဟိ ဝေရေန ဝေရာနိ သမ္မန္တိ။",
+        "paliRoman": "Na hi verena verāni sammanti.",
+        "translateMm": "ရန်ကို ရန်ချင်း တုံ့ပြန်လို့ ဘယ်တော့မှ မငြိမ်းအေးဘူး။",
+        "translateEn": "Hatred never ends by hatred."
+      }
+    },
+    {
+      "paliMm": "အလံ",
+      "paliRoman": "Alaṃ",
+      "translateMm": "တော်ပြီ / မလိုတော့ဘူး",
+      "translateEn": "Enough, no need",
+      "example": {
+        "paliMm": "အလံ မေ ဣမိနာ ဓနေန။",
+        "paliRoman": "Alaṃ me iminā dhanena.",
+        "translateMm": "ငါ့အတွက် ဒီဥစ္စာတွေနဲ့ တော်ပါပြီ။",
+        "translateEn": "I've had enough of this wealth."
+      }
+    },
+    {
+      "paliMm": "ဝိနာ",
+      "paliRoman": "Vinā",
+      "translateMm": "မပါဘဲ / ကြဉ်၍",
+      "translateEn": "Without, apart from",
+      "example": {
+        "paliMm": "မိတ္တေန ဝိနာ သုခံ နတ္ထိ။",
+        "paliRoman": "Mittena vinā sukhaṃ natthi.",
+        "translateMm": "မိတ်ဆွေမရှိဘဲ ပျော်ရွှင်မှု မရှိဘူး။",
+        "translateEn": "There's no happiness without a friend."
+      }
+    },
+    {
+      "paliMm": "အညတြ",
+      "paliRoman": "Aññatra",
+      "translateMm": "...မှတစ်ပါး / ...ကလွဲလို့",
+      "translateEn": "Except, apart from",
+      "example": {
+        "paliMm": "အညတြ ဓမ္မာ နတ္ထိ သရဏံ။",
+        "paliRoman": "Aññatra dhammā natthi saraṇaṃ.",
+        "translateMm": "တရားတော်ကလွဲလို့ အခြားအားကိုးရာ မရှိဘူး။",
+        "translateEn": "Apart from the Dhamma, there's no refuge."
+      }
+    },
+    {
+      "paliMm": "နေဝ",
+      "paliRoman": "Neva",
+      "translateMm": "...လည်း မဟုတ်",
+      "translateEn": "Neither, not even",
+      "example": {
+        "paliMm": "နေဝ ဗာလော န ပဏ္ဍိတော။",
+        "paliRoman": "Neva bālo na paṇḍito.",
+        "translateMm": "လူမိုက်လည်း မဟုတ်သလို ပညာရှိလည်း မဟုတ်ဘူး။",
+        "translateEn": "Neither a fool nor a wise person."
+      }
+    }
+  ]
+}

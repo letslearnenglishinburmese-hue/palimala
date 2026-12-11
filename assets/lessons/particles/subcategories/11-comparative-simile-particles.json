@@ -1,0 +1,90 @@
+{
+  "titleMm": "ဥပမာပြ နိပါတ်ပုဒ်များ",
+  "titleEn": "Comparative & Simile Particles",
+  "vocabList": [
+    {
+      "paliMm": "ဝိယ",
+      "paliRoman": "Viya",
+      "translateMm": "...ကဲ့သို့ / ...လိုပဲ",
+      "translateEn": "Like, as",
+      "example": {
+        "paliMm": "စန္ဒော ဝိယ သောဘတိ။",
+        "paliRoman": "Cando viya sobhati.",
+        "translateMm": "လမင်းကြီးလိုပဲ တင့်တယ်တယ်။",
+        "translateEn": "It shines like the moon."
+      }
+    },
+    {
+      "paliMm": "ဣဝ",
+      "paliRoman": "Iva",
+      "translateMm": "...ကဲ့သို့ / ...အတိုင်း",
+      "translateEn": "Like, just as",
+      "example": {
+        "paliMm": "ဆာယာဝ အနပါယိနီ။",
+        "paliRoman": "Chāyāva anapāyinī.",
+        "translateMm": "မခွဲခွာတဲ့ အရိပ်လိုပဲ လိုက်ပါတယ်။",
+        "translateEn": "Like a shadow that never leaves."
+      }
+    },
+    {
+      "paliMm": "ယထာ",
+      "paliRoman": "Yathā",
+      "translateMm": "...သကဲ့သို့ / ...သလို",
+      "translateEn": "Just as, in the way that",
+      "example": {
+        "paliMm": "ယထာ ဝါစာ တထာ ကမ္မံ။",
+        "paliRoman": "Yathā vācā tathā kammaṃ.",
+        "translateMm": "ပြောတဲ့အတိုင်း အလုပ်နဲ့ သက်သေပြတယ်။",
+        "translateEn": "As the word is, so is the deed."
+      }
+    },
+    {
+      "paliMm": "တထာ",
+      "paliRoman": "Tathā",
+      "translateMm": "ထိုအတူ / အဲဒီလိုပဲ",
+      "translateEn": "So, likewise, in that way",
+      "example": {
+        "paliMm": "တထာ အဟမ္ပိ ကရောမိ။",
+        "paliRoman": "Tathā ahampi karomi.",
+        "translateMm": "အဲဒီလိုပဲ ငါလည်း လုပ်တယ်။",
+        "translateEn": "I do the same way too."
+      }
+    },
+    {
+      "paliMm": "သေယျထာပိ",
+      "paliRoman": "Seyyathāpi",
+      "translateMm": "ဥပမာပြောရရင်",
+      "translateEn": "Just as, for example",
+      "example": {
+        "paliMm": "သေယျထာပိ နာမ ပဒုမံ ဇလေ ဇာယတိ။",
+        "paliRoman": "Seyyathāpi nāma padumaṃ jale jāyati.",
+        "translateMm": "ဥပမာပြောရရင် ကြာပန်းဟာ ရေထဲမှာ ပေါက်သလိုပေါ့။",
+        "translateEn": "Just as a lotus grows in the water."
+      }
+    },
+    {
+      "paliMm": "သေယျထိဒံ",
+      "paliRoman": "Seyyathidaṃ",
+      "translateMm": "ဒါတွေက ဘာတွေလဲဆိုတော့",
+      "translateEn": "Namely, that is to say",
+      "example": {
+        "paliMm": "စတ္တာရိ အရိယသစ္စာနိ၊ သေယျထိဒံ ဒုက္ခံ...",
+        "paliRoman": "Cattāri ariyasaccāni, seyyathidaṃ dukkhaṃ...",
+        "translateMm": "အရိယသစ္စာလေးပါးဆိုတာ ဒါတွေပဲ — ဒုက္ခသစ္စာ...",
+        "translateEn": "The four noble truths, namely suffering..."
+      }
+    },
+    {
+      "paliMm": "ယထာ နာမ",
+      "paliRoman": "Yathā nāma",
+      "translateMm": "ပမာပြောရရင်",
+      "translateEn": "Just as, like",
+      "example": {
+        "paliMm": "ယထာ နာမ မာတာ ပုတ္တံ ရက္ခတိ။",
+        "paliRoman": "Yathā nāma mātā puttaṃ rakkhati.",
+        "translateMm": "မိခင်က သားကို စောင့်ရှောက်သလိုပေါ့။",
+        "translateEn": "Just as a mother protects her child."
+      }
+    }
+  ]
+}

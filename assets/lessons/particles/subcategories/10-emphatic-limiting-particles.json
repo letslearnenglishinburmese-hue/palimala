@@ -1,0 +1,102 @@
+{
+  "titleMm": "အဝဓာရဏပြ နိပါတ်ပုဒ်များ",
+  "titleEn": "Emphatic & Limiting Particles",
+  "vocabList": [
+    {
+      "paliMm": "ဧဝ",
+      "paliRoman": "Eva",
+      "translateMm": "သာလျှင် / တကယ်ပဲ",
+      "translateEn": "Only, just, indeed",
+      "example": {
+        "paliMm": "သစ္စမေဝ ဇယတိ။",
+        "paliRoman": "Saccameva jayati.",
+        "translateMm": "အမှန်တရားသာလျှင် အောင်နိုင်တယ်။",
+        "translateEn": "Only the truth prevails."
+      }
+    },
+    {
+      "paliMm": "ယေဝ",
+      "paliRoman": "Yeva",
+      "translateMm": "ပဲ / သာလျှင်",
+        "translateEn": "Indeed, only (after vowels)",
+      "example": {
+        "paliMm": "အဇ္ဇ ယေဝ ဂစ္ဆာမိ။",
+        "paliRoman": "Ajja yeva gacchāmi.",
+        "translateMm": "ဒီနေ့ပဲ သွားတော့မယ်။",
+        "translateEn": "I'll go today itself."
+      }
+    },
+    {
+      "paliMm": "ခေါ",
+      "paliRoman": "Kho",
+      "translateMm": "တကယ်ပဲ / စင်စစ်",
+      "translateEn": "Indeed, truly",
+      "example": {
+        "paliMm": "ဒုက္ခော ခေါ ဗာလသင်္ဂမော။",
+        "paliRoman": "Dukkho kho bālasaṅgamo.",
+        "translateMm": "လူမိုက်နဲ့ ပေါင်းသင်းရတာ တကယ်ဆင်းရဲတယ်။",
+        "translateEn": "Associating with fools is truly painful."
+      }
+    },
+    {
+      "paliMm": "ခလု",
+      "paliRoman": "Khalu",
+      "translateMm": "စင်စစ် / အမှန်ပဲ",
+      "translateEn": "Indeed, surely",
+      "example": {
+        "paliMm": "ကာလော ခလု ဂစ္ဆတိ။",
+        "paliRoman": "Kālo khalu gacchati.",
+        "translateMm": "အချိန်တွေက တကယ်ပဲ ကုန်မြန်တယ်။",
+        "translateEn": "Time surely passes."
+      }
+    },
+    {
+      "paliMm": "ကိရ",
+      "paliRoman": "Kira",
+      "translateMm": "...တဲ့ / ကြားရတာတော့",
+      "translateEn": "It is said, apparently",
+      "example": {
+        "paliMm": "သော ကိရ ရာဇာ အဟောသိ။",
+        "paliRoman": "So kira rājā ahosi.",
+        "translateMm": "သူဟာ ဘုရင်ဖြစ်ခဲ့တယ်တဲ့။",
+        "translateEn": "It's said that he was a king."
+      }
+    },
+    {
+      "paliMm": "နနု",
+      "paliRoman": "Nanu",
+      "translateMm": "မဟုတ်ဘူးလား",
+      "translateEn": "Is it not so? Surely?",
+      "example": {
+        "paliMm": "နနု တွံ ပဏ္ဍိတော အသိ။",
+        "paliRoman": "Nanu tvaṃ paṇḍito asi?",
+        "translateMm": "မင်းက ပညာရှိတစ်ယောက် မဟုတ်ဘူးလား။",
+        "translateEn": "Aren't you a wise person?"
+      }
+    },
+    {
+      "paliMm": "ဟဝေ",
+      "paliRoman": "Have",
+      "translateMm": "တကယ်စင်စစ်",
+      "translateEn": "Truly, indeed",
+      "example": {
+        "paliMm": "ဓမ္မော ဟဝေ ရက္ခတိ ဓမ္မစာရိံ။",
+        "paliRoman": "Dhammo have rakkhati dhammacāriṃ.",
+        "translateMm": "တရားတော်က တရားကျင့်သူကို တကယ်စောင့်ရှောက်တယ်။",
+        "translateEn": "The Dhamma truly protects the one who practices it."
+      }
+    },
+    {
+      "paliMm": "ကိလ",
+      "paliRoman": "Kila",
+      "translateMm": "...သတတ် / ကြားသိရတာ",
+      "translateEn": "So it is said, reportedly",
+      "example": {
+        "paliMm": "ဧဝံ ကိလ ဝဒန္တိ။",
+        "paliRoman": "Evaṃ kila vadanti.",
+        "translateMm": "ဒီလို ပြောကြတာ ကြားရတယ်။",
+        "translateEn": "So they say, apparently."
+      }
+    }
+  ]
+}

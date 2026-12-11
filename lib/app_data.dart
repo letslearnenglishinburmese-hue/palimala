@@ -151,6 +151,7 @@ class SubCategory {
   final String titleEn;
   final String? descriptionMm;
   final String? descriptionEn;
+  final String? level;
   final List<VocabItem>? vocabList;
   final List<DialogueSpeaker>? dialogueList;
   final StoryLesson? story;
@@ -160,6 +161,7 @@ class SubCategory {
     required this.titleEn,
     this.descriptionMm,
     this.descriptionEn,
+    this.level,
     this.vocabList,
     this.dialogueList,
     this.story,
@@ -178,6 +180,7 @@ class SubCategory {
       titleEn: _stringField(json, 'titleEn'),
       descriptionMm: _optionalStringField(json, 'descriptionMm'),
       descriptionEn: _optionalStringField(json, 'descriptionEn'),
+      level: _optionalStringField(json, 'level'),
       story: story,
       vocabList: vocabList == null
           ? null

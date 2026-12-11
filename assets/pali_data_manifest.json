@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-10T14:04:19.511703Z",
+  "version": "2026-12-11T10:48:18.334243Z",
   "datasets": [
     {
       "id": "nouns",
@@ -48,8 +48,8 @@
       "icon": "auto_awesome_mosaic_rounded",
       "asset": "assets/pali_data/particles.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/particles.json",
-      "sha256": "ec078f776f613bdb61d57969c1b1e133303054417797d11892270b4a7aa7073a",
-      "bytes": 56569
+      "sha256": "2d69587db95a11818ec6d0563f6aeeb38240e2d0c37e65c6105e28ac68092675",
+      "bytes": 83796
     },
     {
       "id": "dialogues",
@@ -123,13 +123,13 @@
     },
     {
       "id": "pali_proverbs",
-      "titleMm": "ပါဠိသုဘာသိတနှင့် ဂါထာတိုများ",
+      "titleMm": "ဂါထာတိုများ",
       "titleEn": "Proverbs & Dhammapada Verses",
       "icon": "auto_awesome_rounded",
       "asset": "assets/pali_data/pali_proverbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_proverbs.json",
-      "sha256": "b7d2e47a1e73bb9cc2ef8273ffbaaad6ff9f85c5960513bc35b3198269719b1c",
-      "bytes": 9834
+      "sha256": "83fe3989380c5925c09be4edfb4f8c38c949ada52704dd9b8fb2fc9d3a9c0a8c",
+      "bytes": 9785
     }
   ]
 }
