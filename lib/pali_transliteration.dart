@@ -284,6 +284,8 @@ class PaliTransliteration {
     'dh': 'ဓ',
     'ph': 'ဖ',
     'bh': 'ဘ',
+    'ññ': 'ည',
+    'ss': 'ဿ',
     'k': 'က',
     'g': 'ဂ',
     'ṅ': 'င',
@@ -307,6 +309,16 @@ class PaliTransliteration {
     's': 'သ',
     'h': 'ဟ',
     'ḷ': 'ဠ',
+  };
+
+  static const _tallAaConsonants = <String>{'ခ', 'ဂ', 'င', 'ဒ', 'ပ', 'ဝ'};
+
+  static const _medialRomanToMm = <String, String>{
+    'y': 'ျ',
+    'r': 'ြ',
+    'v': 'ွ',
+    'w': 'ွ',
+    'h': 'ှ',
   };
 
   static const _independentVowels = <String, String>{
@@ -358,26 +370,64 @@ class PaliTransliteration {
       final cKey = matchKey(_consonantsRomanToMm, i);
       if (cKey != null) {
         final cChar = _consonantsRomanToMm[cKey]!;
-        final afterC = i + cKey.length;
+        var afterC = i + cKey.length;
+        final useTallAa = _tallAaConsonants.contains(cChar);
+
+        // Check for medial (y/r/v/h) when no vowel immediately follows,
+        // e.g., tvam -> တွံ, brahma -> ဗြဟ္မ, sākya -> သာကျ, mayhaṃ -> မယှံ
+        String? medialSign;
+        if (cKey != 'ss' &&
+            cKey != 'ññ' &&
+            matchKey(_vowelSigns, afterC) == null &&
+            !(afterC < lower.length && lower[afterC] == 'a') &&
+            afterC < lower.length) {
+          final mChar = lower[afterC];
+          final mSign = _medialRomanToMm[mChar];
+          // Only use medial if followed by a vowel (so e.g. 'ry' before consonant isn't broken)
+          if (mSign != null &&
+              (cKey != 'm' || mChar == 'h') &&
+              (cKey != 'n' || mChar == 'h') &&
+              (cKey != 'l' || mChar == 'h') &&
+              (matchKey(_vowelSigns, afterC + 1) != null ||
+                  (afterC + 1 < lower.length && lower[afterC + 1] == 'a'))) {
+            // Restrict medials to standard Pāḷi combinations
+            final allowMedial =
+                (mChar == 'h' && (cKey == 'm' || cKey == 'n' || cKey == 'l' || cKey == 'y' || cKey == 'v')) ||
+                (mChar == 'v' || mChar == 'w') && (cKey == 't' || cKey == 'd' || cKey == 's' || cKey == 'k') ||
+                (mChar == 'y' && (cKey == 'k' || cKey == 'kh' || cKey == 'p' || cKey == 'b' || cKey == 'm' || cKey == 's')) ||
+                (mChar == 'r' && (cKey == 'k' || cKey == 'g' || cKey == 't' || cKey == 'd' || cKey == 'p' || cKey == 'b'));
+            if (allowMedial) {
+              medialSign = mSign;
+              afterC += 1;
+            }
+          }
+        }
+
         final vKey = matchKey(_vowelSigns, afterC);
+        final cluster = medialSign != null ? '$cChar$medialSign' : cChar;
 
         if (vKey != null) {
-          if (vKey == 'e') {
-            buffer.write('ေ$cChar');
+          if (vKey == 'ā') {
+            buffer.write('$cluster${useTallAa && medialSign == null ? 'ါ' : 'ာ'}');
+          } else if (vKey == 'e') {
+            buffer.write('$clusterေ');
           } else if (vKey == 'o') {
-            buffer.write('ေ$cCharာ');
+            buffer.write('$clusterေ${useTallAa && medialSign == null ? 'ါ' : 'ာ'}');
           } else {
-            buffer.write('$cChar${_vowelSigns[vKey]}');
+            buffer.write('$cluster${_vowelSigns[vKey]}');
           }
           i = afterC + vKey.length;
         } else if (afterC < lower.length && lower[afterC] == 'a') {
           // inherent 'a'
-          buffer.write(cChar);
+          buffer.write(cluster);
           i = afterC + 1;
         } else {
           // Virama / asat / conjunct
           final nextC = matchKey(_consonantsRomanToMm, afterC);
-          if (nextC != null) {
+          if (cKey == 'ṅ' && nextC != null) {
+            // Kinzi: ṅ before consonant -> င်္
+            buffer.write('င်္');
+          } else if (nextC != null) {
             buffer.write('$cChar္');
           } else {
             buffer.write('$cChar်');
@@ -410,7 +460,7 @@ class PaliTransliteration {
     'တ': 't', 'ထ': 'th', 'ဒ': 'd', 'ဓ': 'dh', 'န': 'n',
     'ပ': 'p', 'ဖ': 'ph', 'ဗ': 'b', 'ဘ': 'bh', 'မ': 'm',
     'ယ': 'y', 'ရ': 'r', 'လ': 'l', 'ဝ': 'v', 'သ': 's',
-    'ဟ': 'h', 'ဠ': 'ḷ', 'အ': 'a',
+    'ဟ': 'h', 'ဠ': 'ḷ', 'ဿ': 'ss', 'အ': 'a',
   };
 
   /// Transliterates Myanmar script Pāḷi to Roman (IAST).
@@ -459,22 +509,47 @@ class PaliTransliteration {
         var nextIdx = i + 1;
         var hasAsat = false;
         var hasSubscript = false;
+        var hasE = false;
+        var hasAa = false;
         String? vowel;
         var hasAnusvara = false;
+        final medials = StringBuffer();
 
-        // Check lookahead signs
+        // Check lookahead signs (medials, vowels, asat/virama, anusvara)
         while (nextIdx < input.length) {
           final nextCh = input[nextIdx];
-          if (nextCh == '်') {
+          if (nextCh == 'ျ') {
+            medials.write('y');
+            nextIdx++;
+          } else if (nextCh == 'ြ') {
+            medials.write('r');
+            nextIdx++;
+          } else if (nextCh == 'ွ') {
+            medials.write('v');
+            nextIdx++;
+          } else if (nextCh == 'ှ') {
+            medials.write('h');
+            nextIdx++;
+          } else if (nextCh == '်') {
             hasAsat = true;
             nextIdx++;
+            // Kinzi: င်္ has virama immediately after asat
+            if (nextIdx < input.length && input[nextIdx] == '္') {
+              hasSubscript = true;
+              nextIdx++;
+            }
             break;
           } else if (nextCh == '္') {
             hasSubscript = true;
             nextIdx++;
             break;
           } else if (nextCh == 'ာ' || nextCh == 'ါ') {
-            vowel = 'ā';
+            hasAa = true;
+            vowel = hasE ? 'o' : 'ā';
+            nextIdx++;
+          } else if (nextCh == 'ေ') {
+            hasE = true;
+            vowel = hasAa ? 'o' : 'e';
             nextIdx++;
           } else if (nextCh == 'ိ') {
             vowel = 'i';
@@ -488,9 +563,6 @@ class PaliTransliteration {
           } else if (nextCh == 'ူ') {
             vowel = 'ū';
             nextIdx++;
-          } else if (nextCh == 'ေ') {
-            vowel = 'e';
-            nextIdx++;
           } else if (nextCh == 'ံ') {
             hasAnusvara = true;
             nextIdx++;
@@ -499,9 +571,15 @@ class PaliTransliteration {
           }
         }
 
-        buffer.write(rConsonant);
-        if (!hasAsat && !hasSubscript) {
+        if (ch == 'အ') {
+          // 'အ' is vowel carrier: အ + ā -> ā, အ + i -> i, etc.
           buffer.write(vowel ?? 'a');
+        } else {
+          buffer.write(rConsonant);
+          buffer.write(medials.toString());
+          if (!hasAsat && !hasSubscript) {
+            buffer.write(vowel ?? 'a');
+          }
         }
         if (hasAnusvara) {
           buffer.write('ṃ');

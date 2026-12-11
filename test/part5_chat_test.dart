@@ -56,6 +56,10 @@ void main() {
       expect(await PaliChatService.getSavedAvatarColor(), isNull);
       await PaliChatService.setSavedAvatarColor(0xFF1565C0);
       expect(await PaliChatService.getSavedAvatarColor(), 0xFF1565C0);
+
+      expect(await PaliChatService.getSavedBio(), isNull);
+      await PaliChatService.setSavedBio('Pāḷi learner');
+      expect(await PaliChatService.getSavedBio(), 'Pāḷi learner');
     });
 
     test('supports sentence starters, daily prompts and dual-script transliteration', () {
@@ -67,16 +71,26 @@ void main() {
       expect(todayPrompt.paliMm, isNotEmpty);
       expect(todayPrompt.starterPali, isNotEmpty);
 
-      // Transliteration
+      // Transliteration accuracy (Roman <-> Myanmar)
       expect(PaliTransliteration.isRomanPali('buddha'), isTrue);
       expect(PaliTransliteration.isRomanPali('ဗုဒ္ဓ'), isFalse);
-      expect(PaliTransliteration.romanToMyanmar('buddho'), contains('ဗု'));
-      expect(PaliTransliteration.myanmarToRoman('ဗုဒ္ဓ'), startsWith('b'));
+      expect(PaliTransliteration.romanToMyanmar('buddho'), 'ဗုဒ္ဓော');
+      expect(PaliTransliteration.myanmarToRoman('ဗုဒ္ဓော'), 'buddho');
+      expect(PaliTransliteration.myanmarToRoman('ဗုဒ္ဓေါ'), 'buddho');
+      expect(PaliTransliteration.romanToMyanmar('dhammapāla'), 'ဓမ္မပါလ');
+      expect(PaliTransliteration.myanmarToRoman('ဓမ္မပါလ'), 'dhammapāla');
+      expect(PaliTransliteration.romanToMyanmar('paññā'), 'ပညာ');
+      expect(PaliTransliteration.myanmarToRoman('ပညာ'), 'paññā');
+      expect(PaliTransliteration.romanToMyanmar('tassa'), 'တဿ');
+      expect(PaliTransliteration.myanmarToRoman('တဿ'), 'tassa');
+      expect(PaliTransliteration.romanToMyanmar('saṅgho'), 'သင်္ဃော');
+      expect(PaliTransliteration.myanmarToRoman('သင်္ဃော'), 'saṅgho');
+      expect(PaliTransliteration.myanmarToRoman('အာစရိယ'), 'ācariya');
     });
   });
 
   group('PaliChatScreen Widget Tests', () {
-    testWidgets('renders clean chat header, rooms button, and diacritic toolbar without quick phrases', (
+    testWidgets('renders Telegram-style inbox and enters clean chat room', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -86,13 +100,20 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Clean profile header without sub-room clutter or quick phrases
+      // Telegram Inbox shows title, pinned public room, DM & Private sections
       expect(find.text('ပါဠိစကားပြောခန်း'), findsOneWidget);
-      expect(find.text('အခန်းများ'), findsOneWidget);
+      expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
+      expect(find.text('တစ်ဦးချင်း စကားပြောခန်းများ'), findsOneWidget);
+      expect(find.text('ကိုယ်ပိုင်အခန်းများ'), findsOneWidget);
+
+      // Tap pinned public room to enter clean Room view
+      await tester.tap(find.text('အများသုံး ပါဠိစကားပြောခန်း'));
+      await tester.pumpAndSettle();
+
+      // Clean Room AppBar without profile badge clutter or quick phrases
+      expect(find.byIcon(Icons.badge_outlined), findsNothing);
       expect(find.text('အသင့်သုံး ဝါကျတို'), findsNothing);
       expect(find.text('ဝါကျ စတင်ပုံစံများ'), findsNothing);
-      expect(find.text('သဒ္ဒါနှင့် ဝါကျအမေးအဖြေ'), findsNothing);
-      expect(find.text('ဓမ္မစာပေ ဆွေးနွေးခန်း'), findsNothing);
 
       // Diacritic key inserts into composer & live script converter works
       await tester.tap(find.text('ā'));
@@ -104,19 +125,16 @@ void main() {
       await tester.enterText(find.byType(TextField), 'buddho');
       await tester.tap(find.byIcon(Icons.translate_rounded));
       await tester.pump();
-      expect(
-        PaliTransliteration.isRomanPali(textField.controller?.text ?? ''),
-        isFalse,
-      );
+      expect(textField.controller?.text, 'ဗုဒ္ဓော');
 
-      // Script toggle chip in AppBar switches between မြန်မာ and Roman
+      // Script toggle chip in Room AppBar switches between မြန်မာ and Roman
       expect(find.text('မြန်မာ'), findsOneWidget);
       await tester.tap(find.text('မြန်မာ'));
       await tester.pumpAndSettle();
       expect(find.text('Roman'), findsOneWidget);
     });
 
-    testWidgets('opens consolidated room switcher sheet for Public, Direct, and Private', (tester) async {
+    testWidgets('opens dedicated ChatProfileScreen from inbox avatar and saves profile', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PaliChatScreen(isMyanmar: true),
@@ -124,52 +142,28 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('နေ့စဉ် ပါဠိစကားဝိုင်း'), findsOneWidget);
-      expect(find.byIcon(Icons.mic_rounded), findsNothing);
-
-      // Scope choices are tucked neatly inside the Rooms sheet
-      expect(find.text('အများသုံး'), findsNothing);
-      await tester.tap(find.text('အခန်းများ'));
+      // Tap profile avatar in Telegram Inbox AppBar
+      await tester.tap(find.byKey(const Key('chat_inbox_profile_button')));
       await tester.pumpAndSettle();
 
-      expect(find.text('အများသုံး'), findsOneWidget);
-      expect(find.text('တစ်ဦးချင်း'), findsOneWidget);
-      expect(find.text('ကိုယ်ပိုင်အခန်း'), findsOneWidget);
-
-      await tester.tap(find.text('ကိုယ်ပိုင်အခန်း'));
-      await tester.pumpAndSettle();
-      expect(find.text('အခန်းသစ်'), findsOneWidget);
-      expect(find.text('ကုဒ်ဖြင့်ဝင်'), findsOneWidget);
-
-      await tester.tap(find.text('တစ်ဦးချင်း'));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('သီးသန့်စကားပြောရန်'), findsWidgets);
-    });
-
-    testWidgets('sets display name and DM preference via badge dialog', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: PaliChatScreen(isMyanmar: true),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byIcon(Icons.badge_outlined));
-      await tester.pumpAndSettle();
-
-      expect(find.text('သင့်အမည် ထည့်သွင်းပါ'), findsOneWidget);
+      expect(find.text('စကားပြောခန်း ပရိုဖိုင်'), findsOneWidget);
       expect(find.text('ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ'), findsOneWidget);
       expect(find.text('ပါဠိလေ့လာမှု အဆင့်'), findsOneWidget);
-      expect(find.text('Avatar အရောင်'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).first, 'Sīlānanda');
+      await tester.scrollUntilVisible(
+        find.text('သီးသန့်စာ (DM) လက်ခံမည်'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
       expect(find.text('သီးသန့်စာ (DM) လက်ခံမည်'), findsOneWidget);
-      await tester.enterText(find.byType(TextField).last, 'Sīlānanda');
-      await tester.tap(find.text('သိမ်းဆည်းမည်'));
+      await tester.tap(find.text('သိမ်းမည်'));
       await tester.pumpAndSettle();
 
       expect(await PaliChatService.getSavedDisplayName(), 'Sīlānanda');
     });
 
-    testWidgets('Bottom Navigation includes Chat tab and opens embedded chat', (
+    testWidgets('Bottom Navigation includes Chat tab and opens Telegram inbox', (
       tester,
     ) async {
       await tester.pumpWidget(const PaliLearningApp());
@@ -181,7 +175,7 @@ void main() {
 
       expect(find.byType(NavigationBar), findsNothing);
       expect(find.text('ပါဠိစကားပြောခန်း'), findsWidgets);
-      expect(find.text('အခန်းများ'), findsOneWidget);
+      expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.arrow_back_rounded));
       await tester.pumpAndSettle();

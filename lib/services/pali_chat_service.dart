@@ -431,6 +431,7 @@ class PaliChatService {
   static const _preferredScriptKey = 'pali_chat_preferred_script';
   static const _paliLevelKey = 'pali_chat_level';
   static const _avatarColorKey = 'pali_chat_avatar_color';
+  static const _bioKey = 'pali_chat_bio';
   static const _allowedRoomIds = {'general', 'grammar', 'dhamma'};
   static const _privateCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   static Future<bool>? _firebaseInitialization;
@@ -554,6 +555,22 @@ class PaliChatService {
       await prefs.remove(_avatarColorKey);
     } else {
       await prefs.setInt(_avatarColorKey, colorValue);
+    }
+  }
+
+  static Future<String?> getSavedBio() async {
+    final prefs = await SharedPreferences.getInstance();
+    final bio = prefs.getString(_bioKey)?.trim();
+    return (bio == null || bio.isEmpty) ? null : bio;
+  }
+
+  static Future<void> setSavedBio(String bio) async {
+    final prefs = await SharedPreferences.getInstance();
+    final trimmed = bio.trim();
+    if (trimmed.isEmpty) {
+      await prefs.remove(_bioKey);
+    } else {
+      await prefs.setString(_bioKey, trimmed);
     }
   }
 
