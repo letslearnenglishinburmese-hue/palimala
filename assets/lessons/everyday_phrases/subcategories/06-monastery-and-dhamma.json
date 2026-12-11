@@ -1,0 +1,66 @@
+{
+  "titleMm": "ကျောင်းတိုက်နှင့် ဓမ္မဆိုင်ရာ စကားစုများ",
+  "titleEn": "Monastery and Dhamma",
+  "vocabList": [
+    {
+      "paliMm": "ဝန္ဒာမိ ဘန္တေ။",
+      "paliRoman": "Vandāmi bhante.",
+      "translateMm": "အရှင်ဘုရားကို ရှိခိုးပါတယ် ဘုရား။",
+      "translateEn": "I pay homage to you, Venerable Sir."
+    },
+    {
+      "paliMm": "သုခီ ဟောတု၊ အာဝုသော။",
+      "paliRoman": "Sukhī hotu, āvuso.",
+      "translateMm": "ငါ့ရှင် ချမ်းသာပါစေ။",
+      "translateEn": "May you be well, friend."
+    },
+    {
+      "paliMm": "ဝိဟာရံ ဂစ္ဆာမ။",
+      "paliRoman": "Vihāraṃ gacchāma.",
+      "translateMm": "ကျောင်းတိုက်ကို သွားကြစို့။",
+      "translateEn": "Let's go to the monastery."
+    },
+    {
+      "paliMm": "ဓမ္မံ သုဏာမ။",
+      "paliRoman": "Dhammaṃ suṇāma.",
+      "translateMm": "တရားတော်ကို နာကြားကြစို့။",
+      "translateEn": "Let's listen to the Dhamma."
+    },
+    {
+      "paliMm": "ဘာဝနံ အနုယုဉ္ဇာဟိ။",
+      "paliRoman": "Bhāvanaṃ anuyuñjāhi.",
+      "translateMm": "တရားဘာဝနာ အားထုတ်ပါ။",
+      "translateEn": "Practice meditation."
+    },
+    {
+      "paliMm": "သီလံ ရက္ခာမ။",
+      "paliRoman": "Sīlaṃ rakkhāma.",
+      "translateMm": "သီလကို စောင့်ထိန်းကြစို့။",
+      "translateEn": "Let's observe moral precepts."
+    },
+    {
+      "paliMm": "ဒါနံ ဒဒါမ။",
+      "paliRoman": "Dānaṃ dadāma.",
+      "translateMm": "အလှူဒါန ပေးလှူကြစို့။",
+      "translateEn": "Let's practice generosity."
+    },
+    {
+      "paliMm": "သဗ္ဗေ သတ္တာ သုခိတာ ဟောန္တု။",
+      "paliRoman": "Sabbe sattā sukhitā hontu.",
+      "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+      "translateEn": "May all beings be happy."
+    },
+    {
+      "paliMm": "ဘိက္ခာစာရဝေလာ သမ္ပတ္တာ။",
+      "paliRoman": "Bhikkhācāravelā sampattā.",
+      "translateMm": "ဆွမ်းခံကြွချိန် ရောက်ပြီ။",
+      "translateEn": "It's time for alms-round."
+    },
+    {
+      "paliMm": "အပ္ပမာဒေန သမ္ပာဒေထ။",
+      "paliRoman": "Appamādena sampādetha.",
+      "translateMm": "မမေ့မလျော့ သတိတရားနဲ့ ကြိုးစားကြပါ။",
+      "translateEn": "Strive on with mindfulness."
+    }
+  ]
+}

@@ -221,6 +221,24 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
         return Icons.waving_hand_rounded;
       }
       if (text.contains('expression')) return Icons.chat_rounded;
+      if (text.contains('request') || text.contains('assistance')) {
+        return Icons.handshake_rounded;
+      }
+      if (text.contains('question') || text.contains('inquir')) {
+        return Icons.help_outline_rounded;
+      }
+      if (text.contains('time') || text.contains('schedule')) {
+        return Icons.schedule_rounded;
+      }
+      if (text.contains('monastery') || text.contains('dhamma')) {
+        return Icons.self_improvement_rounded;
+      }
+      if (text.contains('travel') || text.contains('direction')) {
+        return Icons.directions_rounded;
+      }
+      if (text.contains('food') || text.contains('health')) {
+        return Icons.restaurant_rounded;
+      }
       return Icons.record_voice_over_rounded;
     }
 

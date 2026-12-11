@@ -1,0 +1,66 @@
+{
+  "titleMm": "အချိန်နှင့် နေ့စဉ်အစီအစဉ် စကားစုများ",
+  "titleEn": "Time and Schedule",
+  "vocabList": [
+    {
+      "paliMm": "အဇ္ဇ ကော ဒိဝသော?",
+      "paliRoman": "Ajja ko divaso?",
+      "translateMm": "ဒီနေ့ ဘာနေ့လဲ။",
+      "translateEn": "What day is today?"
+    },
+    {
+      "paliMm": "ကော ကာလော ဧတရဟိ?",
+      "paliRoman": "Ko kālo etarahi?",
+      "translateMm": "အခု ဘယ်အချိန်ရှိပြီလဲ။",
+      "translateEn": "What time is it now?"
+    },
+    {
+      "paliMm": "အဇ္ဇ သုဘဒိဝသော။",
+      "paliRoman": "Ajja subhadivaso.",
+      "translateMm": "ဒီနေ့ဟာ နေ့ကောင်းတစ်နေ့ပဲ။",
+      "translateEn": "Today is a good day."
+    },
+    {
+      "paliMm": "သွေ ပုန အာဂမိဿာမိ။",
+      "paliRoman": "Sve puna āgamissāmi.",
+      "translateMm": "မနက်ဖြန် ပြန်လာမယ်။",
+      "translateEn": "I'll come again tomorrow."
+    },
+    {
+      "paliMm": "ဟိယျော အဟံ နာဂမာသိံ။",
+      "paliRoman": "Hiyyo ahaṃ nāgamāsiṃ.",
+      "translateMm": "မနေ့က ကျွန်တော် မလာခဲ့ဘူး။",
+      "translateEn": "I didn't come yesterday."
+    },
+    {
+      "paliMm": "ပါတောဝ ဥဋ္ဌဟာဟိ။",
+      "paliRoman": "Pātova uṭṭhahāhi.",
+      "translateMm": "မနက်စောစော ထပါ။",
+      "translateEn": "Wake up early in the morning."
+    },
+    {
+      "paliMm": "သီဃံ ဂစ္ဆာမ။",
+      "paliRoman": "Sīghaṃ gacchāma.",
+      "translateMm": "မြန်မြန် သွားကြစို့။",
+      "translateEn": "Let's go quickly."
+    },
+    {
+      "paliMm": "ဣဒါနိ ကာလော သမ္ပတ္တော။",
+      "paliRoman": "Idāni kālo sampatto.",
+      "translateMm": "အခု အချိန်ကျပြီ။",
+      "translateEn": "Now it's time."
+    },
+    {
+      "paliMm": "မဇ္ဈနှိကေ ဘုဉ္ဇာမ။",
+      "paliRoman": "Majjhanhike bhuñjāma.",
+      "translateMm": "နေ့လယ်စာ စားကြစို့။",
+      "translateEn": "Let's have lunch at noon."
+    },
+    {
+      "paliMm": "သာယနှေ နိဝတ္တိဿာမိ။",
+      "paliRoman": "Sāyanhe nivattissāmi.",
+      "translateMm": "ညနေကျရင် ပြန်လာမယ်။",
+      "translateEn": "I'll return in the evening."
+    }
+  ]
+}

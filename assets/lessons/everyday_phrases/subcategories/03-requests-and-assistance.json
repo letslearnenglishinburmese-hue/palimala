@@ -1,0 +1,66 @@
+{
+  "titleMm": "တောင်းဆိုခြင်းနှင့် အကူအညီတောင်းစကားများ",
+  "titleEn": "Requests and Assistance",
+  "vocabList": [
+    {
+      "paliMm": "ဣဓ အာဂစ္ဆာဟိ။",
+      "paliRoman": "Idha āgacchāhi.",
+      "translateMm": "ဒီကို လာပါ။",
+      "translateEn": "Come here."
+    },
+    {
+      "paliMm": "မံ အနုဂ္ဂဏှာဟိ။",
+      "paliRoman": "Maṃ anuggaṇhāhi.",
+      "translateMm": "ကျွန်တော့်ကို ကူညီပါ။",
+      "translateEn": "Please help me."
+    },
+    {
+      "paliMm": "ဣဒံ မေ ဒေဟိ။",
+      "paliRoman": "Idaṃ me dehi.",
+      "translateMm": "ဒါကို ကျွန်တော့်ကို ပေးပါ။",
+      "translateEn": "Please give me this."
+    },
+    {
+      "paliMm": "ပါနီယံ မေ ဒေဟိ။",
+      "paliRoman": "Pānīyaṃ me dehi.",
+      "translateMm": "ကျွန်တော့်ကို သောက်ရေ ပေးပါ။",
+      "translateEn": "Please give me some drinking water."
+    },
+    {
+      "paliMm": "ဣဓ နိသီဒါဟိ။",
+      "paliRoman": "Idha nisīdāhi.",
+      "translateMm": "ဒီမှာ ထိုင်ပါ။",
+      "translateEn": "Please sit here."
+    },
+    {
+      "paliMm": "ဧတံ ဥဂ္ဂဏှာဟိ။",
+      "paliRoman": "Etaṃ uggaṇhāhi.",
+      "translateMm": "အဲဒါကို ယူပါ။",
+      "translateEn": "Please take that."
+    },
+    {
+      "paliMm": "မယာ သဒ္ဓိံ အာဂစ္ဆာဟိ။",
+      "paliRoman": "Mayā saddhiṃ āgacchāhi.",
+      "translateMm": "ကျွန်တော်နဲ့ အတူ လိုက်ခဲ့ပါ။",
+      "translateEn": "Come with me."
+    },
+    {
+      "paliMm": "ဣဒံ မေ ဒဿေဟိ။",
+      "paliRoman": "Idaṃ me dassehi.",
+      "translateMm": "ဒါကို ကျွန်တော့်ကို ပြပါ။",
+      "translateEn": "Please show me this."
+    },
+    {
+      "paliMm": "ဒွါရံ ဝိဝရာဟိ။",
+      "paliRoman": "Dvāraṃ vivarāhi.",
+      "translateMm": "တံခါး ဖွင့်ပါ။",
+      "translateEn": "Please open the door."
+    },
+    {
+      "paliMm": "ဒွါရံ ထကေဟိ။",
+      "paliRoman": "Dvāraṃ thakehi.",
+      "translateMm": "တံခါး ပိတ်ပါ။",
+      "translateEn": "Please close the door."
+    }
+  ]
+}

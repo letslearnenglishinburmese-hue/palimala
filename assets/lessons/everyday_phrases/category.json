@@ -4,6 +4,12 @@
   "icon": "record_voice_over_rounded",
   "subCategoryFiles": [
     "subcategories/01-greetings-and-courtesy.json",
-    "subcategories/02-useful-short-expressions.json"
+    "subcategories/02-useful-short-expressions.json",
+    "subcategories/03-requests-and-assistance.json",
+    "subcategories/04-questions-and-inquiries.json",
+    "subcategories/05-time-and-schedule.json",
+    "subcategories/06-monastery-and-dhamma.json",
+    "subcategories/07-travel-and-directions.json",
+    "subcategories/08-food-and-health.json"
   ]
 }

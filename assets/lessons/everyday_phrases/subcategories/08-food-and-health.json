@@ -1,0 +1,66 @@
+{
+  "titleMm": "အစားအသောက်နှင့် ကျန်းမာရေး စကားစုများ",
+  "titleEn": "Food and Health",
+  "vocabList": [
+    {
+      "paliMm": "ဘောဇနံ ဘုဉ္ဇာမ။",
+      "paliRoman": "Bhojanaṃ bhuñjāma.",
+      "translateMm": "ထမင်းစားကြစို့။",
+      "translateEn": "Let's eat a meal."
+    },
+    {
+      "paliMm": "မယှံ ဇိဃစ္ဆာ ဥပ္ပဇ္ဇတိ။",
+      "paliRoman": "Mayhaṃ jighacchā uppajjati.",
+      "translateMm": "ကျွန်တော် ဗိုက်ဆာနေတယ်။",
+      "translateEn": "I'm hungry."
+    },
+    {
+      "paliMm": "မယှံ ပိပါသာ ဥပ္ပဇ္ဇတိ။",
+      "paliRoman": "Mayhaṃ pipāsā uppajjati.",
+      "translateMm": "ကျွန်တော် ရေငတ်နေတယ်။",
+      "translateEn": "I'm thirsty."
+    },
+    {
+      "paliMm": "ဣဒံ ဘောဇနံ အတိမဓုရံ။",
+      "paliRoman": "Idaṃ bhojanaṃ atimadhuraṃ.",
+      "translateMm": "ဒီအစားအစာက အရမ်းအရသာရှိတယ်။",
+      "translateEn": "This food is very delicious."
+    },
+    {
+      "paliMm": "အလံ၊ ပရိပုဏ္ဏော အသ္မိ။",
+      "paliRoman": "Alaṃ, paripuṇṇo asmi.",
+      "translateMm": "တော်ပြီ၊ ကျွန်တော် ဗိုက်ပြည့်ပြီ။",
+      "translateEn": "Enough, I'm full."
+    },
+    {
+      "paliMm": "မယှံ သီသံ ရုဇတိ။",
+      "paliRoman": "Mayhaṃ sīsaṃ rujati.",
+      "translateMm": "ကျွန်တော် ခေါင်းကိုက်နေတယ်။",
+      "translateEn": "I have a headache."
+    },
+    {
+      "paliMm": "အဟံ ဂိလာနော အသ္မိ။",
+      "paliRoman": "Ahaṃ gilāno asmi.",
+      "translateMm": "ကျွန်တော် နေမကောင်းဘူး။",
+      "translateEn": "I am unwell."
+    },
+    {
+      "paliMm": "ဘိသက္ကဿ သန္တိကံ ဂစ္ဆာမ။",
+      "paliRoman": "Bhisakkassa santikaṃ gacchāma.",
+      "translateMm": "ဆရာဝန်ဆီ သွားကြစို့။",
+      "translateEn": "Let's go to the doctor."
+    },
+    {
+      "paliMm": "ဩသဓံ ပိဝါဟိ။",
+      "paliRoman": "Osadhaṃ pivāhi.",
+      "translateMm": "ဆေးသောက်ပါ။",
+      "translateEn": "Take your medicine."
+    },
+    {
+      "paliMm": "ဝိဿမာဟိ၊ မာ ကိလမိ။",
+      "paliRoman": "Vissamāhi, mā kilami.",
+      "translateMm": "အနားယူပါ၊ မပင်ပန်းစေနဲ့။",
+      "translateEn": "Rest well, don't overtire yourself."
+    }
+  ]
+}

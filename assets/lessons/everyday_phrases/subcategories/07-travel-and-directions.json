@@ -1,0 +1,66 @@
+{
+  "titleMm": "ခရီးသွားခြင်းနှင့် လမ်းညွှန်စကားစုများ",
+  "titleEn": "Travel and Directions",
+  "vocabList": [
+    {
+      "paliMm": "မဂ္ဂံ မေ အာစိက္ခာဟိ။",
+      "paliRoman": "Maggaṃ me ācikkhāhi.",
+      "translateMm": "ကျွန်တော့်ကို လမ်းညွှန်ပြပေးပါ။",
+      "translateEn": "Please show me the way."
+    },
+    {
+      "paliMm": "ဥဇုကံ ဂစ္ဆာဟိ။",
+      "paliRoman": "Ujukaṃ gacchāhi.",
+      "translateMm": "တည့်တည့် သွားပါ။",
+      "translateEn": "Go straight ahead."
+    },
+    {
+      "paliMm": "ဒက္ခိဏတော နိဝတ္တာဟိ။",
+      "paliRoman": "Dakkhiṇato nivattāhi.",
+      "translateMm": "ညာဘက်ကို ကွေ့ပါ။",
+      "translateEn": "Turn to the right."
+    },
+    {
+      "paliMm": "ဝါမတော နိဝတ္တာဟိ။",
+      "paliRoman": "Vāmato nivattāhi.",
+      "translateMm": "ဘယ်ဘက်ကို ကွေ့ပါ။",
+      "translateEn": "Turn to the left."
+    },
+    {
+      "paliMm": "အာသန္နေ ဝိဟာရော အတ္ထိ။",
+      "paliRoman": "Āsanne vihāro atthi.",
+      "translateMm": "အနီးအနားမှာ ကျောင်းတိုက် ရှိတယ်။",
+      "translateEn": "There's a monastery nearby."
+    },
+    {
+      "paliMm": "ဒူရေ နဂရံ အတ္ထိ။",
+      "paliRoman": "Dūre nagaraṃ atthi.",
+      "translateMm": "မြို့က အဝေးကြီးမှာ ရှိတယ်။",
+      "translateEn": "The city is far away."
+    },
+    {
+      "paliMm": "ဣဓ တိဋ္ဌာဟိ။",
+      "paliRoman": "Idha tiṭṭhāhi.",
+      "translateMm": "ဒီမှာ ရပ်ပါ။",
+      "translateEn": "Stop here."
+    },
+    {
+      "paliMm": "သုခေန ဂစ္ဆာဟိ။",
+      "paliRoman": "Sukhena gacchāhi.",
+      "translateMm": "ဘေးကင်းချမ်းသာစွာ သွားပါ။",
+      "translateEn": "Have a safe journey."
+    },
+    {
+      "paliMm": "မယံ နိဝတ္တာမ။",
+      "paliRoman": "Mayaṃ nivattāma.",
+      "translateMm": "ငါတို့ ပြန်ကြစို့။",
+      "translateEn": "Let's go back."
+    },
+    {
+      "paliMm": "အာဂန္တုကော အဟံ အသ္မိ။",
+      "paliRoman": "Āgantuko ahaṃ asmi.",
+      "translateMm": "ကျွန်တော် ဧည့်သည်ပါ။",
+      "translateEn": "I am a visitor."
+    }
+  ]
+}

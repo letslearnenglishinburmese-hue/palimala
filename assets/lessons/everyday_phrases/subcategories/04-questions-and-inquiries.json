@@ -1,0 +1,66 @@
+{
+  "titleMm": "မေးမြန်းခြင်းနှင့် စုံစမ်းစကားများ",
+  "titleEn": "Questions and Inquiries",
+  "vocabList": [
+    {
+      "paliMm": "တဝ ကိံ နာမံ?",
+      "paliRoman": "Tava kiṃ nāmaṃ?",
+      "translateMm": "မင်းနာမည် ဘယ်လိုခေါ်လဲ။",
+      "translateEn": "What's your name?"
+    },
+    {
+      "paliMm": "ကုဟိံ ဂစ္ဆသိ?",
+      "paliRoman": "Kuhiṃ gacchasi?",
+      "translateMm": "ဘယ်ကို သွားမလို့လဲ။",
+      "translateEn": "Where are you going?"
+    },
+    {
+      "paliMm": "ကုတော အာဂစ္ဆသိ?",
+      "paliRoman": "Kuto āgacchasi?",
+      "translateMm": "ဘယ်က လာတာလဲ။",
+      "translateEn": "Where are you coming from?"
+    },
+    {
+      "paliMm": "ကိံ ကရောသိ?",
+      "paliRoman": "Kiṃ karosi?",
+      "translateMm": "ဘာလုပ်နေတာလဲ။",
+      "translateEn": "What are you doing?"
+    },
+    {
+      "paliMm": "ဣဒံ ကိံ နာမ?",
+      "paliRoman": "Idaṃ kiṃ nāma?",
+      "translateMm": "ဒါ ဘာလဲ (ဘာခေါ်လဲ)။",
+      "translateEn": "What is this called?"
+    },
+    {
+      "paliMm": "ကဒါ အာဂမိဿသိ?",
+      "paliRoman": "Kadā āgamissasi?",
+      "translateMm": "ဘယ်တော့ ပြန်လာမှာလဲ။",
+      "translateEn": "When will you come?"
+    },
+    {
+      "paliMm": "ကိတ္တကံ မူလံ?",
+      "paliRoman": "Kittakaṃ mūlaṃ?",
+      "translateMm": "ဈေးဘယ်လောက်လဲ။",
+      "translateEn": "How much does it cost?"
+    },
+    {
+      "paliMm": "ကထံ တွံ ဇာနာသိ?",
+      "paliRoman": "Kathaṃ tvaṃ jānāsi?",
+      "translateMm": "မင်း ဘယ်လိုသိတာလဲ။",
+      "translateEn": "How do you know?"
+    },
+    {
+      "paliMm": "ကော ဧသော?",
+      "paliRoman": "Ko eso?",
+      "translateMm": "သူက ဘယ်သူလဲ။",
+      "translateEn": "Who is that?"
+    },
+    {
+      "paliMm": "ကိမတ္ထံ အာဂတော အသိ?",
+      "paliRoman": "Kimatthaṃ āgato asi?",
+      "translateMm": "ဘာကိစ္စနဲ့ လာတာလဲ။",
+      "translateEn": "Why did you come?"
+    }
+  ]
+}

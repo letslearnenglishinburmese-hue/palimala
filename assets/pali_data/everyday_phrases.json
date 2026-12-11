@@ -146,6 +146,402 @@
           "translateEn": "Don't be afraid."
         }
       ]
+    },
+    {
+      "titleMm": "တောင်းဆိုခြင်းနှင့် အကူအညီတောင်းစကားများ",
+      "titleEn": "Requests and Assistance",
+      "vocabList": [
+        {
+          "paliMm": "ဣဓ အာဂစ္ဆာဟိ။",
+          "paliRoman": "Idha āgacchāhi.",
+          "translateMm": "ဒီကို လာပါ။",
+          "translateEn": "Come here."
+        },
+        {
+          "paliMm": "မံ အနုဂ္ဂဏှာဟိ။",
+          "paliRoman": "Maṃ anuggaṇhāhi.",
+          "translateMm": "ကျွန်တော့်ကို ကူညီပါ။",
+          "translateEn": "Please help me."
+        },
+        {
+          "paliMm": "ဣဒံ မေ ဒေဟိ။",
+          "paliRoman": "Idaṃ me dehi.",
+          "translateMm": "ဒါကို ကျွန်တော့်ကို ပေးပါ။",
+          "translateEn": "Please give me this."
+        },
+        {
+          "paliMm": "ပါနီယံ မေ ဒေဟိ။",
+          "paliRoman": "Pānīyaṃ me dehi.",
+          "translateMm": "ကျွန်တော့်ကို သောက်ရေ ပေးပါ။",
+          "translateEn": "Please give me some drinking water."
+        },
+        {
+          "paliMm": "ဣဓ နိသီဒါဟိ။",
+          "paliRoman": "Idha nisīdāhi.",
+          "translateMm": "ဒီမှာ ထိုင်ပါ။",
+          "translateEn": "Please sit here."
+        },
+        {
+          "paliMm": "ဧတံ ဥဂ္ဂဏှာဟိ။",
+          "paliRoman": "Etaṃ uggaṇhāhi.",
+          "translateMm": "အဲဒါကို ယူပါ။",
+          "translateEn": "Please take that."
+        },
+        {
+          "paliMm": "မယာ သဒ္ဓိံ အာဂစ္ဆာဟိ။",
+          "paliRoman": "Mayā saddhiṃ āgacchāhi.",
+          "translateMm": "ကျွန်တော်နဲ့ အတူ လိုက်ခဲ့ပါ။",
+          "translateEn": "Come with me."
+        },
+        {
+          "paliMm": "ဣဒံ မေ ဒဿေဟိ။",
+          "paliRoman": "Idaṃ me dassehi.",
+          "translateMm": "ဒါကို ကျွန်တော့်ကို ပြပါ။",
+          "translateEn": "Please show me this."
+        },
+        {
+          "paliMm": "ဒွါရံ ဝိဝရာဟိ။",
+          "paliRoman": "Dvāraṃ vivarāhi.",
+          "translateMm": "တံခါး ဖွင့်ပါ။",
+          "translateEn": "Please open the door."
+        },
+        {
+          "paliMm": "ဒွါရံ ထကေဟိ။",
+          "paliRoman": "Dvāraṃ thakehi.",
+          "translateMm": "တံခါး ပိတ်ပါ။",
+          "translateEn": "Please close the door."
+        }
+      ]
+    },
+    {
+      "titleMm": "မေးမြန်းခြင်းနှင့် စုံစမ်းစကားများ",
+      "titleEn": "Questions and Inquiries",
+      "vocabList": [
+        {
+          "paliMm": "တဝ ကိံ နာမံ?",
+          "paliRoman": "Tava kiṃ nāmaṃ?",
+          "translateMm": "မင်းနာမည် ဘယ်လိုခေါ်လဲ။",
+          "translateEn": "What's your name?"
+        },
+        {
+          "paliMm": "ကုဟိံ ဂစ္ဆသိ?",
+          "paliRoman": "Kuhiṃ gacchasi?",
+          "translateMm": "ဘယ်ကို သွားမလို့လဲ။",
+          "translateEn": "Where are you going?"
+        },
+        {
+          "paliMm": "ကုတော အာဂစ္ဆသိ?",
+          "paliRoman": "Kuto āgacchasi?",
+          "translateMm": "ဘယ်က လာတာလဲ။",
+          "translateEn": "Where are you coming from?"
+        },
+        {
+          "paliMm": "ကိံ ကရောသိ?",
+          "paliRoman": "Kiṃ karosi?",
+          "translateMm": "ဘာလုပ်နေတာလဲ။",
+          "translateEn": "What are you doing?"
+        },
+        {
+          "paliMm": "ဣဒံ ကိံ နာမ?",
+          "paliRoman": "Idaṃ kiṃ nāma?",
+          "translateMm": "ဒါ ဘာလဲ (ဘာခေါ်လဲ)။",
+          "translateEn": "What is this called?"
+        },
+        {
+          "paliMm": "ကဒါ အာဂမိဿသိ?",
+          "paliRoman": "Kadā āgamissasi?",
+          "translateMm": "ဘယ်တော့ ပြန်လာမှာလဲ။",
+          "translateEn": "When will you come?"
+        },
+        {
+          "paliMm": "ကိတ္တကံ မူလံ?",
+          "paliRoman": "Kittakaṃ mūlaṃ?",
+          "translateMm": "ဈေးဘယ်လောက်လဲ။",
+          "translateEn": "How much does it cost?"
+        },
+        {
+          "paliMm": "ကထံ တွံ ဇာနာသိ?",
+          "paliRoman": "Kathaṃ tvaṃ jānāsi?",
+          "translateMm": "မင်း ဘယ်လိုသိတာလဲ။",
+          "translateEn": "How do you know?"
+        },
+        {
+          "paliMm": "ကော ဧသော?",
+          "paliRoman": "Ko eso?",
+          "translateMm": "သူက ဘယ်သူလဲ။",
+          "translateEn": "Who is that?"
+        },
+        {
+          "paliMm": "ကိမတ္ထံ အာဂတော အသိ?",
+          "paliRoman": "Kimatthaṃ āgato asi?",
+          "translateMm": "ဘာကိစ္စနဲ့ လာတာလဲ။",
+          "translateEn": "Why did you come?"
+        }
+      ]
+    },
+    {
+      "titleMm": "အချိန်နှင့် နေ့စဉ်အစီအစဉ် စကားစုများ",
+      "titleEn": "Time and Schedule",
+      "vocabList": [
+        {
+          "paliMm": "အဇ္ဇ ကော ဒိဝသော?",
+          "paliRoman": "Ajja ko divaso?",
+          "translateMm": "ဒီနေ့ ဘာနေ့လဲ။",
+          "translateEn": "What day is today?"
+        },
+        {
+          "paliMm": "ကော ကာလော ဧတရဟိ?",
+          "paliRoman": "Ko kālo etarahi?",
+          "translateMm": "အခု ဘယ်အချိန်ရှိပြီလဲ။",
+          "translateEn": "What time is it now?"
+        },
+        {
+          "paliMm": "အဇ္ဇ သုဘဒိဝသော။",
+          "paliRoman": "Ajja subhadivaso.",
+          "translateMm": "ဒီနေ့ဟာ နေ့ကောင်းတစ်နေ့ပဲ။",
+          "translateEn": "Today is a good day."
+        },
+        {
+          "paliMm": "သွေ ပုန အာဂမိဿာမိ။",
+          "paliRoman": "Sve puna āgamissāmi.",
+          "translateMm": "မနက်ဖြန် ပြန်လာမယ်။",
+          "translateEn": "I'll come again tomorrow."
+        },
+        {
+          "paliMm": "ဟိယျော အဟံ နာဂမာသိံ။",
+          "paliRoman": "Hiyyo ahaṃ nāgamāsiṃ.",
+          "translateMm": "မနေ့က ကျွန်တော် မလာခဲ့ဘူး။",
+          "translateEn": "I didn't come yesterday."
+        },
+        {
+          "paliMm": "ပါတောဝ ဥဋ္ဌဟာဟိ။",
+          "paliRoman": "Pātova uṭṭhahāhi.",
+          "translateMm": "မနက်စောစော ထပါ။",
+          "translateEn": "Wake up early in the morning."
+        },
+        {
+          "paliMm": "သီဃံ ဂစ္ဆာမ။",
+          "paliRoman": "Sīghaṃ gacchāma.",
+          "translateMm": "မြန်မြန် သွားကြစို့။",
+          "translateEn": "Let's go quickly."
+        },
+        {
+          "paliMm": "ဣဒါနိ ကာလော သမ္ပတ္တော။",
+          "paliRoman": "Idāni kālo sampatto.",
+          "translateMm": "အခု အချိန်ကျပြီ။",
+          "translateEn": "Now it's time."
+        },
+        {
+          "paliMm": "မဇ္ဈနှိကေ ဘုဉ္ဇာမ။",
+          "paliRoman": "Majjhanhike bhuñjāma.",
+          "translateMm": "နေ့လယ်စာ စားကြစို့။",
+          "translateEn": "Let's have lunch at noon."
+        },
+        {
+          "paliMm": "သာယနှေ နိဝတ္တိဿာမိ။",
+          "paliRoman": "Sāyanhe nivattissāmi.",
+          "translateMm": "ညနေကျရင် ပြန်လာမယ်။",
+          "translateEn": "I'll return in the evening."
+        }
+      ]
+    },
+    {
+      "titleMm": "ကျောင်းတိုက်နှင့် ဓမ္မဆိုင်ရာ စကားစုများ",
+      "titleEn": "Monastery and Dhamma",
+      "vocabList": [
+        {
+          "paliMm": "ဝန္ဒာမိ ဘန္တေ။",
+          "paliRoman": "Vandāmi bhante.",
+          "translateMm": "အရှင်ဘုရားကို ရှိခိုးပါတယ် ဘုရား။",
+          "translateEn": "I pay homage to you, Venerable Sir."
+        },
+        {
+          "paliMm": "သုခီ ဟောတု၊ အာဝုသော။",
+          "paliRoman": "Sukhī hotu, āvuso.",
+          "translateMm": "ငါ့ရှင် ချမ်းသာပါစေ။",
+          "translateEn": "May you be well, friend."
+        },
+        {
+          "paliMm": "ဝိဟာရံ ဂစ္ဆာမ။",
+          "paliRoman": "Vihāraṃ gacchāma.",
+          "translateMm": "ကျောင်းတိုက်ကို သွားကြစို့။",
+          "translateEn": "Let's go to the monastery."
+        },
+        {
+          "paliMm": "ဓမ္မံ သုဏာမ။",
+          "paliRoman": "Dhammaṃ suṇāma.",
+          "translateMm": "တရားတော်ကို နာကြားကြစို့။",
+          "translateEn": "Let's listen to the Dhamma."
+        },
+        {
+          "paliMm": "ဘာဝနံ အနုယုဉ္ဇာဟိ။",
+          "paliRoman": "Bhāvanaṃ anuyuñjāhi.",
+          "translateMm": "တရားဘာဝနာ အားထုတ်ပါ။",
+          "translateEn": "Practice meditation."
+        },
+        {
+          "paliMm": "သီလံ ရက္ခာမ။",
+          "paliRoman": "Sīlaṃ rakkhāma.",
+          "translateMm": "သီလကို စောင့်ထိန်းကြစို့။",
+          "translateEn": "Let's observe moral precepts."
+        },
+        {
+          "paliMm": "ဒါနံ ဒဒါမ။",
+          "paliRoman": "Dānaṃ dadāma.",
+          "translateMm": "အလှူဒါန ပေးလှူကြစို့။",
+          "translateEn": "Let's practice generosity."
+        },
+        {
+          "paliMm": "သဗ္ဗေ သတ္တာ သုခိတာ ဟောန္တု။",
+          "paliRoman": "Sabbe sattā sukhitā hontu.",
+          "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+          "translateEn": "May all beings be happy."
+        },
+        {
+          "paliMm": "ဘိက္ခာစာရဝေလာ သမ္ပတ္တာ။",
+          "paliRoman": "Bhikkhācāravelā sampattā.",
+          "translateMm": "ဆွမ်းခံကြွချိန် ရောက်ပြီ။",
+          "translateEn": "It's time for alms-round."
+        },
+        {
+          "paliMm": "အပ္ပမာဒေန သမ္ပာဒေထ။",
+          "paliRoman": "Appamādena sampādetha.",
+          "translateMm": "မမေ့မလျော့ သတိတရားနဲ့ ကြိုးစားကြပါ။",
+          "translateEn": "Strive on with mindfulness."
+        }
+      ]
+    },
+    {
+      "titleMm": "ခရီးသွားခြင်းနှင့် လမ်းညွှန်စကားစုများ",
+      "titleEn": "Travel and Directions",
+      "vocabList": [
+        {
+          "paliMm": "မဂ္ဂံ မေ အာစိက္ခာဟိ။",
+          "paliRoman": "Maggaṃ me ācikkhāhi.",
+          "translateMm": "ကျွန်တော့်ကို လမ်းညွှန်ပြပေးပါ။",
+          "translateEn": "Please show me the way."
+        },
+        {
+          "paliMm": "ဥဇုကံ ဂစ္ဆာဟိ။",
+          "paliRoman": "Ujukaṃ gacchāhi.",
+          "translateMm": "တည့်တည့် သွားပါ။",
+          "translateEn": "Go straight ahead."
+        },
+        {
+          "paliMm": "ဒက္ခိဏတော နိဝတ္တာဟိ။",
+          "paliRoman": "Dakkhiṇato nivattāhi.",
+          "translateMm": "ညာဘက်ကို ကွေ့ပါ။",
+          "translateEn": "Turn to the right."
+        },
+        {
+          "paliMm": "ဝါမတော နိဝတ္တာဟိ။",
+          "paliRoman": "Vāmato nivattāhi.",
+          "translateMm": "ဘယ်ဘက်ကို ကွေ့ပါ။",
+          "translateEn": "Turn to the left."
+        },
+        {
+          "paliMm": "အာသန္နေ ဝိဟာရော အတ္ထိ။",
+          "paliRoman": "Āsanne vihāro atthi.",
+          "translateMm": "အနီးအနားမှာ ကျောင်းတိုက် ရှိတယ်။",
+          "translateEn": "There's a monastery nearby."
+        },
+        {
+          "paliMm": "ဒူရေ နဂရံ အတ္ထိ။",
+          "paliRoman": "Dūre nagaraṃ atthi.",
+          "translateMm": "မြို့က အဝေးကြီးမှာ ရှိတယ်။",
+          "translateEn": "The city is far away."
+        },
+        {
+          "paliMm": "ဣဓ တိဋ္ဌာဟိ။",
+          "paliRoman": "Idha tiṭṭhāhi.",
+          "translateMm": "ဒီမှာ ရပ်ပါ။",
+          "translateEn": "Stop here."
+        },
+        {
+          "paliMm": "သုခေန ဂစ္ဆာဟိ။",
+          "paliRoman": "Sukhena gacchāhi.",
+          "translateMm": "ဘေးကင်းချမ်းသာစွာ သွားပါ။",
+          "translateEn": "Have a safe journey."
+        },
+        {
+          "paliMm": "မယံ နိဝတ္တာမ။",
+          "paliRoman": "Mayaṃ nivattāma.",
+          "translateMm": "ငါတို့ ပြန်ကြစို့။",
+          "translateEn": "Let's go back."
+        },
+        {
+          "paliMm": "အာဂန္တုကော အဟံ အသ္မိ။",
+          "paliRoman": "Āgantuko ahaṃ asmi.",
+          "translateMm": "ကျွန်တော် ဧည့်သည်ပါ။",
+          "translateEn": "I am a visitor."
+        }
+      ]
+    },
+    {
+      "titleMm": "အစားအသောက်နှင့် ကျန်းမာရေး စကားစုများ",
+      "titleEn": "Food and Health",
+      "vocabList": [
+        {
+          "paliMm": "ဘောဇနံ ဘုဉ္ဇာမ။",
+          "paliRoman": "Bhojanaṃ bhuñjāma.",
+          "translateMm": "ထမင်းစားကြစို့။",
+          "translateEn": "Let's eat a meal."
+        },
+        {
+          "paliMm": "မယှံ ဇိဃစ္ဆာ ဥပ္ပဇ္ဇတိ။",
+          "paliRoman": "Mayhaṃ jighacchā uppajjati.",
+          "translateMm": "ကျွန်တော် ဗိုက်ဆာနေတယ်။",
+          "translateEn": "I'm hungry."
+        },
+        {
+          "paliMm": "မယှံ ပိပါသာ ဥပ္ပဇ္ဇတိ။",
+          "paliRoman": "Mayhaṃ pipāsā uppajjati.",
+          "translateMm": "ကျွန်တော် ရေငတ်နေတယ်။",
+          "translateEn": "I'm thirsty."
+        },
+        {
+          "paliMm": "ဣဒံ ဘောဇနံ အတိမဓုရံ။",
+          "paliRoman": "Idaṃ bhojanaṃ atimadhuraṃ.",
+          "translateMm": "ဒီအစားအစာက အရမ်းအရသာရှိတယ်။",
+          "translateEn": "This food is very delicious."
+        },
+        {
+          "paliMm": "အလံ၊ ပရိပုဏ္ဏော အသ္မိ။",
+          "paliRoman": "Alaṃ, paripuṇṇo asmi.",
+          "translateMm": "တော်ပြီ၊ ကျွန်တော် ဗိုက်ပြည့်ပြီ။",
+          "translateEn": "Enough, I'm full."
+        },
+        {
+          "paliMm": "မယှံ သီသံ ရုဇတိ။",
+          "paliRoman": "Mayhaṃ sīsaṃ rujati.",
+          "translateMm": "ကျွန်တော် ခေါင်းကိုက်နေတယ်။",
+          "translateEn": "I have a headache."
+        },
+        {
+          "paliMm": "အဟံ ဂိလာနော အသ္မိ။",
+          "paliRoman": "Ahaṃ gilāno asmi.",
+          "translateMm": "ကျွန်တော် နေမကောင်းဘူး။",
+          "translateEn": "I am unwell."
+        },
+        {
+          "paliMm": "ဘိသက္ကဿ သန္တိကံ ဂစ္ဆာမ။",
+          "paliRoman": "Bhisakkassa santikaṃ gacchāma.",
+          "translateMm": "ဆရာဝန်ဆီ သွားကြစို့။",
+          "translateEn": "Let's go to the doctor."
+        },
+        {
+          "paliMm": "ဩသဓံ ပိဝါဟိ။",
+          "paliRoman": "Osadhaṃ pivāhi.",
+          "translateMm": "ဆေးသောက်ပါ။",
+          "translateEn": "Take your medicine."
+        },
+        {
+          "paliMm": "ဝိဿမာဟိ၊ မာ ကိလမိ။",
+          "paliRoman": "Vissamāhi, mā kilami.",
+          "translateMm": "အနားယူပါ၊ မပင်ပန်းစေနဲ့။",
+          "translateEn": "Rest well, don't overtire yourself."
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-11T16:09:07.293317Z",
+  "version": "2026-12-11T17:24:00.524342Z",
   "datasets": [
     {
       "id": "nouns",
@@ -88,8 +88,8 @@
       "icon": "record_voice_over_rounded",
       "asset": "assets/pali_data/everyday_phrases.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/everyday_phrases.json",
-      "sha256": "8a99f2320220ea42174ee811536c38e44e08bf0ca895702e600ec36dde09e60c",
-      "bytes": 6301
+      "sha256": "82a7106a2b37bfe95b230829069f53522a8871ea139f12752d501b4ab7689beb",
+      "bytes": 24151
     },
     {
       "id": "conversation_patterns",
