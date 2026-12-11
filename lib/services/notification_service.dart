@@ -123,7 +123,7 @@ class NotificationService {
       const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
       const darwinInit = DarwinInitializationSettings();
       await _plugin.initialize(
-        settings: const InitializationSettings(
+        const InitializationSettings(
           android: androidInit,
           iOS: darwinInit,
           macOS: darwinInit,
@@ -291,7 +291,7 @@ class NotificationService {
     await initialize();
     for (var id = _vocabIdBase; id < _vocabIdBase + _maxScheduledVocabIds; id++) {
       try {
-        await _plugin.cancel(id: id);
+        await _plugin.cancel(id);
       } on Object {
         // Ignore in test environments
       }
@@ -335,11 +335,11 @@ class NotificationService {
         );
         try {
           await _plugin.zonedSchedule(
-            id: nextId++,
-            title: msg.title,
-            body: msg.body,
-            scheduledDate: tz.TZDateTime.from(scheduled, tz.local),
-            notificationDetails: NotificationDetails(
+            nextId++,
+            msg.title,
+            msg.body,
+            tz.TZDateTime.from(scheduled, tz.local),
+            NotificationDetails(
               android: AndroidNotificationDetails(
                 _vocabChannelId,
                 'Pāḷi Vocabulary Reminders',
@@ -404,10 +404,10 @@ class NotificationService {
     await initialize();
     try {
       await _plugin.show(
-        id: id,
-        title: title,
-        body: body,
-        notificationDetails: NotificationDetails(
+        id,
+        title,
+        body,
+        NotificationDetails(
           android: AndroidNotificationDetails(
             channelId,
             channelName,
