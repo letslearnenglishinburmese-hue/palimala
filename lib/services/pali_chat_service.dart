@@ -11,6 +11,8 @@ import '../firebase_options.dart';
 
 enum ChatScope { publicRoom, directMessage, privateRoom }
 
+enum PaliChatScript { myanmar, roman }
+
 const List<String> kPaliReactionKeys = ['sadhu', 'like', 'helpful'];
 
 class ChatRoomInfo {
@@ -426,6 +428,9 @@ class PaliChatService {
   static const _displayNameKey = 'pali_chat_display_name';
   static const _blockedUidsKey = 'pali_chat_blocked_uids';
   static const _allowDmKey = 'pali_chat_allow_dm';
+  static const _preferredScriptKey = 'pali_chat_preferred_script';
+  static const _paliLevelKey = 'pali_chat_level';
+  static const _avatarColorKey = 'pali_chat_avatar_color';
   static const _allowedRoomIds = {'general', 'grammar', 'dhamma'};
   static const _privateCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   static Future<bool>? _firebaseInitialization;
@@ -508,6 +513,48 @@ class PaliChatService {
   static Future<bool> getAllowDm() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_allowDmKey) ?? true;
+  }
+
+  static Future<PaliChatScript> getPreferredScript({
+    bool defaultMyanmar = true,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_preferredScriptKey);
+    if (raw == 'roman') return PaliChatScript.roman;
+    if (raw == 'myanmar') return PaliChatScript.myanmar;
+    return defaultMyanmar ? PaliChatScript.myanmar : PaliChatScript.roman;
+  }
+
+  static Future<void> setPreferredScript(PaliChatScript script) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _preferredScriptKey,
+      script == PaliChatScript.roman ? 'roman' : 'myanmar',
+    );
+  }
+
+  static Future<String> getSavedPaliLevel() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_paliLevelKey) ?? 'beginner';
+  }
+
+  static Future<void> setSavedPaliLevel(String level) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_paliLevelKey, level);
+  }
+
+  static Future<int?> getSavedAvatarColor() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(_avatarColorKey);
+  }
+
+  static Future<void> setSavedAvatarColor(int? colorValue) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (colorValue == null) {
+      await prefs.remove(_avatarColorKey);
+    } else {
+      await prefs.setInt(_avatarColorKey, colorValue);
+    }
   }
 
   static Future<void> setAllowDm(bool allow) async {

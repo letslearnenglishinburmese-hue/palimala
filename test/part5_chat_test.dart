@@ -44,6 +44,18 @@ void main() {
       expect(PaliChatService.isValidPrivateCode('A3K9P2'), isTrue);
       expect(PaliChatService.isValidPrivateCode('a3k9p2'), isTrue);
       expect(PaliChatService.isValidPrivateCode('123'), isFalse);
+
+      expect(await PaliChatService.getPreferredScript(), PaliChatScript.myanmar);
+      await PaliChatService.setPreferredScript(PaliChatScript.roman);
+      expect(await PaliChatService.getPreferredScript(), PaliChatScript.roman);
+
+      expect(await PaliChatService.getSavedPaliLevel(), 'beginner');
+      await PaliChatService.setSavedPaliLevel('intermediate');
+      expect(await PaliChatService.getSavedPaliLevel(), 'intermediate');
+
+      expect(await PaliChatService.getSavedAvatarColor(), isNull);
+      await PaliChatService.setSavedAvatarColor(0xFF1565C0);
+      expect(await PaliChatService.getSavedAvatarColor(), 0xFF1565C0);
     });
 
     test('supports sentence starters, daily prompts and dual-script transliteration', () {
@@ -82,12 +94,26 @@ void main() {
       expect(find.text('သဒ္ဒါနှင့် ဝါကျအမေးအဖြေ'), findsNothing);
       expect(find.text('ဓမ္မစာပေ ဆွေးနွေးခန်း'), findsNothing);
 
-      // Diacritic key inserts into composer
+      // Diacritic key inserts into composer & live script converter works
       await tester.tap(find.text('ā'));
       await tester.pump();
 
       final textField = tester.widget<TextField>(find.byType(TextField));
       expect(textField.controller?.text, 'ā');
+
+      await tester.enterText(find.byType(TextField), 'buddho');
+      await tester.tap(find.byIcon(Icons.translate_rounded));
+      await tester.pump();
+      expect(
+        PaliTransliteration.isRomanPali(textField.controller?.text ?? ''),
+        isFalse,
+      );
+
+      // Script toggle chip in AppBar switches between မြန်မာ and Roman
+      expect(find.text('မြန်မာ'), findsOneWidget);
+      await tester.tap(find.text('မြန်မာ'));
+      await tester.pumpAndSettle();
+      expect(find.text('Roman'), findsOneWidget);
     });
 
     testWidgets('opens consolidated room switcher sheet for Public, Direct, and Private', (tester) async {
@@ -132,6 +158,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('သင့်အမည် ထည့်သွင်းပါ'), findsOneWidget);
+      expect(find.text('ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ'), findsOneWidget);
+      expect(find.text('ပါဠိလေ့လာမှု အဆင့်'), findsOneWidget);
+      expect(find.text('Avatar အရောင်'), findsOneWidget);
       expect(find.text('သီးသန့်စာ (DM) လက်ခံမည်'), findsOneWidget);
       await tester.enterText(find.byType(TextField).last, 'Sīlānanda');
       await tester.tap(find.text('သိမ်းဆည်းမည်'));
