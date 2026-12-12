@@ -287,8 +287,7 @@ service cloud.firestore {
 
     // Invite-code private study rooms and messages.
     match /private_rooms/{roomCode} {
-      allow get: if signedIn()
-        && (resource == null || request.auth.uid in resource.data.memberUids);
+      allow get: if signedIn();
       allow list: if signedIn()
         && request.auth.uid in resource.data.memberUids;
       allow create: if signedIn()
