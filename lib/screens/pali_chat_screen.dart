@@ -2211,9 +2211,11 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     ),
                   ),
                 )
-              : Stack(
-                  children: [
-                    StreamBuilder<List<ChatMessage>>(
+              : Builder(
+                  builder: (context) {
+                    Widget buildMessageStack() => Stack(
+                      children: [
+                        StreamBuilder<List<ChatMessage>>(
                       stream: PaliChatService.watchMessages(
                         activeRoomId,
                         scope: _scope,
@@ -2439,6 +2441,63 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                               ),
                       ),
                   ],
+                );
+                    if (_scope != ChatScope.directMessage) {
+                      return buildMessageStack();
+                    }
+                    return StreamBuilder<List<DmRoomSummary>>(
+                      stream: PaliChatService.watchMyDmRooms(),
+                      builder: (context, dmSnapshot) {
+                        if (dmSnapshot.connectionState ==
+                                ConnectionState.waiting &&
+                            !dmSnapshot.hasData) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+                        final dmRooms =
+                            dmSnapshot.data ?? const <DmRoomSummary>[];
+                        final dmExists = dmRooms.any(
+                          (d) => d.id == activeRoomId,
+                        );
+                        if (!dmExists) {
+                          final partner = _pendingDmTargetName?.trim();
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.mark_chat_unread_outlined,
+                                    size: 40,
+                                    color: colors.primary.withValues(
+                                      alpha: 0.7,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    isMm
+                                        ? (partner != null && partner.isNotEmpty
+                                              ? '$partner ထံ ပထမဆုံး စာတိုပေးပို့ပြီး သီးသန့်စကားပြောခန်း စတင်ပါ။'
+                                              : 'ပထမဆုံး စာတိုပေးပို့ပြီး သီးသန့်စကားပြောခန်း စတင်ပါ။')
+                                        : (partner != null && partner.isNotEmpty
+                                              ? 'Send your first message to start a private chat with $partner.'
+                                              : 'Send your first message to start a private chat.'),
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+                        return buildMessageStack();
+                      },
+                    );
+                  },
                 ),
         ),
         // Composer area

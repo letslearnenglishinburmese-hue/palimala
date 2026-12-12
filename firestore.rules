@@ -167,6 +167,12 @@ service cloud.firestore {
         && request.auth.uid in get(/databases/$(database)/documents/dm_rooms/$(dmId)).data.participants;
     }
 
+    function isDmParticipantAfter(dmId) {
+      return signedIn()
+        && existsAfter(/databases/$(database)/documents/dm_rooms/$(dmId))
+        && request.auth.uid in getAfter(/databases/$(database)/documents/dm_rooms/$(dmId)).data.participants;
+    }
+
     function isPrivateMember(roomCode) {
       return signedIn()
         && exists(/databases/$(database)/documents/private_rooms/$(roomCode))
@@ -270,8 +276,8 @@ service cloud.firestore {
 
       match /messages/{messageId} {
         allow read: if isDmParticipant(dmId);
-        allow create: if isDmParticipant(dmId)
-          && get(/databases/$(database)/documents/dm_rooms/$(dmId)).data.status != 'declined'
+        allow create: if isDmParticipantAfter(dmId)
+          && getAfter(/databases/$(database)/documents/dm_rooms/$(dmId)).data.status != 'declined'
           && isValidMessageCreate();
         allow update: if isDmParticipant(dmId) && isValidMessageUpdate();
         allow delete: if isDmParticipant(dmId)
