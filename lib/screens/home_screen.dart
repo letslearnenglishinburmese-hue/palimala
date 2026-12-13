@@ -1977,7 +1977,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(isMm ? 'ဗားရှင်း' : 'Version'),
-            subtitle: const Text('PaliMala v1.0.5+6'),
+            subtitle: const Text('Pali Bank v1.0.5+6'),
           ),
         ]),
       ],
@@ -2062,7 +2062,7 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(isMm ? 'အက်ပ်အသုံးပြုပုံ' : 'How to use PaliMala'),
+        title: Text(isMm ? 'အက်ပ်အသုံးပြုပုံ' : 'How to use Pali Bank'),
         content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2143,7 +2143,7 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(isMm ? 'PaliMala အကြောင်း' : 'About PaliMala'),
+        title: Text(isMm ? 'Pali Bank အကြောင်း' : 'About Pali Bank'),
         content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2152,8 +2152,8 @@ class _HomeScreenState extends State<HomeScreen> {
               _aboutSection(
                 isMm ? 'မိတ်ဆက်' : 'Overview',
                 isMm
-                    ? 'ပါဠိမာလာ (PaliMala) သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြောနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
-                    : 'PaliMala is an educational app designed to help you learn Pāḷi systematically—from core vocabulary to everyday conversation and classical texts—with clear Myanmar and English explanations.',
+                    ? 'Pali Bank သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြောနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
+                    : 'Pali Bank is an educational app designed to help you learn Pāḷi systematically—from core vocabulary to everyday conversation and classical texts—with clear Myanmar and English explanations.',
               ),
               _aboutSection(
                 isMm ? 'ပါဝင်သော သင်ခန်းစာများ' : 'Curriculum & Content',
@@ -2257,8 +2257,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               const SizedBox(height: 2),
                               Text(
                                 isMm
-                                    ? 'PaliMala • ပါဠိဘာသာ လေ့လာရေး'
-                                    : 'PaliMala • Learn Pāḷi',
+                                    ? 'Pali Bank • ပါဠိဘာသာ လေ့လာရေး'
+                                    : 'Pali Bank • Learn Pāḷi',
                                 style: TextStyle(
                                   color: colors.onPrimary.withValues(
                                     alpha: 0.85,
@@ -2422,7 +2422,7 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'PaliMala',
+                  'Pali Bank',
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: colors.onSurfaceVariant,
                     fontWeight: FontWeight.w600,

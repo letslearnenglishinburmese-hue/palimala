@@ -1514,7 +1514,7 @@ void main() {
     );
   });
 
-  testWidgets('Drawer opens How to use and About PaliMala dialogs', (
+  testWidgets('Drawer opens How to use and About Pali Bank dialogs', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -1544,8 +1544,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('အက်ပ်အကြောင်း'));
     await tester.pumpAndSettle();
-    expect(find.text('PaliMala အကြောင်း'), findsOneWidget);
-    expect(find.textContaining('Pali Bank'), findsNothing);
+    expect(find.text('Pali Bank အကြောင်း'), findsOneWidget);
+    expect(find.textContaining('PaliMala'), findsNothing);
     await tester.tap(find.text('ပိတ်ပါ'));
     await tester.pumpAndSettle();
   });

@@ -144,8 +144,8 @@ class NotificationService {
       await androidImpl?.createNotificationChannel(
         const AndroidNotificationChannel(
           _adminChannelId,
-          'PaliMala Announcements',
-          description: 'Official announcements and updates from PaliMala',
+          'Pali Bank Announcements',
+          description: 'Official announcements and updates from Pali Bank',
           importance: Importance.high,
         ),
       );
@@ -166,10 +166,10 @@ class NotificationService {
           if (n != null) {
             showImmediateNotification(
               id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
-              title: n.title ?? 'PaliMala',
+              title: n.title ?? 'Pali Bank',
               body: n.body ?? '',
               channelId: _adminChannelId,
-              channelName: 'PaliMala Announcements',
+              channelName: 'Pali Bank Announcements',
             );
           }
         });

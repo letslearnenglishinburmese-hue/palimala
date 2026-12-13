@@ -579,11 +579,25 @@ final class AppDataRepository {
       _parseManifest(manifestJson); // Validate before trusting the manifest.
       _manifestVersion(manifestJson);
       _manifestFetchedRemotely = true;
+      final cached = preferences.getString(_cachedManifestKey);
       if (_manifestVersion(manifestJson).compareTo(_manifestVersion(bundled)) <
           0) {
         // GitHub can briefly lag behind a locally rebuilt app. Do not let its
         // older manifest select cached data over the newer bundled assets.
         return bundled;
+      }
+      if (cached != null) {
+        try {
+          _parseManifest(cached);
+          if (_isVersionBefore(
+            _manifestVersion(manifestJson),
+            _manifestVersion(cached),
+          )) {
+            return cached;
+          }
+        } on FormatException {
+          // Ignore malformed cached manifest and use the fetched one.
+        }
       }
       await preferences.setString(_cachedManifestKey, manifestJson);
       return manifestJson;
@@ -701,6 +715,12 @@ final class AppDataRepository {
       // still cached on this device.
       if (lessonJson != null && lessonHash != bundledHash) {
         _setActive(dataset.id, lessonJson, lessonHash!, 'lessons');
+      } else if (bundledJson != null &&
+          bundledHash == dataset.sha256 &&
+          (cachedVersion != null || !cachedIsValid)) {
+        // If the shipped bundle already matches the manifest's published hash,
+        // never let an older cached copy override it and trigger false updates.
+        _setActive(dataset.id, bundledJson, bundledHash!, 'bundled');
       } else if (cachedIsValid &&
           (cachedHash == dataset.sha256 ||
               (bundledJson == null ||

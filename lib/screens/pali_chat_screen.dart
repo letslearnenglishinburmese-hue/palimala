@@ -54,6 +54,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   String? _authError;
 
   final Set<String> _toggledScriptMessageIds = {};
+  final Set<String> _expandedActionMessageIds = {};
   bool _isPromptExpanded = false;
   late PaliChatScript _preferredScript;
   String _paliLevel = 'beginner';
@@ -2702,11 +2703,12 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         '${message.createdAt.minute.toString().padLeft(2, '0')}';
 
     final bubbleRadius = BorderRadius.only(
-      topLeft: Radius.circular(!isMine && isGroupedWithPrev ? 6 : 16),
-      topRight: Radius.circular(isMine && isGroupedWithPrev ? 6 : 16),
-      bottomLeft: const Radius.circular(16),
-      bottomRight: const Radius.circular(16),
+      topLeft: Radius.circular(!isMine && isGroupedWithPrev ? 6 : 18),
+      topRight: Radius.circular(isMine && isGroupedWithPrev ? 6 : 18),
+      bottomLeft: const Radius.circular(18),
+      bottomRight: const Radius.circular(18),
     );
+    final isActionsExpanded = _expandedActionMessageIds.contains(message.id);
 
     return Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
@@ -2715,26 +2717,34 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           margin: EdgeInsets.only(
-            top: isGroupedWithPrev ? 1.5 : 7,
-            bottom: 2.5,
+            top: isGroupedWithPrev ? 2 : 8,
+            bottom: 3,
           ),
           decoration: BoxDecoration(
             color: isHighlighted
                 ? colors.tertiaryContainer
                 : (isMine
-                      ? colors.primaryContainer.withValues(alpha: 0.78)
+                      ? colors.primaryContainer.withValues(alpha: 0.82)
                       : colors.surfaceContainerLow),
             borderRadius: bubbleRadius,
+            border: Border.all(
+              color: isHighlighted
+                  ? colors.tertiary
+                  : (isMine
+                        ? colors.primary.withValues(alpha: 0.22)
+                        : colors.outlineVariant.withValues(alpha: 0.55)),
+              width: isHighlighted ? 1.5 : 0.9,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 3,
-                offset: const Offset(0, 1),
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
               ),
             ],
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+            padding: const EdgeInsets.fromLTRB(13, 9, 10, 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -2880,62 +2890,89 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     ],
                   ),
                 ],
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Row(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
-                      icon: const Icon(Icons.volume_up_rounded, size: 18),
-                      onPressed: () =>
-                          TtsService.speakPali(_getDisplayText(message)),
-                    ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      tooltip: isMm
-                          ? 'စာလုံးဖလှယ်ရန် (မြန်မာ ⇄ Roman)'
-                          : 'Toggle script (Myanmar ⇄ Roman)',
-                      icon: Icon(
-                        Icons.translate_rounded,
-                        size: 18,
-                        color: _toggledScriptMessageIds.contains(message.id)
-                            ? colors.primary
-                            : null,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          if (_toggledScriptMessageIds.contains(message.id)) {
-                            _toggledScriptMessageIds.remove(message.id);
-                          } else {
-                            _toggledScriptMessageIds.add(message.id);
-                          }
-                        });
-                      },
-                    ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      tooltip: isMm
-                          ? 'စကားလုံး အဓိပ္ပာယ်ကြည့်ရန်'
-                          : 'Lookup words',
-                      icon: const Icon(Icons.menu_book_outlined, size: 18),
-                      onPressed: () => _showWordLookupSheet(message.text),
-                    ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      tooltip: isMm ? 'ပြန်ဖြေရန်' : 'Reply',
-                      icon: const Icon(Icons.reply_rounded, size: 18),
-                      onPressed: () {
-                        setState(() {
-                          _editingMessage = null;
-                          _replyTo = message;
-                          _isCorrectionMode = false;
-                        });
-                      },
-                    ),
-                    PopupMenuButton<String>(
-                      icon: const Icon(Icons.more_horiz_rounded, size: 18),
-                      onSelected: (action) {
+                    if (isActionsExpanded)
+                      Expanded(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
+                                icon: const Icon(
+                                  Icons.volume_up_rounded,
+                                  size: 18,
+                                ),
+                                onPressed: () => TtsService.speakPali(
+                                  _getDisplayText(message),
+                                ),
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: isMm
+                                    ? 'စာလုံးဖလှယ်ရန် (မြန်မာ ⇄ Roman)'
+                                    : 'Toggle script (Myanmar ⇄ Roman)',
+                                icon: Icon(
+                                  Icons.translate_rounded,
+                                  size: 18,
+                                  color: _toggledScriptMessageIds.contains(
+                                          message.id,
+                                        )
+                                      ? colors.primary
+                                      : null,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    if (_toggledScriptMessageIds.contains(
+                                      message.id,
+                                    )) {
+                                      _toggledScriptMessageIds.remove(
+                                        message.id,
+                                      );
+                                    } else {
+                                      _toggledScriptMessageIds.add(message.id);
+                                    }
+                                  });
+                                },
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: isMm
+                                    ? 'စကားလုံး အဓိပ္ပာယ်ကြည့်ရန်'
+                                    : 'Lookup words',
+                                icon: const Icon(
+                                  Icons.menu_book_outlined,
+                                  size: 18,
+                                ),
+                                onPressed: () =>
+                                    _showWordLookupSheet(message.text),
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: isMm ? 'ပြန်ဖြေရန်' : 'Reply',
+                                icon: const Icon(
+                                  Icons.reply_rounded,
+                                  size: 18,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    _editingMessage = null;
+                                    _replyTo = message;
+                                    _isCorrectionMode = false;
+                                  });
+                                },
+                              ),
+                              PopupMenuButton<String>(
+                                icon: const Icon(
+                                  Icons.more_horiz_rounded,
+                                  size: 18,
+                                ),
+                                onSelected: (action) {
                         final roomId = _activeRoomId;
                         if (action.startsWith('react:')) {
                           if (roomId == null) return;
@@ -3037,6 +3074,35 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                             ),
                         ];
                       },
+                    ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () {
+                        setState(() {
+                          if (isActionsExpanded) {
+                            _expandedActionMessageIds.remove(message.id);
+                          } else {
+                            _expandedActionMessageIds.add(message.id);
+                          }
+                        });
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 2,
+                        ),
+                        child: Icon(
+                          isActionsExpanded
+                              ? Icons.keyboard_arrow_up_rounded
+                              : Icons.keyboard_arrow_down_rounded,
+                          size: 18,
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                   ],
                 ),

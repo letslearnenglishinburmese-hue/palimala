@@ -46,7 +46,7 @@ class TtsSetupGuideDialog extends StatelessWidget {
             Text(
               isMyanmar
                   ? 'ပါဠိအသံထွက် မှန်ကန်စွာ နားထောင်နိုင်ရန် ဖုန်းတွင် Kannada (kn-IN) အသံဒေတာ ထည့်သွင်းထားရန် လိုအပ်ပါသည်။'
-                  : 'PaliMala uses the phonetic Kannada (kn-IN) voice for accurate Pāḷi pronunciation. Please install it in your device settings:',
+                  : 'Pali Bank uses the phonetic Kannada (kn-IN) voice for accurate Pāḷi pronunciation. Please install it in your device settings:',
               style: const TextStyle(height: 1.4),
             ),
             const SizedBox(height: 12),

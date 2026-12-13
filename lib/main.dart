@@ -563,52 +563,94 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
             valueListenable: _selectedTab,
             builder: (context, selectedIndex, _) => selectedIndex == 2
                 ? const SizedBox.shrink()
-                : NavigationBar(
-              selectedIndex: selectedIndex,
-              height: 60,
-              labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-              backgroundColor: _isDarkMode ? dark['surface'] : light['surface'],
-              indicatorColor: (_isDarkMode ? dark['primary'] : light['primary'])!
-                  .withValues(alpha: 0.14),
-              onDestinationSelected: (index) {
-                _navigatorKey.currentState?.popUntil((route) => route.isFirst);
-                _selectedTab.value = index;
-              },
-                destinations: [
-                NavigationDestination(
-                  icon: const Icon(Icons.home_outlined),
-                  selectedIcon: const Icon(Icons.home_rounded),
-                  label: currentLang == AppLanguage.myanmar ? 'ပင်မ' : 'Home',
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.search_rounded),
-                  label: currentLang == AppLanguage.myanmar
-                      ? 'ရှာရန်'
-                      : 'Search Word',
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.forum_outlined),
-                  selectedIcon: const Icon(Icons.forum_rounded),
-                  label: currentLang == AppLanguage.myanmar
-                      ? 'စကားပြောခန်း'
-                      : 'Chat',
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.bookmark_border_rounded),
-                  selectedIcon: const Icon(Icons.bookmark_rounded),
-                  label: currentLang == AppLanguage.myanmar
-                      ? 'မှတ်ထားသည်များ'
-                      : 'Saved',
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.settings_outlined),
-                  selectedIcon: const Icon(Icons.settings_rounded),
-                  label: currentLang == AppLanguage.myanmar
-                      ? 'ဆက်တင်'
-                      : 'Settings',
-                ),
-              ],
-            ),
+                : SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: _isDarkMode ? dark['surface'] : light['surface'],
+                          borderRadius: BorderRadius.circular(26),
+                          border: Border.all(
+                            color: (_isDarkMode ? Colors.white : Colors.black)
+                                .withValues(alpha: 0.08),
+                            width: 1,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(
+                                alpha: _isDarkMode ? 0.35 : 0.10,
+                              ),
+                              blurRadius: 18,
+                              offset: const Offset(0, 6),
+                            ),
+                          ],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(26),
+                          child: NavigationBar(
+                            selectedIndex: selectedIndex,
+                            height: 62,
+                            elevation: 0,
+                            surfaceTintColor: Colors.transparent,
+                            backgroundColor: Colors.transparent,
+                            labelBehavior:
+                                NavigationDestinationLabelBehavior
+                                    .onlyShowSelected,
+                            indicatorColor:
+                                (_isDarkMode
+                                        ? dark['primary']
+                                        : light['primary'])!
+                                    .withValues(alpha: 0.14),
+                            onDestinationSelected: (index) {
+                              _navigatorKey.currentState?.popUntil(
+                                (route) => route.isFirst,
+                              );
+                              _selectedTab.value = index;
+                            },
+                            destinations: [
+                              NavigationDestination(
+                                icon: const Icon(Icons.home_outlined),
+                                selectedIcon: const Icon(Icons.home_rounded),
+                                label: currentLang == AppLanguage.myanmar
+                                    ? 'ပင်မ'
+                                    : 'Home',
+                              ),
+                              NavigationDestination(
+                                icon: const Icon(Icons.search_rounded),
+                                label: currentLang == AppLanguage.myanmar
+                                    ? 'ရှာရန်'
+                                    : 'Search Word',
+                              ),
+                              NavigationDestination(
+                                icon: const Icon(Icons.forum_outlined),
+                                selectedIcon: const Icon(Icons.forum_rounded),
+                                label: currentLang == AppLanguage.myanmar
+                                    ? 'စကားပြောခန်း'
+                                    : 'Chat',
+                              ),
+                              NavigationDestination(
+                                icon: const Icon(Icons.bookmark_border_rounded),
+                                selectedIcon:
+                                    const Icon(Icons.bookmark_rounded),
+                                label: currentLang == AppLanguage.myanmar
+                                    ? 'မှတ်ထားသည်များ'
+                                    : 'Saved',
+                              ),
+                              NavigationDestination(
+                                icon: const Icon(Icons.settings_outlined),
+                                selectedIcon:
+                                    const Icon(Icons.settings_rounded),
+                                label: currentLang == AppLanguage.myanmar
+                                    ? 'ဆက်တင်'
+                                    : 'Settings',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
           ),
         ),
       ),
