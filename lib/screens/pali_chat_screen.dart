@@ -2066,6 +2066,184 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
+          // Active Learners Strip
+          StreamBuilder<List<PublicUserProfile>>(
+            stream: PaliChatService.watchActiveUsers(),
+            builder: (context, activeSnap) {
+              final users = (activeSnap.data ?? const <PublicUserProfile>[])
+                  .where((u) => !_blockedUids.contains(u.uid))
+                  .toList();
+              if (users.isEmpty) return const SizedBox.shrink();
+              return SizedBox(
+                height: 86,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+                  itemCount: users.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
+                  itemBuilder: (context, idx) {
+                    final u = users[idx];
+                    final name = _formatUserName(u.displayName);
+                    final initial = name.isNotEmpty
+                        ? name.characters.first.toUpperCase()
+                        : 'P';
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () => _showUserProfileSheet(
+                        context,
+                        uid: u.uid,
+                        fallbackName: u.displayName,
+                        prefetched: u,
+                        isMm: isMm,
+                      ),
+                      child: SizedBox(
+                        width: 62,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Stack(
+                              children: [
+                                CircleAvatar(
+                                  radius: 24,
+                                  backgroundColor: u.avatarColor != null
+                                      ? Color(u.avatarColor!)
+                                      : colors.primaryContainer,
+                                  child: Text(
+                                    initial,
+                                    style: TextStyle(
+                                      color: u.avatarColor != null
+                                          ? Colors.white
+                                          : colors.onPrimaryContainer,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                if (u.isOnline)
+                                  Positioned(
+                                    right: 0,
+                                    bottom: 0,
+                                    child: Container(
+                                      width: 12,
+                                      height: 12,
+                                      decoration: BoxDecoration(
+                                        color: Colors.green,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: colors.surface,
+                                          width: 2,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+          // Today's Pāḷi Challenge Card
+          Builder(
+            builder: (context) {
+              final prompt = getTodayPaliPrompt();
+              final promptText = _preferredScript == PaliChatScript.myanmar
+                  ? prompt.paliMm
+                  : prompt.paliRoman;
+              return Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      colors.primaryContainer.withValues(alpha: 0.72),
+                      colors.tertiaryContainer.withValues(alpha: 0.55),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: colors.primary.withValues(alpha: 0.22),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.local_fire_department_rounded,
+                          size: 18,
+                          color: colors.primary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          isMm
+                              ? 'ယနေ့ ပါဠိစကားပြော စိန်ခေါ်မှု'
+                              : 'Today\'s Pāḷi Challenge',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: colors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      promptText,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isMm ? prompt.meaningMm : prompt.meaningEn,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: FilledButton.tonalIcon(
+                        onPressed: () {
+                          _insertStarter(prompt.starterPali);
+                          setState(() {
+                            _scope = ChatScope.publicRoom;
+                            _selectedRoomId = 'general';
+                            _inChatRoom = true;
+                            _replyTo = null;
+                            _editingMessage = null;
+                            _isCorrectionMode = false;
+                            _messageLimit = _pageSize;
+                            _lastKnownLatestId = null;
+                            _unseenNewCount = 0;
+                          });
+                        },
+                        icon: const Icon(Icons.reply_rounded, size: 17),
+                        label: Text(
+                          isMm ? 'ပါဝင်ဖြေဆိုမည်' : 'Reply in Lounge',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -2074,6 +2252,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   label: Text(isMm ? 'အားလုံး' : 'All'),
                   selected: _inboxFilter == 0,
                   onSelected: (_) => setState(() => _inboxFilter = 0),
+                ),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                  avatar: const Icon(Icons.forum_outlined, size: 16),
+                  label: Text(isMm ? 'အခန်းများ' : 'Channels'),
+                  selected: _inboxFilter == 3,
+                  onSelected: (_) => setState(() => _inboxFilter = 3),
                 ),
                 const SizedBox(width: 8),
                 ChoiceChip(
@@ -2093,59 +2278,125 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          if (_inboxFilter == 0)
-            // Pinned Public Room Card
-            Card(
-              elevation: 0,
-              color: colors.primaryContainer.withValues(alpha: 0.32),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: BorderSide(
-                  color: colors.primary.withValues(alpha: 0.2),
-                ),
-              ),
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 6,
-                ),
-                leading: CircleAvatar(
-                  radius: 24,
-                  backgroundColor: colors.primaryContainer,
-                  child: Icon(
-                    Icons.public_rounded,
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-                title: Text(
-                  isMm ? 'အများသုံး ပါဠိစကားပြောခန်း' : 'Public Pāḷi Chat Room',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                subtitle: Text(
-                  isMm
-                      ? 'အားလုံးနှင့်အတူ ပါဠိစကားပြောဆို လေ့ကျင့်ရန်'
-                      : 'Practice Pāḷi openly with everyone',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: Icon(
-                  Icons.chevron_right_rounded,
+          if (_inboxFilter == 0 || _inboxFilter == 3) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              child: Text(
+                isMm ? 'လေ့လာရေး အခန်းများ' : 'Study Channels',
+                style: theme.textTheme.labelLarge?.copyWith(
                   color: colors.primary,
+                  fontWeight: FontWeight.bold,
                 ),
-                onTap: () {
-                  setState(() {
-                    _scope = ChatScope.publicRoom;
-                    _inChatRoom = true;
-                    _replyTo = null;
-                    _editingMessage = null;
-                    _isCorrectionMode = false;
-                    _messageLimit = _pageSize;
-                    _lastKnownLatestId = null;
-                    _unseenNewCount = 0;
-                  });
-                },
               ),
             ),
+            for (final ch in kPaliChatRooms)
+              Card(
+                elevation: 0,
+                margin: const EdgeInsets.only(bottom: 8),
+                color: ch.id == 'general'
+                    ? colors.primaryContainer.withValues(alpha: 0.34)
+                    : colors.surfaceContainerLow,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(
+                    color: ch.id == 'general'
+                        ? colors.primary.withValues(alpha: 0.22)
+                        : colors.outlineVariant.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: StreamBuilder<ChatMessage?>(
+                  stream: PaliChatService.watchLatestPublicMessage(ch.id),
+                  builder: (context, msgSnap) {
+                    final latest = msgSnap.data;
+                    final unread =
+                        latest != null &&
+                        _isRoomUnread(
+                          ChatScope.publicRoom,
+                          ch.id,
+                          latest.createdAt,
+                        );
+                    final title = ch.id == 'general'
+                        ? (isMm
+                              ? 'အများသုံး ပါဠိစကားပြောခန်း'
+                              : 'Public Pāḷi Chat Room')
+                        : (isMm ? ch.titleMm : ch.titleEn);
+                    final subtitle = latest != null
+                        ? '${_formatUserName(latest.senderName)}: ${_formatTextForScript(latest.text)}'
+                        : (isMm ? ch.descriptionMm : ch.descriptionEn);
+                    return ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 4,
+                      ),
+                      leading: CircleAvatar(
+                        radius: 22,
+                        backgroundColor: colors.primaryContainer,
+                        child: Icon(
+                          ch.icon,
+                          color: colors.onPrimaryContainer,
+                        ),
+                      ),
+                      title: Text(
+                        title,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (latest != null)
+                            Text(
+                              '${latest.createdAt.hour.toString().padLeft(2, '0')}:'
+                              '${latest.createdAt.minute.toString().padLeft(2, '0')}',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: unread
+                                    ? colors.primary
+                                    : colors.onSurfaceVariant,
+                                fontWeight: unread ? FontWeight.bold : null,
+                              ),
+                            )
+                          else
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              color: colors.primary,
+                            ),
+                          if (unread)
+                            Container(
+                              margin: const EdgeInsets.only(top: 4),
+                              width: 9,
+                              height: 9,
+                              decoration: BoxDecoration(
+                                color: colors.primary,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                        ],
+                      ),
+                      onTap: () {
+                        _markActiveRoomRead(ChatScope.publicRoom, ch.id);
+                        setState(() {
+                          _scope = ChatScope.publicRoom;
+                          _selectedRoomId = ch.id;
+                          _inChatRoom = true;
+                          _replyTo = null;
+                          _editingMessage = null;
+                          _isCorrectionMode = false;
+                          _messageLimit = _pageSize;
+                          _lastKnownLatestId = null;
+                          _unseenNewCount = 0;
+                        });
+                      },
+                    );
+                  },
+                ),
+              ),
+          ],
           if (_inboxFilter == 0 || _inboxFilter == 1) ...[
             const SizedBox(height: 14),
             Padding(
@@ -3235,13 +3486,24 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
-                        child: Text(
-                          _formatUserName(message.senderName),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: colors.primary,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(6),
+                          onTap: isMine
+                              ? null
+                              : () => _showUserProfileSheet(
+                                    context,
+                                    uid: message.senderId,
+                                    fallbackName: message.senderName,
+                                    isMm: isMm,
+                                  ),
+                          child: Text(
+                            _formatUserName(message.senderName),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: colors.primary,
+                            ),
                           ),
                         ),
                       ),
@@ -3817,6 +4079,241 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _ => isMm ? 'နှစ်သက်သည်' : 'Like',
   };
 
+  Future<void> _showUserProfileSheet(
+    BuildContext context, {
+    required String uid,
+    required String fallbackName,
+    PublicUserProfile? prefetched,
+    required bool isMm,
+  }) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetCtx) => StreamBuilder<PublicUserProfile?>(
+        initialData: prefetched,
+        stream: PaliChatService.watchPublicProfile(uid),
+        builder: (ctx, snap) {
+          final profile = snap.data;
+          final theme = Theme.of(ctx);
+          final colors = theme.colorScheme;
+          final displayName = _formatUserName(
+            profile?.displayName ?? fallbackName,
+          );
+          final initial = displayName.isNotEmpty
+              ? displayName.characters.first.toUpperCase()
+              : 'P';
+          final level = _levelLabel(profile?.paliLevel ?? 'beginner', isMm);
+          final bio = profile?.bio ?? '';
+          final allowDm = profile?.allowDm ?? true;
+          final isOnline = profile?.isOnline ?? false;
+          final isTeacher = profile?.isTeacher ?? false;
+
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Stack(
+                    children: [
+                      CircleAvatar(
+                        radius: 36,
+                        backgroundColor: profile?.avatarColor != null
+                            ? Color(profile!.avatarColor!)
+                            : colors.primaryContainer,
+                        child: Text(
+                          initial,
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: profile?.avatarColor != null
+                                ? Colors.white
+                                : colors.onPrimaryContainer,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      if (isOnline)
+                        Positioned(
+                          right: 2,
+                          bottom: 2,
+                          child: Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              color: Colors.green,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: colors.surface,
+                                width: 2,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          displayName,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      if (isTeacher) ...[
+                        const SizedBox(width: 6),
+                        Icon(
+                          Icons.verified_rounded,
+                          size: 20,
+                          color: colors.primary,
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    isOnline
+                        ? (isMm ? '● Online' : '● Online')
+                        : level,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: isOnline
+                          ? Colors.green.shade700
+                          : colors.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (bio.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      bio,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      if (allowDm && _scope != ChatScope.directMessage)
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: () {
+                              Navigator.pop(sheetCtx);
+                              _openDirectMessage(
+                                uid,
+                                profile?.displayName ?? fallbackName,
+                              );
+                              setState(() => _inChatRoom = true);
+                            },
+                            icon: const Icon(Icons.chat_rounded, size: 18),
+                            label: Text(
+                              isMm ? 'သီးသန့်စကားပြောရန်' : 'Message',
+                            ),
+                          ),
+                        ),
+                      if (allowDm && _scope != ChatScope.directMessage)
+                        const SizedBox(width: 10),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            Navigator.pop(sheetCtx);
+                            await PaliChatService.blockUser(
+                              uid,
+                              displayName:
+                                  profile?.displayName ?? fallbackName,
+                            );
+                            if (!mounted) return;
+                            setState(() => _blockedUids.add(uid));
+                          },
+                          icon: const Icon(Icons.block_rounded, size: 18),
+                          label: Text(isMm ? 'ပိတ်ပင်ရန်' : 'Block'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _showQuickPhrasesSheet(bool isMm) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetCtx) {
+        final theme = Theme.of(sheetCtx);
+        final colors = theme.colorScheme;
+        return SafeArea(
+          child: SizedBox(
+            height: MediaQuery.sizeOf(sheetCtx).height * 0.6,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              children: [
+                Text(
+                  isMm ? 'အသင့်သုံး ပါဠိဝါကျတိုများ' : 'Quick Pāḷi Phrases',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: colors.primary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final phrase in kPaliQuickPhrases)
+                  ListTile(
+                    dense: true,
+                    title: Text(
+                      _formatTextForScript(phrase.pali),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      isMm ? phrase.meaningMm : phrase.meaningEn,
+                    ),
+                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    onTap: () {
+                      Navigator.pop(sheetCtx);
+                      _insertTextAtCursor(
+                        _formatTextForScript(phrase.pali),
+                      );
+                    },
+                  ),
+                const Divider(height: 20),
+                Text(
+                  isMm ? 'ဝါကျ စတင်ပုံစံများ' : 'Sentence Starters',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: colors.primary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final starter in kPaliSentenceStarters)
+                  ListTile(
+                    dense: true,
+                    title: Text(
+                      _formatTextForScript(starter.template),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      isMm ? starter.meaningMm : starter.meaningEn,
+                    ),
+                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    onTap: () {
+                      Navigator.pop(sheetCtx);
+                      _insertStarter(_formatTextForScript(starter.template));
+                    },
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildComposer(BuildContext context, bool isMm) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -3946,6 +4443,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
               child: Row(
                 children: [
+                  IconButton(
+                    tooltip: isMm
+                        ? 'အသင့်သုံး ပါဠိဝါကျတိုများ'
+                        : 'Quick Pāḷi phrases',
+                    icon: const Icon(Icons.lightbulb_outline_rounded, size: 20),
+                    onPressed: () => _showQuickPhrasesSheet(isMm),
+                  ),
                   IconButton(
                     tooltip: isMm
                         ? 'မြန်မာ ↔ Roman ပါဠိ ပြောင်းရန်'

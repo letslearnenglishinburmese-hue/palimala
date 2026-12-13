@@ -103,10 +103,25 @@ void main() {
       // Telegram Inbox shows title, pinned public room, DM & Private sections
       expect(find.text('ပါဠိစကားပြောခန်း'), findsOneWidget);
       expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('တစ်ဦးချင်း စကားပြောခန်းများ'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('တစ်ဦးချင်း စကားပြောခန်းများ'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('ကိုယ်ပိုင်အခန်းများ'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('ကိုယ်ပိုင်အခန်းများ'), findsOneWidget);
 
       // Tap pinned public room to enter clean Room view
+      await tester.scrollUntilVisible(
+        find.text('အများသုံး ပါဠိစကားပြောခန်း'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('အများသုံး ပါဠိစကားပြောခန်း'));
       await tester.pumpAndSettle();
 
@@ -151,11 +166,8 @@ void main() {
       expect(find.text('ပါဠိလေ့လာမှု အဆင့်'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField).first, 'Sīlānanda');
-      await tester.scrollUntilVisible(
-        find.text('သီးသန့်စာ လက်ခံမည်'),
-        200,
-        scrollable: find.byType(Scrollable).last,
-      );
+      await tester.tap(find.text('ကိုယ်ရေး'));
+      await tester.pumpAndSettle();
       expect(find.text('သီးသန့်စာ လက်ခံမည်'), findsOneWidget);
       await tester.tap(find.text('သိမ်းမည်'));
       await tester.pumpAndSettle();

@@ -958,6 +958,15 @@ class PaliChatService {
         'isCorrection': isCorrection,
       });
     });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final sent = (prefs.getInt('pali_chat_sent_count') ?? 0) + 1;
+      await prefs.setInt('pali_chat_sent_count', sent);
+      if (isCorrection) {
+        final corr = (prefs.getInt('pali_chat_correction_count') ?? 0) + 1;
+        await prefs.setInt('pali_chat_correction_count', corr);
+      }
+    } catch (_) {}
   }
 
   static Future<void> editMessage({
@@ -1209,6 +1218,46 @@ class PaliChatService {
         .doc(uid)
         .snapshots()
         .map((doc) => doc.exists ? PublicUserProfile.fromFirestore(doc) : null);
+  }
+
+  static Stream<List<PublicUserProfile>> watchActiveUsers({int limit = 15}) {
+    if (!isFirebaseReady) return Stream.value(const <PublicUserProfile>[]);
+    final myUid = currentUid;
+    return FirebaseFirestore.instance
+        .collection('user_profiles')
+        .orderBy('lastSeen', descending: true)
+        .limit(limit)
+        .snapshots()
+        .map((snap) => [
+              for (final doc in snap.docs)
+                if (doc.id != myUid) PublicUserProfile.fromFirestore(doc),
+            ]);
+  }
+
+  static Stream<ChatMessage?> watchLatestPublicMessage(String roomId) {
+    if (!isFirebaseReady || !_allowedRoomIds.contains(roomId)) {
+      return Stream.value(null);
+    }
+    return FirebaseFirestore.instance
+        .collection('chat_rooms')
+        .doc(roomId)
+        .collection('messages')
+        .orderBy('createdAt', descending: true)
+        .limit(1)
+        .snapshots()
+        .map((snap) => snap.docs.isEmpty
+            ? null
+            : ChatMessage.fromFirestore(roomId, snap.docs.first));
+  }
+
+  static Future<({int sentCount, int correctionsCount, int savedCount})>
+      getChatStats() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      sentCount: prefs.getInt('pali_chat_sent_count') ?? 0,
+      correctionsCount: prefs.getInt('pali_chat_correction_count') ?? 0,
+      savedCount: (prefs.getStringList('saved_pali_words') ?? const []).length,
+    );
   }
 
   static String _roomKey(ChatScope scope, String roomId) =>

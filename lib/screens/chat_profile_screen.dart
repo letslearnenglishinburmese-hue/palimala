@@ -33,6 +33,10 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   int? _avatarColor;
   Set<String> _blockedUids = {};
   Map<String, String> _blockedNames = {};
+  int _profileTab = 0; // 0 = Profile, 1 = Account, 2 = Privacy
+  int _sentCount = 0;
+  int _correctionsCount = 0;
+  int _savedCount = 0;
 
   @override
   void initState() {
@@ -54,6 +58,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final avatarColor = await PaliChatService.getSavedAvatarColor();
     final blocked = await PaliChatService.getBlockedUserIds();
     final blockedNames = await PaliChatService.getBlockedUserNames();
+    final stats = await PaliChatService.getChatStats();
     if (!mounted) return;
     _nameController.text = name ?? '';
     _bioController.text = bio ?? '';
@@ -64,6 +69,9 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       _avatarColor = avatarColor;
       _blockedUids = blocked;
       _blockedNames = blockedNames;
+      _sentCount = stats.sentCount;
+      _correctionsCount = stats.correctionsCount;
+      _savedCount = stats.savedCount;
       _loading = false;
     });
   }
@@ -335,6 +343,12 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         ? previewName.characters.first.toUpperCase()
         : 'P';
 
+    final levelTitle = switch (_paliLevel) {
+      'intermediate' => isMm ? 'အလယ်အလတ်' : 'Intermediate',
+      'advanced' => isMm ? 'ကျွမ်းကျင်' : 'Advanced',
+      _ => isMm ? 'အခြေခံ' : 'Beginner',
+    };
+
     return Scaffold(
       appBar: AppBar(
         title: Text(isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
@@ -357,53 +371,181 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Center(
+                // Visual Learner Identity Card
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        colors.primaryContainer,
+                        colors.secondaryContainer.withValues(alpha: 0.75),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: colors.primary.withValues(alpha: 0.2),
+                    ),
+                  ),
                   child: Column(
                     children: [
-                      CircleAvatar(
-                        radius: 40,
-                        backgroundColor: _avatarColor != null
-                            ? Color(_avatarColor!)
-                            : colors.primaryContainer,
-                        child: Text(
-                          initialChar,
-                          style: theme.textTheme.headlineMedium?.copyWith(
-                            color: _avatarColor != null
-                                ? Colors.white
-                                : colors.onPrimaryContainer,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 10,
+                      Row(
                         children: [
-                          for (final c in _avatarPalette)
-                            InkWell(
-                              borderRadius: BorderRadius.circular(18),
-                              onTap: () => setState(() => _avatarColor = c),
-                              child: Container(
-                                width: 30,
-                                height: 30,
-                                decoration: BoxDecoration(
-                                  color: Color(c),
-                                  shape: BoxShape.circle,
-                                  border: _avatarColor == c
-                                      ? Border.all(
-                                          color: colors.onSurface,
-                                          width: 2.5,
-                                        )
-                                      : null,
-                                ),
+                          CircleAvatar(
+                            radius: 34,
+                            backgroundColor: _avatarColor != null
+                                ? Color(_avatarColor!)
+                                : colors.primary,
+                            child: Text(
+                              initialChar,
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  previewName.isNotEmpty
+                                      ? previewName
+                                      : (isMm ? 'ပါဠိသင်ယူသူ' : 'Pāḷi Learner'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 4,
+                                  children: [
+                                    Chip(
+                                      visualDensity: VisualDensity.compact,
+                                      padding: EdgeInsets.zero,
+                                      label: Text(
+                                        levelTitle,
+                                        style: const TextStyle(fontSize: 11.5),
+                                      ),
+                                    ),
+                                    Chip(
+                                      visualDensity: VisualDensity.compact,
+                                      padding: EdgeInsets.zero,
+                                      avatar: Icon(
+                                        PaliChatService.isAnonymous
+                                            ? Icons.person_outline_rounded
+                                            : Icons.verified_user_rounded,
+                                        size: 14,
+                                      ),
+                                      label: Text(
+                                        PaliChatService.isAnonymous
+                                            ? 'Guest'
+                                            : (isMm ? 'ချိတ်ဆက်ပြီး' : 'Synced'),
+                                        style: const TextStyle(fontSize: 11.5),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (_bioController.text.trim().isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            _bioController.text.trim(),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurface.withValues(alpha: 0.8),
+                            ),
+                          ),
+                        ),
+                      ],
+                      const Divider(height: 22),
+                      Row(
+                        children: [
+                          _statCol(
+                            context,
+                            '$_sentCount',
+                            isMm ? 'ပို့ပြီးစာ' : 'Messages',
+                          ),
+                          _statCol(
+                            context,
+                            '$_correctionsCount',
+                            isMm ? 'ပြင်ဆင်ချက်' : 'Corrections',
+                          ),
+                          _statCol(
+                            context,
+                            '$_savedCount',
+                            isMm ? 'မှတ်ထားသည်' : 'Saved',
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
+                SegmentedButton<int>(
+                  segments: [
+                    ButtonSegment(
+                      value: 0,
+                      icon: const Icon(Icons.person_outline_rounded, size: 17),
+                      label: Text(isMm ? 'ပရိုဖိုင်' : 'Profile'),
+                    ),
+                    ButtonSegment(
+                      value: 1,
+                      icon: const Icon(
+                        Icons.manage_accounts_outlined,
+                        size: 17,
+                      ),
+                      label: Text(isMm ? 'အကောင့်' : 'Account'),
+                    ),
+                    ButtonSegment(
+                      value: 2,
+                      icon: const Icon(Icons.shield_outlined, size: 17),
+                      label: Text(isMm ? 'ကိုယ်ရေး' : 'Privacy'),
+                    ),
+                  ],
+                  selected: {_profileTab},
+                  onSelectionChanged: (val) =>
+                      setState(() => _profileTab = val.first),
+                ),
+                const SizedBox(height: 14),
+                if (_profileTab == 0) ...[
+                  Center(
+                    child: Wrap(
+                      spacing: 10,
+                      children: [
+                        for (final c in _avatarPalette)
+                          InkWell(
+                            borderRadius: BorderRadius.circular(18),
+                            onTap: () => setState(() => _avatarColor = c),
+                            child: Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: Color(c),
+                                shape: BoxShape.circle,
+                                border: _avatarColor == c
+                                    ? Border.all(
+                                        color: colors.onSurface,
+                                        width: 2.5,
+                                      )
+                                    : null,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                 TextField(
                   controller: _nameController,
                   maxLength: 40,
@@ -512,7 +654,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                ],
+                if (_profileTab == 2) ...[
                 Card(
                   child: Column(
                     children: [
@@ -564,7 +707,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
+                ],
+                if (_profileTab == 1) ...[
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -669,7 +813,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     ),
                   ),
                 ),
-                if (_blockedUids.isNotEmpty) ...[
+                ],
+                if (_profileTab == 2 && _blockedUids.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Card(
                     child: Padding(
@@ -712,8 +857,48 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     ),
                   ),
                 ],
+                if (_profileTab == 2 && _blockedUids.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Center(
+                      child: Text(
+                        isMm
+                            ? 'ပိတ်ပင်ထားသူ မရှိသေးပါ။'
+                            : 'No blocked users.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                if (_profileTab == 1)
+                  const SizedBox.shrink(),
               ],
             ),
+    );
+  }
+
+  Widget _statCol(BuildContext context, String value, String label) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
