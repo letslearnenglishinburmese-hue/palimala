@@ -201,7 +201,12 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
               ),
             )
           : ListView(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.fromLTRB(
+                20,
+                20,
+                20,
+                20 + MediaQuery.paddingOf(context).bottom,
+              ),
               children: [
                 LinearProgressIndicator(
                   value: (_questionIndex + 1) / totalQuestions,

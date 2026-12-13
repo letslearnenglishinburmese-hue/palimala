@@ -2753,21 +2753,25 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(13, 9, 10, 6),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (showSenderHeader)
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(
+                      Flexible(
                         child: Text(
                           _formatUserName(message.senderName),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: colors.primary,
                           ),
                         ),
                       ),
+                      const SizedBox(width: 10),
                       Text(
                         message.editedAt != null
                             ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
@@ -2779,16 +2783,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     ],
                   )
                 else
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      message.editedAt != null
-                          ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
-                          : timeStr,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        fontSize: 10.5,
-                        color: colors.onSurfaceVariant,
-                      ),
+                  Text(
+                    message.editedAt != null
+                        ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
+                        : timeStr,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontSize: 10.5,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
                 if (message.replyToText != null) ...[
@@ -2797,7 +2798,6 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     borderRadius: BorderRadius.circular(8),
                     onTap: () => _jumpToMessage(message.replyToId),
                     child: Container(
-                      width: double.infinity,
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: colors.surface.withValues(alpha: 0.7),
@@ -2899,10 +2899,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 ],
                 const SizedBox(height: 2),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     if (isActionsExpanded)
-                      Expanded(
+                      Flexible(
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Row(

@@ -541,6 +541,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
           }
         },
         child: Scaffold(
+          extendBody: true,
           body: Navigator(
             key: _navigatorKey,
             onGenerateRoute: (settings) => MaterialPageRoute<void>(
