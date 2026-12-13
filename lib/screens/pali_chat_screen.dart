@@ -12,6 +12,8 @@ import '../services/tts_service.dart';
 import 'chat_profile_screen.dart';
 
 class PaliChatScreen extends StatefulWidget {
+  static bool Function()? activeBackHandler;
+
   final bool isMyanmar;
   final String initialRoomId;
   final bool embedded;
@@ -82,7 +84,21 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         ? PaliChatScript.myanmar
         : PaliChatScript.roman;
     _scrollController.addListener(_handleScroll);
+    PaliChatScreen.activeBackHandler = _handleSystemBack;
     unawaited(_initChatState());
+  }
+
+  bool _handleSystemBack() {
+    if (_inChatRoom) {
+      setState(() {
+        _inChatRoom = false;
+        _isSearchingMessages = false;
+        _searchController.clear();
+        _searchQuery = '';
+      });
+      return true;
+    }
+    return false;
   }
 
   void _handleScroll() {
@@ -228,6 +244,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
   @override
   void dispose() {
+    if (identical(PaliChatScreen.activeBackHandler, _handleSystemBack)) {
+      PaliChatScreen.activeBackHandler = null;
+    }
     _typingTimer?.cancel();
     unawaited(PaliChatService.setOnlineStatus(false));
     _messageController.dispose();

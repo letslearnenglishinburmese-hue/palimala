@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app_data.dart';
 import 'remote_app_config.dart';
 import 'screens/home_screen.dart';
+import 'screens/pali_chat_screen.dart';
 import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
 import 'shorebird_update_service.dart';
@@ -534,6 +535,9 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
           final navigator = _navigatorKey.currentState;
           if (navigator != null && navigator.canPop()) {
             navigator.pop();
+          } else if (_selectedTab.value == 2 &&
+              (PaliChatScreen.activeBackHandler?.call() ?? false)) {
+            return;
           } else if (_selectedTab.value != 0) {
             _selectedTab.value = 0;
           } else {

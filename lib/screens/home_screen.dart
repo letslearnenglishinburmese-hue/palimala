@@ -576,7 +576,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final dailyWord = words[dayIndex].item;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        12,
+        16,
+        24 + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         if (config.home.showDailyWord)
           Container(
@@ -1316,7 +1321,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            padding: EdgeInsets.fromLTRB(
+              12,
+              8,
+              12,
+              20 + MediaQuery.paddingOf(context).bottom,
+            ),
             itemCount: savedWords.length,
             itemBuilder: (context, index) {
               final result = savedWords[index];
@@ -1400,7 +1410,12 @@ class _HomeScreenState extends State<HomeScreen> {
               : results.isEmpty
               ? Center(child: Text(isMm ? 'မတွေ့ပါ' : 'No words found'))
               : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  padding: EdgeInsets.fromLTRB(
+                    12,
+                    0,
+                    12,
+                    20 + MediaQuery.paddingOf(context).bottom,
+                  ),
                   itemCount: results.length,
                   itemBuilder: (context, index) {
                     final result = results[index];
@@ -1594,7 +1609,12 @@ class _HomeScreenState extends State<HomeScreen> {
         AppDataRepository.initialized && AppDataRepository.updatesAvailable > 0;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        4,
+        16,
+        24 + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         _buildSettingsSectionHeader(
           isMm ? 'ပုံပန်းသွင်ပြင်' : 'Appearance',
