@@ -2338,7 +2338,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                         final offset = hasMore ? 1 : 0;
                         return ListView.builder(
                           controller: _scrollController,
-                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                          padding: const EdgeInsets.fromLTRB(6, 12, 6, 12),
                           itemCount: messages.length + offset,
                           itemBuilder: (context, index) {
                             if (hasMore && index == 0) {
@@ -2702,37 +2702,44 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         '${message.createdAt.hour.toString().padLeft(2, '0')}:'
         '${message.createdAt.minute.toString().padLeft(2, '0')}';
 
+    final isDark = theme.brightness == Brightness.dark;
+    final myBubbleColor = isDark
+        ? const Color(0xFF1A4338)
+        : const Color(0xFFD8F3E5);
+    final otherBubbleColor = isDark
+        ? colors.surfaceContainerHigh
+        : colors.surfaceContainerLowest;
     final bubbleRadius = BorderRadius.only(
       topLeft: Radius.circular(!isMine && isGroupedWithPrev ? 6 : 18),
       topRight: Radius.circular(isMine && isGroupedWithPrev ? 6 : 18),
-      bottomLeft: const Radius.circular(18),
-      bottomRight: const Radius.circular(18),
+      bottomLeft: Radius.circular(isMine ? 18 : 4),
+      bottomRight: Radius.circular(isMine ? 4 : 18),
     );
     final isActionsExpanded = _expandedActionMessageIds.contains(message.id);
 
     return Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 360),
+        constraints: const BoxConstraints(maxWidth: 340),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           margin: EdgeInsets.only(
             top: isGroupedWithPrev ? 2 : 8,
             bottom: 3,
+            left: isMine ? 44 : 2,
+            right: isMine ? 2 : 44,
           ),
           decoration: BoxDecoration(
             color: isHighlighted
                 ? colors.tertiaryContainer
-                : (isMine
-                      ? colors.primaryContainer.withValues(alpha: 0.82)
-                      : colors.surfaceContainerLow),
+                : (isMine ? myBubbleColor : otherBubbleColor),
             borderRadius: bubbleRadius,
             border: Border.all(
               color: isHighlighted
                   ? colors.tertiary
                   : (isMine
-                        ? colors.primary.withValues(alpha: 0.22)
-                        : colors.outlineVariant.withValues(alpha: 0.55)),
+                        ? colors.primary.withValues(alpha: isDark ? 0.45 : 0.35)
+                        : colors.outlineVariant.withValues(alpha: 0.65)),
               width: isHighlighted ? 1.5 : 0.9,
             ),
             boxShadow: [
