@@ -595,42 +595,118 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   }
 
   List<VocabItem> _lookupDictionaryMatches(String rawWord) {
-    final clean = normalizePaliSearch(
-      rawWord.replaceAll(RegExp(r'[.,;!?“”"()။၊]'), ''),
-    );
+    final stripped = rawWord
+        .replaceAll(RegExp(r'[.,;!?“”"()။၊—–\-\[\]]'), '')
+        .trim();
+    final clean = normalizePaliSearch(stripped);
     if (clean.length < 2) return const [];
 
-    final matches = <VocabItem>[];
+    final isRoman = PaliTransliteration.isRomanPali(stripped);
+    final romanClean = isRoman
+        ? clean
+        : normalizePaliSearch(PaliTransliteration.myanmarToRoman(stripped));
+
+    final queryStems = <String>{clean};
+    if (romanClean.isNotEmpty) queryStems.add(romanClean);
+
+    if (!isRoman) {
+      for (final suffix in const [
+        'သ္မိံ',
+        'မှာ',
+        'ဿ',
+        'ေန',
+        'ေဟိ',
+        'ေသု',
+        'န္တိ',
+        'တိ',
+        'တွာ',
+        'ော',
+        'ံ',
+        'ေ',
+        'ာ',
+      ]) {
+        if (clean.endsWith(suffix) && clean.length > suffix.length + 1) {
+          queryStems.add(clean.substring(0, clean.length - suffix.length));
+        }
+      }
+      if (clean.length >= 4) {
+        queryStems.add(clean.substring(0, clean.length - 1));
+      }
+    }
+
+    if (romanClean.length >= 2) {
+      for (final suffix in const [
+        'smim',
+        'mha',
+        'assa',
+        'ena',
+        'ehi',
+        'esu',
+        'nti',
+        'tva',
+        'ti',
+        'o',
+        'm',
+        'e',
+        'a',
+      ]) {
+        if (romanClean.endsWith(suffix) &&
+            romanClean.length > suffix.length + 2) {
+          queryStems.add(
+            romanClean.substring(0, romanClean.length - suffix.length),
+          );
+        }
+      }
+      if (romanClean.length >= 4) {
+        queryStems.add(romanClean.substring(0, romanClean.length - 1));
+      }
+    }
+
+    final exact = <VocabItem>[];
+    final partial = <VocabItem>[];
     final seen = <String>{};
     final categories = RemoteAppConfigRepository.current.apply(
       AppDataRepository.categories,
       includeHidden: true,
     );
     for (final cat in categories) {
+      if (cat.id == 'pali_stories' ||
+          cat.id == 'dialogues' ||
+          cat.id == 'pali_proverbs') {
+        continue;
+      }
       for (final sub in cat.subCategories) {
         for (final item in sub.vocabList ?? const <VocabItem>[]) {
-          final normRoman = normalizePaliSearch(
+          final romanParts = normalizePaliSearch(
             item.paliRoman.replaceAll(RegExp(r'\s*\([^)]*\)'), ''),
-          );
-          final normMm = normalizePaliSearch(
+          ).split('/').map((s) => s.trim()).where((s) => s.isNotEmpty);
+          final mmParts = normalizePaliSearch(
             item.paliMm.replaceAll(RegExp(r'\s*\([^)]*\)'), ''),
-          );
-          final stem = clean.length >= 4
-              ? clean.substring(0, clean.length - 1)
-              : clean;
-          if (normRoman == clean ||
-              normMm == clean ||
-              normRoman.startsWith(stem) ||
-              clean.startsWith(normRoman)) {
+          ).split('/').map((s) => s.trim()).where((s) => s.isNotEmpty);
+          final allParts = [...romanParts, ...mmParts];
+
+          final isExact = allParts.any((p) => queryStems.contains(p));
+          if (isExact) {
             if (seen.add(item.paliRoman)) {
-              matches.add(item);
+              exact.add(item);
+            }
+          } else {
+            final isPartial = queryStems.any(
+              (stem) =>
+                  stem.length >= 3 &&
+                  allParts.any((p) => p.startsWith(stem) || stem.startsWith(p)),
+            );
+            if (isPartial && seen.add(item.paliRoman)) {
+              partial.add(item);
             }
           }
-          if (matches.length >= 12) return matches;
+          if (exact.length + partial.length >= 24) break;
         }
+        if (exact.length + partial.length >= 24) break;
       }
+      if (exact.length + partial.length >= 24) break;
     }
-    return matches;
+    return [...exact, ...partial].take(12).toList();
   }
 
   void _showWordLookupSheet(String messageText) {
