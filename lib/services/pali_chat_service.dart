@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -277,6 +278,48 @@ DailyPaliPrompt getTodayPaliPrompt() {
   return kDailyPaliPrompts[dayIndex];
 }
 
+class PublicUserProfile {
+  final String uid;
+  final String displayName;
+  final String paliLevel;
+  final String bio;
+  final int? avatarColor;
+  final bool allowDm;
+  final bool isOnline;
+  final bool isTeacher;
+  final DateTime? lastSeen;
+
+  const PublicUserProfile({
+    required this.uid,
+    required this.displayName,
+    this.paliLevel = 'beginner',
+    this.bio = '',
+    this.avatarColor,
+    this.allowDm = true,
+    this.isOnline = false,
+    this.isTeacher = false,
+    this.lastSeen,
+  });
+
+  factory PublicUserProfile.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final lastSeenRaw = data['lastSeen'];
+    return PublicUserProfile(
+      uid: doc.id,
+      displayName: (data['displayName'] as String?) ?? 'Pāḷi Learner',
+      paliLevel: (data['paliLevel'] as String?) ?? 'beginner',
+      bio: (data['bio'] as String?) ?? '',
+      avatarColor: data['avatarColor'] as int?,
+      allowDm: (data['allowDm'] as bool?) ?? true,
+      isOnline: (data['isOnline'] as bool?) ?? false,
+      isTeacher: (data['isTeacher'] as bool?) ?? false,
+      lastSeen: lastSeenRaw is Timestamp ? lastSeenRaw.toDate() : null,
+    );
+  }
+}
+
 class DmRoomSummary {
   final String id;
   final List<String> participants;
@@ -285,6 +328,7 @@ class DmRoomSummary {
   final String status;
   final String lastMessage;
   final DateTime lastMessageAt;
+  final Map<String, DateTime> lastReadAtBy;
 
   const DmRoomSummary({
     required this.id,
@@ -294,6 +338,7 @@ class DmRoomSummary {
     required this.status,
     required this.lastMessage,
     required this.lastMessageAt,
+    this.lastReadAtBy = const {},
   });
 
   String otherUid(String myUid) =>
@@ -304,12 +349,15 @@ class DmRoomSummary {
     return participantNames[other] ?? 'Pāḷi Learner';
   }
 
+  DateTime? otherLastReadAt(String myUid) => lastReadAtBy[otherUid(myUid)];
+
   factory DmRoomSummary.fromFirestore(
     DocumentSnapshot<Map<String, dynamic>> doc,
   ) {
     final data = doc.data() ?? const <String, dynamic>{};
     final rawParticipants = data['participants'] as List<dynamic>? ?? const [];
     final rawNames = data['participantNames'] as Map<String, dynamic>? ?? const {};
+    final rawRead = data['lastReadAtBy'] as Map<String, dynamic>? ?? const {};
     final ts = data['lastMessageAt'];
     return DmRoomSummary(
       id: doc.id,
@@ -322,6 +370,11 @@ class DmRoomSummary {
       status: (data['status'] as String?) ?? 'pending',
       lastMessage: (data['lastMessage'] as String?) ?? '',
       lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      lastReadAtBy: {
+        for (final entry in rawRead.entries)
+          if (entry.value is Timestamp)
+            entry.key: (entry.value as Timestamp).toDate(),
+      },
     );
   }
 }
@@ -978,17 +1031,326 @@ class PaliChatService {
         .delete();
   }
 
+  static const _blockedNamesKey = 'pali_chat_blocked_names';
+  static const _roomLastReadPrefix = 'pali_chat_last_read_';
+
+  static bool get isAnonymous {
+    if (!isFirebaseReady) return true;
+    return FirebaseAuth.instance.currentUser?.isAnonymous ?? true;
+  }
+
+  static String? get currentEmail {
+    if (!isFirebaseReady) return null;
+    return FirebaseAuth.instance.currentUser?.email;
+  }
+
+  static Future<User?> linkEmailAccount({
+    required String email,
+    required String password,
+  }) async {
+    final user = await ensureSignedIn();
+    if (user == null) throw StateError('Not signed in');
+    final cred = EmailAuthProvider.credential(
+      email: email.trim(),
+      password: password,
+    );
+    final result = await user.linkWithCredential(cred);
+    await syncPublicProfile(isOnline: true);
+    return result.user;
+  }
+
+  static Future<User?> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    await ensureFirebaseInitialized();
+    final result = await FirebaseAuth.instance.signInWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    final user = result.user;
+    if (user != null) {
+      await _pullProfileToPrefs(user);
+      await syncPublicProfile(isOnline: true);
+    }
+    return user;
+  }
+
+  static Future<void> sendPasswordReset(String email) async {
+    await ensureFirebaseInitialized();
+    await FirebaseAuth.instance.sendPasswordResetEmail(email: email.trim());
+  }
+
+  static Future<void> signOutAccount() async {
+    if (!isFirebaseReady) return;
+    await setOnlineStatus(false);
+    await FirebaseAuth.instance.signOut();
+  }
+
+  static Future<void> deleteAccount() async {
+    if (!isFirebaseReady) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    final firestore = FirebaseFirestore.instance;
+    try {
+      await firestore.collection('user_profiles').doc(user.uid).delete();
+    } catch (_) {}
+    try {
+      await firestore.collection('users').doc(user.uid).delete();
+    } catch (_) {}
+    await user.delete();
+  }
+
+  static Future<void> _pullProfileToPrefs(User user) async {
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .doc(user.uid)
+          .get();
+      final data = snap.data();
+      if (data == null) return;
+      final prefs = await SharedPreferences.getInstance();
+      final name = (data['displayName'] as String?)?.trim();
+      if (name != null && name.isNotEmpty) {
+        await prefs.setString(_displayNameKey, name);
+      } else if (user.displayName != null && user.displayName!.isNotEmpty) {
+        await prefs.setString(_displayNameKey, user.displayName!);
+      }
+      final level = data['paliLevel'] as String?;
+      if (level != null) await prefs.setString(_paliLevelKey, level);
+      final bio = data['bio'] as String?;
+      if (bio != null && bio.isNotEmpty) {
+        await prefs.setString(_bioKey, bio);
+      }
+      final color = data['avatarColor'] as int?;
+      if (color != null) await prefs.setInt(_avatarColorKey, color);
+      final allowDm = data['allowDm'] as bool?;
+      if (allowDm != null) await prefs.setBool(_allowDmKey, allowDm);
+    } catch (_) {}
+  }
+
+  static Future<void> syncPublicProfile({
+    String? displayName,
+    String? paliLevel,
+    String? bio,
+    int? avatarColor,
+    bool? allowDm,
+    bool? isOnline,
+  }) async {
+    if (!isFirebaseReady) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    final resolvedName =
+        (displayName ?? await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner')
+            .trim();
+    if (resolvedName.isEmpty) return;
+    final resolvedLevel = paliLevel ?? await getSavedPaliLevel();
+    final resolvedBio = (bio ?? await getSavedBio() ?? '').trim();
+    final resolvedColor = avatarColor ?? await getSavedAvatarColor();
+    final resolvedAllowDm = allowDm ?? await getAllowDm();
+    try {
+      await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .doc(user.uid)
+          .set({
+            'displayName': resolvedName,
+            'searchName': resolvedName.toLowerCase(),
+            'paliLevel': resolvedLevel,
+            'bio': resolvedBio.length > 160
+                ? resolvedBio.substring(0, 160)
+                : resolvedBio,
+            'avatarColor': ?resolvedColor,
+            'allowDm': resolvedAllowDm,
+            'isOnline': ?isOnline,
+            'lastSeen': FieldValue.serverTimestamp(),
+            'updatedAt': FieldValue.serverTimestamp(),
+          }, SetOptions(merge: true));
+    } catch (_) {}
+  }
+
+  static Future<void> setOnlineStatus(bool isOnline) async {
+    if (!isFirebaseReady) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    await syncPublicProfile(isOnline: isOnline);
+  }
+
+  static Future<List<PublicUserProfile>> searchPublicProfiles(
+    String rawQuery,
+  ) async {
+    if (!isFirebaseReady) return const [];
+    await ensureSignedIn();
+    final myUid = currentUid;
+    final q = rawQuery.trim().toLowerCase();
+    final col = FirebaseFirestore.instance.collection('user_profiles');
+    final QuerySnapshot<Map<String, dynamic>> snap;
+    if (q.isEmpty) {
+      snap = await col
+          .orderBy('lastSeen', descending: true)
+          .limit(25)
+          .get();
+    } else {
+      snap = await col
+          .where('searchName', isGreaterThanOrEqualTo: q)
+          .where('searchName', isLessThanOrEqualTo: '$q\uf8ff')
+          .limit(25)
+          .get();
+    }
+    return [
+      for (final doc in snap.docs)
+        if (doc.id != myUid) PublicUserProfile.fromFirestore(doc),
+    ];
+  }
+
+  static Stream<PublicUserProfile?> watchPublicProfile(String uid) {
+    if (!isFirebaseReady || uid.isEmpty) return Stream.value(null);
+    return FirebaseFirestore.instance
+        .collection('user_profiles')
+        .doc(uid)
+        .snapshots()
+        .map((doc) => doc.exists ? PublicUserProfile.fromFirestore(doc) : null);
+  }
+
+  static String _roomKey(ChatScope scope, String roomId) =>
+      '${scope.name}_$roomId';
+
+  static Future<void> markRoomRead(ChatScope scope, String roomId) async {
+    if (roomId.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      '$_roomLastReadPrefix${_roomKey(scope, roomId)}',
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    if (scope == ChatScope.directMessage && isFirebaseReady) {
+      final uid = currentUid;
+      if (uid != null) {
+        try {
+          await FirebaseFirestore.instance
+              .collection('dm_rooms')
+              .doc(roomId)
+              .update({
+                'lastReadAtBy.$uid': FieldValue.serverTimestamp(),
+                'updatedAt': FieldValue.serverTimestamp(),
+              });
+        } catch (_) {}
+      }
+    }
+  }
+
+  static Future<Map<String, DateTime>> getAllRoomLastRead() async {
+    final prefs = await SharedPreferences.getInstance();
+    final result = <String, DateTime>{};
+    for (final key in prefs.getKeys()) {
+      if (key.startsWith(_roomLastReadPrefix)) {
+        final ms = prefs.getInt(key);
+        if (ms != null) {
+          result[key.substring(_roomLastReadPrefix.length)] =
+              DateTime.fromMillisecondsSinceEpoch(ms);
+        }
+      }
+    }
+    return result;
+  }
+
+  static String roomReadKey(ChatScope scope, String roomId) =>
+      _roomKey(scope, roomId);
+
+  static Future<void> setTyping({
+    required ChatScope scope,
+    required String roomId,
+    required bool isTyping,
+  }) async {
+    if (!isFirebaseReady || roomId.isEmpty) return;
+    final uid = currentUid;
+    if (uid == null) return;
+    final ref = FirebaseFirestore.instance
+        .collection('room_typing')
+        .doc(_roomKey(scope, roomId))
+        .collection('users')
+        .doc(uid);
+    try {
+      if (!isTyping) {
+        await ref.delete();
+      } else {
+        final name = await getSavedDisplayName() ?? 'Pāḷi Learner';
+        await ref.set({
+          'name': name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
+    } catch (_) {}
+  }
+
+  static Stream<List<String>> watchTypingUsers(
+    ChatScope scope,
+    String roomId,
+  ) {
+    if (!isFirebaseReady || roomId.isEmpty) {
+      return Stream.value(const <String>[]);
+    }
+    final myUid = currentUid;
+    return FirebaseFirestore.instance
+        .collection('room_typing')
+        .doc(_roomKey(scope, roomId))
+        .collection('users')
+        .snapshots()
+        .map((snap) {
+          final cutoff = DateTime.now().subtract(const Duration(seconds: 7));
+          final names = <String>[];
+          for (final doc in snap.docs) {
+            if (doc.id == myUid) continue;
+            final data = doc.data();
+            final ts = data['updatedAt'];
+            if (ts is Timestamp && ts.toDate().isAfter(cutoff)) {
+              final name = (data['name'] as String?)?.trim();
+              if (name != null && name.isNotEmpty) names.add(name);
+            }
+          }
+          return names;
+        });
+  }
+
+  static Future<bool> saveSentenceToSavedWords(String sentenceKey) async {
+    final trimmed = sentenceKey.trim();
+    if (trimmed.isEmpty) return false;
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList('saved_pali_words') ?? <String>[];
+    if (list.contains(trimmed)) return false;
+    list.add(trimmed);
+    await prefs.setStringList('saved_pali_words', list);
+    return true;
+  }
+
   static Future<Set<String>> getBlockedUserIds() async {
     final prefs = await SharedPreferences.getInstance();
     return (prefs.getStringList(_blockedUidsKey) ?? const []).toSet();
   }
 
-  static Future<void> blockUser(String uid) async {
+  static Future<Map<String, String>> getBlockedUserNames() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_blockedNamesKey);
+    if (raw == null || raw.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return {
+        for (final entry in decoded.entries) entry.key: entry.value.toString(),
+      };
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  static Future<void> blockUser(String uid, {String? displayName}) async {
     if (uid.isEmpty) return;
     final prefs = await SharedPreferences.getInstance();
     final current = (prefs.getStringList(_blockedUidsKey) ?? const []).toSet();
     current.add(uid);
     await prefs.setStringList(_blockedUidsKey, current.toList());
+    if (displayName != null && displayName.trim().isNotEmpty) {
+      final names = Map<String, String>.from(await getBlockedUserNames());
+      names[uid] = displayName.trim();
+      await prefs.setString(_blockedNamesKey, jsonEncode(names));
+    }
   }
 
   static Future<void> unblockUser(String uid) async {
@@ -996,6 +1358,10 @@ class PaliChatService {
     final current = (prefs.getStringList(_blockedUidsKey) ?? const []).toSet();
     current.remove(uid);
     await prefs.setStringList(_blockedUidsKey, current.toList());
+    final names = Map<String, String>.from(await getBlockedUserNames());
+    if (names.remove(uid) != null) {
+      await prefs.setString(_blockedNamesKey, jsonEncode(names));
+    }
   }
 
   static Future<void> reportMessage({

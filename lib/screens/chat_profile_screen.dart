@@ -32,6 +32,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   String _paliLevel = 'beginner';
   int? _avatarColor;
   Set<String> _blockedUids = {};
+  Map<String, String> _blockedNames = {};
 
   @override
   void initState() {
@@ -52,6 +53,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final level = await PaliChatService.getSavedPaliLevel();
     final avatarColor = await PaliChatService.getSavedAvatarColor();
     final blocked = await PaliChatService.getBlockedUserIds();
+    final blockedNames = await PaliChatService.getBlockedUserNames();
     if (!mounted) return;
     _nameController.text = name ?? '';
     _bioController.text = bio ?? '';
@@ -61,6 +63,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       _paliLevel = level;
       _avatarColor = avatarColor;
       _blockedUids = blocked;
+      _blockedNames = blockedNames;
       _loading = false;
     });
   }
@@ -85,6 +88,14 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     await PaliChatService.setPreferredScript(_preferredScript);
     await PaliChatService.setSavedPaliLevel(_paliLevel);
     await PaliChatService.setSavedAvatarColor(_avatarColor);
+    await PaliChatService.syncPublicProfile(
+      displayName: name,
+      paliLevel: _paliLevel,
+      bio: _bioController.text,
+      avatarColor: _avatarColor,
+      allowDm: _allowDm,
+      isOnline: true,
+    );
     if (!mounted) return;
     setState(() => _saving = false);
     ScaffoldMessenger.of(context).showSnackBar(
@@ -95,6 +106,215 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       ),
     );
     Navigator.pop(context, true);
+  }
+
+  Future<void> _showEmailAuthDialog({required bool isLink}) async {
+    final isMm = widget.isMyanmar;
+    final emailCtrl = TextEditingController();
+    final passCtrl = TextEditingController();
+    var busy = false;
+    String? errorMsg;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(
+            isLink
+                ? (isMm ? 'အကောင့် ချိတ်ဆက်ရန်' : 'Link Email Account')
+                : (isMm ? 'အကောင့်သို့ ဝင်ရောက်ရန်' : 'Sign In'),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: emailCtrl,
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(
+                  labelText: isMm ? 'အီးမေးလ် (Email)' : 'Email',
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: passCtrl,
+                obscureText: true,
+                decoration: InputDecoration(
+                  labelText: isMm ? 'စကားဝှက် (Password)' : 'Password (min 6 chars)',
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              if (errorMsg != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  errorMsg!,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.error,
+                    fontSize: 12.5,
+                  ),
+                ),
+              ],
+              if (!isLink)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            final email = emailCtrl.text.trim();
+                            if (email.isEmpty) {
+                              setDialogState(
+                                () => errorMsg = isMm
+                                    ? 'အီးမေးလ် အရင်ထည့်ပါ။'
+                                    : 'Enter your email first.',
+                              );
+                              return;
+                            }
+                            try {
+                              await PaliChatService.sendPasswordReset(email);
+                              if (!dialogContext.mounted) return;
+                              ScaffoldMessenger.of(dialogContext).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    isMm
+                                        ? 'Password reset link ပို့ပေးပြီးပါပြီ။'
+                                        : 'Password reset email sent.',
+                                  ),
+                                ),
+                              );
+                            } catch (e) {
+                              setDialogState(() => errorMsg = e.toString());
+                            }
+                          },
+                    child: Text(
+                      isMm ? 'စကားဝှက်မေ့နေပါသလား?' : 'Forgot password?',
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: busy ? null : () => Navigator.pop(dialogContext),
+              child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
+            ),
+            FilledButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      final email = emailCtrl.text.trim();
+                      final pass = passCtrl.text;
+                      if (!email.contains('@') || pass.length < 6) {
+                        setDialogState(
+                          () => errorMsg = isMm
+                              ? 'မှန်ကန်သော Email နှင့် အနည်းဆုံး ၆ လုံးပါ Password ထည့်ပါ။'
+                              : 'Enter a valid email and at least 6 characters.',
+                        );
+                        return;
+                      }
+                      setDialogState(() {
+                        busy = true;
+                        errorMsg = null;
+                      });
+                      try {
+                        if (isLink) {
+                          await PaliChatService.linkEmailAccount(
+                            email: email,
+                            password: pass,
+                          );
+                        } else {
+                          await PaliChatService.signInWithEmail(
+                            email: email,
+                            password: pass,
+                          );
+                        }
+                        if (!dialogContext.mounted) return;
+                        Navigator.pop(dialogContext);
+                        await _loadProfile();
+                        if (!mounted) return;
+                        ScaffoldMessenger.of(this.context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              isLink
+                                  ? (isMm
+                                        ? 'အကောင့် ချိတ်ဆက်ပြီးပါပြီ။'
+                                        : 'Account linked!')
+                                  : (isMm
+                                        ? 'အကောင့်သို့ ဝင်ရောက်ပြီးပါပြီ။'
+                                        : 'Signed in!'),
+                            ),
+                          ),
+                        );
+                      } catch (e) {
+                        setDialogState(() {
+                          busy = false;
+                          errorMsg = e.toString();
+                        });
+                      }
+                    },
+              child: busy
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(
+                      isLink
+                          ? (isMm ? 'ချိတ်ဆက်မည်' : 'Link')
+                          : (isMm ? 'ဝင်မည်' : 'Sign In'),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+    emailCtrl.dispose();
+    passCtrl.dispose();
+  }
+
+  Future<void> _confirmDeleteAccount() async {
+    final isMm = widget.isMyanmar;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(isMm ? 'အကောင့် ဖျက်မလား?' : 'Delete Account?'),
+        content: Text(
+          isMm
+              ? 'သင့်ပရိုဖိုင်နှင့် အကောင့်အချက်အလက်များကို အပြီးတိုင် ဖျက်ပစ်ပါမည်။'
+              : 'Your profile and account will be permanently deleted.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(isMm ? 'မဖျက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(isMm ? 'ဖျက်မည်' : 'Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await PaliChatService.deleteAccount();
+      if (!mounted) return;
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'လုံခြုံရေးအရ အကောင့်ပြန်ဝင်ပြီးမှ ထပ်ကြိုးစားပါ: $e'
+                : 'Please sign in again before deleting: $e',
+          ),
+        ),
+      );
+    }
   }
 
   @override
@@ -344,6 +564,111 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     ],
                   ),
                 ),
+                const SizedBox(height: 8),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              PaliChatService.isAnonymous
+                                  ? Icons.person_outline_rounded
+                                  : Icons.verified_user_rounded,
+                              color: PaliChatService.isAnonymous
+                                  ? colors.primary
+                                  : Colors.green.shade700,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                PaliChatService.isAnonymous
+                                    ? (isMm
+                                          ? 'ဧည့်သည်အကောင့် (Guest)'
+                                          : 'Guest Account')
+                                    : (PaliChatService.currentEmail ??
+                                          (isMm ? 'ချိတ်ဆက်ပြီး အကောင့်' : 'Signed-in Account')),
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          PaliChatService.isAnonymous
+                              ? (isMm
+                                    ? 'ဖုန်းပြောင်းသုံးသည့်အခါ Chat နှင့် အခန်းများ မပျောက်စေရန် Email ဖြင့် ချိတ်ဆက်ထားနိုင်ပါသည်။'
+                                    : 'Link an email & password to keep your chats and rooms across devices.')
+                              : (isMm
+                                    ? 'သင့်အကောင့်ကို လုံခြုံစွာ ချိတ်ဆက်ထားပြီး ဖြစ်ပါသည်။'
+                                    : 'Your account is synced and secured.'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        if (PaliChatService.isAnonymous)
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              FilledButton.tonalIcon(
+                                onPressed: () =>
+                                    _showEmailAuthDialog(isLink: true),
+                                icon: const Icon(Icons.link_rounded, size: 18),
+                                label: Text(
+                                  isMm
+                                      ? 'အကောင့်ချိတ်ဆက်မည်'
+                                      : 'Link Email',
+                                ),
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: () =>
+                                    _showEmailAuthDialog(isLink: false),
+                                icon: const Icon(Icons.login_rounded, size: 18),
+                                label: Text(
+                                  isMm ? 'အကောင့်ဟောင်းဝင်မည်' : 'Sign In',
+                                ),
+                              ),
+                            ],
+                          )
+                        else
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              OutlinedButton.icon(
+                                onPressed: () async {
+                                  await PaliChatService.signOutAccount();
+                                  if (!mounted) return;
+                                  Navigator.pop(this.context, true);
+                                },
+                                icon: const Icon(Icons.logout_rounded, size: 18),
+                                label: Text(isMm ? 'ထွက်မည်' : 'Sign Out'),
+                              ),
+                              TextButton.icon(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: colors.error,
+                                ),
+                                onPressed: _confirmDeleteAccount,
+                                icon: const Icon(
+                                  Icons.delete_forever_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(
+                                  isMm ? 'အကောင့်ဖျက်မည်' : 'Delete Account',
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
                 if (_blockedUids.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Card(
@@ -366,9 +691,10 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                               contentPadding: EdgeInsets.zero,
                               leading: const Icon(Icons.block_rounded),
                               title: Text(
-                                blockedUid.length >= 10
-                                    ? '${blockedUid.substring(0, 10)}...'
-                                    : blockedUid,
+                                _blockedNames[blockedUid] ??
+                                    (blockedUid.length >= 10
+                                        ? '${blockedUid.substring(0, 10)}...'
+                                        : blockedUid),
                               ),
                               trailing: TextButton(
                                 onPressed: () async {

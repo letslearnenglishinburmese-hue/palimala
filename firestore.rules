@@ -11,6 +11,26 @@ rules_version = '2';
 //   - updatedAt: timestamp (required, must equal request.time)
 //   - allowDm: bool (optional)
 //
+// Collection: user_profiles
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - displayName: string (required, 1..80 chars)
+//   - searchName: string (required, 1..80 chars)
+//   - paliLevel: string (required, in ['beginner', 'intermediate', 'advanced'])
+//   - allowDm: bool (required)
+//   - updatedAt: timestamp (required, must equal request.time)
+//   - bio: string (optional, <= 160 chars)
+//   - avatarColor: int (optional)
+//   - isOnline: bool (optional)
+//   - lastSeen: timestamp (optional, must equal request.time)
+//   - isTeacher: bool (optional, server-only; clients cannot set or modify)
+//
+// Collection: room_typing/{roomKey}/users
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - name: string (required, 1..80 chars)
+//   - updatedAt: timestamp (required, must equal request.time)
+//
 // Collection: chat_rate_limits
 // Document ID: {userId} (Firebase Auth UID)
 // Fields:
@@ -43,6 +63,7 @@ rules_version = '2';
 //   - lastMessage: string (required, <= 200 chars)
 //   - lastMessageAt: timestamp (required, must equal request.time on create)
 //   - updatedAt: timestamp (required, must equal request.time)
+//   - lastReadAtBy: map (optional, <= 2 entries)
 //
 // Collection: private_rooms
 // Document ID: {roomCode} (matches ^[A-Z0-9]{6}$)
@@ -91,6 +112,42 @@ service cloud.firestore {
         && data.displayName.size() <= 80
         && data.updatedAt == request.time
         && (!('allowDm' in data) || data.allowDm is bool);
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'displayName', 'searchName', 'paliLevel', 'allowDm', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'displayName', 'searchName', 'paliLevel', 'bio', 'avatarColor',
+          'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher'
+        ])
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 80
+        && data.searchName is string
+        && data.searchName.size() > 0
+        && data.searchName.size() <= 80
+        && data.paliLevel in ['beginner', 'intermediate', 'advanced']
+        && data.allowDm is bool
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 160))
+        && (!('avatarColor' in data) || data.avatarColor is int)
+        && (!('isOnline' in data) || data.isOnline is bool)
+        && (!('lastSeen' in data) || data.lastSeen == request.time)
+        && data.updatedAt == request.time
+        && (
+          (!('isTeacher' in data) && (resource == null || !('isTeacher' in resource.data)))
+          || (resource != null && 'isTeacher' in resource.data && data.isTeacher == resource.data.isTeacher)
+        );
+    }
+
+    function isValidTypingIndicator(data) {
+      return data.keys().hasAll(['name', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'updatedAt'])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 80
+        && data.updatedAt == request.time;
     }
 
     function isValidRateLimit(data) {
@@ -183,11 +240,25 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
-    // Each user can see and update only their own profile document.
+    // Each user can see, update, and delete only their own profile document.
     match /users/{userId} {
       allow read: if isOwner(userId);
       allow create, update: if isOwner(userId) && isValidUser(request.resource.data);
-      allow delete: if false;
+      allow delete: if isOwner(userId);
+    }
+
+    // Public profile directory for user search, online status, and badges.
+    match /user_profiles/{userId} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // Lightweight typing indicator per room.
+    match /room_typing/{roomKey}/users/{userId} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(userId) && isValidTypingIndicator(request.resource.data);
+      allow delete: if isOwner(userId);
     }
 
     // One message per user every two seconds. Message and rate-limit writes
@@ -225,8 +296,11 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'participants', 'participantNames', 'initiatorUid', 'status',
-          'lastMessage', 'lastMessageAt', 'updatedAt'
+          'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy'
         ])
+        && (!('lastReadAtBy' in request.resource.data)
+          || (request.resource.data.lastReadAtBy is map
+            && request.resource.data.lastReadAtBy.keys().size() <= 2))
         && request.resource.data.participants is list
         && request.resource.data.participants.size() == 2
         && request.resource.data.participants[0] is string
@@ -249,8 +323,11 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'participants', 'participantNames', 'initiatorUid', 'status',
-          'lastMessage', 'lastMessageAt', 'updatedAt'
+          'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy'
         ])
+        && (!('lastReadAtBy' in request.resource.data)
+          || (request.resource.data.lastReadAtBy is map
+            && request.resource.data.lastReadAtBy.keys().size() <= 2))
         && request.resource.data.participants == resource.data.participants
         && request.resource.data.initiatorUid == resource.data.initiatorUid
         && request.resource.data.status in ['pending', 'accepted', 'declined']
