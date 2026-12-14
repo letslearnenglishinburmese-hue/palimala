@@ -183,6 +183,12 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
               TextField(
                 controller: emailCtrl,
                 keyboardType: TextInputType.emailAddress,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontFamilyFallback: ['Pyidaungsu'],
+                ),
                 decoration: InputDecoration(
                   labelText: isMm ? 'အီးမေးလ် (Email)' : 'Email',
                   border: const OutlineInputBorder(),
@@ -191,7 +197,14 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
               const SizedBox(height: 10),
               TextField(
                 controller: passCtrl,
+                keyboardType: TextInputType.visiblePassword,
                 obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontFamilyFallback: ['Pyidaungsu'],
+                ),
                 decoration: InputDecoration(
                   labelText: isMm ? 'စကားဝှက် (Password)' : 'Password (min 6 chars)',
                   border: const OutlineInputBorder(),

@@ -10,6 +10,39 @@ import '../widgets/pali_moments_view.dart';
 
 enum OnboardingLang { myanmar, english, pali }
 
+class _MyanmarToWesternDigitsFormatter extends TextInputFormatter {
+  const _MyanmarToWesternDigitsFormatter();
+
+  static const _mmDigits = '၀၁၂၃၄၅၆၇၈၉';
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = newValue.text;
+    var changed = false;
+    final buf = StringBuffer();
+    for (final rune in text.runes) {
+      final ch = String.fromCharCode(rune);
+      final idx = _mmDigits.indexOf(ch);
+      if (idx >= 0) {
+        buf.writeCharCode(48 + idx); // '0' + idx
+        changed = true;
+      } else {
+        buf.write(ch);
+      }
+    }
+    if (!changed) return newValue;
+    return newValue.copyWith(text: buf.toString());
+  }
+}
+
+const TextStyle _kWesternInputStyle = TextStyle(
+  fontFamily: 'Inter',
+  fontFamilyFallback: ['Pyidaungsu'],
+);
+
 class _QuizQuestion {
   final String promptMm;
   final String promptEn;
@@ -886,9 +919,13 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
           controller: _emailController,
           keyboardType: TextInputType.emailAddress,
           autocorrect: false,
+          enableSuggestions: false,
+          style: _kWesternInputStyle,
+          inputFormatters: const [_MyanmarToWesternDigitsFormatter()],
           decoration: InputDecoration(
             labelText: _t('အီးမေးလ်လိပ်စာ', 'Email Address', 'Ī-mel ṭhānaṃ'),
             hintText: 'name@example.com',
+            hintStyle: _kWesternInputStyle,
             prefixIcon: const Icon(Icons.email_outlined),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
@@ -899,7 +936,12 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         TextField(
           key: const Key('onboarding_password_field'),
           controller: _passwordController,
+          keyboardType: TextInputType.visiblePassword,
           obscureText: _obscurePassword,
+          autocorrect: false,
+          enableSuggestions: false,
+          style: _kWesternInputStyle,
+          inputFormatters: const [_MyanmarToWesternDigitsFormatter()],
           decoration: InputDecoration(
             labelText: _t('စကားဝှက် (အနည်းဆုံး ၆ လုံး)', 'Password (min 6 chars)', 'Guhyapadaṃ'),
             prefixIcon: const Icon(Icons.lock_outline_rounded),
@@ -1079,7 +1121,9 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                   key: const Key('onboarding_vassa_field'),
                   controller: _vassaController,
                   keyboardType: TextInputType.number,
+                  style: _kWesternInputStyle,
                   inputFormatters: [
+                    const _MyanmarToWesternDigitsFormatter(),
                     FilteringTextInputFormatter.digitsOnly,
                     LengthLimitingTextInputFormatter(2),
                   ],
@@ -1100,7 +1144,9 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                 key: const Key('onboarding_age_field'),
                 controller: _ageController,
                 keyboardType: TextInputType.number,
+                style: _kWesternInputStyle,
                 inputFormatters: [
+                  const _MyanmarToWesternDigitsFormatter(),
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(3),
                 ],
