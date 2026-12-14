@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/pali_chat_service.dart';
+import '../widgets/pali_moments_view.dart';
 
 /// Dedicated Telegram-style profile & chat settings screen for Pāḷi Chat.
 class ChatProfileScreen extends StatefulWidget {
@@ -31,12 +32,17 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   PaliChatScript _preferredScript = PaliChatScript.myanmar;
   String _paliLevel = 'beginner';
   int? _avatarColor;
+  String? _avatarIcon;
+  String _coverTheme = 'saffron';
+  Set<String> _interests = {};
   Set<String> _blockedUids = {};
   Map<String, String> _blockedNames = {};
   int _profileTab = 0; // 0 = Profile, 1 = Account, 2 = Privacy
   int _sentCount = 0;
   int _correctionsCount = 0;
   int _savedCount = 0;
+  int _streakDays = 0;
+  int _xp = 0;
 
   @override
   void initState() {
@@ -56,9 +62,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     );
     final level = await PaliChatService.getSavedPaliLevel();
     final avatarColor = await PaliChatService.getSavedAvatarColor();
+    final avatarIcon = await PaliChatService.getSavedAvatarIcon();
+    final coverTheme = await PaliChatService.getSavedCoverTheme();
+    final interests = await PaliChatService.getSavedInterests();
     final blocked = await PaliChatService.getBlockedUserIds();
     final blockedNames = await PaliChatService.getBlockedUserNames();
     final stats = await PaliChatService.getChatStats();
+    final progress = await PaliChatService.getStreakAndXp();
     if (!mounted) return;
     _nameController.text = name ?? '';
     _bioController.text = bio ?? '';
@@ -67,11 +77,16 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       _preferredScript = script;
       _paliLevel = level;
       _avatarColor = avatarColor;
+      _avatarIcon = avatarIcon;
+      _coverTheme = coverTheme;
+      _interests = interests.toSet();
       _blockedUids = blocked;
       _blockedNames = blockedNames;
       _sentCount = stats.sentCount;
       _correctionsCount = stats.correctionsCount;
       _savedCount = stats.savedCount;
+      _streakDays = progress.streakDays;
+      _xp = progress.xp;
       _loading = false;
     });
   }
@@ -96,11 +111,17 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     await PaliChatService.setPreferredScript(_preferredScript);
     await PaliChatService.setSavedPaliLevel(_paliLevel);
     await PaliChatService.setSavedAvatarColor(_avatarColor);
+    await PaliChatService.setSavedAvatarIcon(_avatarIcon);
+    await PaliChatService.setSavedCoverTheme(_coverTheme);
+    await PaliChatService.setSavedInterests(_interests.toList());
     await PaliChatService.syncPublicProfile(
       displayName: name,
       paliLevel: _paliLevel,
       bio: _bioController.text,
       avatarColor: _avatarColor,
+      avatarIcon: _avatarIcon,
+      coverTheme: _coverTheme,
+      interests: _interests.toList(),
       allowDm: _allowDm,
       isOnline: true,
     );
@@ -371,83 +392,190 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // Visual Learner Identity Card
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        colors.primaryContainer,
-                        colors.secondaryContainer.withValues(alpha: 0.75),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: colors.primary.withValues(alpha: 0.2),
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
+                // Rich Social Profile Cover Card
+                Builder(
+                  builder: (context) {
+                    final coverColors =
+                        kPaliCoverThemes[_coverTheme] ??
+                        kPaliCoverThemes['saffron']!;
+                    final rankTitle = _xp >= 300
+                        ? (isMm ? 'ပဏ္ဍိတ (Wise)' : 'Paṇḍita (Wise)')
+                        : (_xp >= 100
+                              ? (isMm ? 'ဝိဒူ (Scholar)' : 'Vidū (Scholar)')
+                              : (isMm ? 'သိဿ (Learner)' : 'Sissa (Learner)'));
+                    final nextGoal = _xp >= 300 ? 500 : (_xp >= 100 ? 300 : 100);
+                    final progress = (_xp / nextGoal).clamp(0.0, 1.0);
+                    return Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(22),
+                        color: colors.surfaceContainerLow,
+                        border: Border.all(
+                          color: colors.outlineVariant.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
                         children: [
-                          CircleAvatar(
-                            radius: 34,
-                            backgroundColor: _avatarColor != null
-                                ? Color(_avatarColor!)
-                                : colors.primary,
-                            child: Text(
-                              initialChar,
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: coverColors,
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
                               ),
                             ),
+                            child: Row(
+                              children: [
+                                buildPaliAvatar(
+                                  context: context,
+                                  name: previewName.isNotEmpty
+                                      ? previewName
+                                      : initialChar,
+                                  avatarIcon: _avatarIcon,
+                                  avatarColor: _avatarColor,
+                                  radius: 34,
+                                  isOnline: true,
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        previewName.isNotEmpty
+                                            ? previewName
+                                            : (isMm
+                                                  ? 'ပါဠိသင်ယူသူ'
+                                                  : 'Pāḷi Learner'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: theme.textTheme.titleLarge
+                                            ?.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Wrap(
+                                        spacing: 6,
+                                        runSpacing: 4,
+                                        children: [
+                                          _coverBadge(
+                                            rankTitle,
+                                            Icons.workspace_premium_rounded,
+                                          ),
+                                          _coverBadge(
+                                            '🔥 $_streakDays${isMm ? ' ရက်' : 'd'}',
+                                            null,
+                                          ),
+                                          _coverBadge(levelTitle, null),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          const SizedBox(width: 14),
-                          Expanded(
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  previewName.isNotEmpty
-                                      ? previewName
-                                      : (isMm ? 'ပါဠိသင်ယူသူ' : 'Pāḷi Learner'),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.bold,
+                                if (_bioController.text.trim().isNotEmpty) ...[
+                                  Text(
+                                    _bioController.text.trim(),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                ],
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      isMm
+                                          ? 'လေ့လာမှု အဆင့်တိုးတက်မှု'
+                                          : 'Rank Progress',
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                    ),
+                                    Text(
+                                      '$_xp / $nextGoal XP',
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: colors.primary,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 5),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: LinearProgressIndicator(
+                                    value: progress,
+                                    minHeight: 7,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
+                                const SizedBox(height: 12),
+                                // Achievement Badges
                                 Wrap(
                                   spacing: 6,
-                                  runSpacing: 4,
+                                  runSpacing: 6,
                                   children: [
-                                    Chip(
-                                      visualDensity: VisualDensity.compact,
-                                      padding: EdgeInsets.zero,
-                                      label: Text(
-                                        levelTitle,
-                                        style: const TextStyle(fontSize: 11.5),
+                                    if (_sentCount >= 1)
+                                      _achievementPill(
+                                        context,
+                                        isMm ? '💬 ပထမစာပို့သူ' : '💬 First Chat',
                                       ),
+                                    if (_correctionsCount >= 1)
+                                      _achievementPill(
+                                        context,
+                                        isMm
+                                            ? '✏️ သဒ္ဒါကူညီသူ'
+                                            : '✏️ Helper',
+                                      ),
+                                    if (_streakDays >= 3)
+                                      _achievementPill(
+                                        context,
+                                        isMm
+                                            ? '🔥 ဇွဲကောင်းသူ'
+                                            : '🔥 Consistent',
+                                      ),
+                                    if (!PaliChatService.isAnonymous)
+                                      _achievementPill(
+                                        context,
+                                        isMm
+                                            ? '✅ ချိတ်ဆက်ပြီး'
+                                            : '✅ Verified',
+                                      ),
+                                  ],
+                                ),
+                                const Divider(height: 22),
+                                Row(
+                                  children: [
+                                    _statCol(
+                                      context,
+                                      '$_sentCount',
+                                      isMm ? 'ပို့ပြီးစာ' : 'Messages',
                                     ),
-                                    Chip(
-                                      visualDensity: VisualDensity.compact,
-                                      padding: EdgeInsets.zero,
-                                      avatar: Icon(
-                                        PaliChatService.isAnonymous
-                                            ? Icons.person_outline_rounded
-                                            : Icons.verified_user_rounded,
-                                        size: 14,
-                                      ),
-                                      label: Text(
-                                        PaliChatService.isAnonymous
-                                            ? 'Guest'
-                                            : (isMm ? 'ချိတ်ဆက်ပြီး' : 'Synced'),
-                                        style: const TextStyle(fontSize: 11.5),
-                                      ),
+                                    _statCol(
+                                      context,
+                                      '$_correctionsCount',
+                                      isMm ? 'ပြင်ဆင်ချက်' : 'Corrections',
+                                    ),
+                                    _statCol(
+                                      context,
+                                      '$_savedCount',
+                                      isMm ? 'မှတ်ထားသည်' : 'Saved',
                                     ),
                                   ],
                                 ),
@@ -456,40 +584,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                           ),
                         ],
                       ),
-                      if (_bioController.text.trim().isNotEmpty) ...[
-                        const SizedBox(height: 10),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            _bioController.text.trim(),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.onSurface.withValues(alpha: 0.8),
-                            ),
-                          ),
-                        ),
-                      ],
-                      const Divider(height: 22),
-                      Row(
-                        children: [
-                          _statCol(
-                            context,
-                            '$_sentCount',
-                            isMm ? 'ပို့ပြီးစာ' : 'Messages',
-                          ),
-                          _statCol(
-                            context,
-                            '$_correctionsCount',
-                            isMm ? 'ပြင်ဆင်ချက်' : 'Corrections',
-                          ),
-                          _statCol(
-                            context,
-                            '$_savedCount',
-                            isMm ? 'မှတ်ထားသည်' : 'Saved',
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 14),
                 SegmentedButton<int>(
@@ -537,6 +633,57 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                                     ? Border.all(
                                         color: colors.onSurface,
                                         width: 2.5,
+                                      )
+                                    : null,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  // Curated Pāḷi Avatar Icon Picker
+                  Center(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        ChoiceChip(
+                          label: Text(isMm ? 'စာလုံး' : 'Letter'),
+                          selected: _avatarIcon == null,
+                          onSelected: (_) => setState(() => _avatarIcon = null),
+                        ),
+                        for (final entry in kPaliAvatarIcons.entries)
+                          ChoiceChip(
+                            label: Icon(entry.value, size: 18),
+                            selected: _avatarIcon == entry.key,
+                            onSelected: (_) =>
+                                setState(() => _avatarIcon = entry.key),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  // Cover Theme Picker
+                  Center(
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final entry in kPaliCoverThemes.entries)
+                          InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () =>
+                                setState(() => _coverTheme = entry.key),
+                            child: Container(
+                              width: 42,
+                              height: 24,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(colors: entry.value),
+                                borderRadius: BorderRadius.circular(12),
+                                border: _coverTheme == entry.key
+                                    ? Border.all(
+                                        color: colors.onSurface,
+                                        width: 2.2,
                                       )
                                     : null,
                               ),
@@ -875,6 +1022,52 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                   const SizedBox.shrink(),
               ],
             ),
+    );
+  }
+
+  Widget _coverBadge(String text, IconData? icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 13, color: Colors.white),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            text,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _achievementPill(BuildContext context, String label) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: colors.secondaryContainer.withValues(alpha: 0.65),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w600,
+          color: colors.onSecondaryContainer,
+        ),
+      ),
     );
   }
 

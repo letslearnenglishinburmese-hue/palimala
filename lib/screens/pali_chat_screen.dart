@@ -9,6 +9,7 @@ import '../pali_transliteration.dart';
 import '../remote_app_config.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
+import '../widgets/pali_moments_view.dart';
 import 'chat_profile_screen.dart';
 
 class PaliChatScreen extends StatefulWidget {
@@ -61,6 +62,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   late PaliChatScript _preferredScript;
   String _paliLevel = 'beginner';
   int? _avatarColor;
+  String? _avatarIcon;
+  String _chatWallpaperTheme = 'cream';
+  int _hubTab = 0; // 0 = Chats, 1 = Moments
+  String _composerPreview = '';
   int _unseenNewCount = 0;
   int _lastKnownMessageCount = 0;
   String? _lastKnownLatestId;
@@ -171,6 +176,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         : PaliChatScript.roman;
     String level = 'beginner';
     int? avatarColor;
+    String? avatarIcon;
+    String wallpaperTheme = 'cream';
     String? authErr;
     Map<String, DateTime> roomLastRead = {};
     try {
@@ -182,6 +189,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       );
       level = await PaliChatService.getSavedPaliLevel();
       avatarColor = await PaliChatService.getSavedAvatarColor();
+      avatarIcon = await PaliChatService.getSavedAvatarIcon();
+      wallpaperTheme = await PaliChatService.getChatWallpaperTheme();
       roomLastRead = await PaliChatService.getAllRoomLastRead();
     } on Object catch (error) {
       debugPrint('Could not load local chat settings: $error');
@@ -202,6 +211,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       _preferredScript = script;
       _paliLevel = level;
       _avatarColor = avatarColor;
+      _avatarIcon = avatarIcon;
+      _chatWallpaperTheme = wallpaperTheme;
       _roomLastRead = roomLastRead;
       _authError = authErr;
     });
@@ -2008,42 +2019,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find people',
+            tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
             icon: const Icon(Icons.person_search_rounded),
             onPressed: () => _showFindPeopleSheet(context, isMm),
-          ),
-          PopupMenuButton<String>(
-            tooltip: isMm ? 'အခန်းသစ် / ကုဒ်ဖြင့်ဝင်' : 'New / Join room',
-            icon: const Icon(Icons.add_comment_outlined),
-            onSelected: (value) {
-              if (value == 'create') {
-                _showCreatePrivateRoomDialog();
-              } else if (value == 'join') {
-                _showJoinPrivateRoomDialog();
-              }
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'create',
-                child: Row(
-                  children: [
-                    const Icon(Icons.add_rounded, size: 18),
-                    const SizedBox(width: 10),
-                    Text(isMm ? 'ကိုယ်ပိုင်အခန်းသစ် ဖန်တီးရန်' : 'Create private room'),
-                  ],
-                ),
-              ),
-              PopupMenuItem(
-                value: 'join',
-                child: Row(
-                  children: [
-                    const Icon(Icons.key_rounded, size: 18),
-                    const SizedBox(width: 10),
-                    Text(isMm ? 'ကုဒ်ဖြင့် အခန်းဝင်ရန်' : 'Join with code'),
-                  ],
-                ),
-              ),
-            ],
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
@@ -2054,37 +2032,66 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
               child: Tooltip(
                 message: formattedProfileName ??
                     (isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
-                child: CircleAvatar(
+                child: buildPaliAvatar(
+                  context: context,
+                  name: hasProfile ? profileName : initialChar,
+                  avatarIcon: _avatarIcon,
+                  avatarColor: _avatarColor,
                   radius: 17,
-                  backgroundColor: _avatarColor != null
-                      ? Color(_avatarColor!)
-                      : colors.primaryContainer,
-                  child: hasProfile
-                      ? Text(
-                          initialChar,
-                          style: TextStyle(
-                            color: _avatarColor != null
-                                ? Colors.white
-                                : colors.onPrimaryContainer,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
-                      : Icon(
-                          Icons.person_rounded,
-                          size: 18,
-                          color: _avatarColor != null
-                              ? Colors.white
-                              : colors.onPrimaryContainer,
-                        ),
                 ),
               ),
             ),
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'chat_hub_fab',
+        onPressed: () {
+          if (_hubTab == 1) {
+            PaliMomentsView.showCreateMomentSheet(context, isMyanmar: isMm);
+          } else {
+            _showHubActionSheet(isMm);
+          }
+        },
+        child: Icon(_hubTab == 1 ? Icons.edit_rounded : Icons.add_rounded),
+      ),
+      body: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+            child: SegmentedButton<int>(
+              segments: [
+                ButtonSegment(
+                  value: 0,
+                  icon: const Icon(Icons.chat_bubble_outline_rounded, size: 17),
+                  label: Text(isMm ? 'စကားပြောခန်း' : 'Chats'),
+                ),
+                ButtonSegment(
+                  value: 1,
+                  icon: const Icon(Icons.auto_awesome_rounded, size: 17),
+                  label: Text(isMm ? 'စကားဝိုင်း' : 'Moments'),
+                ),
+              ],
+              selected: {_hubTab},
+              onSelectionChanged: (v) => setState(() => _hubTab = v.first),
+            ),
+          ),
+          Expanded(
+            child: _hubTab == 1
+                ? PaliMomentsView(
+                    isMyanmar: isMm,
+                    formatPali: _formatTextForScript,
+                    formatName: _formatUserName,
+                    onAuthorTap: (uid, name) => _showUserProfileSheet(
+                      context,
+                      uid: uid,
+                      fallbackName: name,
+                      isMm: isMm,
+                    ),
+                  )
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 92),
+                    children: [
           // Active Learners Strip
           StreamBuilder<List<PublicUserProfile>>(
             stream: PaliChatService.watchActiveUsers(),
@@ -2103,9 +2110,6 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   itemBuilder: (context, idx) {
                     final u = users[idx];
                     final name = _formatUserName(u.displayName);
-                    final initial = name.isNotEmpty
-                        ? name.characters.first.toUpperCase()
-                        : 'P';
                     return InkWell(
                       borderRadius: BorderRadius.circular(14),
                       onTap: () => _showUserProfileSheet(
@@ -2120,42 +2124,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Stack(
-                              children: [
-                                CircleAvatar(
-                                  radius: 24,
-                                  backgroundColor: u.avatarColor != null
-                                      ? Color(u.avatarColor!)
-                                      : colors.primaryContainer,
-                                  child: Text(
-                                    initial,
-                                    style: TextStyle(
-                                      color: u.avatarColor != null
-                                          ? Colors.white
-                                          : colors.onPrimaryContainer,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                ),
-                                if (u.isOnline)
-                                  Positioned(
-                                    right: 0,
-                                    bottom: 0,
-                                    child: Container(
-                                      width: 12,
-                                      height: 12,
-                                      decoration: BoxDecoration(
-                                        color: Colors.green,
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: colors.surface,
-                                          width: 2,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
+                            buildPaliAvatar(
+                              context: context,
+                              name: name,
+                              avatarIcon: u.avatarIcon,
+                              avatarColor: u.avatarColor,
+                              radius: 23,
+                              isOnline: u.isOnline,
+                              showOnlineRing: true,
                             ),
                             const SizedBox(height: 4),
                             Text(
@@ -2298,17 +2274,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           ),
           const SizedBox(height: 10),
           if (_inboxFilter == 0 || _inboxFilter == 3) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-              child: Text(
-                isMm ? 'လေ့လာရေး အခန်းများ' : 'Study Channels',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: colors.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            for (final ch in kPaliChatRooms)
+            for (final ch in [kPaliChatRooms.first])
               Card(
                 elevation: 0,
                 margin: const EdgeInsets.only(bottom: 8),
@@ -2707,6 +2673,71 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
           ],
         ],
+      ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showHubActionSheet(bool isMm) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetCtx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const CircleAvatar(
+                  child: Text('👋', style: TextStyle(fontSize: 18)),
+                ),
+                title: Text(
+                  isMm
+                      ? 'ပါဠိစကားပြောဖော် ရှာရန်'
+                      : 'Find a Study Partner',
+                ),
+                subtitle: Text(
+                  isMm
+                      ? 'မိတ်ဆွေများကို ရှာဖွေပြီး တစ်ချက်နှိပ်ရုံဖြင့် နှုတ်ဆက်ပါ'
+                      : 'Search learners and send a 1-tap Wave',
+                ),
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _showFindPeopleSheet(context, isMm);
+                },
+              ),
+              ListTile(
+                leading: const CircleAvatar(
+                  child: Icon(Icons.group_add_rounded),
+                ),
+                title: Text(
+                  isMm
+                      ? 'ကိုယ်ပိုင်အခန်းသစ် ဖန်တီးရန်'
+                      : 'Create Private Study Group',
+                ),
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _showCreatePrivateRoomDialog();
+                },
+              ),
+              ListTile(
+                leading: const CircleAvatar(
+                  child: Icon(Icons.key_rounded),
+                ),
+                title: Text(
+                  isMm ? 'ကုဒ်ဖြင့် အခန်းဝင်ရန်' : 'Join Room with Code',
+                ),
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _showJoinPrivateRoomDialog();
+                },
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -3272,6 +3303,11 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
           ),
           actions: [
+            IconButton(
+              tooltip: isMm ? 'နောက်ခံအရောင် ပြောင်းရန်' : 'Chat theme',
+              icon: const Icon(Icons.palette_outlined, size: 20),
+              onPressed: () => _showChatThemePicker(isMm),
+            ),
             if (activeRoomId != null)
               IconButton(
                 tooltip: isMm ? 'စာများ ရှာဖွေရန်' : 'Search messages',
@@ -3329,7 +3365,58 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
           ],
         ),
-        body: body,
+        body: PaliChatWallpaper(
+          themeId: _chatWallpaperTheme,
+          child: body,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showChatThemePicker(bool isMm) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetCtx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isMm ? 'စကားပြောခန်း နောက်ခံဒီဇိုင်း' : 'Chat Wallpaper Theme',
+                style: Theme.of(sheetCtx).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final item in const [
+                    ('cream', 'Classic Cream', Color(0xFFF3E7D4)),
+                    ('emerald', 'Emerald Mist', Color(0xFFD5EFE5)),
+                    ('saffron', 'Warm Saffron', Color(0xFFF7E2CE)),
+                    ('midnight', 'Midnight Gold', Color(0xFF1A2236)),
+                  ])
+                    ChoiceChip(
+                      avatar: CircleAvatar(backgroundColor: item.$3, radius: 9),
+                      label: Text(item.$2),
+                      selected: _chatWallpaperTheme == item.$1,
+                      onSelected: (_) async {
+                        await PaliChatService.setChatWallpaperTheme(item.$1);
+                        if (!mounted) return;
+                        setState(() => _chatWallpaperTheme = item.$1);
+                        if (sheetCtx.mounted) Navigator.pop(sheetCtx);
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -3424,12 +3511,20 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         '${message.createdAt.minute.toString().padLeft(2, '0')}';
 
     final isDark = theme.brightness == Brightness.dark;
-    final myBubbleColor = isDark
-        ? const Color(0xFF1A4338)
-        : const Color(0xFFD8F3E5);
-    final otherBubbleColor = isDark
-        ? colors.surfaceContainerHigh
-        : colors.surfaceContainerLowest;
+    final myGradient = switch (_chatWallpaperTheme) {
+      'saffron' => isDark
+          ? const [Color(0xFF6E2F16), Color(0xFF964A21)]
+          : const [Color(0xFFFBE7D3), Color(0xFFF6D5B6)],
+      'midnight' => const [Color(0xFF23396B), Color(0xFF345294)],
+      _ => isDark
+          ? const [Color(0xFF154237), Color(0xFF1E5D4E)]
+          : const [Color(0xFFD4F2E4), Color(0xFFC2EBDA)],
+    };
+    final otherBubbleColor = _chatWallpaperTheme == 'midnight'
+        ? const Color(0xFF1C2438)
+        : (isDark
+              ? colors.surfaceContainerHigh
+              : colors.surfaceContainerLowest);
     final bubbleRadius = BorderRadius.only(
       topLeft: Radius.circular(!isMine && isGroupedWithPrev ? 6 : 18),
       topRight: Radius.circular(isMine && isGroupedWithPrev ? 6 : 18),
@@ -3438,6 +3533,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     );
     final isActionsExpanded = _expandedActionMessageIds.contains(message.id);
 
+    final showPeerAvatar = !isMine && _scope != ChatScope.directMessage;
     return Dismissible(
       key: ValueKey('swipe_${message.id}'),
       direction: isMine
@@ -3461,39 +3557,74 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       ),
       child: GestureDetector(
         onLongPress: () => _showMessageQuickActions(message, isMm),
-        child: Align(
-          alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 340),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          margin: EdgeInsets.only(
-            top: isGroupedWithPrev ? 2 : 8,
-            bottom: 3,
-            left: isMine ? 44 : 2,
-            right: isMine ? 2 : 44,
-          ),
-          decoration: BoxDecoration(
-            color: isHighlighted
-                ? colors.tertiaryContainer
-                : (isMine ? myBubbleColor : otherBubbleColor),
-            borderRadius: bubbleRadius,
-            border: Border.all(
-              color: isHighlighted
-                  ? colors.tertiary
-                  : (isMine
-                        ? colors.primary.withValues(alpha: isDark ? 0.45 : 0.35)
-                        : colors.outlineVariant.withValues(alpha: 0.65)),
-              width: isHighlighted ? 1.5 : 0.9,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
+        child: Row(
+          mainAxisAlignment:
+              isMine ? MainAxisAlignment.end : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            if (showPeerAvatar)
+              Padding(
+                padding: const EdgeInsets.only(right: 6, bottom: 4),
+                child: showSenderHeader
+                    ? InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () => _showUserProfileSheet(
+                          context,
+                          uid: message.senderId,
+                          fallbackName: message.senderName,
+                          isMm: isMm,
+                        ),
+                        child: buildPaliAvatar(
+                          context: context,
+                          name: message.senderName,
+                          radius: 14,
+                        ),
+                      )
+                    : const SizedBox(width: 28),
               ),
-            ],
-          ),
+            Flexible(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  margin: EdgeInsets.only(
+                    top: isGroupedWithPrev ? 2 : 8,
+                    bottom: 3,
+                    left: isMine ? 44 : 0,
+                    right: isMine ? 2 : 36,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isHighlighted
+                        ? colors.tertiaryContainer
+                        : (isMine ? null : otherBubbleColor),
+                    gradient: (!isHighlighted && isMine)
+                        ? LinearGradient(
+                            colors: myGradient,
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          )
+                        : null,
+                    borderRadius: bubbleRadius,
+                    border: Border.all(
+                      color: isHighlighted
+                          ? colors.tertiary
+                          : (isMine
+                                ? colors.primary.withValues(
+                                    alpha: isDark ? 0.45 : 0.30,
+                                  )
+                                : colors.outlineVariant.withValues(
+                                    alpha: 0.55,
+                                  )),
+                      width: isHighlighted ? 1.5 : 0.85,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.06),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(13, 9, 10, 6),
             child: Column(
@@ -3927,6 +4058,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         ),
       ),
     ),
+        ],
+      ),
     ),
   );
   }
@@ -4217,18 +4350,24 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       if (allowDm && _scope != ChatScope.directMessage)
                         Expanded(
                           child: FilledButton.icon(
-                            onPressed: () {
+                            onPressed: () async {
                               Navigator.pop(sheetCtx);
-                              _openDirectMessage(
-                                uid,
-                                profile?.displayName ?? fallbackName,
+                              final dmId = await PaliChatService.sendWaveDm(
+                                targetUid: uid,
+                                targetName:
+                                    profile?.displayName ?? fallbackName,
                               );
-                              setState(() => _inChatRoom = true);
+                              if (!mounted) return;
+                              if (dmId != null) {
+                                _openDirectMessage(
+                                  uid,
+                                  profile?.displayName ?? fallbackName,
+                                );
+                                setState(() => _inChatRoom = true);
+                              }
                             },
-                            icon: const Icon(Icons.chat_rounded, size: 18),
-                            label: Text(
-                              isMm ? 'သီးသန့်စကားပြောရန်' : 'Message',
-                            ),
+                            icon: const Text('👋', style: TextStyle(fontSize: 15)),
+                            label: Text(isMm ? 'နှုတ်ဆက်မည်' : 'Wave'),
                           ),
                         ),
                       if (allowDm && _scope != ChatScope.directMessage)
@@ -4458,6 +4597,23 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 },
               ),
             ),
+            if (_composerPreview.isNotEmpty)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 4,
+                ),
+                color: colors.primaryContainer.withValues(alpha: 0.25),
+                child: Text(
+                  _composerPreview,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.primary,
+                  ),
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
               child: Row(
@@ -4490,6 +4646,15 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                           }) => null,
                       textInputAction: TextInputAction.send,
                       onChanged: (value) {
+                        final trimmed = value.trim();
+                        final nextPreview = trimmed.isEmpty
+                            ? ''
+                            : (PaliTransliteration.isRomanPali(trimmed)
+                                  ? PaliTransliteration.romanToMyanmar(trimmed)
+                                  : PaliTransliteration.myanmarToRoman(trimmed));
+                        if (nextPreview != _composerPreview) {
+                          setState(() => _composerPreview = nextPreview);
+                        }
                         final roomId = _activeRoomId;
                         if (roomId == null) return;
                         _typingTimer?.cancel();

@@ -21,6 +21,11 @@ rules_version = '2';
 //   - updatedAt: timestamp (required, must equal request.time)
 //   - bio: string (optional, <= 160 chars)
 //   - avatarColor: int (optional)
+//   - avatarIcon: string (optional, <= 40 chars)
+//   - coverTheme: string (optional, <= 30 chars)
+//   - interests: list (optional, <= 6 items)
+//   - streakDays: int (optional, >= 0)
+//   - xp: int (optional, >= 0)
 //   - isOnline: bool (optional)
 //   - lastSeen: timestamp (optional, must equal request.time)
 //   - isTeacher: bool (optional, server-only; clients cannot set or modify)
@@ -80,6 +85,31 @@ rules_version = '2';
 // Fields:
 //   - roomId, messageId, reportedUid, messageText, reason, reporterUid, createdAt
 //
+// Collection: pali_moments
+// Document ID: {momentId}
+// Fields:
+//   - authorId: string (required, immutable, must equal request.auth.uid)
+//   - authorName: string (required, immutable, 1..80 chars)
+//   - authorAvatarIcon: string (optional, immutable, <= 40 chars)
+//   - authorAvatarColor: int (optional, immutable)
+//   - authorLevel: string (optional, immutable, in ['beginner', 'intermediate', 'advanced'])
+//   - text: string (required, immutable, 1..800 chars)
+//   - translation: string (optional, immutable, <= 400 chars)
+//   - tag: string (required, immutable, in ['daily', 'grammar', 'dhamma', 'question'])
+//   - likes: list (required, empty on create, <= 500 on update)
+//   - commentCount: int (required, 0 on create, +1 only on update)
+//   - createdAt: timestamp (required, immutable, must equal request.time)
+//   - expireAt: timestamp (optional, immutable, Firestore TTL)
+//
+// Collection: pali_moments/{momentId}/comments
+// Document ID: {commentId}
+// Fields:
+//   - authorId: string (required, immutable, must equal request.auth.uid)
+//   - authorName: string (required, immutable, 1..80 chars)
+//   - text: string (required, immutable, 1..500 chars)
+//   - isCorrection: bool (required, immutable)
+//   - createdAt: timestamp (required, immutable, must equal request.time)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -120,6 +150,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'displayName', 'searchName', 'paliLevel', 'bio', 'avatarColor',
+          'avatarIcon', 'coverTheme', 'interests', 'streakDays', 'xp',
           'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher'
         ])
         && data.displayName is string
@@ -132,6 +163,11 @@ service cloud.firestore {
         && data.allowDm is bool
         && (!('bio' in data) || (data.bio is string && data.bio.size() <= 160))
         && (!('avatarColor' in data) || data.avatarColor is int)
+        && (!('avatarIcon' in data) || (data.avatarIcon is string && data.avatarIcon.size() <= 40))
+        && (!('coverTheme' in data) || (data.coverTheme is string && data.coverTheme.size() <= 30))
+        && (!('interests' in data) || (data.interests is list && data.interests.size() <= 6))
+        && (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0))
+        && (!('xp' in data) || (data.xp is int && data.xp >= 0))
         && (!('isOnline' in data) || data.isOnline is bool)
         && (!('lastSeen' in data) || data.lastSeen == request.time)
         && data.updatedAt == request.time
@@ -234,6 +270,73 @@ service cloud.firestore {
       return signedIn()
         && exists(/databases/$(database)/documents/private_rooms/$(roomCode))
         && request.auth.uid in get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.memberUids;
+    }
+
+    function isValidMomentCreate() {
+      let data = request.resource.data;
+      return signedIn()
+        && data.keys().hasAll([
+          'authorId', 'authorName', 'text', 'tag',
+          'likes', 'commentCount', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'authorId', 'authorName', 'authorAvatarIcon', 'authorAvatarColor',
+          'authorLevel', 'text', 'translation', 'tag',
+          'likes', 'commentCount', 'createdAt', 'expireAt'
+        ])
+        && data.authorId == request.auth.uid
+        && data.authorName is string
+        && data.authorName.size() > 0
+        && data.authorName.size() <= 80
+        && (!('authorAvatarIcon' in data)
+          || (data.authorAvatarIcon is string && data.authorAvatarIcon.size() <= 40))
+        && (!('authorAvatarColor' in data) || data.authorAvatarColor is int)
+        && (!('authorLevel' in data)
+          || data.authorLevel in ['beginner', 'intermediate', 'advanced'])
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 800
+        && (!('translation' in data)
+          || (data.translation is string && data.translation.size() <= 400))
+        && data.tag in ['daily', 'grammar', 'dhamma', 'question']
+        && data.likes is list
+        && data.likes.size() == 0
+        && data.commentCount is int
+        && data.commentCount == 0
+        && data.createdAt == request.time
+        && (!('expireAt' in data) || data.expireAt is timestamp);
+    }
+
+    function isValidMomentUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let isLikeToggle = affected.hasOnly(['likes'])
+        && request.resource.data.likes is list
+        && request.resource.data.likes.size() <= 500;
+      let isCommentIncrement = affected.hasOnly(['commentCount'])
+        && request.resource.data.commentCount is int
+        && resource.data.commentCount is int
+        && request.resource.data.commentCount == resource.data.commentCount + 1;
+      return signedIn() && (isLikeToggle || isCommentIncrement);
+    }
+
+    function isValidMomentCommentCreate() {
+      let data = request.resource.data;
+      return signedIn()
+        && data.keys().hasAll([
+          'authorId', 'authorName', 'text', 'isCorrection', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'authorId', 'authorName', 'text', 'isCorrection', 'createdAt'
+        ])
+        && data.authorId == request.auth.uid
+        && data.authorName is string
+        && data.authorName.size() > 0
+        && data.authorName.size() <= 80
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 500
+        && data.isCorrection is bool
+        && data.createdAt == request.time;
     }
 
     // ===============================================================
@@ -471,6 +574,21 @@ service cloud.firestore {
         && request.resource.data.reporterUid == request.auth.uid
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false;
+    }
+
+    // Community Moments feed and nested comments.
+    match /pali_moments/{momentId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && isValidMomentCreate();
+      allow update: if signedIn() && isValidMomentUpdate();
+      allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn() && isValidMomentCommentCreate();
+        allow update: if false;
+        allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+      }
     }
 
     // Admin announcements are publicly readable; client writes are denied.

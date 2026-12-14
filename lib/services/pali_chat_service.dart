@@ -278,12 +278,132 @@ DailyPaliPrompt getTodayPaliPrompt() {
   return kDailyPaliPrompts[dayIndex];
 }
 
+const Map<String, IconData> kPaliAvatarIcons = {
+  'lotus': Icons.spa_rounded,
+  'dhamma': Icons.brightness_7_rounded,
+  'book': Icons.auto_stories_rounded,
+  'leaf': Icons.eco_rounded,
+  'pagoda': Icons.temple_buddhist_rounded,
+  'star': Icons.auto_awesome_rounded,
+};
+
+const Map<String, List<Color>> kPaliCoverThemes = {
+  'saffron': [Color(0xFF7A2818), Color(0xFFC26D2E)],
+  'emerald': [Color(0xFF0E4D41), Color(0xFF2B8A72)],
+  'indigo': [Color(0xFF1F2D63), Color(0xFF4763B8)],
+  'rose': [Color(0xFF6B2246), Color(0xFFB84D7B)],
+};
+
+const List<String> kPaliInterestTags = [
+  'conversation',
+  'grammar',
+  'dhamma',
+  'tipitaka',
+  'pronunciation',
+  'translation',
+];
+
+const List<String> kChatWallpaperThemes = [
+  'cream',
+  'emerald',
+  'saffron',
+  'midnight',
+];
+
+class PaliMoment {
+  final String id;
+  final String authorId;
+  final String authorName;
+  final String? authorAvatarIcon;
+  final int? authorAvatarColor;
+  final String authorLevel;
+  final String text;
+  final String translation;
+  final String tag;
+  final List<String> likes;
+  final int commentCount;
+  final DateTime createdAt;
+
+  const PaliMoment({
+    required this.id,
+    required this.authorId,
+    required this.authorName,
+    this.authorAvatarIcon,
+    this.authorAvatarColor,
+    this.authorLevel = 'beginner',
+    required this.text,
+    this.translation = '',
+    this.tag = 'daily',
+    this.likes = const [],
+    this.commentCount = 0,
+    required this.createdAt,
+  });
+
+  factory PaliMoment.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final ts = data['createdAt'];
+    final rawLikes = data['likes'] as List<dynamic>? ?? const [];
+    return PaliMoment(
+      id: doc.id,
+      authorId: (data['authorId'] as String?) ?? '',
+      authorName: (data['authorName'] as String?) ?? 'Pāḷi Learner',
+      authorAvatarIcon: data['authorAvatarIcon'] as String?,
+      authorAvatarColor: data['authorAvatarColor'] as int?,
+      authorLevel: (data['authorLevel'] as String?) ?? 'beginner',
+      text: (data['text'] as String?) ?? '',
+      translation: (data['translation'] as String?) ?? '',
+      tag: (data['tag'] as String?) ?? 'daily',
+      likes: [for (final l in rawLikes) l.toString()],
+      commentCount: (data['commentCount'] as int?) ?? 0,
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
+class PaliMomentComment {
+  final String id;
+  final String authorId;
+  final String authorName;
+  final String text;
+  final bool isCorrection;
+  final DateTime createdAt;
+
+  const PaliMomentComment({
+    required this.id,
+    required this.authorId,
+    required this.authorName,
+    required this.text,
+    this.isCorrection = false,
+    required this.createdAt,
+  });
+
+  factory PaliMomentComment.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final ts = data['createdAt'];
+    return PaliMomentComment(
+      id: doc.id,
+      authorId: (data['authorId'] as String?) ?? '',
+      authorName: (data['authorName'] as String?) ?? 'Pāḷi Learner',
+      text: (data['text'] as String?) ?? '',
+      isCorrection: (data['isCorrection'] as bool?) ?? false,
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
 class PublicUserProfile {
   final String uid;
   final String displayName;
   final String paliLevel;
   final String bio;
   final int? avatarColor;
+  final String? avatarIcon;
+  final String coverTheme;
+  final List<String> interests;
+  final int streakDays;
+  final int xp;
   final bool allowDm;
   final bool isOnline;
   final bool isTeacher;
@@ -295,6 +415,11 @@ class PublicUserProfile {
     this.paliLevel = 'beginner',
     this.bio = '',
     this.avatarColor,
+    this.avatarIcon,
+    this.coverTheme = 'saffron',
+    this.interests = const [],
+    this.streakDays = 0,
+    this.xp = 0,
     this.allowDm = true,
     this.isOnline = false,
     this.isTeacher = false,
@@ -306,12 +431,18 @@ class PublicUserProfile {
   ) {
     final data = doc.data() ?? const <String, dynamic>{};
     final lastSeenRaw = data['lastSeen'];
+    final rawInterests = data['interests'] as List<dynamic>? ?? const [];
     return PublicUserProfile(
       uid: doc.id,
       displayName: (data['displayName'] as String?) ?? 'Pāḷi Learner',
       paliLevel: (data['paliLevel'] as String?) ?? 'beginner',
       bio: (data['bio'] as String?) ?? '',
       avatarColor: data['avatarColor'] as int?,
+      avatarIcon: data['avatarIcon'] as String?,
+      coverTheme: (data['coverTheme'] as String?) ?? 'saffron',
+      interests: [for (final i in rawInterests) i.toString()],
+      streakDays: (data['streakDays'] as int?) ?? 0,
+      xp: (data['xp'] as int?) ?? 0,
       allowDm: (data['allowDm'] as bool?) ?? true,
       isOnline: (data['isOnline'] as bool?) ?? false,
       isTeacher: (data['isTeacher'] as bool?) ?? false,
@@ -966,6 +1097,7 @@ class PaliChatService {
         final corr = (prefs.getInt('pali_chat_correction_count') ?? 0) + 1;
         await prefs.setInt('pali_chat_correction_count', corr);
       }
+      await recordActivity(xpGain: isCorrection ? 15 : 5);
     } catch (_) {}
   }
 
@@ -1138,11 +1270,84 @@ class PaliChatService {
     } catch (_) {}
   }
 
+  static Future<String?> getSavedAvatarIcon() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('pali_chat_avatar_icon');
+  }
+
+  static Future<void> setSavedAvatarIcon(String? iconKey) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (iconKey == null || iconKey.isEmpty) {
+      await prefs.remove('pali_chat_avatar_icon');
+    } else {
+      await prefs.setString('pali_chat_avatar_icon', iconKey);
+    }
+  }
+
+  static Future<String> getSavedCoverTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('pali_chat_cover_theme') ?? 'saffron';
+  }
+
+  static Future<void> setSavedCoverTheme(String themeKey) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('pali_chat_cover_theme', themeKey);
+  }
+
+  static Future<List<String>> getSavedInterests() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList('pali_chat_interests') ?? const [];
+  }
+
+  static Future<void> setSavedInterests(List<String> tags) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('pali_chat_interests', tags.take(6).toList());
+  }
+
+  static Future<String> getChatWallpaperTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('pali_chat_wallpaper_theme') ?? 'cream';
+  }
+
+  static Future<void> setChatWallpaperTheme(String themeId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('pali_chat_wallpaper_theme', themeId);
+  }
+
+  static Future<({int streakDays, int xp})> getStreakAndXp() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      streakDays: prefs.getInt('pali_chat_streak_days') ?? 0,
+      xp: prefs.getInt('pali_chat_xp') ?? 0,
+    );
+  }
+
+  static Future<void> recordActivity({int xpGain = 10}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final today = DateTime.now();
+    final todayKey = '${today.year}-${today.month}-${today.day}';
+    final lastKey = prefs.getString('pali_chat_last_active_day');
+    var streak = prefs.getInt('pali_chat_streak_days') ?? 0;
+    if (lastKey != todayKey) {
+      final yesterday = today.subtract(const Duration(days: 1));
+      final yesterdayKey =
+          '${yesterday.year}-${yesterday.month}-${yesterday.day}';
+      streak = (lastKey == yesterdayKey) ? streak + 1 : 1;
+      await prefs.setString('pali_chat_last_active_day', todayKey);
+      await prefs.setInt('pali_chat_streak_days', streak);
+    }
+    final xp = (prefs.getInt('pali_chat_xp') ?? 0) + xpGain;
+    await prefs.setInt('pali_chat_xp', xp);
+  }
+
   static Future<void> syncPublicProfile({
     String? displayName,
     String? paliLevel,
     String? bio,
     int? avatarColor,
+    String? avatarIcon,
+    String? coverTheme,
+    List<String>? interests,
     bool? allowDm,
     bool? isOnline,
   }) async {
@@ -1156,7 +1361,11 @@ class PaliChatService {
     final resolvedLevel = paliLevel ?? await getSavedPaliLevel();
     final resolvedBio = (bio ?? await getSavedBio() ?? '').trim();
     final resolvedColor = avatarColor ?? await getSavedAvatarColor();
+    final resolvedIcon = avatarIcon ?? await getSavedAvatarIcon();
+    final resolvedCover = coverTheme ?? await getSavedCoverTheme();
+    final resolvedInterests = interests ?? await getSavedInterests();
     final resolvedAllowDm = allowDm ?? await getAllowDm();
+    final progress = await getStreakAndXp();
     try {
       await FirebaseFirestore.instance
           .collection('user_profiles')
@@ -1169,12 +1378,160 @@ class PaliChatService {
                 ? resolvedBio.substring(0, 160)
                 : resolvedBio,
             'avatarColor': ?resolvedColor,
+            'avatarIcon': ?resolvedIcon,
+            'coverTheme': resolvedCover,
+            'interests': resolvedInterests.take(6).toList(),
+            'streakDays': progress.streakDays,
+            'xp': progress.xp,
             'allowDm': resolvedAllowDm,
             'isOnline': ?isOnline,
             'lastSeen': FieldValue.serverTimestamp(),
             'updatedAt': FieldValue.serverTimestamp(),
           }, SetOptions(merge: true));
     } catch (_) {}
+  }
+
+  static Stream<List<PaliMoment>> watchMoments({int limit = 40}) {
+    if (!isFirebaseReady) return Stream.value(const <PaliMoment>[]);
+    return FirebaseFirestore.instance
+        .collection('pali_moments')
+        .orderBy('createdAt', descending: true)
+        .limit(limit)
+        .snapshots()
+        .map((snap) => [for (final d in snap.docs) PaliMoment.fromFirestore(d)]);
+  }
+
+  static Future<void> createMoment({
+    required String text,
+    String translation = '',
+    String tag = 'daily',
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty || trimmed.length > 800) {
+      throw ArgumentError.value(text, 'text');
+    }
+    final user = await ensureSignedIn();
+    if (user == null) throw StateError('Not signed in');
+    final name =
+        await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+    final icon = await getSavedAvatarIcon();
+    final color = await getSavedAvatarColor();
+    final level = await getSavedPaliLevel();
+    await FirebaseFirestore.instance.collection('pali_moments').add({
+      'authorId': user.uid,
+      'authorName': name,
+      'authorAvatarIcon': ?icon,
+      'authorAvatarColor': ?color,
+      'authorLevel': level,
+      'text': trimmed,
+      if (translation.trim().isNotEmpty) 'translation': translation.trim(),
+      'tag': tag,
+      'likes': <String>[],
+      'commentCount': 0,
+      'createdAt': FieldValue.serverTimestamp(),
+      'expireAt': Timestamp.fromDate(
+        DateTime.now().add(const Duration(days: 60)),
+      ),
+    });
+    await recordActivity(xpGain: 15);
+    unawaited(syncPublicProfile());
+  }
+
+  static Future<void> toggleMomentLike(String momentId) async {
+    if (!isFirebaseReady) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final ref = FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId);
+    await FirebaseFirestore.instance.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (!snap.exists) return;
+      final likes = [
+        for (final l in (snap.data()?['likes'] as List<dynamic>? ?? const []))
+          l.toString(),
+      ];
+      if (likes.contains(user.uid)) {
+        likes.remove(user.uid);
+      } else {
+        likes.add(user.uid);
+      }
+      tx.update(ref, {'likes': likes});
+    });
+  }
+
+  static Future<void> deleteMoment(String momentId) async {
+    if (!isFirebaseReady) return;
+    await FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId)
+        .delete();
+  }
+
+  static Stream<List<PaliMomentComment>> watchMomentComments(String momentId) {
+    if (!isFirebaseReady || momentId.isEmpty) {
+      return Stream.value(const <PaliMomentComment>[]);
+    }
+    return FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId)
+        .collection('comments')
+        .orderBy('createdAt', descending: false)
+        .limit(100)
+        .snapshots()
+        .map(
+          (snap) => [
+            for (final d in snap.docs) PaliMomentComment.fromFirestore(d),
+          ],
+        );
+  }
+
+  static Future<void> addMomentComment({
+    required String momentId,
+    required String text,
+    bool isCorrection = false,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty || trimmed.length > 500) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final name =
+        await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+    final momentRef = FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId);
+    final commentRef = momentRef.collection('comments').doc();
+    await FirebaseFirestore.instance.runTransaction((tx) async {
+      final snap = await tx.get(momentRef);
+      if (!snap.exists) return;
+      final currentCount = (snap.data()?['commentCount'] as int?) ?? 0;
+      tx.set(commentRef, {
+        'authorId': user.uid,
+        'authorName': name,
+        'text': trimmed,
+        'isCorrection': isCorrection,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      tx.update(momentRef, {'commentCount': currentCount + 1});
+    });
+    await recordActivity(xpGain: isCorrection ? 20 : 10);
+  }
+
+  static Future<String?> sendWaveDm({
+    required String targetUid,
+    required String targetName,
+  }) async {
+    final user = await ensureSignedIn();
+    if (user == null || targetUid.isEmpty || targetUid == user.uid) return null;
+    final dmId = buildDmRoomId(user.uid, targetUid);
+    await sendMessage(
+      roomId: dmId,
+      scope: ChatScope.directMessage,
+      text: 'Maṅgalaṃ hotu! Pāḷibhāsaṃ ekato sikkhāma.',
+      dmTargetUid: targetUid,
+      dmTargetName: targetName,
+    );
+    return dmId;
   }
 
   static Future<void> setOnlineStatus(bool isOnline) async {

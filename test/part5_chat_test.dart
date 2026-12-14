@@ -162,10 +162,30 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('စကားပြောခန်း ပရိုဖိုင်'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('ပါဠိလေ့လာမှု အဆင့်'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('ပါဠိလေ့လာမှု အဆင့်'), findsOneWidget);
 
+      await tester.scrollUntilVisible(
+        find.byType(TextField).first,
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.enterText(find.byType(TextField).first, 'Sīlānanda');
+      await tester.scrollUntilVisible(
+        find.text('ကိုယ်ရေး'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('ကိုယ်ရေး'));
       await tester.pumpAndSettle();
       expect(find.text('သီးသန့်စာ လက်ခံမည်'), findsOneWidget);
