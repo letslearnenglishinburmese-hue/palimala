@@ -1,0 +1,727 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../services/pali_chat_service.dart';
+import '../widgets/pali_moments_view.dart';
+
+class PaliAdminConsoleScreen extends StatefulWidget {
+  final bool isMyanmar;
+  final bool isSuperAdmin;
+
+  const PaliAdminConsoleScreen({
+    super.key,
+    required this.isMyanmar,
+    required this.isSuperAdmin,
+  });
+
+  @override
+  State<PaliAdminConsoleScreen> createState() => _PaliAdminConsoleScreenState();
+}
+
+class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  // Users search state
+  final TextEditingController _userSearchCtrl = TextEditingController();
+  List<PublicUserProfile> _userResults = const [];
+  bool _searchingUsers = false;
+
+  // Room settings state
+  final TextEditingController _noticeCtrl = TextEditingController();
+  bool _roomLocked = false;
+  int _slowModeSeconds = 0;
+  bool _roomSettingsLoaded = false;
+  bool _savingRoomSettings = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(
+      length: widget.isSuperAdmin ? 4 : 3,
+      vsync: this,
+    );
+    unawaited(_searchUsers(''));
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    _userSearchCtrl.dispose();
+    _noticeCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _searchUsers(String query) async {
+    setState(() => _searchingUsers = true);
+    try {
+      final list = await PaliChatService.searchPublicProfiles(query);
+      if (!mounted) return;
+      setState(() {
+        _userResults = list;
+        _searchingUsers = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _searchingUsers = false);
+    }
+  }
+
+  void _snack(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isMm = widget.isMyanmar;
+    return Scaffold(
+      appBar: AppBar(
+        title: Row(
+          children: [
+            const Icon(Icons.admin_panel_settings_rounded, size: 22),
+            const SizedBox(width: 8),
+            Text(
+              widget.isSuperAdmin
+                  ? (isMm ? 'Super Admin ထိန်းချုပ်ခန်း' : 'Super Admin Console')
+                  : (isMm ? 'Admin ထိန်းချုပ်ခန်း' : 'Admin Console'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+        bottom: TabBar(
+          controller: _tabController,
+          isScrollable: true,
+          tabs: [
+            Tab(
+              icon: const Icon(Icons.flag_outlined, size: 18),
+              text: isMm ? 'တိုင်ကြားချက်' : 'Reports',
+            ),
+            Tab(
+              icon: const Icon(Icons.people_outline_rounded, size: 18),
+              text: isMm ? 'အသုံးပြုသူများ' : 'Users',
+            ),
+            Tab(
+              icon: const Icon(Icons.campaign_outlined, size: 18),
+              text: isMm ? 'အခန်းထိန်းချုပ်' : 'Room',
+            ),
+            if (widget.isSuperAdmin)
+              Tab(
+                icon: const Icon(Icons.shield_outlined, size: 18),
+                text: isMm ? 'Admins & Logs' : 'Admins & Logs',
+              ),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          _buildReportsTab(isMm),
+          _buildUsersTab(isMm),
+          _buildRoomControlTab(isMm),
+          if (widget.isSuperAdmin) _buildSuperAdminTab(isMm),
+        ],
+      ),
+    );
+  }
+
+  // ── TAB 1: Reports Inbox ──────────────────────────────────────────────────
+  Widget _buildReportsTab(bool isMm) {
+    final cs = Theme.of(context).colorScheme;
+    return StreamBuilder<List<ChatReportItem>>(
+      stream: PaliChatService.watchReports(),
+      builder: (context, snap) {
+        final reports = snap.data ?? const <ChatReportItem>[];
+        if (reports.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.verified_rounded,
+                  size: 48,
+                  color: cs.primary.withValues(alpha: 0.6),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  isMm
+                      ? 'တိုင်ကြားထားသော စာမရှိပါ။'
+                      : 'No pending reports.',
+                  style: TextStyle(color: cs.onSurfaceVariant),
+                ),
+              ],
+            ),
+          );
+        }
+        return ListView.separated(
+          padding: const EdgeInsets.all(14),
+          itemCount: reports.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 10),
+          itemBuilder: (context, i) {
+            final r = reports[i];
+            return Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.report_rounded, color: cs.error, size: 18),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            r.reason,
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                        Text(
+                          r.roomId,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: cs.surfaceContainerHighest.withValues(alpha: 0.5),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(r.messageText),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        FilledButton.tonalIcon(
+                          onPressed: () async {
+                            await PaliChatService.deleteMessage(
+                              roomId: r.roomId,
+                              messageId: r.messageId,
+                              scope: ChatScope.publicRoom,
+                            );
+                            await PaliChatService.logAdminAction(
+                              action: 'delete_reported_message',
+                              targetUid: r.reportedUid,
+                              targetName: r.reportedUid,
+                              details: r.messageText,
+                            );
+                            await PaliChatService.dismissReport(r.id);
+                            _snack(
+                              isMm ? 'စာကို ဖျက်ပြီးပါပြီ။' : 'Message deleted.',
+                            );
+                          },
+                          icon: const Icon(Icons.delete_outline, size: 16),
+                          label: Text(isMm ? 'စာဖျက်မည်' : 'Delete Msg'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () async {
+                            await PaliChatService.sanctionUser(
+                              targetUid: r.reportedUid,
+                              targetName: r.reportedUid,
+                              status: 'muted',
+                              reason: r.reason,
+                              duration: const Duration(hours: 24),
+                            );
+                            await PaliChatService.dismissReport(r.id);
+                            _snack(
+                              isMm ? '၂၄ နာရီ Mute ပြီးပါပြီ။' : 'Muted for 24h.',
+                            );
+                          },
+                          icon: const Icon(Icons.volume_off_rounded, size: 16),
+                          label: Text(isMm ? '24h Mute' : 'Mute 24h'),
+                        ),
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: cs.error,
+                          ),
+                          onPressed: () async {
+                            await PaliChatService.sanctionUser(
+                              targetUid: r.reportedUid,
+                              targetName: r.reportedUid,
+                              status: 'banned',
+                              reason: r.reason,
+                            );
+                            await PaliChatService.dismissReport(r.id);
+                            _snack(
+                              isMm ? 'အသုံးပြုသူကို Ban ပြီးပါပြီ။' : 'User banned.',
+                            );
+                          },
+                          icon: const Icon(Icons.block_rounded, size: 16),
+                          label: Text(isMm ? 'Ban မည်' : 'Ban'),
+                        ),
+                        TextButton(
+                          onPressed: () => PaliChatService.dismissReport(r.id),
+                          child: Text(isMm ? 'ပယ်ဖျက်' : 'Dismiss'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // ── TAB 2: Users & Sanctions ──────────────────────────────────────────────
+  Widget _buildUsersTab(bool isMm) {
+    final cs = Theme.of(context).colorScheme;
+    return ListView(
+      padding: const EdgeInsets.all(14),
+      children: [
+        // Active Sanctions section
+        StreamBuilder<List<ChatSanction>>(
+          stream: PaliChatService.watchAllSanctions(),
+          builder: (context, snap) {
+            final sanctions = (snap.data ?? const <ChatSanction>[])
+                .where((s) => s.isActive)
+                .toList();
+            if (sanctions.isEmpty) return const SizedBox.shrink();
+            return Card(
+              margin: const EdgeInsets.only(bottom: 14),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isMm
+                          ? 'ပိတ်ပင် / Mute ထားသူများ (${sanctions.length})'
+                          : 'Active Sanctions (${sanctions.length})',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 8),
+                    for (final s in sanctions)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          s.status == 'banned'
+                              ? Icons.block_rounded
+                              : Icons.volume_off_rounded,
+                          color: cs.error,
+                        ),
+                        title: Text(
+                          s.targetName,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        subtitle: Text('${s.status.toUpperCase()} • ${s.reason}'),
+                        trailing: TextButton(
+                          onPressed: () async {
+                            await PaliChatService.removeSanction(
+                              s.targetUid,
+                              s.targetName,
+                            );
+                            _snack(
+                              isMm ? 'ပြန်ဖွင့်ပေးပြီးပါပြီ။' : 'Sanction removed.',
+                            );
+                          },
+                          child: Text(isMm ? 'ပြန်ဖွင့်' : 'Unban'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+
+        // User search field
+        TextField(
+          controller: _userSearchCtrl,
+          decoration: InputDecoration(
+            hintText: isMm ? 'အသုံးပြုသူ အမည်ဖြင့် ရှာရန်...' : 'Search users by name...',
+            prefixIcon: const Icon(Icons.search_rounded),
+            isDense: true,
+          ),
+          onChanged: (q) => unawaited(_searchUsers(q)),
+        ),
+        const SizedBox(height: 12),
+
+        if (_searchingUsers)
+          const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else
+          for (final u in _userResults)
+            Card(
+              margin: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                leading: buildPaliAvatar(
+                  context: context,
+                  name: u.displayName,
+                  avatarIcon: u.avatarIcon,
+                  avatarColor: u.avatarColor,
+                  radius: 20,
+                ),
+                title: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        u.displayName,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    if (u.isTeacher) ...[
+                      const SizedBox(width: 4),
+                      Icon(Icons.verified_rounded, size: 16, color: cs.primary),
+                    ],
+                  ],
+                ),
+                subtitle: Text('${u.paliLevel} • ${u.xp} XP'),
+                trailing: PopupMenuButton<String>(
+                  onSelected: (action) async {
+                    switch (action) {
+                      case 'mute_24h':
+                        await PaliChatService.sanctionUser(
+                          targetUid: u.uid,
+                          targetName: u.displayName,
+                          status: 'muted',
+                          reason: 'Admin muted (24h)',
+                          duration: const Duration(hours: 24),
+                        );
+                        _snack(isMm ? '၂၄ နာရီ Mute ပြီးပါပြီ။' : 'Muted 24h.');
+                      case 'mute_7d':
+                        await PaliChatService.sanctionUser(
+                          targetUid: u.uid,
+                          targetName: u.displayName,
+                          status: 'muted',
+                          reason: 'Admin muted (7d)',
+                          duration: const Duration(days: 7),
+                        );
+                        _snack(isMm ? '၇ ရက် Mute ပြီးပါပြီ။' : 'Muted 7 days.');
+                      case 'ban':
+                        await PaliChatService.sanctionUser(
+                          targetUid: u.uid,
+                          targetName: u.displayName,
+                          status: 'banned',
+                          reason: 'Admin banned',
+                        );
+                        _snack(isMm ? 'Ban ပြီးပါပြီ။' : 'User banned.');
+                      case 'toggle_teacher':
+                        await PaliChatService.setTeacherBadge(
+                          targetUid: u.uid,
+                          displayName: u.displayName,
+                          isTeacher: !u.isTeacher,
+                        );
+                        await _searchUsers(_userSearchCtrl.text);
+                        _snack(
+                          !u.isTeacher
+                              ? (isMm ? 'ဆရာတံဆိပ် ပေးပြီးပါပြီ။' : 'Teacher badge granted.')
+                              : (isMm ? 'ဆရာတံဆိပ် ရုပ်သိမ်းပြီးပါပြီ။' : 'Teacher badge removed.'),
+                        );
+                      case 'grant_admin':
+                        await PaliChatService.grantAdmin(
+                          targetUid: u.uid,
+                          displayName: u.displayName,
+                        );
+                        _snack(isMm ? 'Admin ခန့်အပ်ပြီးပါပြီ။' : 'Admin role granted.');
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'mute_24h',
+                      child: Text(isMm ? '၂၄ နာရီ Mute မည်' : 'Mute 24 hours'),
+                    ),
+                    PopupMenuItem(
+                      value: 'mute_7d',
+                      child: Text(isMm ? '၇ ရက် Mute မည်' : 'Mute 7 days'),
+                    ),
+                    PopupMenuItem(
+                      value: 'ban',
+                      child: Text(
+                        isMm ? 'Ban မည်' : 'Ban permanently',
+                        style: TextStyle(color: cs.error),
+                      ),
+                    ),
+                    if (widget.isSuperAdmin) ...[
+                      const PopupMenuDivider(),
+                      PopupMenuItem(
+                        value: 'toggle_teacher',
+                        child: Text(
+                          u.isTeacher
+                              ? (isMm ? 'ဆရာတံဆိပ် ရုပ်သိမ်းမည်' : 'Remove Teacher Badge')
+                              : (isMm ? '✓ ဆရာတံဆိပ် ပေးမည်' : 'Grant ✓ Teacher Badge'),
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: 'grant_admin',
+                        child: Text(
+                          isMm ? '🛡️ Admin ခန့်အပ်မည်' : 'Grant 🛡️ Admin',
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+      ],
+    );
+  }
+
+  // ── TAB 3: Room Settings & Pinned Notice ──────────────────────────────────
+  Widget _buildRoomControlTab(bool isMm) {
+    return StreamBuilder<ChatRoomSettings>(
+      stream: PaliChatService.watchRoomSettings('general'),
+      builder: (context, snap) {
+        final settings = snap.data;
+        if (settings != null && !_roomSettingsLoaded) {
+          _roomSettingsLoaded = true;
+          _noticeCtrl.text = settings.pinnedNotice;
+          _roomLocked = settings.isLocked;
+          _slowModeSeconds = settings.slowModeSeconds;
+        }
+        return ListView(
+          padding: const EdgeInsets.all(14),
+          children: [
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      isMm
+                          ? '📌 အများသုံးအခန်း ကြေညာချက် (Pinned Notice)'
+                          : '📌 Public Lounge Pinned Notice',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _noticeCtrl,
+                      maxLength: 400,
+                      maxLines: 3,
+                      decoration: InputDecoration(
+                        hintText: isMm
+                            ? 'စကားပြောခန်း အပေါ်ဆုံးတွင် ပြသမည့် စည်းကမ်းချက် / ကြေညာချက် ရေးပါ (ဗလာထားလျှင် ဖျောက်ပေးမည်)'
+                            : 'Announcement shown at the top of Public Chat (leave blank to hide)',
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: _roomLocked,
+                      onChanged: (v) => setState(() => _roomLocked = v),
+                      title: Text(
+                        isMm
+                            ? '🔒 စကားပြောခန်း ယာယီပိတ်မည် (Room Lock)'
+                            : '🔒 Lock Public Room (Maintenance)',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(
+                        isMm
+                            ? 'ဖွင့်ထားပါက Admin များမှအပ အခြားသူများ စာပို့၍ မရပါ။'
+                            : 'Only Admins can send messages while locked.',
+                      ),
+                    ),
+                    const Divider(height: 20),
+                    Text(
+                      isMm
+                          ? '⏱️ Slow Mode (စာတစ်စောင်နှင့် တစ်စောင်ကြား ခြားချိန်)'
+                          : '⏱️ Slow Mode Cooldown',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final sec in const [0, 5, 10, 30])
+                          ChoiceChip(
+                            label: Text(
+                              sec == 0
+                                  ? (isMm ? 'ပိတ်' : 'Off')
+                                  : (isMm ? '$sec စက္ကန့်' : '${sec}s'),
+                            ),
+                            selected: _slowModeSeconds == sec,
+                            onSelected: (_) =>
+                                setState(() => _slowModeSeconds = sec),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _savingRoomSettings
+                          ? null
+                          : () async {
+                              setState(() => _savingRoomSettings = true);
+                              try {
+                                await PaliChatService.updateRoomSettings(
+                                  roomId: 'general',
+                                  pinnedNotice: _noticeCtrl.text,
+                                  isLocked: _roomLocked,
+                                  slowModeSeconds: _slowModeSeconds,
+                                );
+                                _snack(
+                                  isMm
+                                      ? 'အခန်းဆက်တင် သိမ်းဆည်းပြီးပါပြီ။'
+                                      : 'Room settings saved.',
+                                );
+                              } finally {
+                                if (mounted) {
+                                  setState(() => _savingRoomSettings = false);
+                                }
+                              }
+                            },
+                      icon: const Icon(Icons.save_rounded),
+                      label: Text(isMm ? 'သိမ်းဆည်းမည်' : 'Save Room Settings'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // ── TAB 4: Super Admin — Admins List & Audit Logs ─────────────────────────
+  Widget _buildSuperAdminTab(bool isMm) {
+    final cs = Theme.of(context).colorScheme;
+    return ListView(
+      padding: const EdgeInsets.all(14),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.workspace_premium_rounded, color: cs.primary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Super Admin: ${PaliChatService.superAdminEmail}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
+                ),
+                const Divider(height: 20),
+                Text(
+                  isMm ? 'ခန့်အပ်ထားသော Admin များ' : 'Appointed Admins',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                StreamBuilder<List<AdminEntry>>(
+                  stream: PaliChatService.watchAdmins(),
+                  builder: (context, snap) {
+                    final admins = snap.data ?? const <AdminEntry>[];
+                    if (admins.isEmpty) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          isMm
+                              ? 'Admin မခန့်အပ်ရသေးပါ။ Users Tab မှ ရွေးချယ်ခန့်အပ်နိုင်ပါသည်။'
+                              : 'No admins appointed yet. Grant Admin from the Users tab.',
+                          style: TextStyle(
+                            color: cs.onSurfaceVariant,
+                            fontSize: 13,
+                          ),
+                        ),
+                      );
+                    }
+                    return Column(
+                      children: [
+                        for (final a in admins)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.shield_rounded),
+                            title: Text(a.displayName),
+                            subtitle: Text(a.uid),
+                            trailing: TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: cs.error,
+                              ),
+                              onPressed: () async {
+                                await PaliChatService.revokeAdmin(
+                                  targetUid: a.uid,
+                                  displayName: a.displayName,
+                                );
+                                _snack(
+                                  isMm
+                                      ? 'Admin ရုပ်သိမ်းပြီးပါပြီ။'
+                                      : 'Admin revoked.',
+                                );
+                              },
+                              child: Text(isMm ? 'ရုပ်သိမ်း' : 'Revoke'),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isMm ? '📋 Admin မှတ်တမ်းများ (Audit Logs)' : '📋 Admin Audit Logs',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 8),
+                StreamBuilder<List<AdminLogEntry>>(
+                  stream: PaliChatService.watchAdminLogs(),
+                  builder: (context, snap) {
+                    final logs = snap.data ?? const <AdminLogEntry>[];
+                    if (logs.isEmpty) {
+                      return Text(
+                        isMm ? 'မှတ်တမ်းမရှိသေးပါ။' : 'No audit logs yet.',
+                        style: TextStyle(color: cs.onSurfaceVariant),
+                      );
+                    }
+                    return Column(
+                      children: [
+                        for (final log in logs)
+                          ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(
+                              '${log.byName} • ${log.action}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
+                            ),
+                            subtitle: Text(
+                              '${log.targetName}: ${log.details}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -2183,6 +2183,449 @@ class PaliChatService {
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
+
+  // ── Super Admin & Admin Moderation APIs ───────────────────────────────────
+
+  static const String superAdminEmail = 'indakalankarathero@gmail.com';
+
+  static bool get isSuperAdmin {
+    if (!isFirebaseReady) return false;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) return false;
+    return (user.email ?? '').trim().toLowerCase() == superAdminEmail;
+  }
+
+  /// Emits `'super_admin'`, `'admin'`, or `null` for the current user.
+  static Stream<String?> watchMyAdminRole() {
+    if (!isFirebaseReady) return Stream.value(null);
+    if (isSuperAdmin) return Stream.value('super_admin');
+    final uid = currentUid;
+    if (uid == null) return Stream.value(null);
+    return FirebaseFirestore.instance
+        .collection('app_admins')
+        .doc(uid)
+        .snapshots()
+        .map((doc) => doc.exists ? 'admin' : null);
+  }
+
+  static Stream<ChatSanction?> watchMySanction() {
+    if (!isFirebaseReady) return Stream.value(null);
+    final uid = currentUid;
+    if (uid == null) return Stream.value(null);
+    return FirebaseFirestore.instance
+        .collection('chat_sanctions')
+        .doc(uid)
+        .snapshots()
+        .map((doc) {
+          if (!doc.exists) return null;
+          final s = ChatSanction.fromFirestore(doc);
+          return s.isActive ? s : null;
+        });
+  }
+
+  static Stream<ChatRoomSettings> watchRoomSettings(String roomId) {
+    if (!isFirebaseReady || !_allowedRoomIds.contains(roomId)) {
+      return Stream.value(const ChatRoomSettings());
+    }
+    return FirebaseFirestore.instance
+        .collection('chat_room_settings')
+        .doc(roomId)
+        .snapshots()
+        .map(
+          (doc) => doc.exists
+              ? ChatRoomSettings.fromFirestore(doc)
+              : const ChatRoomSettings(),
+        );
+  }
+
+  static Future<void> updateRoomSettings({
+    String roomId = 'general',
+    required String pinnedNotice,
+    required bool isLocked,
+    required int slowModeSeconds,
+  }) async {
+    if (!isFirebaseReady) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final trimmed = pinnedNotice.trim();
+    final safeNotice =
+        trimmed.length > 400 ? trimmed.substring(0, 400) : trimmed;
+    await FirebaseFirestore.instance
+        .collection('chat_room_settings')
+        .doc(roomId)
+        .set({
+          'pinnedNotice': safeNotice,
+          'isLocked': isLocked,
+          'slowModeSeconds': slowModeSeconds.clamp(0, 120),
+          'updatedBy': user.uid,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+    await logAdminAction(
+      action: 'update_room_settings',
+      targetUid: roomId,
+      targetName: roomId,
+      details: 'locked=$isLocked, slow=${slowModeSeconds}s, notice=${safeNotice.isNotEmpty}',
+    );
+  }
+
+  static Stream<List<ChatReportItem>> watchReports({int limit = 60}) {
+    if (!isFirebaseReady) return Stream.value(const <ChatReportItem>[]);
+    return FirebaseFirestore.instance
+        .collection('chat_reports')
+        .orderBy('createdAt', descending: true)
+        .limit(limit)
+        .snapshots()
+        .map(
+          (snap) => [for (final d in snap.docs) ChatReportItem.fromFirestore(d)],
+        );
+  }
+
+  static Future<void> dismissReport(String reportId) async {
+    if (!isFirebaseReady || reportId.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('chat_reports')
+        .doc(reportId)
+        .delete();
+  }
+
+  static Stream<List<ChatSanction>> watchAllSanctions() {
+    if (!isFirebaseReady) return Stream.value(const <ChatSanction>[]);
+    return FirebaseFirestore.instance
+        .collection('chat_sanctions')
+        .orderBy('createdAt', descending: true)
+        .limit(100)
+        .snapshots()
+        .map(
+          (snap) => [for (final d in snap.docs) ChatSanction.fromFirestore(d)],
+        );
+  }
+
+  static Future<void> sanctionUser({
+    required String targetUid,
+    required String targetName,
+    required String status, // 'muted' | 'banned'
+    required String reason,
+    Duration? duration,
+  }) async {
+    if (!isFirebaseReady || targetUid.isEmpty) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final adminName =
+        await getSavedDisplayName() ?? user.displayName ?? 'Admin';
+    final safeReason = reason.trim().isEmpty
+        ? 'Community guideline violation'
+        : (reason.trim().length > 200
+            ? reason.trim().substring(0, 200)
+            : reason.trim());
+    final payload = <String, dynamic>{
+      'status': status,
+      'reason': safeReason,
+      'targetName': targetName.trim().isEmpty ? 'User' : targetName.trim(),
+      'byUid': user.uid,
+      'byName': adminName,
+      'createdAt': FieldValue.serverTimestamp(),
+    };
+    if (status == 'muted' && duration != null) {
+      payload['until'] = Timestamp.fromDate(DateTime.now().add(duration));
+    }
+    await FirebaseFirestore.instance
+        .collection('chat_sanctions')
+        .doc(targetUid)
+        .set(payload);
+    await logAdminAction(
+      action: status == 'banned' ? 'ban_user' : 'mute_user',
+      targetUid: targetUid,
+      targetName: targetName,
+      details: safeReason,
+    );
+  }
+
+  static Future<void> removeSanction(String targetUid, String targetName) async {
+    if (!isFirebaseReady || targetUid.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('chat_sanctions')
+        .doc(targetUid)
+        .delete();
+    await logAdminAction(
+      action: 'unban_user',
+      targetUid: targetUid,
+      targetName: targetName,
+      details: 'Sanction removed',
+    );
+  }
+
+  static Stream<List<AdminEntry>> watchAdmins() {
+    if (!isFirebaseReady) return Stream.value(const <AdminEntry>[]);
+    return FirebaseFirestore.instance
+        .collection('app_admins')
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snap) => [for (final d in snap.docs) AdminEntry.fromFirestore(d)]);
+  }
+
+  static Future<void> grantAdmin({
+    required String targetUid,
+    required String displayName,
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    await FirebaseFirestore.instance.collection('app_admins').doc(targetUid).set({
+      'role': 'admin',
+      'displayName': displayName.trim().isEmpty ? 'Admin' : displayName.trim(),
+      'grantedBy': user.uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    await logAdminAction(
+      action: 'grant_admin',
+      targetUid: targetUid,
+      targetName: displayName,
+      details: 'Granted Admin role',
+    );
+  }
+
+  static Future<void> revokeAdmin({
+    required String targetUid,
+    required String displayName,
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('app_admins')
+        .doc(targetUid)
+        .delete();
+    await logAdminAction(
+      action: 'revoke_admin',
+      targetUid: targetUid,
+      targetName: displayName,
+      details: 'Revoked Admin role',
+    );
+  }
+
+  static Future<void> setTeacherBadge({
+    required String targetUid,
+    required String displayName,
+    required bool isTeacher,
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('user_profiles')
+        .doc(targetUid)
+        .update({
+          'isTeacher': isTeacher,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+    await logAdminAction(
+      action: isTeacher ? 'grant_teacher' : 'revoke_teacher',
+      targetUid: targetUid,
+      targetName: displayName,
+      details: isTeacher ? 'Granted Verified Teacher badge' : 'Removed Teacher badge',
+    );
+  }
+
+  static Future<void> logAdminAction({
+    required String action,
+    required String targetUid,
+    required String targetName,
+    required String details,
+  }) async {
+    if (!isFirebaseReady) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    final byName = await getSavedDisplayName() ?? user.displayName ?? 'Admin';
+    try {
+      await FirebaseFirestore.instance.collection('admin_logs').add({
+        'action': action,
+        'targetUid': targetUid,
+        'targetName': targetName.length > 80
+            ? targetName.substring(0, 80)
+            : targetName,
+        'details': details.length > 300 ? details.substring(0, 300) : details,
+        'byUid': user.uid,
+        'byName': byName.length > 80 ? byName.substring(0, 80) : byName,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    } catch (_) {}
+  }
+
+  static Stream<List<AdminLogEntry>> watchAdminLogs({int limit = 80}) {
+    if (!isFirebaseReady || !isSuperAdmin) {
+      return Stream.value(const <AdminLogEntry>[]);
+    }
+    return FirebaseFirestore.instance
+        .collection('admin_logs')
+        .orderBy('createdAt', descending: true)
+        .limit(limit)
+        .snapshots()
+        .map(
+          (snap) => [for (final d in snap.docs) AdminLogEntry.fromFirestore(d)],
+        );
+  }
+}
+
+class AdminEntry {
+  final String uid;
+  final String displayName;
+  final String role;
+  final DateTime createdAt;
+
+  const AdminEntry({
+    required this.uid,
+    required this.displayName,
+    required this.role,
+    required this.createdAt,
+  });
+
+  factory AdminEntry.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final ts = data['createdAt'];
+    return AdminEntry(
+      uid: doc.id,
+      displayName: (data['displayName'] as String?) ?? 'Admin',
+      role: (data['role'] as String?) ?? 'admin',
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
+class ChatSanction {
+  final String targetUid;
+  final String targetName;
+  final String status; // 'muted' | 'banned'
+  final String reason;
+  final DateTime? until;
+  final String byName;
+  final DateTime createdAt;
+
+  const ChatSanction({
+    required this.targetUid,
+    required this.targetName,
+    required this.status,
+    required this.reason,
+    this.until,
+    required this.byName,
+    required this.createdAt,
+  });
+
+  bool get isActive {
+    if (status == 'banned') return true;
+    if (until == null) return true;
+    return until!.isAfter(DateTime.now());
+  }
+
+  factory ChatSanction.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final untilRaw = data['until'];
+    final createdRaw = data['createdAt'];
+    return ChatSanction(
+      targetUid: doc.id,
+      targetName: (data['targetName'] as String?) ?? 'User',
+      status: (data['status'] as String?) ?? 'muted',
+      reason: (data['reason'] as String?) ?? '',
+      until: untilRaw is Timestamp ? untilRaw.toDate() : null,
+      byName: (data['byName'] as String?) ?? 'Admin',
+      createdAt: createdRaw is Timestamp ? createdRaw.toDate() : DateTime.now(),
+    );
+  }
+}
+
+class ChatRoomSettings {
+  final String pinnedNotice;
+  final bool isLocked;
+  final int slowModeSeconds;
+
+  const ChatRoomSettings({
+    this.pinnedNotice = '',
+    this.isLocked = false,
+    this.slowModeSeconds = 0,
+  });
+
+  factory ChatRoomSettings.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    return ChatRoomSettings(
+      pinnedNotice: (data['pinnedNotice'] as String?) ?? '',
+      isLocked: (data['isLocked'] as bool?) ?? false,
+      slowModeSeconds: (data['slowModeSeconds'] as int?) ?? 0,
+    );
+  }
+}
+
+class ChatReportItem {
+  final String id;
+  final String roomId;
+  final String messageId;
+  final String reportedUid;
+  final String messageText;
+  final String reason;
+  final String reporterUid;
+  final DateTime createdAt;
+
+  const ChatReportItem({
+    required this.id,
+    required this.roomId,
+    required this.messageId,
+    required this.reportedUid,
+    required this.messageText,
+    required this.reason,
+    required this.reporterUid,
+    required this.createdAt,
+  });
+
+  factory ChatReportItem.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final ts = data['createdAt'];
+    return ChatReportItem(
+      id: doc.id,
+      roomId: (data['roomId'] as String?) ?? 'general',
+      messageId: (data['messageId'] as String?) ?? '',
+      reportedUid: (data['reportedUid'] as String?) ?? '',
+      messageText: (data['messageText'] as String?) ?? '',
+      reason: (data['reason'] as String?) ?? '',
+      reporterUid: (data['reporterUid'] as String?) ?? '',
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
+}
+
+class AdminLogEntry {
+  final String id;
+  final String action;
+  final String targetUid;
+  final String targetName;
+  final String details;
+  final String byName;
+  final DateTime createdAt;
+
+  const AdminLogEntry({
+    required this.id,
+    required this.action,
+    required this.targetUid,
+    required this.targetName,
+    required this.details,
+    required this.byName,
+    required this.createdAt,
+  });
+
+  factory AdminLogEntry.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final ts = data['createdAt'];
+    return AdminLogEntry(
+      id: doc.id,
+      action: (data['action'] as String?) ?? '',
+      targetUid: (data['targetUid'] as String?) ?? '',
+      targetName: (data['targetName'] as String?) ?? '',
+      details: (data['details'] as String?) ?? '',
+      byName: (data['byName'] as String?) ?? 'Admin',
+      createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+    );
+  }
 }
 
 class ChatRateLimitException implements Exception {

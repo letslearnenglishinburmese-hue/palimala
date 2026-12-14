@@ -11,6 +11,7 @@ import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/pali_moments_view.dart';
 import 'chat_profile_screen.dart';
+import 'pali_admin_console_screen.dart';
 import 'pali_chat_onboarding_screen.dart';
 
 class PaliChatScreen extends StatefulWidget {
@@ -74,6 +75,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   bool _inChatRoom = false;
   bool _onboardingChecked = false;
   bool _needsOnboarding = false;
+  String? _myAdminRole;
+  StreamSubscription<String?>? _adminRoleSub;
   int _inboxFilter = 0; // 0 = All, 1 = Direct, 2 = Private
   Map<String, DateTime> _roomLastRead = {};
   bool _isSearchingMessages = false;
@@ -222,6 +225,12 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       // not finished before the user opens chat.
       await PaliChatService.ensureSignedIn();
       unawaited(PaliChatService.syncPublicProfile(isOnline: true));
+      await _adminRoleSub?.cancel();
+      _adminRoleSub = PaliChatService.watchMyAdminRole().listen((role) {
+        if (mounted && role != _myAdminRole) {
+          setState(() => _myAdminRole = role);
+        }
+      });
     } on Object catch (error) {
       authErr = _friendlyChatError(error, widget.isMyanmar);
     }
@@ -283,6 +292,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       PaliChatScreen.activeBackHandler = null;
     }
     _typingTimer?.cancel();
+    unawaited(_adminRoleSub?.cancel());
     unawaited(PaliChatService.setOnlineStatus(false));
     _messageController.dispose();
     _searchController.dispose();
@@ -1906,6 +1916,27 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           ),
         ),
         actions: [
+          if (_myAdminRole != null || PaliChatService.isSuperAdmin)
+            IconButton(
+              key: const Key('chat_admin_console_btn'),
+              tooltip: isMm ? 'Admin ထိန်းချုပ်ခန်း' : 'Admin Console',
+              icon: Icon(
+                Icons.admin_panel_settings_rounded,
+                color: colors.primary,
+              ),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PaliAdminConsoleScreen(
+                      isMyanmar: isMm,
+                      isSuperAdmin:
+                          _myAdminRole == 'super_admin' ||
+                          PaliChatService.isSuperAdmin,
+                    ),
+                  ),
+                );
+              },
+            ),
           IconButton(
             tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
             icon: const Icon(Icons.person_search_rounded),
@@ -2684,6 +2715,122 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
               onChanged: (v) => setState(() => _searchQuery = v.trim().toLowerCase()),
             ),
           ),
+        if (_scope == ChatScope.publicRoom)
+          StreamBuilder<ChatRoomSettings>(
+            stream: PaliChatService.watchRoomSettings(_selectedRoomId),
+            builder: (context, settingsSnap) {
+              final settings = settingsSnap.data;
+              if (settings == null) return const SizedBox.shrink();
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (settings.pinnedNotice.isNotEmpty)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.fromLTRB(10, 6, 10, 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.primaryContainer.withValues(alpha: 0.72),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: colors.primary.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.push_pin_rounded,
+                            size: 16,
+                            color: colors.primary,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              settings.pinnedNotice,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: colors.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (settings.isLocked)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.fromLTRB(10, 4, 10, 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.errorContainer.withValues(alpha: 0.8),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.lock_rounded,
+                            size: 16,
+                            color: colors.onErrorContainer,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              isMm
+                                  ? 'အခန်းကို Admin မှ ယာယီပိတ်ထားပါသည်။'
+                                  : 'This room is temporarily locked by an Admin.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: colors.onErrorContainer,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        StreamBuilder<ChatSanction?>(
+          stream: PaliChatService.watchMySanction(),
+          builder: (context, sanctionSnap) {
+            final sanction = sanctionSnap.data;
+            if (sanction == null || !sanction.isActive) {
+              return const SizedBox.shrink();
+            }
+            return Container(
+              width: double.infinity,
+              margin: const EdgeInsets.fromLTRB(10, 4, 10, 2),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                sanction.status == 'banned'
+                    ? (isMm
+                          ? '🚫 သင့်အကောင့်ကို စကားပြောခန်းမှ ပိတ်ပင်ထားပါသည် (${sanction.reason})'
+                          : '🚫 Your account is banned from chat (${sanction.reason})')
+                    : (isMm
+                          ? '🔇 သင့်အား စာပို့ခွင့် ယာယီပိတ်ထားပါသည် (${sanction.reason})'
+                          : '🔇 You are temporarily muted (${sanction.reason})'),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: colors.onErrorContainer,
+                ),
+              ),
+            );
+          },
+        ),
         if (_scope == ChatScope.directMessage && activeRoomId != null)
           StreamBuilder<List<DmRoomSummary>>(
             stream: PaliChatService.watchMyDmRooms(),
@@ -4093,22 +4240,92 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       });
                     },
                   ),
-                if (isMine && roomId != null)
+                if ((isMine ||
+                        _myAdminRole != null ||
+                        PaliChatService.isSuperAdmin) &&
+                    roomId != null)
                   ListTile(
                     leading: Icon(Icons.delete_outline, color: colors.error),
                     title: Text(
-                      isMm ? 'ဖျက်ရန်' : 'Delete',
+                      isMine
+                          ? (isMm ? 'ဖျက်ရန်' : 'Delete')
+                          : (isMm ? '🛡️ Admin ဖျက်ရန်' : '🛡️ Admin Delete'),
                       style: TextStyle(color: colors.error),
                     ),
-                    onTap: () {
+                    onTap: () async {
                       Navigator.pop(sheetCtx);
-                      PaliChatService.deleteMessage(
+                      await PaliChatService.deleteMessage(
                         roomId: roomId,
                         messageId: message.id,
                         scope: _scope,
                       );
+                      if (!isMine) {
+                        await PaliChatService.logAdminAction(
+                          action: 'admin_delete_message',
+                          targetUid: message.senderId,
+                          targetName: message.senderName,
+                          details: message.text,
+                        );
+                      }
                     },
                   ),
+                if (!isMine &&
+                    (_myAdminRole != null || PaliChatService.isSuperAdmin)) ...[
+                  ListTile(
+                    leading: const Icon(Icons.volume_off_rounded),
+                    title: Text(
+                      isMm
+                          ? '🔇 ၂၄ နာရီ Mute မည်'
+                          : '🔇 Mute Sender (24h)',
+                    ),
+                    onTap: () async {
+                      Navigator.pop(sheetCtx);
+                      await PaliChatService.sanctionUser(
+                        targetUid: message.senderId,
+                        targetName: message.senderName,
+                        status: 'muted',
+                        reason: 'Muted from chat room',
+                        duration: const Duration(hours: 24),
+                      );
+                      if (!mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            isMm
+                                ? '${message.senderName} ကို ၂၄ နာရီ Mute ပြီးပါပြီ။'
+                                : 'Muted ${message.senderName} for 24h.',
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  ListTile(
+                    leading: Icon(Icons.block_rounded, color: colors.error),
+                    title: Text(
+                      isMm ? '🚫 Ban မည်' : '🚫 Ban Sender',
+                      style: TextStyle(color: colors.error),
+                    ),
+                    onTap: () async {
+                      Navigator.pop(sheetCtx);
+                      await PaliChatService.sanctionUser(
+                        targetUid: message.senderId,
+                        targetName: message.senderName,
+                        status: 'banned',
+                        reason: 'Banned from chat room',
+                      );
+                      if (!mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            isMm
+                                ? '${message.senderName} ကို Ban ပြီးပါပြီ။'
+                                : 'Banned ${message.senderName}.',
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ],
             ),
           ),

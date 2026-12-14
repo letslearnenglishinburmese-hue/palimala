@@ -28,7 +28,7 @@ rules_version = '2';
 //   - xp: int (optional, >= 0)
 //   - isOnline: bool (optional)
 //   - lastSeen: timestamp (optional, must equal request.time)
-//   - isTeacher: bool (optional, server-only; clients cannot set or modify)
+//   - isTeacher: bool (optional, Super Admin-only toggle; regular clients cannot set or modify)
 //   - userRole: string (optional, immutable once set to non-'unspecified', <= 30 chars, in ['bhikkhu', 'samanera', 'silashin', 'upasaka', 'upasika', 'unspecified'])
 //   - age: int (optional, immutable once set, 0..130)
 //   - vassa: int (optional, immutable once set, 0..100)
@@ -119,6 +119,45 @@ rules_version = '2';
 //   - isCorrection: bool (required, immutable)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //
+// Collection: app_admins
+// Document ID: {adminUid} (Firebase Auth UID)
+// Fields:
+//   - role: string (required, must equal 'admin')
+//   - displayName: string (required, 1..80 chars)
+//   - grantedBy: string (required, must equal request.auth.uid)
+//   - createdAt: timestamp (required, must equal request.time)
+//
+// Collection: chat_sanctions
+// Document ID: {targetUid} (Firebase Auth UID)
+// Fields:
+//   - status: string (required, in ['muted', 'banned'])
+//   - reason: string (required, 1..200 chars)
+//   - until: timestamp (optional; when status == 'muted' and until < request.time, sanction is expired)
+//   - targetName: string (required, 1..80 chars)
+//   - byUid: string (required, must equal request.auth.uid)
+//   - byName: string (required, 1..80 chars)
+//   - createdAt: timestamp (required, must equal request.time)
+//
+// Collection: chat_room_settings
+// Document ID: {roomId} (in ['general', 'grammar', 'dhamma'])
+// Fields:
+//   - pinnedNotice: string (required, <= 400 chars)
+//   - isLocked: bool (required)
+//   - slowModeSeconds: int (required, 0..120)
+//   - updatedBy: string (required, must equal request.auth.uid)
+//   - updatedAt: timestamp (required, must equal request.time)
+//
+// Collection: admin_logs
+// Document ID: {logId}
+// Fields:
+//   - action: string (required, 1..60 chars)
+//   - targetUid: string (required, <= 128 chars)
+//   - targetName: string (required, <= 80 chars)
+//   - details: string (required, <= 300 chars)
+//   - byUid: string (required, must equal request.auth.uid)
+//   - byName: string (required, 1..80 chars)
+//   - createdAt: timestamp (required, must equal request.time)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -127,16 +166,55 @@ service cloud.firestore {
     // Helper Functions
     // ===============================================================
 
-    function signedIn() {
+    function isSignedIn() {
       return request.auth != null;
     }
 
+    function signedIn() {
+      return isSignedIn();
+    }
+
     function isOwner(userId) {
-      return signedIn() && request.auth.uid == userId;
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'indakalankarathero@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSuperAdmin()
+        || (isSignedIn() && exists(/databases/$(database)/documents/app_admins/$(request.auth.uid)));
+    }
+
+    function isSanctionExpired() {
+      let sanction = get(/databases/$(database)/documents/chat_sanctions/$(request.auth.uid)).data;
+      return sanction.status == 'muted'
+        && 'until' in sanction
+        && sanction.until is timestamp
+        && sanction.until < request.time;
+    }
+
+    function isNotSanctioned() {
+      return isSignedIn()
+        && (!exists(/databases/$(database)/documents/chat_sanctions/$(request.auth.uid))
+          || isSanctionExpired());
     }
 
     function validRoom(roomId) {
       return roomId in ['general', 'grammar', 'dhamma'];
+    }
+
+    function isRoomUnlockedOrAdmin(roomId) {
+      return isAdmin()
+        || !exists(/databases/$(database)/documents/chat_room_settings/$(roomId))
+        || get(/databases/$(database)/documents/chat_room_settings/$(roomId)).data.isLocked != true;
     }
 
     // ===============================================================
@@ -377,6 +455,74 @@ service cloud.firestore {
         && data.createdAt == request.time;
     }
 
+    function isValidAppAdmin(data) {
+      return data.keys().hasAll(['role', 'displayName', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['role', 'displayName', 'grantedBy', 'createdAt'])
+        && data.role == 'admin'
+        && isValidString(data.displayName, 1, 80)
+        && data.grantedBy == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    function isValidChatSanction(data) {
+      return data.keys().hasAll([
+          'status', 'reason', 'targetName', 'byUid', 'byName', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'status', 'reason', 'until', 'targetName', 'byUid', 'byName', 'createdAt'
+        ])
+        && data.status in ['muted', 'banned']
+        && isValidString(data.reason, 1, 200)
+        && isValidString(data.targetName, 1, 80)
+        && data.byUid == request.auth.uid
+        && isValidString(data.byName, 1, 80)
+        && data.createdAt == request.time
+        && (!('until' in data) || data.until is timestamp);
+    }
+
+    function isValidChatRoomSettings(data) {
+      return data.keys().hasAll([
+          'pinnedNotice', 'isLocked', 'slowModeSeconds', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'pinnedNotice', 'isLocked', 'slowModeSeconds', 'updatedBy', 'updatedAt'
+        ])
+        && data.pinnedNotice is string
+        && data.pinnedNotice.size() <= 400
+        && data.isLocked is bool
+        && data.slowModeSeconds is int
+        && data.slowModeSeconds >= 0
+        && data.slowModeSeconds <= 120
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasAll([
+          'action', 'targetUid', 'targetName', 'details', 'byUid', 'byName', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'action', 'targetUid', 'targetName', 'details', 'byUid', 'byName', 'createdAt'
+        ])
+        && isValidString(data.action, 1, 60)
+        && data.targetUid is string
+        && data.targetUid.size() <= 128
+        && data.targetName is string
+        && data.targetName.size() <= 80
+        && data.details is string
+        && data.details.size() <= 300
+        && data.byUid == request.auth.uid
+        && isValidString(data.byName, 1, 80)
+        && data.createdAt == request.time;
+    }
+
+    function isValidSuperAdminTeacherToggle() {
+      return isSuperAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isTeacher', 'updatedAt'])
+        && request.resource.data.isTeacher is bool
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -392,12 +538,14 @@ service cloud.firestore {
     match /user_profiles/{userId} {
       allow read: if signedIn();
       allow create: if isOwner(userId) && isValidUserProfile(request.resource.data);
-      allow update: if isOwner(userId)
-        && isValidUserProfile(request.resource.data)
-        && isUserRoleImmutableOnceSet()
-        && isImmutableOnceSet('age')
-        && isImmutableOnceSet('vassa')
-        && isImmutableOnceSet('profileCreatedYear');
+      allow update: if (
+          isOwner(userId)
+          && isValidUserProfile(request.resource.data)
+          && isUserRoleImmutableOnceSet()
+          && isImmutableOnceSet('age')
+          && isImmutableOnceSet('vassa')
+          && isImmutableOnceSet('profileCreatedYear')
+        ) || isValidSuperAdminTeacherToggle();
       allow delete: if isOwner(userId);
     }
 
@@ -423,11 +571,15 @@ service cloud.firestore {
     // Public study rooms require an authenticated anonymous or registered user.
     match /chat_rooms/{roomId}/messages/{messageId} {
       allow read: if signedIn() && validRoom(roomId);
-      allow create: if signedIn() && validRoom(roomId) && isValidMessageCreate();
+      allow create: if signedIn()
+        && validRoom(roomId)
+        && isNotSanctioned()
+        && isRoomUnlockedOrAdmin(roomId)
+        && isValidMessageCreate();
       allow update: if signedIn() && validRoom(roomId) && isValidMessageUpdate();
       allow delete: if signedIn()
         && validRoom(roomId)
-        && resource.data.senderId == request.auth.uid;
+        && (resource.data.senderId == request.auth.uid || isAdmin());
     }
 
     // 1-on-1 Direct Message rooms and messages.
@@ -617,22 +769,55 @@ service cloud.firestore {
         && request.resource.data.reason.size() <= 120
         && request.resource.data.reporterUid == request.auth.uid
         && request.resource.data.createdAt == request.time;
-      allow read, update, delete: if false;
+      allow read, delete: if isAdmin();
+      allow update: if false;
     }
 
     // Community Moments feed and nested comments.
     match /pali_moments/{momentId} {
       allow read: if signedIn();
-      allow create: if signedIn() && isValidMomentCreate();
+      allow create: if signedIn() && isNotSanctioned() && isValidMomentCreate();
       allow update: if signedIn() && isValidMomentUpdate();
-      allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+      allow delete: if signedIn()
+        && (resource.data.authorId == request.auth.uid || isAdmin());
 
       match /comments/{commentId} {
         allow read: if signedIn();
-        allow create: if signedIn() && isValidMomentCommentCreate();
+        allow create: if signedIn() && isNotSanctioned() && isValidMomentCommentCreate();
         allow update: if false;
-        allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+        allow delete: if signedIn()
+          && (resource.data.authorId == request.auth.uid || isAdmin());
       }
+    }
+
+    // Delegated moderator directory; managed exclusively by Super Admin.
+    match /app_admins/{adminUid} {
+      allow read: if isSignedIn();
+      allow create, update: if isSuperAdmin() && isValidAppAdmin(request.resource.data);
+      allow delete: if isSuperAdmin();
+    }
+
+    // User mutes and bans; readable by admins and the sanctioned user.
+    match /chat_sanctions/{targetUid} {
+      allow read: if isAdmin() || isOwner(targetUid);
+      allow create, update: if isAdmin() && isValidChatSanction(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Per-room moderation settings (pinned notice, lock, slow mode).
+    match /chat_room_settings/{roomId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin()
+        && validRoom(roomId)
+        && isValidChatRoomSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Append-only moderation audit log; readable only by Super Admin.
+    match /admin_logs/{logId} {
+      allow read: if isSuperAdmin();
+      allow create: if isAdmin() && isValidAdminLog(request.resource.data);
+      allow update, delete: if false;
     }
 
     // Admin announcements are publicly readable; client writes are denied.
