@@ -29,9 +29,10 @@ rules_version = '2';
 //   - isOnline: bool (optional)
 //   - lastSeen: timestamp (optional, must equal request.time)
 //   - isTeacher: bool (optional, server-only; clients cannot set or modify)
-//   - userRole: string (optional, <= 30 chars, in ['bhikkhu', 'samanera', 'silashin', 'upasaka', 'upasika', 'unspecified'])
-//   - age: int (optional, 0..130)
-//   - vassa: int (optional, 0..100)
+//   - userRole: string (optional, immutable once set to non-'unspecified', <= 30 chars, in ['bhikkhu', 'samanera', 'silashin', 'upasaka', 'upasika', 'unspecified'])
+//   - age: int (optional, immutable once set, 0..130)
+//   - vassa: int (optional, immutable once set, 0..100)
+//   - profileCreatedYear: int (optional, immutable once set, 2020..2100)
 //   - showPersonalInfo: bool (optional)
 //   - profilePublic: bool (optional)
 //   - learningGoals: list (optional, <= 6 items)
@@ -160,8 +161,9 @@ service cloud.firestore {
           'displayName', 'searchName', 'paliLevel', 'bio', 'avatarColor',
           'avatarIcon', 'coverTheme', 'interests', 'streakDays', 'xp',
           'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
-          'userRole', 'age', 'vassa', 'showPersonalInfo', 'profilePublic',
-          'learningGoals', 'dailyGoalMinutes', 'onboardingCompleted'
+          'userRole', 'age', 'vassa', 'profileCreatedYear', 'showPersonalInfo',
+          'profilePublic', 'learningGoals', 'dailyGoalMinutes',
+          'onboardingCompleted'
         ])
         && data.displayName is string
         && data.displayName.size() > 0
@@ -187,6 +189,7 @@ service cloud.firestore {
         ))
         && (!('age' in data) || (data.age is int && data.age >= 0 && data.age <= 130))
         && (!('vassa' in data) || (data.vassa is int && data.vassa >= 0 && data.vassa <= 100))
+        && (!('profileCreatedYear' in data) || (data.profileCreatedYear is int && data.profileCreatedYear >= 2020 && data.profileCreatedYear <= 2100))
         && (!('showPersonalInfo' in data) || data.showPersonalInfo is bool)
         && (!('profilePublic' in data) || data.profilePublic is bool)
         && (!('learningGoals' in data) || (data.learningGoals is list && data.learningGoals.size() <= 6))
@@ -197,6 +200,19 @@ service cloud.firestore {
           (!('isTeacher' in data) && (resource == null || !('isTeacher' in resource.data)))
           || (resource != null && 'isTeacher' in resource.data && data.isTeacher == resource.data.isTeacher)
         );
+    }
+
+    function isImmutableOnceSet(field) {
+      return !(field in resource.data)
+        || resource.data[field] == null
+        || (field in request.resource.data && request.resource.data[field] == resource.data[field]);
+    }
+
+    function isUserRoleImmutableOnceSet() {
+      return !('userRole' in resource.data)
+        || resource.data.userRole == null
+        || resource.data.userRole == 'unspecified'
+        || ('userRole' in request.resource.data && request.resource.data.userRole == resource.data.userRole);
     }
 
     function isValidTypingIndicator(data) {
@@ -375,7 +391,13 @@ service cloud.firestore {
     // Public profile directory for user search, online status, and badges.
     match /user_profiles/{userId} {
       allow read: if signedIn();
-      allow create, update: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data)
+        && isUserRoleImmutableOnceSet()
+        && isImmutableOnceSet('age')
+        && isImmutableOnceSet('vassa')
+        && isImmutableOnceSet('profileCreatedYear');
       allow delete: if isOwner(userId);
     }
 

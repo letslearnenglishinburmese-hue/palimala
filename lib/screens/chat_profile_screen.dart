@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
+import 'pali_chat_onboarding_screen.dart';
 
 /// Dedicated Telegram-style profile & chat settings screen for Pāḷi Chat.
 class ChatProfileScreen extends StatefulWidget {
@@ -26,12 +27,14 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
 
   final _nameController = TextEditingController();
   final _bioController = TextEditingController();
-  final _ageController = TextEditingController();
-  final _vassaController = TextEditingController();
   bool _loading = true;
   bool _saving = false;
   bool _allowDm = true;
   String _userRole = 'unspecified';
+  int? _savedAge;
+  int? _savedVassa;
+  int? _profileCreatedYear;
+  DateTime? _lastLevelExamAt;
   bool _showPersonalInfo = true;
   bool _profilePublic = true;
   PaliChatScript _preferredScript = PaliChatScript.myanmar;
@@ -73,6 +76,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final userRole = await PaliChatService.getSavedUserRole();
     final age = await PaliChatService.getSavedAge();
     final vassa = await PaliChatService.getSavedVassa();
+    final createdYear = await PaliChatService.getSavedProfileCreatedYear();
+    final lastExamAt = await PaliChatService.getLastLevelExamAt();
     final showPersonal = await PaliChatService.getShowPersonalInfo();
     final profilePublic = await PaliChatService.getProfilePublic();
     final blocked = await PaliChatService.getBlockedUserIds();
@@ -82,11 +87,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     if (!mounted) return;
     _nameController.text = name ?? '';
     _bioController.text = bio ?? '';
-    _ageController.text = age != null ? '$age' : '';
-    _vassaController.text = vassa != null ? '$vassa' : '';
     setState(() {
       _allowDm = allowDm;
       _userRole = userRole;
+      _savedAge = age;
+      _savedVassa = vassa;
+      _profileCreatedYear = createdYear;
+      _lastLevelExamAt = lastExamAt;
       _showPersonalInfo = showPersonal;
       _profilePublic = profilePublic;
       _preferredScript = script;
@@ -129,13 +136,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     await PaliChatService.setSavedAvatarIcon(_avatarIcon);
     await PaliChatService.setSavedCoverTheme(_coverTheme);
     await PaliChatService.setSavedInterests(_interests.toList());
-    final parsedAge = int.tryParse(_ageController.text.trim());
-    final parsedVassa = isMonasticRole(_userRole)
-        ? int.tryParse(_vassaController.text.trim())
-        : null;
-    await PaliChatService.setSavedUserRole(_userRole);
-    await PaliChatService.setSavedAge(parsedAge);
-    await PaliChatService.setSavedVassa(parsedVassa);
     await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
     await PaliChatService.setProfilePublic(_profilePublic);
     await PaliChatService.syncPublicProfile(
@@ -146,9 +146,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       avatarIcon: _avatarIcon,
       coverTheme: _coverTheme,
       interests: _interests.toList(),
-      userRole: _userRole,
-      age: parsedAge,
-      vassa: parsedVassa,
       showPersonalInfo: _showPersonalInfo,
       profilePublic: _profilePublic,
       allowDm: _allowDm,
@@ -405,12 +402,220 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     }
   }
 
+  Future<void> _launchLevelUpExam() async {
+    final isMm = widget.isMyanmar;
+    if (_lastLevelExamAt != null) {
+      final daysPassed = DateTime.now().difference(_lastLevelExamAt!).inDays;
+      if (daysPassed < 7) {
+        final remaining = 7 - daysPassed;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? 'အဆင့်တက်စာမေးပွဲကို နောက် $remaining ရက်အကြာမှ ထပ်ဖြေနိုင်ပါမည်။'
+                  : 'You can retake the Level-Up Exam in $remaining day(s).',
+            ),
+          ),
+        );
+        return;
+      }
+    }
+    final result = await Navigator.of(context)
+        .push<({String level, int score})>(
+          MaterialPageRoute(
+            builder: (_) => PaliLevelExamScreen(
+              isMyanmar: isMm,
+              currentLevel: _paliLevel,
+            ),
+          ),
+        );
+    if (result == null || !mounted) return;
+    await PaliChatService.setLastLevelExamNow();
+    const rankOrder = {'beginner': 0, 'intermediate': 1, 'advanced': 2};
+    final oldRank = rankOrder[_paliLevel] ?? 0;
+    final newRank = rankOrder[result.level] ?? 0;
+    if (newRank > oldRank) {
+      await PaliChatService.setSavedPaliLevel(result.level);
+      await PaliChatService.recordActivity(xpGain: 40);
+      await PaliChatService.syncPublicProfile(paliLevel: result.level);
+      if (!mounted) return;
+      setState(() {
+        _paliLevel = result.level;
+        _lastLevelExamAt = DateTime.now();
+        _xp += 40;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'သာဓု! (${result.score}/9 မှန်) အဆင့်တက်သွားပြီး +40 XP ရရှိပါပြီ!'
+                : 'Sādhu! (${result.score}/9) Level upgraded +40 XP!',
+          ),
+        ),
+      );
+    } else {
+      if (!mounted) return;
+      setState(() => _lastLevelExamAt = DateTime.now());
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'ရမှတ် ${result.score}/9 — လက်ရှိအဆင့်အတိုင်း ဆက်လက်လေ့ကျင့်ပါ။'
+                : 'Score ${result.score}/9 — Keep practicing and try again next week!',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _showChangePasswordDialog() async {
+    final isMm = widget.isMyanmar;
+    final currentCtrl = TextEditingController();
+    final nextCtrl = TextEditingController();
+    var busy = false;
+    String? err;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogCtx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(isMm ? 'စကားဝှက် ပြောင်းရန်' : 'Change Password'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: currentCtrl,
+                keyboardType: TextInputType.visiblePassword,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontFamilyFallback: ['Pyidaungsu'],
+                ),
+                decoration: InputDecoration(
+                  labelText: isMm ? 'လက်ရှိ စကားဝှက်' : 'Current Password',
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: nextCtrl,
+                keyboardType: TextInputType.visiblePassword,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontFamilyFallback: ['Pyidaungsu'],
+                ),
+                decoration: InputDecoration(
+                  labelText: isMm
+                      ? 'စကားဝှက်အသစ် (အနည်းဆုံး ၆ လုံး)'
+                      : 'New Password (min 6 chars)',
+                ),
+              ),
+              if (err != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  err!,
+                  style: TextStyle(
+                    color: Theme.of(ctx).colorScheme.error,
+                    fontSize: 12.5,
+                  ),
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: busy ? null : () => Navigator.pop(dialogCtx),
+              child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
+            ),
+            FilledButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      if (currentCtrl.text.isEmpty ||
+                          nextCtrl.text.length < 6) {
+                        setDialogState(
+                          () => err = isMm
+                              ? 'စကားဝှက်အသစ်သည် အနည်းဆုံး ၆ လုံးရှိရမည်။'
+                              : 'New password must be at least 6 characters.',
+                        );
+                        return;
+                      }
+                      setDialogState(() {
+                        busy = true;
+                        err = null;
+                      });
+                      try {
+                        await PaliChatService.changePassword(
+                          currentPassword: currentCtrl.text,
+                          newPassword: nextCtrl.text,
+                        );
+                        if (!dialogCtx.mounted) return;
+                        Navigator.pop(dialogCtx);
+                        if (!mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              isMm
+                                  ? 'စကားဝှက် ပြောင်းလဲပြီးပါပြီ။'
+                                  : 'Password updated successfully.',
+                            ),
+                          ),
+                        );
+                      } catch (e) {
+                        setDialogState(() {
+                          busy = false;
+                          err = isMm
+                              ? 'လက်ရှိစကားဝှက် မမှန်ကန်ပါ။'
+                              : 'Current password is incorrect.';
+                        });
+                      }
+                    },
+              child: Text(isMm ? 'ပြောင်းမည်' : 'Update'),
+            ),
+          ],
+        ),
+      ),
+    );
+    currentCtrl.dispose();
+    nextCtrl.dispose();
+  }
+
+  Future<void> _confirmSignOut() async {
+    final isMm = widget.isMyanmar;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(isMm ? 'အကောင့်မှ ထွက်မည်လား?' : 'Sign Out?'),
+        content: Text(
+          isMm
+              ? 'အကောင့်မှ ထွက်လိုက်ပါက အီးမေးလ်ဖြင့် ပြန်ဝင်မှ စကားပြောခန်းနှင့် စာပို့ခြင်းကို အသုံးပြုနိုင်ပါမည်။'
+              : 'After signing out, you will need to sign in with your verified email again to access chat.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(isMm ? 'မထွက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(isMm ? 'ထွက်မည်' : 'Sign Out'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await PaliChatService.signOutAccount();
+    if (!mounted) return;
+    Navigator.pop(context, true);
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
     _bioController.dispose();
-    _ageController.dispose();
-    _vassaController.dispose();
     super.dispose();
   }
 
@@ -789,67 +994,71 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          isMm
-                              ? 'အမျိုးအစား / အသက် / ဝါတော်'
-                              : 'Role, Age & Vassa',
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: [
-                            for (final r in kPaliUserRoles)
-                              ChoiceChip(
-                                label: Text(_roleDisplayLabel(r, isMm)),
-                                selected: _userRole == r,
-                                onSelected: (_) =>
-                                    setState(() => _userRole = r),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
                         Row(
                           children: [
-                            if (isMonasticRole(_userRole)) ...[
-                              Expanded(
-                                child: TextField(
-                                  controller: _vassaController,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(2),
-                                  ],
-                                  decoration: InputDecoration(
-                                    labelText: isMm ? 'ဝါတော်' : 'Vassa',
-                                    border: const OutlineInputBorder(),
-                                    isDense: true,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                            ],
                             Expanded(
-                              child: TextField(
-                                controller: _ageController,
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  LengthLimitingTextInputFormatter(3),
-                                ],
-                                decoration: InputDecoration(
-                                  labelText: isMonasticRole(_userRole)
-                                      ? (isMm ? 'သက်တော်' : 'Age')
-                                      : (isMm ? 'အသက်' : 'Age'),
-                                  border: const OutlineInputBorder(),
-                                  isDense: true,
+                              child: Text(
+                                isMm
+                                    ? 'အမျိုးအစား / အသက် / ဝါတော်'
+                                    : 'Role, Age & Vassa',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ),
+                            Icon(
+                              Icons.lock_outline_rounded,
+                              size: 16,
+                              color: colors.onSurfaceVariant,
+                            ),
                           ],
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            Chip(
+                              avatar: const Icon(Icons.person_outline_rounded, size: 16),
+                              label: Text(_roleDisplayLabel(_userRole, isMm)),
+                            ),
+                            if (isMonasticRole(_userRole) &&
+                                PaliChatService.computeEffectiveYears(
+                                      _savedVassa,
+                                      _profileCreatedYear,
+                                    ) !=
+                                    null)
+                              Chip(
+                                avatar: const Icon(Icons.calendar_today_rounded, size: 15),
+                                label: Text(
+                                  isMm
+                                      ? '${PaliChatService.computeEffectiveYears(_savedVassa, _profileCreatedYear)} ဝါ'
+                                      : '${PaliChatService.computeEffectiveYears(_savedVassa, _profileCreatedYear)} Vassa',
+                                ),
+                              ),
+                            if (PaliChatService.computeEffectiveYears(
+                                  _savedAge,
+                                  _profileCreatedYear,
+                                ) !=
+                                null)
+                              Chip(
+                                avatar: const Icon(Icons.cake_outlined, size: 15),
+                                label: Text(
+                                  isMm
+                                      ? 'အသက် ${PaliChatService.computeEffectiveYears(_savedAge, _profileCreatedYear)}'
+                                      : 'Age ${PaliChatService.computeEffectiveYears(_savedAge, _profileCreatedYear)}',
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          isMm
+                              ? 'အကောင့်ဖွင့်စဉ် သတ်မှတ်ထားပြီး နှစ်စဉ် အလိုအလျောက် တိုးပေးပါမည်။'
+                              : 'Locked from onboarding and automatically incremented each year.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
                         ),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
@@ -914,35 +1123,60 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                           ],
                         ),
                         const Divider(height: 24),
-                        Text(
-                          isMm ? 'ပါဠိလေ့လာမှု အဆင့်' : 'Pāḷi Level',
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
+                        Row(
                           children: [
-                            ChoiceChip(
-                              label: Text(isMm ? 'အခြေခံ' : 'Beginner'),
-                              selected: _paliLevel == 'beginner',
-                              onSelected: (_) =>
-                                  setState(() => _paliLevel = 'beginner'),
+                            Expanded(
+                              child: Text(
+                                isMm ? 'ပါဠိလေ့လာမှု အဆင့်' : 'Pāḷi Level',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                            ChoiceChip(
-                              label: Text(isMm ? 'အလယ်အလတ်' : 'Intermediate'),
-                              selected: _paliLevel == 'intermediate',
-                              onSelected: (_) =>
-                                  setState(() => _paliLevel = 'intermediate'),
-                            ),
-                            ChoiceChip(
-                              label: Text(isMm ? 'ကျွမ်းကျင်' : 'Advanced'),
-                              selected: _paliLevel == 'advanced',
-                              onSelected: (_) =>
-                                  setState(() => _paliLevel = 'advanced'),
+                            Icon(
+                              Icons.lock_outline_rounded,
+                              size: 16,
+                              color: colors.onSurfaceVariant,
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Chip(
+                              avatar: const Icon(
+                                Icons.workspace_premium_rounded,
+                                size: 18,
+                              ),
+                              label: Text(
+                                _paliLevel == 'advanced'
+                                    ? (isMm ? 'အဆင့်မြင့် — ပဏ္ဍိတ' : 'Advanced · Paṇḍita')
+                                    : _paliLevel == 'intermediate'
+                                        ? (isMm ? 'အလယ်အလတ် — ဝိဒူ' : 'Intermediate · Vidū')
+                                        : (isMm ? 'အခြေခံ — သိဿ' : 'Beginner · Sissa'),
+                                style: const TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            const Spacer(),
+                            if (_paliLevel != 'advanced')
+                              FilledButton.tonalIcon(
+                                key: const Key('chat_profile_level_exam_btn'),
+                                onPressed: _launchLevelUpExam,
+                                icon: const Icon(Icons.quiz_rounded, size: 17),
+                                label: Text(
+                                  isMm ? 'အဆင့်တက် ဖြေမည်' : 'Level-Up Exam',
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          isMm
+                              ? 'အဆင့်ကို ကိုယ်တိုင်ပြောင်းမရပါ။ အဆင့်တက်စာမေးပွဲ အောင်မြင်မှသာ တိုးမြှင့်ပေးပါမည်။'
+                              : 'Level is locked. Pass the Level-Up Exam to advance your rank.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
                         ),
                       ],
                     ),
@@ -1094,12 +1328,15 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                             spacing: 8,
                             runSpacing: 8,
                             children: [
+                              FilledButton.tonalIcon(
+                                onPressed: _showChangePasswordDialog,
+                                icon: const Icon(Icons.lock_reset_rounded, size: 18),
+                                label: Text(
+                                  isMm ? 'စကားဝှက်ပြောင်းမည်' : 'Change Password',
+                                ),
+                              ),
                               OutlinedButton.icon(
-                                onPressed: () async {
-                                  await PaliChatService.signOutAccount();
-                                  if (!mounted) return;
-                                  Navigator.pop(this.context, true);
-                                },
+                                onPressed: _confirmSignOut,
                                 icon: const Icon(Icons.logout_rounded, size: 18),
                                 label: Text(isMm ? 'ထွက်မည်' : 'Sign Out'),
                               ),

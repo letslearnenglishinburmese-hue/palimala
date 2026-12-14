@@ -61,6 +61,23 @@ void main() {
       expect(await PaliChatService.getSavedBio(), isNull);
       await PaliChatService.setSavedBio('Pāḷi learner');
       expect(await PaliChatService.getSavedBio(), 'Pāḷi learner');
+
+      // Annual auto-increment for Age & Vassa
+      final currentYear = DateTime.now().year;
+      expect(PaliChatService.computeEffectiveYears(25, currentYear), 25);
+      expect(PaliChatService.computeEffectiveYears(25, currentYear - 2), 27);
+      expect(PaliChatService.computeEffectiveYears(5, currentYear - 3), 8);
+
+      // Sign-out clears local onboarding & account session completely
+      await PaliChatService.setOnboardingCompleted(true);
+      await PaliChatService.setSavedUserRole('bhikkhu');
+      await PaliChatService.setSavedAge(30);
+      await PaliChatService.setSavedVassa(6);
+      await PaliChatService.signOutAccount();
+      expect(await PaliChatService.isOnboardingCompleted(), isFalse);
+      expect(await PaliChatService.getSavedDisplayName(), isNull);
+      expect(await PaliChatService.getSavedAge(), isNull);
+      expect(await PaliChatService.getSavedVassa(), isNull);
     });
 
     test('supports sentence starters, daily prompts and dual-script transliteration', () {

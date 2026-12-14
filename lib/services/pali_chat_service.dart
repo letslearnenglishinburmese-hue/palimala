@@ -427,6 +427,7 @@ class PublicUserProfile {
   final String userRole;
   final int? age;
   final int? vassa;
+  final int? profileCreatedYear;
   final bool showPersonalInfo;
   final bool profilePublic;
   final List<String> learningGoals;
@@ -451,6 +452,7 @@ class PublicUserProfile {
     this.userRole = 'unspecified',
     this.age,
     this.vassa,
+    this.profileCreatedYear,
     this.showPersonalInfo = true,
     this.profilePublic = true,
     this.learningGoals = const [],
@@ -483,6 +485,7 @@ class PublicUserProfile {
       userRole: (data['userRole'] as String?) ?? 'unspecified',
       age: data['age'] as int?,
       vassa: data['vassa'] as int?,
+      profileCreatedYear: data['profileCreatedYear'] as int?,
       showPersonalInfo: (data['showPersonalInfo'] as bool?) ?? true,
       profilePublic: (data['profilePublic'] as bool?) ?? true,
       learningGoals: [for (final g in rawGoals) g.toString()],
@@ -496,6 +499,16 @@ class PublicUserProfile {
       lastSeen: lastSeenRaw is Timestamp ? lastSeenRaw.toDate() : null,
     );
   }
+
+  int? get effectiveAge => PaliChatService.computeEffectiveYears(
+    age,
+    profileCreatedYear,
+  );
+
+  int? get effectiveVassa => PaliChatService.computeEffectiveYears(
+    vassa,
+    profileCreatedYear,
+  );
 }
 
 class DmRoomSummary {
@@ -856,11 +869,9 @@ class PaliChatService {
 
   static Future<User?> ensureSignedIn({String? preferredName}) async {
     await ensureFirebaseInitialized();
-    final auth = FirebaseAuth.instance;
-    var user = auth.currentUser;
-    if (user == null) {
-      final cred = await auth.signInAnonymously();
-      user = cred.user;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) {
+      return null;
     }
     if (preferredName != null && preferredName.trim().isNotEmpty) {
       await setSavedDisplayName(preferredName);
@@ -1237,6 +1248,49 @@ class PaliChatService {
     return FirebaseAuth.instance.currentUser?.emailVerified ?? false;
   }
 
+  static bool get hasVerifiedEmailSession {
+    if (!isFirebaseReady) return false;
+    final user = FirebaseAuth.instance.currentUser;
+    return user != null && !user.isAnonymous && user.emailVerified;
+  }
+
+  static int? computeEffectiveYears(int? baseValue, int? createdYear) {
+    if (baseValue == null) return null;
+    if (createdYear == null) return baseValue;
+    final elapsed = (DateTime.now().year - createdYear).clamp(0, 80);
+    return baseValue + elapsed;
+  }
+
+  static Future<void> clearLocalAccountSession() async {
+    final prefs = await SharedPreferences.getInstance();
+    const keys = [
+      'pali_chat_onboarding_completed',
+      _displayNameKey,
+      _bioKey,
+      _paliLevelKey,
+      _avatarColorKey,
+      _allowDmKey,
+      'pali_chat_avatar_icon',
+      'pali_chat_cover_theme',
+      'pali_chat_interests',
+      'pali_chat_user_role',
+      'pali_chat_age',
+      'pali_chat_vassa',
+      'pali_chat_profile_created_year',
+      'pali_chat_show_personal_info',
+      'pali_chat_profile_public',
+      'pali_chat_learning_goals',
+      'pali_chat_daily_goal_minutes',
+      'pali_chat_streak_days',
+      'pali_chat_xp',
+      'pali_chat_last_active_day',
+      'pali_chat_last_level_exam_ms',
+    ];
+    for (final k in keys) {
+      await prefs.remove(k);
+    }
+  }
+
   static Future<void> sendEmailVerification() async {
     if (!isFirebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
@@ -1258,24 +1312,13 @@ class PaliChatService {
     required String password,
   }) async {
     await ensureFirebaseInitialized();
+    await clearLocalAccountSession();
     final auth = FirebaseAuth.instance;
-    final current = auth.currentUser;
-    User? user;
-    if (current != null && current.isAnonymous) {
-      final cred = EmailAuthProvider.credential(
-        email: email.trim(),
-        password: password,
-      );
-      final result = await current.linkWithCredential(cred);
-      user = result.user;
-    } else {
-      final result = await auth.createUserWithEmailAndPassword(
-        email: email.trim(),
-        password: password,
-      );
-      user = result.user;
-    }
-    return user;
+    final result = await auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    return result.user;
   }
 
   static Future<User?> linkEmailAccount({
@@ -1298,6 +1341,7 @@ class PaliChatService {
     required String password,
   }) async {
     await ensureFirebaseInitialized();
+    await clearLocalAccountSession();
     final result = await FirebaseAuth.instance.signInWithEmailAndPassword(
       email: email.trim(),
       password: password,
@@ -1305,9 +1349,29 @@ class PaliChatService {
     final user = result.user;
     if (user != null) {
       await _pullProfileToPrefs(user);
-      await syncPublicProfile(isOnline: true);
+      if (user.emailVerified && await isOnboardingCompleted()) {
+        await syncPublicProfile(isOnline: true);
+      }
     }
     return user;
+  }
+
+  static Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await ensureFirebaseInitialized();
+    final user = FirebaseAuth.instance.currentUser;
+    final email = user?.email;
+    if (user == null || email == null || email.isEmpty) {
+      throw StateError('Not signed in with email');
+    }
+    final cred = EmailAuthProvider.credential(
+      email: email,
+      password: currentPassword,
+    );
+    await user.reauthenticateWithCredential(cred);
+    await user.updatePassword(newPassword);
   }
 
   static Future<void> sendPasswordReset(String email) async {
@@ -1316,23 +1380,28 @@ class PaliChatService {
   }
 
   static Future<void> signOutAccount() async {
-    if (!isFirebaseReady) return;
-    await setOnlineStatus(false);
-    await FirebaseAuth.instance.signOut();
+    if (isFirebaseReady) {
+      await setOnlineStatus(false);
+      await FirebaseAuth.instance.signOut();
+    }
+    await clearLocalAccountSession();
   }
 
   static Future<void> deleteAccount() async {
-    if (!isFirebaseReady) return;
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-    final firestore = FirebaseFirestore.instance;
-    try {
-      await firestore.collection('user_profiles').doc(user.uid).delete();
-    } catch (_) {}
-    try {
-      await firestore.collection('users').doc(user.uid).delete();
-    } catch (_) {}
-    await user.delete();
+    if (isFirebaseReady) {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        final firestore = FirebaseFirestore.instance;
+        try {
+          await firestore.collection('user_profiles').doc(user.uid).delete();
+        } catch (_) {}
+        try {
+          await firestore.collection('users').doc(user.uid).delete();
+        } catch (_) {}
+        await user.delete();
+      }
+    }
+    await clearLocalAccountSession();
   }
 
   static Future<void> _pullProfileToPrefs(User user) async {
@@ -1374,6 +1443,16 @@ class PaliChatService {
       if (age != null) await prefs.setInt('pali_chat_age', age);
       final vassa = data['vassa'] as int?;
       if (vassa != null) await prefs.setInt('pali_chat_vassa', vassa);
+      final createdYear = data['profileCreatedYear'] as int?;
+      if (createdYear != null) {
+        await prefs.setInt('pali_chat_profile_created_year', createdYear);
+      }
+      final streakDays = data['streakDays'] as int?;
+      if (streakDays != null) {
+        await prefs.setInt('pali_chat_streak_days', streakDays);
+      }
+      final xp = data['xp'] as int?;
+      if (xp != null) await prefs.setInt('pali_chat_xp', xp);
       final showInfo = data['showPersonalInfo'] as bool?;
       if (showInfo != null) {
         await prefs.setBool('pali_chat_show_personal_info', showInfo);
@@ -1451,6 +1530,30 @@ class PaliChatService {
     } else {
       await prefs.setInt('pali_chat_vassa', vassa);
     }
+  }
+
+  static Future<int?> getSavedProfileCreatedYear() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('pali_chat_profile_created_year');
+  }
+
+  static Future<void> setSavedProfileCreatedYear(int year) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('pali_chat_profile_created_year', year);
+  }
+
+  static Future<DateTime?> getLastLevelExamAt() async {
+    final prefs = await SharedPreferences.getInstance();
+    final ms = prefs.getInt('pali_chat_last_level_exam_ms');
+    return ms != null ? DateTime.fromMillisecondsSinceEpoch(ms) : null;
+  }
+
+  static Future<void> setLastLevelExamNow() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      'pali_chat_last_level_exam_ms',
+      DateTime.now().millisecondsSinceEpoch,
+    );
   }
 
   static Future<bool> getShowPersonalInfo() async {
@@ -1608,6 +1711,7 @@ class PaliChatService {
     String? userRole,
     int? age,
     int? vassa,
+    int? profileCreatedYear,
     bool? showPersonalInfo,
     bool? profilePublic,
     List<String>? learningGoals,
@@ -1632,6 +1736,8 @@ class PaliChatService {
     final resolvedRole = userRole ?? await getSavedUserRole();
     final resolvedAge = age ?? await getSavedAge();
     final resolvedVassa = vassa ?? await getSavedVassa();
+    final resolvedCreatedYear =
+        profileCreatedYear ?? await getSavedProfileCreatedYear();
     final resolvedShowPersonal = showPersonalInfo ?? await getShowPersonalInfo();
     final resolvedProfilePublic = profilePublic ?? await getProfilePublic();
     final resolvedGoals = learningGoals ?? await getSavedLearningGoals();
@@ -1659,6 +1765,7 @@ class PaliChatService {
             'userRole': resolvedRole,
             'age': ?resolvedAge,
             'vassa': ?resolvedVassa,
+            'profileCreatedYear': ?resolvedCreatedYear,
             'showPersonalInfo': resolvedShowPersonal,
             'profilePublic': resolvedProfilePublic,
             'learningGoals': resolvedGoals.take(6).toList(),

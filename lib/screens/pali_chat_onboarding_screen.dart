@@ -794,10 +794,12 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     final bio = _bioController.text.trim();
     final goals = _learningGoals.toList();
 
+    final nowYear = DateTime.now().year;
     await PaliChatService.setSavedDisplayName(name);
     await PaliChatService.setSavedUserRole(_userRole);
     await PaliChatService.setSavedAge(age);
     await PaliChatService.setSavedVassa(vassa);
+    await PaliChatService.setSavedProfileCreatedYear(nowYear);
     await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
     await PaliChatService.setProfilePublic(_profilePublic);
     await PaliChatService.setPreferredScript(_preferredScript);
@@ -822,6 +824,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         userRole: _userRole,
         age: age,
         vassa: vassa,
+        profileCreatedYear: nowYear,
         showPersonalInfo: _showPersonalInfo,
         profilePublic: _profilePublic,
         learningGoals: goals,
@@ -2173,6 +2176,214 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
               fontWeight: FontWeight.w700,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Standalone 9-question 3-tier Pāḷi Level-Up Exam launched from ChatProfileScreen.
+class PaliLevelExamScreen extends StatefulWidget {
+  final bool isMyanmar;
+  final String currentLevel;
+
+  const PaliLevelExamScreen({
+    super.key,
+    required this.isMyanmar,
+    required this.currentLevel,
+  });
+
+  @override
+  State<PaliLevelExamScreen> createState() => _PaliLevelExamScreenState();
+}
+
+class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
+  int _index = 0;
+  int? _selected;
+  int _score = 0;
+
+  void _pick(int idx) {
+    if (_selected != null) return;
+    final correct = idx == _kPlacementQuestions[_index].correctIndex;
+    setState(() {
+      _selected = idx;
+      if (correct) _score++;
+    });
+  }
+
+  void _next() {
+    if (_index + 1 < _kPlacementQuestions.length) {
+      setState(() {
+        _index++;
+        _selected = null;
+      });
+    } else {
+      final earnedLevel = _score >= 7
+          ? 'advanced'
+          : _score >= 4
+              ? 'intermediate'
+              : 'beginner';
+      Navigator.of(context).pop((level: earnedLevel, score: _score));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isMm = widget.isMyanmar;
+    final cs = Theme.of(context).colorScheme;
+    final q = _kPlacementQuestions[_index];
+    final options = isMm ? q.optionsMm : q.optionsEn;
+    final quote = isMm ? q.paliMm : q.paliRoman;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          isMm
+              ? 'အဆင့်တက် စာမေးပွဲ (${_index + 1}/${_kPlacementQuestions.length})'
+              : 'Level-Up Exam (${_index + 1}/${_kPlacementQuestions.length})',
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(
+              value: (_index + 1) / _kPlacementQuestions.length,
+              minHeight: 7,
+              backgroundColor: cs.surfaceContainerHighest,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    isMm ? q.promptMm : q.promptEn,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (quote != '?') ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: cs.secondaryContainer.withValues(alpha: 0.45),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: cs.secondary.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          quote,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          for (var i = 0; i < options.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: _selected != null ? null : () => _pick(i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 14,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _selected == null
+                        ? cs.surface
+                        : i == q.correctIndex
+                            ? Colors.green.withValues(alpha: 0.14)
+                            : _selected == i
+                                ? cs.errorContainer.withValues(alpha: 0.6)
+                                : cs.surface,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: _selected == null
+                          ? cs.outlineVariant
+                          : i == q.correctIndex
+                              ? Colors.green
+                              : _selected == i
+                                  ? cs.error
+                                  : cs.outlineVariant,
+                      width: _selected != null &&
+                              (i == q.correctIndex || _selected == i)
+                          ? 1.8
+                          : 1,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          options[i],
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14.5,
+                          ),
+                        ),
+                      ),
+                      if (_selected != null && i == q.correctIndex)
+                        const Icon(
+                          Icons.check_circle_rounded,
+                          color: Colors.green,
+                        )
+                      else if (_selected == i && i != q.correctIndex)
+                        Icon(Icons.cancel_rounded, color: cs.error),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          if (_selected != null) ...[
+            Container(
+              margin: const EdgeInsets.only(top: 4, bottom: 14),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: cs.surfaceContainerHighest.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: cs.outlineVariant),
+              ),
+              child: Text(
+                isMm ? q.explainMm : q.explainEn,
+                style: const TextStyle(fontSize: 13),
+              ),
+            ),
+            FilledButton.icon(
+              onPressed: _next,
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: const Icon(Icons.arrow_forward_rounded),
+              label: Text(
+                _index + 1 < _kPlacementQuestions.length
+                    ? (isMm ? 'နောက်မေးခွန်း' : 'Next Question')
+                    : (isMm ? 'ရလဒ်ကြည့်မည်' : 'See Result'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
         ],
       ),
     );

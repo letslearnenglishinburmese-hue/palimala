@@ -171,11 +171,16 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
   Future<void> _initChatState() async {
     final onboardingDone = await PaliChatService.isOnboardingCompleted();
+    final needsEmailAuth =
+        PaliChatService.isFirebaseReady &&
+        !PaliChatService.hasVerifiedEmailSession;
     if (!mounted) return;
-    if (!onboardingDone) {
+    if (!onboardingDone || needsEmailAuth) {
       setState(() {
         _onboardingChecked = true;
         _needsOnboarding = true;
+        _inChatRoom = false;
+        _displayName = null;
       });
       return;
     }
@@ -4295,8 +4300,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   ),
                   if (roleText != null ||
                       (showPersonal &&
-                          (profile?.vassa != null ||
-                              profile?.age != null))) ...[
+                          (profile?.effectiveVassa != null ||
+                              profile?.effectiveAge != null))) ...[
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 6,
@@ -4308,19 +4313,23 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                             visualDensity: VisualDensity.compact,
                             label: Text(roleText, style: const TextStyle(fontSize: 12)),
                           ),
-                        if (showPersonal && profile?.vassa != null)
+                        if (showPersonal && profile?.effectiveVassa != null)
                           Chip(
                             visualDensity: VisualDensity.compact,
                             label: Text(
-                              isMm ? '${profile!.vassa} ဝါ' : '${profile!.vassa} Vassa',
+                              isMm
+                                  ? '${profile!.effectiveVassa} ဝါ'
+                                  : '${profile!.effectiveVassa} Vassa',
                               style: const TextStyle(fontSize: 12),
                             ),
                           ),
-                        if (showPersonal && profile?.age != null)
+                        if (showPersonal && profile?.effectiveAge != null)
                           Chip(
                             visualDensity: VisualDensity.compact,
                             label: Text(
-                              isMm ? 'အသက် ${profile!.age}' : 'Age ${profile!.age}',
+                              isMm
+                                  ? 'အသက် ${profile!.effectiveAge}'
+                                  : 'Age ${profile!.effectiveAge}',
                               style: const TextStyle(fontSize: 12),
                             ),
                           ),
