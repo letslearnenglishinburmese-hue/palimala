@@ -115,15 +115,42 @@ ThemeData buildRemoteTheme(
 }) {
   final colors = dark ? config.darkColors : config.lightColors;
   final brightness = dark ? Brightness.dark : Brightness.light;
+  final scheme = ColorScheme.fromSeed(
+    seedColor: colors['primary']!,
+    brightness: brightness,
+    primary: colors['primary']!,
+    secondary: colors['secondary']!,
+    surface: colors['surface']!,
+  );
   return ThemeData(
     useMaterial3: true,
     scaffoldBackgroundColor: colors['background'],
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: colors['primary']!,
-      brightness: brightness,
-      primary: colors['primary']!,
-      secondary: colors['secondary']!,
-      surface: colors['surface']!,
+    colorScheme: scheme,
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: scheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: scheme.outlineVariant.withValues(alpha: dark ? 0.45 : 0.75),
+          width: 1,
+        ),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(
+          color: scheme.outlineVariant.withValues(alpha: dark ? 0.55 : 0.85),
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: scheme.primary, width: 1.6),
+      ),
     ),
     fontFamily: isMyanmar ? 'Pyidaungsu Numbers' : 'Inter',
     fontFamilyFallback: isMyanmar

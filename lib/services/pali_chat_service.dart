@@ -428,6 +428,7 @@ class PublicUserProfile {
   final int? age;
   final int? vassa;
   final bool showPersonalInfo;
+  final bool profilePublic;
   final List<String> learningGoals;
   final int dailyGoalMinutes;
   final bool onboardingCompleted;
@@ -451,6 +452,7 @@ class PublicUserProfile {
     this.age,
     this.vassa,
     this.showPersonalInfo = true,
+    this.profilePublic = true,
     this.learningGoals = const [],
     this.dailyGoalMinutes = 15,
     this.onboardingCompleted = false,
@@ -482,6 +484,7 @@ class PublicUserProfile {
       age: data['age'] as int?,
       vassa: data['vassa'] as int?,
       showPersonalInfo: (data['showPersonalInfo'] as bool?) ?? true,
+      profilePublic: (data['profilePublic'] as bool?) ?? true,
       learningGoals: [for (final g in rawGoals) g.toString()],
       dailyGoalMinutes: (data['dailyGoalMinutes'] as int?) ?? 15,
       onboardingCompleted: (data['onboardingCompleted'] as bool?) ?? false,
@@ -1229,6 +1232,27 @@ class PaliChatService {
     return FirebaseAuth.instance.currentUser?.email;
   }
 
+  static bool get isEmailVerified {
+    if (!isFirebaseReady) return false;
+    return FirebaseAuth.instance.currentUser?.emailVerified ?? false;
+  }
+
+  static Future<void> sendEmailVerification() async {
+    if (!isFirebaseReady) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null && !user.emailVerified) {
+      await user.sendEmailVerification();
+    }
+  }
+
+  static Future<bool> reloadAndCheckEmailVerified() async {
+    if (!isFirebaseReady) return false;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return false;
+    await user.reload();
+    return FirebaseAuth.instance.currentUser?.emailVerified ?? false;
+  }
+
   static Future<User?> registerWithEmail({
     required String email,
     required String password,
@@ -1354,6 +1378,10 @@ class PaliChatService {
       if (showInfo != null) {
         await prefs.setBool('pali_chat_show_personal_info', showInfo);
       }
+      final profilePub = data['profilePublic'] as bool?;
+      if (profilePub != null) {
+        await prefs.setBool('pali_chat_profile_public', profilePub);
+      }
       final goals = data['learningGoals'] as List<dynamic>?;
       if (goals != null) {
         await prefs.setStringList(
@@ -1433,6 +1461,47 @@ class PaliChatService {
   static Future<void> setShowPersonalInfo(bool show) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('pali_chat_show_personal_info', show);
+  }
+
+  static Future<bool> getProfilePublic() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('pali_chat_profile_public') ?? true;
+  }
+
+  static Future<void> setProfilePublic(bool isPublic) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('pali_chat_profile_public', isPublic);
+  }
+
+  static Future<int> getGameBestStars(String gameId) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('pali_game_stars_$gameId') ?? 0;
+  }
+
+  static Future<int> getGameBestScore(String gameId) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('pali_game_score_$gameId') ?? 0;
+  }
+
+  static Future<void> saveGameResult({
+    required String gameId,
+    required int stars,
+    required int score,
+    required int xpGain,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final prevStars = prefs.getInt('pali_game_stars_$gameId') ?? 0;
+    if (stars > prevStars) {
+      await prefs.setInt('pali_game_stars_$gameId', stars);
+    }
+    final prevScore = prefs.getInt('pali_game_score_$gameId') ?? 0;
+    if (score > prevScore) {
+      await prefs.setInt('pali_game_score_$gameId', score);
+    }
+    if (xpGain > 0) {
+      await recordActivity(xpGain: xpGain);
+      unawaited(syncPublicProfile());
+    }
   }
 
   static Future<List<String>> getSavedLearningGoals() async {
@@ -1540,6 +1609,7 @@ class PaliChatService {
     int? age,
     int? vassa,
     bool? showPersonalInfo,
+    bool? profilePublic,
     List<String>? learningGoals,
     int? dailyGoalMinutes,
     bool? onboardingCompleted,
@@ -1563,6 +1633,7 @@ class PaliChatService {
     final resolvedAge = age ?? await getSavedAge();
     final resolvedVassa = vassa ?? await getSavedVassa();
     final resolvedShowPersonal = showPersonalInfo ?? await getShowPersonalInfo();
+    final resolvedProfilePublic = profilePublic ?? await getProfilePublic();
     final resolvedGoals = learningGoals ?? await getSavedLearningGoals();
     final resolvedDailyGoal =
         dailyGoalMinutes ?? await getSavedDailyGoalMinutes();
@@ -1589,6 +1660,7 @@ class PaliChatService {
             'age': ?resolvedAge,
             'vassa': ?resolvedVassa,
             'showPersonalInfo': resolvedShowPersonal,
+            'profilePublic': resolvedProfilePublic,
             'learningGoals': resolvedGoals.take(6).toList(),
             'dailyGoalMinutes': resolvedDailyGoal,
             'onboardingCompleted': resolvedOnboarding,

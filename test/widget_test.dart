@@ -1015,6 +1015,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Relatives and Family Members'), findsOneWidget);
+    // Floating NavigationBar auto-hides on pushed inner screens to avoid covering content
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
 
     await _tapNavigationIcon(tester, Icons.search_rounded);
@@ -1071,6 +1076,10 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('သိမ်းရန်').first);
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
     await tester.pumpAndSettle();
     await _tapNavigationIcon(tester, Icons.bookmark_border_rounded);
 

@@ -33,6 +33,7 @@ rules_version = '2';
 //   - age: int (optional, 0..130)
 //   - vassa: int (optional, 0..100)
 //   - showPersonalInfo: bool (optional)
+//   - profilePublic: bool (optional)
 //   - learningGoals: list (optional, <= 6 items)
 //   - dailyGoalMinutes: int (optional, 0..240)
 //   - onboardingCompleted: bool (optional)
@@ -159,7 +160,7 @@ service cloud.firestore {
           'displayName', 'searchName', 'paliLevel', 'bio', 'avatarColor',
           'avatarIcon', 'coverTheme', 'interests', 'streakDays', 'xp',
           'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
-          'userRole', 'age', 'vassa', 'showPersonalInfo',
+          'userRole', 'age', 'vassa', 'showPersonalInfo', 'profilePublic',
           'learningGoals', 'dailyGoalMinutes', 'onboardingCompleted'
         ])
         && data.displayName is string
@@ -187,6 +188,7 @@ service cloud.firestore {
         && (!('age' in data) || (data.age is int && data.age >= 0 && data.age <= 130))
         && (!('vassa' in data) || (data.vassa is int && data.vassa >= 0 && data.vassa <= 100))
         && (!('showPersonalInfo' in data) || data.showPersonalInfo is bool)
+        && (!('profilePublic' in data) || data.profilePublic is bool)
         && (!('learningGoals' in data) || (data.learningGoals is list && data.learningGoals.size() <= 6))
         && (!('dailyGoalMinutes' in data) || (data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 0 && data.dailyGoalMinutes <= 240))
         && (!('onboardingCompleted' in data) || data.onboardingCompleted is bool)

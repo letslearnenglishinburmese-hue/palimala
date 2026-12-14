@@ -85,6 +85,9 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
       GlobalKey<ScaffoldMessengerState>();
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final ValueNotifier<int> _selectedTab = ValueNotifier<int>(0);
+  final ValueNotifier<bool> _isAtRootRoute = ValueNotifier<bool>(true);
+  late final _NestedNavObserver _nestedNavObserver =
+      _NestedNavObserver(_isAtRootRoute);
   late final ShorebirdUpdateService _shorebird =
       widget.shorebirdUpdateService ?? ShorebirdUpdateService();
   bool _isCheckingShorebird = false;
@@ -506,6 +509,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   void dispose() {
     appDataRevision.removeListener(_handleDataChanged);
     _selectedTab.dispose();
+    _isAtRootRoute.dispose();
     super.dispose();
   }
 
@@ -548,6 +552,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
           extendBody: true,
           body: Navigator(
             key: _navigatorKey,
+            observers: [_nestedNavObserver],
             onGenerateRoute: (settings) => MaterialPageRoute<void>(
               builder: (context) => HomeScreen(
                 currentLang: currentLang,
@@ -564,11 +569,14 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
               ),
             ),
           ),
-          bottomNavigationBar: ValueListenableBuilder<int>(
-            valueListenable: _selectedTab,
-            builder: (context, selectedIndex, _) => selectedIndex == 2
-                ? const SizedBox.shrink()
-                : SafeArea(
+          bottomNavigationBar: ValueListenableBuilder<bool>(
+            valueListenable: _isAtRootRoute,
+            builder: (context, isAtRoot, _) => ValueListenableBuilder<int>(
+              valueListenable: _selectedTab,
+              builder: (context, selectedIndex, _) =>
+                  (selectedIndex == 2 || !isAtRoot)
+                  ? const SizedBox.shrink()
+                  : SafeArea(
                     top: false,
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
@@ -656,9 +664,50 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                       ),
                     ),
                   ),
+              ),
           ),
         ),
       ),
     );
+  }
+}
+
+class _NestedNavObserver extends NavigatorObserver {
+  final ValueNotifier<bool> isAtRoot;
+  int _depth = 0;
+
+  _NestedNavObserver(this.isAtRoot);
+
+  void _sync() {
+    final atRoot = _depth <= 1;
+    if (isAtRoot.value != atRoot) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        isAtRoot.value = atRoot;
+      });
+    }
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (route is PageRoute) {
+      _depth++;
+      _sync();
+    }
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (route is PageRoute) {
+      _depth = (_depth - 1).clamp(0, 999);
+      _sync();
+    }
+  }
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (route is PageRoute) {
+      _depth = (_depth - 1).clamp(0, 999);
+      _sync();
+    }
   }
 }

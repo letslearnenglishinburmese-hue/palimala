@@ -33,6 +33,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   bool _allowDm = true;
   String _userRole = 'unspecified';
   bool _showPersonalInfo = true;
+  bool _profilePublic = true;
   PaliChatScript _preferredScript = PaliChatScript.myanmar;
   String _paliLevel = 'beginner';
   int? _avatarColor;
@@ -73,6 +74,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final age = await PaliChatService.getSavedAge();
     final vassa = await PaliChatService.getSavedVassa();
     final showPersonal = await PaliChatService.getShowPersonalInfo();
+    final profilePublic = await PaliChatService.getProfilePublic();
     final blocked = await PaliChatService.getBlockedUserIds();
     final blockedNames = await PaliChatService.getBlockedUserNames();
     final stats = await PaliChatService.getChatStats();
@@ -86,6 +88,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       _allowDm = allowDm;
       _userRole = userRole;
       _showPersonalInfo = showPersonal;
+      _profilePublic = profilePublic;
       _preferredScript = script;
       _paliLevel = level;
       _avatarColor = avatarColor;
@@ -134,6 +137,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     await PaliChatService.setSavedAge(parsedAge);
     await PaliChatService.setSavedVassa(parsedVassa);
     await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
+    await PaliChatService.setProfilePublic(_profilePublic);
     await PaliChatService.syncPublicProfile(
       displayName: name,
       paliLevel: _paliLevel,
@@ -146,6 +150,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       age: parsedAge,
       vassa: parsedVassa,
       showPersonalInfo: _showPersonalInfo,
+      profilePublic: _profilePublic,
       allowDm: _allowDm,
       isOnline: true,
     );
@@ -948,6 +953,21 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                 Card(
                   child: Column(
                     children: [
+                      SwitchListTile.adaptive(
+                        title: Text(
+                          isMm
+                              ? 'ပရိုဖိုင်ကို အခြားသူများ ကြည့်ခွင့်ပြုမည်'
+                              : 'Public Profile',
+                        ),
+                        subtitle: Text(
+                          isMm
+                              ? 'ပိတ်ထားပါက အခြားသူများသည် သင့်အမည်လောက်သာ မြင်နိုင်ပါမည်။'
+                              : 'When off, other users only see your display name.',
+                        ),
+                        value: _profilePublic,
+                        onChanged: (v) => setState(() => _profilePublic = v),
+                      ),
+                      const Divider(height: 1),
                       SwitchListTile.adaptive(
                         title: Text(
                           isMm

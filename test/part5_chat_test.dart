@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:palimala/main.dart';
 import 'package:palimala/pali_transliteration.dart';
+import 'package:palimala/screens/pali_game_arena_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -90,7 +91,7 @@ void main() {
   });
 
   group('PaliChatScreen Widget Tests', () {
-    testWidgets('shows 3-language 5-step onboarding wizard for first-time chat users', (
+    testWidgets('shows 2-language verified-email onboarding gate without Guest option', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -101,101 +102,56 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Step 0: Welcome & Email/Password Gate with 3-language pill
+      // Step 0: 2-language switcher (Myanmar / English only — no Pāḷi UI option)
       expect(find.text('ပါဠိစကားပြောခန်းမှ ကြိုဆိုပါသည်'), findsOneWidget);
-      expect(find.text('Pāḷi'), findsOneWidget);
-      expect(find.text('EN'), findsOneWidget);
+      expect(find.text('မြန်မာ'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+      expect(find.text('Pāḷi'), findsNothing);
 
-      // Switch to English and back to Myanmar
-      await tester.tap(find.text('EN'));
+      // No Guest button — verified Email+Password only
+      expect(find.byKey(const Key('onboarding_guest_btn')), findsNothing);
+      expect(find.byKey(const Key('onboarding_email_field')), findsOneWidget);
+      expect(find.byKey(const Key('onboarding_password_field')), findsOneWidget);
+
+      // Switch to English and verify English UI + Myanmar digits auto-convert to Western
+      await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
       expect(find.text('Welcome to Pāḷi Chat'), findsOneWidget);
 
-      await tester.tap(find.text('မြန်မာ'));
-      await tester.pumpAndSettle();
-
-      // Continue as Guest to proceed through Profile + Goals + Quiz
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('onboarding_guest_btn')),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.byKey(const Key('onboarding_guest_btn')));
-      await tester.pumpAndSettle();
-
-      // Step 1: Identity & Smart Monastic Role (Vassa field appears for Bhikkhu)
       await tester.enterText(
-        find.byKey(const Key('onboarding_name_field')),
-        'Ashin Ānanda',
+        find.byKey(const Key('onboarding_email_field')),
+        'test၁၂၃@gmail.com',
       );
-      await tester.tap(find.text('ရဟန်းတော်'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('onboarding_vassa_field')), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('onboarding_vassa_field')), '7');
-      await tester.enterText(find.byKey(const Key('onboarding_age_field')), '28');
+      final emailField = tester.widget<TextField>(
+        find.byKey(const Key('onboarding_email_field')),
+      );
+      expect(emailField.controller?.text, 'test123@gmail.com');
+    });
 
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('onboarding_step1_next_btn')),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.byKey(const Key('onboarding_step1_next_btn')));
-      await tester.pumpAndSettle();
-
-      // Step 2: Ice-breaker Goals
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('onboarding_step2_next_btn')),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.ensureVisible(
-        find.byKey(const Key('onboarding_step2_next_btn')),
+    testWidgets('PaliGameArenaScreen displays 3 levels and launches interactive games', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: PaliGameArenaScreen(isMyanmar: true),
+        ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('onboarding_step2_next_btn')));
+
+      expect(find.text('ပါဠိဂိမ်းကွင်း'), findsOneWidget);
+      expect(find.text('အခြေခံ'), findsOneWidget);
+      expect(find.text('အလယ်အလတ်'), findsOneWidget);
+      expect(find.text('အဆင့်မြင့်'), findsOneWidget);
+
+      // Switch to Intermediate tier and launch Fill the Blank game
+      await tester.tap(find.text('အလယ်အလတ်'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('game_card_int_blank')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('game_card_int_blank')));
       await tester.pumpAndSettle();
 
-      // Step 3: Complete all 5 Mini Pāḷi Placement Quiz questions correctly
-      const correctAnswers = [0, 1, 2, 1, 1];
-      for (final ans in correctAnswers) {
-        final optFinder = find.byKey(Key('onboarding_quiz_opt_$ans'));
-        await tester.scrollUntilVisible(
-          optFinder,
-          150,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.tap(optFinder);
-        await tester.pumpAndSettle();
-
-        final nextBtn = find.byKey(const Key('onboarding_quiz_next_btn'));
-        await tester.scrollUntilVisible(
-          nextBtn,
-          150,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.tap(nextBtn);
-        await tester.pumpAndSettle();
-      }
-
-      // Step 4: Celebration Welcome Card -> Enter Chat Hub
-      expect(find.byKey(const Key('onboarding_finish_btn')), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('onboarding_finish_btn')),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.byKey(const Key('onboarding_finish_btn')));
-      await tester.pumpAndSettle();
-
-      // Now inside Chat Hub & all onboarding preferences persisted
-      expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
-      expect(await PaliChatService.isOnboardingCompleted(), isTrue);
-      expect(await PaliChatService.getSavedDisplayName(), 'Ashin Ānanda');
-      expect(await PaliChatService.getSavedUserRole(), 'bhikkhu');
-      expect(await PaliChatService.getSavedVassa(), 7);
-      expect(await PaliChatService.getSavedAge(), 28);
-      expect(await PaliChatService.getSavedPaliLevel(), 'advanced');
-      expect((await PaliChatService.getStreakAndXp()).xp, greaterThanOrEqualTo(100));
+      expect(find.text('ဝိဟာရေ'), findsOneWidget);
     });
 
     testWidgets('renders Telegram-style inbox and enters clean chat room', (

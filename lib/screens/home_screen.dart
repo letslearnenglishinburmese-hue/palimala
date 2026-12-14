@@ -18,6 +18,7 @@ import 'detail_content_screen.dart';
 import 'flashcard_screen.dart';
 import 'grammar_reference_screen.dart';
 import 'pali_chat_screen.dart';
+import 'pali_game_arena_screen.dart';
 import 'sub_category_screen.dart';
 import 'vocabulary_quiz_screen.dart';
 
@@ -691,6 +692,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         const SizedBox(height: 8),
+        _buildGameArenaCard(isMm),
+        const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
             final colors = Theme.of(context).colorScheme;
@@ -790,6 +793,90 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 12),
         _buildGrammarReferenceCard(isMm),
       ],
+    );
+  }
+
+  Widget _buildGameArenaCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: colors.primary.withValues(alpha: 0.35), width: 1.2),
+      ),
+      child: InkWell(
+        key: const Key('home_game_arena_card'),
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
+          ),
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                colors.primaryContainer.withValues(alpha: 0.85),
+                colors.secondaryContainer.withValues(alpha: 0.65),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: colors.primary,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  Icons.sports_esports_rounded,
+                  color: colors.onPrimary,
+                  size: 26,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isMm
+                          ? 'ပါဠိဂိမ်းကွင်း (အဆင့် ၃ ဆင့်)'
+                          : 'Pāḷi Game Arena (3 Levels)',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15.5,
+                        color: colors.onPrimaryContainer,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isMm
+                          ? 'ဝေါဟာရ၊ ဝါကျစီနှင့် သဒ္ဒါဂိမ်း ၉ မျိုး ကစားပြီး XP စုပါ'
+                          : '9 vocab, sentence & grammar games across 3 levels',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: colors.onPrimaryContainer.withValues(alpha: 0.82),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 18,
+                color: colors.primary,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
