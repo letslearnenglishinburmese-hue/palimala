@@ -26,9 +26,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
 
   final _nameController = TextEditingController();
   final _bioController = TextEditingController();
+  final _ageController = TextEditingController();
+  final _vassaController = TextEditingController();
   bool _loading = true;
   bool _saving = false;
   bool _allowDm = true;
+  String _userRole = 'unspecified';
+  bool _showPersonalInfo = true;
   PaliChatScript _preferredScript = PaliChatScript.myanmar;
   String _paliLevel = 'beginner';
   int? _avatarColor;
@@ -65,6 +69,10 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final avatarIcon = await PaliChatService.getSavedAvatarIcon();
     final coverTheme = await PaliChatService.getSavedCoverTheme();
     final interests = await PaliChatService.getSavedInterests();
+    final userRole = await PaliChatService.getSavedUserRole();
+    final age = await PaliChatService.getSavedAge();
+    final vassa = await PaliChatService.getSavedVassa();
+    final showPersonal = await PaliChatService.getShowPersonalInfo();
     final blocked = await PaliChatService.getBlockedUserIds();
     final blockedNames = await PaliChatService.getBlockedUserNames();
     final stats = await PaliChatService.getChatStats();
@@ -72,8 +80,12 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     if (!mounted) return;
     _nameController.text = name ?? '';
     _bioController.text = bio ?? '';
+    _ageController.text = age != null ? '$age' : '';
+    _vassaController.text = vassa != null ? '$vassa' : '';
     setState(() {
       _allowDm = allowDm;
+      _userRole = userRole;
+      _showPersonalInfo = showPersonal;
       _preferredScript = script;
       _paliLevel = level;
       _avatarColor = avatarColor;
@@ -114,6 +126,14 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     await PaliChatService.setSavedAvatarIcon(_avatarIcon);
     await PaliChatService.setSavedCoverTheme(_coverTheme);
     await PaliChatService.setSavedInterests(_interests.toList());
+    final parsedAge = int.tryParse(_ageController.text.trim());
+    final parsedVassa = isMonasticRole(_userRole)
+        ? int.tryParse(_vassaController.text.trim())
+        : null;
+    await PaliChatService.setSavedUserRole(_userRole);
+    await PaliChatService.setSavedAge(parsedAge);
+    await PaliChatService.setSavedVassa(parsedVassa);
+    await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
     await PaliChatService.syncPublicProfile(
       displayName: name,
       paliLevel: _paliLevel,
@@ -122,6 +142,10 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       avatarIcon: _avatarIcon,
       coverTheme: _coverTheme,
       interests: _interests.toList(),
+      userRole: _userRole,
+      age: parsedAge,
+      vassa: parsedVassa,
+      showPersonalInfo: _showPersonalInfo,
       allowDm: _allowDm,
       isOnline: true,
     );
@@ -346,10 +370,29 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     }
   }
 
+  String _roleDisplayLabel(String role, bool isMm) {
+    switch (role) {
+      case 'bhikkhu':
+        return isMm ? 'ရဟန်းတော်' : 'Bhikkhu';
+      case 'samanera':
+        return isMm ? 'သာမဏေ' : 'Sāmaṇera';
+      case 'silashin':
+        return isMm ? 'သီလရှင်' : 'Sīlashin';
+      case 'upasaka':
+        return isMm ? 'အမျိုးသား' : 'Male';
+      case 'upasika':
+        return isMm ? 'အမျိုးသမီး' : 'Female';
+      default:
+        return isMm ? 'မဖော်ပြလိုပါ' : 'Unspecified';
+    }
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
     _bioController.dispose();
+    _ageController.dispose();
+    _vassaController.dispose();
     super.dispose();
   }
 
@@ -694,6 +737,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                   ),
                   const SizedBox(height: 16),
                 TextField(
+                  key: const Key('chat_profile_name_field'),
                   controller: _nameController,
                   maxLength: 40,
                   onChanged: (_) => setState(() {}),
@@ -718,6 +762,91 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                         : 'e.g. Practicing daily Pāḷi conversation',
                     prefixIcon: const Icon(Icons.notes_rounded),
                     border: const OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isMm
+                              ? 'အမျိုးအစား / အသက် / ဝါတော်'
+                              : 'Role, Age & Vassa',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            for (final r in kPaliUserRoles)
+                              ChoiceChip(
+                                label: Text(_roleDisplayLabel(r, isMm)),
+                                selected: _userRole == r,
+                                onSelected: (_) =>
+                                    setState(() => _userRole = r),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            if (isMonasticRole(_userRole)) ...[
+                              Expanded(
+                                child: TextField(
+                                  controller: _vassaController,
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(2),
+                                  ],
+                                  decoration: InputDecoration(
+                                    labelText: isMm ? 'ဝါတော်' : 'Vassa',
+                                    border: const OutlineInputBorder(),
+                                    isDense: true,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            Expanded(
+                              child: TextField(
+                                controller: _ageController,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  LengthLimitingTextInputFormatter(3),
+                                ],
+                                decoration: InputDecoration(
+                                  labelText: isMonasticRole(_userRole)
+                                      ? (isMm ? 'သက်တော်' : 'Age')
+                                      : (isMm ? 'အသက်' : 'Age'),
+                                  border: const OutlineInputBorder(),
+                                  isDense: true,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          value: _showPersonalInfo,
+                          onChanged: (v) =>
+                              setState(() => _showPersonalInfo = v),
+                          title: Text(
+                            isMm
+                                ? 'အသက် / ဝါတော်ကို Profile တွင် ပြသမည်'
+                                : 'Show age / vassa publicly',
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),

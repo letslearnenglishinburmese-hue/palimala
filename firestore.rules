@@ -29,6 +29,13 @@ rules_version = '2';
 //   - isOnline: bool (optional)
 //   - lastSeen: timestamp (optional, must equal request.time)
 //   - isTeacher: bool (optional, server-only; clients cannot set or modify)
+//   - userRole: string (optional, <= 30 chars, in ['bhikkhu', 'samanera', 'silashin', 'upasaka', 'upasika', 'unspecified'])
+//   - age: int (optional, 0..130)
+//   - vassa: int (optional, 0..100)
+//   - showPersonalInfo: bool (optional)
+//   - learningGoals: list (optional, <= 6 items)
+//   - dailyGoalMinutes: int (optional, 0..240)
+//   - onboardingCompleted: bool (optional)
 //
 // Collection: room_typing/{roomKey}/users
 // Document ID: {userId} (Firebase Auth UID)
@@ -151,7 +158,9 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'displayName', 'searchName', 'paliLevel', 'bio', 'avatarColor',
           'avatarIcon', 'coverTheme', 'interests', 'streakDays', 'xp',
-          'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher'
+          'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
+          'userRole', 'age', 'vassa', 'showPersonalInfo',
+          'learningGoals', 'dailyGoalMinutes', 'onboardingCompleted'
         ])
         && data.displayName is string
         && data.displayName.size() > 0
@@ -170,6 +179,17 @@ service cloud.firestore {
         && (!('xp' in data) || (data.xp is int && data.xp >= 0))
         && (!('isOnline' in data) || data.isOnline is bool)
         && (!('lastSeen' in data) || data.lastSeen == request.time)
+        && (!('userRole' in data) || (
+          data.userRole is string
+          && data.userRole.size() <= 30
+          && data.userRole in ['bhikkhu', 'samanera', 'silashin', 'upasaka', 'upasika', 'unspecified']
+        ))
+        && (!('age' in data) || (data.age is int && data.age >= 0 && data.age <= 130))
+        && (!('vassa' in data) || (data.vassa is int && data.vassa >= 0 && data.vassa <= 100))
+        && (!('showPersonalInfo' in data) || data.showPersonalInfo is bool)
+        && (!('learningGoals' in data) || (data.learningGoals is list && data.learningGoals.size() <= 6))
+        && (!('dailyGoalMinutes' in data) || (data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 0 && data.dailyGoalMinutes <= 240))
+        && (!('onboardingCompleted' in data) || data.onboardingCompleted is bool)
         && data.updatedAt == request.time
         && (
           (!('isTeacher' in data) && (resource == null || !('isTeacher' in resource.data)))

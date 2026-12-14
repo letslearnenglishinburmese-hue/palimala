@@ -11,6 +11,7 @@ import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/pali_moments_view.dart';
 import 'chat_profile_screen.dart';
+import 'pali_chat_onboarding_screen.dart';
 
 class PaliChatScreen extends StatefulWidget {
   static bool Function()? activeBackHandler;
@@ -72,6 +73,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   String? _highlightedMessageId;
   final Map<String, GlobalKey> _messageKeys = {};
   bool _inChatRoom = false;
+  bool _onboardingChecked = false;
+  bool _needsOnboarding = false;
   int _inboxFilter = 0; // 0 = All, 1 = Direct, 2 = Private
   Map<String, DateTime> _roomLastRead = {};
   bool _isSearchingMessages = false;
@@ -168,6 +171,21 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   }
 
   Future<void> _initChatState() async {
+    final onboardingDone = await PaliChatService.isOnboardingCompleted();
+    if (!mounted) return;
+    if (!onboardingDone) {
+      setState(() {
+        _onboardingChecked = true;
+        _needsOnboarding = true;
+      });
+      return;
+    }
+    if (!_onboardingChecked) {
+      setState(() {
+        _onboardingChecked = true;
+        _needsOnboarding = false;
+      });
+    }
     String? name;
     bool allowDm = true;
     Set<String> blocked = {};
@@ -205,6 +223,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     }
     if (!mounted) return;
     setState(() {
+      _onboardingChecked = true;
+      _needsOnboarding = false;
       _displayName = name;
       _allowDm = allowDm;
       _blockedUids = blocked;
@@ -2745,6 +2765,20 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   @override
   Widget build(BuildContext context) {
     final isMm = widget.isMyanmar;
+    if (!_onboardingChecked) {
+      return const Scaffold(body: SizedBox.shrink());
+    }
+    if (_needsOnboarding) {
+      return PaliChatOnboardingScreen(
+        initialMyanmar: isMm,
+        onExit: widget.onBack,
+        onCompleted: () {
+          if (!mounted) return;
+          setState(() => _needsOnboarding = false);
+          unawaited(_initChatState());
+        },
+      );
+    }
     if (!_inChatRoom) {
       return _buildTelegramInbox(context, isMm);
     }

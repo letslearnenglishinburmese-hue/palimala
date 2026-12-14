@@ -310,6 +310,28 @@ const List<String> kChatWallpaperThemes = [
   'midnight',
 ];
 
+const List<String> kPaliUserRoles = [
+  'bhikkhu',
+  'samanera',
+  'silashin',
+  'upasaka',
+  'upasika',
+  'unspecified',
+];
+
+const List<String> kPaliLearningGoals = [
+  'conversation',
+  'tipitaka',
+  'grammar',
+  'exam',
+  'friends',
+];
+
+const List<int> kPaliDailyGoalOptions = [5, 15, 30];
+
+bool isMonasticRole(String role) =>
+    role == 'bhikkhu' || role == 'samanera' || role == 'silashin';
+
 class PaliMoment {
   final String id;
   final String authorId;
@@ -402,6 +424,13 @@ class PublicUserProfile {
   final String? avatarIcon;
   final String coverTheme;
   final List<String> interests;
+  final String userRole;
+  final int? age;
+  final int? vassa;
+  final bool showPersonalInfo;
+  final List<String> learningGoals;
+  final int dailyGoalMinutes;
+  final bool onboardingCompleted;
   final int streakDays;
   final int xp;
   final bool allowDm;
@@ -418,6 +447,13 @@ class PublicUserProfile {
     this.avatarIcon,
     this.coverTheme = 'saffron',
     this.interests = const [],
+    this.userRole = 'unspecified',
+    this.age,
+    this.vassa,
+    this.showPersonalInfo = true,
+    this.learningGoals = const [],
+    this.dailyGoalMinutes = 15,
+    this.onboardingCompleted = false,
     this.streakDays = 0,
     this.xp = 0,
     this.allowDm = true,
@@ -432,6 +468,7 @@ class PublicUserProfile {
     final data = doc.data() ?? const <String, dynamic>{};
     final lastSeenRaw = data['lastSeen'];
     final rawInterests = data['interests'] as List<dynamic>? ?? const [];
+    final rawGoals = data['learningGoals'] as List<dynamic>? ?? const [];
     return PublicUserProfile(
       uid: doc.id,
       displayName: (data['displayName'] as String?) ?? 'Pāḷi Learner',
@@ -441,6 +478,13 @@ class PublicUserProfile {
       avatarIcon: data['avatarIcon'] as String?,
       coverTheme: (data['coverTheme'] as String?) ?? 'saffron',
       interests: [for (final i in rawInterests) i.toString()],
+      userRole: (data['userRole'] as String?) ?? 'unspecified',
+      age: data['age'] as int?,
+      vassa: data['vassa'] as int?,
+      showPersonalInfo: (data['showPersonalInfo'] as bool?) ?? true,
+      learningGoals: [for (final g in rawGoals) g.toString()],
+      dailyGoalMinutes: (data['dailyGoalMinutes'] as int?) ?? 15,
+      onboardingCompleted: (data['onboardingCompleted'] as bool?) ?? false,
       streakDays: (data['streakDays'] as int?) ?? 0,
       xp: (data['xp'] as int?) ?? 0,
       allowDm: (data['allowDm'] as bool?) ?? true,
@@ -1185,6 +1229,31 @@ class PaliChatService {
     return FirebaseAuth.instance.currentUser?.email;
   }
 
+  static Future<User?> registerWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    await ensureFirebaseInitialized();
+    final auth = FirebaseAuth.instance;
+    final current = auth.currentUser;
+    User? user;
+    if (current != null && current.isAnonymous) {
+      final cred = EmailAuthProvider.credential(
+        email: email.trim(),
+        password: password,
+      );
+      final result = await current.linkWithCredential(cred);
+      user = result.user;
+    } else {
+      final result = await auth.createUserWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+      user = result.user;
+    }
+    return user;
+  }
+
   static Future<User?> linkEmailAccount({
     required String email,
     required String password,
@@ -1265,9 +1334,128 @@ class PaliChatService {
       }
       final color = data['avatarColor'] as int?;
       if (color != null) await prefs.setInt(_avatarColorKey, color);
+      final icon = data['avatarIcon'] as String?;
+      if (icon != null && icon.isNotEmpty) {
+        await prefs.setString('pali_chat_avatar_icon', icon);
+      }
+      final cover = data['coverTheme'] as String?;
+      if (cover != null && cover.isNotEmpty) {
+        await prefs.setString('pali_chat_cover_theme', cover);
+      }
+      final role = data['userRole'] as String?;
+      if (role != null && role.isNotEmpty) {
+        await prefs.setString('pali_chat_user_role', role);
+      }
+      final age = data['age'] as int?;
+      if (age != null) await prefs.setInt('pali_chat_age', age);
+      final vassa = data['vassa'] as int?;
+      if (vassa != null) await prefs.setInt('pali_chat_vassa', vassa);
+      final showInfo = data['showPersonalInfo'] as bool?;
+      if (showInfo != null) {
+        await prefs.setBool('pali_chat_show_personal_info', showInfo);
+      }
+      final goals = data['learningGoals'] as List<dynamic>?;
+      if (goals != null) {
+        await prefs.setStringList(
+          'pali_chat_learning_goals',
+          [for (final g in goals) g.toString()],
+        );
+      }
+      final daily = data['dailyGoalMinutes'] as int?;
+      if (daily != null) {
+        await prefs.setInt('pali_chat_daily_goal_minutes', daily);
+      }
+      final onboarded = data['onboardingCompleted'] as bool?;
+      if (onboarded == true || (name != null && name.isNotEmpty)) {
+        await prefs.setBool('pali_chat_onboarding_completed', true);
+      }
       final allowDm = data['allowDm'] as bool?;
       if (allowDm != null) await prefs.setBool(_allowDmKey, allowDm);
     } catch (_) {}
+  }
+
+  static Future<bool> isOnboardingCompleted() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('pali_chat_onboarding_completed') ?? false;
+  }
+
+  static Future<void> setOnboardingCompleted(bool completed) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('pali_chat_onboarding_completed', completed);
+  }
+
+  static Future<String> getSavedUserRole() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('pali_chat_user_role') ?? 'unspecified';
+  }
+
+  static Future<void> setSavedUserRole(String role) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'pali_chat_user_role',
+      kPaliUserRoles.contains(role) ? role : 'unspecified',
+    );
+  }
+
+  static Future<int?> getSavedAge() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('pali_chat_age');
+  }
+
+  static Future<void> setSavedAge(int? age) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (age == null || age <= 0 || age > 130) {
+      await prefs.remove('pali_chat_age');
+    } else {
+      await prefs.setInt('pali_chat_age', age);
+    }
+  }
+
+  static Future<int?> getSavedVassa() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('pali_chat_vassa');
+  }
+
+  static Future<void> setSavedVassa(int? vassa) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (vassa == null || vassa < 0 || vassa > 100) {
+      await prefs.remove('pali_chat_vassa');
+    } else {
+      await prefs.setInt('pali_chat_vassa', vassa);
+    }
+  }
+
+  static Future<bool> getShowPersonalInfo() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('pali_chat_show_personal_info') ?? true;
+  }
+
+  static Future<void> setShowPersonalInfo(bool show) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('pali_chat_show_personal_info', show);
+  }
+
+  static Future<List<String>> getSavedLearningGoals() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList('pali_chat_learning_goals') ?? const [];
+  }
+
+  static Future<void> setSavedLearningGoals(List<String> goals) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(
+      'pali_chat_learning_goals',
+      goals.take(6).toList(),
+    );
+  }
+
+  static Future<int> getSavedDailyGoalMinutes() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('pali_chat_daily_goal_minutes') ?? 15;
+  }
+
+  static Future<void> setSavedDailyGoalMinutes(int minutes) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('pali_chat_daily_goal_minutes', minutes.clamp(5, 240));
   }
 
   static Future<String?> getSavedAvatarIcon() async {
@@ -1348,6 +1536,13 @@ class PaliChatService {
     String? avatarIcon,
     String? coverTheme,
     List<String>? interests,
+    String? userRole,
+    int? age,
+    int? vassa,
+    bool? showPersonalInfo,
+    List<String>? learningGoals,
+    int? dailyGoalMinutes,
+    bool? onboardingCompleted,
     bool? allowDm,
     bool? isOnline,
   }) async {
@@ -1364,6 +1559,15 @@ class PaliChatService {
     final resolvedIcon = avatarIcon ?? await getSavedAvatarIcon();
     final resolvedCover = coverTheme ?? await getSavedCoverTheme();
     final resolvedInterests = interests ?? await getSavedInterests();
+    final resolvedRole = userRole ?? await getSavedUserRole();
+    final resolvedAge = age ?? await getSavedAge();
+    final resolvedVassa = vassa ?? await getSavedVassa();
+    final resolvedShowPersonal = showPersonalInfo ?? await getShowPersonalInfo();
+    final resolvedGoals = learningGoals ?? await getSavedLearningGoals();
+    final resolvedDailyGoal =
+        dailyGoalMinutes ?? await getSavedDailyGoalMinutes();
+    final resolvedOnboarding =
+        onboardingCompleted ?? await isOnboardingCompleted();
     final resolvedAllowDm = allowDm ?? await getAllowDm();
     final progress = await getStreakAndXp();
     try {
@@ -1381,6 +1585,13 @@ class PaliChatService {
             'avatarIcon': ?resolvedIcon,
             'coverTheme': resolvedCover,
             'interests': resolvedInterests.take(6).toList(),
+            'userRole': resolvedRole,
+            'age': ?resolvedAge,
+            'vassa': ?resolvedVassa,
+            'showPersonalInfo': resolvedShowPersonal,
+            'learningGoals': resolvedGoals.take(6).toList(),
+            'dailyGoalMinutes': resolvedDailyGoal,
+            'onboardingCompleted': resolvedOnboarding,
             'streakDays': progress.streakDays,
             'xp': progress.xp,
             'allowDm': resolvedAllowDm,
