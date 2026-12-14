@@ -162,6 +162,7 @@ class PaliMomentsView extends StatefulWidget {
   final String Function(String) formatPali;
   final String Function(String) formatName;
   final void Function(String uid, String name) onAuthorTap;
+  final bool isAdmin;
 
   const PaliMomentsView({
     super.key,
@@ -169,6 +170,7 @@ class PaliMomentsView extends StatefulWidget {
     required this.formatPali,
     required this.formatName,
     required this.onAuthorTap,
+    this.isAdmin = false,
   });
 
   static Future<void> showCreateMomentSheet(
@@ -672,14 +674,26 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   ),
                                 ),
                               ),
-                              if (isMine)
+                              if (isMine ||
+                                  widget.isAdmin ||
+                                  PaliChatService.isSuperAdmin)
                                 IconButton(
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.delete_outline_rounded,
                                     size: 18,
+                                    color: isMine ? null : colors.error,
                                   ),
-                                  onPressed: () =>
-                                      PaliChatService.deleteMoment(m.id),
+                                  onPressed: () async {
+                                    await PaliChatService.deleteMoment(m.id);
+                                    if (!isMine) {
+                                      await PaliChatService.logAdminAction(
+                                        action: 'admin_delete_moment',
+                                        targetUid: m.authorId,
+                                        targetName: m.authorName,
+                                        details: m.text,
+                                      );
+                                    }
+                                  },
                                 ),
                             ],
                           ),

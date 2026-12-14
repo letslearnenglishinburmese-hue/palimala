@@ -427,6 +427,12 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                           displayName: u.displayName,
                         );
                         _snack(isMm ? 'Admin ခန့်အပ်ပြီးပါပြီ။' : 'Admin role granted.');
+                      case 'override_level':
+                        await _showLevelOverrideDialog(u, isMm);
+                      case 'purge_messages':
+                        await _confirmPurgeUserMessages(u, isMm);
+                      case 'delete_account':
+                        await _confirmPermanentDeleteAccount(u, isMm);
                     }
                   },
                   itemBuilder: (_) => [
@@ -456,9 +462,36 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                         ),
                       ),
                       PopupMenuItem(
+                        value: 'override_level',
+                        child: Text(
+                          isMm ? '🎓 ပါဠိအဆင့် ပြောင်းမည်' : '🎓 Override Pāḷi Level',
+                        ),
+                      ),
+                      PopupMenuItem(
                         value: 'grant_admin',
                         child: Text(
                           isMm ? '🛡️ Admin ခန့်အပ်မည်' : 'Grant 🛡️ Admin',
+                        ),
+                      ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem(
+                        value: 'purge_messages',
+                        child: Text(
+                          isMm
+                              ? '🧹 ဤသူ၏ စာအားလုံးဖျက်မည်'
+                              : '🧹 Purge All User Messages',
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: 'delete_account',
+                        child: Text(
+                          isMm
+                              ? '🗑️ အကောင့်အပြီးဖျက်မည်'
+                              : '🗑️ Permanently Delete Account',
+                          style: TextStyle(
+                            color: cs.error,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ],
@@ -583,9 +616,214 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                 ),
               ),
             ),
+            if (widget.isSuperAdmin) ...[
+              const SizedBox(height: 14),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        isMm
+                            ? '🧹 Super Admin အခန်းစာ ရှင်းလင်းခြင်း'
+                            : '🧹 Super Admin Room Maintenance',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        isMm
+                            ? 'အများသုံး ပါဠိစကားပြောခန်းထဲရှိ စာများအားလုံးကို တစ်ခါတည်း ရှင်းလင်းဖျက်သိမ်းနိုင်ပါသည်။'
+                            : 'Bulk-delete all messages in the Public Pāḷi Lounge.',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Theme.of(context).colorScheme.error,
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                        onPressed: () => _confirmClearPublicRoom(isMm),
+                        icon: const Icon(Icons.delete_sweep_rounded),
+                        label: Text(
+                          isMm
+                              ? 'အများသုံးအခန်း စာအားလုံး ရှင်းလင်းမည်'
+                              : 'Clear All Public Room Messages',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ],
         );
       },
+    );
+  }
+
+  Future<void> _showLevelOverrideDialog(
+    PublicUserProfile u,
+    bool isMm,
+  ) async {
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(
+          isMm
+              ? '${u.displayName} ၏ ပါဠိအဆင့် သတ်မှတ်ရန်'
+              : 'Set Pāḷi Level for ${u.displayName}',
+        ),
+        children: [
+          for (final lvl in const [
+            ('beginner', 'အခြေခံ — သိဿ', 'Beginner · Sissa'),
+            ('intermediate', 'အလယ်အလတ် — ဝိဒူ', 'Intermediate · Vidū'),
+            ('advanced', 'အဆင့်မြင့် — ပဏ္ဍိတ', 'Advanced · Paṇḍita'),
+          ])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, lvl.$1),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  isMm ? lvl.$2 : lvl.$3,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (chosen == null) return;
+    await PaliChatService.superAdminSetUserLevel(
+      targetUid: u.uid,
+      displayName: u.displayName,
+      newLevel: chosen,
+    );
+    await _searchUsers(_userSearchCtrl.text);
+    _snack(isMm ? 'ပါဠိအဆင့် ပြောင်းလဲပြီးပါပြီ။' : 'Pāḷi level updated.');
+  }
+
+  Future<void> _confirmPurgeUserMessages(
+    PublicUserProfile u,
+    bool isMm,
+  ) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(isMm ? 'စာအားလုံး ဖျက်မည်လား?' : 'Purge All Messages?'),
+        content: Text(
+          isMm
+              ? '${u.displayName} ပို့ထားသော Public စာများနှင့် Moments အားလုံးကို အပြီးဖျက်ပစ်ပါမည်။'
+              : 'This will permanently delete all public messages and moments posted by ${u.displayName}.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(isMm ? 'မဖျက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(isMm ? 'ဖျက်မည်' : 'Purge'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final count = await PaliChatService.purgeUserMessagesAndMoments(
+      targetUid: u.uid,
+      targetName: u.displayName,
+    );
+    _snack(
+      isMm
+          ? 'စာ / Moments စုစုပေါင်း $count ခု ဖျက်ပြီးပါပြီ။'
+          : 'Purged $count message(s)/moment(s).',
+    );
+  }
+
+  Future<void> _confirmPermanentDeleteAccount(
+    PublicUserProfile u,
+    bool isMm,
+  ) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          isMm ? '🗑️ အကောင့်အပြီးဖျက်မည်လား?' : '🗑️ Permanently Delete Account?',
+        ),
+        content: Text(
+          isMm
+              ? '${u.displayName} ၏ Profile၊ ပို့ထားသောစာများနှင့် Moments အားလုံးကို အပြီးဖျက်ပြီး အကောင့်ကို အမြဲတမ်း ပိတ်ပင်ပါမည်။ ပြန်ယူ၍ မရတော့ပါ။'
+              : 'This will permanently delete ${u.displayName}\'s profile, all their messages & moments, and permanently terminate their chat access. This cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(isMm ? 'မဖျက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(isMm ? 'အပြီးဖျက်မည်' : 'Delete Forever'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await PaliChatService.superAdminDeleteUserAccount(
+      targetUid: u.uid,
+      targetName: u.displayName,
+    );
+    await _searchUsers(_userSearchCtrl.text);
+    _snack(
+      isMm
+          ? '${u.displayName} ၏ အကောင့်နှင့် စာအားလုံးကို အပြီးဖျက်ပြီးပါပြီ။'
+          : 'Permanently deleted ${u.displayName}\'s account & content.',
+    );
+  }
+
+  Future<void> _confirmClearPublicRoom(bool isMm) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          isMm ? 'အများသုံးအခန်း စာအားလုံး ဖျက်မည်လား?' : 'Clear Public Room?',
+        ),
+        content: Text(
+          isMm
+              ? 'အများသုံး ပါဠိစကားပြောခန်းထဲရှိ စာများအားလုံးကို ဖျက်ပစ်ပါမည်။ ပြန်ယူ၍ မရပါ။'
+              : 'This will delete all messages in the Public Pāḷi Lounge. This cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(isMm ? 'မဖျက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(isMm ? 'အားလုံးဖျက်မည်' : 'Clear All'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final count = await PaliChatService.clearRoomMessages(roomId: 'general');
+    _snack(
+      isMm
+          ? 'အများသုံးအခန်းမှ စာ $count စောင် ရှင်းလင်းပြီးပါပြီ။'
+          : 'Cleared $count message(s) from Public Lounge.',
     );
   }
 

@@ -2422,6 +2422,137 @@ class PaliChatService {
     );
   }
 
+  static Future<void> superAdminSetUserLevel({
+    required String targetUid,
+    required String displayName,
+    required String newLevel,
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return;
+    if (!const {'beginner', 'intermediate', 'advanced'}.contains(newLevel)) {
+      return;
+    }
+    await FirebaseFirestore.instance
+        .collection('user_profiles')
+        .doc(targetUid)
+        .update({
+          'paliLevel': newLevel,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+    await logAdminAction(
+      action: 'override_level',
+      targetUid: targetUid,
+      targetName: displayName,
+      details: 'Set level to $newLevel',
+    );
+  }
+
+  static Future<int> purgeUserMessagesAndMoments({
+    required String targetUid,
+    required String targetName,
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return 0;
+    final firestore = FirebaseFirestore.instance;
+    var deletedCount = 0;
+
+    for (final roomId in _allowedRoomIds) {
+      final snap = await firestore
+          .collection('chat_rooms')
+          .doc(roomId)
+          .collection('messages')
+          .where('senderId', isEqualTo: targetUid)
+          .limit(300)
+          .get();
+      if (snap.docs.isNotEmpty) {
+        final batch = firestore.batch();
+        for (final doc in snap.docs) {
+          batch.delete(doc.reference);
+          deletedCount++;
+        }
+        await batch.commit();
+      }
+    }
+
+    final momentSnap = await firestore
+        .collection('pali_moments')
+        .where('authorId', isEqualTo: targetUid)
+        .limit(100)
+        .get();
+    if (momentSnap.docs.isNotEmpty) {
+      final batch = firestore.batch();
+      for (final doc in momentSnap.docs) {
+        batch.delete(doc.reference);
+        deletedCount++;
+      }
+      await batch.commit();
+    }
+
+    await logAdminAction(
+      action: 'purge_user_content',
+      targetUid: targetUid,
+      targetName: targetName,
+      details: 'Deleted $deletedCount messages/moments',
+    );
+    return deletedCount;
+  }
+
+  static Future<int> clearRoomMessages({String roomId = 'general'}) async {
+    if (!isFirebaseReady || !isSuperAdmin || !_allowedRoomIds.contains(roomId)) {
+      return 0;
+    }
+    final firestore = FirebaseFirestore.instance;
+    final snap = await firestore
+        .collection('chat_rooms')
+        .doc(roomId)
+        .collection('messages')
+        .limit(400)
+        .get();
+    if (snap.docs.isEmpty) return 0;
+    final batch = firestore.batch();
+    for (final doc in snap.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+    await logAdminAction(
+      action: 'clear_room_messages',
+      targetUid: roomId,
+      targetName: roomId,
+      details: 'Cleared ${snap.docs.length} messages from $roomId',
+    );
+    return snap.docs.length;
+  }
+
+  static Future<void> superAdminDeleteUserAccount({
+    required String targetUid,
+    required String targetName,
+    String reason = 'Account permanently deleted by Super Admin',
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return;
+    if (targetUid == currentUid) return;
+    final firestore = FirebaseFirestore.instance;
+
+    await purgeUserMessagesAndMoments(
+      targetUid: targetUid,
+      targetName: targetName,
+    );
+
+    try {
+      await firestore.collection('user_profiles').doc(targetUid).delete();
+    } catch (_) {}
+    try {
+      await firestore.collection('users').doc(targetUid).delete();
+    } catch (_) {}
+    try {
+      await firestore.collection('app_admins').doc(targetUid).delete();
+    } catch (_) {}
+
+    await sanctionUser(
+      targetUid: targetUid,
+      targetName: targetName,
+      status: 'deleted_permanent',
+      reason: reason,
+    );
+  }
+
   static Future<void> logAdminAction({
     required String action,
     required String targetUid,
@@ -2507,7 +2638,7 @@ class ChatSanction {
   });
 
   bool get isActive {
-    if (status == 'banned') return true;
+    if (status == 'banned' || status == 'deleted_permanent') return true;
     if (until == null) return true;
     return until!.isAfter(DateTime.now());
   }

@@ -16,7 +16,7 @@ rules_version = '2';
 // Fields:
 //   - displayName: string (required, 1..80 chars)
 //   - searchName: string (required, 1..80 chars)
-//   - paliLevel: string (required, in ['beginner', 'intermediate', 'advanced'])
+//   - paliLevel: string (required, in ['beginner', 'intermediate', 'advanced']; also updatable by Super Admin)
 //   - allowDm: bool (required)
 //   - updatedAt: timestamp (required, must equal request.time)
 //   - bio: string (optional, <= 160 chars)
@@ -130,7 +130,7 @@ rules_version = '2';
 // Collection: chat_sanctions
 // Document ID: {targetUid} (Firebase Auth UID)
 // Fields:
-//   - status: string (required, in ['muted', 'banned'])
+//   - status: string (required, in ['muted', 'banned', 'deleted_permanent']; 'deleted_permanent' is Super Admin-only)
 //   - reason: string (required, 1..200 chars)
 //   - until: timestamp (optional; when status == 'muted' and until < request.time, sanction is expired)
 //   - targetName: string (required, 1..80 chars)
@@ -471,7 +471,10 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'status', 'reason', 'until', 'targetName', 'byUid', 'byName', 'createdAt'
         ])
-        && data.status in ['muted', 'banned']
+        && (
+          data.status in ['muted', 'banned']
+          || (data.status == 'deleted_permanent' && isSuperAdmin())
+        )
         && isValidString(data.reason, 1, 200)
         && isValidString(data.targetName, 1, 80)
         && data.byUid == request.auth.uid
@@ -523,15 +526,22 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function isValidSuperAdminLevelUpdate() {
+      return isSuperAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paliLevel', 'updatedAt'])
+        && request.resource.data.paliLevel in ['beginner', 'intermediate', 'advanced']
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
 
-    // Each user can see, update, and delete only their own profile document.
+    // Each user can see, update, and delete their own profile document; Super Admin can also delete.
     match /users/{userId} {
       allow read: if isOwner(userId);
       allow create, update: if isOwner(userId) && isValidUser(request.resource.data);
-      allow delete: if isOwner(userId);
+      allow delete: if isOwner(userId) || isSuperAdmin();
     }
 
     // Public profile directory for user search, online status, and badges.
@@ -545,8 +555,9 @@ service cloud.firestore {
           && isImmutableOnceSet('age')
           && isImmutableOnceSet('vassa')
           && isImmutableOnceSet('profileCreatedYear')
-        ) || isValidSuperAdminTeacherToggle();
-      allow delete: if isOwner(userId);
+        ) || isValidSuperAdminTeacherToggle()
+          || isValidSuperAdminLevelUpdate();
+      allow delete: if isOwner(userId) || isSuperAdmin();
     }
 
     // Lightweight typing indicator per room.
@@ -734,14 +745,16 @@ service cloud.firestore {
             )
           )
         );
-      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow delete: if (signedIn() && resource.data.ownerUid == request.auth.uid)
+        || isSuperAdmin();
 
       match /messages/{messageId} {
         allow read: if isPrivateMember(roomCode);
         allow create: if isPrivateMember(roomCode) && isValidMessageCreate();
         allow update: if isPrivateMember(roomCode) && isValidMessageUpdate();
-        allow delete: if isPrivateMember(roomCode)
-          && resource.data.senderId == request.auth.uid;
+        allow delete: if (isPrivateMember(roomCode)
+          && resource.data.senderId == request.auth.uid)
+          || isSuperAdmin();
       }
     }
 
@@ -797,11 +810,18 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
-    // User mutes and bans; readable by admins and the sanctioned user.
+    // User mutes, bans, and permanent deletions; readable by admins and the sanctioned user.
     match /chat_sanctions/{targetUid} {
       allow read: if isAdmin() || isOwner(targetUid);
-      allow create, update: if isAdmin() && isValidChatSanction(request.resource.data);
-      allow delete: if isAdmin();
+      allow create: if isAdmin()
+        && targetUid != request.auth.uid
+        && isValidChatSanction(request.resource.data);
+      allow update: if isAdmin()
+        && targetUid != request.auth.uid
+        && ((!('status' in resource.data) || resource.data.status != 'deleted_permanent') || isSuperAdmin())
+        && isValidChatSanction(request.resource.data);
+      allow delete: if isAdmin()
+        && ((!('status' in resource.data) || resource.data.status != 'deleted_permanent') || isSuperAdmin());
     }
 
     // Per-room moderation settings (pinned notice, lock, slow mode).

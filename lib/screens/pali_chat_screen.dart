@@ -2001,6 +2001,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     isMyanmar: isMm,
                     formatPali: _formatTextForScript,
                     formatName: _formatUserName,
+                    isAdmin:
+                        _myAdminRole != null || PaliChatService.isSuperAdmin,
                     onAuthorTap: (uid, name) => _showUserProfileSheet(
                       context,
                       uid: uid,
@@ -2806,6 +2808,16 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             if (sanction == null || !sanction.isActive) {
               return const SizedBox.shrink();
             }
+            if (sanction.status == 'deleted_permanent') {
+              WidgetsBinding.instance.addPostFrameCallback((_) async {
+                await PaliChatService.signOutAccount();
+                if (!mounted) return;
+                setState(() {
+                  _needsOnboarding = true;
+                  _inChatRoom = false;
+                });
+              });
+            }
             return Container(
               width: double.infinity,
               margin: const EdgeInsets.fromLTRB(10, 4, 10, 2),
@@ -2815,7 +2827,11 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                sanction.status == 'banned'
+                sanction.status == 'deleted_permanent'
+                    ? (isMm
+                          ? '🗑️ သင့်အကောင့်ကို Super Admin မှ အပြီးဖျက်သိမ်းထားပါသည်။'
+                          : '🗑️ Your account was permanently deleted by Super Admin.')
+                    : sanction.status == 'banned'
                     ? (isMm
                           ? '🚫 သင့်အကောင့်ကို စကားပြောခန်းမှ ပိတ်ပင်ထားပါသည် (${sanction.reason})'
                           : '🚫 Your account is banned from chat (${sanction.reason})')
