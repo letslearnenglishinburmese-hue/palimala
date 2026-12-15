@@ -1248,8 +1248,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _t(
-                    'အတည်ပြုလင့်ခ်ကို $email သို့ ပို့ပေးထားပါသည်။ သင့် Gmail / Inbox ထဲဝင်၍ Confirm လင့်ခ်ကို နှိပ်ပြီးနောက် အောက်ပါခလုတ်ကို နှိပ်ပါ။',
-                    'We sent a verification link to $email. Open your email inbox, tap the verification link, and then tap the button below.',
+                    'Pali Bank (palimalafamily@gmail.com) မှ အတည်ပြုလင့်ခ်ကို $email သို့ ပို့ပေးထားပါသည်။ သင့် Gmail / Inbox ထဲဝင်၍ Confirm လင့်ခ်ကို နှိပ်ပြီးနောက် အောက်ပါခလုတ်ကို နှိပ်ပါ။',
+                    'Pali Bank (palimalafamily@gmail.com) sent an official verification link to $email. Open your inbox, tap the verification link, and then tap the button below.',
                   ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
