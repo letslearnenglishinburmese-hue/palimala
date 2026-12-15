@@ -1393,11 +1393,110 @@ class PaliChatService {
     await clearLocalAccountSession();
   }
 
+  static Future<int> _purgeAllDataForUid(String uid) async {
+    if (!isFirebaseReady || uid.isEmpty) return 0;
+    final firestore = FirebaseFirestore.instance;
+    var deletedCount = 0;
+
+    // 1. Delete all public room messages by this user
+    for (final roomId in _allowedRoomIds) {
+      try {
+        final snap = await firestore
+            .collection('chat_rooms')
+            .doc(roomId)
+            .collection('messages')
+            .where('senderId', isEqualTo: uid)
+            .limit(300)
+            .get();
+        if (snap.docs.isNotEmpty) {
+          final batch = firestore.batch();
+          for (final doc in snap.docs) {
+            batch.delete(doc.reference);
+            deletedCount++;
+          }
+          await batch.commit();
+        }
+      } catch (_) {}
+    }
+
+    // 2. Delete all Moments posted by this user
+    try {
+      final momentSnap = await firestore
+          .collection('pali_moments')
+          .where('authorId', isEqualTo: uid)
+          .limit(100)
+          .get();
+      if (momentSnap.docs.isNotEmpty) {
+        final batch = firestore.batch();
+        for (final doc in momentSnap.docs) {
+          batch.delete(doc.reference);
+          deletedCount++;
+        }
+        await batch.commit();
+      }
+    } catch (_) {}
+
+    // 3. Delete all DM rooms & their messages involving this user so the deleted
+    //    account disappears completely from every other user's Direct Messages list
+    try {
+      final dmSnap = await firestore
+          .collection('dm_rooms')
+          .where('participants', arrayContains: uid)
+          .limit(100)
+          .get();
+      for (final dmDoc in dmSnap.docs) {
+        try {
+          final msgs = await dmDoc.reference
+              .collection('messages')
+              .limit(300)
+              .get();
+          if (msgs.docs.isNotEmpty) {
+            final msgBatch = firestore.batch();
+            for (final m in msgs.docs) {
+              msgBatch.delete(m.reference);
+              deletedCount++;
+            }
+            await msgBatch.commit();
+          }
+        } catch (_) {}
+        try {
+          await dmDoc.reference.delete();
+          deletedCount++;
+        } catch (_) {}
+      }
+    } catch (_) {}
+
+    // 4. Delete owned private rooms or remove user from joined private rooms
+    try {
+      final privSnap = await firestore
+          .collection('private_rooms')
+          .where('memberUids', arrayContains: uid)
+          .limit(50)
+          .get();
+      for (final pDoc in privSnap.docs) {
+        try {
+          final ownerUid = pDoc.data()['ownerUid'] as String?;
+          if (ownerUid == uid || isSuperAdmin) {
+            await pDoc.reference.delete();
+            deletedCount++;
+          } else {
+            await pDoc.reference.update({
+              'memberUids': FieldValue.arrayRemove([uid]),
+            });
+          }
+        } catch (_) {}
+      }
+    } catch (_) {}
+
+    return deletedCount;
+  }
+
   static Future<void> deleteAccount() async {
     if (isFirebaseReady) {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
         final firestore = FirebaseFirestore.instance;
+        await _purgeAllDataForUid(user.uid);
         try {
           await firestore.collection('user_profiles').doc(user.uid).delete();
         } catch (_) {}
@@ -2457,46 +2556,12 @@ class PaliChatService {
     required String targetName,
   }) async {
     if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return 0;
-    final firestore = FirebaseFirestore.instance;
-    var deletedCount = 0;
-
-    for (final roomId in _allowedRoomIds) {
-      final snap = await firestore
-          .collection('chat_rooms')
-          .doc(roomId)
-          .collection('messages')
-          .where('senderId', isEqualTo: targetUid)
-          .limit(300)
-          .get();
-      if (snap.docs.isNotEmpty) {
-        final batch = firestore.batch();
-        for (final doc in snap.docs) {
-          batch.delete(doc.reference);
-          deletedCount++;
-        }
-        await batch.commit();
-      }
-    }
-
-    final momentSnap = await firestore
-        .collection('pali_moments')
-        .where('authorId', isEqualTo: targetUid)
-        .limit(100)
-        .get();
-    if (momentSnap.docs.isNotEmpty) {
-      final batch = firestore.batch();
-      for (final doc in momentSnap.docs) {
-        batch.delete(doc.reference);
-        deletedCount++;
-      }
-      await batch.commit();
-    }
-
+    final deletedCount = await _purgeAllDataForUid(targetUid);
     await logAdminAction(
       action: 'purge_user_content',
       targetUid: targetUid,
       targetName: targetName,
-      details: 'Deleted $deletedCount messages/moments',
+      details: 'Deleted $deletedCount messages/moments/rooms',
     );
     return deletedCount;
   }

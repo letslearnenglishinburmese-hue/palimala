@@ -601,10 +601,12 @@ service cloud.firestore {
 
     // 1-on-1 Direct Message rooms and messages.
     match /dm_rooms/{dmId} {
-      allow get: if signedIn()
-        && (resource == null || request.auth.uid in resource.data.participants);
-      allow list: if signedIn()
-        && request.auth.uid in resource.data.participants;
+      allow get: if isSignedIn()
+        && (resource == null
+          || request.auth.uid in resource.data.participants
+          || isSuperAdmin());
+      allow list: if isSignedIn()
+        && (request.auth.uid in resource.data.participants || isSuperAdmin());
       allow create: if signedIn()
         && request.resource.data.keys().hasAll([
           'participants', 'participantNames', 'initiatorUid', 'status',
@@ -665,24 +667,27 @@ service cloud.firestore {
           || request.resource.data.lastMessageAt == request.time
         )
         && request.resource.data.updatedAt == request.time;
-      allow delete: if false;
+      allow delete: if isSignedIn()
+        && (request.auth.uid in resource.data.participants || isSuperAdmin());
 
       match /messages/{messageId} {
-        allow read: if isDmParticipant(dmId);
+        allow read: if isSignedIn() && (isDmParticipant(dmId) || isSuperAdmin());
         allow create: if isDmParticipantAfter(dmId)
           && getAfter(/databases/$(database)/documents/dm_rooms/$(dmId)).data.status != 'declined'
           && isValidMessageCreate();
         allow update: if isDmParticipant(dmId) && isValidMessageUpdate();
-        allow delete: if isDmParticipant(dmId)
-          && resource.data.senderId == request.auth.uid;
+        allow delete: if isSignedIn()
+          && (resource.data.senderId == request.auth.uid
+            || isDmParticipant(dmId)
+            || isSuperAdmin());
       }
     }
 
     // Invite-code private study rooms and messages.
     match /private_rooms/{roomCode} {
       allow get: if signedIn();
-      allow list: if signedIn()
-        && request.auth.uid in resource.data.memberUids;
+      allow list: if isSignedIn()
+        && (request.auth.uid in resource.data.memberUids || isSuperAdmin());
       allow create: if signedIn()
         && roomCode.matches('^[A-Z0-9]{6}$')
         && request.resource.data.keys().hasAll([
