@@ -50,6 +50,13 @@ rules_version = '2';
 // Fields:
 //   - lastMessageAt: timestamp (required, must equal request.time; >= 2s cooldown on update)
 //
+// Collection: post_rate_limits
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - dateKey: string (required, matches ^[0-9]{4}-[0-9]{2}-[0-9]{2}$)
+//   - count: int (required, 1..2; 1 on create or new dateKey, +1 on same dateKey)
+//   - updatedAt: timestamp (required, must equal request.time)
+//
 // Collection: chat_rooms/{roomId}/messages (roomId in ['general', 'grammar', 'dhamma'])
 // Collection: dm_rooms/{dmId}/messages
 // Collection: private_rooms/{roomCode}/messages
@@ -103,19 +110,24 @@ rules_version = '2';
 //   - authorAvatarIcon: string (optional, immutable, <= 40 chars)
 //   - authorAvatarColor: int (optional, immutable)
 //   - authorLevel: string (optional, immutable, in ['beginner', 'intermediate', 'advanced'])
+//   - authorRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin(), 'teacher' requires isTeacher == true)
+//   - title: string (optional, immutable, 0..100 chars)
 //   - text: string (required, immutable, 1..800 chars)
 //   - translation: string (optional, immutable, <= 400 chars)
-//   - tag: string (required, immutable, in ['daily', 'grammar', 'dhamma', 'question'])
+//   - tag: string (required, immutable, in ['daily', 'grammar', 'dhamma', 'question', 'gatha'])
 //   - likes: list (required, empty on create, <= 500 on update)
 //   - commentCount: int (required, 0 on create, +1 only on update)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
-//   - expireAt: timestamp (optional, immutable, Firestore TTL)
+//   - expireAt: timestamp (optional, Firestore TTL; updatable/removable by Super Admin when toggling isFeatured)
+//   - isFeatured: bool (optional; true on create or update requires isSuperAdmin())
+//   - needsCorrection: bool (optional, immutable)
 //
 // Collection: pali_moments/{momentId}/comments
 // Document ID: {commentId}
 // Fields:
 //   - authorId: string (required, immutable, must equal request.auth.uid)
 //   - authorName: string (required, immutable, 1..80 chars)
+//   - authorRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin(), 'teacher' requires isTeacher == true)
 //   - text: string (required, immutable, 1..500 chars)
 //   - isCorrection: bool (required, immutable)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
@@ -218,6 +230,29 @@ service cloud.firestore {
         || get(/databases/$(database)/documents/chat_room_settings/$(roomId)).data.isLocked != true;
     }
 
+    function isVerifiedTeacher() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/user_profiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('isTeacher', false) == true;
+    }
+
+    function canPublishPaliPost() {
+      return isAdmin()
+        || (isSignedIn()
+          && exists(/databases/$(database)/documents/user_profiles/$(request.auth.uid))
+          && (
+            get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('paliLevel', 'beginner') in ['intermediate', 'advanced']
+            || get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('isTeacher', false) == true
+          ));
+    }
+
+    function isValidAuthorRole(data) {
+      return !('authorRole' in data)
+        || (data.authorRole == 'super_admin' && isSuperAdmin())
+        || (data.authorRole == 'admin' && isAdmin())
+        || (data.authorRole == 'teacher' && isVerifiedTeacher());
+    }
+
     // ===============================================================
     // Domain Validators
     // ===============================================================
@@ -307,6 +342,17 @@ service cloud.firestore {
       return data.keys().hasAll(['lastMessageAt'])
         && data.keys().hasOnly(['lastMessageAt'])
         && data.lastMessageAt == request.time;
+    }
+
+    function isValidPostRateLimit(data) {
+      return data.keys().hasAll(['dateKey', 'count', 'updatedAt'])
+        && data.keys().hasOnly(['dateKey', 'count', 'updatedAt'])
+        && data.dateKey is string
+        && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.count is int
+        && data.count >= 1
+        && data.count <= 2
+        && data.updatedAt == request.time;
     }
 
     function isValidReactionList(reactions, key) {
@@ -403,8 +449,9 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'authorId', 'authorName', 'authorAvatarIcon', 'authorAvatarColor',
-          'authorLevel', 'text', 'translation', 'tag',
-          'likes', 'commentCount', 'createdAt', 'expireAt'
+          'authorLevel', 'authorRole', 'title', 'text', 'translation', 'tag',
+          'likes', 'commentCount', 'createdAt', 'expireAt',
+          'isFeatured', 'needsCorrection'
         ])
         && data.authorId == request.auth.uid
         && data.authorName is string
@@ -415,18 +462,24 @@ service cloud.firestore {
         && (!('authorAvatarColor' in data) || data.authorAvatarColor is int)
         && (!('authorLevel' in data)
           || data.authorLevel in ['beginner', 'intermediate', 'advanced'])
+        && isValidAuthorRole(data)
+        && (!('title' in data)
+          || (data.title is string && data.title.size() <= 100))
         && data.text is string
         && data.text.size() > 0
         && data.text.size() <= 800
         && (!('translation' in data)
           || (data.translation is string && data.translation.size() <= 400))
-        && data.tag in ['daily', 'grammar', 'dhamma', 'question']
+        && data.tag in ['daily', 'grammar', 'dhamma', 'question', 'gatha']
         && data.likes is list
         && data.likes.size() == 0
         && data.commentCount is int
         && data.commentCount == 0
         && data.createdAt == request.time
-        && (!('expireAt' in data) || data.expireAt is timestamp);
+        && (!('expireAt' in data) || data.expireAt is timestamp)
+        && (!('isFeatured' in data)
+          || (data.isFeatured is bool && (data.isFeatured == false || isSuperAdmin())))
+        && (!('needsCorrection' in data) || data.needsCorrection is bool);
     }
 
     function isValidMomentUpdate() {
@@ -438,7 +491,13 @@ service cloud.firestore {
         && request.resource.data.commentCount is int
         && resource.data.commentCount is int
         && request.resource.data.commentCount == resource.data.commentCount + 1;
-      return signedIn() && (isLikeToggle || isCommentIncrement);
+      let isSuperAdminFeatureToggle = isSuperAdmin()
+        && affected.hasOnly(['isFeatured', 'expireAt'])
+        && 'isFeatured' in request.resource.data
+        && request.resource.data.isFeatured is bool
+        && (!('expireAt' in request.resource.data) || request.resource.data.expireAt is timestamp);
+      return signedIn()
+        && (isLikeToggle || isCommentIncrement || isSuperAdminFeatureToggle);
     }
 
     function isValidMomentCommentCreate() {
@@ -448,12 +507,13 @@ service cloud.firestore {
           'authorId', 'authorName', 'text', 'isCorrection', 'createdAt'
         ])
         && data.keys().hasOnly([
-          'authorId', 'authorName', 'text', 'isCorrection', 'createdAt'
+          'authorId', 'authorName', 'authorRole', 'text', 'isCorrection', 'createdAt'
         ])
         && data.authorId == request.auth.uid
         && data.authorName is string
         && data.authorName.size() > 0
         && data.authorName.size() <= 80
+        && isValidAuthorRole(data)
         && data.text is string
         && data.text.size() > 0
         && data.text.size() <= 500
@@ -797,10 +857,32 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Daily posting rate limit (max 2 Pāḷi posts/day for non-admins).
+    match /post_rate_limits/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && isValidPostRateLimit(request.resource.data)
+        && request.resource.data.count == 1;
+      allow update: if isOwner(userId)
+        && isValidPostRateLimit(request.resource.data)
+        && (
+          (request.resource.data.dateKey != resource.data.dateKey
+            && request.resource.data.count == 1)
+          || (request.resource.data.dateKey == resource.data.dateKey
+            && resource.data.count is int
+            && request.resource.data.count == resource.data.count + 1
+            && request.resource.data.count <= 2)
+        );
+      allow delete: if isOwner(userId) || isSuperAdmin();
+    }
+
     // Community Moments feed and nested comments.
     match /pali_moments/{momentId} {
       allow read: if signedIn();
-      allow create: if signedIn() && isNotSanctioned() && isValidMomentCreate();
+      allow create: if signedIn()
+        && isNotSanctioned()
+        && canPublishPaliPost()
+        && isValidMomentCreate();
       allow update: if signedIn() && isValidMomentUpdate();
       allow delete: if signedIn()
         && (resource.data.authorId == request.auth.uid || isAdmin());

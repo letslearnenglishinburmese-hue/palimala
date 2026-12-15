@@ -65,7 +65,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   int? _avatarColor;
   String? _avatarIcon;
   String _chatWallpaperTheme = 'cream';
-  int _hubTab = 0; // 0 = Chats, 1 = Moments
+  int _hubTab = 0; // 0 = Chats, 1 = Pāḷi Posts
+  int _postsRefreshTick = 0;
   String _composerPreview = '';
   int _unseenNewCount = 0;
   int _lastKnownMessageCount = 0;
@@ -160,6 +161,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         }
       });
     } else {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -1014,6 +1016,70 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       if (exact.length + partial.length >= 24) break;
     }
     return [...exact, ...partial].take(12).toList();
+  }
+
+  Future<void> _openLevelExamFromPosts(bool isMm) async {
+    final lastExam = await PaliChatService.getLastLevelExamAt();
+    if (!mounted) return;
+    if (lastExam != null) {
+      final elapsed = DateTime.now().difference(lastExam);
+      if (elapsed.inDays < 7) {
+        final remaining = 7 - elapsed.inDays;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? 'အဆင့်တက်စာမေးပွဲကို နောက် $remaining ရက်အကြာမှ ထပ်ဖြေနိုင်ပါမည်။'
+                  : 'You can retake the Level-Up Exam in $remaining day(s).',
+            ),
+          ),
+        );
+        return;
+      }
+    }
+    final currentLevel = await PaliChatService.getSavedPaliLevel();
+    if (!mounted) return;
+    final result = await Navigator.of(context)
+        .push<({String level, int score})>(
+          MaterialPageRoute(
+            builder: (_) => PaliLevelExamScreen(
+              isMyanmar: isMm,
+              currentLevel: currentLevel,
+            ),
+          ),
+        );
+    if (result == null || !mounted) return;
+    await PaliChatService.setLastLevelExamNow();
+    const rankOrder = {'beginner': 0, 'intermediate': 1, 'advanced': 2};
+    final oldRank = rankOrder[currentLevel] ?? 0;
+    final newRank = rankOrder[result.level] ?? 0;
+    if (newRank > oldRank) {
+      await PaliChatService.setSavedPaliLevel(result.level);
+      await PaliChatService.recordActivity(xpGain: 40);
+      await PaliChatService.syncPublicProfile(paliLevel: result.level);
+      if (!mounted) return;
+      setState(() => _postsRefreshTick++);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'သာဓု! (${result.score}/9 မှန်) အဆင့်တက်သွားပြီး ပါဠိပို့စ် တင်ခွင့် ပွင့်သွားပါပြီ! (+40 XP)'
+                : 'Sādhu! (${result.score}/9) Level upgraded — Pāḷi posting unlocked! (+40 XP)',
+          ),
+        ),
+      );
+    } else {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? '${result.score}/9 မှန်ပါသည်။ နောက် ၇ ရက်အကြာတွင် ထပ်မံကြိုးစားနိုင်ပါသည်။'
+                : 'Scored ${result.score}/9. You can try again in 7 days.',
+          ),
+        ),
+      );
+    }
   }
 
   void _showWordLookupSheet(String messageText) {
@@ -1972,9 +2038,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: 'chat_hub_fab',
-        onPressed: () {
+        onPressed: () async {
           if (_hubTab == 1) {
-            PaliMomentsView.showCreateMomentSheet(context, isMyanmar: isMm);
+            await PaliMomentsView.showCreateMomentSheet(
+              context,
+              isMyanmar: isMm,
+              onTakeLevelExam: () => _openLevelExamFromPosts(isMm),
+            );
+            if (mounted) setState(() => _postsRefreshTick++);
           } else {
             _showHubActionSheet(isMm);
           }
@@ -1994,8 +2065,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 ),
                 ButtonSegment(
                   value: 1,
-                  icon: const Icon(Icons.auto_awesome_rounded, size: 17),
-                  label: Text(isMm ? 'စကားဝိုင်း' : 'Moments'),
+                  icon: const Icon(Icons.article_rounded, size: 17),
+                  label: Text(isMm ? 'ပါဠိပို့စ်' : 'Posts'),
                 ),
               ],
               selected: {_hubTab},
@@ -2010,6 +2081,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     formatName: _formatUserName,
                     isAdmin:
                         _myAdminRole != null || PaliChatService.isSuperAdmin,
+                    refreshTick: _postsRefreshTick,
+                    onLookupText: _showWordLookupSheet,
+                    onTakeLevelExam: () => _openLevelExamFromPosts(isMm),
                     onAuthorTap: (uid, name) => _showUserProfileSheet(
                       context,
                       uid: uid,

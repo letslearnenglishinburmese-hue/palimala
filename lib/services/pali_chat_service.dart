@@ -332,6 +332,32 @@ const List<int> kPaliDailyGoalOptions = [5, 15, 30];
 bool isMonasticRole(String role) =>
     role == 'bhikkhu' || role == 'samanera' || role == 'silashin';
 
+class PaliPostEligibility {
+  final bool canPost;
+  final String reason; // 'qualified' | 'beginner_locked' | 'daily_limit' | 'signed_out'
+  final String paliLevel;
+  final bool isTeacher;
+  final bool isAdmin;
+  final bool isSuperAdmin;
+  final int usedToday;
+  final int dailyLimit;
+
+  const PaliPostEligibility({
+    required this.canPost,
+    required this.reason,
+    required this.paliLevel,
+    required this.isTeacher,
+    required this.isAdmin,
+    required this.isSuperAdmin,
+    required this.usedToday,
+    required this.dailyLimit,
+  });
+
+  bool get isUnlimited => isAdmin || isSuperAdmin;
+  int get remainingToday =>
+      isUnlimited ? 999 : (dailyLimit - usedToday).clamp(0, dailyLimit);
+}
+
 class PaliMoment {
   final String id;
   final String authorId;
@@ -339,11 +365,15 @@ class PaliMoment {
   final String? authorAvatarIcon;
   final int? authorAvatarColor;
   final String authorLevel;
+  final String? authorRole; // 'super_admin' | 'admin' | 'teacher' | null
+  final String title;
   final String text;
   final String translation;
   final String tag;
   final List<String> likes;
   final int commentCount;
+  final bool isFeatured;
+  final bool needsCorrection;
   final DateTime createdAt;
 
   const PaliMoment({
@@ -353,11 +383,15 @@ class PaliMoment {
     this.authorAvatarIcon,
     this.authorAvatarColor,
     this.authorLevel = 'beginner',
+    this.authorRole,
+    this.title = '',
     required this.text,
     this.translation = '',
     this.tag = 'daily',
     this.likes = const [],
     this.commentCount = 0,
+    this.isFeatured = false,
+    this.needsCorrection = false,
     required this.createdAt,
   });
 
@@ -372,11 +406,15 @@ class PaliMoment {
       authorAvatarIcon: data['authorAvatarIcon'] as String?,
       authorAvatarColor: data['authorAvatarColor'] as int?,
       authorLevel: (data['authorLevel'] as String?) ?? 'beginner',
+      authorRole: data['authorRole'] as String?,
+      title: (data['title'] as String?) ?? '',
       text: (data['text'] as String?) ?? '',
       translation: (data['translation'] as String?) ?? '',
       tag: (data['tag'] as String?) ?? 'daily',
       likes: [for (final l in rawLikes) l.toString()],
       commentCount: (data['commentCount'] as int?) ?? 0,
+      isFeatured: (data['isFeatured'] as bool?) ?? false,
+      needsCorrection: (data['needsCorrection'] as bool?) ?? false,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
     );
   }
@@ -386,6 +424,7 @@ class PaliMomentComment {
   final String id;
   final String authorId;
   final String authorName;
+  final String? authorRole;
   final String text;
   final bool isCorrection;
   final DateTime createdAt;
@@ -394,6 +433,7 @@ class PaliMomentComment {
     required this.id,
     required this.authorId,
     required this.authorName,
+    this.authorRole,
     required this.text,
     this.isCorrection = false,
     required this.createdAt,
@@ -408,6 +448,7 @@ class PaliMomentComment {
       id: doc.id,
       authorId: (data['authorId'] as String?) ?? '',
       authorName: (data['authorName'] as String?) ?? 'Pāḷi Learner',
+      authorRole: data['authorRole'] as String?,
       text: (data['text'] as String?) ?? '',
       isCorrection: (data['isCorrection'] as bool?) ?? false,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
@@ -1419,7 +1460,7 @@ class PaliChatService {
       } catch (_) {}
     }
 
-    // 2. Delete all Moments posted by this user
+    // 2. Delete all Moments & daily post rate limit doc for this user
     try {
       final momentSnap = await firestore
           .collection('pali_moments')
@@ -1434,6 +1475,9 @@ class PaliChatService {
         }
         await batch.commit();
       }
+    } catch (_) {}
+    try {
+      await firestore.collection('post_rate_limits').doc(uid).delete();
     } catch (_) {}
 
     // 3. Delete all DM rooms & their messages involving this user so the deleted
@@ -1886,50 +1930,287 @@ class PaliChatService {
     } catch (_) {}
   }
 
-  static Stream<List<PaliMoment>> watchMoments({int limit = 40}) {
+  static const int kMaxDailyPaliPosts = 2;
+  static const String _savedMomentIdsPrefKey = 'pali_saved_moment_ids';
+
+  static String _todayDateKey() {
+    final now = DateTime.now().toUtc();
+    final y = now.year.toString().padLeft(4, '0');
+    final m = now.month.toString().padLeft(2, '0');
+    final d = now.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
+
+  static Future<Set<String>> getSavedMomentIds() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_savedMomentIdsPrefKey) ?? const <String>[])
+        .toSet();
+  }
+
+  static Future<Set<String>> toggleSavedMoment(String momentId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final current =
+        (prefs.getStringList(_savedMomentIdsPrefKey) ?? const <String>[])
+            .toSet();
+    if (current.contains(momentId)) {
+      current.remove(momentId);
+    } else {
+      current.add(momentId);
+    }
+    await prefs.setStringList(_savedMomentIdsPrefKey, current.toList());
+    return current;
+  }
+
+  static Future<String?> _resolveCurrentAuthorRole({
+    required String uid,
+    bool? knownIsTeacher,
+  }) async {
+    if (isSuperAdmin) return 'super_admin';
+    if (!isFirebaseReady) return null;
+    try {
+      final adminDoc = await FirebaseFirestore.instance
+          .collection('app_admins')
+          .doc(uid)
+          .get();
+      if (adminDoc.exists) return 'admin';
+    } catch (_) {}
+    if (knownIsTeacher == true) return 'teacher';
+    try {
+      final profileDoc = await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .doc(uid)
+          .get();
+      if (profileDoc.data()?['isTeacher'] == true) return 'teacher';
+    } catch (_) {}
+    return null;
+  }
+
+  static Future<PaliPostEligibility> checkPostEligibility() async {
+    final savedLevel = await getSavedPaliLevel();
+    if (!isFirebaseReady || currentUid == null) {
+      return PaliPostEligibility(
+        canPost: false,
+        reason: 'signed_out',
+        paliLevel: savedLevel,
+        isTeacher: false,
+        isAdmin: false,
+        isSuperAdmin: false,
+        usedToday: 0,
+        dailyLimit: kMaxDailyPaliPosts,
+      );
+    }
+    final uid = currentUid!;
+    final superAdmin = isSuperAdmin;
+    var admin = superAdmin;
+    var teacher = false;
+    var level = savedLevel;
+
+    final firestore = FirebaseFirestore.instance;
+    if (!admin) {
+      try {
+        final adminDoc = await firestore
+            .collection('app_admins')
+            .doc(uid)
+            .get();
+        if (adminDoc.exists) admin = true;
+      } catch (_) {}
+    }
+    try {
+      final profileDoc = await firestore
+          .collection('user_profiles')
+          .doc(uid)
+          .get();
+      final data = profileDoc.data();
+      if (data != null) {
+        teacher = data['isTeacher'] == true;
+        final remoteLevel = data['paliLevel'] as String?;
+        if (remoteLevel != null && remoteLevel.isNotEmpty) {
+          level = remoteLevel;
+        }
+      }
+    } catch (_) {}
+
+    final qualified =
+        superAdmin ||
+        admin ||
+        teacher ||
+        level == 'intermediate' ||
+        level == 'advanced';
+
+    if (!qualified) {
+      return PaliPostEligibility(
+        canPost: false,
+        reason: 'beginner_locked',
+        paliLevel: level,
+        isTeacher: teacher,
+        isAdmin: admin,
+        isSuperAdmin: superAdmin,
+        usedToday: 0,
+        dailyLimit: kMaxDailyPaliPosts,
+      );
+    }
+
+    if (superAdmin || admin) {
+      return PaliPostEligibility(
+        canPost: true,
+        reason: 'qualified',
+        paliLevel: level,
+        isTeacher: teacher,
+        isAdmin: admin,
+        isSuperAdmin: superAdmin,
+        usedToday: 0,
+        dailyLimit: kMaxDailyPaliPosts,
+      );
+    }
+
+    var usedToday = 0;
+    final today = _todayDateKey();
+    try {
+      final rateDoc = await firestore
+          .collection('post_rate_limits')
+          .doc(uid)
+          .get();
+      final data = rateDoc.data();
+      if (data != null && data['dateKey'] == today) {
+        usedToday = (data['count'] as int?) ?? 0;
+      }
+    } catch (_) {}
+
+    final underLimit = usedToday < kMaxDailyPaliPosts;
+    return PaliPostEligibility(
+      canPost: underLimit,
+      reason: underLimit ? 'qualified' : 'daily_limit',
+      paliLevel: level,
+      isTeacher: teacher,
+      isAdmin: admin,
+      isSuperAdmin: superAdmin,
+      usedToday: usedToday,
+      dailyLimit: kMaxDailyPaliPosts,
+    );
+  }
+
+  static Stream<List<PaliMoment>> watchMoments({int limit = 25}) {
     if (!isFirebaseReady) return Stream.value(const <PaliMoment>[]);
     return FirebaseFirestore.instance
         .collection('pali_moments')
         .orderBy('createdAt', descending: true)
         .limit(limit)
         .snapshots()
-        .map((snap) => [for (final d in snap.docs) PaliMoment.fromFirestore(d)]);
+        .map((snap) {
+          final items = [
+            for (final d in snap.docs) PaliMoment.fromFirestore(d),
+          ];
+          items.sort((a, b) {
+            if (a.isFeatured != b.isFeatured) {
+              return a.isFeatured ? -1 : 1;
+            }
+            return b.createdAt.compareTo(a.createdAt);
+          });
+          return items;
+        });
   }
 
   static Future<void> createMoment({
+    String title = '',
     required String text,
     String translation = '',
     String tag = 'daily',
+    bool needsCorrection = false,
+    bool isFeatured = false,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || trimmed.length > 800) {
       throw ArgumentError.value(text, 'text');
     }
+    final trimmedTitle = title.trim();
+    if (trimmedTitle.length > 100) {
+      throw ArgumentError.value(title, 'title');
+    }
     final user = await ensureSignedIn();
     if (user == null) throw StateError('Not signed in');
+
+    final eligibility = await checkPostEligibility();
+    if (!eligibility.canPost) {
+      if (eligibility.reason == 'beginner_locked') {
+        throw StateError('POST_QUALIFICATION_REQUIRED');
+      }
+      if (eligibility.reason == 'daily_limit') {
+        throw StateError('POST_DAILY_LIMIT_REACHED');
+      }
+      throw StateError('Not authorized to post');
+    }
+
     final name =
         await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
     final icon = await getSavedAvatarIcon();
     final color = await getSavedAvatarColor();
-    final level = await getSavedPaliLevel();
-    await FirebaseFirestore.instance.collection('pali_moments').add({
+    final level = eligibility.paliLevel;
+    final authorRole = await _resolveCurrentAuthorRole(
+      uid: user.uid,
+      knownIsTeacher: eligibility.isTeacher,
+    );
+    final allowFeatured = isFeatured && isSuperAdmin;
+
+    final firestore = FirebaseFirestore.instance;
+    final momentRef = firestore.collection('pali_moments').doc();
+    final payload = <String, dynamic>{
       'authorId': user.uid,
       'authorName': name,
       'authorAvatarIcon': ?icon,
       'authorAvatarColor': ?color,
       'authorLevel': level,
+      'authorRole': ?authorRole,
+      if (trimmedTitle.isNotEmpty) 'title': trimmedTitle,
       'text': trimmed,
       if (translation.trim().isNotEmpty) 'translation': translation.trim(),
       'tag': tag,
       'likes': <String>[],
       'commentCount': 0,
+      if (allowFeatured) 'isFeatured': true,
+      if (needsCorrection) 'needsCorrection': true,
       'createdAt': FieldValue.serverTimestamp(),
-      'expireAt': Timestamp.fromDate(
-        DateTime.now().add(const Duration(days: 60)),
-      ),
-    });
+      if (!allowFeatured)
+        'expireAt': Timestamp.fromDate(
+          DateTime.now().add(const Duration(days: 60)),
+        ),
+    };
+
+    final batch = firestore.batch();
+    batch.set(momentRef, payload);
+
+    if (!eligibility.isUnlimited) {
+      final today = _todayDateKey();
+      final rateRef = firestore.collection('post_rate_limits').doc(user.uid);
+      final nextCount = eligibility.usedToday + 1;
+      batch.set(rateRef, {
+        'dateKey': today,
+        'count': nextCount,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    }
+
+    await batch.commit();
     await recordActivity(xpGain: 15);
     unawaited(syncPublicProfile());
+  }
+
+  static Future<void> toggleMomentFeatured(
+    String momentId, {
+    required bool featured,
+  }) async {
+    if (!isFirebaseReady || !isSuperAdmin || momentId.isEmpty) return;
+    final ref = FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId);
+    final update = <String, dynamic>{'isFeatured': featured};
+    if (featured) {
+      update['expireAt'] = FieldValue.delete();
+    } else {
+      update['expireAt'] = Timestamp.fromDate(
+        DateTime.now().add(const Duration(days: 60)),
+      );
+    }
+    await ref.update(update);
   }
 
   static Future<void> toggleMomentLike(String momentId) async {
@@ -1992,6 +2273,7 @@ class PaliChatService {
     if (user == null) return;
     final name =
         await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+    final authorRole = await _resolveCurrentAuthorRole(uid: user.uid);
     final momentRef = FirebaseFirestore.instance
         .collection('pali_moments')
         .doc(momentId);
@@ -2003,6 +2285,7 @@ class PaliChatService {
       tx.set(commentRef, {
         'authorId': user.uid,
         'authorName': name,
+        'authorRole': ?authorRole,
         'text': trimmed,
         'isCorrection': isCorrection,
         'createdAt': FieldValue.serverTimestamp(),

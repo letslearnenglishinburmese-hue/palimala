@@ -155,14 +155,20 @@ class _LotusPatternPainter extends CustomPainter {
       oldDelegate.color != color;
 }
 
-/// HelloTalk-style Pāḷi Moments Feed where learners share daily sentences,
-/// grammar questions, and Dhamma quotes and give each other Sādhu & corrections.
+/// Community Pāḷi Posts Feed (Option 2: Qualification-gated publishing).
+/// Intermediate (`ဝိဒူ`), Advanced (`ပဏ္ဍိတ`), Verified Teachers, and Admins
+/// can publish Pāḷi posts (max 2/day for non-admins; 60-day TTL; Super Admin
+/// Featured posts never expire). Beginners can read, react, comment, listen,
+/// look up words, bookmark, and take the Level-Up Exam to unlock posting.
 class PaliMomentsView extends StatefulWidget {
   final bool isMyanmar;
   final String Function(String) formatPali;
   final String Function(String) formatName;
   final void Function(String uid, String name) onAuthorTap;
+  final void Function(String text)? onLookupText;
+  final VoidCallback? onTakeLevelExam;
   final bool isAdmin;
+  final int refreshTick;
 
   const PaliMomentsView({
     super.key,
@@ -170,16 +176,36 @@ class PaliMomentsView extends StatefulWidget {
     required this.formatPali,
     required this.formatName,
     required this.onAuthorTap,
+    this.onLookupText,
+    this.onTakeLevelExam,
     this.isAdmin = false,
+    this.refreshTick = 0,
   });
 
   static Future<void> showCreateMomentSheet(
     BuildContext context, {
     required bool isMyanmar,
+    VoidCallback? onTakeLevelExam,
   }) async {
+    final eligibility = await PaliChatService.checkPostEligibility();
+    if (!context.mounted) return;
+
+    if (!eligibility.canPost) {
+      await _showEligibilityBlockedDialog(
+        context,
+        eligibility: eligibility,
+        isMyanmar: isMyanmar,
+        onTakeLevelExam: onTakeLevelExam,
+      );
+      return;
+    }
+
+    final titleCtrl = TextEditingController();
     final paliCtrl = TextEditingController();
     final transCtrl = TextEditingController();
     var selectedTag = 'daily';
+    var needsCorrection = false;
+    var isFeatured = false;
     var posting = false;
 
     await showModalBottomSheet<void>(
@@ -190,6 +216,7 @@ class PaliMomentsView extends StatefulWidget {
         builder: (ctx, setSheetState) {
           final isMm = isMyanmar;
           final theme = Theme.of(ctx);
+          final colors = theme.colorScheme;
           return Padding(
             padding: EdgeInsets.fromLTRB(
               20,
@@ -202,21 +229,50 @@ class PaliMomentsView extends StatefulWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    isMm ? 'ပါဠိစကားဝိုင်း ပို့စ်အသစ်' : 'New Pāḷi Moment',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isMm ? 'ပါဠိပို့စ်အသစ် ရေးသားရန်' : 'New Pāḷi Post',
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.primaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          eligibility.isUnlimited
+                              ? (isMm ? 'Admin • အကန့်အသတ်မရှိ' : 'Admin • Unlimited')
+                              : (isMm
+                                    ? 'ယနေ့ ${eligibility.remainingToday}/${eligibility.dailyLimit} ကျန်'
+                                    : '${eligibility.remainingToday}/${eligibility.dailyLimit} left today'),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colors.onPrimaryContainer,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 6,
                     children: [
                       for (final tag in const [
                         ('daily', 'နေ့စဉ်ဝါကျ', 'Daily'),
                         ('grammar', 'သဒ္ဒါ', 'Grammar'),
                         ('dhamma', 'ဓမ္မ', 'Dhamma'),
-                        ('question', 'အမေးအဖြေ', 'Question'),
+                        ('gatha', 'ဂါထာ', 'Gāthā'),
+                        ('question', 'အမေးအဖြေ', 'Q&A'),
                       ])
                         ChoiceChip(
                           label: Text(isMm ? tag.$2 : tag.$3),
@@ -228,11 +284,26 @@ class PaliMomentsView extends StatefulWidget {
                   ),
                   const SizedBox(height: 12),
                   TextField(
+                    controller: titleCtrl,
+                    maxLength: 100,
+                    decoration: InputDecoration(
+                      labelText: isMm
+                          ? 'ခေါင်းစဉ် (မထည့်လည်းရ)'
+                          : 'Headline / Title (optional)',
+                      hintText: isMm
+                          ? 'ဥပမာ - ယနေ့ ဓမ္မပဒဂါထာ'
+                          : 'e.g. Today’s Dhammapada verse',
+                      border: const OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
                     controller: paliCtrl,
-                    maxLines: 3,
+                    maxLines: 4,
                     maxLength: 800,
                     decoration: InputDecoration(
-                      labelText: isMm ? 'ပါဠိဝါကျ ရေးသားပါ' : 'Write in Pāḷi',
+                      labelText: isMm ? 'ပါဠိစာသား ရေးသားပါ' : 'Write in Pāḷi',
                       hintText: isMm
                           ? 'ဥပမာ - အဟံ အဇ္ဇ ပါဠိဘာသံ သိက္ခာမိ။'
                           : 'e.g. Ahaṃ ajja Pāḷibhāsaṃ sikkhāmi.',
@@ -246,12 +317,49 @@ class PaliMomentsView extends StatefulWidget {
                     maxLength: 400,
                     decoration: InputDecoration(
                       labelText: isMm
-                          ? 'အဓိပ္ပာယ် / မှတ်ချက် (မထည့်လည်းရ)'
+                          ? 'မြန်မာဘာသာပြန် / မှတ်ချက် (မထည့်လည်းရ)'
                           : 'Translation / Note (optional)',
                       border: const OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 6),
+                  SwitchListTile.adaptive(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    title: Text(
+                      isMm
+                          ? 'သဒ္ဒါစစ်ဆေးပေးရန် တောင်းဆိုမည်'
+                          : 'Request grammar check',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    subtitle: Text(
+                      isMm
+                          ? 'ဆရာများနှင့် ပညာရှင်များ ပြင်ဆင်အကြံပြုပေးနိုင်ရန်'
+                          : 'Invite teachers and peers to suggest corrections',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    value: needsCorrection,
+                    onChanged: (v) => setSheetState(() => needsCorrection = v),
+                  ),
+                  if (PaliChatService.isSuperAdmin)
+                    SwitchListTile.adaptive(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      title: Text(
+                        isMm
+                            ? 'အထူးပို့စ်အဖြစ် Pin ထားမည် (မပျက်ပါ)'
+                            : 'Pin as Featured Post (never expires)',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.amber.shade800,
+                        ),
+                      ),
+                      value: isFeatured,
+                      onChanged: (v) => setSheetState(() => isFeatured = v),
+                    ),
+                  const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
@@ -262,18 +370,39 @@ class PaliMomentsView extends StatefulWidget {
                               setSheetState(() => posting = true);
                               try {
                                 await PaliChatService.createMoment(
+                                  title: titleCtrl.text,
                                   text: paliCtrl.text,
                                   translation: transCtrl.text,
                                   tag: selectedTag,
+                                  needsCorrection: needsCorrection,
+                                  isFeatured: isFeatured,
                                 );
                                 if (!sheetCtx.mounted) return;
                                 Navigator.pop(sheetCtx);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      isMm
+                                          ? 'ပါဠိပို့စ် တင်ပြီးပါပြီ! (+15 XP)'
+                                          : 'Pāḷi post published! (+15 XP)',
+                                    ),
+                                  ),
+                                );
                               } catch (e) {
                                 setSheetState(() => posting = false);
                                 if (!sheetCtx.mounted) return;
-                                ScaffoldMessenger.of(sheetCtx).showSnackBar(
-                                  SnackBar(content: Text('$e')),
-                                );
+                                final msg = e.toString().contains(
+                                      'POST_DAILY_LIMIT_REACHED',
+                                    )
+                                    ? (isMm
+                                          ? 'ယနေ့အတွက် ပို့စ်တင်ခွင့် (၂ ပုဒ်) ပြည့်သွားပါပြီ။ မနက်ဖြန် ထပ်တင်နိုင်ပါသည်။'
+                                          : 'Daily limit (2 posts/day) reached. Try again tomorrow.')
+                                    : (isMm
+                                          ? 'ပို့စ်တင်၍ မရပါ။ ခွင့်ပြုချက်နှင့် ချိတ်ဆက်မှုကို စစ်ဆေးပါ။'
+                                          : 'Unable to publish post. Check permissions and connection.');
+                                ScaffoldMessenger.of(
+                                  sheetCtx,
+                                ).showSnackBar(SnackBar(content: Text(msg)));
                               }
                             },
                       icon: posting
@@ -283,7 +412,7 @@ class PaliMomentsView extends StatefulWidget {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Icon(Icons.send_rounded, size: 18),
-                      label: Text(isMm ? 'မျှဝေမည်' : 'Share Moment'),
+                      label: Text(isMm ? 'ပို့စ်တင်မည်' : 'Publish Post'),
                     ),
                   ),
                 ],
@@ -293,8 +422,72 @@ class PaliMomentsView extends StatefulWidget {
         },
       ),
     );
+    titleCtrl.dispose();
     paliCtrl.dispose();
     transCtrl.dispose();
+  }
+
+  static Future<void> _showEligibilityBlockedDialog(
+    BuildContext context, {
+    required PaliPostEligibility eligibility,
+    required bool isMyanmar,
+    VoidCallback? onTakeLevelExam,
+  }) async {
+    final isMm = isMyanmar;
+    final isDailyLimit = eligibility.reason == 'daily_limit';
+    await showDialog<void>(
+      context: context,
+      builder: (dlgCtx) {
+        final theme = Theme.of(dlgCtx);
+        final colors = theme.colorScheme;
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          icon: Icon(
+            isDailyLimit
+                ? Icons.hourglass_bottom_rounded
+                : Icons.workspace_premium_rounded,
+            size: 40,
+            color: colors.primary,
+          ),
+          title: Text(
+            isDailyLimit
+                ? (isMm ? 'ယနေ့ ပို့စ်တင်ခွင့် ပြည့်ပါပြီ' : 'Daily Post Limit Reached')
+                : (isMm
+                      ? 'ပါဠိပို့စ် တင်ခွင့်ရရန် အဆင့်တက်ပါ'
+                      : 'Unlock Pāḷi Post Publishing'),
+            textAlign: TextAlign.center,
+          ),
+          content: Text(
+            isDailyLimit
+                ? (isMm
+                      ? 'အရည်အသွေးကောင်းသော ပါဠိပို့စ်များဖြစ်စေရန် တစ်ရက်လျှင် အများဆုံး ${eligibility.dailyLimit} ပုဒ် သတ်မှတ်ထားပါသည်။ မနက်ဖြန်တွင် ထပ်မံတင်နိုင်ပါသည်။'
+                      : 'To keep the community focused and high-quality, members can publish up to ${eligibility.dailyLimit} posts per day. Come back tomorrow!')
+                : (isMm
+                      ? 'ပါဠိပို့စ်များကို အလယ်အလတ် (ဝိဒူ)၊ အဆင့်မြင့် (ပဏ္ဍိတ)၊ ဆရာ (Verified Teacher) နှင့် Admin များသာ တင်ခွင့်ရှိပါသည်။\n\nအခြေခံ (သိဿ) အဆင့်တွင် ပို့စ်အားလုံးကို ဖတ်ခြင်း၊ သာဓုပေးခြင်း၊ မှတ်ချက်/မေးခွန်းမေးခြင်း၊ အသံနားထောင်ခြင်းနှင့် သိမ်းဆည်းခြင်းများ ပြုလုပ်နိုင်ပါသည်။'
+                      : 'Publishing Pāḷi posts is unlocked for Intermediate (Vidū), Advanced (Paṇḍita), Verified Teachers, and Admins.\n\nAs a Beginner (Sissa), you can read all posts, react with Sādhu, ask questions in comments, listen to audio, look up words, and bookmark posts.'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dlgCtx),
+              child: Text(isMm ? 'ပိတ်မည်' : 'Close'),
+            ),
+            if (!isDailyLimit && onTakeLevelExam != null)
+              FilledButton.icon(
+                onPressed: () {
+                  Navigator.pop(dlgCtx);
+                  onTakeLevelExam();
+                },
+                icon: const Icon(Icons.school_rounded, size: 18),
+                label: Text(
+                  isMm ? 'အဆင့်တက်စာမေးပွဲ ဖြေမည်' : 'Take Level-Up Exam',
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -303,13 +496,118 @@ class PaliMomentsView extends StatefulWidget {
 
 class _PaliMomentsViewState extends State<PaliMomentsView> {
   String _selectedTag = 'all';
+  Set<String> _savedIds = <String>{};
+  PaliPostEligibility? _eligibility;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLocalState();
+  }
+
+  @override
+  void didUpdateWidget(covariant PaliMomentsView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.refreshTick != widget.refreshTick) {
+      _loadLocalState();
+    }
+  }
+
+  Future<void> _loadLocalState() async {
+    final saved = await PaliChatService.getSavedMomentIds();
+    final elig = await PaliChatService.checkPostEligibility();
+    if (!mounted) return;
+    setState(() {
+      _savedIds = saved;
+      _eligibility = elig;
+    });
+  }
 
   String _tagLabel(String tag, bool isMm) => switch (tag) {
     'grammar' => isMm ? 'သဒ္ဒါ' : 'Grammar',
     'dhamma' => isMm ? 'ဓမ္မ' : 'Dhamma',
-    'question' => isMm ? 'အမေးအဖြေ' : 'Question',
+    'gatha' => isMm ? 'ဂါထာ' : 'Gāthā',
+    'question' => isMm ? 'အမေးအဖြေ' : 'Q&A',
     _ => isMm ? 'နေ့စဉ်ဝါကျ' : 'Daily',
   };
+
+  Widget _buildAuthorBadge({
+    required String? authorRole,
+    required String authorLevel,
+    required bool isMm,
+  }) {
+    if (authorRole == 'super_admin') {
+      return _badgePill(
+        label: 'Super Admin',
+        icon: Icons.verified_rounded,
+        bg: const Color(0xFFB45309),
+        fg: Colors.white,
+      );
+    }
+    if (authorRole == 'admin') {
+      return _badgePill(
+        label: 'Admin',
+        icon: Icons.shield_rounded,
+        bg: const Color(0xFF1D4ED8),
+        fg: Colors.white,
+      );
+    }
+    if (authorRole == 'teacher') {
+      return _badgePill(
+        label: isMm ? 'ဆရာ ✓' : 'Teacher ✓',
+        icon: Icons.school_rounded,
+        bg: const Color(0xFF0F766E),
+        fg: Colors.white,
+      );
+    }
+    if (authorLevel == 'advanced') {
+      return _badgePill(
+        label: isMm ? 'ပဏ္ဍိတ' : 'Paṇḍita',
+        bg: const Color(0xFF6D28D9).withValues(alpha: 0.14),
+        fg: const Color(0xFF6D28D9),
+      );
+    }
+    if (authorLevel == 'intermediate') {
+      return _badgePill(
+        label: isMm ? 'ဝိဒူ' : 'Vidū',
+        bg: const Color(0xFF0369A1).withValues(alpha: 0.14),
+        fg: const Color(0xFF0369A1),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  Widget _badgePill({
+    required String label,
+    IconData? icon,
+    required Color bg,
+    required Color fg,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 11, color: fg),
+            const SizedBox(width: 3),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              color: fg,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Future<void> _showCommentsSheet(PaliMoment moment, bool isMm) async {
     final commentCtrl = TextEditingController();
@@ -330,7 +628,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
             ),
             child: SafeArea(
               child: SizedBox(
-                height: MediaQuery.sizeOf(ctx).height * 0.65,
+                height: MediaQuery.sizeOf(ctx).height * 0.68,
                 child: Column(
                   children: [
                     Padding(
@@ -362,8 +660,9 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                             return Center(
                               child: Text(
                                 isMm
-                                    ? 'ပထမဆုံး မှတ်ချက် သို့မဟုတ် ပြင်ဆင်ချက် ရေးပေးလိုက်ပါ။'
-                                    : 'Be the first to comment or suggest a correction.',
+                                    ? 'ပထမဆုံး မှတ်ချက်၊ မေးခွန်း သို့မဟုတ် ပြင်ဆင်ချက် ရေးပေးလိုက်ပါ။'
+                                    : 'Be the first to comment, ask a question, or suggest a correction.',
+                                textAlign: TextAlign.center,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: colors.onSurfaceVariant,
                                 ),
@@ -395,7 +694,11 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Row(
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 4,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
                                       children: [
                                         Text(
                                           widget.formatName(c.authorName),
@@ -405,8 +708,13 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                                 color: colors.primary,
                                               ),
                                         ),
-                                        if (c.isCorrection) ...[
-                                          const SizedBox(width: 6),
+                                        if (c.authorRole != null)
+                                          _buildAuthorBadge(
+                                            authorRole: c.authorRole,
+                                            authorLevel: '',
+                                            isMm: isMm,
+                                          ),
+                                        if (c.isCorrection)
                                           Container(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 6,
@@ -426,7 +734,6 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                               ),
                                             ),
                                           ),
-                                        ],
                                       ],
                                     ),
                                     const SizedBox(height: 4),
@@ -472,8 +779,8 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   controller: commentCtrl,
                                   decoration: InputDecoration(
                                     hintText: isMm
-                                        ? 'မှတ်ချက် ရေးပါ...'
-                                        : 'Write a comment...',
+                                        ? 'မှတ်ချက် / မေးခွန်း ရေးပါ...'
+                                        : 'Write a comment or question...',
                                     isDense: true,
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(22),
@@ -529,9 +836,59 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final myUid = PaliChatService.currentUid;
+    final isBeginnerLocked = _eligibility?.reason == 'beginner_locked';
 
     return Column(
       children: [
+        if (isBeginnerLocked)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: colors.primaryContainer.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: colors.primary.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.workspace_premium_rounded,
+                    color: colors.primary,
+                    size: 22,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      isMm
+                          ? 'အလယ်အလတ် (ဝိဒူ) အဆင့်သို့ တက်လှမ်းပြီးသည်နှင့် ကိုယ်ပိုင် ပါဠိပို့စ်များ တင်နိုင်ပါပြီ။'
+                          : 'Reach Intermediate (Vidū) to unlock publishing your own Pāḷi posts.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurface,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  if (widget.onTakeLevelExam != null) ...[
+                    const SizedBox(width: 8),
+                    FilledButton.tonal(
+                      style: FilledButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                      ),
+                      onPressed: widget.onTakeLevelExam,
+                      child: Text(
+                        isMm ? 'စာမေးပွဲ' : 'Exam',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
@@ -542,7 +899,9 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                 ('daily', 'နေ့စဉ်ဝါကျ', 'Daily'),
                 ('grammar', 'သဒ္ဒါ', 'Grammar'),
                 ('dhamma', 'ဓမ္မ', 'Dhamma'),
+                ('gatha', 'ဂါထာ', 'Gāthā'),
                 ('question', 'အမေးအဖြေ', 'Q&A'),
+                ('saved', 'သိမ်းထားသည်', 'Saved'),
               ]) ...[
                 ChoiceChip(
                   label: Text(isMm ? t.$2 : t.$3),
@@ -563,9 +922,11 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                 return const Center(child: CircularProgressIndicator());
               }
               final all = snap.data ?? const <PaliMoment>[];
-              final moments = _selectedTag == 'all'
-                  ? all
-                  : all.where((m) => m.tag == _selectedTag).toList();
+              final moments = switch (_selectedTag) {
+                'all' => all,
+                'saved' => all.where((m) => _savedIds.contains(m.id)).toList(),
+                _ => all.where((m) => m.tag == _selectedTag).toList(),
+              };
               if (moments.isEmpty) {
                 return Center(
                   child: Padding(
@@ -574,15 +935,21 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.auto_awesome_rounded,
+                          _selectedTag == 'saved'
+                              ? Icons.bookmark_border_rounded
+                              : Icons.article_outlined,
                           size: 44,
                           color: colors.primary.withValues(alpha: 0.6),
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          isMm
-                              ? 'ပါဠိစကားဝိုင်း ပို့စ် မရှိသေးပါ။\nညာဘက်အောက်ခြေ + ဖြင့် ပထမဆုံး ပါဠိဝါကျ မျှဝေလိုက်ပါ!'
-                              : 'No Pāḷi Moments yet.\nTap + below to share your first Pāḷi sentence!',
+                          _selectedTag == 'saved'
+                              ? (isMm
+                                    ? 'သိမ်းဆည်းထားသော ပါဠိပို့စ် မရှိသေးပါ။'
+                                    : 'No bookmarked Pāḷi posts yet.')
+                              : (isMm
+                                    ? 'ပါဠိပို့စ် မရှိသေးပါ။\nဝိဒူ / ပဏ္ဍိတ / ဆရာများ ညာဘက်အောက်ခြေ ခလုတ်ဖြင့် ပထမဆုံး ပါဠိပို့စ် တင်နိုင်ပါသည်။'
+                                    : 'No Pāḷi posts yet.\nQualified learners (Vidū/Paṇḍita) and teachers can tap the button below to publish the first post!'),
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: colors.onSurfaceVariant,
@@ -601,13 +968,19 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                   final m = moments[idx];
                   final liked = myUid != null && m.likes.contains(myUid);
                   final isMine = myUid != null && m.authorId == myUid;
+                  final isSaved = _savedIds.contains(m.id);
                   return Card(
                     elevation: 0,
-                    color: colors.surfaceContainerLow,
+                    color: m.isFeatured
+                        ? colors.primaryContainer.withValues(alpha: 0.22)
+                        : colors.surfaceContainerLow,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18),
                       side: BorderSide(
-                        color: colors.outlineVariant.withValues(alpha: 0.45),
+                        color: m.isFeatured
+                            ? Colors.amber.shade700.withValues(alpha: 0.65)
+                            : colors.outlineVariant.withValues(alpha: 0.45),
+                        width: m.isFeatured ? 1.4 : 1.0,
                       ),
                     ),
                     child: Padding(
@@ -615,6 +988,26 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (m.isFeatured) ...[
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.push_pin_rounded,
+                                  size: 14,
+                                  color: Colors.amber.shade800,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  isMm ? 'အထူးပို့စ် (Featured)' : 'Featured Post',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: Colors.amber.shade800,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                          ],
                           Row(
                             children: [
                               InkWell(
@@ -638,12 +1031,25 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      widget.formatName(m.authorName),
-                                      style: theme.textTheme.titleSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 2,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        Text(
+                                          widget.formatName(m.authorName),
+                                          style: theme.textTheme.titleSmall
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                        _buildAuthorBadge(
+                                          authorRole: m.authorRole,
+                                          authorLevel: m.authorLevel,
+                                          isMm: isMm,
+                                        ),
+                                      ],
                                     ),
                                     Text(
                                       '${m.createdAt.day}/${m.createdAt.month} • '
@@ -674,10 +1080,32 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   ),
                                 ),
                               ),
+                              if (PaliChatService.isSuperAdmin)
+                                IconButton(
+                                  visualDensity: VisualDensity.compact,
+                                  tooltip: m.isFeatured
+                                      ? (isMm ? 'Pin ဖြုတ်မည်' : 'Unpin')
+                                      : (isMm ? 'Featured Pin ထားမည်' : 'Pin Featured'),
+                                  icon: Icon(
+                                    m.isFeatured
+                                        ? Icons.push_pin_rounded
+                                        : Icons.push_pin_outlined,
+                                    size: 18,
+                                    color: m.isFeatured
+                                        ? Colors.amber.shade800
+                                        : colors.onSurfaceVariant,
+                                  ),
+                                  onPressed: () =>
+                                      PaliChatService.toggleMomentFeatured(
+                                        m.id,
+                                        featured: !m.isFeatured,
+                                      ),
+                                ),
                               if (isMine ||
                                   widget.isAdmin ||
                                   PaliChatService.isSuperAdmin)
                                 IconButton(
+                                  visualDensity: VisualDensity.compact,
                                   icon: Icon(
                                     Icons.delete_outline_rounded,
                                     size: 18,
@@ -697,12 +1125,22 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 10),
+                          if (m.title.isNotEmpty) ...[
+                            const SizedBox(height: 10),
+                            Text(
+                              widget.formatPali(m.title),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: colors.primary,
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 8),
                           Text(
                             widget.formatPali(m.text),
                             style: theme.textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.w600,
-                              height: 1.45,
+                              height: 1.5,
                             ),
                           ),
                           if (m.translation.isNotEmpty) ...[
@@ -711,6 +1149,43 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                               m.translation,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: colors.onSurfaceVariant,
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                          if (m.needsCorrection) ...[
+                            const SizedBox(height: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.teal.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: Colors.teal.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.spellcheck_rounded,
+                                    size: 14,
+                                    color: Colors.teal.shade700,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    isMm
+                                        ? 'သဒ္ဒါစစ်ဆေးပေးရန် တောင်းဆိုထားသည်'
+                                        : 'Grammar check requested',
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: Colors.teal.shade700,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -753,7 +1228,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 12),
+                              const SizedBox(width: 10),
                               InkWell(
                                 borderRadius: BorderRadius.circular(12),
                                 onTap: () => _showCommentsSheet(m, isMm),
@@ -783,6 +1258,18 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                 ),
                               ),
                               const Spacer(),
+                              if (widget.onLookupText != null)
+                                IconButton(
+                                  visualDensity: VisualDensity.compact,
+                                  tooltip: isMm
+                                      ? 'စကားလုံးအဓိပ္ပာယ်ရှာရန်'
+                                      : 'Word lookup',
+                                  icon: const Icon(
+                                    Icons.menu_book_rounded,
+                                    size: 19,
+                                  ),
+                                  onPressed: () => widget.onLookupText!(m.text),
+                                ),
                               IconButton(
                                 visualDensity: VisualDensity.compact,
                                 tooltip: isMm ? 'နားထောင်ရန်' : 'Listen',
@@ -791,6 +1278,27 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   size: 19,
                                 ),
                                 onPressed: () => TtsService.speakPali(m.text),
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: isSaved
+                                    ? (isMm ? 'သိမ်းထားပြီး' : 'Saved')
+                                    : (isMm ? 'သိမ်းဆည်းရန်' : 'Bookmark'),
+                                icon: Icon(
+                                  isSaved
+                                      ? Icons.bookmark_rounded
+                                      : Icons.bookmark_border_rounded,
+                                  size: 19,
+                                  color: isSaved ? colors.primary : null,
+                                ),
+                                onPressed: () async {
+                                  final next =
+                                      await PaliChatService.toggleSavedMoment(
+                                        m.id,
+                                      );
+                                  if (!mounted) return;
+                                  setState(() => _savedIds = next);
+                                },
                               ),
                             ],
                           ),
