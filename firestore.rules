@@ -111,16 +111,18 @@ rules_version = '2';
 //   - authorAvatarColor: int (optional, immutable)
 //   - authorLevel: string (optional, immutable, in ['beginner', 'intermediate', 'advanced'])
 //   - authorRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin(), 'teacher' requires isTeacher == true)
-//   - title: string (optional, immutable, 0..100 chars)
-//   - text: string (required, immutable, 1..800 chars)
-//   - translation: string (optional, immutable, <= 400 chars)
-//   - tag: string (required, immutable, in ['daily', 'grammar', 'dhamma', 'question', 'gatha'])
+//   - title: string (optional, author-editable, 0..100 chars)
+//   - text: string (required, author-editable, 1..800 chars)
+//   - translation: string (optional, author-editable, <= 400 chars)
+//   - tag: string (required, author-editable, in ['daily', 'dhamma', 'grammar', 'practice', 'translation', 'question', 'gatha'])
+//   - visibility: string (optional, author-editable, in ['public', 'friends'])
 //   - likes: list (required, empty on create, <= 500 on update)
 //   - commentCount: int (required, 0 on create, +1 only on update)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
-//   - expireAt: timestamp (optional, Firestore TTL; updatable/removable by Super Admin when toggling isFeatured)
-//   - isFeatured: bool (optional; true on create or update requires isSuperAdmin())
-//   - needsCorrection: bool (optional, immutable)
+//   - editedAt: timestamp (optional on author update only, disallowed on create, must equal request.time)
+//   - expireAt: timestamp (optional, Firestore TTL; updatable/removable by Admin when toggling isFeatured)
+//   - isFeatured: bool (optional; true on create or update requires isAdmin())
+//   - needsCorrection: bool (optional, author-editable)
 //
 // Collection: pali_moments/{momentId}/comments
 // Document ID: {commentId}
@@ -237,13 +239,18 @@ service cloud.firestore {
     }
 
     function canPublishPaliPost() {
-      return isAdmin()
-        || (isSignedIn()
-          && exists(/databases/$(database)/documents/user_profiles/$(request.auth.uid))
-          && (
-            get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('paliLevel', 'beginner') in ['intermediate', 'advanced']
-            || get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('isTeacher', false) == true
-          ));
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          isAdmin()
+          || (
+            exists(/databases/$(database)/documents/user_profiles/$(request.auth.uid))
+            && (
+              get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('paliLevel', 'beginner') in ['intermediate', 'advanced']
+              || get(/databases/$(database)/documents/user_profiles/$(request.auth.uid)).data.get('isTeacher', false) == true
+            )
+          )
+        );
     }
 
     function isValidAuthorRole(data) {
@@ -450,7 +457,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'authorId', 'authorName', 'authorAvatarIcon', 'authorAvatarColor',
           'authorLevel', 'authorRole', 'title', 'text', 'translation', 'tag',
-          'likes', 'commentCount', 'createdAt', 'expireAt',
+          'visibility', 'likes', 'commentCount', 'createdAt', 'expireAt',
           'isFeatured', 'needsCorrection'
         ])
         && data.authorId == request.auth.uid
@@ -470,7 +477,8 @@ service cloud.firestore {
         && data.text.size() <= 800
         && (!('translation' in data)
           || (data.translation is string && data.translation.size() <= 400))
-        && data.tag in ['daily', 'grammar', 'dhamma', 'question', 'gatha']
+        && data.tag in ['daily', 'dhamma', 'grammar', 'practice', 'translation', 'question', 'gatha']
+        && (!('visibility' in data) || data.visibility in ['public', 'friends'])
         && data.likes is list
         && data.likes.size() == 0
         && data.commentCount is int
@@ -478,7 +486,7 @@ service cloud.firestore {
         && data.createdAt == request.time
         && (!('expireAt' in data) || data.expireAt is timestamp)
         && (!('isFeatured' in data)
-          || (data.isFeatured is bool && (data.isFeatured == false || isSuperAdmin())))
+          || (data.isFeatured is bool && (!data.isFeatured || isAdmin())))
         && (!('needsCorrection' in data) || data.needsCorrection is bool);
     }
 
@@ -491,13 +499,32 @@ service cloud.firestore {
         && request.resource.data.commentCount is int
         && resource.data.commentCount is int
         && request.resource.data.commentCount == resource.data.commentCount + 1;
-      let isSuperAdminFeatureToggle = isSuperAdmin()
+      let isAdminFeatureToggle = isAdmin()
         && affected.hasOnly(['isFeatured', 'expireAt'])
         && 'isFeatured' in request.resource.data
         && request.resource.data.isFeatured is bool
         && (!('expireAt' in request.resource.data) || request.resource.data.expireAt is timestamp);
+      let isAuthorMomentEdit = resource.data.authorId == request.auth.uid
+        && isNotSanctioned()
+        && affected.hasOnly([
+          'title', 'text', 'translation', 'tag',
+          'visibility', 'needsCorrection', 'editedAt'
+        ])
+        && request.resource.data.editedAt == request.time
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 800
+        && (!('title' in request.resource.data)
+          || (request.resource.data.title is string && request.resource.data.title.size() <= 100))
+        && (!('translation' in request.resource.data)
+          || (request.resource.data.translation is string && request.resource.data.translation.size() <= 400))
+        && request.resource.data.tag in ['daily', 'dhamma', 'grammar', 'practice', 'translation', 'question', 'gatha']
+        && (!('visibility' in request.resource.data)
+          || request.resource.data.visibility in ['public', 'friends'])
+        && (!('needsCorrection' in request.resource.data)
+          || request.resource.data.needsCorrection is bool);
       return signedIn()
-        && (isLikeToggle || isCommentIncrement || isSuperAdminFeatureToggle);
+        && (isLikeToggle || isCommentIncrement || isAdminFeatureToggle || isAuthorMomentEdit);
     }
 
     function isValidMomentCommentCreate() {
@@ -840,7 +867,7 @@ service cloud.firestore {
           'roomId', 'messageId', 'reportedUid', 'messageText', 'reason',
           'reporterUid', 'createdAt'
         ])
-        && validRoom(request.resource.data.roomId)
+        && (validRoom(request.resource.data.roomId) || request.resource.data.roomId == 'pali_posts')
         && request.resource.data.messageId is string
         && request.resource.data.messageId.size() > 0
         && request.resource.data.messageId.size() <= 150

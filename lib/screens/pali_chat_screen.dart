@@ -16,6 +16,7 @@ import 'pali_chat_onboarding_screen.dart';
 
 class PaliChatScreen extends StatefulWidget {
   static bool Function()? activeBackHandler;
+  static final ValueNotifier<int?> requestedHubTab = ValueNotifier<int?>(null);
 
   final bool isMyanmar;
   final String initialRoomId;
@@ -96,7 +97,24 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         : PaliChatScript.roman;
     _scrollController.addListener(_handleScroll);
     PaliChatScreen.activeBackHandler = _handleSystemBack;
+    PaliChatScreen.requestedHubTab.addListener(_consumeRequestedHubTab);
+    _consumeRequestedHubTab();
     unawaited(_initChatState());
+  }
+
+  void _consumeRequestedHubTab() {
+    final target = PaliChatScreen.requestedHubTab.value;
+    if (target == null) return;
+    PaliChatScreen.requestedHubTab.value = null;
+    if (!mounted) {
+      _hubTab = target;
+      _inChatRoom = false;
+      return;
+    }
+    setState(() {
+      _hubTab = target;
+      _inChatRoom = false;
+    });
   }
 
   bool _handleSystemBack() {
@@ -290,6 +308,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
   @override
   void dispose() {
+    PaliChatScreen.requestedHubTab.removeListener(_consumeRequestedHubTab);
     if (identical(PaliChatScreen.activeBackHandler, _handleSystemBack)) {
       PaliChatScreen.activeBackHandler = null;
     }

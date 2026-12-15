@@ -929,7 +929,7 @@ void main() {
     await tester.pumpWidget(const PaliLearningApp());
     await tester.drag(find.byType(ListView).first, const Offset(0, -300));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await tester.drag(find.byType(ListView).first, const Offset(0, -700));
     await tester.pumpAndSettle();
     final dialogueCategory = find.text('ပါဠိစကားပြောခန်း');
     await tester.ensureVisible(dialogueCategory);

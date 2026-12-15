@@ -370,11 +370,13 @@ class PaliMoment {
   final String text;
   final String translation;
   final String tag;
+  final String visibility; // 'public' | 'friends'
   final List<String> likes;
   final int commentCount;
   final bool isFeatured;
   final bool needsCorrection;
   final DateTime createdAt;
+  final DateTime? editedAt;
 
   const PaliMoment({
     required this.id,
@@ -388,16 +390,19 @@ class PaliMoment {
     required this.text,
     this.translation = '',
     this.tag = 'daily',
+    this.visibility = 'public',
     this.likes = const [],
     this.commentCount = 0,
     this.isFeatured = false,
     this.needsCorrection = false,
     required this.createdAt,
+    this.editedAt,
   });
 
   factory PaliMoment.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? const <String, dynamic>{};
     final ts = data['createdAt'];
+    final editedTs = data['editedAt'];
     final rawLikes = data['likes'] as List<dynamic>? ?? const [];
     return PaliMoment(
       id: doc.id,
@@ -411,11 +416,13 @@ class PaliMoment {
       text: (data['text'] as String?) ?? '',
       translation: (data['translation'] as String?) ?? '',
       tag: (data['tag'] as String?) ?? 'daily',
+      visibility: (data['visibility'] as String?) ?? 'public',
       likes: [for (final l in rawLikes) l.toString()],
       commentCount: (data['commentCount'] as int?) ?? 0,
       isFeatured: (data['isFeatured'] as bool?) ?? false,
       needsCorrection: (data['needsCorrection'] as bool?) ?? false,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      editedAt: editedTs is Timestamp ? editedTs.toDate() : null,
     );
   }
 }
@@ -1999,7 +2006,20 @@ class PaliChatService {
         dailyLimit: kMaxDailyPaliPosts,
       );
     }
-    final uid = currentUid!;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.emailVerified != true) {
+      return PaliPostEligibility(
+        canPost: false,
+        reason: 'email_unverified',
+        paliLevel: savedLevel,
+        isTeacher: false,
+        isAdmin: false,
+        isSuperAdmin: false,
+        usedToday: 0,
+        dailyLimit: kMaxDailyPaliPosts,
+      );
+    }
+    final uid = user.uid;
     final superAdmin = isSuperAdmin;
     var admin = superAdmin;
     var teacher = false;
@@ -2089,7 +2109,35 @@ class PaliChatService {
     );
   }
 
-  static Stream<List<PaliMoment>> watchMoments({int limit = 25}) {
+  static Stream<Set<String>> watchFriendUids() {
+    if (!isFirebaseReady || currentUid == null) {
+      return Stream.value(const <String>{});
+    }
+    final myUid = currentUid!;
+    return FirebaseFirestore.instance
+        .collection('dm_rooms')
+        .where('participants', arrayContains: myUid)
+        .snapshots()
+        .map((snap) {
+          final friends = <String>{};
+          for (final doc in snap.docs) {
+            final data = doc.data();
+            final status = (data['status'] as String?) ?? 'accepted';
+            if (status == 'declined') continue;
+            final participants =
+                (data['participants'] as List<dynamic>? ?? const []);
+            for (final p in participants) {
+              final uid = p.toString();
+              if (uid.isNotEmpty && uid != myUid) {
+                friends.add(uid);
+              }
+            }
+          }
+          return friends;
+        });
+  }
+
+  static Stream<List<PaliMoment>> watchMoments({int limit = 30}) {
     if (!isFirebaseReady) return Stream.value(const <PaliMoment>[]);
     return FirebaseFirestore.instance
         .collection('pali_moments')
@@ -2115,6 +2163,7 @@ class PaliChatService {
     required String text,
     String translation = '',
     String tag = 'daily',
+    String visibility = 'public',
     bool needsCorrection = false,
     bool isFeatured = false,
   }) async {
@@ -2131,6 +2180,9 @@ class PaliChatService {
 
     final eligibility = await checkPostEligibility();
     if (!eligibility.canPost) {
+      if (eligibility.reason == 'email_unverified') {
+        throw StateError('POST_EMAIL_UNVERIFIED');
+      }
       if (eligibility.reason == 'beginner_locked') {
         throw StateError('POST_QUALIFICATION_REQUIRED');
       }
@@ -2149,7 +2201,9 @@ class PaliChatService {
       uid: user.uid,
       knownIsTeacher: eligibility.isTeacher,
     );
-    final allowFeatured = isFeatured && isSuperAdmin;
+    final allowFeatured =
+        isFeatured && (eligibility.isAdmin || eligibility.isSuperAdmin);
+    final safeVisibility = visibility == 'friends' ? 'friends' : 'public';
 
     final firestore = FirebaseFirestore.instance;
     final momentRef = firestore.collection('pali_moments').doc();
@@ -2164,6 +2218,7 @@ class PaliChatService {
       'text': trimmed,
       if (translation.trim().isNotEmpty) 'translation': translation.trim(),
       'tag': tag,
+      'visibility': safeVisibility,
       'likes': <String>[],
       'commentCount': 0,
       if (allowFeatured) 'isFeatured': true,
@@ -2194,11 +2249,53 @@ class PaliChatService {
     unawaited(syncPublicProfile());
   }
 
+  static Future<void> updateMoment({
+    required String momentId,
+    String title = '',
+    required String text,
+    String translation = '',
+    required String tag,
+    required String visibility,
+    required bool needsCorrection,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty || trimmed.length > 800) {
+      throw ArgumentError.value(text, 'text');
+    }
+    final trimmedTitle = title.trim();
+    if (trimmedTitle.length > 100) {
+      throw ArgumentError.value(title, 'title');
+    }
+    if (!isFirebaseReady || momentId.isEmpty) return;
+    final safeVisibility = visibility == 'friends' ? 'friends' : 'public';
+    final update = <String, dynamic>{
+      'text': trimmed,
+      'tag': tag,
+      'visibility': safeVisibility,
+      'needsCorrection': needsCorrection,
+      'editedAt': FieldValue.serverTimestamp(),
+    };
+    if (trimmedTitle.isNotEmpty) {
+      update['title'] = trimmedTitle;
+    } else {
+      update['title'] = FieldValue.delete();
+    }
+    if (translation.trim().isNotEmpty) {
+      update['translation'] = translation.trim();
+    } else {
+      update['translation'] = FieldValue.delete();
+    }
+    await FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId)
+        .update(update);
+  }
+
   static Future<void> toggleMomentFeatured(
     String momentId, {
     required bool featured,
   }) async {
-    if (!isFirebaseReady || !isSuperAdmin || momentId.isEmpty) return;
+    if (!isFirebaseReady || momentId.isEmpty) return;
     final ref = FirebaseFirestore.instance
         .collection('pali_moments')
         .doc(momentId);
@@ -2211,6 +2308,32 @@ class PaliChatService {
       );
     }
     await ref.update(update);
+  }
+
+  static Future<void> reportMoment({
+    required PaliMoment moment,
+    required String reason,
+  }) async {
+    if (!isFirebaseReady) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final safeReason = reason.trim().isEmpty
+        ? 'Inappropriate post'
+        : reason.trim();
+    final preview = moment.text.length > 900
+        ? moment.text.substring(0, 900)
+        : moment.text;
+    await FirebaseFirestore.instance.collection('chat_reports').add({
+      'roomId': 'pali_posts',
+      'messageId': moment.id,
+      'reportedUid': moment.authorId,
+      'messageText': preview,
+      'reason': safeReason.length > 120
+          ? safeReason.substring(0, 120)
+          : safeReason,
+      'reporterUid': user.uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
   }
 
   static Future<void> toggleMomentLike(String momentId) async {

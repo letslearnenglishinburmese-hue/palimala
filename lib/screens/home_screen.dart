@@ -692,7 +692,13 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         const SizedBox(height: 8),
-        _buildGameArenaCard(isMm),
+        Row(
+          children: [
+            Expanded(child: _buildGameArenaCard(isMm)),
+            const SizedBox(width: 10),
+            Expanded(child: _buildPaliPostsCard(isMm)),
+          ],
+        ),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -796,6 +802,88 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildPaliPostsCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: colors.tertiary.withValues(alpha: 0.38),
+          width: 1.2,
+        ),
+      ),
+      child: InkWell(
+        key: const Key('home_pali_posts_card'),
+        borderRadius: BorderRadius.circular(18),
+        onTap: () {
+          PaliChatScreen.requestedHubTab.value = 1;
+          widget.selectedTab.value = 2;
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                colors.tertiaryContainer.withValues(alpha: 0.78),
+                colors.primaryContainer.withValues(alpha: 0.45),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colors.tertiary,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.edit_note_rounded,
+                  color: colors.onTertiary,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isMm ? 'ပါဠိပို့စ်များ' : 'Pāḷi Posts',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13.5,
+                        color: colors.onTertiaryContainer,
+                      ),
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      isMm ? 'ဖတ်ရှု・မျှဝေ' : 'Read & Share',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colors.onTertiaryContainer.withValues(
+                          alpha: 0.82,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildGameArenaCard(bool isMm) {
     final colors = Theme.of(context).colorScheme;
     return Card(
@@ -803,7 +891,10 @@ class _HomeScreenState extends State<HomeScreen> {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: colors.primary.withValues(alpha: 0.35), width: 1.2),
+        side: BorderSide(
+          color: colors.primary.withValues(alpha: 0.35),
+          width: 1.2,
+        ),
       ),
       child: InkWell(
         key: const Key('home_game_arena_card'),
@@ -815,7 +906,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
@@ -829,49 +920,46 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: colors.primary,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   Icons.sports_esports_rounded,
                   color: colors.onPrimary,
-                  size: 26,
+                  size: 20,
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isMm
-                          ? 'ပါဠိဂိမ်းကွင်း (အဆင့် ၃ ဆင့်)'
-                          : 'Pāḷi Game Arena (3 Levels)',
+                      isMm ? 'ပါဠိဂိမ်းကွင်း' : 'Game Arena',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        fontSize: 15.5,
+                        fontSize: 13.5,
                         color: colors.onPrimaryContainer,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 1),
                     Text(
-                      isMm
-                          ? 'ဝေါဟာရ၊ ဝါကျစီနှင့် သဒ္ဒါဂိမ်း ၉ မျိုး ကစားပြီး XP စုပါ'
-                          : '9 vocab, sentence & grammar games across 3 levels',
+                      isMm ? 'ဂိမ်း ၉ မျိုး' : '9 Pāḷi Games',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12.5,
-                        color: colors.onPrimaryContainer.withValues(alpha: 0.82),
+                        fontSize: 11,
+                        color: colors.onPrimaryContainer.withValues(
+                          alpha: 0.82,
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 18,
-                color: colors.primary,
               ),
             ],
           ),
