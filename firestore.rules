@@ -57,6 +57,7 @@ rules_version = '2';
 // Fields:
 //   - senderId: string (required, immutable, must equal request.auth.uid)
 //   - senderName: string (required, immutable, 1..80 chars)
+//   - senderRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin())
 //   - text: string (required, 1..1000 chars; editable by sender within 5m)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - isCorrection: bool (required, immutable)
@@ -321,13 +322,16 @@ service cloud.firestore {
           'senderId', 'senderName', 'text', 'createdAt', 'isCorrection'
         ])
         && data.keys().hasOnly([
-          'senderId', 'senderName', 'text', 'createdAt', 'isCorrection',
+          'senderId', 'senderName', 'senderRole', 'text', 'createdAt', 'isCorrection',
           'replyToId', 'replyToSender', 'replyToText', 'expireAt'
         ])
         && data.senderId == request.auth.uid
         && data.senderName is string
         && data.senderName.size() > 0
         && data.senderName.size() <= 80
+        && (!('senderRole' in data)
+          || (data.senderRole == 'super_admin' && isSuperAdmin())
+          || (data.senderRole == 'admin' && isAdmin()))
         && data.text is string
         && data.text.size() > 0
         && data.text.size() <= 1000
@@ -367,7 +371,9 @@ service cloud.firestore {
         && isValidReactionList(request.resource.data.reactions, 'sadhu')
         && isValidReactionList(request.resource.data.reactions, 'like')
         && isValidReactionList(request.resource.data.reactions, 'helpful');
-      return signedIn() && (isAuthorEdit || isReactionToggle);
+      return signedIn()
+        && request.resource.data.get('senderRole', null) == resource.data.get('senderRole', null)
+        && (isAuthorEdit || isReactionToggle);
     }
 
     function isDmParticipant(dmId) {

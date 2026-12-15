@@ -6,8 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_data.dart';
 import 'remote_app_config.dart';
+import 'screens/app_welcome_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/pali_chat_screen.dart';
+import 'screens/pali_game_arena_screen.dart';
 import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
 import 'shorebird_update_service.dart';
@@ -74,10 +76,12 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   static const _prefKeyLanguage = 'pali_pref_language';
   static const _prefKeyThemeMode = 'pali_pref_dark_mode';
   static const _prefKeyTextScale = 'pali_pref_text_scale';
+  static const _prefKeyWelcomeCompleted = 'app_welcome_completed';
 
   AppLanguage currentLang = AppLanguage.myanmar;
   double _textScale = 1;
   bool _isDarkMode = false;
+  bool _showWelcome = false;
   final Set<String> _savedWords = {};
   final GlobalKey<NavigatorState> _rootNavigatorKey =
       GlobalKey<NavigatorState>();
@@ -128,8 +132,11 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     final langStr = preferences.getString(_prefKeyLanguage);
     final isDark = preferences.getBool(_prefKeyThemeMode);
     final scale = preferences.getDouble(_prefKeyTextScale);
+    final welcomeCompleted =
+        preferences.getBool(_prefKeyWelcomeCompleted) ?? false;
     if (!mounted) return;
     setState(() {
+      _showWelcome = !welcomeCompleted;
       if (langStr == 'english') {
         currentLang = AppLanguage.english;
       } else if (langStr == 'myanmar') {
@@ -491,6 +498,49 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     });
   }
 
+  void _setLanguageMyanmar(bool myanmar) {
+    final next = myanmar ? AppLanguage.myanmar : AppLanguage.english;
+    if (currentLang == next) return;
+    setState(() => currentLang = next);
+    SharedPreferences.getInstance().then((preferences) {
+      preferences.setString(
+        _prefKeyLanguage,
+        myanmar ? 'myanmar' : 'english',
+      );
+    });
+  }
+
+  Future<void> _completeWelcome(
+    WelcomeStartDestination destination, {
+    required bool enableDailyReminder,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setBool(_prefKeyWelcomeCompleted, true);
+    if (enableDailyReminder) {
+      unawaited(
+        NotificationService.rescheduleVocabNotifications(
+          categories: AppDataRepository.categories,
+          isMyanmar: currentLang == AppLanguage.myanmar,
+        ),
+      );
+    }
+    if (!mounted) return;
+    setState(() => _showWelcome = false);
+    if (destination == WelcomeStartDestination.chat) {
+      _selectedTab.value = 2;
+    } else if (destination == WelcomeStartDestination.gameArena) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _navigatorKey.currentState?.push(
+          MaterialPageRoute<void>(
+            builder: (_) => PaliGameArenaScreen(
+              isMyanmar: currentLang == AppLanguage.myanmar,
+            ),
+          ),
+        );
+      });
+    }
+  }
+
   void _updateTextScale(double value) {
     setState(() => _textScale = value);
     SharedPreferences.getInstance().then((preferences) {
@@ -532,7 +582,17 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
             .copyWith(textScaler: TextScaler.linear(_textScale)),
         child: child ?? const SizedBox.shrink(),
       ),
-      home: PopScope(
+      home: _showWelcome
+          ? AppWelcomeScreen(
+              isMyanmar: isMm,
+              isDarkMode: _isDarkMode,
+              textScale: _textScale,
+              onSelectMyanmar: _setLanguageMyanmar,
+              onThemeChanged: _toggleTheme,
+              onTextScaleChanged: _updateTextScale,
+              onComplete: _completeWelcome,
+            )
+          : PopScope(
         canPop: false,
         onPopInvokedWithResult: (didPop, result) async {
           if (didPop) return;
@@ -674,12 +734,11 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
 
 class _NestedNavObserver extends NavigatorObserver {
   final ValueNotifier<bool> isAtRoot;
-  int _depth = 0;
 
   _NestedNavObserver(this.isAtRoot);
 
   void _sync() {
-    final atRoot = _depth <= 1;
+    final atRoot = !(navigator?.canPop() ?? false);
     if (isAtRoot.value != atRoot) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         isAtRoot.value = atRoot;
@@ -690,7 +749,6 @@ class _NestedNavObserver extends NavigatorObserver {
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (route is PageRoute) {
-      _depth++;
       _sync();
     }
   }
@@ -698,7 +756,6 @@ class _NestedNavObserver extends NavigatorObserver {
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (route is PageRoute) {
-      _depth = (_depth - 1).clamp(0, 999);
       _sync();
     }
   }
@@ -706,7 +763,6 @@ class _NestedNavObserver extends NavigatorObserver {
   @override
   void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (route is PageRoute) {
-      _depth = (_depth - 1).clamp(0, 999);
       _sync();
     }
   }

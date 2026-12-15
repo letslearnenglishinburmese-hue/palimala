@@ -289,6 +289,7 @@ void main() {
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({
+        'app_welcome_completed': true,
         'pali_chat_onboarding_completed': true,
       });
       await tester.pumpWidget(const PaliLearningApp());
@@ -305,6 +306,41 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_back_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsOneWidget);
+    });
+
+    testWidgets('First launch shows 3-step AppWelcomeScreen before Home', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(const PaliLearningApp());
+      await tester.pumpAndSettle();
+
+      // Page 1: Welcome + Language Selector
+      expect(find.text('Pali Bank မှ ကြိုဆိုပါသည်'), findsOneWidget);
+      expect(find.byKey(const Key('welcome_audio_taste_pill')), findsOneWidget);
+
+      // Switch to English
+      await tester.tap(find.byKey(const Key('welcome_lang_en')));
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome to Pali Bank'), findsOneWidget);
+
+      // Page 2 -> Page 3 -> Start Learning
+      await tester.tap(find.byKey(const Key('welcome_next_btn')));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Everything you need to master Pāḷi'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const Key('welcome_next_btn')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('welcome_start_btn')));
+      await tester.pumpAndSettle();
+
+      // Now on HomeScreen with NavigationBar & welcome completed persisted
+      expect(find.byType(NavigationBar), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('app_welcome_completed'), isTrue);
     });
   });
 }

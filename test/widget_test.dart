@@ -37,10 +37,14 @@ Future<void> _tapNavigationIcon(WidgetTester tester, IconData icon) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     appData = await AppDataRepository.loadBundled();
   });
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(
+    () => SharedPreferences.setMockInitialValues({
+      'app_welcome_completed': true,
+    }),
+  );
 
   test('Family vocabulary includes the requested relatives', () {
     final family = appData.first.subCategories.first.vocabList!;
@@ -1065,7 +1069,7 @@ void main() {
   testWidgets('Vocabulary can be saved and viewed from the saved tab', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
 
     await tester.drag(find.byType(ListView).first, const Offset(0, -260));
@@ -1128,7 +1132,7 @@ void main() {
       expect(AppDataRepository.updatesAvailable, 1);
 
       // Restore the pristine bundled state for the tests that follow.
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
       await AppDataRepository.loadBundled();
     },
   );
@@ -1238,7 +1242,7 @@ void main() {
   testWidgets('Settings shows data downloads and lists every data set', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
 
     await tester.tap(find.byType(LanguageModeSwitcher));
@@ -1267,7 +1271,7 @@ void main() {
   testWidgets('Auto update switch persists the user preference', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
 
     await tester.tap(find.byType(LanguageModeSwitcher));
@@ -1286,7 +1290,7 @@ void main() {
   testWidgets('Viber contact number uses Western digits in Myanmar UI', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
     await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
@@ -1309,7 +1313,7 @@ void main() {
   testWidgets('home shell opens when remote config is unavailable', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await RemoteAppConfigRepository.load(
       client: MockClient((_) async => throw Exception('offline')),
       timeout: const Duration(milliseconds: 10),
@@ -1389,7 +1393,7 @@ void main() {
         },
       };
 
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
       await RemoteAppConfigRepository.refresh(
         client: MockClient(
           (_) async =>
@@ -1446,7 +1450,7 @@ void main() {
       );
 
       await tester.pumpWidget(const SizedBox.shrink());
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
       appData = AppDataRepository.categories;
     },
   );
@@ -1454,7 +1458,7 @@ void main() {
   testWidgets('PaliLearningApp shows Shorebird update dialog and restart prompt', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     final fakeShorebird = _FakeShorebirdUpdateService(
       available: true,
       checkResult: ShorebirdUpdateStatus.outdated,
@@ -1484,7 +1488,7 @@ void main() {
   testWidgets('Manual Shorebird check shows feedback for upToDate and errors', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     final fakeShorebird = _FakeShorebirdUpdateService(
       available: true,
       checkResult: ShorebirdUpdateStatus.upToDate,
@@ -1526,7 +1530,7 @@ void main() {
   testWidgets('Drawer opens How to use and About Pali Bank dialogs', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
 
     await tester.tap(find.byIcon(Icons.menu_rounded));

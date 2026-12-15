@@ -858,39 +858,46 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     final name = await _promptDisplayName();
     if (name == null || name.isEmpty || !mounted) return;
 
-    setState(() => _isSending = true);
+    // Optimistic 0ms send: clear composer immediately so UI feels instant
+    final pendingReply = _replyTo;
+    final pendingCorrection = _isCorrectionMode;
+    _messageController.clear();
+    setState(() {
+      _composerPreview = '';
+      _replyTo = null;
+      _isCorrectionMode = false;
+      _authError = null;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollToBottom();
+    });
+
     try {
       await PaliChatService.sendMessage(
         roomId: roomId,
         text: text,
         scope: _scope,
         senderNameOverride: name,
-        replyTo: _replyTo,
-        isCorrection: _isCorrectionMode,
+        senderRole: _myAdminRole,
+        replyTo: pendingReply,
+        isCorrection: pendingCorrection,
         dmTargetUid: _pendingDmTargetUid,
         dmTargetName: _pendingDmTargetName,
       );
-      if (!mounted) return;
-      _messageController.clear();
-      setState(() {
-        _replyTo = null;
-        _isCorrectionMode = false;
-        _authError = null;
-      });
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _scrollToBottom();
-      });
     } catch (error) {
       if (!mounted) return;
+      if (_messageController.text.isEmpty) {
+        _messageController.text = text;
+      }
       final errStr = _friendlyChatError(error, isMm);
       setState(() => _authError = errStr);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(isMm ? 'စာပို့၍ မရပါ။ $errStr' : 'Message not sent. $errStr'),
+          content: Text(
+            isMm ? 'စာပို့၍ မရပါ။ $errStr' : 'Message not sent. $errStr',
+          ),
         ),
       );
-    } finally {
-      if (mounted) setState(() => _isSending = false);
     }
   }
 
@@ -2317,9 +2324,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             ),
             Card(
               elevation: 0,
-              color: colors.surfaceContainerLow,
+              color: colors.surface,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(
+                  color: colors.outlineVariant.withValues(alpha: 0.75),
+                  width: 1,
+                ),
               ),
               child: StreamBuilder<List<DmRoomSummary>>(
                 stream: PaliChatService.watchMyDmRooms(),
@@ -3718,7 +3729,57 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      if (message.senderRole == 'super_admin' ||
+                          message.senderRole == 'admin') ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: message.senderRole == 'super_admin'
+                                ? const LinearGradient(
+                                    colors: [
+                                      Color(0xFFB45309),
+                                      Color(0xFFD97706),
+                                    ],
+                                  )
+                                : const LinearGradient(
+                                    colors: [
+                                      Color(0xFF0F766E),
+                                      Color(0xFF0D9488),
+                                    ],
+                                  ),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                message.senderRole == 'super_admin'
+                                    ? Icons.workspace_premium_rounded
+                                    : Icons.shield_rounded,
+                                size: 11,
+                                color: Colors.white,
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                message.senderRole == 'super_admin'
+                                    ? 'Super Admin'
+                                    : 'Admin',
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                  height: 1.1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      const SizedBox(width: 8),
                       Text(
                         message.editedAt != null
                             ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
@@ -4943,14 +5004,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   const SizedBox(width: 6),
                   IconButton.filled(
                     tooltip: isMm ? 'ပို့ရန်' : 'Send',
-                    onPressed: _isSending ? null : _handleSend,
-                    icon: _isSending
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send_rounded),
+                    onPressed: _handleSend,
+                    icon: const Icon(Icons.send_rounded),
                   ),
                 ],
               ),

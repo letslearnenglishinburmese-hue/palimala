@@ -609,6 +609,7 @@ class ChatMessage {
   final String roomId;
   final String senderId;
   final String senderName;
+  final String? senderRole;
   final String text;
   final DateTime createdAt;
   final DateTime? editedAt;
@@ -623,6 +624,7 @@ class ChatMessage {
     required this.roomId,
     required this.senderId,
     required this.senderName,
+    this.senderRole,
     required this.text,
     required this.createdAt,
     this.editedAt,
@@ -656,6 +658,7 @@ class ChatMessage {
       roomId: roomId,
       senderId: (data['senderId'] as String?) ?? '',
       senderName: (data['senderName'] as String?) ?? 'Pāḷi Learner',
+      senderRole: data['senderRole'] as String?,
       text: (data['text'] as String?) ?? '',
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
       editedAt: editedTs is Timestamp ? editedTs.toDate() : null,
@@ -1032,11 +1035,14 @@ class PaliChatService {
     }
   }
 
+  static DateTime? _lastMessageSentAt;
+
   static Future<void> sendMessage({
     required String roomId,
     required String text,
     ChatScope scope = ChatScope.publicRoom,
     String? senderNameOverride,
+    String? senderRole,
     ChatMessage? replyTo,
     bool isCorrection = false,
     String? dmTargetUid,
@@ -1052,6 +1058,11 @@ class PaliChatService {
       );
     }
     _validateRoomAccess(scope, roomId);
+    final now = DateTime.now();
+    if (_lastMessageSentAt != null &&
+        now.difference(_lastMessageSentAt!) < const Duration(seconds: 2)) {
+      throw const ChatRateLimitException();
+    }
     final displayName = senderNameOverride?.trim();
     if (displayName != null && displayName.length > 80) {
       throw ArgumentError.value(senderNameOverride, 'senderNameOverride');
@@ -1065,7 +1076,11 @@ class PaliChatService {
         senderNameOverride?.trim().isNotEmpty == true
             ? senderNameOverride!.trim()
             : (savedName ?? user.displayName ?? 'Pāḷi Learner');
+    final resolvedRole = isSuperAdmin
+        ? 'super_admin'
+        : (senderRole == 'admin' ? 'admin' : null);
 
+    _lastMessageSentAt = now;
     final firestore = FirebaseFirestore.instance;
     final rateLimitRef = firestore.collection('chat_rate_limits').doc(user.uid);
     final messageRef = _messagesCollection(firestore, scope, roomId).doc();
@@ -1076,77 +1091,68 @@ class PaliChatService {
         ? firestore.collection('private_rooms').doc(roomId)
         : null;
 
-    await firestore.runTransaction((transaction) async {
-      final rateLimit = await transaction.get(rateLimitRef);
-      final lastMessageAt = rateLimit.data()?['lastMessageAt'];
-      if (lastMessageAt is Timestamp &&
-          DateTime.now().difference(lastMessageAt.toDate()) <
-              const Duration(seconds: 2)) {
-        throw const ChatRateLimitException();
-      }
+    final messagePayload = <String, dynamic>{
+      'senderId': user.uid,
+      'senderName': senderName,
+      'senderRole': ?resolvedRole,
+      'text': trimmed,
+      'createdAt': FieldValue.serverTimestamp(),
+      'expireAt': Timestamp.fromDate(now.add(const Duration(days: 30))),
+      if (replyTo != null) 'replyToId': replyTo.id,
+      if (replyTo != null) 'replyToSender': replyTo.senderName,
+      if (replyTo != null) 'replyToText': replyTo.text,
+      'isCorrection': isCorrection,
+    };
 
-      if (dmRef != null) {
-        final dmSnap = await transaction.get(dmRef);
-        final preview = trimmed.length > 120
-            ? '${trimmed.substring(0, 120)}…'
-            : trimmed;
-        if (!dmSnap.exists) {
-          if (dmTargetUid == null || dmTargetUid.isEmpty) {
-            throw StateError('Target user is required to start a DM.');
-          }
-          final sorted = [user.uid, dmTargetUid]..sort();
-          transaction.set(dmRef, {
-            'participants': sorted,
-            'participantNames': {
-              user.uid: senderName,
-              dmTargetUid: (dmTargetName ?? 'Pāḷi Learner').trim(),
-            },
-            'initiatorUid': user.uid,
-            'status': 'pending',
-            'lastMessage': preview,
-            'lastMessageAt': FieldValue.serverTimestamp(),
-            'updatedAt': FieldValue.serverTimestamp(),
-          });
-        } else {
-          final dmData = dmSnap.data() ?? const <String, dynamic>{};
-          if (dmData['status'] == 'declined') {
-            throw StateError('This direct message request was declined.');
-          }
-          transaction.update(dmRef, {
-            'lastMessage': preview,
-            'lastMessageAt': FieldValue.serverTimestamp(),
-            'updatedAt': FieldValue.serverTimestamp(),
-          });
+    final batch = firestore.batch();
+    if (dmRef != null) {
+      final preview = trimmed.length > 120
+          ? '${trimmed.substring(0, 120)}…'
+          : trimmed;
+      final dmSnap = await dmRef.get();
+      if (!dmSnap.exists) {
+        if (dmTargetUid == null || dmTargetUid.isEmpty) {
+          throw StateError('Target user is required to start a DM.');
         }
-      }
-
-      if (privateRef != null) {
-        final preview = trimmed.length > 120
-            ? '${trimmed.substring(0, 120)}…'
-            : trimmed;
-        transaction.update(privateRef, {
+        final sorted = [user.uid, dmTargetUid]..sort();
+        batch.set(dmRef, {
+          'participants': sorted,
+          'participantNames': {
+            user.uid: senderName,
+            dmTargetUid: (dmTargetName ?? 'Pāḷi Learner').trim(),
+          },
+          'initiatorUid': user.uid,
+          'status': 'pending',
           'lastMessage': preview,
           'lastMessageAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      } else {
+        final dmData = dmSnap.data() ?? const <String, dynamic>{};
+        if (dmData['status'] == 'declined') {
+          throw StateError('This direct message request was declined.');
+        }
+        batch.update(dmRef, {
+          'lastMessage': preview,
+          'lastMessageAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
         });
       }
+    }
 
-      transaction.set(rateLimitRef, {
+    if (privateRef != null) {
+      final preview = trimmed.length > 120
+          ? '${trimmed.substring(0, 120)}…'
+          : trimmed;
+      batch.update(privateRef, {
+        'lastMessage': preview,
         'lastMessageAt': FieldValue.serverTimestamp(),
       });
-      transaction.set(messageRef, {
-        'senderId': user.uid,
-        'senderName': senderName,
-        'text': trimmed,
-        'createdAt': FieldValue.serverTimestamp(),
-        'expireAt': Timestamp.fromDate(
-          DateTime.now().add(const Duration(days: 30)),
-        ),
-        if (replyTo != null) 'replyToId': replyTo.id,
-        if (replyTo != null) 'replyToSender': replyTo.senderName,
-        if (replyTo != null) 'replyToText': replyTo.text,
-        'isCorrection': isCorrection,
-      });
-    });
+    }
+
+    batch.set(rateLimitRef, {'lastMessageAt': FieldValue.serverTimestamp()});
+    batch.set(messageRef, messagePayload);
+    await batch.commit();
     try {
       final prefs = await SharedPreferences.getInstance();
       final sent = (prefs.getInt('pali_chat_sent_count') ?? 0) + 1;
