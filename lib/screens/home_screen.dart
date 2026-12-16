@@ -13,6 +13,7 @@ import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/language_mode_switcher.dart';
+import '../widgets/privacy_policy_dialog.dart';
 import '../widgets/word_share_dialog.dart';
 import 'data_download_sheet.dart';
 import 'detail_content_screen.dart';
@@ -2269,6 +2270,19 @@ class _HomeScreenState extends State<HomeScreen> {
           isMm ? 'အက်ပ်အချက်အလက်' : 'App Info',
         ),
         _buildSettingsCard([
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(
+              isMm ? 'ကိုယ်ရေးလုံခြုံမှု မူဝါဒ' : 'Privacy Policy & Safety',
+            ),
+            subtitle: Text(
+              isMm
+                  ? 'ဒေတာထိန်းသိမ်းမှု၊ ၁၅ ရက် Auto-Delete နှင့် အကောင့်ဖျက်ပိုင်ခွင့်'
+                  : 'Data handling, 15-day auto-delete & account deletion',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => showPaliPrivacyPolicyDialog(context, isMyanmar: isMm),
+          ),
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(isMm ? 'ဗားရှင်း' : 'Version'),

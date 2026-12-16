@@ -1622,20 +1622,32 @@ class PaliChatService {
       } catch (_) {}
     }
 
-    // 2. Delete all Moments & daily post rate limit doc for this user
+    // 2. Delete all Moments (including nested comments) & daily post rate limit doc
     try {
       final momentSnap = await firestore
           .collection('pali_moments')
           .where('authorId', isEqualTo: uid)
           .limit(100)
           .get();
-      if (momentSnap.docs.isNotEmpty) {
-        final batch = firestore.batch();
-        for (final doc in momentSnap.docs) {
-          batch.delete(doc.reference);
+      for (final doc in momentSnap.docs) {
+        try {
+          final comments = await doc.reference
+              .collection('comments')
+              .limit(200)
+              .get();
+          if (comments.docs.isNotEmpty) {
+            final cBatch = firestore.batch();
+            for (final c in comments.docs) {
+              cBatch.delete(c.reference);
+              deletedCount++;
+            }
+            await cBatch.commit();
+          }
+        } catch (_) {}
+        try {
+          await doc.reference.delete();
           deletedCount++;
-        }
-        await batch.commit();
+        } catch (_) {}
       }
     } catch (_) {}
     try {
@@ -2362,13 +2374,17 @@ class PaliChatService {
 
     if (isFirebaseReady && currentUid != null) {
       try {
-        await FirebaseFirestore.instance
+        final docRef = FirebaseFirestore.instance
             .collection('user_profiles')
-            .doc(currentUid!)
-            .set({
-              'followingUids': local.toList(),
-              'updatedAt': FieldValue.serverTimestamp(),
-            }, SetOptions(merge: true));
+            .doc(currentUid!);
+        final existing = await docRef.get();
+        if (!existing.exists) {
+          await syncPublicProfile();
+        }
+        await docRef.set({
+          'followingUids': local.toList(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true));
       } catch (_) {}
     }
     return nowFollowing;
@@ -2622,11 +2638,20 @@ class PaliChatService {
         );
   }
 
+  static DateTime? _lastCommentSentAt;
+  static DateTime? _lastReportSentAt;
+
   static Future<void> reportMoment({
     required PaliMoment moment,
     required String reason,
   }) async {
     if (!isFirebaseReady) return;
+    final now = DateTime.now();
+    if (_lastReportSentAt != null &&
+        now.difference(_lastReportSentAt!).inSeconds < 3) {
+      return;
+    }
+    _lastReportSentAt = now;
     final user = await ensureSignedIn();
     if (user == null) return;
     final safeReason = reason.trim().isEmpty
@@ -2672,11 +2697,20 @@ class PaliChatService {
   }
 
   static Future<void> deleteMoment(String momentId) async {
-    if (!isFirebaseReady) return;
-    await FirebaseFirestore.instance
-        .collection('pali_moments')
-        .doc(momentId)
-        .delete();
+    if (!isFirebaseReady || momentId.isEmpty) return;
+    final firestore = FirebaseFirestore.instance;
+    final momentRef = firestore.collection('pali_moments').doc(momentId);
+    try {
+      final comments = await momentRef.collection('comments').limit(200).get();
+      if (comments.docs.isNotEmpty) {
+        final batch = firestore.batch();
+        for (final c in comments.docs) {
+          batch.delete(c.reference);
+        }
+        await batch.commit();
+      }
+    } catch (_) {}
+    await momentRef.delete();
   }
 
   static Stream<List<PaliMomentComment>> watchMomentComments(String momentId) {
@@ -2704,6 +2738,12 @@ class PaliChatService {
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || trimmed.length > 500) return;
+    final now = DateTime.now();
+    if (_lastCommentSentAt != null &&
+        now.difference(_lastCommentSentAt!).inSeconds < 3) {
+      throw StateError('COMMENT_COOLDOWN');
+    }
+    _lastCommentSentAt = now;
     final user = await ensureSignedIn();
     if (user == null) return;
     final name =

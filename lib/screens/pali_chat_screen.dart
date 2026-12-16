@@ -10,6 +10,7 @@ import '../pali_validator.dart';
 import '../remote_app_config.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
+import '../widgets/pali_diacritic_bar.dart';
 import '../widgets/pali_moments_view.dart';
 import 'chat_profile_screen.dart';
 import 'pali_admin_console_screen.dart';
@@ -5099,41 +5100,6 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   ],
                 ),
               ),
-            // Roman Pāḷi Quick Diacritic Toolbar
-            SizedBox(
-              height: 40,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                itemCount: kPaliDiacritics.length,
-                itemBuilder: (context, index) {
-                  final ch = kPaliDiacritics[index];
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 6, top: 4, bottom: 4),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(8),
-                      onTap: () => _insertTextAtCursor(ch),
-                      child: Container(
-                        width: 34,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: colors.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          ch,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                            color: colors.primary,
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
             if (_composerPreview.isNotEmpty)
               Container(
                 width: double.infinity,
@@ -5151,6 +5117,24 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   ),
                 ),
               ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
+              child: PaliDiacriticBar(
+                controller: _messageController,
+                isMyanmar: isMm,
+                onTextChanged: (value) {
+                  final trimmed = value.trim();
+                  final nextPreview = trimmed.isEmpty
+                      ? ''
+                      : (PaliTransliteration.isRomanPali(trimmed)
+                            ? PaliTransliteration.romanToMyanmar(trimmed)
+                            : PaliTransliteration.myanmarToRoman(trimmed));
+                  if (nextPreview != _composerPreview) {
+                    setState(() => _composerPreview = nextPreview);
+                  }
+                },
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
               child: Row(

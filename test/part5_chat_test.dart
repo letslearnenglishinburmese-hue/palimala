@@ -251,12 +251,20 @@ void main() {
       expect(find.text('အသင့်သုံး ဝါကျတို'), findsNothing);
       expect(find.text('ဝါကျ စတင်ပုံစံများ'), findsNothing);
 
-      // Diacritic key inserts into composer & live script converter works
-      await tester.tap(find.text('ā'));
+      // Collapsible Roman Pāḷi diacritic bar starts collapsed, expands left, inserts & collapses
+      expect(find.text('ī'), findsNothing);
+      await tester.tap(find.byKey(const Key('pali_diacritic_toggle_btn')));
+      await tester.pumpAndSettle();
+      expect(find.text('ī'), findsOneWidget);
+      await tester.tap(find.text('ā').first);
       await tester.pump();
 
       final textField = tester.widget<TextField>(find.byType(TextField));
       expect(textField.controller?.text, 'ā');
+
+      await tester.tap(find.byKey(const Key('pali_diacritic_toggle_btn')));
+      await tester.pumpAndSettle();
+      expect(find.text('ī'), findsNothing);
 
       await tester.enterText(find.byType(TextField), 'buddho');
       await tester.tap(find.byIcon(Icons.translate_rounded));

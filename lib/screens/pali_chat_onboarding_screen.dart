@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../pali_transliteration.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
+import '../widgets/privacy_policy_dialog.dart';
 
 class _MyanmarToWesternDigitsFormatter extends TextInputFormatter {
   const _MyanmarToWesternDigitsFormatter();
@@ -1306,6 +1307,29 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                               fontSize: 12,
                               height: 1.3,
                               color: cs.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton.icon(
+                            style: TextButton.styleFrom(
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () => showPaliPrivacyPolicyDialog(
+                              context,
+                              isMyanmar: _isMm,
+                            ),
+                            icon: const Icon(
+                              Icons.privacy_tip_outlined,
+                              size: 15,
+                            ),
+                            label: Text(
+                              _t(
+                                'ကိုယ်ရေးလုံခြုံမှု မူဝါဒ ဖတ်ရန်',
+                                'Read Privacy Policy',
+                              ),
+                              style: const TextStyle(fontSize: 12),
                             ),
                           ),
                         ),

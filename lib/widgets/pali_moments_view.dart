@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 import '../pali_validator.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
+import 'pali_diacritic_bar.dart';
 
 /// Renders a polished Pāḷi avatar using either a curated Pāḷi theme icon or
 /// the user's initial, with an optional glowing online ring.
@@ -355,6 +356,18 @@ class PaliMomentsView extends StatefulWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: PaliDiacriticBar(
+                      controller: paliCtrl,
+                      isMyanmar: isMm,
+                      onTextChanged: (_) {
+                        if (paliError != null) {
+                          setSheetState(() => paliError = null);
+                        }
+                      },
+                    ),
+                  ),
                   TextField(
                     controller: paliCtrl,
                     maxLines: 4,
@@ -629,6 +642,7 @@ class PaliMomentsView extends StatefulWidget {
 
 class _PaliMomentsViewState extends State<PaliMomentsView> {
   String _selectedTag = 'all';
+  int _momentsLimit = 25;
   Set<String> _savedIds = <String>{};
   final Set<String> _expandedTranslations = <String>{};
   PaliPostEligibility? _eligibility;
@@ -1351,8 +1365,35 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                   final canModerate =
                       widget.isAdmin || PaliChatService.isSuperAdmin;
                   return StreamBuilder<List<PaliMoment>>(
-                    stream: PaliChatService.watchMoments(),
+                    stream: PaliChatService.watchMoments(limit: _momentsLimit),
                     builder: (context, snap) {
+                      if (snap.hasError) {
+                        return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.wifi_off_rounded,
+                                  size: 40,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  isMm
+                                      ? 'အင်တာနက် ချိတ်ဆက်မှု မရှိပါ — သင်ခန်းစာများကို Offline ဖြင့် ဆက်လက်လေ့လာနိုင်ပါသည်။'
+                                      : 'No internet connection — you can still study lessons offline.',
+                                  textAlign: TextAlign.center,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
                       if (snap.connectionState == ConnectionState.waiting &&
                           !snap.hasData) {
                         return const Center(child: CircularProgressIndicator());
@@ -1454,11 +1495,26 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                       ),
                     );
                   }
+                  final hasMoreMoments = raw.length >= _momentsLimit;
                   return ListView.separated(
                     padding: const EdgeInsets.fromLTRB(12, 4, 12, 92),
-                    itemCount: moments.length,
+                    itemCount: moments.length + (hasMoreMoments ? 1 : 0),
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, idx) {
+                      if (hasMoreMoments && idx == moments.length) {
+                        return Center(
+                          child: OutlinedButton.icon(
+                            onPressed: () =>
+                                setState(() => _momentsLimit += 25),
+                            icon: const Icon(Icons.expand_more_rounded),
+                            label: Text(
+                              isMm
+                                  ? 'ပို့စ်ဟောင်းများ ထပ်ကြည့်မည်'
+                                  : 'Load more posts',
+                            ),
+                          ),
+                        );
+                      }
                       final m = moments[idx];
                       final liked = myUid != null && m.likes.contains(myUid);
                       final isMine = myUid != null && m.authorId == myUid;
