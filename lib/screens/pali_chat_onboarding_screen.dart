@@ -130,7 +130,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
   // ── TIER 2: INTERMEDIATE (4-6) ──
   _PlacementQuestion(
     tier: 'intermediate',
-    promptMm: 'အောက်ပါဝါကျရှိ “ဟတ္ထေန” သည် မည်သည့်ဝိဘတ် (Case) ဖြစ်သနည်း?',
+    promptMm: 'အောက်ပါဝါကျရှိ “ဟတ္ထေန” သည် မည်သည့်ဝိဘတ် ဖြစ်သနည်း?',
     promptEn: 'Which grammatical case is "hatthena" in this sentence?',
     paliMm: 'သော ဟတ္ထေန ဒါနံ ဒေတိ။',
     paliRoman: 'So hatthena dānaṃ deti.',
@@ -152,7 +152,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
   ),
   _PlacementQuestion(
     tier: 'intermediate',
-    promptMm: 'အနာဂတ်ကာလ (Future Tense) ကြိယာပုဒ်မှန်ကို ရွေးပါ။',
+    promptMm: 'အနာဂတ်ကာလ ကြိယာပုဒ်မှန်ကို ရွေးပါ။',
     promptEn: 'Select the verb form in the Future Tense.',
     paliMm: 'သုဝေ အဟံ ဝိဟာရံ _____။',
     paliRoman: 'Suve ahaṃ vihāraṃ _____.',
@@ -188,7 +188,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
   // ── TIER 3: ADVANCED (7-9) ──
   _PlacementQuestion(
     tier: 'advanced',
-    promptMm: 'အောက်ပါ ကမ္မဝါစက (Passive Voice) ဝါကျ၏ အနက်မှန်ကို ရွေးပါ။',
+    promptMm: 'အောက်ပါ ကမ္မဝါစက ဝါကျ၏ အနက်မှန်ကို ရွေးပါ။',
     promptEn: 'Choose the accurate translation of this Passive Voice sentence.',
     paliMm: 'ဗုဒ္ဓေန ဓမ္မော ဒေသိယတိ။',
     paliRoman: 'Buddhena dhammo desiyati.',
@@ -215,7 +215,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
     paliMm: 'သူရိယေ အတ္ထင်္ဂတေ ဘိက္ခူ သန္နိပတိံသု။',
     paliRoman: 'Sūriye atthaṅgate bhikkhū sannipatiṃsu.',
     optionsMm: [
-      'သတိသတ္တမီ (နေဝင်သွားသည်ရှိသော်)',
+      'သတ္တမီဝိဘတ် (နေဝင်သွားသည်ရှိသော်)',
       'အနာဒရဆဋ္ဌီ (မရိုသေဘဲ)',
       'ကမ္မဓာရယသမာသ်',
       'ဟေတုကတ္တားဝါကျ',
@@ -227,7 +227,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
       'Causative sentence',
     ],
     correctIndex: 0,
-    explainMm: 'သူရိယေ အတ္ထင်္ဂတေ = နေဝင်သွားသည်ရှိသော် (သတိသတ္တမီ / Locative Absolute)။',
+    explainMm: 'သူရိယေ အတ္ထင်္ဂတေ = နေဝင်သွားသည်ရှိသော် (သတ္တမီဝိဘတ်)။',
     explainEn: 'Both noun and participle in locative form a Locative Absolute: "when the sun had set".',
   ),
   _PlacementQuestion(
@@ -238,7 +238,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
     paliRoman: 'dhamma + -ika → dhammiko',
     optionsMm: [
       'ဒွန္ဒသမာသ်ပုဒ်',
-      'တဒ္ဓိတ်ပုဒ် (Secondary Derivative)',
+      'တဒ္ဓိတ်ပုဒ်',
       'အာချာတ်ကြိယာပုဒ်',
       'နိပါတ်ပုဒ်',
     ],
@@ -249,7 +249,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
       'Indeclinable particle (nipāta)',
     ],
     correctIndex: 1,
-    explainMm: 'နာမ်ပုဒ် “ဓမ္မ” နောက်၌ “ဏိက (-ika)” တဒ္ဓိတ်ပစ္စည်းဆက်ထားသော တဒ္ဓိတ်ပုဒ်ဖြစ်သည်။',
+    explainMm: 'နာမ်ပုဒ် “ဓမ္မ” နောက်၌ “ဏိက” တဒ္ဓိတ်ပစ္စည်းဆက်ထားသော တဒ္ဓိတ်ပုဒ်ဖြစ်သည်။',
     explainEn: 'Adding secondary suffix -ika to noun dhamma forms the Taddhita derivative dhammiko.',
   ),
   // ── TIER 4-5: PAṆḌITA / MAHĀPAṆḌITA (10-12) ──
@@ -272,10 +272,10 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
     paliMm: 'မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ။',
     paliRoman: 'Manopubbaṅgamā dhammā.',
     optionsMm: [
-      'ဒွန္ဒသမာသ် (Dvanda)',
-      'ဗဟုဗ္ဗီဟိသမာသ် (Bahubbīhi)',
-      'အဗျယီဘာဝသမာသ် (Avyayībhāva)',
-      'ဒိဂုသမာသ် (Digu)',
+      'ဒွန္ဒသမာသ်',
+      'ဗဟုဗ္ဗီဟိသမာသ်',
+      'အဗျယီဘာဝသမာသ်',
+      'ဒိဂုသမာသ်',
     ],
     optionsEn: [
       'Dvanda (copulative)',
@@ -289,7 +289,7 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
   ),
   _PlacementQuestion(
     tier: 'mahapandita',
-    promptMm: 'ကမ္မဝါစက (Passive Voice) ဝါကျမှန်ကို ရွေးချယ်ပါ။',
+    promptMm: 'ကမ္မဝါစက ဝါကျမှန်ကို ရွေးချယ်ပါ။',
     promptEn: 'Identify the grammatically correct Passive Voice sentence.',
     paliMm: '“ရဟန်းသည် တရားကို ဟောအပ်၏။”',
     paliRoman: '"The Dhamma is taught by the monk."',
@@ -337,7 +337,7 @@ const List<_PlacementQuestion> _kEliteScholarQuestions = [
   ),
   _PlacementQuestion(
     tier: 'aggamahapandita',
-    promptMm: 'ကာရိတ်ကြိယာ (Causative Verb) ပါဝင်သော ဝါကျမှန်ကို ရွေးပါ။',
+    promptMm: 'ကာရိတ်ကြိယာ ပါဝင်သော ဝါကျမှန်ကို ရွေးပါ။',
     promptEn: 'Choose the sentence containing a Causative (Kārita) verb.',
     paliMm: '“ဆရာသည် တပည့်ကို ပါဠိစာ သင်စေ၏။”',
     paliRoman: '"The teacher causes the student to study Pāḷi."',
