@@ -724,6 +724,7 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, constraints) {
             final colors = Theme.of(context).colorScheme;
             return GridView.builder(
+              padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: appData.length,
@@ -814,7 +815,7 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         _buildDailyStudyGoalCard(isMm),
         const SizedBox(height: 12),
         _buildQuoteOfTheDayCard(isMm, today),
