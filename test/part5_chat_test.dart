@@ -50,9 +50,15 @@ void main() {
       await PaliChatService.setPreferredScript(PaliChatScript.roman);
       expect(await PaliChatService.getPreferredScript(), PaliChatScript.roman);
 
-      expect(await PaliChatService.getSavedPaliLevel(), 'beginner');
-      await PaliChatService.setSavedPaliLevel('intermediate');
-      expect(await PaliChatService.getSavedPaliLevel(), 'intermediate');
+      expect(await PaliChatService.getSavedPaliLevel(), 'vidu');
+      await PaliChatService.setSavedPaliLevel('mahapandita');
+      expect(await PaliChatService.getSavedPaliLevel(), 'mahapandita');
+      expect(normalizePaliLevel('beginner'), 'vidu');
+      expect(normalizePaliLevel('intermediate'), 'aggamahavidu');
+      expect(normalizePaliLevel('advanced'), 'mahapandita');
+      expect(canLevelPublishPaliPost('pandita'), isFalse);
+      expect(canLevelPublishPaliPost('mahapandita'), isTrue);
+      expect(canLevelPublishPaliPost('aggamahapandita'), isTrue);
 
       expect(await PaliChatService.getSavedAvatarColor(), isNull);
       await PaliChatService.setSavedAvatarColor(0xFF1565C0);
@@ -256,11 +262,11 @@ void main() {
       );
       expect(find.text('ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('ပါဠိလေ့လာမှု အဆင့်'),
+        find.text('📜 ပါဠိပညာရှင် ဘွဲ့လက်မှတ်'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('ပါဠိလေ့လာမှု အဆင့်'), findsOneWidget);
+      expect(find.text('📜 ပါဠိပညာရှင် ဘွဲ့လက်မှတ်'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.byKey(const Key('chat_profile_name_field')),

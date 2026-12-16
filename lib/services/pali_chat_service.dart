@@ -332,6 +332,115 @@ const List<int> kPaliDailyGoalOptions = [5, 15, 30];
 bool isMonasticRole(String role) =>
     role == 'bhikkhu' || role == 'samanera' || role == 'silashin';
 
+const int kLevelExamCooldownDays = 30;
+
+class PaliRankMeta {
+  final String id;
+  final int tier; // 1..6
+  final String titleMm;
+  final String titleEn;
+  final int colorValue;
+  final IconData icon;
+  final bool canPublishPosts;
+
+  const PaliRankMeta({
+    required this.id,
+    required this.tier,
+    required this.titleMm,
+    required this.titleEn,
+    required this.colorValue,
+    required this.icon,
+    this.canPublishPosts = false,
+  });
+
+  String label(bool isMyanmar) => isMyanmar ? titleMm : titleEn;
+}
+
+const List<PaliRankMeta> kPaliRanks = [
+  PaliRankMeta(
+    id: 'vidu',
+    tier: 1,
+    titleMm: 'ဝိဒူ',
+    titleEn: 'Vidū',
+    colorValue: 0xFF0D9488,
+    icon: Icons.spa_rounded,
+  ),
+  PaliRankMeta(
+    id: 'mahavidu',
+    tier: 2,
+    titleMm: 'မဟာဝိဒူ',
+    titleEn: 'Mahāvidū',
+    colorValue: 0xFF0284C7,
+    icon: Icons.auto_stories_rounded,
+  ),
+  PaliRankMeta(
+    id: 'aggamahavidu',
+    tier: 3,
+    titleMm: 'အဂ္ဂမဟာဝိဒူ',
+    titleEn: 'Aggamahāvidū',
+    colorValue: 0xFF4338CA,
+    icon: Icons.school_rounded,
+  ),
+  PaliRankMeta(
+    id: 'pandita',
+    tier: 4,
+    titleMm: 'ပဏ္ဍိတ',
+    titleEn: 'Paṇḍita',
+    colorValue: 0xFF7E22CE,
+    icon: Icons.psychology_rounded,
+  ),
+  PaliRankMeta(
+    id: 'mahapandita',
+    tier: 5,
+    titleMm: 'မဟာပဏ္ဍိတ',
+    titleEn: 'Mahāpaṇḍita',
+    colorValue: 0xFFB45309,
+    icon: Icons.workspace_premium_rounded,
+    canPublishPosts: true,
+  ),
+  PaliRankMeta(
+    id: 'aggamahapandita',
+    tier: 6,
+    titleMm: 'အဂ္ဂမဟာပဏ္ဍိတ',
+    titleEn: 'Aggamahāpaṇḍita',
+    colorValue: 0xFF9F1239,
+    icon: Icons.military_tech_rounded,
+    canPublishPosts: true,
+  ),
+];
+
+/// Normalizes legacy 3-tier levels (`beginner`, `intermediate`, `advanced`)
+/// into the canonical 6-rank scholar system seamlessly.
+String normalizePaliLevel(String? raw) {
+  return switch (raw?.trim().toLowerCase()) {
+    'vidu' || 'beginner' => 'vidu',
+    'mahavidu' => 'mahavidu',
+    'aggamahavidu' || 'intermediate' => 'aggamahavidu',
+    'pandita' => 'pandita',
+    'mahapandita' || 'advanced' => 'mahapandita',
+    'aggamahapandita' => 'aggamahapandita',
+    _ => 'vidu',
+  };
+}
+
+PaliRankMeta paliRankMeta(String? raw) {
+  final normalized = normalizePaliLevel(raw);
+  return kPaliRanks.firstWhere(
+    (r) => r.id == normalized,
+    orElse: () => kPaliRanks.first,
+  );
+}
+
+int paliRankIndex(String? raw) => paliRankMeta(raw).tier - 1;
+
+PaliRankMeta? nextPaliRank(String? raw) {
+  final idx = paliRankIndex(raw);
+  if (idx + 1 >= kPaliRanks.length) return null;
+  return kPaliRanks[idx + 1];
+}
+
+bool canLevelPublishPaliPost(String? raw) => paliRankMeta(raw).canPublishPosts;
+
 class PaliPostEligibility {
   final bool canPost;
   final String reason; // 'qualified' | 'beginner_locked' | 'daily_limit' | 'signed_out'
@@ -375,6 +484,7 @@ class PaliMoment {
   final int commentCount;
   final bool isFeatured;
   final bool needsCorrection;
+  final String? acceptedCommentId;
   final DateTime createdAt;
   final DateTime? editedAt;
 
@@ -384,7 +494,7 @@ class PaliMoment {
     required this.authorName,
     this.authorAvatarIcon,
     this.authorAvatarColor,
-    this.authorLevel = 'beginner',
+    this.authorLevel = 'vidu',
     this.authorRole,
     this.title = '',
     required this.text,
@@ -395,6 +505,7 @@ class PaliMoment {
     this.commentCount = 0,
     this.isFeatured = false,
     this.needsCorrection = false,
+    this.acceptedCommentId,
     required this.createdAt,
     this.editedAt,
   });
@@ -410,7 +521,7 @@ class PaliMoment {
       authorName: (data['authorName'] as String?) ?? 'Pāḷi Learner',
       authorAvatarIcon: data['authorAvatarIcon'] as String?,
       authorAvatarColor: data['authorAvatarColor'] as int?,
-      authorLevel: (data['authorLevel'] as String?) ?? 'beginner',
+      authorLevel: normalizePaliLevel(data['authorLevel'] as String?),
       authorRole: data['authorRole'] as String?,
       title: (data['title'] as String?) ?? '',
       text: (data['text'] as String?) ?? '',
@@ -421,6 +532,7 @@ class PaliMoment {
       commentCount: (data['commentCount'] as int?) ?? 0,
       isFeatured: (data['isFeatured'] as bool?) ?? false,
       needsCorrection: (data['needsCorrection'] as bool?) ?? false,
+      acceptedCommentId: data['acceptedCommentId'] as String?,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
       editedAt: editedTs is Timestamp ? editedTs.toDate() : null,
     );
@@ -487,11 +599,13 @@ class PublicUserProfile {
   final bool isOnline;
   final bool isTeacher;
   final DateTime? lastSeen;
+  final DateTime? lastExamAt;
+  final DateTime? rankAwardedAt;
 
   const PublicUserProfile({
     required this.uid,
     required this.displayName,
-    this.paliLevel = 'beginner',
+    this.paliLevel = 'vidu',
     this.bio = '',
     this.avatarColor,
     this.avatarIcon,
@@ -512,6 +626,8 @@ class PublicUserProfile {
     this.isOnline = false,
     this.isTeacher = false,
     this.lastSeen,
+    this.lastExamAt,
+    this.rankAwardedAt,
   });
 
   factory PublicUserProfile.fromFirestore(
@@ -519,12 +635,14 @@ class PublicUserProfile {
   ) {
     final data = doc.data() ?? const <String, dynamic>{};
     final lastSeenRaw = data['lastSeen'];
+    final lastExamRaw = data['lastExamAt'];
+    final rankAwardedRaw = data['rankAwardedAt'];
     final rawInterests = data['interests'] as List<dynamic>? ?? const [];
     final rawGoals = data['learningGoals'] as List<dynamic>? ?? const [];
     return PublicUserProfile(
       uid: doc.id,
       displayName: (data['displayName'] as String?) ?? 'Pāḷi Learner',
-      paliLevel: (data['paliLevel'] as String?) ?? 'beginner',
+      paliLevel: normalizePaliLevel(data['paliLevel'] as String?),
       bio: (data['bio'] as String?) ?? '',
       avatarColor: data['avatarColor'] as int?,
       avatarIcon: data['avatarIcon'] as String?,
@@ -545,6 +663,9 @@ class PublicUserProfile {
       isOnline: (data['isOnline'] as bool?) ?? false,
       isTeacher: (data['isTeacher'] as bool?) ?? false,
       lastSeen: lastSeenRaw is Timestamp ? lastSeenRaw.toDate() : null,
+      lastExamAt: lastExamRaw is Timestamp ? lastExamRaw.toDate() : null,
+      rankAwardedAt:
+          rankAwardedRaw is Timestamp ? rankAwardedRaw.toDate() : null,
     );
   }
 
@@ -831,12 +952,12 @@ class PaliChatService {
 
   static Future<String> getSavedPaliLevel() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_paliLevelKey) ?? 'beginner';
+    return normalizePaliLevel(prefs.getString(_paliLevelKey));
   }
 
   static Future<void> setSavedPaliLevel(String level) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_paliLevelKey, level);
+    await prefs.setString(_paliLevelKey, normalizePaliLevel(level));
   }
 
   static Future<int?> getSavedAvatarColor() async {
@@ -1700,15 +1821,65 @@ class PaliChatService {
 
   static Future<DateTime?> getLastLevelExamAt() async {
     final prefs = await SharedPreferences.getInstance();
-    final ms = prefs.getInt('pali_chat_last_level_exam_ms');
-    return ms != null ? DateTime.fromMillisecondsSinceEpoch(ms) : null;
+    final localMs = prefs.getInt('pali_chat_last_level_exam_ms');
+    DateTime? latest =
+        localMs != null ? DateTime.fromMillisecondsSinceEpoch(localMs) : null;
+    if (isFirebaseReady && currentUid != null) {
+      try {
+        final doc = await FirebaseFirestore.instance
+            .collection('user_profiles')
+            .doc(currentUid)
+            .get();
+        final serverTs = doc.data()?['lastExamAt'];
+        if (serverTs is Timestamp) {
+          final serverDate = serverTs.toDate();
+          if (latest == null || serverDate.isAfter(latest)) {
+            latest = serverDate;
+            await prefs.setInt(
+              'pali_chat_last_level_exam_ms',
+              serverDate.millisecondsSinceEpoch,
+            );
+          }
+        }
+      } catch (_) {}
+    }
+    return latest;
   }
 
-  static Future<void> setLastLevelExamNow() async {
+  static Future<DateTime?> getRankAwardedAt() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(
-      'pali_chat_last_level_exam_ms',
-      DateTime.now().millisecondsSinceEpoch,
+    final localMs = prefs.getInt('pali_chat_rank_awarded_ms');
+    DateTime? awarded =
+        localMs != null ? DateTime.fromMillisecondsSinceEpoch(localMs) : null;
+    if (isFirebaseReady && currentUid != null) {
+      try {
+        final doc = await FirebaseFirestore.instance
+            .collection('user_profiles')
+            .doc(currentUid)
+            .get();
+        final serverTs = doc.data()?['rankAwardedAt'];
+        if (serverTs is Timestamp) {
+          awarded = serverTs.toDate();
+          await prefs.setInt(
+            'pali_chat_rank_awarded_ms',
+            awarded.millisecondsSinceEpoch,
+          );
+        }
+      } catch (_) {}
+    }
+    return awarded;
+  }
+
+  static Future<void> setLastLevelExamNow({bool rankUpgraded = false}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    await prefs.setInt('pali_chat_last_level_exam_ms', nowMs);
+    if (rankUpgraded) {
+      await prefs.setInt('pali_chat_rank_awarded_ms', nowMs);
+    }
+    await syncPublicProfile(
+      recordExamAttempt: true,
+      recordRankAwarded: rankUpgraded,
     );
   }
 
@@ -1875,6 +2046,8 @@ class PaliChatService {
     bool? onboardingCompleted,
     bool? allowDm,
     bool? isOnline,
+    bool recordExamAttempt = false,
+    bool recordRankAwarded = false,
   }) async {
     if (!isFirebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
@@ -1883,7 +2056,9 @@ class PaliChatService {
         (displayName ?? await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner')
             .trim();
     if (resolvedName.isEmpty) return;
-    final resolvedLevel = paliLevel ?? await getSavedPaliLevel();
+    final resolvedLevel = normalizePaliLevel(
+      paliLevel ?? await getSavedPaliLevel(),
+    );
     final resolvedBio = (bio ?? await getSavedBio() ?? '').trim();
     final resolvedColor = avatarColor ?? await getSavedAvatarColor();
     final resolvedIcon = avatarIcon ?? await getSavedAvatarIcon();
@@ -1931,6 +2106,9 @@ class PaliChatService {
             'xp': progress.xp,
             'allowDm': resolvedAllowDm,
             'isOnline': ?isOnline,
+            if (recordExamAttempt) 'lastExamAt': FieldValue.serverTimestamp(),
+            if (recordRankAwarded)
+              'rankAwardedAt': FieldValue.serverTimestamp(),
             'lastSeen': FieldValue.serverTimestamp(),
             'updatedAt': FieldValue.serverTimestamp(),
           }, SetOptions(merge: true));
@@ -2054,14 +2232,13 @@ class PaliChatService {
         superAdmin ||
         admin ||
         teacher ||
-        level == 'intermediate' ||
-        level == 'advanced';
+        canLevelPublishPaliPost(level);
 
     if (!qualified) {
       return PaliPostEligibility(
         canPost: false,
-        reason: 'beginner_locked',
-        paliLevel: level,
+        reason: 'rank_locked',
+        paliLevel: normalizePaliLevel(level),
         isTeacher: teacher,
         isAdmin: admin,
         isSuperAdmin: superAdmin,
@@ -2183,7 +2360,8 @@ class PaliChatService {
       if (eligibility.reason == 'email_unverified') {
         throw StateError('POST_EMAIL_UNVERIFIED');
       }
-      if (eligibility.reason == 'beginner_locked') {
+      if (eligibility.reason == 'rank_locked' ||
+          eligibility.reason == 'beginner_locked') {
         throw StateError('POST_QUALIFICATION_REQUIRED');
       }
       if (eligibility.reason == 'daily_limit') {
@@ -2308,6 +2486,35 @@ class PaliChatService {
       );
     }
     await ref.update(update);
+  }
+
+  static Future<void> setAcceptedCorrection({
+    required String momentId,
+    String? commentId,
+  }) async {
+    if (!isFirebaseReady || momentId.isEmpty) return;
+    final ref = FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId);
+    if (commentId == null || commentId.isEmpty) {
+      await ref.update({'acceptedCommentId': FieldValue.delete()});
+    } else {
+      await ref.update({'acceptedCommentId': commentId});
+    }
+  }
+
+  static Stream<List<PublicUserProfile>> watchTopScholars({int limit = 15}) {
+    if (!isFirebaseReady) return Stream.value(const <PublicUserProfile>[]);
+    return FirebaseFirestore.instance
+        .collection('user_profiles')
+        .orderBy('xp', descending: true)
+        .limit(limit)
+        .snapshots()
+        .map(
+          (snap) => [
+            for (final d in snap.docs) PublicUserProfile.fromFirestore(d),
+          ],
+        );
   }
 
   static Future<void> reportMoment({

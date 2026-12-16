@@ -38,7 +38,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   bool _showPersonalInfo = true;
   bool _profilePublic = true;
   PaliChatScript _preferredScript = PaliChatScript.myanmar;
-  String _paliLevel = 'beginner';
+  String _paliLevel = 'vidu';
+  DateTime? _rankAwardedAt;
   int? _avatarColor;
   String? _avatarIcon;
   String _coverTheme = 'saffron';
@@ -78,6 +79,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final vassa = await PaliChatService.getSavedVassa();
     final createdYear = await PaliChatService.getSavedProfileCreatedYear();
     final lastExamAt = await PaliChatService.getLastLevelExamAt();
+    final awardedAt = await PaliChatService.getRankAwardedAt();
     final showPersonal = await PaliChatService.getShowPersonalInfo();
     final profilePublic = await PaliChatService.getProfilePublic();
     final blocked = await PaliChatService.getBlockedUserIds();
@@ -94,6 +96,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       _savedVassa = vassa;
       _profileCreatedYear = createdYear;
       _lastLevelExamAt = lastExamAt;
+      _rankAwardedAt = awardedAt;
       _showPersonalInfo = showPersonal;
       _profilePublic = profilePublic;
       _preferredScript = script;
@@ -406,14 +409,14 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final isMm = widget.isMyanmar;
     if (_lastLevelExamAt != null) {
       final daysPassed = DateTime.now().difference(_lastLevelExamAt!).inDays;
-      if (daysPassed < 7) {
-        final remaining = 7 - daysPassed;
+      if (daysPassed < kLevelExamCooldownDays) {
+        final remaining = kLevelExamCooldownDays - daysPassed;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
               isMm
-                  ? 'အဆင့်တက်စာမေးပွဲကို နောက် $remaining ရက်အကြာမှ ထပ်ဖြေနိုင်ပါမည်။'
-                  : 'You can retake the Level-Up Exam in $remaining day(s).',
+                  ? 'လစဉ် အဆင့်တက်စာမေးပွဲကို နောက် $remaining ရက်အကြာမှ ထပ်ဖြေနိုင်ပါမည်။'
+                  : 'You can retake the Monthly Level-Up Exam in $remaining day(s).',
             ),
           ),
         );
@@ -430,38 +433,40 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
           ),
         );
     if (result == null || !mounted) return;
-    await PaliChatService.setLastLevelExamNow();
-    const rankOrder = {'beginner': 0, 'intermediate': 1, 'advanced': 2};
-    final oldRank = rankOrder[_paliLevel] ?? 0;
-    final newRank = rankOrder[result.level] ?? 0;
-    if (newRank > oldRank) {
+    final oldRank = paliRankIndex(_paliLevel);
+    final newRank = paliRankIndex(result.level);
+    final upgraded = newRank > oldRank;
+    if (upgraded) {
       await PaliChatService.setSavedPaliLevel(result.level);
-      await PaliChatService.recordActivity(xpGain: 40);
-      await PaliChatService.syncPublicProfile(paliLevel: result.level);
-      if (!mounted) return;
+      await PaliChatService.recordActivity(xpGain: 50);
+    }
+    await PaliChatService.setLastLevelExamNow(rankUpgraded: upgraded);
+    if (!mounted) return;
+    if (upgraded) {
+      final meta = paliRankMeta(result.level);
       setState(() {
         _paliLevel = result.level;
         _lastLevelExamAt = DateTime.now();
-        _xp += 40;
+        _rankAwardedAt = DateTime.now();
+        _xp += 50;
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             isMm
-                ? 'သာဓု! (${result.score}/9 မှန်) အဆင့်တက်သွားပြီး +40 XP ရရှိပါပြီ!'
-                : 'Sādhu! (${result.score}/9) Level upgraded +40 XP!',
+                ? 'သာဓု! (${result.score}/10 မှန်) ${meta.titleMm} အဆင့်သို့ တက်လှမ်းပြီး +50 XP ရရှိပါပြီ!'
+                : 'Sādhu! (${result.score}/10) Promoted to ${meta.titleEn} (+50 XP)!',
           ),
         ),
       );
     } else {
-      if (!mounted) return;
       setState(() => _lastLevelExamAt = DateTime.now());
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             isMm
-                ? 'ရမှတ် ${result.score}/9 — လက်ရှိအဆင့်အတိုင်း ဆက်လက်လေ့ကျင့်ပါ။'
-                : 'Score ${result.score}/9 — Keep practicing and try again next week!',
+                ? 'ရမှတ် ${result.score}/10 (အောင်မှတ် ၈/၁၀) — နောက် ၁ လအကြာတွင် ထပ်မံဖြေဆိုနိုင်ပါသည်။'
+                : 'Score ${result.score}/10 (need 8/10) — Keep studying and try again next month!',
           ),
         ),
       );
@@ -630,11 +635,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         ? previewName.characters.first.toUpperCase()
         : 'P';
 
-    final levelTitle = switch (_paliLevel) {
-      'intermediate' => isMm ? 'အလယ်အလတ်' : 'Intermediate',
-      'advanced' => isMm ? 'ကျွမ်းကျင်' : 'Advanced',
-      _ => isMm ? 'အခြေခံ' : 'Beginner',
-    };
+    final levelTitle = paliRankMeta(_paliLevel).label(isMm);
 
     return Scaffold(
       appBar: AppBar(
@@ -1123,60 +1124,189 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                           ],
                         ),
                         const Divider(height: 24),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                isMm ? 'ပါဠိလေ့လာမှု အဆင့်' : 'Pāḷi Level',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.bold,
+                        Builder(
+                          builder: (context) {
+                            final rank = paliRankMeta(_paliLevel);
+                            final rankColor = Color(rank.colorValue);
+                            final nextRank = nextPaliRank(_paliLevel);
+                            final daysLeft = _lastLevelExamAt == null
+                                ? 0
+                                : (kLevelExamCooldownDays -
+                                          DateTime.now()
+                                              .difference(_lastLevelExamAt!)
+                                              .inDays)
+                                      .clamp(0, kLevelExamCooldownDays);
+                            return Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: rankColor.withValues(alpha: 0.08),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: rankColor.withValues(alpha: 0.35),
                                 ),
                               ),
-                            ),
-                            Icon(
-                              Icons.lock_outline_rounded,
-                              size: 16,
-                              color: colors.onSurfaceVariant,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Chip(
-                              avatar: const Icon(
-                                Icons.workspace_premium_rounded,
-                                size: 18,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(7),
+                                        decoration: BoxDecoration(
+                                          color: rankColor.withValues(
+                                            alpha: 0.16,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          rank.icon,
+                                          color: rankColor,
+                                          size: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              isMm
+                                                  ? '📜 ပါဠိပညာရှင် ဘွဲ့လက်မှတ်'
+                                                  : '📜 Pāḷi Scholar Rank Card',
+                                              style: theme.textTheme.labelSmall
+                                                  ?.copyWith(
+                                                    color:
+                                                        colors.onSurfaceVariant,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                            ),
+                                            Text(
+                                              isMm
+                                                  ? 'အဆင့် ${rank.tier}/6 — ${rank.titleMm}'
+                                                  : 'Rank ${rank.tier}/6 · ${rank.titleEn}',
+                                              style: theme.textTheme.titleMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w800,
+                                                    color: rankColor,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.lock_outline_rounded,
+                                        size: 16,
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 10),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(99),
+                                    child: LinearProgressIndicator(
+                                      value: rank.tier / kPaliRanks.length,
+                                      minHeight: 7,
+                                      color: rankColor,
+                                      backgroundColor:
+                                          rankColor.withValues(alpha: 0.16),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 4,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 3,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: rank.canPublishPosts
+                                              ? Colors.green.withValues(
+                                                  alpha: 0.14,
+                                                )
+                                              : colors.surfaceContainerHighest,
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          rank.canPublishPosts
+                                              ? (isMm
+                                                    ? '✅ ပါဠိပို့စ် တင်ခွင့် ပွင့်ပြီး'
+                                                    : '✅ Pāḷi Posts unlocked')
+                                              : (isMm
+                                                    ? '🔒 မဟာပဏ္ဍိတ (အဆင့် ၅) တွင် ပို့စ်တင်ခွင့် ပွင့်မည်'
+                                                    : '🔒 Posts unlock at Mahāpaṇḍita (Rank 5)'),
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: rank.canPublishPosts
+                                                    ? Colors.green.shade800
+                                                    : colors.onSurfaceVariant,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                        ),
+                                      ),
+                                      if (_rankAwardedAt != null)
+                                        Text(
+                                          isMm
+                                              ? 'ရရှိရက်: ${_rankAwardedAt!.day}/${_rankAwardedAt!.month}/${_rankAwardedAt!.year}'
+                                              : 'Awarded: ${_rankAwardedAt!.day}/${_rankAwardedAt!.month}/${_rankAwardedAt!.year}',
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: colors.onSurfaceVariant,
+                                              ),
+                                        ),
+                                    ],
+                                  ),
+                                  if (nextRank != null) ...[
+                                    const SizedBox(height: 10),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            daysLeft > 0
+                                                ? (isMm
+                                                      ? 'နောက်စာမေးပွဲ (${nextRank.titleMm}) — နောက် $daysLeft ရက်အကြာ'
+                                                      : 'Next exam (${nextRank.titleEn}) in $daysLeft day(s)')
+                                                : (isMm
+                                                      ? 'နောက်အဆင့် (${nextRank.titleMm}) စာမေးပွဲ ဖြေဆိုနိုင်ပြီ'
+                                                      : 'Ready for ${nextRank.titleEn} Monthly Exam'),
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color:
+                                                      colors.onSurfaceVariant,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        FilledButton.tonalIcon(
+                                          key: const Key(
+                                            'chat_profile_level_exam_btn',
+                                          ),
+                                          onPressed: _launchLevelUpExam,
+                                          icon: const Icon(
+                                            Icons.quiz_rounded,
+                                            size: 16,
+                                          ),
+                                          label: Text(
+                                            isMm ? 'စာမေးပွဲ' : 'Exam',
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ],
                               ),
-                              label: Text(
-                                _paliLevel == 'advanced'
-                                    ? (isMm ? 'အဆင့်မြင့် — ပဏ္ဍိတ' : 'Advanced · Paṇḍita')
-                                    : _paliLevel == 'intermediate'
-                                        ? (isMm ? 'အလယ်အလတ် — ဝိဒူ' : 'Intermediate · Vidū')
-                                        : (isMm ? 'အခြေခံ — သိဿ' : 'Beginner · Sissa'),
-                                style: const TextStyle(fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                            const Spacer(),
-                            if (_paliLevel != 'advanced')
-                              FilledButton.tonalIcon(
-                                key: const Key('chat_profile_level_exam_btn'),
-                                onPressed: _launchLevelUpExam,
-                                icon: const Icon(Icons.quiz_rounded, size: 17),
-                                label: Text(
-                                  isMm ? 'အဆင့်တက် ဖြေမည်' : 'Level-Up Exam',
-                                ),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          isMm
-                              ? 'အဆင့်ကို ကိုယ်တိုင်ပြောင်းမရပါ။ အဆင့်တက်စာမေးပွဲ အောင်မြင်မှသာ တိုးမြှင့်ပေးပါမည်။'
-                              : 'Level is locked. Pass the Level-Up Exam to advance your rank.',
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
+                            );
+                          },
                         ),
                       ],
                     ),

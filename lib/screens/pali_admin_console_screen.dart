@@ -379,7 +379,9 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                     ],
                   ],
                 ),
-                subtitle: Text('${u.paliLevel} • ${u.xp} XP'),
+                subtitle: Text(
+                  '${paliRankMeta(u.paliLevel).label(isMm)} • ${u.xp} XP',
+                ),
                 trailing: PopupMenuButton<String>(
                   onSelected: (action) async {
                     switch (action) {
@@ -683,18 +685,30 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
               : 'Set Pāḷi Level for ${u.displayName}',
         ),
         children: [
-          for (final lvl in const [
-            ('beginner', 'အခြေခံ — သိဿ', 'Beginner · Sissa'),
-            ('intermediate', 'အလယ်အလတ် — ဝိဒူ', 'Intermediate · Vidū'),
-            ('advanced', 'အဆင့်မြင့် — ပဏ္ဍိတ', 'Advanced · Paṇḍita'),
-          ])
+          for (final rank in kPaliRanks)
             SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, lvl.$1),
+              onPressed: () => Navigator.pop(ctx, rank.id),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Text(
-                  isMm ? lvl.$2 : lvl.$3,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                child: Row(
+                  children: [
+                    Icon(rank.icon, size: 18, color: Color(rank.colorValue)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        isMm
+                            ? 'အဆင့် ${rank.tier} — ${rank.titleMm}'
+                            : 'Rank ${rank.tier} · ${rank.titleEn}',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    if (rank.canPublishPosts)
+                      Icon(
+                        Icons.edit_note_rounded,
+                        size: 16,
+                        color: Color(rank.colorValue),
+                      ),
+                  ],
                 ),
               ),
             ),

@@ -251,6 +251,133 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
     explainMm: 'နာမ်ပုဒ် “ဓမ္မ” နောက်၌ “ဏိက (-ika)” တဒ္ဓိတ်ပစ္စည်းဆက်ထားသော တဒ္ဓိတ်ပုဒ်ဖြစ်သည်။',
     explainEn: 'Adding secondary suffix -ika to noun dhamma forms the Taddhita derivative dhammiko.',
   ),
+  // ── TIER 4-5: PAṆḌITA / MAHĀPAṆḌITA (10-12) ──
+  _PlacementQuestion(
+    tier: 'pandita',
+    promptMm: 'အောက်ပါ သန္ဓိစပ်ပုံမှန်ကို ရွေးချယ်ပါ။',
+    promptEn: 'Choose the correct Sandhi (euphonic combination).',
+    paliMm: 'တထာ + ဧဝ → ?',
+    paliRoman: 'tathā + eva → ?',
+    optionsMm: ['တထေဝ', 'တထာဝ', 'တထောဝ', 'တထိဝ'],
+    optionsEn: ['tatheva', 'tathāva', 'tathova', 'tathiva'],
+    correctIndex: 0,
+    explainMm: 'သရသန္ဓိအရ “အာ + ဧ” ပေါင်းလျှင် ရှေ့သရကျေ၍ “တထေဝ” (ထိုနည်းတူသာလျှင်) ဖြစ်သည်။',
+    explainEn: 'By vowel sandhi, tathā + eva elides the preceding vowel to form tatheva.',
+  ),
+  _PlacementQuestion(
+    tier: 'mahapandita',
+    promptMm: '“မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ” ဟူသော ဓမ္မပဒဂါထာ၌ “မနောပုဗ္ဗင်္ဂမာ” သည် မည်သည့်သမာသ်နည်း?',
+    promptEn: 'In "Manopubbaṅgamā dhammā", what type of compound is "manopubbaṅgamā"?',
+    paliMm: 'မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ။',
+    paliRoman: 'Manopubbaṅgamā dhammā.',
+    optionsMm: [
+      'ဒွန္ဒသမာသ် (Dvanda)',
+      'ဗဟုဗ္ဗီဟိသမာသ် (Bahubbīhi)',
+      'အဗျယီဘာဝသမာသ် (Avyayībhāva)',
+      'ဒိဂုသမာသ် (Digu)',
+    ],
+    optionsEn: [
+      'Dvanda (copulative)',
+      'Bahubbīhi (possessive/relative)',
+      'Avyayībhāva (adverbial)',
+      'Digu (numerical)',
+    ],
+    correctIndex: 1,
+    explainMm: 'စိတ်လျှင် ရှေ့သွားရှိကုန်သော (တရားတို့) ဟု အခြားပုဒ်အနက်ကို ပြသောကြောင့် ဗဟုဗ္ဗီဟိသမာသ်ဖြစ်သည်။',
+    explainEn: 'It qualifies dhammā ("having mind as forerunner"), making it a Bahubbīhi compound.',
+  ),
+  _PlacementQuestion(
+    tier: 'mahapandita',
+    promptMm: 'ကမ္မဝါစက (Passive Voice) ဝါကျမှန်ကို ရွေးချယ်ပါ။',
+    promptEn: 'Identify the grammatically correct Passive Voice sentence.',
+    paliMm: '“ရဟန်းသည် တရားကို ဟောအပ်၏။”',
+    paliRoman: '"The Dhamma is taught by the monk."',
+    optionsMm: [
+      'ဘိက္ခု ဓမ္မံ ဒေသေတိ။',
+      'ဘိက္ခုနာ ဓမ္မော ဒေသိယတိ။',
+      'ဘိက္ခုနာ ဓမ္မံ ဒေသိယတိ။',
+      'ဘိက္ခုဿ ဓမ္မော ဒေသေတိ။',
+    ],
+    optionsEn: [
+      'Bhikkhu dhammaṃ deseti.',
+      'Bhikkhunā dhammo desiyati.',
+      'Bhikkhunā dhammaṃ desiyati.',
+      'Bhikkhussa dhammo deseti.',
+    ],
+    correctIndex: 1,
+    explainMm: 'ကမ္မဝါစကဝါကျတွင် ကတ္တားကို တတိယာ (ဘိက္ခုနာ)၊ ကံကို ပထမာ (ဓမ္မော) နှင့် ကြိယာကို ယ-ပစ္စည်း (ဒေသိယတိ) ထားရသည်။',
+    explainEn: 'In passive voice, the agent is Instrumental (bhikkhunā), subject is Nominative (dhammo), and verb takes passive -iya- (desiyati).',
+  ),
+];
+
+/// Extra elite questions for Level 5→6 (`မဟာပဏ္ဍိတ → အဂ္ဂမဟာပဏ္ဍိတ`) Monthly Exam.
+const List<_PlacementQuestion> _kEliteScholarQuestions = [
+  _PlacementQuestion(
+    tier: 'aggamahapandita',
+    promptMm: '“အပ္ပမာဒေါ အမတပဒံ” ၌ “အမတပဒံ” ၏ ဝိဂြိုဟ်မှန်မှာ အဘယ်နည်း?',
+    promptEn: 'In "Appamādo amatapadaṃ", how is the compound "amatapadaṃ" analyzed?',
+    paliMm: 'အပ္ပမာဒေါ အမတပဒံ။',
+    paliRoman: 'Appamādo amatapadaṃ.',
+    optionsMm: [
+      'အမတဿ ပဒံ (ဆဋ္ဌီတပ္ပုရိသ် — နိဗ္ဗာန်၏ အကြောင်း)',
+      'အမတဉ္စ ပဒဉ္စ (ဒွန္ဒသမာသ်)',
+      'အမတေန ပဒံ (တတိယာတပ္ပုရိသ်)',
+      'အမတမှာ ပဒံ (ပဉ္စမီတပ္ပုရိသ်)',
+    ],
+    optionsEn: [
+      'amatassa padaṃ (Genitive Tappurisa — path/cause of the Deathless)',
+      'amatañca padañca (Dvanda)',
+      'amatena padaṃ (Instrumental Tappurisa)',
+      'amatamhā padaṃ (Ablative Tappurisa)',
+    ],
+    correctIndex: 0,
+    explainMm: 'အဋ္ဌကထာအရ အမတဿ ပဒံ (မသေရာနိဗ္ဗာန်၏ အကြောင်းတရား) ဟု ဆဋ္ဌီတပ္ပုရိသ်သမာသ် ဝိဂြိုဟ်ပြုသည်။',
+    explainEn: 'According to the commentary, amatapadaṃ is a Genitive Tappurisa: amatassa padaṃ (path to the Deathless).',
+  ),
+  _PlacementQuestion(
+    tier: 'aggamahapandita',
+    promptMm: 'ကာရိတ်ကြိယာ (Causative Verb) ပါဝင်သော ဝါကျမှန်ကို ရွေးပါ။',
+    promptEn: 'Choose the sentence containing a Causative (Kārita) verb.',
+    paliMm: '“ဆရာသည် တပည့်ကို ပါဠိစာ သင်စေ၏။”',
+    paliRoman: '"The teacher causes the student to study Pāḷi."',
+    optionsMm: [
+      'အာစရိယော သိဿံ ပါဠိံ ပဌတိ။',
+      'အာစရိယော သိဿံ ပါဠိံ ပါဌေတိ။',
+      'အာစရိယေန သိဿော ပါဠိံ ပဌိ။',
+      'အာစရိယော သိဿဿ ပါဠိံ ပဌိဿတိ။',
+    ],
+    optionsEn: [
+      'Ācariyo sissaṃ pāḷiṃ paṭhati.',
+      'Ācariyo sissaṃ pāḷiṃ pāṭheti.',
+      'Ācariyena sisso pāḷiṃ paṭhi.',
+      'Ācariyo sissassa pāḷiṃ paṭhissati.',
+    ],
+    correctIndex: 1,
+    explainMm: 'ပဌ်-ဓာတ်ကို ဏေ-ပစ္စည်းသက်၍ အာဒိဝုဒ္ဓိပြုလျှင် “ပါဌေတိ” (ဖတ်စေ၏/သင်စေ၏) ကာရိတ်ကြိယာ ဖြစ်သည်။',
+    explainEn: 'Adding causative -e with root-vowel strengthening to √paṭh yields pāṭheti ("causes to read/study").',
+  ),
+  _PlacementQuestion(
+    tier: 'aggamahapandita',
+    promptMm: 'အောက်ပါဝါကျရှိ သဒ္ဒါအမှားကို ထောက်ပြပါ။',
+    promptEn: 'Spot the grammatical error in this Pāḷi sentence.',
+    paliMm: 'သဗ္ဗေ သတ္တာ သုခိတော ဟောန္တု။',
+    paliRoman: 'Sabbe sattā sukhito hontu.',
+    optionsMm: [
+      'သဗ္ဗေ မှားသည် (သဗ္ဗော ဖြစ်ရမည်)',
+      'သုခိတော မှားသည် (သုခိတာ ဗဟုဝုစ် ဖြစ်ရမည်)',
+      'ဟောန္တု မှားသည် (ဟောတု ဖြစ်ရမည်)',
+      'အမှားမရှိပါ',
+    ],
+    optionsEn: [
+      'sabbe is wrong (should be sabbo)',
+      'sukhito is wrong (must agree in plural: sukhitā)',
+      'hontu is wrong (should be hotu)',
+      'No error',
+    ],
+    correctIndex: 1,
+    explainMm: '“သဗ္ဗေ သတ္တာ” သည် ဗဟုဝုစ်ဖြစ်သဖြင့် ဝိသေသနပုဒ်မှာလည်း “သုခိတာ” (ဗဟုဝုစ်) ဖြင့် လိင်ဝုစ်တူညီရမည်။',
+    explainEn: 'The predicate adjective must agree in number with plural subject sabbe sattā → sukhitā.',
+  ),
 ];
 
 class PaliChatOnboardingScreen extends StatefulWidget {
@@ -307,7 +434,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
   int? _selectedOption;
   int _quizScore = 0;
   bool _quizCompleted = false;
-  String _assignedLevel = 'beginner';
+  String _assignedLevel = 'vidu';
   int _earnedStarterXp = 20;
 
   // Step 4: Finishing
@@ -428,37 +555,19 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
   }
 
   String _levelTitle(String level) {
-    switch (level) {
-      case 'advanced':
-        return _t('အဆင့်မြင့် — ပဏ္ဍိတ', 'Advanced · Paṇḍita');
-      case 'intermediate':
-        return _t('အလယ်အလတ် — ဝိဒူ', 'Intermediate · Vidū');
-      default:
-        return _t('အခြေခံ — သိဿ', 'Beginner · Sissa');
-    }
+    final meta = paliRankMeta(level);
+    return _t(
+      'အဆင့် ${meta.tier} — ${meta.titleMm}',
+      'Rank ${meta.tier} · ${meta.titleEn}',
+    );
   }
 
   String _tierBadgeLabel(String tier) {
-    switch (tier) {
-      case 'advanced':
-        return _t('အဆင့်မြင့်', 'Advanced');
-      case 'intermediate':
-        return _t('အလယ်အလတ်', 'Intermediate');
-      default:
-        return _t('အခြေခံ', 'Beginner');
-    }
+    final meta = paliRankMeta(tier);
+    return _t(meta.titleMm, meta.titleEn);
   }
 
-  Color _tierBadgeColor(String tier) {
-    switch (tier) {
-      case 'advanced':
-        return const Color(0xFFB71C1C);
-      case 'intermediate':
-        return const Color(0xFFEF6C00);
-      default:
-        return const Color(0xFF2E7D32);
-    }
-  }
+  Color _tierBadgeColor(String tier) => Color(paliRankMeta(tier).colorValue);
 
   String _friendlyAuthError(Object error) {
     if (error is FirebaseAuthException) {
@@ -699,14 +808,20 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     } else {
       String level;
       int xp;
-      if (_quizScore >= 7) {
-        level = 'advanced';
-        xp = 100;
+      if (_quizScore >= 10) {
+        level = 'mahapandita';
+        xp = 120;
+      } else if (_quizScore >= 8) {
+        level = 'pandita';
+        xp = 90;
+      } else if (_quizScore >= 6) {
+        level = 'aggamahavidu';
+        xp = 70;
       } else if (_quizScore >= 4) {
-        level = 'intermediate';
-        xp = 50;
+        level = 'mahavidu';
+        xp = 45;
       } else {
-        level = 'beginner';
+        level = 'vidu';
         xp = 20;
       }
       setState(() {
@@ -732,14 +847,22 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
               Text(
                 _t(
                   'ကိုယ်တိုင် ပါဠိအဆင့် ရွေးချယ်ပါ',
-                  'Choose your Pāḷi level',
+                  'Choose your starting Pāḷi rank',
                 ),
                 style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
+              const SizedBox(height: 4),
+              Text(
+                _t(
+                  'မဟာပဏ္ဍိတနှင့် အဂ္ဂမဟာပဏ္ဍိတ အဆင့်များကို စာမေးပွဲဖြေဆိုအောင်မြင်မှ ရရှိနိုင်ပါသည်။',
+                  'Mahāpaṇḍita & Aggamahāpaṇḍita require passing the exam.',
+                ),
+                style: Theme.of(ctx).textTheme.bodySmall,
+              ),
               const SizedBox(height: 12),
-              for (final lvl in const ['beginner', 'intermediate', 'advanced'])
+              for (final lvl in const ['vidu', 'mahavidu', 'aggamahavidu'])
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
@@ -750,11 +873,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                       ),
                     ),
                     leading: Icon(
-                      lvl == 'advanced'
-                          ? Icons.workspace_premium_rounded
-                          : lvl == 'intermediate'
-                              ? Icons.school_rounded
-                              : Icons.spa_rounded,
+                      paliRankMeta(lvl).icon,
+                      color: Color(paliRankMeta(lvl).colorValue),
                     ),
                     title: Text(
                       _levelTitle(lvl),
@@ -771,10 +891,10 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     if (chosen == null || !mounted) return;
     setState(() {
       _assignedLevel = chosen;
-      _earnedStarterXp = chosen == 'advanced'
-          ? 60
-          : chosen == 'intermediate'
-              ? 40
+      _earnedStarterXp = chosen == 'aggamahavidu'
+          ? 50
+          : chosen == 'mahavidu'
+              ? 35
               : 20;
       _quizCompleted = false;
       _step = 4;
@@ -2182,7 +2302,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
   }
 }
 
-/// Standalone 9-question 3-tier Pāḷi Level-Up Exam launched from ChatProfileScreen.
+/// Standalone 10-question Monthly Level-Up Exam targeting the next Pāḷi Scholar Rank.
+/// Pass threshold: >= 8/10 (80%). Cooldown: 30 days (synced to Firestore).
 class PaliLevelExamScreen extends StatefulWidget {
   final bool isMyanmar;
   final String currentLevel;
@@ -2198,13 +2319,34 @@ class PaliLevelExamScreen extends StatefulWidget {
 }
 
 class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
+  late final PaliRankMeta? _targetRank;
+  late final List<_PlacementQuestion> _questions;
   int _index = 0;
   int? _selected;
   int _score = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    _targetRank = nextPaliRank(widget.currentLevel);
+    final tier = _targetRank?.tier ?? 6;
+    final pool = <_PlacementQuestion>[
+      ..._kPlacementQuestions,
+      ..._kEliteScholarQuestions,
+    ];
+    // Pick 10 progressively harder questions tailored to the target rank
+    if (tier <= 2) {
+      _questions = pool.take(10).toList();
+    } else if (tier <= 4) {
+      _questions = pool.skip(2).take(10).toList();
+    } else {
+      _questions = pool.skip(pool.length - 10).toList();
+    }
+  }
+
   void _pick(int idx) {
     if (_selected != null) return;
-    final correct = idx == _kPlacementQuestions[_index].correctIndex;
+    final correct = idx == _questions[_index].correctIndex;
     setState(() {
       _selected = idx;
       if (correct) _score++;
@@ -2212,17 +2354,17 @@ class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
   }
 
   void _next() {
-    if (_index + 1 < _kPlacementQuestions.length) {
+    if (_index + 1 < _questions.length) {
       setState(() {
         _index++;
         _selected = null;
       });
     } else {
-      final earnedLevel = _score >= 7
-          ? 'advanced'
-          : _score >= 4
-              ? 'intermediate'
-              : 'beginner';
+      final passNeeded = (_questions.length * 0.8).ceil(); // 8/10
+      final passed = _score >= passNeeded && _targetRank != null;
+      final earnedLevel = passed
+          ? _targetRank.id
+          : normalizePaliLevel(widget.currentLevel);
       Navigator.of(context).pop((level: earnedLevel, score: _score));
     }
   }
@@ -2231,25 +2373,60 @@ class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
   Widget build(BuildContext context) {
     final isMm = widget.isMyanmar;
     final cs = Theme.of(context).colorScheme;
-    final q = _kPlacementQuestions[_index];
+    final q = _questions[_index];
     final options = isMm ? q.optionsMm : q.optionsEn;
     final quote = isMm ? q.paliMm : q.paliRoman;
+    final targetLabel = _targetRank?.label(isMm) ?? '';
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
           isMm
-              ? 'အဆင့်တက် စာမေးပွဲ (${_index + 1}/${_kPlacementQuestions.length})'
-              : 'Level-Up Exam (${_index + 1}/${_kPlacementQuestions.length})',
+              ? 'လစဉ်စာမေးပွဲ (${_index + 1}/${_questions.length})'
+              : 'Monthly Exam (${_index + 1}/${_questions.length})',
         ),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
         children: [
+          if (targetLabel.isNotEmpty)
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: Color(_targetRank!.colorValue).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: Color(_targetRank.colorValue).withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    _targetRank.icon,
+                    size: 18,
+                    color: Color(_targetRank.colorValue),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      isMm
+                          ? 'ရည်မှန်းအဆင့် — $targetLabel (အောင်မှတ် ၈/၁၀)'
+                          : 'Target Rank: $targetLabel (Pass: 8/10)',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        color: Color(_targetRank.colorValue),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ClipRRect(
             borderRadius: BorderRadius.circular(99),
             child: LinearProgressIndicator(
-              value: (_index + 1) / _kPlacementQuestions.length,
+              value: (_index + 1) / _questions.length,
               minHeight: 7,
               backgroundColor: cs.surfaceContainerHighest,
             ),
@@ -2377,7 +2554,7 @@ class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
               ),
               icon: const Icon(Icons.arrow_forward_rounded),
               label: Text(
-                _index + 1 < _kPlacementQuestions.length
+                _index + 1 < _questions.length
                     ? (isMm ? 'နောက်မေးခွန်း' : 'Next Question')
                     : (isMm ? 'ရလဒ်ကြည့်မည်' : 'See Result'),
                 style: const TextStyle(fontWeight: FontWeight.w700),

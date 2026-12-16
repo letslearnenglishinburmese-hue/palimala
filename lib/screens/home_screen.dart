@@ -10,6 +10,7 @@ import '../pali_transliteration.dart';
 import '../remote_app_config.dart';
 import '../services/learning_stats_service.dart';
 import '../services/notification_service.dart';
+import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/language_mode_switcher.dart';
 import '../widgets/word_share_dialog.dart';
@@ -79,6 +80,10 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _lessonRetryError;
   VocabNotificationPrefs _notiPrefs = const VocabNotificationPrefs();
   Set<String> _seenAdminIds = {};
+  int _dailyGoalMinutes = 15;
+  int _streakDays = 0;
+  int _scholarXp = 0;
+  String _scholarLevel = 'vidu';
 
   List<MainCategory> get _dailyLearningCategories => appData
       .where((category) => !_dailyLearningExcludedIds.contains(category.id))
@@ -94,7 +99,21 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     unawaited(_loadDailyLearningCategories());
     unawaited(_loadNotificationState());
+    unawaited(_loadDailyGoalSummary());
     unawaited(LearningStatsService.recordDailyActive());
+  }
+
+  Future<void> _loadDailyGoalSummary() async {
+    final goal = await PaliChatService.getSavedDailyGoalMinutes();
+    final stats = await PaliChatService.getStreakAndXp();
+    final level = await PaliChatService.getSavedPaliLevel();
+    if (!mounted) return;
+    setState(() {
+      _dailyGoalMinutes = goal;
+      _streakDays = stats.streakDays;
+      _scholarXp = stats.xp;
+      _scholarLevel = level;
+    });
   }
 
   Future<void> _loadNotificationState() async {
@@ -794,11 +813,92 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
+        _buildDailyStudyGoalCard(isMm),
+        const SizedBox(height: 12),
         _buildQuoteOfTheDayCard(isMm, today),
         const SizedBox(height: 12),
         _buildGrammarReferenceCard(isMm),
       ],
+    );
+  }
+
+  Widget _buildDailyStudyGoalCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    final rank = paliRankMeta(_scholarLevel);
+    final rankColor = Color(rank.colorValue);
+    return Card(
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: rankColor.withValues(alpha: 0.35),
+          width: 1.1,
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(9),
+              decoration: BoxDecoration(
+                color: rankColor.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(rank.icon, color: rankColor, size: 22),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isMm
+                        ? '🎯 နေ့စဉ်လေ့လာရေး ရည်မှန်းချက် ($_dailyGoalMinutes မိနစ်)'
+                        : '🎯 Daily Study Goal ($_dailyGoalMinutes min/day)',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13.5,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 2,
+                    children: [
+                      Text(
+                        '${rank.label(isMm)} (${rank.tier}/6)',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: rankColor,
+                        ),
+                      ),
+                      Text(
+                        isMm ? '🔥 $_streakDays ရက်ဆက်' : '🔥 $_streakDays d streak',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(
+                        '⭐ $_scholarXp XP',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

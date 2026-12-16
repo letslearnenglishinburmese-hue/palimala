@@ -1042,14 +1042,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     if (!mounted) return;
     if (lastExam != null) {
       final elapsed = DateTime.now().difference(lastExam);
-      if (elapsed.inDays < 7) {
-        final remaining = 7 - elapsed.inDays;
+      if (elapsed.inDays < kLevelExamCooldownDays) {
+        final remaining = kLevelExamCooldownDays - elapsed.inDays;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
               isMm
-                  ? 'အဆင့်တက်စာမေးပွဲကို နောက် $remaining ရက်အကြာမှ ထပ်ဖြေနိုင်ပါမည်။'
-                  : 'You can retake the Level-Up Exam in $remaining day(s).',
+                  ? 'လစဉ် အဆင့်တက်စာမေးပွဲကို နောက် $remaining ရက်အကြာမှ ထပ်ဖြေနိုင်ပါမည်။'
+                  : 'You can retake the Monthly Level-Up Exam in $remaining day(s).',
             ),
           ),
         );
@@ -1068,33 +1068,34 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           ),
         );
     if (result == null || !mounted) return;
-    await PaliChatService.setLastLevelExamNow();
-    const rankOrder = {'beginner': 0, 'intermediate': 1, 'advanced': 2};
-    final oldRank = rankOrder[currentLevel] ?? 0;
-    final newRank = rankOrder[result.level] ?? 0;
-    if (newRank > oldRank) {
+    final oldRank = paliRankIndex(currentLevel);
+    final newRank = paliRankIndex(result.level);
+    final upgraded = newRank > oldRank;
+    if (upgraded) {
       await PaliChatService.setSavedPaliLevel(result.level);
-      await PaliChatService.recordActivity(xpGain: 40);
-      await PaliChatService.syncPublicProfile(paliLevel: result.level);
-      if (!mounted) return;
+      await PaliChatService.recordActivity(xpGain: 50);
+    }
+    await PaliChatService.setLastLevelExamNow(rankUpgraded: upgraded);
+    if (!mounted) return;
+    if (upgraded) {
+      final meta = paliRankMeta(result.level);
       setState(() => _postsRefreshTick++);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             isMm
-                ? 'သာဓု! (${result.score}/9 မှန်) အဆင့်တက်သွားပြီး ပါဠိပို့စ် တင်ခွင့် ပွင့်သွားပါပြီ! (+40 XP)'
-                : 'Sādhu! (${result.score}/9) Level upgraded — Pāḷi posting unlocked! (+40 XP)',
+                ? 'သာဓု! (${result.score}/10 မှန်) ${meta.titleMm} အဆင့်သို့ တက်လှမ်းပြီး +50 XP ရရှိပါပြီ!'
+                : 'Sādhu! (${result.score}/10) Promoted to ${meta.titleEn} (+50 XP)!',
           ),
         ),
       );
     } else {
-      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             isMm
-                ? '${result.score}/9 မှန်ပါသည်။ နောက် ၇ ရက်အကြာတွင် ထပ်မံကြိုးစားနိုင်ပါသည်။'
-                : 'Scored ${result.score}/9. You can try again in 7 days.',
+                ? '${result.score}/10 မှန်ပါသည် (အောင်မှတ် ၈/၁၀)။ နောက် ၁ လအကြာတွင် ထပ်မံကြိုးစားနိုင်ပါသည်။'
+                : 'Scored ${result.score}/10 (need 8/10). You can try again next month.',
           ),
         ),
       );
@@ -2029,6 +2030,25 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 );
               },
             ),
+          IconButton(
+            tooltip: isMm ? 'ပါဠိပညာရှင် ဂုဏ်ပြုဇယား' : 'Scholars Leaderboard',
+            icon: Icon(
+              Icons.emoji_events_rounded,
+              color: Colors.amber.shade700,
+            ),
+            onPressed: () => showPaliLeaderboardSheet(
+              context,
+              isMyanmar: isMm,
+              formatName: _formatUserName,
+              onUserTap: (uid, name, profile) => _showUserProfileSheet(
+                context,
+                uid: uid,
+                fallbackName: name,
+                prefetched: profile,
+                isMm: isMm,
+              ),
+            ),
+          ),
           IconButton(
             tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
             icon: const Icon(Icons.person_search_rounded),
