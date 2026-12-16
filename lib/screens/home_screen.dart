@@ -21,6 +21,7 @@ import 'flashcard_screen.dart';
 import 'grammar_reference_screen.dart';
 import 'pali_chat_screen.dart';
 import 'pali_game_arena_screen.dart';
+import 'pali_practice_lab_screen.dart';
 import 'sub_category_screen.dart';
 import 'vocabulary_quiz_screen.dart';
 
@@ -831,6 +832,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final rankColor = Color(rank.colorValue);
     return Card(
       margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(
@@ -838,67 +840,94 @@ class _HomeScreenState extends State<HomeScreen> {
           width: 1.1,
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(9),
-              decoration: BoxDecoration(
-                color: rankColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        key: const Key('home_practice_lab_card'),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => PaliPracticeLabScreen(isMyanmar: isMm),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: rankColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(rank.icon, color: rankColor, size: 22),
               ),
-              child: Icon(rank.icon, color: rankColor, size: 22),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    isMm
-                        ? '🎯 နေ့စဉ်လေ့လာရေး ရည်မှန်းချက် ($_dailyGoalMinutes မိနစ်)'
-                        : '🎯 Daily Study Goal ($_dailyGoalMinutes min/day)',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 13.5,
-                      color: colors.onSurface,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isMm
+                          ? '⚡ ပါဠိ လေ့ကျင့်ခန်းစင်တာ ($_dailyGoalMinutes မိနစ်)'
+                          : '⚡ Pāḷi Practice Lab ($_dailyGoalMinutes min/day)',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13.5,
+                        color: colors.onSurface,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 3),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 2,
-                    children: [
-                      Text(
-                        '${rank.label(isMm)} (${rank.tier}/6)',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: rankColor,
+                    const SizedBox(height: 3),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 2,
+                      children: [
+                        Text(
+                          '${rank.label(isMm)} (${rank.tier}/6)',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: rankColor,
+                          ),
                         ),
-                      ),
-                      Text(
-                        isMm ? '🔥 $_streakDays ရက်ဆက်' : '🔥 $_streakDays d streak',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: colors.onSurfaceVariant,
+                        Text(
+                          isMm
+                              ? '🔥 $_streakDays ရက်ဆက်'
+                              : '🔥 $_streakDays d streak',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: colors.onSurfaceVariant,
+                          ),
                         ),
-                      ),
-                      Text(
-                        '⭐ $_scholarXp XP',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: colors.primary,
+                        Text(
+                          '⭐ $_scholarXp XP',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: colors.primary,
+                          ),
                         ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      isMm
+                          ? '၃ မိနစ်အမြန် • အမှားပြန်ကျက် • အသံနားထောင် • SRS'
+                          : 'Daily Sprint • Mistake Drill • Listening • Smart SRS',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: colors.primary,
+                        fontWeight: FontWeight.w600,
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: rankColor,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1461,37 +1490,88 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       const SizedBox(height: 8),
                       for (final badge in stats.badges)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Opacity(
-                            opacity: badge.unlocked ? 1.0 : 0.35,
-                            child: Text(
-                              badge.iconEmoji,
-                              style: const TextStyle(fontSize: 28),
-                            ),
-                          ),
-                          title: Text(
-                            isMm ? badge.titleMm : badge.titleEn,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: badge.unlocked
-                                  ? null
-                                  : Theme.of(context)
-                                        .colorScheme
-                                        .onSurfaceVariant,
-                            ),
-                          ),
-                          subtitle: Text(
-                            isMm ? badge.descriptionMm : badge.descriptionEn,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                          trailing: Icon(
-                            badge.unlocked
-                                ? Icons.verified_rounded
-                                : Icons.lock_outline_rounded,
-                            color: badge.unlocked
-                                ? Colors.green.shade700
-                                : Theme.of(context).disabledColor,
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Opacity(
+                                opacity: badge.unlocked ? 1.0 : 0.38,
+                                child: Text(
+                                  badge.iconEmoji,
+                                  style: const TextStyle(fontSize: 26),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            isMm ? badge.titleMm : badge.titleEn,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                              color: badge.unlocked
+                                                  ? null
+                                                  : Theme.of(context)
+                                                        .colorScheme
+                                                        .onSurfaceVariant,
+                                            ),
+                                          ),
+                                        ),
+                                        Text(
+                                          '${(badge.progress * 100).round()}%',
+                                          style: TextStyle(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: badge.unlocked
+                                                ? Colors.green.shade700
+                                                : Theme.of(
+                                                    context,
+                                                  ).colorScheme.primary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      isMm
+                                          ? badge.descriptionMm
+                                          : badge.descriptionEn,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
+                                    ),
+                                    const SizedBox(height: 5),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(99),
+                                      child: LinearProgressIndicator(
+                                        value: badge.progress,
+                                        minHeight: 5,
+                                        color: badge.unlocked
+                                            ? Colors.green.shade600
+                                            : Theme.of(
+                                                context,
+                                              ).colorScheme.primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                badge.unlocked
+                                    ? Icons.verified_rounded
+                                    : Icons.lock_outline_rounded,
+                                size: 20,
+                                color: badge.unlocked
+                                    ? Colors.green.shade700
+                                    : Theme.of(context).disabledColor,
+                              ),
+                            ],
                           ),
                         ),
                     ],

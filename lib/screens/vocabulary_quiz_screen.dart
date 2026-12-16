@@ -100,10 +100,18 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
       _selectedIndex = index;
       if (index == current.answerPosition) {
         _score++;
-      } else if (!_wrongWords.any(
-        (w) => w.paliRoman == current.question.paliRoman,
-      )) {
-        _wrongWords.add(current.question);
+        unawaited(
+          LearningStatsService.removeWrongWord(current.question.paliRoman),
+        );
+      } else {
+        unawaited(
+          LearningStatsService.recordWrongWord(current.question.paliRoman),
+        );
+        if (!_wrongWords.any(
+          (w) => w.paliRoman == current.question.paliRoman,
+        )) {
+          _wrongWords.add(current.question);
+        }
       }
     });
   }

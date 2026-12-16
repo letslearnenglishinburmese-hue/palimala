@@ -77,12 +77,25 @@ void main() {
       expect(stats.todayWordsCount, 10);
       expect(stats.dailyGoalProgress, 1.0);
 
-      final firstStep = stats.badges.firstWhere((b) => b.id == 'first_step');
-      final quizAce = stats.badges.firstWhere((b) => b.id == 'quiz_ace');
-      final streak7 = stats.badges.firstWhere((b) => b.id == 'streak_7');
-      expect(firstStep.unlocked, isTrue);
-      expect(quizAce.unlocked, isTrue);
-      expect(streak7.unlocked, isFalse);
+      final vidu = stats.badges.firstWhere((b) => b.id == 'vidu');
+      final mahavidu = stats.badges.firstWhere((b) => b.id == 'mahavidu');
+      final aggamahapandita = stats.badges.firstWhere(
+        (b) => b.id == 'aggamahapandita',
+      );
+      expect(vidu.unlocked, isTrue);
+      expect(vidu.progress, 1.0);
+      expect(mahavidu.unlocked, isFalse);
+      expect(mahavidu.progress, greaterThan(0.0));
+      expect(aggamahapandita.unlocked, isFalse);
+
+      // Mistake review bank records and clears wrong words
+      await LearningStatsService.recordWrongWord('buddha');
+      expect(await LearningStatsService.getWrongWordKeys(), contains('buddha'));
+      await LearningStatsService.removeWrongWord('buddha');
+      expect(
+        await LearningStatsService.getWrongWordKeys(),
+        isNot(contains('buddha')),
+      );
     });
   });
 

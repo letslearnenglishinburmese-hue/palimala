@@ -37,6 +37,7 @@ class AchievementBadge {
   final String descriptionEn;
   final String iconEmoji;
   final bool unlocked;
+  final double progress; // 0.0..1.0
 
   const AchievementBadge({
     required this.id,
@@ -46,6 +47,7 @@ class AchievementBadge {
     required this.descriptionEn,
     required this.iconEmoji,
     required this.unlocked,
+    this.progress = 0.0,
   });
 }
 
@@ -57,6 +59,8 @@ class LearningStats {
   final int dailyGoal;
   final int todayWordsCount;
   final int dueWordsCount;
+  final int wrongWordsCount;
+  final String chatPaliLevel;
 
   const LearningStats({
     required this.streakDays,
@@ -66,6 +70,8 @@ class LearningStats {
     this.dailyGoal = 10,
     this.todayWordsCount = 0,
     this.dueWordsCount = 0,
+    this.wrongWordsCount = 0,
+    this.chatPaliLevel = 'vidu',
   });
 
   int get quizAccuracyPercent {
@@ -78,63 +84,166 @@ class LearningStats {
     return (todayWordsCount / dailyGoal).clamp(0.0, 1.0);
   }
 
-  List<AchievementBadge> get badges => [
-        AchievementBadge(
-          id: 'first_step',
-          titleMm: 'စတင်လေ့လာသူ',
-          titleEn: 'First Step',
-          descriptionMm: 'ပထမဆုံး ပါဠိစကားလုံး သို့မဟုတ် လေ့ကျင့်ခန်း စတင်ပြီးမြောက်ခြင်း',
-          descriptionEn: 'Complete your first word or practice session',
-          iconEmoji: '🌱',
-          unlocked:
-              streakDays >= 1 || masteredWordsCount >= 1 || quizTotalAnswered >= 1,
-        ),
-        AchievementBadge(
-          id: 'streak_3',
-          titleMm: 'ဝီရိယ',
-          titleEn: 'Diligent (3-Day Streak)',
-          descriptionMm: '၃ ရက်ဆက်တိုက် ပါဠိစာပေ လေ့လာခြင်း',
-          descriptionEn: 'Study Pāḷi for 3 consecutive days',
-          iconEmoji: '🔥',
-          unlocked: streakDays >= 3,
-        ),
-        AchievementBadge(
-          id: 'streak_7',
-          titleMm: 'သဒ္ဓါဝီရိယ',
-          titleEn: 'Steadfast (7-Day Streak)',
-          descriptionMm: '၇ ရက်ဆက်တိုက် မပျက်မကွက် လေ့လာခြင်း',
-          descriptionEn: 'Study Pāḷi for 7 consecutive days',
-          iconEmoji: '🏆',
-          unlocked: streakDays >= 7,
-        ),
-        AchievementBadge(
-          id: 'words_25',
-          titleMm: 'ဝေါဟာရစုဆောင်းသူ',
-          titleEn: 'Word Collector (25+)',
-          descriptionMm: 'စကားလုံး ၂၅ လုံးနှင့်အထက် ကျက်မှတ်နိုင်ခြင်း',
-          descriptionEn: 'Master 25 or more Pāḷi words',
-          iconEmoji: '📚',
-          unlocked: masteredWordsCount >= 25,
-        ),
-        AchievementBadge(
-          id: 'words_100',
-          titleMm: 'ပါဠိပညာရှင်',
-          titleEn: 'Pāḷi Scholar (100+)',
-          descriptionMm: 'စကားလုံး ၁၀၀ နှင့်အထက် ကျက်မှတ်နိုင်ခြင်း',
-          descriptionEn: 'Master 100 or more Pāḷi words',
-          iconEmoji: '👑',
-          unlocked: masteredWordsCount >= 100,
-        ),
-        AchievementBadge(
-          id: 'quiz_ace',
-          titleMm: 'ဉာဏ်ပညာရှင်',
-          titleEn: 'Quiz Ace (90%+)',
-          descriptionMm: 'မေးခွန်း ၁၀ ခုနှင့်အထက် ဖြေဆိုပြီး တိကျမှု ၉၀% အထက်ရရှိခြင်း',
-          descriptionEn: 'Achieve 90%+ accuracy across at least 10 quiz questions',
-          iconEmoji: '🎯',
-          unlocked: quizTotalAnswered >= 10 && quizAccuracyPercent >= 90,
-        ),
-      ];
+  static double _avgProgress(List<double> parts) {
+    if (parts.isEmpty) return 0.0;
+    var sum = 0.0;
+    for (final p in parts) {
+      sum += p.clamp(0.0, 1.0);
+    }
+    return (sum / parts.length).clamp(0.0, 1.0);
+  }
+
+  List<AchievementBadge> get badges {
+    final normalizedLevel = chatPaliLevel.trim().toLowerCase();
+    final isChatMahapandita =
+        normalizedLevel == 'mahapandita' ||
+        normalizedLevel == 'aggamahapandita' ||
+        normalizedLevel == 'advanced';
+    final isChatAggamahapandita = normalizedLevel == 'aggamahapandita';
+
+    final viduUnlocked = masteredWordsCount >= 10 || quizTotalAnswered >= 5;
+    final viduProgress = viduUnlocked
+        ? 1.0
+        : (masteredWordsCount / 10.0)
+              .clamp(0.0, 1.0)
+              .compareTo((quizTotalAnswered / 5.0).clamp(0.0, 1.0)) >=
+            0
+        ? (masteredWordsCount / 10.0).clamp(0.0, 1.0)
+        : (quizTotalAnswered / 5.0).clamp(0.0, 1.0);
+
+    final mahaviduUnlocked =
+        masteredWordsCount >= 30 &&
+        quizTotalAnswered >= 20 &&
+        quizAccuracyPercent >= 70;
+    final mahaviduProgress = mahaviduUnlocked
+        ? 1.0
+        : _avgProgress([
+            masteredWordsCount / 30.0,
+            quizTotalAnswered / 20.0,
+            quizAccuracyPercent / 70.0,
+          ]);
+
+    final aggamahaviduUnlocked =
+        masteredWordsCount >= 75 &&
+        quizTotalAnswered >= 40 &&
+        quizAccuracyPercent >= 75 &&
+        streakDays >= 3;
+    final aggamahaviduProgress = aggamahaviduUnlocked
+        ? 1.0
+        : _avgProgress([
+            masteredWordsCount / 75.0,
+            quizTotalAnswered / 40.0,
+            quizAccuracyPercent / 75.0,
+            streakDays / 3.0,
+          ]);
+
+    final panditaUnlocked =
+        masteredWordsCount >= 150 &&
+        quizTotalAnswered >= 70 &&
+        quizAccuracyPercent >= 80 &&
+        streakDays >= 7;
+    final panditaProgress = panditaUnlocked
+        ? 1.0
+        : _avgProgress([
+            masteredWordsCount / 150.0,
+            quizTotalAnswered / 70.0,
+            quizAccuracyPercent / 80.0,
+            streakDays / 7.0,
+          ]);
+
+    final mahapanditaUnlocked =
+        isChatMahapandita ||
+        (masteredWordsCount >= 250 &&
+            quizTotalAnswered >= 100 &&
+            quizAccuracyPercent >= 85);
+    final mahapanditaProgress = mahapanditaUnlocked
+        ? 1.0
+        : _avgProgress([
+            masteredWordsCount / 250.0,
+            quizTotalAnswered / 100.0,
+            quizAccuracyPercent / 85.0,
+          ]);
+
+    final aggamahapanditaUnlocked =
+        isChatAggamahapandita ||
+        (masteredWordsCount >= 400 &&
+            quizTotalAnswered >= 150 &&
+            quizAccuracyPercent >= 90 &&
+            streakDays >= 14);
+    final aggamahapanditaProgress = aggamahapanditaUnlocked
+        ? 1.0
+        : _avgProgress([
+            masteredWordsCount / 400.0,
+            quizTotalAnswered / 150.0,
+            quizAccuracyPercent / 90.0,
+            streakDays / 14.0,
+          ]);
+
+    return [
+      AchievementBadge(
+        id: 'vidu',
+        titleMm: 'ဝိဒူ',
+        titleEn: 'Vidū',
+        descriptionMm: 'ဝေါဟာရ ၁၀ လုံး ကျက်မှတ်ခြင်း (သို့) Quiz ၅ ပုဒ် ဖြေဆိုခြင်း',
+        descriptionEn: 'Master 10 words or answer 5 quiz questions',
+        iconEmoji: '🌿',
+        unlocked: viduUnlocked,
+        progress: viduProgress,
+      ),
+      AchievementBadge(
+        id: 'mahavidu',
+        titleMm: 'မဟာဝိဒူ',
+        titleEn: 'Mahāvidū',
+        descriptionMm: 'ဝေါဟာရ ၃၀ လုံး + Quiz ၂၀ ပုဒ် (တိကျမှု ၇၀%+)',
+        descriptionEn: '30 mastered words + 20 quiz answers (70%+ accuracy)',
+        iconEmoji: '📘',
+        unlocked: mahaviduUnlocked,
+        progress: mahaviduProgress,
+      ),
+      AchievementBadge(
+        id: 'aggamahavidu',
+        titleMm: 'အဂ္ဂမဟာဝိဒူ',
+        titleEn: 'Aggamahāvidū',
+        descriptionMm: 'ဝေါဟာရ ၇၅ လုံး + Quiz ၄၀ ပုဒ် (၇၅%+) + ၃ ရက်ဆက်',
+        descriptionEn: '75 words + 40 quizzes (75%+) + 3-day streak',
+        iconEmoji: '🎓',
+        unlocked: aggamahaviduUnlocked,
+        progress: aggamahaviduProgress,
+      ),
+      AchievementBadge(
+        id: 'pandita',
+        titleMm: 'ပဏ္ဍိတ',
+        titleEn: 'Paṇḍita',
+        descriptionMm: 'ဝေါဟာရ ၁၅၀ လုံး + Quiz ၇၀ ပုဒ် (၈၀%+) + ၇ ရက်ဆက်',
+        descriptionEn: '150 words + 70 quizzes (80%+) + 7-day streak',
+        iconEmoji: '🔮',
+        unlocked: panditaUnlocked,
+        progress: panditaProgress,
+      ),
+      AchievementBadge(
+        id: 'mahapandita',
+        titleMm: 'မဟာပဏ္ဍိတ',
+        titleEn: 'Mahāpaṇḍita',
+        descriptionMm: 'ဝေါဟာရ ၂၅၀ + Quiz ၁၀၀ (၈၅%+) သို့မဟုတ် Chat မဟာပဏ္ဍိတအဆင့်',
+        descriptionEn: '250 words + 100 quizzes (85%+) or Chat Mahāpaṇḍita rank',
+        iconEmoji: '🏅',
+        unlocked: mahapanditaUnlocked,
+        progress: mahapanditaProgress,
+      ),
+      AchievementBadge(
+        id: 'aggamahapandita',
+        titleMm: 'အဂ္ဂမဟာပဏ္ဍိတ',
+        titleEn: 'Aggamahāpaṇḍita',
+        descriptionMm:
+            'ဝေါဟာရ ၄၀၀ + Quiz ၁၅၀ (၉၀%+) + ၁၄ ရက်ဆက် သို့မဟုတ် Chat အဂ္ဂမဟာပဏ္ဍိတအဆင့်',
+        descriptionEn:
+            '400 words + 150 quizzes (90%+) + 14-day streak or Chat Aggamahāpaṇḍita',
+        iconEmoji: '👑',
+        unlocked: aggamahapanditaUnlocked,
+        progress: aggamahapanditaProgress,
+      ),
+    ];
+  }
 }
 
 class LearningStatsService {
@@ -147,6 +256,7 @@ class LearningStatsService {
   static const _dailyGoalKey = 'pali_daily_goal';
   static const _todayDateKey = 'pali_today_date';
   static const _todayWordsCountKey = 'pali_today_words_count';
+  static const _wrongWordsKey = 'pali_wrong_words_bank';
 
   static final ValueNotifier<int> statsRevision = ValueNotifier<int>(0);
 
@@ -331,6 +441,38 @@ class LearningStatsService {
     return prefs.getString(_lastActiveDateKey) != todayStr;
   }
 
+  /// Records a word (`paliRoman`) answered incorrectly so the learner can drill it later.
+  static Future<void> recordWrongWord(String wordKey) async {
+    final clean = wordKey.trim();
+    if (clean.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    final list = (prefs.getStringList(_wrongWordsKey) ?? const <String>[])
+        .toSet();
+    if (list.add(clean)) {
+      await prefs.setStringList(_wrongWordsKey, list.toList());
+      statsRevision.value++;
+    }
+  }
+
+  /// Removes a word (`paliRoman`) from the mistake bank once answered correctly.
+  static Future<void> removeWrongWord(String wordKey) async {
+    final clean = wordKey.trim();
+    if (clean.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    final list = (prefs.getStringList(_wrongWordsKey) ?? const <String>[])
+        .toSet();
+    if (list.remove(clean)) {
+      await prefs.setStringList(_wrongWordsKey, list.toList());
+      statsRevision.value++;
+    }
+  }
+
+  /// Returns all word keys (`paliRoman`) currently saved in the mistake review bank.
+  static Future<Set<String>> getWrongWordKeys() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_wrongWordsKey) ?? const <String>[]).toSet();
+  }
+
   /// Returns all word keys (`paliRoman`) that the learner has mastered.
   static Future<Set<String>> getMasteredWordKeys() async {
     final prefs = await SharedPreferences.getInstance();
@@ -377,6 +519,9 @@ class LearningStatsService {
         .where((r) => r.nextReviewDate.compareTo(todayStr) <= 0)
         .length;
 
+    final wrongList = prefs.getStringList(_wrongWordsKey) ?? const <String>[];
+    final chatLevel = prefs.getString('pali_chat_level') ?? 'vidu';
+
     return LearningStats(
       streakDays: streak,
       masteredWordsCount: masteredList.length,
@@ -385,6 +530,8 @@ class LearningStatsService {
       dailyGoal: dailyGoal,
       todayWordsCount: todayWords,
       dueWordsCount: dueCount,
+      wrongWordsCount: wrongList.length,
+      chatPaliLevel: chatLevel,
     );
   }
 }
