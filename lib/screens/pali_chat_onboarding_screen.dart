@@ -406,6 +406,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
   // Step 0: Verified Email + Password
   bool _isSignInMode = false;
   bool _obscurePassword = true;
+  bool _agreedToGuidelines = false;
   bool _authBusy = false;
   bool _awaitingEmailVerification = false;
   String? _authError;
@@ -620,6 +621,15 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         _authError = _t(
           'မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်သွင်းပါ။',
           'Please enter a valid email address.',
+        );
+      });
+      return;
+    }
+    if (!_isSignInMode && !_agreedToGuidelines) {
+      setState(() {
+        _authError = _t(
+          'အကောင့်ဖွင့်ရန် စကားပြောခန်း စည်းကမ်းချက်နှင့် ၁၅ ရက် Auto-Delete မူဝါဒကို သဘောတူပေးပါ။',
+          'Please agree to the Community Guidelines & 15-day auto-delete policy before registering.',
         );
       });
       return;
@@ -1251,23 +1261,50 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                   )
                 else
                   Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 12),
-                    child: Row(
+                    padding: const EdgeInsets.only(top: 8, bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          Icons.verified_user_outlined,
-                          size: 16,
-                          color: cs.primary,
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.verified_user_outlined,
+                              size: 16,
+                              color: cs.primary,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                _t(
+                                  'အကောင့်ဖွင့်ပြီးလျှင် အီးမေးလ်အစစ် အတည်ပြုလင့်ခ် ပို့ပေးပါမည်။',
+                                  'A verification link will be sent to confirm your real email.',
+                                ),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: cs.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
+                        const SizedBox(height: 6),
+                        CheckboxListTile(
+                          key: const Key('onboarding_guidelines_checkbox'),
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          value: _agreedToGuidelines,
+                          onChanged: (v) => setState(
+                            () => _agreedToGuidelines = v ?? false,
+                          ),
+                          title: Text(
                             _t(
-                              'အကောင့်ဖွင့်ပြီးလျှင် အီးမေးလ်အစစ် အတည်ပြုလင့်ခ် ပို့ပေးပါမည်။',
-                              'A verification link will be sent to confirm your real email.',
+                              'ဤစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန်အတွက်သာဖြစ်ပြီး စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးမည်ဖြစ်ကြောင်းနှင့် ယဉ်ကျေးသော စည်းကမ်းများကို သဘောတူပါသည်။',
+                              'I agree to the respectful Pāḷi learning guidelines and understand messages auto-delete after 15 days.',
                             ),
                             style: TextStyle(
                               fontSize: 12,
+                              height: 1.3,
                               color: cs.onSurfaceVariant,
                             ),
                           ),

@@ -598,6 +598,39 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
           ),
         ),
         const SizedBox(height: 12),
+        // Community & 15-Day Auto-Delete Notice
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: cs.secondaryContainer.withValues(alpha: 0.45),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: cs.secondary.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.info_outline_rounded,
+                size: 18,
+                color: cs.onSecondaryContainer,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isMm
+                      ? 'အသိပေးချက်: ပါဠိစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန်အတွက်သာ ရည်ရွယ်ပြီး စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးပါမည်။ အရေးကြီးမှတ်စုများကို သီးသန့်သိမ်းဆည်းထားပါ။'
+                      : 'Notice: Pāḷi Chat is dedicated strictly to Pāḷi practice. Messages auto-delete after 15 days — please save important notes separately.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    color: cs.onSecondaryContainer,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
 
         // Quick-Start Shortcuts
         Text(

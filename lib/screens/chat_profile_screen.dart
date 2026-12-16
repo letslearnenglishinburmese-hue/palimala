@@ -665,12 +665,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                     final coverColors =
                         kPaliCoverThemes[_coverTheme] ??
                         kPaliCoverThemes['saffron']!;
-                    final rankTitle = _xp >= 300
-                        ? (isMm ? 'ပဏ္ဍိတ (Wise)' : 'Paṇḍita (Wise)')
-                        : (_xp >= 100
-                              ? (isMm ? 'ဝိဒူ (Scholar)' : 'Vidū (Scholar)')
-                              : (isMm ? 'သိဿ (Learner)' : 'Sissa (Learner)'));
-                    final nextGoal = _xp >= 300 ? 500 : (_xp >= 100 ? 300 : 100);
+                    final rankMeta = paliRankMeta(_paliLevel);
+                    final rankTitle = isMm
+                        ? 'အဆင့် ${rankMeta.tier} • ${rankMeta.titleMm}'
+                        : 'Rank ${rankMeta.tier} · ${rankMeta.titleEn}';
+                    final nextGoal = _xp >= 500
+                        ? ((_xp ~/ 250) + 1) * 250
+                        : (_xp >= 300 ? 500 : (_xp >= 100 ? 300 : 100));
                     final progress = (_xp / nextGoal).clamp(0.0, 1.0);
                     return Container(
                       decoration: BoxDecoration(

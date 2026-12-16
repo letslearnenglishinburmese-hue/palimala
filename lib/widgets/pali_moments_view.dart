@@ -103,6 +103,15 @@ class PaliChatWallpaper extends StatelessWidget {
       'saffron' => isDark
           ? (const Color(0xFF1D1510), const Color(0xFFC26D2E))
           : (const Color(0xFFFDF7F0), const Color(0xFFB35D22)),
+      'sapphire' => isDark
+          ? (const Color(0xFF0D1726), const Color(0xFF38BDF8))
+          : (const Color(0xFFF0F7FF), const Color(0xFF0284C7)),
+      'amethyst' => isDark
+          ? (const Color(0xFF181126), const Color(0xFFA855F7))
+          : (const Color(0xFFF7F2FF), const Color(0xFF7E22CE)),
+      'rose' => isDark
+          ? (const Color(0xFF221219), const Color(0xFFF472B6))
+          : (const Color(0xFFFFF3F7), const Color(0xFFDB2777)),
       'midnight' => (const Color(0xFF101522), const Color(0xFF6B85D6)),
       _ => isDark
           ? (const Color(0xFF141311), const Color(0xFFC9A063))
@@ -170,6 +179,7 @@ class PaliMomentsView extends StatefulWidget {
   final VoidCallback? onTakeLevelExam;
   final bool isAdmin;
   final int refreshTick;
+  final Set<String> blockedUids;
 
   const PaliMomentsView({
     super.key,
@@ -181,6 +191,7 @@ class PaliMomentsView extends StatefulWidget {
     this.onTakeLevelExam,
     this.isAdmin = false,
     this.refreshTick = 0,
+    this.blockedUids = const <String>{},
   });
 
   static const _composerTags = [
@@ -605,6 +616,24 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
       _savedIds = saved;
       _eligibility = elig;
     });
+  }
+
+  String _formatRelativeTime(DateTime createdAt, bool isMm) {
+    final diff = DateTime.now().difference(createdAt);
+    if (diff.inSeconds < 60) return isMm ? 'ခုလေးတင်' : 'Just now';
+    if (diff.inMinutes < 60) {
+      return isMm ? '${diff.inMinutes} မိနစ်အကြာ' : '${diff.inMinutes}m ago';
+    }
+    if (diff.inHours < 24) {
+      return isMm ? '${diff.inHours} နာရီအကြာ' : '${diff.inHours}h ago';
+    }
+    if (diff.inDays == 1) return isMm ? 'မနေ့က' : 'Yesterday';
+    if (diff.inDays < 7) {
+      return isMm ? '${diff.inDays} ရက်အကြာ' : '${diff.inDays}d ago';
+    }
+    return '${createdAt.day}/${createdAt.month} • '
+        '${createdAt.hour.toString().padLeft(2, '0')}:'
+        '${createdAt.minute.toString().padLeft(2, '0')}';
   }
 
   String _tagLabel(String tag, bool isMm) => switch (tag) {
@@ -1238,8 +1267,9 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                     return const Center(child: CircularProgressIndicator());
                   }
                   final raw = snap.data ?? const <PaliMoment>[];
-                  // Enforce Friends-only audience visibility
+                  // Hide blocked users & enforce Friends-only audience visibility
                   final visible = raw.where((m) {
+                    if (widget.blockedUids.contains(m.authorId)) return false;
                     if (m.visibility != 'friends') return true;
                     if (myUid != null && m.authorId == myUid) return true;
                     if (canModerate) return true;
@@ -1429,9 +1459,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                             ),
                                             const SizedBox(width: 4),
                                             Text(
-                                              '${m.createdAt.day}/${m.createdAt.month} • '
-                                              '${m.createdAt.hour.toString().padLeft(2, '0')}:'
-                                              '${m.createdAt.minute.toString().padLeft(2, '0')}'
+                                              '${_formatRelativeTime(m.createdAt, isMm)}'
                                               '${m.editedAt != null ? (isMm ? ' • ပြင်ဆင်ပြီး' : ' • edited') : ''}',
                                               style: theme.textTheme.labelSmall
                                                   ?.copyWith(
