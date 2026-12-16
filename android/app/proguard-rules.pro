@@ -21,3 +21,4 @@
 -keepattributes *Annotation*
 -dontwarn javax.annotation.**
 -dontwarn org.codehaus.mojo.animal_sniffer.**
+-dontwarn com.google.android.play.core.**
