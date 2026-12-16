@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:palimala/main.dart';
 import 'package:palimala/pali_transliteration.dart';
+import 'package:palimala/pali_validator.dart';
 import 'package:palimala/screens/pali_game_arena_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -110,6 +111,36 @@ void main() {
       expect(PaliTransliteration.romanToMyanmar('saṅgho'), 'သင်္ဃော');
       expect(PaliTransliteration.myanmarToRoman('သင်္ဃော'), 'saṅgho');
       expect(PaliTransliteration.myanmarToRoman('အာစရိယ'), 'ācariya');
+    });
+
+    test('validates pure Myanmar and Roman Pāḷi while rejecting Burmese and English', () {
+      // Valid Myanmar Pāḷi (including kinzi င်္ and virama stacking)
+      expect(PaliLanguageValidator.validate('မင်္ဂလံ ဟောတု။').isValid, isTrue);
+      expect(
+        PaliLanguageValidator.validate('အဟံ အဇ္ဇ ပါဠိဘာသံ သိက္ခာမိ။').isValid,
+        isTrue,
+      );
+      expect(PaliLanguageValidator.validate('သာဓု သာဓု သာဓု။').isValid, isTrue);
+
+      // Valid Roman Pāḷi (with or without diacritics)
+      expect(
+        PaliLanguageValidator.validate('Kacci te khamanīyaṃ?').isValid,
+        isTrue,
+      );
+      expect(
+        PaliLanguageValidator.validate('Aham viharaya gacchami.').isValid,
+        isTrue,
+      );
+
+      // Reject everyday Burmese
+      expect(PaliLanguageValidator.validate('နေကောင်းလားဗျ').isValid, isFalse);
+      expect(PaliLanguageValidator.validate('ကျေးဇူးတင်ပါတယ်').isValid, isFalse);
+      expect(PaliLanguageValidator.validate('ဟုတ်ကဲ့ပါ').isValid, isFalse);
+
+      // Reject English
+      expect(PaliLanguageValidator.validate('Hello how are you?').isValid, isFalse);
+      expect(PaliLanguageValidator.validate('Good morning friend').isValid, isFalse);
+      expect(PaliLanguageValidator.validate('quiz week zero').isValid, isFalse);
     });
   });
 

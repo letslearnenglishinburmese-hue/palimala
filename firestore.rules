@@ -40,6 +40,7 @@ rules_version = '2';
 //   - onboardingCompleted: bool (optional)
 //   - lastExamAt: timestamp (optional, must equal request.time when newly set or updated; cannot be backdated or cleared once set)
 //   - rankAwardedAt: timestamp (optional)
+//   - followingUids: list of strings (optional, <= 500 items)
 //
 // Collection: room_typing/{roomKey}/users
 // Document ID: {userId} (Firebase Auth UID)
@@ -98,6 +99,7 @@ rules_version = '2';
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - lastMessage: string (required, <= 200 chars)
 //   - lastMessageAt: timestamp (required, must equal request.time on create)
+//   - paliOnly: bool (optional; owner-only toggle on update)
 //
 // Collection: chat_reports
 // Document ID: {reportId}
@@ -292,7 +294,7 @@ service cloud.firestore {
           'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
           'userRole', 'age', 'vassa', 'profileCreatedYear', 'showPersonalInfo',
           'profilePublic', 'learningGoals', 'dailyGoalMinutes',
-          'onboardingCompleted', 'lastExamAt', 'rankAwardedAt'
+          'onboardingCompleted', 'lastExamAt', 'rankAwardedAt', 'followingUids'
         ])
         && data.displayName is string
         && data.displayName.size() > 0
@@ -326,6 +328,7 @@ service cloud.firestore {
         && (!('onboardingCompleted' in data) || data.onboardingCompleted is bool)
         && (!('lastExamAt' in data) || data.lastExamAt is timestamp)
         && (!('rankAwardedAt' in data) || data.rankAwardedAt is timestamp)
+        && (!('followingUids' in data) || (data.followingUids is list && data.followingUids.size() <= 500))
         && data.updatedAt == request.time
         && (
           (!('isTeacher' in data) && (resource == null || !('isTeacher' in resource.data)))
@@ -817,7 +820,7 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'name', 'ownerUid', 'memberUids', 'createdAt',
-          'lastMessage', 'lastMessageAt'
+          'lastMessage', 'lastMessageAt', 'paliOnly'
         ])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
@@ -829,7 +832,8 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.lastMessage is string
         && request.resource.data.lastMessage.size() <= 200
-        && request.resource.data.lastMessageAt == request.time;
+        && request.resource.data.lastMessageAt == request.time
+        && (!('paliOnly' in request.resource.data) || request.resource.data.paliOnly is bool);
       allow update: if signedIn()
         && (
           // Joining an existing room via room code
@@ -842,7 +846,7 @@ service cloud.firestore {
             && request.auth.uid in request.resource.data.memberUids
             && request.resource.data.memberUids.size() <= 20
           )
-          // Existing member updating lastMessage/lastMessageAt or leaving (removing self)
+          // Existing member updating lastMessage/lastMessageAt, leaving (removing self), or owner updating paliOnly
           || (
             request.auth.uid in resource.data.memberUids
             && request.resource.data.keys().hasAll([
@@ -851,14 +855,18 @@ service cloud.firestore {
             ])
             && request.resource.data.keys().hasOnly([
               'name', 'ownerUid', 'memberUids', 'createdAt',
-              'lastMessage', 'lastMessageAt'
+              'lastMessage', 'lastMessageAt', 'paliOnly'
             ])
             && request.resource.data.ownerUid == resource.data.ownerUid
             && request.resource.data.createdAt == resource.data.createdAt
             && request.resource.data.name == resource.data.name
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'lastMessage', 'lastMessageAt', 'memberUids'
+              'lastMessage', 'lastMessageAt', 'memberUids', 'paliOnly'
             ])
+            && (!('paliOnly' in request.resource.data.diff(resource.data).affectedKeys())
+              || resource.data.ownerUid == request.auth.uid)
+            && (!('paliOnly' in request.resource.data)
+              || request.resource.data.paliOnly is bool)
             && request.resource.data.lastMessage is string
             && request.resource.data.lastMessage.size() <= 200
             && request.resource.data.lastMessageAt is timestamp

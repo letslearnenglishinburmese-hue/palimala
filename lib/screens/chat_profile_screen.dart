@@ -473,6 +473,124 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     }
   }
 
+  Future<void> _showManageFriendsSheet(bool isMm) async {
+    final following = await PaliChatService.getSavedFollowingUids();
+    final profiles = await PaliChatService.getUsersByUids(following.toList());
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetCtx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final theme = Theme.of(ctx);
+          final colors = theme.colorScheme;
+          return SafeArea(
+            child: SizedBox(
+              height: MediaQuery.sizeOf(ctx).height * 0.58,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 4, 18, 10),
+                    child: Row(
+                      children: [
+                        Icon(Icons.group_rounded, color: colors.primary),
+                        const SizedBox(width: 8),
+                        Text(
+                          isMm
+                              ? 'မိတ်ဆွေစာရင်း (${profiles.length})'
+                              : 'My Friends (${profiles.length})',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Expanded(
+                    child: profiles.isEmpty
+                        ? Center(
+                            child: Text(
+                              isMm
+                                  ? 'ထည့်သွင်းထားသော မိတ်ဆွေ မရှိသေးပါ။\nပါဠိပို့စ်များမှ “+ မိတ်ဆွေ” နှိပ်၍ ထည့်နိုင်ပါသည်။'
+                                  : 'No friends added yet.\nTap "+ Add" on any Pāḷi Post to prioritize their posts!',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          )
+                        : ListView.separated(
+                            padding: const EdgeInsets.all(14),
+                            itemCount: profiles.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 8),
+                            itemBuilder: (_, i) {
+                              final u = profiles[i];
+                              final rank = paliRankMeta(u.paliLevel);
+                              return Card(
+                                elevation: 0,
+                                margin: EdgeInsets.zero,
+                                color: colors.surfaceContainerLow,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                  side: BorderSide(
+                                    color: colors.outlineVariant.withValues(
+                                      alpha: 0.5,
+                                    ),
+                                  ),
+                                ),
+                                child: ListTile(
+                                  leading: buildPaliAvatar(
+                                    context: ctx,
+                                    name: u.displayName,
+                                    avatarIcon: u.avatarIcon,
+                                    avatarColor: u.avatarColor,
+                                    radius: 19,
+                                  ),
+                                  title: Text(
+                                    u.displayName,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    rank.label(isMm),
+                                    style: TextStyle(
+                                      color: Color(rank.colorValue),
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  trailing: OutlinedButton(
+                                    onPressed: () async {
+                                      await PaliChatService.toggleFollowUser(
+                                        u.uid,
+                                      );
+                                      setSheetState(
+                                        () => profiles.removeAt(i),
+                                      );
+                                    },
+                                    child: Text(
+                                      isMm ? 'ဖြုတ်မည်' : 'Unfriend',
+                                      style: const TextStyle(fontSize: 12),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   Future<void> _showChangePasswordDialog() async {
     final isMm = widget.isMyanmar;
     final currentCtrl = TextEditingController();
@@ -1318,6 +1436,24 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                 Card(
                   child: Column(
                     children: [
+                      ListTile(
+                        leading: Icon(
+                          Icons.group_rounded,
+                          color: colors.primary,
+                        ),
+                        title: Text(
+                          isMm ? 'မိတ်ဆွေစာရင်း စီမံရန်' : 'Manage Friends',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        subtitle: Text(
+                          isMm
+                              ? 'ပို့စ်များမှ Add ထားသူများကို ကြည့်ရှု/Unfriend လုပ်နိုင်သည်'
+                              : 'View or unfriend people whose posts you prioritized',
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => _showManageFriendsSheet(isMm),
+                      ),
+                      const Divider(height: 1),
                       SwitchListTile.adaptive(
                         title: Text(
                           isMm

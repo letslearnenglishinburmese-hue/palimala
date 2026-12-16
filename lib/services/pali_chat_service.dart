@@ -601,6 +601,7 @@ class PublicUserProfile {
   final DateTime? lastSeen;
   final DateTime? lastExamAt;
   final DateTime? rankAwardedAt;
+  final List<String> followingUids;
 
   const PublicUserProfile({
     required this.uid,
@@ -628,6 +629,7 @@ class PublicUserProfile {
     this.lastSeen,
     this.lastExamAt,
     this.rankAwardedAt,
+    this.followingUids = const [],
   });
 
   factory PublicUserProfile.fromFirestore(
@@ -639,6 +641,7 @@ class PublicUserProfile {
     final rankAwardedRaw = data['rankAwardedAt'];
     final rawInterests = data['interests'] as List<dynamic>? ?? const [];
     final rawGoals = data['learningGoals'] as List<dynamic>? ?? const [];
+    final rawFollowing = data['followingUids'] as List<dynamic>? ?? const [];
     return PublicUserProfile(
       uid: doc.id,
       displayName: (data['displayName'] as String?) ?? 'Pāḷi Learner',
@@ -666,6 +669,7 @@ class PublicUserProfile {
       lastExamAt: lastExamRaw is Timestamp ? lastExamRaw.toDate() : null,
       rankAwardedAt:
           rankAwardedRaw is Timestamp ? rankAwardedRaw.toDate() : null,
+      followingUids: [for (final f in rawFollowing) f.toString()],
     );
   }
 
@@ -746,6 +750,7 @@ class PrivateRoomSummary {
   final List<String> memberUids;
   final String lastMessage;
   final DateTime lastMessageAt;
+  final bool paliOnly;
 
   const PrivateRoomSummary({
     required this.code,
@@ -754,6 +759,7 @@ class PrivateRoomSummary {
     required this.memberUids,
     required this.lastMessage,
     required this.lastMessageAt,
+    this.paliOnly = true,
   });
 
   factory PrivateRoomSummary.fromFirestore(
@@ -769,6 +775,7 @@ class PrivateRoomSummary {
       memberUids: [for (final m in rawMembers) m.toString()],
       lastMessage: (data['lastMessage'] as String?) ?? '',
       lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      paliOnly: (data['paliOnly'] as bool?) ?? true,
     );
   }
 }
@@ -1117,7 +1124,10 @@ class PaliChatService {
     });
   }
 
-  static Future<PrivateRoomSummary> createPrivateRoom(String name) async {
+  static Future<PrivateRoomSummary> createPrivateRoom(
+    String name, {
+    bool paliOnly = true,
+  }) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.length > 60) {
       throw ArgumentError.value(name, 'name', 'Room name must be 1-60 chars.');
@@ -1140,6 +1150,7 @@ class PaliChatService {
         'name': trimmed,
         'ownerUid': user.uid,
         'memberUids': [user.uid],
+        'paliOnly': paliOnly,
         'createdAt': FieldValue.serverTimestamp(),
         'lastMessage': '',
         'lastMessageAt': FieldValue.serverTimestamp(),
@@ -1151,9 +1162,32 @@ class PaliChatService {
         memberUids: [user.uid],
         lastMessage: '',
         lastMessageAt: DateTime.now(),
+        paliOnly: paliOnly,
       );
     }
     throw StateError('Could not allocate a unique room code.');
+  }
+
+  static Future<void> setPrivateRoomPaliOnly({
+    required String roomCode,
+    required bool paliOnly,
+  }) async {
+    if (!isFirebaseReady || roomCode.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('private_rooms')
+        .doc(roomCode)
+        .update({'paliOnly': paliOnly});
+  }
+
+  static Stream<PrivateRoomSummary?> watchPrivateRoom(String roomCode) {
+    if (!isFirebaseReady || roomCode.isEmpty) {
+      return Stream.value(null);
+    }
+    return FirebaseFirestore.instance
+        .collection('private_rooms')
+        .doc(roomCode)
+        .snapshots()
+        .map((doc) => doc.exists ? PrivateRoomSummary.fromFirestore(doc) : null);
   }
 
   static Future<PrivateRoomSummary> joinPrivateRoom(String rawCode) async {
@@ -2284,6 +2318,77 @@ class PaliChatService {
       usedToday: usedToday,
       dailyLimit: kMaxDailyPaliPosts,
     );
+  }
+
+  static const String _followingUidsPrefKey = 'pali_chat_following_uids';
+
+  static Future<Set<String>> getSavedFollowingUids() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_followingUidsPrefKey) ?? const <String>[])
+        .toSet();
+  }
+
+  static Stream<Set<String>> watchFollowingUids() {
+    if (!isFirebaseReady || currentUid == null) {
+      return Stream.value(const <String>{});
+    }
+    final myUid = currentUid!;
+    return FirebaseFirestore.instance
+        .collection('user_profiles')
+        .doc(myUid)
+        .snapshots()
+        .map((doc) {
+          final raw = doc.data()?['followingUids'] as List<dynamic>? ?? const [];
+          return {for (final f in raw) f.toString()};
+        });
+  }
+
+  /// Adds or removes [targetUid] from the current user's Friends/Following list.
+  /// Returns `true` if now following/friend, `false` if unfriended.
+  static Future<bool> toggleFollowUser(String targetUid) async {
+    if (targetUid.isEmpty || targetUid == currentUid) return false;
+    final prefs = await SharedPreferences.getInstance();
+    final local =
+        (prefs.getStringList(_followingUidsPrefKey) ?? const <String>[])
+            .toSet();
+    final nowFollowing = !local.contains(targetUid);
+    if (nowFollowing) {
+      if (local.length >= 500) return false;
+      local.add(targetUid);
+    } else {
+      local.remove(targetUid);
+    }
+    await prefs.setStringList(_followingUidsPrefKey, local.toList());
+
+    if (isFirebaseReady && currentUid != null) {
+      try {
+        await FirebaseFirestore.instance
+            .collection('user_profiles')
+            .doc(currentUid!)
+            .set({
+              'followingUids': local.toList(),
+              'updatedAt': FieldValue.serverTimestamp(),
+            }, SetOptions(merge: true));
+      } catch (_) {}
+    }
+    return nowFollowing;
+  }
+
+  static Future<List<PublicUserProfile>> getUsersByUids(
+    List<String> uids,
+  ) async {
+    if (!isFirebaseReady || uids.isEmpty) return const [];
+    final results = <PublicUserProfile>[];
+    final firestore = FirebaseFirestore.instance;
+    for (final uid in uids.take(50)) {
+      try {
+        final doc = await firestore.collection('user_profiles').doc(uid).get();
+        if (doc.exists) {
+          results.add(PublicUserProfile.fromFirestore(doc));
+        }
+      } catch (_) {}
+    }
+    return results;
   }
 
   static Stream<Set<String>> watchFriendUids() {

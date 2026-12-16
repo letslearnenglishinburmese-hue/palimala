@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../pali_validator.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 
@@ -236,6 +237,7 @@ class PaliMomentsView extends StatefulWidget {
     var needsCorrection = editingMoment?.needsCorrection ?? false;
     var isFeatured = editingMoment?.isFeatured ?? false;
     var posting = false;
+    String? paliError;
     final canFeature =
         (eligibility?.isAdmin ?? false) ||
         (eligibility?.isSuperAdmin ?? false) ||
@@ -357,11 +359,20 @@ class PaliMomentsView extends StatefulWidget {
                     controller: paliCtrl,
                     maxLines: 4,
                     maxLength: 800,
+                    onChanged: (_) {
+                      if (paliError != null) {
+                        setSheetState(() => paliError = null);
+                      }
+                    },
                     decoration: InputDecoration(
-                      labelText: isMm ? 'ပါဠိစာသား ရေးသားပါ' : 'Write in Pāḷi',
+                      labelText: isMm
+                          ? 'ပါဠိစာသားသီးသန့် ရေးသားပါ (Pāḷi Only)'
+                          : 'Write in Pāḷi only',
                       hintText: isMm
                           ? 'ဥပမာ - အဟံ အဇ္ဇ ပါဠိဘာသံ သိက္ခာမိ။'
                           : 'e.g. Ahaṃ ajja Pāḷibhāsaṃ sikkhāmi.',
+                      errorText: paliError,
+                      errorMaxLines: 3,
                       border: const OutlineInputBorder(),
                     ),
                   ),
@@ -422,7 +433,35 @@ class PaliMomentsView extends StatefulWidget {
                           ? null
                           : () async {
                               if (paliCtrl.text.trim().isEmpty) return;
-                              setSheetState(() => posting = true);
+                              final check = PaliLanguageValidator.validate(
+                                paliCtrl.text,
+                              );
+                              if (!check.isValid) {
+                                setSheetState(
+                                  () => paliError = isMm
+                                      ? check.reasonMm
+                                      : check.reasonEn,
+                                );
+                                return;
+                              }
+                              if (titleCtrl.text.trim().isNotEmpty) {
+                                final titleCheck =
+                                    PaliLanguageValidator.validate(
+                                      titleCtrl.text,
+                                    );
+                                if (!titleCheck.isValid) {
+                                  setSheetState(
+                                    () => paliError = isMm
+                                        ? 'ခေါင်းစဉ်ကိုလည်း ပါဠိဘာသာဖြင့်သာ ရေးသားပါ။'
+                                        : 'Please write the headline in Pāḷi only.',
+                                  );
+                                  return;
+                                }
+                              }
+                              setSheetState(() {
+                                paliError = null;
+                                posting = true;
+                              });
                               try {
                                 if (isEditing) {
                                   await PaliChatService.updateMoment(
@@ -799,6 +838,53 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
           isMm
               ? 'တိုင်ကြားချက်ကို Admin ထံ ပေးပို့ပြီးပါပြီ။'
               : 'Report submitted to Admins.',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _handleToggleFriend({
+    required String targetUid,
+    required String targetName,
+    required bool currentlyFriend,
+    required bool isMm,
+  }) async {
+    if (currentlyFriend) {
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (dlgCtx) => AlertDialog(
+          title: Text(isMm ? 'မိတ်ဆွေဖြုတ်မည်လား?' : 'Unfriend?'),
+          content: Text(
+            isMm
+                ? '${widget.formatName(targetName)} ကို မိတ်ဆွေစာရင်းမှ ဖြုတ်မည်လား?'
+                : 'Remove ${widget.formatName(targetName)} from your friends list?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dlgCtx, false),
+              child: Text(isMm ? 'မဖြုတ်ပါ' : 'Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dlgCtx, true),
+              child: Text(isMm ? 'မိတ်ဆွေဖြုတ်မည်' : 'Unfriend'),
+            ),
+          ],
+        ),
+      );
+      if (confirm != true) return;
+    }
+    final added = await PaliChatService.toggleFollowUser(targetUid);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          added
+              ? (isMm
+                    ? '${widget.formatName(targetName)} ကို မိတ်ဆွေအဖြစ် ထည့်ပြီးပါပြီ (သူ၏ပို့စ်များကို ဦးစားပေးပြပါမည်)။'
+                    : 'Added ${widget.formatName(targetName)} as Friend (posts prioritized).')
+              : (isMm
+                    ? '${widget.formatName(targetName)} ကို မိတ်ဆွေစာရင်းမှ ဖြုတ်ပြီးပါပြီ။'
+                    : 'Unfriended ${widget.formatName(targetName)}.'),
         ),
       ),
     );
@@ -1254,27 +1340,47 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
         ),
         Expanded(
           child: StreamBuilder<Set<String>>(
-            stream: PaliChatService.watchFriendUids(),
-            builder: (context, friendSnap) {
-              final friendUids = friendSnap.data ?? const <String>{};
-              final canModerate =
-                  widget.isAdmin || PaliChatService.isSuperAdmin;
-              return StreamBuilder<List<PaliMoment>>(
-                stream: PaliChatService.watchMoments(),
-                builder: (context, snap) {
-                  if (snap.connectionState == ConnectionState.waiting &&
-                      !snap.hasData) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  final raw = snap.data ?? const <PaliMoment>[];
-                  // Hide blocked users & enforce Friends-only audience visibility
-                  final visible = raw.where((m) {
-                    if (widget.blockedUids.contains(m.authorId)) return false;
-                    if (m.visibility != 'friends') return true;
-                    if (myUid != null && m.authorId == myUid) return true;
-                    if (canModerate) return true;
-                    return friendUids.contains(m.authorId);
-                  }).toList();
+            stream: PaliChatService.watchFollowingUids(),
+            builder: (context, followSnap) {
+              final followingUids = followSnap.data ?? const <String>{};
+              return StreamBuilder<Set<String>>(
+                stream: PaliChatService.watchFriendUids(),
+                builder: (context, friendSnap) {
+                  final dmFriendUids = friendSnap.data ?? const <String>{};
+                  final friendUids = <String>{...dmFriendUids, ...followingUids};
+                  final canModerate =
+                      widget.isAdmin || PaliChatService.isSuperAdmin;
+                  return StreamBuilder<List<PaliMoment>>(
+                    stream: PaliChatService.watchMoments(),
+                    builder: (context, snap) {
+                      if (snap.connectionState == ConnectionState.waiting &&
+                          !snap.hasData) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      final raw = snap.data ?? const <PaliMoment>[];
+                      // Hide blocked users & enforce Friends-only audience visibility
+                      final visible = raw.where((m) {
+                        if (widget.blockedUids.contains(m.authorId)) {
+                          return false;
+                        }
+                        if (m.visibility != 'friends') return true;
+                        if (myUid != null && m.authorId == myUid) return true;
+                        if (canModerate) return true;
+                        return friendUids.contains(m.authorId);
+                      }).toList();
+
+                      // Priority feed: 1) Featured, 2) Added Friends/Following, 3) Others
+                      visible.sort((a, b) {
+                        if (a.isFeatured != b.isFeatured) {
+                          return a.isFeatured ? -1 : 1;
+                        }
+                        final aPrior = followingUids.contains(a.authorId);
+                        final bPrior = followingUids.contains(b.authorId);
+                        if (aPrior != bPrior) {
+                          return aPrior ? -1 : 1;
+                        }
+                        return b.createdAt.compareTo(a.createdAt);
+                      });
 
                   final moments = switch (_selectedTag) {
                     'all' => visible,
@@ -1472,6 +1578,75 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                       ],
                                     ),
                                   ),
+                                  if (!isMine && m.authorId.isNotEmpty) ...[
+                                    Builder(
+                                      builder: (_) {
+                                        final isFollowed = followingUids
+                                            .contains(m.authorId);
+                                        return Padding(
+                                          padding: const EdgeInsets.only(
+                                            right: 4,
+                                          ),
+                                          child: InkWell(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                            onTap: () => _handleToggleFriend(
+                                              targetUid: m.authorId,
+                                              targetName: m.authorName,
+                                              currentlyFriend: isFollowed,
+                                              isMm: isMm,
+                                            ),
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 3,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: isFollowed
+                                                    ? Colors.teal.withValues(
+                                                        alpha: 0.14,
+                                                      )
+                                                    : colors.primary
+                                                          .withValues(
+                                                            alpha: 0.12,
+                                                          ),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                border: Border.all(
+                                                  color: isFollowed
+                                                      ? Colors.teal.withValues(
+                                                          alpha: 0.45,
+                                                        )
+                                                      : colors.primary
+                                                            .withValues(
+                                                              alpha: 0.35,
+                                                            ),
+                                                ),
+                                              ),
+                                              child: Text(
+                                                isFollowed
+                                                    ? (isMm
+                                                          ? '✓ မိတ်ဆွေ'
+                                                          : '✓ Friend')
+                                                    : (isMm
+                                                          ? '+ မိတ်ဆွေ'
+                                                          : '+ Add'),
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: isFollowed
+                                                      ? Colors.teal.shade800
+                                                      : colors.primary,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
@@ -1913,6 +2088,8 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                   );
                 },
               );
+            },
+          );
             },
           ),
         ),
