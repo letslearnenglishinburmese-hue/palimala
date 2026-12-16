@@ -738,19 +738,14 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
     required String authorLevel,
     required bool isMm,
   }) {
-    final roleWidget = _buildRoleBadge(authorRole, isMm);
-    final levelWidget = authorLevel.isNotEmpty
-        ? _buildLevelBadge(authorLevel, isMm)
-        : const SizedBox.shrink();
-    return Wrap(
-      spacing: 4,
-      runSpacing: 2,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (authorLevel.isNotEmpty) levelWidget,
-        if (authorRole != null) roleWidget,
-      ],
-    );
+    // Smart Single Badge: show highest prestige badge only so header stays clean
+    if (authorRole != null) {
+      return _buildRoleBadge(authorRole, isMm);
+    }
+    if (authorLevel.isNotEmpty) {
+      return _buildLevelBadge(authorLevel, isMm);
+    }
+    return const SizedBox.shrink();
   }
 
   Future<void> _confirmAndDeleteMoment(PaliMoment m, bool isMine, bool isMm) async {
@@ -1612,115 +1607,57 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                         const SizedBox(height: 2),
                                         Row(
                                           children: [
-                                            Icon(
-                                              m.visibility == 'friends'
-                                                  ? Icons.group_rounded
-                                                  : Icons.public_rounded,
-                                              size: 12,
-                                              color: colors.onSurfaceVariant,
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              '${_formatRelativeTime(m.createdAt, isMm)}'
-                                              '${m.editedAt != null ? (isMm ? ' • ပြင်ဆင်ပြီး' : ' • edited') : ''}',
-                                              style: theme.textTheme.labelSmall
-                                                  ?.copyWith(
-                                                    color:
-                                                        colors.onSurfaceVariant,
-                                                  ),
+                                            Flexible(
+                                              child: Text(
+                                                '${_formatRelativeTime(m.createdAt, isMm)}'
+                                                '${m.editedAt != null ? (isMm ? ' • ပြင်ဆင်ပြီး' : ' • edited') : ''}'
+                                                ' • ${m.visibility == 'friends' ? '👥' : '🌍'}'
+                                                ' • ${_tagLabel(m.tag, isMm)}',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: theme
+                                                    .textTheme
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      color: colors
+                                                          .onSurfaceVariant,
+                                                    ),
+                                              ),
                                             ),
                                           ],
                                         ),
                                       ],
                                     ),
                                   ),
-                                  if (!isMine && m.authorId.isNotEmpty) ...[
-                                    Builder(
-                                      builder: (_) {
-                                        final isFollowed = followingUids
-                                            .contains(m.authorId);
-                                        return Padding(
-                                          padding: const EdgeInsets.only(
-                                            right: 4,
-                                          ),
-                                          child: InkWell(
-                                            borderRadius: BorderRadius.circular(
-                                              12,
-                                            ),
-                                            onTap: () => _handleToggleFriend(
-                                              targetUid: m.authorId,
-                                              targetName: m.authorName,
-                                              currentlyFriend: isFollowed,
-                                              isMm: isMm,
-                                            ),
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 3,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: isFollowed
-                                                    ? Colors.teal.withValues(
-                                                        alpha: 0.14,
-                                                      )
-                                                    : colors.primary
-                                                          .withValues(
-                                                            alpha: 0.12,
-                                                          ),
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                border: Border.all(
-                                                  color: isFollowed
-                                                      ? Colors.teal.withValues(
-                                                          alpha: 0.45,
-                                                        )
-                                                      : colors.primary
-                                                            .withValues(
-                                                              alpha: 0.35,
-                                                            ),
-                                                ),
-                                              ),
-                                              child: Text(
-                                                isFollowed
-                                                    ? (isMm
-                                                          ? '✓ မိတ်ဆွေ'
-                                                          : '✓ Friend')
-                                                    : (isMm
-                                                          ? '+ မိတ်ဆွေ'
-                                                          : '+ Add'),
-                                                style: TextStyle(
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: isFollowed
-                                                      ? Colors.teal.shade800
-                                                      : colors.primary,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      },
+                                  if (!isMine &&
+                                      m.authorId.isNotEmpty &&
+                                      !followingUids.contains(m.authorId))
+                                    TextButton(
+                                      style: TextButton.styleFrom(
+                                        visualDensity: VisualDensity.compact,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
+                                        minimumSize: Size.zero,
+                                        tapTargetSize:
+                                            MaterialTapTargetSize.shrinkWrap,
+                                      ),
+                                      onPressed: () => _handleToggleFriend(
+                                        targetUid: m.authorId,
+                                        targetName: m.authorName,
+                                        currentlyFriend: false,
+                                        isMm: isMm,
+                                      ),
+                                      child: Text(
+                                        isMm ? '+ မိတ်ဆွေ' : '+ Add',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          color: colors.primary,
+                                        ),
+                                      ),
                                     ),
-                                  ],
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 3,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: colors.primaryContainer,
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: Text(
-                                      _tagLabel(m.tag, isMm),
-                                      style: theme.textTheme.labelSmall
-                                          ?.copyWith(
-                                            color: colors.onPrimaryContainer,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                  ),
                                   PopupMenuButton<String>(
                                     padding: EdgeInsets.zero,
                                     iconSize: 19,
@@ -1741,6 +1678,14 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                             featured: !m.isFeatured,
                                           );
                                           break;
+                                        case 'unfriend':
+                                          await _handleToggleFriend(
+                                            targetUid: m.authorId,
+                                            targetName: m.authorName,
+                                            currentlyFriend: true,
+                                            isMm: isMm,
+                                          );
+                                          break;
                                         case 'delete':
                                           await _confirmAndDeleteMoment(
                                             m,
@@ -1757,6 +1702,25 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                       }
                                     },
                                     itemBuilder: (menuCtx) => [
+                                      if (!isMine &&
+                                          followingUids.contains(m.authorId))
+                                        PopupMenuItem(
+                                          value: 'unfriend',
+                                          child: Row(
+                                            children: [
+                                              const Icon(
+                                                Icons.person_remove_outlined,
+                                                size: 18,
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Text(
+                                                isMm
+                                                    ? 'မိတ်ဆွေဖြုတ်မည်'
+                                                    : 'Unfriend',
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                       if (isMine)
                                         PopupMenuItem(
                                           value: 'edit',
