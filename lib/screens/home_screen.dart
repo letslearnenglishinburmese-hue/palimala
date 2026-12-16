@@ -2387,21 +2387,60 @@ class _HomeScreenState extends State<HomeScreen> {
         : '$updates update(s) available';
   }
 
-  Widget _aboutSection(String heading, String description) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+  Widget _infoCardSection({
+    required IconData icon,
+    required Color accent,
+    required String heading,
+    required String description,
+    Widget? footer,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: accent.withValues(alpha: 0.3), width: 1.1),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(icon, size: 17, color: accent),
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Text(
+                  heading,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: accent,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(
-            heading,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.primary,
+            description,
+            style: theme.textTheme.bodySmall?.copyWith(
+              height: 1.48,
+              color: colors.onSurface,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(description),
+          if (footer != null) ...[
+            const SizedBox(height: 8),
+            footer,
+          ],
         ],
       ),
     );
@@ -2422,6 +2461,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ? (isMm
                         ? 'Viber ကို ဖွင့်၍မရပါ။ Viber အက်ပ်ကို ထည့်သွင်းထားကြောင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။'
                         : 'Could not open Viber. Make sure it is installed, then try again.')
+                  : uri.scheme == 'https' || uri.scheme == 'http'
+                  ? (isMm
+                        ? 'ဝဘ်ဆိုက်ကို ဖွင့်၍မရပါ။ ဘရောက်ဇာကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။'
+                        : 'Could not open the website. Please check your browser and try again.')
                   : (isMm
                         ? 'Email အက်ပ်ကို ဖွင့်၍မရပါ။ Email အက်ပ်တစ်ခု ထည့်သွင်းထားကြောင်း စစ်ဆေးပါ။'
                         : 'Could not open an email app. Make sure one is installed, then try again.'),
@@ -2439,6 +2482,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? (isMm
                       ? 'Viber လင့်ခ်ကို ဖွင့်၍မရပါ။ Viber အက်ပ်ကို ထည့်သွင်းထားကြောင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။'
                       : 'Could not open the Viber link. Make sure Viber is installed, then try again.')
+                : uri.scheme == 'https' || uri.scheme == 'http'
+                ? (isMm
+                      ? 'ဝဘ်ဆိုက်လင့်ခ်ကို ဖွင့်၍မရပါ။ ထပ်မံကြိုးစားပါ။'
+                      : 'Could not open the website link. Please try again.')
                 : (isMm
                       ? 'Email လင့်ခ်ကို ဖွင့်၍မရပါ။ Email အက်ပ်တစ်ခု ထည့်သွင်းထားကြောင်း စစ်ဆေးပါ။'
                       : 'Could not open the email link. Make sure an email app is installed, then try again.'),
@@ -2452,75 +2499,135 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(isMm ? 'အက်ပ်အသုံးပြုပုံ' : 'How to use Pali Bank'),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _aboutSection(
-                isMm
-                    ? '၁။ သင်ခန်းစာနှင့် အသံထွက် လေ့လာခြင်း'
-                    : '1. Lessons & Pronunciation',
-                isMm
-                    ? '• ပင်မစာမျက်နှာမှ ကြိုက်နှစ်သက်ရာ အခန်းကို ရွေးချယ်၍ စကားလုံးများနှင့် နမူနာဝါကျများကို ဖတ်ရှုနိုင်ပါသည်။\n'
-                      '• ညာဘက်ထိပ်ရှိ ဘာသာစကားခလုတ်ဖြင့် မြန်မာပါဠိနှင့် ရိုမာန်ပါဠိကို အလွယ်တကူ ပြောင်းလဲနိုင်ပါသည်။\n'
-                      '• စကားလုံးဘေးရှိ အသံခလုတ်ကို နှိပ်၍ နားထောင်နိုင်ပြီး "တစ်ခန်းလုံး နားထောင်မည်" ဖြင့်လည်း ဆက်တိုက်နားထောင်နိုင်ပါသည်။'
-                    : '• Pick any category on Home (Nouns, Verbs, Dialogues, Stories, etc.) to start studying.\n'
-                      '• Use the top-right language switcher to toggle between Myanmar script and Roman Pāḷi.\n'
-                      '• Tap any speaker icon to hear Pāḷi pronunciation or use Auto-Play to listen hands-free.',
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: Row(
+          children: [
+            Icon(
+              Icons.menu_book_rounded,
+              color: Theme.of(dialogContext).colorScheme.primary,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                isMm ? 'အက်ပ်အသုံးပြုပုံ' : 'How to use Pali Bank',
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
-              _aboutSection(
-                isMm
-                    ? '၂။ အသံထွက်စနစ် (TTS) အဆင်မပြေပါက လုပ်ဆောင်ရန်'
-                    : '2. If Voice Pronunciation (TTS) Does Not Work',
-                isMm
-                    ? '• ဖုန်း၏ Settings > Accessibility > Text-to-speech output သို့ ဝင်ရောက်ပါ။\n'
-                      '• Preferred engine တွင် "Speech Services by Google" ကို ရွေးချယ်ပါ။\n'
-                      '• ပါဠိအသံထွက်များ ပီသစွာ ထွက်ပေါ်စေရန် Google TTS အသံဒေတာ (Kannada) ကို ဒေါင်းလုဒ်ဆွဲထားပါ။\n'
-                      '• အသံမြန်/နှေး နေပါက App ၏ ဆက်တင် > အသံထွက်နှုန်း (0.3x, 0.45x, 0.6x) တွင် ချိန်ညှိနိုင်ပါသည်။'
-                    : '• Open Phone Settings > Accessibility > Text-to-speech output.\n'
-                      '• Select "Speech Services by Google" as the preferred engine.\n'
-                      '• Download the Kannada voice data in Google TTS for accurate Pāḷi phonetics.\n'
-                      '• Adjust speaking speed (0.3x, 0.45x, 0.6x) inside App Settings > Speech rate.',
-              ),
-              _aboutSection(
-                isMm
-                    ? '၃။ လေ့ကျင့်ခန်းနှင့် မှတ်သားမှုများ'
-                    : '3. Practice, Flashcards & Bookmarks',
-                isMm
-                    ? '• သင်ခန်းစာတိုင်းတွင် ကတ်ပြားလေ့ကျင့်ခန်း၊ စာမေးပွဲနှင့် ဝါကျစီလေ့ကျင့်ခန်းများ ပါဝင်ပါသည်။\n'
-                      '• အရေးကြီးသော စကားလုံးများကို Bookmark နှိပ်၍ "မှတ်ထားသည်များ" တွင် ပြန်လည်ကြည့်ရှုနိုင်ပါသည်။'
-                    : '• Every chapter includes Flashcards (SRS), Quizzes, and Sentence Builder.\n'
-                      '• Bookmark useful words to review them anytime in the Saved Words tab.',
-              ),
-              _aboutSection(
-                isMm
-                    ? '၄။ ပါဠိစကားပြောခန်းနှင့် ပရိုဖိုင်'
-                    : '4. Pāḷi Chat & Profile',
-                isMm
-                    ? '• စကားပြောခန်းတွင် အများသုံး၊ တစ်ဦးချင်းနှင့် ကုဒ်ဖြင့်ဝင်ရသော ကိုယ်ပိုင်အခန်းများ ပါဝင်ပါသည်။\n'
-                      '• ညာဘက်ထိပ်ရှိ ပရိုဖိုင်ပုံကို နှိပ်၍ မိမိအမည်၊ အဆင့်နှင့် ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ (မြန်မာ/ရိုမာန်) ကို သတ်မှတ်နိုင်ပါသည်။\n'
-                      '• စကားပြောခန်းထဲက ပါဠိစကားလုံးကို နှိပ်ရုံဖြင့် အဘိဓာန်အနက်ကို ချက်ချင်းကြည့်နိုင်ပါသည်။'
-                    : '• Practice Pāḷi in Public, 1-on-1 Direct, or code-protected Private rooms.\n'
-                      '• Tap your Profile avatar in the Chat inbox to set your name, level, and preferred reading script (Myanmar or Roman).\n'
-                      '• Tap any Pāḷi word in chat for instant dictionary lookup.',
-              ),
-              _aboutSection(
-                isMm
-                    ? '၅။ နေ့စဉ် အသိပေးချက်နှင့် အော့ဖ်လိုင်းသုံးစွဲမှု'
-                    : '5. Daily Reminders & Offline Use',
-                isMm
-                    ? '• ဆက်တင် > အသိပေးချက်များ တွင် နေ့စဉ် ပါဠိဝေါဟာရနှင့် နမူနာဝါကျများ ပို့ပေးမည့် အချိန်နှင့် အခန်းများကို ချိန်ညှိနိုင်ပါသည်။\n'
-                      '• သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိဘဲ အော့ဖ်လိုင်းဖြင့် အချိန်မရွေး ဖတ်ရှုနိုင်ပါသည်။'
-                    : '• Configure daily Pāḷi word & example reminders in Settings > Notifications.\n'
-                      '• All bundled and downloaded lessons work completely offline.',
-              ),
-            ],
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _infoCardSection(
+                  icon: Icons.auto_stories_rounded,
+                  accent: const Color(0xFF0F766E),
+                  heading: isMm
+                      ? '၁။ သင်ခန်းစာနှင့် အသံထွက် လေ့လာခြင်း'
+                      : '1. Lessons & Pronunciation',
+                  description: isMm
+                      ? '• ပင်မစာမျက်နှာမှ ကြိုက်နှစ်သက်ရာ အခန်းကို ရွေးချယ်၍ စကားလုံးများနှင့် နမူနာဝါကျများကို ဖတ်ရှုနိုင်ပါသည်။\n'
+                        '• ညာဘက်ထိပ်ရှိ ဘာသာစကားခလုတ်ဖြင့် မြန်မာပါဠိနှင့် ရိုမာန်ပါဠိကို အလွယ်တကူ ပြောင်းလဲနိုင်ပါသည်။\n'
+                        '• စကားလုံးဘေးရှိ အသံခလုတ်ကို နှိပ်၍ နားထောင်နိုင်ပြီး "တစ်ခန်းလုံး နားထောင်မည်" ဖြင့်လည်း ဆက်တိုက်နားထောင်နိုင်ပါသည်။\n'
+                        '• အရေးကြီးစကားလုံးများကို Bookmark နှိပ်၍ "မှတ်ထားသည်များ" တွင် ပြန်လည်ကြည့်ရှုနိုင်ပါသည်။'
+                      : '• Pick any category on Home (Nouns, Verbs, Dialogues, Stories, etc.) to start studying.\n'
+                        '• Use the top-right language switcher to toggle between Myanmar and Roman Pāḷi.\n'
+                        '• Tap any speaker icon to hear pronunciation or use Auto-Play to listen hands-free.\n'
+                        '• Bookmark useful words to review anytime in the Saved Words tab.',
+                ),
+                _infoCardSection(
+                  icon: Icons.bolt_rounded,
+                  accent: const Color(0xFFD97706),
+                  heading: isMm
+                      ? '၂။ လေ့ကျင့်ခန်းစင်တာနှင့် ပါဠိဂိမ်းကွင်း'
+                      : '2. Practice Lab & Pāḷi Game Arena',
+                  description: isMm
+                      ? '• ပါဠိ လေ့ကျင့်ခန်းစင်တာတွင် နေ့စဉ် ၃ မိနစ် အမြန်လေ့ကျင့်ခန်း၊ မှားခဲ့သောစကားလုံး ပြန်ကျက်ခန်း၊ အသံနားထောင် Quiz နှင့် Smart SRS ကတ်ပြားစနစ်တို့ ပါဝင်ပါသည်။\n'
+                        '• ပါဠိဂိမ်းကွင်းတွင် အဆင့် ၃ ဆင့်အလိုက် ဝေါဟာရ၊ ဝါကျစီနှင့် သဒ္ဒါဂိမ်း ၉ မျိုးကို ကစားပြီး XP စုဆောင်းနိုင်ပါသည်။'
+                      : '• Open Pāḷi Practice Lab for Daily 3-Min Sprint, Mistake Review Drill, Audio Listening Quiz, and Smart SRS Flashcards.\n'
+                        '• Play 9 interactive vocabulary, sentence, and grammar games across 3 levels in Pāḷi Game Arena to earn XP.',
+                ),
+                _infoCardSection(
+                  icon: Icons.workspace_premium_rounded,
+                  accent: const Color(0xFF7E22CE),
+                  heading: isMm
+                      ? '၃။ ပါဠိပညာရှင် အဆင့် (၆) ဆင့်နှင့် လစဉ်စာမေးပွဲ'
+                      : '3. 6 Scholar Ranks & Monthly Exam',
+                  description: isMm
+                      ? '• ဝိဒူ → မဟာဝိဒူ → အဂ္ဂမဟာဝိဒူ → ပဏ္ဍိတ → မဟာပဏ္ဍိတ → အဂ္ဂမဟာပဏ္ဍိတ ဟူ၍ အဆင့် ၆ ဆင့် သတ်မှတ်ထားပါသည်။\n'
+                        '• ၁ လလျှင် ၁ ကြိမ် လစဉ်အဆင့်တက်စာမေးပွဲ (၁၀ ပုဒ်တွင် ၈ ပုဒ်မှန်) ဖြေဆိုပြီး နောက်တစ်ဆင့်သို့ တက်လှမ်းနိုင်ပါသည်။\n'
+                        '• လေ့လာမှု ဂုဏ်ပြုတံဆိပ် (၆) ဆင့်၏ တိုးတက်မှုကိုလည်း Progress Bar ဖြင့် စစ်ဆေးနိုင်ပါသည်။'
+                      : '• Advance through 6 Pāḷi Scholar Ranks: Vidū → Mahāvidū → Aggamahāvidū → Paṇḍita → Mahāpaṇḍita → Aggamahāpaṇḍita.\n'
+                        '• Take the Monthly Level-Up Exam once every 30 days (pass mark 8/10) to earn the next rank.\n'
+                        '• Track your 6 Scholar Achievement Badges with live progress bars.',
+                ),
+                _infoCardSection(
+                  icon: Icons.forum_rounded,
+                  accent: const Color(0xFF0284C7),
+                  heading: isMm
+                      ? '၄။ ပါဠိစကားပြောခန်း (၁၀၀% ပါဠိသီးသန့်)'
+                      : '4. Pāḷi Chat (100% Pāḷi-Only)',
+                  description: isMm
+                      ? '• အီးမေးလ်အစစ် အတည်ပြုပြီး အကောင့်ဖြင့် အများသုံး၊ တစ်ဦးချင်း (DM) နှင့် ကိုယ်ပိုင်အခန်းများတွင် ပါဠိစကားပြော လေ့ကျင့်နိုင်ပါသည်။\n'
+                        '• အများသုံးနှင့် တစ်ဦးချင်းတွင် ပါဠိဘာသာဖြင့်သာ ပို့နိုင်ပြီး၊ ကိုယ်ပိုင်အခန်းကိုမူ အခန်းပိုင်ရှင်က ပါဠိသီးသန့် ဖွင့်/ပိတ် ရွေးနိုင်ပါသည်။\n'
+                        '• စာရိုက် Box ညာဘက်အပေါ်ဒေါင့်ရှိ "ā" ခလုတ်ဖြင့် ရိုမာန်ပါဠိ အက္ခရာများ (ā ī ū ṃ ṅ ñ ṭ ḍ ṇ ḷ) ကို အလွယ်တကူ ထည့်သွင်းနိုင်ပါသည်။\n'
+                        '• စကားပြောခန်း စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးမည်ဖြစ်၍ အရေးကြီးမှတ်စုများကို သီးသန့်သိမ်းဆည်းထားပါ။'
+                      : '• Sign in with a verified email to practice Pāḷi in Public, 1-on-1 Direct, and code-based Private rooms.\n'
+                        '• Public and Direct rooms are 100% Pāḷi-only; Private room owners can toggle Pāḷi-only mode anytime.\n'
+                        '• Tap the "ā" pill at the top-right of the input box to expand Roman Pāḷi diacritics (ā ī ū ṃ ṅ ñ ṭ ḍ ṇ ḷ).\n'
+                        '• Chat messages auto-delete after 15 days — please save important notes separately.',
+                ),
+                _infoCardSection(
+                  icon: Icons.article_rounded,
+                  accent: const Color(0xFF15803D),
+                  heading: isMm
+                      ? '၅။ ပါဠိပို့စ်များနှင့် မိတ်ဆွေစနစ်'
+                      : '5. Pāḷi Posts & Friends',
+                  description: isMm
+                      ? '• မဟာပဏ္ဍိတ၊ အဂ္ဂမဟာပဏ္ဍိတ၊ ဆရာ (✓) နှင့် Admin များသည် ပါဠိပို့စ်များ (တစ်ရက် ၂ ပုဒ်) တင်နိုင်ပါသည်။\n'
+                        '• အားလုံးက ပို့စ်များကို ဖတ်ရှု၊ သာဓုပေး၊ မှတ်ချက်/သဒ္ဒါပြင်ဆင်ချက် ရေးသား၊ အနက်ဖွင့်ကြည့်၊ အသံနားထောင်၊ အဘိဓာန်ရှာနှင့် သိမ်းဆည်းနိုင်ပါသည်။\n'
+                        '• ပို့စ်မှ "+ မိတ်ဆွေ" နှိပ်၍ မိတ်ဆွေဖွဲ့ထားပါက ထိုသူ၏ပို့စ်များကို ဦးစားပေးပြသပေးပါမည်။'
+                      : '• Mahāpaṇḍita, Aggamahāpaṇḍita, Verified Teachers, and Admins can publish Pāḷi posts (up to 2/day).\n'
+                        '• Everyone can read, react with Sādhu, comment/correct grammar, toggle translations, listen via TTS, look up words, and bookmark.\n'
+                        '• Tap "+ Add" on any post to add friends and prioritize their posts in your feed.',
+                ),
+                _infoCardSection(
+                  icon: Icons.record_voice_over_rounded,
+                  accent: const Color(0xFFC2410C),
+                  heading: isMm
+                      ? '၆။ အသံထွက်စနစ် (TTS) အဆင်မပြေပါက လုပ်ဆောင်ရန်'
+                      : '6. If Voice Pronunciation (TTS) Does Not Work',
+                  description: isMm
+                      ? '• ဖုန်း၏ Settings > Accessibility > Text-to-speech output သို့ ဝင်ရောက်ပါ။\n'
+                        '• Preferred engine တွင် "Speech Services by Google" ကို ရွေးချယ်ပါ။\n'
+                        '• ပါဠိအသံထွက်များ ပီသစွာ ထွက်ပေါ်စေရန် Google TTS အသံဒေတာ (Kannada) ကို ဒေါင်းလုဒ်ဆွဲထားပါ။\n'
+                        '• အသံမြန်/နှေး နေပါက App ၏ ဆက်တင် > အသံထွက်နှုန်း (0.3x, 0.45x, 0.6x) တွင် ချိန်ညှိနိုင်ပါသည်။'
+                      : '• Open Phone Settings > Accessibility > Text-to-speech output.\n'
+                        '• Select "Speech Services by Google" as the preferred engine.\n'
+                        '• Download the Kannada voice data in Google TTS for accurate Pāḷi phonetics.\n'
+                        '• Adjust speaking speed (0.3x, 0.45x, 0.6x) inside App Settings > Speech rate.',
+                ),
+                _infoCardSection(
+                  icon: Icons.notifications_active_rounded,
+                  accent: const Color(0xFF4338CA),
+                  heading: isMm
+                      ? '၇။ နေ့စဉ် အသိပေးချက်နှင့် အော့ဖ်လိုင်းသုံးစွဲမှု'
+                      : '7. Daily Reminders & Offline Use',
+                  description: isMm
+                      ? '• ဆက်တင် > အသိပေးချက်များ တွင် နေ့စဉ် ပါဠိဝေါဟာရနှင့် နမူနာဝါကျများ ပို့ပေးမည့် အချိန်နှင့် အခန်းများကို ချိန်ညှိနိုင်ပါသည်။\n'
+                        '• သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိဘဲ အော့ဖ်လိုင်းဖြင့် အချိန်မရွေး ဖတ်ရှုနိုင်ပြီး ဆက်တင်မှတစ်ဆင့် ဒေတာအသစ်များ ရယူနိုင်ပါသည်။'
+                      : '• Configure daily Pāḷi word & example reminders in Settings > Notifications.\n'
+                        '• All bundled and downloaded lessons work completely offline, with easy data updates in Settings.',
+                ),
+              ],
+            ),
           ),
         ),
         actions: [
-          TextButton(
+          FilledButton.tonal(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
           ),
@@ -2530,56 +2637,103 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showAboutAppDialog(bool isMm) {
+    final foundationUri = Uri.parse('https://dhammapariyaya.org/');
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(isMm ? 'Pali Bank အကြောင်း' : 'About Pali Bank'),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _aboutSection(
-                isMm ? 'မိတ်ဆက်' : 'Overview',
-                isMm
-                    ? 'Pali Bank သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြောနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
-                    : 'Pali Bank is an educational app designed to help you learn Pāḷi systematically—from core vocabulary to everyday conversation and classical texts—with clear Myanmar and English explanations.',
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: Row(
+          children: [
+            Icon(
+              Icons.info_outline_rounded,
+              color: Theme.of(dialogContext).colorScheme.primary,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                isMm ? 'Pali Bank အကြောင်း' : 'About Pali Bank',
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
-              _aboutSection(
-                isMm ? 'ပါဝင်သော သင်ခန်းစာများ' : 'Curriculum & Content',
-                isMm
-                    ? 'နာမ်၊ ကြိယာ၊ နာမဝိသေသန၊ ကြိယာဝိသေသန၊ နိပါတ်၊ ဥပသာရ၊ နာမ်စားများအပြင် နေ့စဉ်သုံးစကားတိုများ၊ ပါဠိစကားပြောပုံစံများ (အခြေခံ/အလယ်အလတ်/အဆင့်မြင့်)၊ စကားပြောခန်းများ၊ ပါဠိပုံပြင်များနှင့် ဂါထာတိုများ စုံလင်စွာ ပါဝင်ပါသည်။'
-                    : 'Includes Nouns, Verbs, Adjectives, Adverbs, Particles, Prefixes, Pronouns, Everyday Phrases, Conversation Patterns, Dialogues, Pāḷi Stories, and Proverbs/Verses.',
-              ),
-              _aboutSection(
-                isMm ? 'အဓိက လုပ်ဆောင်ချက်များ' : 'Key Features',
-                isMm
-                    ? '• ပါဠိအသံထွက်စနစ် နှင့် တစ်ခန်းလုံး ဆက်တိုက်နားထောင်စနစ်\n'
-                      '• ကတ်ပြားလေ့ကျင့်ခန်း၊ စာမေးပွဲ နှင့် ဝါကျစီလေ့ကျင့်ခန်းများ\n'
-                      '• ပါဠိသဒ္ဒါအညွှန်း နှင့် စကားလုံးအဓိပ္ပာယ် ချက်ချင်းရှာဖွေစနစ်\n'
-                      '• နေ့စဉ် ပါဠိဝေါဟာရ အသိပေးချက်စနစ်\n'
-                      '• အများသုံး၊ တစ်ဦးချင်း နှင့် ကိုယ်ပိုင် ပါဠိစကားပြောခန်း'
-                    : '• Pāḷi pronunciation (TTS) & hands-free Auto-Play\n'
-                      '• Spaced-repetition Flashcards, Quizzes & Sentence Builder\n'
-                      '• Built-in Grammar Reference & instant word lookup\n'
-                      '• Customizable daily Pāḷi word & example reminders\n'
-                      '• Pāḷi Community Chat with Public, 1-on-1 Direct & Private rooms',
-              ),
-              _aboutSection(
-                isMm ? 'ဒေတာနှင့် အသုံးပြုမှု' : 'Offline & Updates',
-                isMm
-                    ? 'သင်ခန်းစာအားလုံးကို အင်တာနက်မရှိချိန်တွင်လည်း အပြည့်အဝ အသုံးပြုနိုင်ပြီး ဆက်တင်မှတစ်ဆင့် သင်ခန်းစာအသစ်များနှင့် အက်ပ်အပ်ဒိတ်များကို အလွယ်တကူ ရယူနိုင်ပါသည်။'
-                    : 'All bundled and downloaded lessons remain available offline, with seamless data and app updates in Settings.',
-              ),
-              _aboutSection(
-                isMm ? 'အက်ပ်ဖန်တီးသူ' : 'Created by',
-                'အရှင်ဣန္ဒကာလင်္ကာရ (Ven. Indakālaṅkāra)',
-              ),
-            ],
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _infoCardSection(
+                  icon: Icons.school_rounded,
+                  accent: const Color(0xFF0F766E),
+                  heading: isMm ? 'မိတ်ဆက်' : 'Overview',
+                  description: isMm
+                      ? 'Pali Bank သည် ပါဠိဘာသာစကားကို အခြေခံမှစ၍ လက်တွေ့စကားပြော၊ စာရေးသားမှုနှင့် စာပေနားလည်မှုအထိ စနစ်တကျ လေ့လာနိုင်ရန် ဖန်တီးထားသော ပညာရေးအက်ပ် ဖြစ်ပါသည်။ မြန်မာနှင့် အင်္ဂလိပ် နှစ်ဘာသာဖြင့် လွယ်ကူရှင်းလင်းစွာ သင်ယူနိုင်ပါသည်။'
+                      : 'Pali Bank is an educational app designed to help you master Pāḷi systematically—from core vocabulary and grammar to real Pāḷi conversation, writing, and classical texts—in both Myanmar and English.',
+                ),
+                _infoCardSection(
+                  icon: Icons.library_books_rounded,
+                  accent: const Color(0xFF0284C7),
+                  heading: isMm ? 'ပါဝင်သော သင်ခန်းစာများ' : 'Curriculum & Content',
+                  description: isMm
+                      ? 'နာမ်၊ ကြိယာ၊ နာမဝိသေသန၊ ကြိယာဝိသေသန၊ နိပါတ်၊ ဥပသာရ၊ နာမ်စားများအပြင် နေ့စဉ်သုံးစကားစုတိုများ၊ ပါဠိစကားပြောပုံစံများ (အခြေခံ/အလယ်အလတ်/အဆင့်မြင့်)၊ စကားပြောခန်းများ၊ ပါဠိပုံပြင်များနှင့် ဂါထာတိုများ စုံလင်စွာ ပါဝင်ပါသည်။'
+                      : 'Includes Nouns, Verbs, Adjectives, Adverbs, Particles, Prefixes, Pronouns, Everyday Phrases, Conversation Patterns (Basic/Intermediate/Advanced), Dialogues, Pāḷi Stories, and Short Verses.',
+                ),
+                _infoCardSection(
+                  icon: Icons.auto_awesome_rounded,
+                  accent: const Color(0xFF4338CA),
+                  heading: isMm ? 'အဓိက လုပ်ဆောင်ချက်များ' : 'Key Features',
+                  description: isMm
+                      ? '• ပါဠိအသံထွက်စနစ် (TTS) နှင့် တစ်ခန်းလုံး ဆက်တိုက်နားထောင်စနစ်\n'
+                        '• လေ့ကျင့်ခန်းစင်တာ (၃ မိနစ်အမြန်၊ အမှားပြန်ကျက်၊ အသံနားထောင်၊ Smart SRS) နှင့် ဂိမ်း ၉ မျိုး\n'
+                        '• ပါဠိပညာရှင် အဆင့် (၆) ဆင့်စနစ်၊ လစဉ်စာမေးပွဲနှင့် ဂုဏ်ပြုတံဆိပ်များ\n'
+                        '• ၁၀၀% ပါဠိသီးသန့် စကားပြောခန်းနှင့် ပါဠိပို့စ် Community\n'
+                        '• အော့ဖ်လိုင်း သင်ခန်းစာများနှင့် နေ့စဉ် ဝေါဟာရ အသိပေးချက်စနစ်'
+                      : '• Pāḷi pronunciation (TTS) & hands-free Auto-Play\n'
+                        '• Practice Lab (Daily Sprint, Mistake Review, Listening Quiz, Smart SRS) & 9-Game Arena\n'
+                        '• 6 Pāḷi Scholar Ranks, Monthly Level-Up Exam & Achievement Badges\n'
+                        '• 100% Pāḷi-only Community Chat & Pāḷi Posts Feed\n'
+                        '• Full offline study support & customizable daily reminders',
+                ),
+                _infoCardSection(
+                  icon: Icons.person_rounded,
+                  accent: const Color(0xFFB45309),
+                  heading: isMm ? 'အက်ပ်ဖန်တီးသူ' : 'Created by',
+                  description: isMm
+                      ? 'အရှင်ဣန္ဒကာလင်္ကာရ'
+                      : 'Ven. Indakālaṅkāra (M.A. SSBU)',
+                ),
+                _infoCardSection(
+                  icon: Icons.volunteer_activism_rounded,
+                  accent: const Color(0xFF9F1239),
+                  heading: isMm ? 'အက်ပ်အလှူရှင်' : 'Supported & Donated by',
+                  description: isMm
+                      ? 'ဓမ္မပရိယာယဖောင်ဒေးရှင်း\nသုတေသန တီထွင်ဆန်းသစ်မှု ဖွံ့ဖြိုးရေးအလှူ'
+                      : 'Dhammapariyāya Foundation\nResearch and Innovation Development Donation',
+                  footer: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      foregroundColor: const Color(0xFF9F1239),
+                      side: BorderSide(
+                        color: const Color(0xFF9F1239).withValues(alpha: 0.45),
+                      ),
+                    ),
+                    onPressed: () =>
+                        _openContactLink(dialogContext, foundationUri, isMm),
+                    icon: const Icon(Icons.language_rounded, size: 16),
+                    label: const Text(
+                      'https://dhammapariyaya.org/',
+                      style: TextStyle(fontSize: 12.5),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         actions: [
-          TextButton(
+          FilledButton.tonal(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
           ),
