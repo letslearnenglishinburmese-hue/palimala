@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' hide Category;
@@ -204,6 +205,10 @@ class NotificationService {
       final messaging = FirebaseMessaging.instance;
       await messaging.requestPermission();
       await messaging.subscribeToTopic(_adminTopic);
+      await syncFcmToken();
+      messaging.onTokenRefresh.listen((token) {
+        _saveFcmToken(token);
+      });
       FirebaseMessaging.onMessage.listen((message) {
         final n = message.notification;
         if (n != null) {
@@ -219,6 +224,35 @@ class NotificationService {
     } on Object catch (e) {
       _fcmInitialized = false;
       debugPrint('FCM setup skipped: $e');
+    }
+  }
+
+  /// Stores the current device's FCM token on `user_profiles/{uid}` so
+  /// Cloud Functions can deliver push notifications automatically once
+  /// upgraded to Blaze Plan without requiring an app reinstall.
+  static Future<void> syncFcmToken() async {
+    if (Firebase.apps.isEmpty) return;
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token != null && token.isNotEmpty) {
+        await _saveFcmToken(token);
+      }
+    } on Object catch (e) {
+      debugPrint('FCM token sync skipped: $e');
+    }
+  }
+
+  static Future<void> _saveFcmToken(String token) async {
+    if (Firebase.apps.isEmpty || token.isEmpty || token.length > 512) return;
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
+    try {
+      await FirebaseFirestore.instance.collection('user_profiles').doc(uid).set({
+        'fcmToken': token,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+    } on Object catch (e) {
+      debugPrint('FCM token save skipped: $e');
     }
   }
 

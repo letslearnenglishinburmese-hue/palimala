@@ -20,6 +20,7 @@ import 'data_download_sheet.dart';
 import 'detail_content_screen.dart';
 import 'flashcard_screen.dart';
 import 'grammar_reference_screen.dart';
+import 'pali_ai_checker_screen.dart';
 import 'pali_chat_screen.dart';
 import 'pali_game_arena_screen.dart';
 import 'pali_practice_lab_screen.dart';
@@ -3232,6 +3233,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       MaterialPageRoute<void>(
                         builder: (context) =>
                             GrammarReferenceScreen(isMyanmar: isMm),
+                      ),
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.auto_awesome_outlined),
+                  title: Text(
+                    isMm ? 'AI ပါဠိသဒ္ဒါ စစ်ဆေးခန်း' : 'AI Pāḷi Grammar Checker',
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (context) =>
+                            PaliAiCheckerScreen(isMyanmar: isMm),
                       ),
                     );
                   },

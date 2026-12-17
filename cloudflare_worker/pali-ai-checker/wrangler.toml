@@ -1,0 +1,6 @@
+name = "pali-bank-ai-checker"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+# Set your free Gemini API key securely with:
+#   npx wrangler secret put GEMINI_API_KEY

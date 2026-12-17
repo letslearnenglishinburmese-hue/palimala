@@ -41,6 +41,7 @@ rules_version = '2';
 //   - lastExamAt: timestamp (optional, must equal request.time when newly set or updated; cannot be backdated or cleared once set)
 //   - rankAwardedAt: timestamp (optional)
 //   - followingUids: list of strings (optional, <= 500 items)
+//   - fcmToken: string (optional, nullable, <= 512 chars)
 //
 // Collection: room_typing/{roomKey}/users
 // Document ID: {userId} (Firebase Auth UID)
@@ -356,7 +357,8 @@ service cloud.firestore {
           'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
           'userRole', 'age', 'vassa', 'profileCreatedYear', 'showPersonalInfo',
           'profilePublic', 'learningGoals', 'dailyGoalMinutes',
-          'onboardingCompleted', 'lastExamAt', 'rankAwardedAt', 'followingUids'
+          'onboardingCompleted', 'lastExamAt', 'rankAwardedAt', 'followingUids',
+          'fcmToken'
         ])
         && data.displayName is string
         && data.displayName.size() > 0
@@ -393,6 +395,7 @@ service cloud.firestore {
         && (!('lastExamAt' in data) || data.lastExamAt is timestamp)
         && (!('rankAwardedAt' in data) || data.rankAwardedAt is timestamp)
         && (!('followingUids' in data) || (data.followingUids is list && data.followingUids.size() <= 500))
+        && (!('fcmToken' in data) || data.fcmToken == null || (data.fcmToken is string && data.fcmToken.size() <= 512))
         && data.updatedAt == request.time
         && (
           (!('isTeacher' in data) && (resource == null || !('isTeacher' in resource.data)))
