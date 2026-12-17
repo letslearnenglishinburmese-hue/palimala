@@ -643,14 +643,45 @@ class PaliMomentsView extends StatefulWidget {
 class _PaliMomentsViewState extends State<PaliMomentsView> {
   String _selectedTag = 'all';
   int _momentsLimit = 25;
+  int _streamEpoch = 0;
+  int _cachedMomentsLimit = -1;
+  int _cachedStreamEpoch = -1;
+  Stream<Set<String>>? _followingStream;
+  Stream<Set<String>>? _friendStream;
+  Stream<List<PaliMoment>>? _momentsStream;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
   Set<String> _savedIds = <String>{};
   final Set<String> _expandedTranslations = <String>{};
   PaliPostEligibility? _eligibility;
 
+  void _ensureStreams() {
+    if (_cachedStreamEpoch != _streamEpoch) {
+      _cachedStreamEpoch = _streamEpoch;
+      _followingStream = PaliChatService.watchFollowingUids()
+          .asBroadcastStream();
+      _friendStream = PaliChatService.watchFriendUids().asBroadcastStream();
+      _cachedMomentsLimit = -1;
+    }
+    if (_cachedMomentsLimit != _momentsLimit || _momentsStream == null) {
+      _cachedMomentsLimit = _momentsLimit;
+      _momentsStream = PaliChatService.watchMoments(
+        limit: _momentsLimit,
+      ).asBroadcastStream();
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _ensureStreams();
     _loadLocalState();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -1261,6 +1292,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
 
   @override
   Widget build(BuildContext context) {
+    _ensureStreams();
     final isMm = widget.isMyanmar;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -1320,6 +1352,48 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
               ),
             ),
           ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          child: TextField(
+            controller: _searchController,
+            onChanged: (v) => setState(() => _searchQuery = v.trim()),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: isMm
+                  ? 'ပါဠိပို့စ် သို့မဟုတ် ရေးသားသူ ရှာရန်...'
+                  : 'Search Pāḷi posts or authors...',
+              prefixIcon: const Icon(Icons.search_rounded, size: 20),
+              suffixIcon: _searchQuery.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _searchQuery = '');
+                      },
+                    )
+                  : null,
+              isDense: true,
+              filled: true,
+              fillColor: colors.surfaceContainerLow,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 9,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(
+                  color: colors.outlineVariant.withValues(alpha: 0.45),
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(
+                  color: colors.outlineVariant.withValues(alpha: 0.45),
+                ),
+              ),
+            ),
+          ),
+        ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
@@ -1349,46 +1423,63 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
         ),
         Expanded(
           child: StreamBuilder<Set<String>>(
-            stream: PaliChatService.watchFollowingUids(),
-            builder: (context, followSnap) {
-              final followingUids = followSnap.data ?? const <String>{};
-              return StreamBuilder<Set<String>>(
-                stream: PaliChatService.watchFriendUids(),
-                builder: (context, friendSnap) {
-                  final dmFriendUids = friendSnap.data ?? const <String>{};
-                  final friendUids = <String>{...dmFriendUids, ...followingUids};
-                  final canModerate =
-                      widget.isAdmin || PaliChatService.isSuperAdmin;
-                  return StreamBuilder<List<PaliMoment>>(
-                    stream: PaliChatService.watchMoments(limit: _momentsLimit),
-                    builder: (context, snap) {
-                      if (snap.hasError) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.wifi_off_rounded,
-                                  size: 40,
-                                  color: colors.onSurfaceVariant,
+            stream: _followingStream,
+                builder: (context, followSnap) {
+                  final followingUids = followSnap.data ?? const <String>{};
+                  return StreamBuilder<Set<String>>(
+                    stream: _friendStream,
+                    builder: (context, friendSnap) {
+                      final dmFriendUids = friendSnap.data ?? const <String>{};
+                      final friendUids = <String>{
+                        ...dmFriendUids,
+                        ...followingUids,
+                      };
+                      final canModerate =
+                          widget.isAdmin || PaliChatService.isSuperAdmin;
+                      return StreamBuilder<List<PaliMoment>>(
+                        stream: _momentsStream,
+                        builder: (context, snap) {
+                          if (snap.hasError) {
+                            return Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(24),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.wifi_off_rounded,
+                                      size: 40,
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      isMm
+                                          ? 'အင်တာနက် ချိတ်ဆက်မှု မရှိပါ — သင်ခန်းစာများကို Offline ဖြင့် ဆက်လက်လေ့လာနိုင်ပါသည်။'
+                                          : 'No internet connection — you can still study lessons offline.',
+                                      textAlign: TextAlign.center,
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 14),
+                                    OutlinedButton.icon(
+                                      onPressed: () {
+                                        setState(() {
+                                          _streamEpoch++;
+                                          _ensureStreams();
+                                        });
+                                      },
+                                      icon: const Icon(Icons.refresh_rounded),
+                                      label: Text(
+                                        isMm ? 'ပြန်ကြိုးစားရန်' : 'Retry',
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(height: 10),
-                                Text(
-                                  isMm
-                                      ? 'အင်တာနက် ချိတ်ဆက်မှု မရှိပါ — သင်ခန်းစာများကို Offline ဖြင့် ဆက်လက်လေ့လာနိုင်ပါသည်။'
-                                      : 'No internet connection — you can still study lessons offline.',
-                                  textAlign: TextAlign.center,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: colors.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      }
+                              ),
+                            );
+                          }
                       if (snap.connectionState == ConnectionState.waiting &&
                           !snap.hasData) {
                         return const Center(child: CircularProgressIndicator());
@@ -1418,7 +1509,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                         return b.createdAt.compareTo(a.createdAt);
                       });
 
-                  final moments = switch (_selectedTag) {
+                  final tagFiltered = switch (_selectedTag) {
                     'all' => visible,
                     'friends' => visible
                         .where(
@@ -1447,6 +1538,14 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                         .toList(),
                     _ => visible.where((m) => m.tag == _selectedTag).toList(),
                   };
+                  final q = _searchQuery.toLowerCase();
+                  final moments = q.isEmpty
+                      ? tagFiltered
+                      : tagFiltered.where((m) {
+                          return m.text.toLowerCase().contains(q) ||
+                              m.translation.toLowerCase().contains(q) ||
+                              m.authorName.toLowerCase().contains(q);
+                        }).toList();
                   if (moments.isEmpty) {
                     return Center(
                       child: Padding(

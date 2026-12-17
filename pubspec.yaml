@@ -1,5 +1,5 @@
 name: palimala
-description: "A new Flutter project."
+description: "Pali Bank — Interactive Pāḷi learning, vocabulary, grammar, games, and community app."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -31,9 +31,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
   flutter_tts: ^4.2.5
   shared_preferences: ^2.5.5
   crypto: ^3.0.6
@@ -73,7 +70,6 @@ flutter:
 
   assets:
     - assets/app_config.json
-    - assets/palimala_logo.png
     - assets/pali_bank_logo.png
     # Editable lesson source files loaded directly by the app at startup.
     # Flutter asset directories are not recursive, so list each level.

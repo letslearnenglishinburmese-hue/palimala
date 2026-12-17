@@ -30,12 +30,26 @@ class PaliDiacriticBar extends StatefulWidget {
     'ḷ',
   ];
 
+  static const List<String> uppercaseDiacritics = [
+    'Ā',
+    'Ī',
+    'Ū',
+    'Ṃ',
+    'Ṅ',
+    'Ñ',
+    'Ṭ',
+    'Ḍ',
+    'Ṇ',
+    'Ḷ',
+  ];
+
   @override
   State<PaliDiacriticBar> createState() => _PaliDiacriticBarState();
 }
 
 class _PaliDiacriticBarState extends State<PaliDiacriticBar> {
   bool _expanded = false;
+  bool _uppercase = false;
 
   void _insertChar(String ch) {
     final ctrl = widget.controller;
@@ -84,7 +98,51 @@ class _PaliDiacriticBarState extends State<PaliDiacriticBar> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        for (final ch in PaliDiacriticBar.diacritics)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: Tooltip(
+                            message: widget.isMyanmar
+                                ? (_uppercase
+                                      ? 'စာလုံးအသေး ပြောင်းရန်'
+                                      : 'စာလုံးအကြီး ပြောင်းရန်')
+                                : (_uppercase ? 'Lowercase' : 'Uppercase'),
+                            child: InkWell(
+                              key: const Key('pali_diacritic_case_btn'),
+                              borderRadius: BorderRadius.circular(8),
+                              onTap: () =>
+                                  setState(() => _uppercase = !_uppercase),
+                              child: Container(
+                                constraints: const BoxConstraints(
+                                  minWidth: 34,
+                                  minHeight: 34,
+                                ),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: _uppercase
+                                      ? colors.primary
+                                      : colors.secondaryContainer.withValues(
+                                          alpha: 0.85,
+                                        ),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  _uppercase ? 'AA' : 'Aa',
+                                  style: TextStyle(
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12,
+                                    color: _uppercase
+                                        ? colors.onPrimary
+                                        : colors.onSecondaryContainer,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        for (final ch in (_uppercase
+                            ? PaliDiacriticBar.uppercaseDiacritics
+                            : PaliDiacriticBar.diacritics))
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 2),
                             child: InkWell(
@@ -92,8 +150,8 @@ class _PaliDiacriticBarState extends State<PaliDiacriticBar> {
                               onTap: () => _insertChar(ch),
                               child: Container(
                                 constraints: const BoxConstraints(
-                                  minWidth: 28,
-                                  minHeight: 28,
+                                  minWidth: 34,
+                                  minHeight: 34,
                                 ),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
@@ -110,7 +168,7 @@ class _PaliDiacriticBarState extends State<PaliDiacriticBar> {
                                   style: TextStyle(
                                     fontFamily: 'Inter',
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 14,
+                                    fontSize: 15,
                                     color: colors.onSurface,
                                   ),
                                 ),

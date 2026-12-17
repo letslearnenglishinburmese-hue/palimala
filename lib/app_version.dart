@@ -1,0 +1,4 @@
+/// Single source of truth for the displayed app version string.
+/// Keep in sync with `version:` in `pubspec.yaml`.
+const String kAppVersion = '1.0.5+6';
+const String kAppVersionLabel = 'v$kAppVersion';

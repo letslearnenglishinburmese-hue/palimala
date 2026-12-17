@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/tts_service.dart';
+import 'pali_game_arena_screen.dart';
 
 class _CaseRow {
   final String nameMm;
@@ -59,6 +60,15 @@ class GrammarReferenceScreen extends StatefulWidget {
 class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
   int _selectedNounGender = 0; // 0: Purisa (M), 1: Kaññā (F), 2: Phala (N)
   int _selectedVerbTense = 0; // 0: Present, 1: Future, 2: Past, 3: Imp, 4: Opt
+  final TextEditingController _searchCtrl = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    TtsService.stop();
+    super.dispose();
+  }
 
   static const _nounTables = <List<_CaseRow>>[
     // 0: Purisa (Masculine -a)
@@ -490,6 +500,20 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(isMm ? 'ပါဠိသဒ္ဒါ ဇယားများ' : 'Pāḷi Grammar Reference'),
+          actions: [
+            TextButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.sports_esports_rounded, size: 18),
+              label: Text(isMm ? 'လေ့ကျင့်မည်' : 'Drill'),
+            ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(
@@ -503,10 +527,57 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
             ],
           ),
         ),
-        body: TabBarView(
+        body: Column(
           children: [
-            _buildNounTab(isMm, colors),
-            _buildVerbTab(isMm, colors),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+              child: TextField(
+                controller: _searchCtrl,
+                onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
+                decoration: InputDecoration(
+                  hintText: isMm
+                      ? 'ဝိဘတ်၊ ပုဒ်ပြီး သို့မဟုတ် ကြိယာ ရှာရန်...'
+                      : 'Search case, ending, or form...',
+                  prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                  suffixIcon: _query.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.close_rounded, size: 18),
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() => _query = '');
+                          },
+                        )
+                      : null,
+                  isDense: true,
+                  filled: true,
+                  fillColor: colors.surfaceContainerLow,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(
+                      color: colors.outlineVariant.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(
+                      color: colors.outlineVariant.withValues(alpha: 0.45),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _buildNounTab(isMm, colors),
+                  _buildVerbTab(isMm, colors),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -514,7 +585,19 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
   }
 
   Widget _buildNounTab(bool isMm, ColorScheme colors) {
-    final rows = _nounTables[_selectedNounGender];
+    final allRows = _nounTables[_selectedNounGender];
+    final rows = _query.isEmpty
+        ? allRows
+        : allRows.where((r) {
+            return r.nameMm.toLowerCase().contains(_query) ||
+                r.nameEn.toLowerCase().contains(_query) ||
+                r.meaningMm.toLowerCase().contains(_query) ||
+                r.meaningEn.toLowerCase().contains(_query) ||
+                r.sgMm.toLowerCase().contains(_query) ||
+                r.sgRoman.toLowerCase().contains(_query) ||
+                r.plMm.toLowerCase().contains(_query) ||
+                r.plRoman.toLowerCase().contains(_query);
+          }).toList();
     final genderLabels = isMm
         ? ['ပုရိသ (ပု)', 'ကညာ (ထီ)', 'ဖလ (န)']
         : ['Purisa (M)', 'Kaññā (F)', 'Phala (N)'];
@@ -614,7 +697,19 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
   }
 
   Widget _buildVerbTab(bool isMm, ColorScheme colors) {
-    final rows = _verbTables[_selectedVerbTense];
+    final allRows = _verbTables[_selectedVerbTense];
+    final rows = _query.isEmpty
+        ? allRows
+        : allRows.where((r) {
+            return r.personMm.toLowerCase().contains(_query) ||
+                r.personEn.toLowerCase().contains(_query) ||
+                r.pronounMm.toLowerCase().contains(_query) ||
+                r.pronounRoman.toLowerCase().contains(_query) ||
+                r.sgMm.toLowerCase().contains(_query) ||
+                r.sgRoman.toLowerCase().contains(_query) ||
+                r.plMm.toLowerCase().contains(_query) ||
+                r.plRoman.toLowerCase().contains(_query);
+          }).toList();
     final tenseLabels = isMm
         ? [
             'ပစ္စုပ္ပန် (Present)',

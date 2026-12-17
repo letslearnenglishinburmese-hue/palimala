@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_data.dart';
+import '../app_version.dart';
 import '../main.dart' show AppLanguage, appData, appDataLoadFailed;
 import '../pali_transliteration.dart';
 import '../remote_app_config.dart';
@@ -89,6 +90,9 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _chatTabVisited = false;
   late final Stream<List<AdminAnnouncement>> _adminAnnouncementsStream =
       NotificationService.watchAdminAnnouncements().asBroadcastStream();
+  Timer? _searchDebounce;
+  int _cachedSearchRevision = -1;
+  List<({_SearchWordResult result, String haystack})>? _cachedSearchIndex;
 
   List<MainCategory> get _dailyLearningCategories => appData
       .where((category) => !_dailyLearningExcludedIds.contains(category.id))
@@ -412,27 +416,39 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
+  }
+
+  List<({_SearchWordResult result, String haystack})> _getSearchIndex() {
+    final rev = appDataRevision.value;
+    if (_cachedSearchIndex != null && _cachedSearchRevision == rev) {
+      return _cachedSearchIndex!;
+    }
+    _cachedSearchRevision = rev;
+    _cachedSearchIndex = _allSearchableItems()
+        .map((r) {
+          final haystack = [
+            normalizePaliSearch(r.item.paliMm),
+            normalizePaliSearch(r.item.paliRoman),
+            normalizePaliSearch(r.item.translateMm),
+            normalizePaliSearch(r.item.translateEn),
+          ].join('\u0000');
+          return (result: r, haystack: haystack);
+        })
+        .toList(growable: false);
+    return _cachedSearchIndex!;
   }
 
   List<_SearchWordResult> _findWords(String query) {
     final normalizedQuery = normalizePaliSearch(query);
     if (normalizedQuery.isEmpty) return [];
 
-    return _allSearchableItems()
-        .where(
-          (result) =>
-              [
-                result.item.paliMm,
-                result.item.paliRoman,
-                result.item.translateMm,
-                result.item.translateEn,
-              ].any(
-                (value) => normalizePaliSearch(value).contains(normalizedQuery),
-              ),
-        )
-        .toList();
+    return [
+      for (final entry in _getSearchIndex())
+        if (entry.haystack.contains(normalizedQuery)) entry.result,
+    ];
   }
 
   List<_SearchWordResult> _allSearchableItems() {
@@ -1753,7 +1769,16 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: TextField(
             controller: _searchController,
-            onChanged: (value) => setState(() => _searchQuery = value),
+            onChanged: (value) {
+              _searchDebounce?.cancel();
+              if (value.trim().isEmpty) {
+                setState(() => _searchQuery = '');
+                return;
+              }
+              _searchDebounce = Timer(const Duration(milliseconds: 120), () {
+                if (mounted) setState(() => _searchQuery = value);
+              });
+            },
             decoration: InputDecoration(
               hintText: isMm ? 'ပါဠိစကားလုံး ရှာရန်' : 'Search Pāḷi words',
               prefixIcon: const Icon(Icons.search_rounded),
@@ -2384,7 +2409,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(isMm ? 'ဗားရှင်း' : 'Version'),
-            subtitle: const Text('Pali Bank v1.0.5+6'),
+            subtitle: const Text('Pali Bank $kAppVersionLabel'),
           ),
         ]),
       ],
@@ -2990,7 +3015,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 Text(
-                  'v1.0.5+6',
+                  kAppVersionLabel,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
