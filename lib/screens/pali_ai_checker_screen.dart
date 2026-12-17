@@ -286,7 +286,7 @@ class _PaliAiCheckerScreenState extends State<PaliAiCheckerScreen> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.error_outline_rounded, color: cs.onErrorContainer),
+                  Icon(Icons.info_outline_rounded, color: cs.onErrorContainer),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
