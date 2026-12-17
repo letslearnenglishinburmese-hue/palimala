@@ -214,14 +214,16 @@ void main() {
       expect(find.text('အလယ်အလတ်'), findsOneWidget);
       expect(find.text('အဆင့်မြင့်'), findsOneWidget);
 
-      // Switch to Intermediate tier and launch Fill the Blank game
+      // Switch to Intermediate tier and launch Level 1 (Fill the Blank)
       await tester.tap(find.text('အလယ်အလတ်'));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('game_card_int_blank')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('game_card_int_blank')));
+      expect(find.byKey(const Key('game_level_int_lvl_1')), findsOneWidget);
+      expect(find.text('Level 1'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('game_level_int_lvl_1')));
       await tester.pumpAndSettle();
 
-      expect(find.text('ဝိဟာရေ'), findsOneWidget);
+      expect(find.textContaining('Level 1'), findsOneWidget);
+      expect(find.text('1 / 6'), findsOneWidget);
     });
 
     testWidgets('renders Telegram-style inbox and enters clean chat room', (
