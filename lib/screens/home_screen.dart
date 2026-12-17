@@ -2756,10 +2756,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showCreatorDialog(bool isMm) {
+    final phoneUri = Uri(scheme: 'tel', path: '09426882932');
+    final emailUri = Uri(scheme: 'mailto', path: 'ashinidk1993@gmail.com');
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        contentPadding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
         title: Row(
           children: [
             const Icon(Icons.person_rounded, color: Color(0xFFB45309)),
@@ -2772,16 +2775,85 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: _infoCardSection(
-            icon: Icons.school_rounded,
-            accent: const Color(0xFFB45309),
-            heading: isMm ? 'အရှင်ဣန္ဒကာလင်္ကာရ' : 'Ven. Indakālaṅkāra',
-            description: isMm
-                ? 'ရှမ်းပြည်နယ်ဗုဒ္ဓတက္ကသိုလ်\nတောင်ကြီးမြို့၊ ရှမ်းပြည်နယ်'
-                : 'Shan State Buddhist University\nTaunggyi, Shan State',
-          ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _infoCardSection(
+              icon: Icons.school_rounded,
+              accent: const Color(0xFFB45309),
+              heading: isMm ? 'အရှင်ဣန္ဒကာလင်္ကာရ' : 'Ven. Indakālaṅkāra',
+              description: isMm
+                  ? 'ရှမ်းပြည်နယ်ဗုဒ္ဓတက္ကသိုလ်\nတောင်ကြီးမြို့၊ ရှမ်းပြည်နယ်'
+                  : 'Shan State Buddhist University\nTaunggyi, Shan State',
+              footer: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Divider(height: 16),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () =>
+                        _openContactLink(dialogContext, phoneUri, isMm),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.phone_rounded,
+                            size: 16,
+                            color: Color(0xFFB45309),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              isMm
+                                  ? 'ဖုန်းနံပါတ် — ၀၉၄၂၆၈၈၂၉၃၂'
+                                  : 'Phone — 09426882932',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: () =>
+                        _openContactLink(dialogContext, emailUri, isMm),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.email_rounded,
+                            size: 16,
+                            color: Color(0xFFB45309),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              isMm
+                                  ? 'အီးမေးလ် — ashinidk1993@gmail.com'
+                                  : 'Email — ashinidk1993@gmail.com',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
         actions: [
           FilledButton.tonal(
@@ -2799,6 +2871,7 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        contentPadding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
         title: Row(
           children: [
             const Icon(
@@ -2814,34 +2887,37 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: _infoCardSection(
-            icon: Icons.volunteer_activism_rounded,
-            accent: const Color(0xFF9F1239),
-            heading: isMm
-                ? 'ဓမ္မပရိယာယဖောင်ဒေးရှင်း'
-                : 'Dhammapariyāya Foundation',
-            description: isMm
-                ? 'သုတေသန တီထွင်ဆန်းသစ်မှု ဖွံ့ဖြိုးရေးအလှူ'
-                : 'Research and Innovation Development Donation',
-            footer: OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                foregroundColor: const Color(0xFF9F1239),
-                side: BorderSide(
-                  color: const Color(0xFF9F1239).withValues(alpha: 0.45),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _infoCardSection(
+              icon: Icons.volunteer_activism_rounded,
+              accent: const Color(0xFF9F1239),
+              heading: isMm
+                  ? 'ဓမ္မပရိယာယဖောင်ဒေးရှင်း'
+                  : 'Dhammapariyāya Foundation',
+              description: isMm
+                  ? 'သုတေသန တီထွင်ဆန်းသစ်မှု ဖွံ့ဖြိုးရေးအလှူ'
+                  : 'Research and Innovation Development Donation',
+              footer: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  foregroundColor: const Color(0xFF9F1239),
+                  side: BorderSide(
+                    color: const Color(0xFF9F1239).withValues(alpha: 0.45),
+                  ),
+                ),
+                onPressed: () =>
+                    _openContactLink(dialogContext, foundationUri, isMm),
+                icon: const Icon(Icons.language_rounded, size: 16),
+                label: const Text(
+                  'https://dhammapariyaya.org/',
+                  style: TextStyle(fontSize: 12.5),
                 ),
               ),
-              onPressed: () =>
-                  _openContactLink(dialogContext, foundationUri, isMm),
-              icon: const Icon(Icons.language_rounded, size: 16),
-              label: const Text(
-                'https://dhammapariyaya.org/',
-                style: TextStyle(fontSize: 12.5),
-              ),
             ),
-          ),
+          ],
         ),
         actions: [
           FilledButton.tonal(
