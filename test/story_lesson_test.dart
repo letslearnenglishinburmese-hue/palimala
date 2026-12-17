@@ -162,7 +162,7 @@ void main() {
       (item) => item.titleEn == 'The Virtuous Farmer',
     );
 
-    expect(stories.subCategories, hasLength(7));
+    expect(stories.subCategories, hasLength(10));
     expect(story.titleEn, 'The Virtuous Farmer');
     expect(story.titleMm, contains('ဓမ္မိကော ကဿကော'));
     expect(story.story!.sentences, hasLength(8));

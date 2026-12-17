@@ -15368,6 +15368,174 @@
             "translateEn": "Indeed, caring for your parents is the highest blessing."
           }
         ]
+      },
+      {
+        "contentType": "story",
+        "schemaVersion": 1,
+        "titleMm": "မက္ကဋော စ သုသုမာရော စ (ပညာရှိ မျောက်မင်းနှင့် မိကျောင်း)",
+        "titleEn": "The Wise Monkey and the Crocodile",
+        "storyList": [
+          {
+            "paliMm": "အတီတေ ဧကသ္မိံ နဒီတီရေ ဧကော ပညဝါ မက္ကဋော ဝသတိ။",
+            "paliRoman": "Atīte ekasmiṃ nadītīre eko paññavā makkaṭo vasati.",
+            "translateMm": "ရှေးအခါက မြစ်ကမ်းနားတစ်ခုမှာ ပညာရှိတဲ့ မျောက်တစ်ကောင် နေထိုင်တယ်။",
+            "translateEn": "In the past, on a certain riverbank, a wise monkey lived."
+          },
+          {
+            "paliMm": "နဒီမဇ္ဈေ ဧကသ္မိံ ဒီပကေ မဓုရာနိ အမ္ဗဖလာနိ ဖလန္တိ။",
+            "paliRoman": "Nadīmajjhe ekasmiṃ dīpake madhurāni ambaphalāni phalanti.",
+            "translateMm": "မြစ်လယ်က ကျွန်းငယ်လေးတစ်ခုပေါ်မှာ ချိုမြိန်တဲ့ သရက်သီးတွေ သီးနေကြတယ်။",
+            "translateEn": "On a small island in the middle of the river, sweet mangoes grew."
+          },
+          {
+            "paliMm": "မက္ကဋော ဒိဝသေ ဒိဝသေ ဧကသ္မိံ ပါသာဏေ ပတိတွာ တံ ဒီပကံ ဂစ္ဆတိ။",
+            "paliRoman": "Makkaṭo divase divase ekasmiṃ pāsāṇe patitvā taṃ dīpakaṃ gacchati.",
+            "translateMm": "မျောက်က နေ့စဉ်နေ့တိုင်း ကျောက်တုံးတစ်တုံးပေါ် ခုန်ဆင်းပြီး အဲဒီကျွန်းငယ်ဆီ ကူးသွားလေ့ရှိတယ်။",
+            "translateEn": "Every day, the monkey leaped onto a rock and crossed over to that island."
+          },
+          {
+            "paliMm": "ဧကော ဒုဋ္ဌော သုသုမာရော တံ မက္ကဋံ ခါဒိတုံ ဣစ္ဆတိ။",
+            "paliRoman": "Eko duṭṭho susumāro taṃ makkaṭaṃ khādituṃ icchati.",
+            "translateMm": "စိတ်ယုတ်မာတဲ့ မိကျောင်းတစ်ကောင်က အဲဒီမျောက်ကို ဖမ်းစားချင်နေတယ်။",
+            "translateEn": "A wicked crocodile wanted to eat that monkey."
+          },
+          {
+            "paliMm": "ဧကဒိဝသံ သုသုမာရော တသ္မိံ ပါသာဏေ နိပဇ္ဇိတွာ မက္ကဋံ အာဂမေတိ။",
+            "paliRoman": "Ekadivasaṃ susumāro tasmiṃ pāsāṇe nipajjitvā makkaṭaṃ āgameti.",
+            "translateMm": "တစ်နေ့မှာ မိကျောင်းက အဲဒီကျောက်တုံးပေါ် ဝပ်နေပြီး မျောက်အလာကို စောင့်ဆိုင်းနေတယ်။",
+            "translateEn": "One day, the crocodile lay upon that rock and waited for the monkey."
+          },
+          {
+            "paliMm": "ပညဝါ မက္ကဋော ပါသာဏံ ဥစ္စတရံ ဒိသွာ “ဘော ပါသာဏ” တိ အာမန္တေတိ။",
+            "paliRoman": "Paññavā makkaṭo pāsāṇaṃ uccataraṃ disvā “bho pāsāṇa” ti āmanteti.",
+            "translateMm": "ပညာရှိတဲ့ မျောက်က ကျောက်တုံးပိုမြင့်နေတာကို မြင်ပြီး “အို ကျောက်တုံးကြီး” လို့ လှမ်းခေါ်လိုက်တယ်။",
+            "translateEn": "Seeing the rock looked taller, the wise monkey called out, “O rock!”"
+          },
+          {
+            "paliMm": "ဗာလော သုသုမာရော “ကိံ သမ္မ” တိ ဝတွာ မုခံ ဝိဝရတိ၊ အက္ခီနိ စ ပိဒဟတိ။",
+            "paliRoman": "Bālo susumāro “kiṃ samma” ti vatvā mukhaṃ vivarati, akkhīni ca pidahati.",
+            "translateMm": "မိုက်မဲတဲ့ မိကျောင်းက “ဘာလဲ အဆွေ” လို့ ပြန်ထူးပြီး ပါးစပ်ဟလိုက်တဲ့အခါ မျက်လုံးတွေ ပိတ်သွားတယ်။",
+            "translateEn": "The foolish crocodile replied, “What is it, friend?” opening his mouth and closing his eyes."
+          },
+          {
+            "paliMm": "တဒါ မက္ကဋော တဿ သီသေ အက္ကမိတွာ သုခေန တီရံ ဂစ္ဆတိ၊ ပညာ ဟိ သဗ္ဗဘယေဟိ ရက္ခတိ။",
+            "paliRoman": "Tadā makkaṭo tassa sīse akkamitvā sukhena tīraṃ gacchati, paññā hi sabbabhayehi rakkhati.",
+            "translateMm": "အဲဒီအခါ မျောက်က မိကျောင်းခေါင်းပေါ် နင်းခုန်ပြီး ချမ်းသာစွာ ကမ်းပေါ်ရောက်သွားတယ်၊ ပညာက ဘေးအားလုံးကနေ စောင့်ရှောက်ပေးတယ်။",
+            "translateEn": "Then the monkey stepped on his head and safely reached the bank; wisdom protects from all dangers."
+          }
+        ]
+      },
+      {
+        "contentType": "story",
+        "schemaVersion": 1,
+        "titleMm": "ကစ္ဆပေါ စ ဟံသာ စ (စကားများသော လိပ်နှင့် ဟင်္သာနှစ်ကောင်)",
+        "titleEn": "The Talkative Tortoise and the Two Geese",
+        "storyList": [
+          {
+            "paliMm": "အတီတေ ဧကသ္မိံ သရေ ဧကော ဗဟုဘာဏီ ကစ္ဆပေါ ဝသတိ။",
+            "paliRoman": "Atīte ekasmiṃ sare eko bahubhāṇī kacchapo vasati.",
+            "translateMm": "ရှေးအခါက ရေကန်တစ်ကန်ထဲမှာ စကားအလွန်များတဲ့ လိပ်တစ်ကောင် နေထိုင်တယ်။",
+            "translateEn": "In the past, in a certain pond, a very talkative tortoise lived."
+          },
+          {
+            "paliMm": "တဿ ဒွေ သုဝဏ္ဏဟံသာ ပိယမိတ္တာ ဟောန္တိ။",
+            "paliRoman": "Tassa dve suvaṇṇahaṃsā piyamittā honti.",
+            "translateMm": "သူ့မှာ ချစ်ခင်ရတဲ့ မိတ်ဆွေ ရွှေဟင်္သာနှစ်ကောင် ရှိကြတယ်။",
+            "translateEn": "Two golden geese were his dear friends."
+          },
+          {
+            "paliMm": "ဧကဒါ ဟံသာ တံ ဟိမဝန္တပဗ္ဗတံ နေတုံ ဣစ္ဆန္တိ။",
+            "paliRoman": "Ekadā haṃsā taṃ himavantapabbataṃ netuṃ icchanti.",
+            "translateMm": "တစ်ခါမှာ ဟင်္သာနှစ်ကောင်က သူ့ကို ဟိမဝန္တာတောင်ဆီ ခေါ်သွားချင်ကြတယ်။",
+            "translateEn": "One day, the geese wished to take him to the Himalaya mountains."
+          },
+          {
+            "paliMm": "တေ ဧကံ ဒဏ္ဍကံ အာနေတွာ “သမ္မ၊ တွံ ဣမံ ဒဏ္ဍကံ မဇ္ဈေ ဒသိတွာ မာ ကိဉ္စိ ဘဏာဟိ” တိ ဝဒန္တိ။",
+            "paliRoman": "Te ekaṃ daṇḍakaṃ ānetvā “samma, tvaṃ imaṃ daṇḍakaṃ majjhe dasitvā mā kiñci bhaṇāhi” ti vadanti.",
+            "translateMm": "သူတို့က တုတ်ချောင်းတစ်ချောင်း ယူလာပြီး “အဆွေ၊ ဒီတုတ်ချောင်းအလယ်ကို ကိုက်ထားပြီး ဘာစကားမှ မပြောပါနဲ့” လို့ မှာကြားကြတယ်။",
+            "translateEn": "Bringing a stick, they said, “Friend, bite the middle of this stick and do not say anything.”"
+          },
+          {
+            "paliMm": "ဟံသာ ဒဏ္ဍကဿ ဥဘော ကောဋိယော ဂဟေတွာ အာကာသေန ဥပ္ပတန္တိ။",
+            "paliRoman": "Haṃsā daṇḍakassa ubho koṭiyo gahetvā ākāsena uppatanti.",
+            "translateMm": "ဟင်္သာနှစ်ကောင်က တုတ်ချောင်းရဲ့ အစွန်းနှစ်ဖက်ကို ကိုက်ချီပြီး ကောင်းကင်ကနေ ပျံတက်သွားကြတယ်။",
+            "translateEn": "Holding both ends of the stick, the geese flew up through the sky."
+          },
+          {
+            "paliMm": "ဂါမဒါရကာ တံ ဒိသွာ “ဒွေ ဟံသာ ကစ္ဆပံ နေန္တိ” တိ ဥစ္စံ ဟသန္တိ။",
+            "paliRoman": "Gāmadārakā taṃ disvā “dve haṃsā kacchapaṃ nenti” ti uccaṃ hasanti.",
+            "translateMm": "ရွာက ကလေးငယ်တွေက အဲဒါကို မြင်ပြီး “ဟင်္သာနှစ်ကောင်က လိပ်ကို ချီသွားကြတယ်” လို့ အော်ဟစ်ရယ်မောကြတယ်။",
+            "translateEn": "Seeing this, the village children laughed loudly, saying, “Two geese are carrying a tortoise!”"
+          },
+          {
+            "paliMm": "ကစ္ဆပေါ ကုဒ္ဓေါ ဟုတွာ ဝတ္တုကာမော မုခံ ဝိဝရတိ၊ ဒဏ္ဍကာ စ မုစ္စိတွာ ဘူမိယံ ပတတိ။",
+            "paliRoman": "Kacchapo kuddho hutvā vattukāmo mukhaṃ vivarati, daṇḍakā ca muccitvā bhūmiyaṃ patati.",
+            "translateMm": "လိပ်က စိတ်ဆိုးပြီး ပြန်ပြောချင်တာနဲ့ ပါးစပ်ဟလိုက်ရာ တုတ်ချောင်းက လွတ်ပြီး မြေပြင်ပေါ် ပြုတ်ကျသွားတယ်။",
+            "translateEn": "Growing angry and wanting to reply, the tortoise opened his mouth, let go of the stick, and fell to the ground."
+          },
+          {
+            "paliMm": "တသ္မာ ပဏ္ဍိတော နိစ္စံ ဝါစံ ရက္ခေယျ၊ ဝါစာသံယမော ဟိ သုခံ အာဝဟတိ။",
+            "paliRoman": "Tasmā paṇḍito niccaṃ vācaṃ rakkheyya, vācāsaṃyamo hi sukhaṃ āvahati.",
+            "translateMm": "ဒါကြောင့် ပညာရှိသူက နှုတ်စကားကို အမြဲစောင့်ထိန်းသင့်တယ်၊ နှုတ်စောင့်စည်းခြင်းက ချမ်းသာကို ဆောင်ကြဉ်းပေးတယ်။",
+            "translateEn": "Therefore, the wise should always guard their speech; restraint of speech brings happiness."
+          }
+        ]
+      },
+      {
+        "contentType": "story",
+        "schemaVersion": 1,
+        "titleMm": "ဝဋ္ဋကပေါတကော (သစ္စာအဓိဋ္ဌာန် ငုံးငယ်လေး)",
+        "titleEn": "The Truthful Quail Chick (Vaṭṭaka Jātaka)",
+        "storyList": [
+          {
+            "paliMm": "အတီတေ ဧကသ္မိံ ဝနေ ဧကော ဝဋ္ဋကပေါတကော ကုလာဝကေ ဝသတိ။",
+            "paliRoman": "Atīte ekasmiṃ vane eko vaṭṭakapotako kulāvake vasati.",
+            "translateMm": "ရှေးအခါက တောအုပ်တစ်ခုထဲက အသိုက်လေးထဲမှာ ငုံးငယ်လေးတစ်ကောင် နေထိုင်တယ်။",
+            "translateEn": "In the past, in a certain forest, a young quail chick lived in its nest."
+          },
+          {
+            "paliMm": "သော တဒါ အပက္ခော စ အပါဒေါ စ ဟုတွာ ဥပ္ပတိတုံ န သက္ကောတိ။",
+            "paliRoman": "So tadā apakkho ca apādo ca hutvā uppatituṃ na sakkoti.",
+            "translateMm": "အဲဒီအချိန်က သူ့မှာ အတောင်နဲ့ ခြေထောက်တွေ မသန်မာသေးလို့ မပျံသန်းနိုင်သေးဘူး။",
+            "translateEn": "At that time, without strong wings or feet, it was unable to fly."
+          },
+          {
+            "paliMm": "ဧကဒိဝသံ တသ္မိံ ဝနေ မဟာဒါဝဂ္ဂိ ဥဋ္ဌဟတိ။",
+            "paliRoman": "Ekadivasaṃ tasmiṃ vane mahādāvaggi uṭṭhahati.",
+            "translateMm": "တစ်နေ့မှာ အဲဒီတောအုပ်ထဲမှာ တောမီးကြီးတစ်ခု လောင်ကျွမ်းတက်လာတယ်။",
+            "translateEn": "One day, a great forest fire broke out in that woods."
+          },
+          {
+            "paliMm": "တဿ မာတာပိတရော ဘီတာ ဟုတွာ ပုတ္တံ ပဟာယ ဥပ္ပတန္တိ။",
+            "paliRoman": "Tassa mātāpitaro bhītā hutvā puttaṃ pahāya uppatanti.",
+            "translateMm": "သူ့ရဲ့ မိဘနှစ်ပါးက ကြောက်လန့်ပြီး သားငယ်လေးကို ထားခဲ့ကာ ပျံပြေးသွားကြတယ်။",
+            "translateEn": "Frightened, its mother and father left their young one behind and flew away."
+          },
+          {
+            "paliMm": "ဝဋ္ဋကပေါတကော အဂ္ဂိံ အာဂစ္ဆန္တံ ဒိသွာ အတီတဗုဒ္ဓါနံ ဂုဏေ အနုဿရတိ။",
+            "paliRoman": "Vaṭṭakapotako aggiṃ āgacchantaṃ disvā atītabuddhānaṃ guṇe anussarati.",
+            "translateMm": "ငုံးငယ်လေးက တောမီးကြီး ချဉ်းကပ်လာတာကို မြင်ပြီး ရှေးရှေးဘုရားရှင်တို့ရဲ့ ဂုဏ်တော်တွေကို အောက်မေ့တယ်။",
+            "translateEn": "Seeing the fire approaching, the quail chick recollected the virtues of past Buddhas."
+          },
+          {
+            "paliMm": "သော “သန္တိ ပက္ခာ အပတနာ၊ သန္တိ ပါဒါ အဝဉ္စနာ၊ မာတာ ပိတာ စ နိက္ခန္တာ၊ ဇာတဝေဒ ပဋိက္ကမ” တိ သစ္စကိရိယံ ကရောတိ။",
+            "paliRoman": "So “santi pakkhā apatanā, santi pādā avañcanā, mātā pitā ca nikkhantā, jātaveda paṭikkama” ti saccakiriyaṃ karoti.",
+            "translateMm": "သူက “အတောင်တွေရှိပေမဲ့ မပျံနိုင်ပါ၊ ခြေထောက်တွေရှိပေမဲ့ မသွားနိုင်ပါ၊ မိဘတွေလည်း ထွက်ပြေးသွားကြပြီ၊ အို မီးမင်း ဖယ်ခွာသွားပါလော့” လို့ သစ္စာပြုတယ်။",
+            "translateEn": "It made an act of truth: “I have wings yet cannot fly, feet yet cannot walk, my parents have fled—O fire, turn back!”"
+          },
+          {
+            "paliMm": "တဿ သစ္စဗလေန မဟာအဂ္ဂိ ဥဒကံ ပတ္တော ဝိယ တင်္ခဏေယေဝ နိဗ္ဗာယတိ။",
+            "paliRoman": "Tassa saccabalena mahāaggi udakaṃ patto viya taṅkhaṇeyeva nibbāyati.",
+            "translateMm": "သူ့ရဲ့ သစ္စာတန်ခိုးကြောင့် တောမီးကြီးက ရေနဲ့တွေ့သလို တစ်ခဏချင်းမှာပဲ ငြိမ်းအေးသွားတယ်။",
+            "translateEn": "By the power of its truth, the great fire went out at once, as if plunged into water."
+          },
+          {
+            "paliMm": "သစ္စဝစနံ ဟိ လောကေ မဟန္တမ္ပိ ဘယံ နာသေတိ။",
+            "paliRoman": "Saccavacanaṃ hi loke mahantampi bhayaṃ nāseti.",
+            "translateMm": "မှန်ကန်တဲ့ သစ္စာစကားက လောကမှာ ကြီးမားလှတဲ့ ဘေးအန္တရာယ်ကိုတောင် ငြိမ်းပျောက်စေနိုင်တယ်။",
+            "translateEn": "Indeed, truthful speech dispels even the greatest danger in the world."
+          }
+        ]
       }
     ]
   },

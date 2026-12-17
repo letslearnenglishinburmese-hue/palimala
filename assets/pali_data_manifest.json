@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-11T17:33:33.779898Z",
+  "version": "2026-12-17T11:55:45.320585Z",
   "datasets": [
     {
       "id": "nouns",
@@ -108,8 +108,8 @@
       "icon": "menu_book_rounded",
       "asset": "assets/pali_data/pali_stories.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_stories.json",
-      "sha256": "356ba9a8c37b69eea580c63cf5fb92fcd1654d9a985f9d1f81f56ac3831ffcd5",
-      "bytes": 37166
+      "sha256": "e1c8bc84a9942acd53a8e9517277c567ce8d5312dd8fac6f40718c21e5d9fa22",
+      "bytes": 54582
     },
     {
       "id": "pronouns",
