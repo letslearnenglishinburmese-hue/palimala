@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...နေစဉ် / ...နေရင်း",
+  "titleEn": "...while doing (Present Participle)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + န္တ / မာန + အဓိကကြိယာ\nအဓိပ္ပာယ် — ...နေစဉ်၊ ...နေရင်း (တစ်ပြိုင်နက် ပြုမူခြင်း)။",
+  "descriptionEn": "Pattern — Subject + verb stem + -nta / -māna + main verb\nMeaning — while doing something (simultaneous action).",
+  "vocabList": [
+    {
+      "paliMm": "သော ဓမ္မံ သုဏန္တော နိသီဒတိ။",
+      "paliRoman": "So dhammaṃ suṇanto nisīdati.",
+      "translateMm": "သူ တရားနာရင်း ထိုင်နေတယ်။",
+      "translateEn": "He sits while listening to the Dhamma."
+    },
+    {
+      "paliMm": "ကုမာရော ဂီတံ ဂါယန္တော ဂစ္ဆတိ။",
+      "paliRoman": "Kumāro gītaṃ gāyanto gacchati.",
+      "translateMm": "ကောင်လေးက သီချင်းဆိုရင်း သွားနေတယ်။",
+      "translateEn": "The boy walks while singing a song."
+    },
+    {
+      "paliMm": "သိဿာ ပေါတ္ထကံ ပဌန္တာ လိခန္တိ။",
+      "paliRoman": "Sissā potthakaṃ paṭhantā likhanti.",
+      "translateMm": "တပည့်တွေ စာအုပ်ဖတ်ရင်း ရေးနေကြတယ်။",
+      "translateEn": "The students write while reading the book."
+    },
+    {
+      "paliMm": "ဘိက္ခု ဘာဝေမာနော စင်္ကမတိ။",
+      "paliRoman": "Bhikkhu bhāvemāno caṅkamati.",
+      "translateMm": "ရဟန်းတော်က တရားပွားများရင်း စင်္ကြံလျှောက်နေတယ်။",
+      "translateEn": "The monk walks back and forth while meditating."
+    },
+    {
+      "paliMm": "မာတာ ဟသမာနာ ပုတ္တံ ဩလောကေတိ။",
+      "paliRoman": "Mātā hasamānā puttaṃ oloketi.",
+      "translateMm": "မိခင်က ပြုံးရယ်ရင်း သားကို ကြည့်နေတယ်။",
+      "translateEn": "The mother looks at her son while smiling."
+    }
+  ]
+}

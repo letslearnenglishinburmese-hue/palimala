@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...လိမ့်မယ် / ...တော့မယ်",
+  "titleEn": "...will do (Future Tense)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + ဣဿတိ / ဣဿာမိ\nအဓိပ္ပာယ် — ...လိမ့်မယ်၊ ...တော့မယ် (အနာဂတ်ကာလ)။",
+  "descriptionEn": "Pattern — Subject + verb stem + -issati / -issāmi\nMeaning — will do / going to do in the future.",
+  "vocabList": [
+    {
+      "paliMm": "သုဝေ မယံ ဝိဟာရံ ဂမိဿာမ။",
+      "paliRoman": "Suve mayaṃ vihāraṃ gamissāma.",
+      "translateMm": "မနက်ဖြန် ငါတို့ ကျောင်းတိုက်သို့ သွားကြမယ်။",
+      "translateEn": "Tomorrow we will go to the monastery."
+    },
+    {
+      "paliMm": "အဟံ နိစ္စံ ပါဠိံ သိက္ခိဿာမိ။",
+      "paliRoman": "Ahaṃ niccaṃ pāḷiṃ sikkhissāmi.",
+      "translateMm": "ကျွန်တော် နေ့တိုင်း ပါဠိကို လေ့လာပါမယ်။",
+      "translateEn": "I will study Pāḷi every day."
+    },
+    {
+      "paliMm": "အာစရိယော အဇ္ဇ ဓမ္မံ ဒေသေဿတိ။",
+      "paliRoman": "Ācariyo ajja dhammaṃ desessati.",
+      "translateMm": "ဆရာက ဒီနေ့ တရားဟောပြောလိမ့်မယ်။",
+      "translateEn": "The teacher will teach the Dhamma today."
+    },
+    {
+      "paliMm": "တွံ ခိပ္ပံ ပဏ္ဍိတော ဘဝိဿသိ။",
+      "paliRoman": "Tvaṃ khippaṃ paṇḍito bhavissasi.",
+      "translateMm": "သင် မကြာခင် ပညာရှိတစ်ဦး ဖြစ်လာလိမ့်မယ်။",
+      "translateEn": "You will soon become wise."
+    },
+    {
+      "paliMm": "တေ သုခံ လဘိဿန္တိ။",
+      "paliRoman": "Te sukhaṃ labhissanti.",
+      "translateMm": "သူတို့ ချမ်းသာသုခကို ရရှိကြလိမ့်မယ်။",
+      "translateEn": "They will attain happiness."
+    }
+  ]
+}

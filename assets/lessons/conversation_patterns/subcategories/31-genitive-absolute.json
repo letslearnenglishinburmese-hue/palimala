@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...နေစဉ်ပင် / ...လျက်နှင့်ပင် (အနာဒရ ဆဋ္ဌီ)",
+  "titleEn": "Genitive Absolute (Despite X happening...)",
+  "descriptionMm": "ပုံစံ — နာမ် (ဆဋ္ဌီဝိဘတ် -ဿ / -နံ) + ကိတ်ပုဒ် (ဆဋ္ဌီဝိဘတ်) + အဓိကဝါကျ\nအဓိပ္ပာယ် — ...နေစဉ်ပင်၊ ...လျက်နှင့်ပင် (မငဲ့ကွက်ဘဲ ပြုမူခြင်း — အနာဒရ ဆဋ္ဌီ)။",
+  "descriptionEn": "Pattern — Noun (genitive) + Participle (genitive) + main clause\nMeaning — despite / in the very presence of X (Genitive Absolute).",
+  "vocabList": [
+    {
+      "paliMm": "မာတာပိတူနံ ရောဒန္တာနံ သော ပဗ္ဗဇိ။",
+      "paliRoman": "Mātāpitūnaṃ rodantānaṃ so pabbaji.",
+      "translateMm": "မိဘနှစ်ပါး ငိုကြွေးနေစဉ်ပင် သူ ရဟန်းပြုသွား၏။",
+      "translateEn": "Even while his parents were weeping, he went forth into homelessness."
+    },
+    {
+      "paliMm": "သဗ္ဗေသံ ပဿန္တာနံ စောရော ပလာယိ။",
+      "paliRoman": "Sabbesaṃ passantānaṃ coro palāyi.",
+      "translateMm": "လူအားလုံး ကြည့်နေစဉ်ပင် သူခိုး ထွက်ပြေးသွား၏။",
+      "translateEn": "Right before everyone's eyes, the thief fled."
+    },
+    {
+      "paliMm": "အာစရိယဿ ဝါရေန္တဿပိ ဗာလော ပါပံ အကာသိ။",
+      "paliRoman": "Ācariyassa vārentassapi bālo pāpaṃ akāsi.",
+      "translateMm": "ဆရာက တားမြစ်နေလျက်နှင့်ပင် လူမိုက်သည် မကောင်းမှုကို ပြုခဲ့၏။",
+      "translateEn": "Even though the teacher was restraining him, the fool committed a wrong."
+    },
+    {
+      "paliMm": "မိတ္တာနံ သုဏန္တာနံ သော သစ္စံ ဗျာကာသိ။",
+      "paliRoman": "Mittānaṃ suṇantānaṃ so saccaṃ byākāsi.",
+      "translateMm": "မိတ်ဆွေတို့ နားထောင်နေစဉ်ပင် သူ အမှန်တရားကို ဖွင့်ဟပြောဆို၏။",
+      "translateEn": "While his friends were listening, he declared the truth."
+    },
+    {
+      "paliMm": "ဂါမဝါသီနံ နိဒ္ဒါယန္တာနံ မဟာအဂ္ဂိ ဥဋ္ဌဟိ။",
+      "paliRoman": "Gāmavāsīnaṃ niddāyantānaṃ mahāaggi uṭṭhahi.",
+      "translateMm": "ရွာသူရွာသားတို့ အိပ်ပျော်နေစဉ်ပင် မီးကြီး ထလောင်၏။",
+      "translateEn": "While the villagers were fast asleep, a great fire broke out."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "အကြင်သူသည် ... ထိုသူသည်",
+  "titleEn": "Whoever ... that one (yo ... so)",
+  "descriptionMm": "ပုံစံ — ယော / ယံ + ဝါကျ (၁)၊ သော / တံ + ဝါကျ (၂)\nအဓိပ္ပာယ် — အကြင်သူသည် ... ထိုသူသည် (အနိယမ-နိယမ သဗ္ဗနာမ် ဝါကျဖွဲ့စည်းပုံ)။",
+  "descriptionEn": "Pattern — Yo / Yaṃ + Clause 1, so / taṃ + Clause 2\nMeaning — whoever / whatever ... that person / thing (relative-correlative).",
+  "vocabList": [
+    {
+      "paliMm": "ယော ဓမ္မံ ပဿတိ၊ သော မံ ပဿတိ။",
+      "paliRoman": "Yo dhammaṃ passati, so maṃ passati.",
+      "translateMm": "အကြင်သူသည် တရားကို မြင်၏၊ ထိုသူသည် ငါဘုရားကို မြင်၏။",
+      "translateEn": "Whoever sees the Dhamma sees me."
+    },
+    {
+      "paliMm": "ယော သတိမာ ဟောတိ၊ သော သုခံ ဝိဟရတိ။",
+      "paliRoman": "Yo satimā hoti, so sukhaṃ viharati.",
+      "translateMm": "အကြင်သူသည် သတိနှင့်ပြည့်စုံ၏၊ ထိုသူသည် ချမ်းသာစွာ နေရ၏။",
+      "translateEn": "Whoever is mindful lives in happiness."
+    },
+    {
+      "paliMm": "ယံ ကမ္မံ ကရောတိ၊ တဿ ဖလံ အနုဘဝတိ။",
+      "paliRoman": "Yaṃ kammaṃ karoti, tassa phalaṃ anubhavati.",
+      "translateMm": "အကြင်ကံကို ပြု၏၊ ထိုကံ၏ အကျိုးကို ခံစားရ၏။",
+      "translateEn": "Whatever deed one performs, one experiences its result."
+    },
+    {
+      "paliMm": "ယေ ပဏ္ဍိတေ ဘဇန္တိ၊ တေ ဝုဍ္ဎိံ ပပ္ပေါန္တိ။",
+      "paliRoman": "Ye paṇḍite bhajanti, te vuḍḍhiṃ papponti.",
+      "translateMm": "အကြင်သူတို့သည် ပညာရှိတို့ကို ပေါင်းသင်း၏၊ ထိုသူတို့သည် တိုးတက်ကြီးပွားကြ၏။",
+      "translateEn": "Those who associate with the wise attain growth."
+    },
+    {
+      "paliMm": "ယော အတ္တာနံ ဒမေတိ၊ သော သေဋ္ဌော ဟောတိ။",
+      "paliRoman": "Yo attānaṃ dameti, so seṭṭho hoti.",
+      "translateMm": "အကြင်သူသည် မိမိကိုယ်ကို ဆုံးမနိုင်၏၊ ထိုသူသည် အမြတ်ဆုံးဖြစ်၏။",
+      "translateEn": "Whoever tames oneself is truly supreme."
+    }
+  ]
+}

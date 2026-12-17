@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...ရာ၏ / ...ဖြစ်ပါစေကုန် (သတ္တမီဝိဘတ်)",
+  "titleEn": "Optative Wishes & Counsel (-eyya / -eyyuṃ)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာအရင်း + ဧယျ / ဧယျုံ / ဧယျာမိ\nအဓိပ္ပာယ် — ...ရာ၏၊ ...ဖြစ်ပါစေကုန် (ဆုံးမချက်၊ ဆုတောင်းမေတ္တာနှင့် သိမ်မွေ့သော ညွှန်ကြားချက်)။",
+  "descriptionEn": "Pattern — Subject + verb stem + -eyya / -eyyuṃ / -eyyāmi\nMeaning — may ... / should ... (Optative mood for blessings and noble counsel).",
+  "vocabList": [
+    {
+      "paliMm": "သဗ္ဗေ သတ္တာ သုခိတာ ဘဝေယျုံ။",
+      "paliRoman": "Sabbe sattā sukhitā bhaveyyuṃ.",
+      "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေကုန်။",
+      "translateEn": "May all beings be happy."
+    },
+    {
+      "paliMm": "ပဏ္ဍိတော နိစ္စံ မေတ္တံ ဘာဝေယျ။",
+      "paliRoman": "Paṇḍito niccaṃ mettaṃ bhāveyya.",
+      "translateMm": "ပညာရှိသည် အမြဲမပြတ် မေတ္တာကို ပွားများရာ၏။",
+      "translateEn": "The wise person should continually cultivate loving-kindness."
+    },
+    {
+      "paliMm": "န ဟိ ပရော ပရံ နိကုဗ္ဗေထ။",
+      "paliRoman": "Na hi paro paraṃ nikubbetha.",
+      "translateMm": "တစ်ဦးကိုတစ်ဦး မလှည့်ဖြားရာ။",
+      "translateEn": "Let none deceive another."
+    },
+    {
+      "paliMm": "အဟံ နိစ္စံ ကလျာဏမိတ္တေ သေဝေယျာမိ။",
+      "paliRoman": "Ahaṃ niccaṃ kalyāṇamitte seveyyāmi.",
+      "translateMm": "ကျွန်ုပ်သည် မိတ်ဆွေကောင်းတို့ကို အမြဲပေါင်းသင်းမှီဝဲရာ၏။",
+      "translateEn": "May I always associate with noble friends."
+    },
+    {
+      "paliMm": "သဗ္ဗေ ဇနာ သမဂ္ဂါ ဝိဟရေယျုံ။",
+      "paliRoman": "Sabbe janā samaggā vihareyyuṃ.",
+      "translateMm": "လူအပေါင်းတို့ ညီညွတ်စွာ နေထိုင်နိုင်ကြပါစေကုန်။",
+      "translateEn": "May all people live together in harmony."
+    }
+  ]
+}

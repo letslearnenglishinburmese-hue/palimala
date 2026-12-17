@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...ပြီးပြီ / ...ခဲ့ပြီ",
+  "titleEn": "...has done / completed (Past Participle)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + အတိတ်ကိတ် (-တ / -ဣတ) + အသ္မိ / ဟောတိ\nအဓိပ္ပာယ် — ...ပြီးပြီ၊ ...ခဲ့ပြီ (ပြီးစီးသွားသော အတိတ်အမှု)။",
+  "descriptionEn": "Pattern — Subject + past participle (-ta / -ita) + asmi / hoti\nMeaning — has done / already completed an action.",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ ဘောဇနံ ဘုတ္တော အသ္မိ။",
+      "paliRoman": "Ahaṃ bhojanaṃ bhutto asmi.",
+      "translateMm": "ကျွန်တော် ထမင်းစားပြီးပါပြီ။",
+      "translateEn": "I have already eaten my meal."
+    },
+    {
+      "paliMm": "သော ဝိဟာရံ ဂတော ဟောတိ။",
+      "paliRoman": "So vihāraṃ gato hoti.",
+      "translateMm": "သူ ကျောင်းတိုက်သို့ သွားပြီးပြီ။",
+      "translateEn": "He has gone to the monastery."
+    },
+    {
+      "paliMm": "အာစရိယော ဂါမတော အာဂတော။",
+      "paliRoman": "Ācariyo gāmato āgato.",
+      "translateMm": "ဆရာက ရွာကနေ ပြန်ရောက်လာပြီ။",
+      "translateEn": "The teacher has arrived from the village."
+    },
+    {
+      "paliMm": "မယံ ဣမံ သုတ္တံ ပဌိတာ အသ္မ။",
+      "paliRoman": "Mayaṃ imaṃ suttaṃ paṭhitā asma.",
+      "translateMm": "ငါတို့ ဒီသုတ်ကို ဖတ်ပြီးကြပြီ။",
+      "translateEn": "We have read this discourse."
+    },
+    {
+      "paliMm": "သူရိယော အတ္ထင်္ဂတော ဟောတိ။",
+      "paliRoman": "Sūriyo atthaṅgato hoti.",
+      "translateMm": "နေဝင်သွားခဲ့ပြီ။",
+      "translateEn": "The sun has set."
+    }
+  ]
+}

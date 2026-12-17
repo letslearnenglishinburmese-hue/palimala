@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...သလောက် / ...တိုင်အောင်",
+  "titleEn": "As long as / Until (yāva ... tāva)",
+  "descriptionMm": "ပုံစံ — ယာဝ + ဝါကျ (၁)၊ တာဝ + ဝါကျ (၂)  /  ယာဝ + ပုဒ်\nအဓိပ္ပာယ် — ...တိုင်အောင်၊ ...သမျှကာလပတ်လုံး (အတိုင်းအတာနှင့် ကာလကန့်သတ်ချက်)။",
+  "descriptionEn": "Pattern — Yāva + Clause 1, tāva + Clause 2 / Yāva + noun\nMeaning — as long as / until / as far as.",
+  "vocabList": [
+    {
+      "paliMm": "ယာဝ ဇီဝံ ကုသလံ ကရေယျ။",
+      "paliRoman": "Yāva jīvaṃ kusalaṃ kareyya.",
+      "translateMm": "အသက်ထက်ဆုံး ကုသိုလ်ကောင်းမှုကို ပြုရာ၏။",
+      "translateEn": "As long as life lasts, one should do wholesome deeds."
+    },
+    {
+      "paliMm": "ယာဝ အဟံ န အာဂစ္ဆာမိ၊ တာဝ ဣဓ တိဋ္ဌာဟိ။",
+      "paliRoman": "Yāva ahaṃ na āgacchāmi, tāva idha tiṭṭhāhi.",
+      "translateMm": "ငါ ပြန်မလာမချင်း ဒီနေရာမှာ စောင့်နေပါ။",
+      "translateEn": "Stay here until I return."
+    },
+    {
+      "paliMm": "ယာဝ သူရိယော တပတိ၊ တာဝ အာလောကော ဟောတိ။",
+      "paliRoman": "Yāva sūriyo tapati, tāva āloko hoti.",
+      "translateMm": "နေမင်းထွန်းလင်းနေသမျှ အလင်းရောင် ရှိနေ၏။",
+      "translateEn": "As long as the sun shines, there is light."
+    },
+    {
+      "paliMm": "ယာဝ သဒ္ဓမ္မော တိဋ္ဌတိ၊ တာဝ လောကော သုခိတော ဟောတိ။",
+      "paliRoman": "Yāva saddhammo tiṭṭhati, tāva loko sukhito hoti.",
+      "translateMm": "သူတော်ကောင်းတရား တည်တံ့နေသမျှ လောကကြီး ချမ်းသာ၏။",
+      "translateEn": "As long as the true Dhamma endures, the world prospers."
+    },
+    {
+      "paliMm": "ယာဝ ပညံ န လဘတိ၊ တာဝ ဝီရိယံ ကရောတိ။",
+      "paliRoman": "Yāva paññaṃ na labhati, tāva vīriyaṃ karoti.",
+      "translateMm": "ပညာဉာဏ် မရမချင်း လုံ့လဝီရိယ ပြုနေ၏။",
+      "translateEn": "Until one gains wisdom, one continues to strive."
+    }
+  ]
+}

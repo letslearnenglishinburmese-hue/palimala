@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...လတ်သော် / ...ပြီးသောအခါ (လက္ခဏသတ္တမီ)",
+  "titleEn": "Locative Absolute (When X happened...)",
+  "descriptionMm": "ပုံစံ — နာမ် (သတ္တမီဝိဘတ် -ဧ) + ကိတ်ပုဒ် (သတ္တမီဝိဘတ် -ဧ) + အဓိကဝါကျ\nအဓိပ္ပာယ် — ...လတ်သော်၊ ...ပြီးသောအခါ (လက္ခဏသတ္တမီ ဝါကျဖွဲ့စည်းပုံ)။",
+  "descriptionEn": "Pattern — Noun (locative) + Participle (locative) + main clause\nMeaning — when / while / after X happened (Locative Absolute).",
+  "vocabList": [
+    {
+      "paliMm": "သူရိယေ အတ္ထင်္ဂတေ မယံ ဃရံ ဂစ္ဆာမ။",
+      "paliRoman": "Sūriye atthaṅgate mayaṃ gharaṃ gacchāma.",
+      "translateMm": "နေဝင်သွားလတ်သော် ငါတို့ အိမ်သို့ ပြန်ကြ၏။",
+      "translateEn": "When the sun has set, we return home."
+    },
+    {
+      "paliMm": "ဗုဒ္ဓေ ဓမ္မံ ဒေသေန္တေ ဗဟဝေါ သတ္တာ သုဏန္တိ။",
+      "paliRoman": "Buddhe dhammaṃ desente bahavo sattā suṇanti.",
+      "translateMm": "မြတ်စွာဘုရား တရားဟောတော်မူလတ်သော် များစွာသော သတ္တဝါတို့ နာယူကြ၏။",
+      "translateEn": "While the Buddha teaches the Dhamma, many beings listen."
+    },
+    {
+      "paliMm": "ဝဿေ ဝဿန္တေ ဂါမဝါသိနော ဃရေ ဝသန္တိ။",
+      "paliRoman": "Vasse vassante gāmavāsino ghare vasanti.",
+      "translateMm": "မိုးရွာလတ်သော် ရွာသူရွာသားတို့ အိမ်၌ နေကြ၏။",
+      "translateEn": "While the rain is falling, the villagers stay indoors."
+    },
+    {
+      "paliMm": "အာစရိယေ အာဂတေ သိဿာ သန္တာ ဟောန္တိ။",
+      "paliRoman": "Ācariye āgate sissā santā honti.",
+      "translateMm": "ဆရာ ကြွရောက်လာလတ်သော် တပည့်တို့ ငြိမ်သက်ကြ၏။",
+      "translateEn": "When the teacher arrives, the students become quiet."
+    },
+    {
+      "paliMm": "ရတ္တိယာ ဝိဘာတာယ ဘိက္ခူ ပိဏ္ဍာယ စရန္တိ။",
+      "paliRoman": "Rattiyā vibhātāya bhikkhū piṇḍāya caranti.",
+      "translateMm": "ညဉ့်လွန်၍ မိုးသောက်လတ်သော် ရဟန်းတို့ ဆွမ်းခံကြွကြ၏။",
+      "translateEn": "When the night has dawned into day, the monks go for alms."
+    }
+  ]
+}

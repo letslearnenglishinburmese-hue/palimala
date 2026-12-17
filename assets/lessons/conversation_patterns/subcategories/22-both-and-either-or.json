@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...လည်း ...လည်း / ...သို့မဟုတ်",
+  "titleEn": "Both ... and / Either ... or (ca & vā)",
+  "descriptionMm": "ပုံစံ — ပုဒ် (၁) + စ + ပုဒ် (၂) + စ  /  ပုဒ် (၁) + ဝါ + ပုဒ် (၂) + ဝါ\nအဓိပ္ပာယ် — ...ရော ...ပါ (ပေါင်းစည်းမှု) နှင့် ...သို့မဟုတ် ... (ရွေးချယ်မှု)။",
+  "descriptionEn": "Pattern — X ca Y ca (both X and Y) / X vā Y vā (either X or Y)\nMeaning — combining items or offering choices.",
+  "vocabList": [
+    {
+      "paliMm": "တွံ ဥဒကံ ဝါ ခီရံ ဝါ ပိဝါဟိ။",
+      "paliRoman": "Tvaṃ udakaṃ vā khīraṃ vā pivāhi.",
+      "translateMm": "မင်း ရေ ဒါမှမဟုတ် နွားနို့ သောက်ပါ။",
+      "translateEn": "Drink either water or milk."
+    },
+    {
+      "paliMm": "သော သီလံ စ ပညံ စ ဘာဝေတိ။",
+      "paliRoman": "So sīlaṃ ca paññaṃ ca bhāveti.",
+      "translateMm": "သူက သီလကိုရော ပညာကိုပါ ပွားများတယ်။",
+      "translateEn": "He cultivates both morality and wisdom."
+    },
+    {
+      "paliMm": "မာတာ စ ပိတာ စ ပုတ္တံ ရက္ခန္တိ။",
+      "paliRoman": "Mātā ca pitā ca puttaṃ rakkhanti.",
+      "translateMm": "အမေရော အဖေပါ သားကို စောင့်ရှောက်ကြတယ်။",
+      "translateEn": "Both mother and father protect their son."
+    },
+    {
+      "paliMm": "အဇ္ဇ ဝါ သုဝေ ဝါ အဟံ အာဂမိဿာမိ။",
+      "paliRoman": "Ajja vā suve vā ahaṃ āgamissāmi.",
+      "translateMm": "ဒီနေ့ ဒါမှမဟုတ် မနက်ဖြန် ကျွန်တော် လာခဲ့မယ်။",
+      "translateEn": "I will come either today or tomorrow."
+    },
+    {
+      "paliMm": "တွံ ပဌါဟိ ဝါ လိခါဟိ ဝါ။",
+      "paliRoman": "Tvaṃ paṭhāhi vā likhāhi vā.",
+      "translateMm": "မင်း စာဖတ်ပါ ဒါမှမဟုတ် စာရေးပါ။",
+      "translateEn": "Either read or write."
+    }
+  ]
+}

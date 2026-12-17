@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "အကယ်၍ ...ခဲ့လျှင် ...ဖြစ်ရာ၏ (ကာလာတိပတ္တိ)",
+  "titleEn": "Past Counterfactual (If X had happened...)",
+  "descriptionMm": "ပုံစံ — သစေ + အ + ကြိယာ + ဣဿ၊ အ + ကြိယာ + ဣဿ\nအဓိပ္ပာယ် — အကယ်၍ ...ခဲ့လျှင် ...ဖြစ်ခဲ့ရာ၏ (မဖြစ်လိုက်သော အတိတ်ကို မှန်းဆဖော်ပြခြင်း)။",
+  "descriptionEn": "Pattern — Sace + conditional verb (-issa), conditional verb (-issa)\nMeaning — if X had happened, Y would have happened (Conditional Mood).",
+  "vocabList": [
+    {
+      "paliMm": "သစေ သော ဝီရိယံ အကရိဿ၊ ဖလံ အလဘိဿ။",
+      "paliRoman": "Sace so vīriyaṃ akarissa, phalaṃ alabhissa.",
+      "translateMm": "အကယ်၍ သူသာ လုံ့လပြုခဲ့လျှင် အကျိုးကို ရရှိခဲ့ရာ၏။",
+      "translateEn": "If he had made effort, he would have gained the fruit."
+    },
+    {
+      "paliMm": "သစေ တွံ ခိပ္ပံ အာဂမိဿ၊ အာစရိယံ အဒက္ခိဿ။",
+      "paliRoman": "Sace tvaṃ khippaṃ āgamissa, ācariyaṃ adakkhissa.",
+      "translateMm": "အကယ်၍ သင်သာ စောစောရောက်လာခဲ့လျှင် ဆရာကို တွေ့မြင်ခဲ့ရာ၏။",
+      "translateEn": "If you had come early, you would have seen the teacher."
+    },
+    {
+      "paliMm": "သစေ ဝဿံ အဝဿိဿ၊ သဿာနိ အဝဍ္ဎိဿံသု။",
+      "paliRoman": "Sace vassaṃ avassissa, sassāni avaḍḍhissaṃsu.",
+      "translateMm": "အကယ်၍ မိုးသာရွာခဲ့လျှင် ကောက်ပဲသီးနှံတို့ ဖြစ်ထွန်းခဲ့ရာ၏။",
+      "translateEn": "If the rain had fallen, the crops would have flourished."
+    },
+    {
+      "paliMm": "သစေ သော ပမာဒံ န အကရိဿ၊ ဓနံ န နဿိဿ။",
+      "paliRoman": "Sace so pamādaṃ na akarissa, dhanaṃ na nassissa.",
+      "translateMm": "အကယ်၍ သူသာ မမေ့လျော့ခဲ့လျှင် ဥစ္စာမပျက်စီးခဲ့ရာ။",
+      "translateEn": "If he had not been heedless, his wealth would not have perished."
+    },
+    {
+      "paliMm": "သစေ မယံ ဓမ္မံ အသုဏိဿာမ၊ ပညံ အလဘိဿာမ။",
+      "paliRoman": "Sace mayaṃ dhammaṃ asuṇissāma, paññaṃ alabhissāma.",
+      "translateMm": "အကယ်၍ ငါတို့သာ တရားနာခဲ့ကြလျှင် ပညာကို ရရှိခဲ့ကြရာ၏။",
+      "translateEn": "If we had listened to the Dhamma, we would have gained wisdom."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...ခိုင်းတယ် / ...စေတယ် (ကာရိုက်)",
+  "titleEn": "Causative Verbs (to make / have someone do)",
+  "descriptionMm": "ပုံစံ — စေခိုင်းသူ + ပြုလုပ်သူ + ကံ + ကာရိုက်ကြိယာ (-ဧတိ / -အာပေတိ)\nအဓိပ္ပာယ် — ...ကို ...လုပ်စေတယ်၊ ...ခိုင်းတယ်။",
+  "descriptionEn": "Pattern — Causer + agent + object + causative verb (-eti / -āpeti)\nMeaning — to make, cause, or have someone do something.",
+  "vocabList": [
+    {
+      "paliMm": "အာစရိယော သိဿံ ပါဠိံ သိက္ခာပေတိ။",
+      "paliRoman": "Ācariyo sissaṃ pāḷiṃ sikkhāpeti.",
+      "translateMm": "ဆရာက တပည့်ကို ပါဠိ သင်ယူစေတယ်။",
+      "translateEn": "The teacher causes the student to learn Pāḷi."
+    },
+    {
+      "paliMm": "မာတာ ပုတ္တံ ဘတ္တံ ဘောဇေတိ။",
+      "paliRoman": "Mātā puttaṃ bhattaṃ bhojeti.",
+      "translateMm": "မိခင်က သားကို ထမင်းကျွေးတယ်။",
+      "translateEn": "The mother feeds rice to her son."
+    },
+    {
+      "paliMm": "ပိတာ ကုမာရံ ဝိဟာရံ ဂမေတိ။",
+      "paliRoman": "Pitā kumāraṃ vihāraṃ gameti.",
+      "translateMm": "ဖခင်က ကလေးကို ကျောင်းတိုက်သို့ သွားစေတယ်။",
+      "translateEn": "The father sends the boy to the monastery."
+    },
+    {
+      "paliMm": "ရာဇာ ဝဍ္ဎကိံ ဝိဟာရံ ကာရာပေတိ။",
+      "paliRoman": "Rājā vaḍḍhakiṃ vihāraṃ kārāpeti.",
+      "translateMm": "မင်းကြီးက လက်သမားကို ကျောင်းတော် ဆောက်လုပ်စေတယ်။",
+      "translateEn": "The king has the carpenter build a monastery."
+    },
+    {
+      "paliMm": "အာစရိယော ဒါရကံ ဂါထံ ဝါစာပေတိ။",
+      "paliRoman": "Ācariyo dārakaṃ gāthaṃ vācāpeti.",
+      "translateMm": "ဆရာက ကလေးကို ဂါထာ ရွတ်ဖတ်စေတယ်။",
+      "translateEn": "The teacher has the child recite the verse."
+    }
+  ]
+}

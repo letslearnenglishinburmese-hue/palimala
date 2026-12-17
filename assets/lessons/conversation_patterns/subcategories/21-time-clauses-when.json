@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...သောအခါ / ...ချိန်မှာ",
+  "titleEn": "When ... then (Time Clauses)",
+  "descriptionMm": "ပုံစံ — ယဒါ + ဝါကျ (၁)၊ တဒါ + ဝါကျ (၂)\nအဓိပ္ပာယ် — အကြင်အခါ ... ထိုအခါ (အချိန်ပြ ဝါကျဆက်)။",
+  "descriptionEn": "Pattern — Yadā + Clause 1, tadā + Clause 2\nMeaning — when ... then (linking events in time).",
+  "vocabList": [
+    {
+      "paliMm": "ယဒါ သူရိယော ဥဂ္ဂစ္ဆတိ၊ တဒါ ပက္ခိနော ဂါယန္တိ။",
+      "paliRoman": "Yadā sūriyo uggacchati, tadā pakkhino gāyanti.",
+      "translateMm": "နေထွက်လာသောအခါ ငှက်ကလေးတွေ သီချင်းဆိုကြတယ်။",
+      "translateEn": "When the sun rises, the birds sing."
+    },
+    {
+      "paliMm": "ယဒါ အာစရိယော အာဂစ္ဆတိ၊ တဒါ သိဿာ ဥဋ္ဌဟန္တိ။",
+      "paliRoman": "Yadā ācariyo āgacchati, tadā sissā uṭṭhahanti.",
+      "translateMm": "ဆရာ ကြွလာသောအခါ တပည့်တွေ မတ်တတ်ရပ်ကြတယ်။",
+      "translateEn": "When the teacher arrives, the students stand up."
+    },
+    {
+      "paliMm": "ယဒါ စိတ္တံ သန္တံ ဟောတိ၊ တဒါ သုခံ ဥပ္ပဇ္ဇတိ။",
+      "paliRoman": "Yadā cittaṃ santaṃ hoti, tadā sukhaṃ uppajjati.",
+      "translateMm": "စိတ်ငြိမ်းချမ်းသောအခါ ချမ်းသာသုခ ဖြစ်ပေါ်လာတယ်။",
+      "translateEn": "When the mind is peaceful, happiness arises."
+    },
+    {
+      "paliMm": "ယဒါ ဝဿံ ဝဿတိ၊ တဒါ ကဿကာ တုဿန္တိ။",
+      "paliRoman": "Yadā vassaṃ vassati, tadā kassakā tussanti.",
+      "translateMm": "မိုးရွာသောအခါ လယ်သမားတွေ ဝမ်းမြောက်ကြတယ်။",
+      "translateEn": "When the rain falls, the farmers rejoice."
+    },
+    {
+      "paliMm": "ယဒါ တွံ ဓမ္မံ စရသိ၊ တဒါ ဓမ္မော တံ ရက္ခတိ။",
+      "paliRoman": "Yadā tvaṃ dhammaṃ carasi, tadā dhammo taṃ rakkhati.",
+      "translateMm": "သင် တရားကို ကျင့်သောအခါ တရားက သင့်ကို စောင့်ရှောက်တယ်။",
+      "translateEn": "When you practice the Dhamma, the Dhamma protects you."
+    }
+  ]
+}

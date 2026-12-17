@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...လို့ ပြောတယ် / ...ဟု ကြံစည်တယ်",
+  "titleEn": "Direct Speech & Thoughts (...ti)",
+  "descriptionMm": "ပုံစံ — “ဝါကျ” + တိ + ဝဒတိ / စိန္တေတိ / ပုစ္ဆတိ\nအဓိပ္ပာယ် — ...လို့ ပြောတယ်၊ ...ဟု ကြံစည်တယ် (တိုက်ရိုက်ကိုးကားခြင်း)။",
+  "descriptionEn": "Pattern — “quoted sentence” + ti + vadati / cinteti / pucchati\nMeaning — says that / thinks that (direct quotation with iti/ti).",
+  "vocabList": [
+    {
+      "paliMm": "သော “အဟံ သုဝေ အာဂမိဿာမိ” တိ ဝဒတိ။",
+      "paliRoman": "So “ahaṃ suve āgamissāmi” ti vadati.",
+      "translateMm": "သူက “ငါ မနက်ဖြန် လာမယ်” လို့ ပြောတယ်။",
+      "translateEn": "He says, “I will come tomorrow.”"
+    },
+    {
+      "paliMm": "အဟံ “ကုသလံ ကရိဿာမိ” တိ စိန္တေမိ။",
+      "paliRoman": "Ahaṃ “kusalaṃ karissāmi” ti cintemi.",
+      "translateMm": "ကျွန်တော် “ကုသိုလ်ကောင်းမှု ပြုမယ်” လို့ ကြံစည်တယ်။",
+      "translateEn": "I think, “I will do wholesome deeds.”"
+    },
+    {
+      "paliMm": "အာစရိယော “သုဋ္ဌု သိက္ခထ” တိ ဩဝဒတိ။",
+      "paliRoman": "Ācariyo “suṭṭhu sikkhatha” ti ovadati.",
+      "translateMm": "ဆရာက “ကောင်းစွာ လေ့လာကြပါ” လို့ ဆုံးမတယ်။",
+      "translateEn": "The teacher advises, “Study well.”"
+    },
+    {
+      "paliMm": "မိတ္တော “ကုဟိံ ဂစ္ဆသိ” တိ ပုစ္ဆတိ။",
+      "paliRoman": "Mitto “kuhiṃ gacchasi” ti pucchati.",
+      "translateMm": "မိတ်ဆွေက “ဘယ်ကိုသွားမလို့လဲ” လို့ မေးတယ်။",
+      "translateEn": "The friend asks, “Where are you going?”"
+    },
+    {
+      "paliMm": "ဗုဒ္ဓေါ “အပ္ပမာဒေန သမ္ပာဒေထ” တိ ဒေသေသိ။",
+      "paliRoman": "Buddho “appamādena sampādetha” ti desesi.",
+      "translateMm": "မြတ်စွာဘုရားက “မမေ့မလျော့ ပြည့်စုံစေကြကုန်လော့” ဟု ဟောတော်မူခဲ့တယ်။",
+      "translateEn": "The Buddha taught, “Strive on with heedfulness.”"
+    }
+  ]
+}

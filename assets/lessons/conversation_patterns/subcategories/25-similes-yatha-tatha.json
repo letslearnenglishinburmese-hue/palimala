@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...ကဲ့သို့ / ...အတူ (ဥပမာနှိုင်းယှဉ်)",
+  "titleEn": "Similes & Analogies (yathā ... tathā / viya)",
+  "descriptionMm": "ပုံစံ — ယထာ + ဝါကျ (၁)၊ တထာ + ဝါကျ (၂)  /  နာမ် + ဝိယ\nအဓိပ္ပာယ် — အကြင်အတိုင်း ... ထိုအတိုင်း၊ ...ကဲ့သို့ (ဥပမာပေး ဖော်ပြခြင်း)။",
+  "descriptionEn": "Pattern — Yathā + Clause 1, tathā + Clause 2 / Noun + viya\nMeaning — just as ... so too / like (similes and analogies).",
+  "vocabList": [
+    {
+      "paliMm": "ယထာ မာတာ ပုတ္တံ ရက္ခတိ၊ တထာ မေတ္တံ ဘာဝေယျ။",
+      "paliRoman": "Yathā mātā puttaṃ rakkhati, tathā mettaṃ bhāveyya.",
+      "translateMm": "မိခင်သည် သားကို စောင့်ရှောက်သကဲ့သို့ မေတ္တာကို ပွားများရာ၏။",
+      "translateEn": "Just as a mother protects her child, so should one cultivate loving-kindness."
+    },
+    {
+      "paliMm": "စန္ဒော ဝိယ ပဏ္ဍိတော လောကေ ဝိရောစတိ။",
+      "paliRoman": "Cando viya paṇḍito loke virocati.",
+      "translateMm": "လမင်းကဲ့သို့ ပညာရှိသည် လောက၌ တင့်တယ်တောက်ပ၏။",
+      "translateEn": "Like the moon, the wise person shines in the world."
+    },
+    {
+      "paliMm": "ယထာ အာစရိယော ဝဒတိ၊ တထာ သိဿော ကရောတိ။",
+      "paliRoman": "Yathā ācariyo vadati, tathā sisso karoti.",
+      "translateMm": "ဆရာပြောသည့်အတိုင်း တပည့်က လိုက်နာပြုလုပ်၏။",
+      "translateEn": "Just as the teacher instructs, so does the student act."
+    },
+    {
+      "paliMm": "ပဒုမံ ဥဒကေ ဝိယ ပဏ္ဍိတော လောကေ န လိမ္ပတိ။",
+      "paliRoman": "Padumaṃ udake viya paṇḍito loke na limpati.",
+      "translateMm": "ရေ၌ပွင့်သော ကြာပန်းကဲ့သို့ ပညာရှိသည် လောကဓံ၌ မငြိကပ်။",
+      "translateEn": "Like a lotus in water, the wise person is unstained by the world."
+    },
+    {
+      "paliMm": "ယထာ ဗီဇံ ဝပတိ၊ တထာ ဖလံ လဘတိ။",
+      "paliRoman": "Yathā bījaṃ vapati, tathā phalaṃ labhati.",
+      "translateMm": "အကြင်သို့သော မျိုးစေ့ကို စိုက်ပျိုး၏၊ ထိုသို့သော အသီးကို ရရှိ၏။",
+      "translateEn": "Just as one sows the seed, so does one reap the fruit."
+    }
+  ]
+}

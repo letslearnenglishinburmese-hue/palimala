@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...ထက် ပို၍ (နှိုင်းယှဉ်ခြင်း)",
+  "titleEn": "...more than (Comparisons)",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ပဉ္စမီဝိဘတ် (-တော / -သ္မာ) + ဂုဏ်ပုဒ် (-တရ)\nအဓိပ္ပာယ် — ...ထက် ပို၍ (နှိုင်းယှဉ်ဖော်ပြခြင်း)။",
+  "descriptionEn": "Pattern — Subject + ablative (-to / -smā) + comparative (-tara)\nMeaning — more ... than (comparing two things).",
+  "vocabList": [
+    {
+      "paliMm": "ပညာ ဓနတော သေဋ္ဌတရာ ဟောတိ။",
+      "paliRoman": "Paññā dhanato seṭṭhatarā hoti.",
+      "translateMm": "ပညာသည် စည်းစိမ်ဥစ္စာထက် ပို၍မြတ်တယ်။",
+      "translateEn": "Wisdom is nobler than wealth."
+    },
+    {
+      "paliMm": "ဣဒံ ဖလံ တသ္မာ ဖလသ္မာ မဓုရတရံ။",
+      "paliRoman": "Idaṃ phalaṃ tasmā phalasmā madhurataraṃ.",
+      "translateMm": "ဒီအသီးက ဟိုအသီးထက် ပို၍ချိုတယ်။",
+      "translateEn": "This fruit is sweeter than that fruit."
+    },
+    {
+      "paliMm": "သော မယှံ ဘာတုတော ဥစ္စတရော ဟောတိ။",
+      "paliRoman": "So mayhaṃ bhātuto uccataro hoti.",
+      "translateMm": "သူက ကျွန်တော့်အစ်ကိုထက် အရပ်ပိုမြင့်တယ်။",
+      "translateEn": "He is taller than my brother."
+    },
+    {
+      "paliMm": "အာရောဂျံ လာဘတော ဥတ္တမတရံ ဟောတိ။",
+      "paliRoman": "Ārogyaṃ lābhato uttamataraṃ hoti.",
+      "translateMm": "ကျန်းမာခြင်းက လာဘ်လာဘထက် ပို၍မြတ်တယ်။",
+      "translateEn": "Health is superior to material gain."
+    },
+    {
+      "paliMm": "မေတ္တာ ကောဓတော ဗလဝတရာ ဟောတိ။",
+      "paliRoman": "Mettā kodhato balavatarā hoti.",
+      "translateMm": "မေတ္တာသည် ဒေါသထက် ပို၍အားကြီးတယ်။",
+      "translateEn": "Loving-kindness is stronger than anger."
+    }
+  ]
+}

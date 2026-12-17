@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...ခံရတယ် / ...အပ်တယ် (ကမ္မဝါစက)",
+  "titleEn": "Passive Voice (...is done by)",
+  "descriptionMm": "ပုံစံ — တတိယာဝိဘတ် (ပြုသူ) + ပထမာဝိဘတ် (ကံ) + ကြိယာ (-ဤယတိ / -ယတိ)\nအဓိပ္ပာယ် — ...သည် ...ကို ပြုအပ်၏ / ...ခံရတယ်။",
+  "descriptionEn": "Pattern — Instrumental (agent) + Nominative (object) + passive verb (-īyati / -yati)\nMeaning — something is done by someone (passive voice).",
+  "vocabList": [
+    {
+      "paliMm": "သိဿေန ပေါတ္ထကံ ပဌီယတိ။",
+      "paliRoman": "Sissena potthakaṃ paṭhīyati.",
+      "translateMm": "တပည့်သည် စာအုပ်ကို ဖတ်အပ်၏ (စာအုပ်ကို တပည့်က ဖတ်တယ်)။",
+      "translateEn": "The book is read by the student."
+    },
+    {
+      "paliMm": "အာစရိယေန ဓမ္မော ဒေသီယတိ။",
+      "paliRoman": "Ācariyena dhammo desīyati.",
+      "translateMm": "ဆရာသည် တရားတော်ကို ဟောပြောအပ်၏။",
+      "translateEn": "The Dhamma is taught by the teacher."
+    },
+    {
+      "paliMm": "မာတာယ ဘောဇနံ ပစီယတိ။",
+      "paliRoman": "Mātāya bhojanaṃ pacīyati.",
+      "translateMm": "မိခင်သည် ထမင်းကို ချက်ပြုတ်အပ်၏။",
+      "translateEn": "The meal is cooked by the mother."
+    },
+    {
+      "paliMm": "ပဏ္ဍိတေဟိ သီလံ ရက္ခီယတိ။",
+      "paliRoman": "Paṇḍitehi sīlaṃ rakkhīyati.",
+      "translateMm": "ပညာရှိတို့သည် သီလကို စောင့်ထိန်းအပ်၏။",
+      "translateEn": "Morality is guarded by the wise."
+    },
+    {
+      "paliMm": "သဗ္ဗေဟိ ဗုဒ္ဓေါ ဝန္ဒီယတိ။",
+      "paliRoman": "Sabbehi buddho vandīyati.",
+      "translateMm": "အားလုံးတို့သည် မြတ်စွာဘုရားကို ရှိခိုးပူဇော်အပ်၏။",
+      "translateEn": "The Buddha is venerated by all."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...အပ်၏ / ...ထိုက်၏ (ကိစ္စပစ္စည်း)",
+  "titleEn": "Gerundive (-tabba / -anīya: should be done)",
+  "descriptionMm": "ပုံစံ — တတိယာဝိဘတ် (ပြုသူ) + ပထမာဝိဘတ် + ကိစ္စပုဒ် (-တဗ္ဗ / -အနီယ)\nအဓိပ္ပာယ် — ...သည် ...ကို ပြုအပ်၏၊ ပြုထိုက်၏ (တာဝန်နှင့် သင့်လျော်မှု)။",
+  "descriptionEn": "Pattern — Instrumental (agent) + Nominative (object) + gerundive (-tabba / -anīya)\nMeaning — should be done / ought to be done / worthy of being done.",
+  "vocabList": [
+    {
+      "paliMm": "သဗ္ဗေဟိ သီလံ ရက္ခိတဗ္ဗံ။",
+      "paliRoman": "Sabbehi sīlaṃ rakkhitabbaṃ.",
+      "translateMm": "အားလုံးတို့သည် သီလကို စောင့်ထိန်းအပ်၏။",
+      "translateEn": "Morality should be guarded by all."
+    },
+    {
+      "paliMm": "ပဏ္ဍိတေန ဓမ္မော သောတဗ္ဗော။",
+      "paliRoman": "Paṇḍitena dhammo sotabbo.",
+      "translateMm": "ပညာရှိသည် တရားတော်ကို နာယူအပ်၏။",
+      "translateEn": "The Dhamma should be listened to by the wise."
+    },
+    {
+      "paliMm": "သိဿေန အာစရိယော ပူဇနီယော။",
+      "paliRoman": "Sissena ācariyo pūjanīyo.",
+      "translateMm": "တပည့်သည် ဆရာကို ပူဇော်ထိုက်၏။",
+      "translateEn": "The teacher is worthy of honor by the student."
+    },
+    {
+      "paliMm": "အမှေဟိ ပါပံ န ကာတဗ္ဗံ။",
+      "paliRoman": "Amhehi pāpaṃ na kātabbaṃ.",
+      "translateMm": "ငါတို့သည် မကောင်းမှုကို မပြုအပ်။",
+      "translateEn": "Evil should not be done by us."
+    },
+    {
+      "paliMm": "မနုဿေဟိ သစ္စံ ဝတ္တဗ္ဗံ။",
+      "paliRoman": "Manussehi saccaṃ vattabbaṃ.",
+      "translateMm": "လူတို့သည် မှန်သောစကားကို ပြောဆိုအပ်၏။",
+      "translateEn": "Truth ought to be spoken by people."
+    }
+  ]
+}

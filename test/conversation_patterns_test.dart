@@ -19,7 +19,15 @@ void main() {
     );
 
     expect(category.icon, Icons.school_rounded);
-    expect(category.subCategories, hasLength(12));
+    expect(category.subCategories, hasLength(32));
+    expect(
+      category.subCategories.where((s) => s.level == 'intermediate'),
+      hasLength(10),
+    );
+    expect(
+      category.subCategories.where((s) => s.level == 'advanced'),
+      hasLength(10),
+    );
     expect(lesson.titleMm, '...တတ်တယ်၊ ...နိုင်တယ်');
     expect(lesson.descriptionMm, contains('ကတ္တား + ကြိယာအရင်း'));
     expect(lesson.descriptionEn, contains('Subject + verb stem'));

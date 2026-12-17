@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...အဘယ်ဆိုဖွယ်ရာ ရှိအံ့နည်း",
+  "titleEn": "How much more / Let alone (kuto pana / pageva)",
+  "descriptionMm": "ပုံစံ — ဝါကျ (၁) + အပိ၊ ကုတော ပန / ပဂေဝ + ပုဒ် (၂)\nအဓိပ္ပာယ် — ...ပင် ဖြစ်သေး၏၊ ...မှာမူ အဘယ်ဆိုဖွယ်ရာ ရှိအံ့နည်း (အလေးပေး နှိုင်းယှဉ်ချက်)။",
+  "descriptionEn": "Pattern — Clause 1 + api, kuto pana / pageva + X\nMeaning — even X ..., how much more / let alone Y!",
+  "vocabList": [
+    {
+      "paliMm": "ပဏ္ဍိတောပိ မုယှတိ၊ ကုတော ပန ဗာလော။",
+      "paliRoman": "Paṇḍitopi muyhati, kuto pana bālo.",
+      "translateMm": "ပညာရှိပင် တွေဝေသေး၏၊ လူမိုက်မှာမူ အဘယ်ဆိုဖွယ်ရာ ရှိအံ့နည်း။",
+      "translateEn": "Even the wise can be bewildered—how much more a fool!"
+    },
+    {
+      "paliMm": "အဟံ ဧကံ ပဒမ္ပိ န ဇာနာမိ၊ ကုတော ပန သကလံ ဂန္ထံ။",
+      "paliRoman": "Ahaṃ ekaṃ padampi na jānāmi, kuto pana sakalaṃ ganthaṃ.",
+      "translateMm": "ကျွန်ုပ် စကားတစ်လုံးမျှပင် မသိသေး၊ ကျမ်းတစ်စောင်လုံးမှာမူ အဘယ်ဆိုဖွယ်ရာ ရှိအံ့နည်း။",
+      "translateEn": "I do not know even a single word, let alone the entire treatise."
+    },
+    {
+      "paliMm": "သီလဝါပိ သတိံ ရက္ခတိ၊ ပဂေဝ ပုထုဇ္ဇနော။",
+      "paliRoman": "Sīlavāpi satiṃ rakkhati, pageva puthujjano.",
+      "translateMm": "သီလရှိသူပင် သတိကို စောင့်ထိန်း၏၊ ပုထုဇဉ်မှာမူ ဆိုဖွယ်ရာပင် မရှိ။",
+      "translateEn": "Even a virtuous person guards mindfulness—how much more an ordinary person!"
+    },
+    {
+      "paliMm": "ဒေဝါပိ ဗုဒ္ဓံ ဝန္ဒန္တိ၊ ကုတော ပန မနုဿာ။",
+      "paliRoman": "Devāpi buddhaṃ vandanti, kuto pana manussā.",
+      "translateMm": "နတ်တို့ပင် မြတ်စွာဘုရားကို ရှိခိုးကြ၏၊ လူတို့မှာမူ အဘယ်ဆိုဖွယ်ရာ ရှိအံ့နည်း။",
+      "translateEn": "Even the devas bow to the Buddha—how much more human beings!"
+    },
+    {
+      "paliMm": "မဟာနဒီပိ သုဿတိ၊ ပဂေဝ ခုဒ္ဒကော သရော။",
+      "paliRoman": "Mahānadīpi sussati, pageva khuddako saro.",
+      "translateMm": "မြစ်ကြီးပင် ခန်းခြောက်သေး၏၊ ရေအိုင်ငယ်မှာမူ အဘယ်ဆိုဖွယ်ရာ ရှိအံ့နည်း။",
+      "translateEn": "Even a mighty river dries up, let alone a small pond."
+    }
+  ]
+}

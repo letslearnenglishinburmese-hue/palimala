@@ -1,0 +1,39 @@
+{
+  "level": "intermediate",
+  "titleMm": "...သော်လည်း / ...ပေမဲ့",
+  "titleEn": "Although / Even though (Contrast)",
+  "descriptionMm": "ပုံစံ — ကိဉ္စာပိ + ဝါကျ (၁)၊ အထ ခေါ / ပန + ဝါကျ (၂)\nအဓိပ္ပာယ် — ...သော်လည်း၊ ...ပေမဲ့ (ဆန့်ကျင်ဘက် ဝါကျဆက်)။",
+  "descriptionEn": "Pattern — Kiñcāpi + Clause 1, atha kho / pana + Clause 2\nMeaning — although / even though ... yet / still.",
+  "vocabList": [
+    {
+      "paliMm": "ကိဉ္စာပိ မဂ္ဂေါ ဒူရော၊ အထ ခေါ သော ဂစ္ဆတိ။",
+      "paliRoman": "Kiñcāpi maggo dūro, atha kho so gacchati.",
+      "translateMm": "လမ်းခရီးဝေးပေမဲ့ သူ ဆက်သွားနေတယ်။",
+      "translateEn": "Although the road is far, still he goes on."
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ သော ဒလိဒ္ဒေါ၊ အထ ခေါ ဒါနံ ဒေတိ။",
+      "paliRoman": "Kiñcāpi so daliddo, atha kho dānaṃ deti.",
+      "translateMm": "သူ ဆင်းရဲပေမဲ့ အလှူဒါန ပေးလှူတယ်။",
+      "translateEn": "Even though he is poor, yet he gives charity."
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ ဝဿံ ဝဿတိ၊ မယံ ပန ဝိဟာရံ ဂစ္ဆာမ။",
+      "paliRoman": "Kiñcāpi vassaṃ vassati, mayaṃ pana vihāraṃ gacchāma.",
+      "translateMm": "မိုးရွာနေပေမဲ့ ငါတို့ ကျောင်းတိုက်သို့ သွားကြတယ်။",
+      "translateEn": "Although it is raining, we still go to the monastery."
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ ကမ္မံ ဒုက္ကရံ၊ သော ပန န ဩသီဒတိ။",
+      "paliRoman": "Kiñcāpi kammaṃ dukkaraṃ, so pana na osīdati.",
+      "translateMm": "အလုပ်ခက်ခဲပေမဲ့ သူ စိတ်ဓာတ်မကျဘူး။",
+      "translateEn": "Even though the task is difficult, he does not lose heart."
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ သော ဒဟရော၊ ပညဝါ ပန ဟောတိ။",
+      "paliRoman": "Kiñcāpi so daharo, paññavā pana hoti.",
+      "translateMm": "သူ အသက်ငယ်ပေမဲ့ ပညာဉာဏ်ကြီးတယ်။",
+      "translateEn": "Although he is young, he is wise."
+    }
+  ]
+}

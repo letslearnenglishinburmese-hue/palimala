@@ -1,0 +1,39 @@
+{
+  "level": "advanced",
+  "titleMm": "...မျှသာမက ...လည်း",
+  "titleEn": "Not only ... but also (na kevalaṃ ... api)",
+  "descriptionMm": "ပုံစံ — န ကေဝလံ + အချက် (၁)၊ အထ ခေါ + အချက် (၂) + အပိ\nအဓိပ္ပာယ် — ...မျှသာမက ...လည်း (အလေးပေး တွဲဆက်ဖော်ပြခြင်း)။",
+  "descriptionEn": "Pattern — Na kevalaṃ + X, atha kho + Y + api\nMeaning — not only X, but also Y (emphatic addition).",
+  "vocabList": [
+    {
+      "paliMm": "န ကေဝလံ ဝါစာယ၊ အထ ခေါ ကာယေနပိ ကုသလံ ကရေယျ။",
+      "paliRoman": "Na kevalaṃ vācāya, atha kho kāyenapi kusalaṃ kareyya.",
+      "translateMm": "နှုတ်ဖြင့်သာမက ကိုယ်ဖြင့်လည်း ကုသိုလ်ပြုရာ၏။",
+      "translateEn": "One should do good not only in speech, but also in bodily action."
+    },
+    {
+      "paliMm": "သော န ကေဝလံ သီလဝါ၊ အထ ခေါ ပညဝါပိ ဟောတိ။",
+      "paliRoman": "So na kevalaṃ sīlavā, atha kho paññavāpi hoti.",
+      "translateMm": "သူသည် သီလရှိရုံသာမက ပညာလည်း ပြည့်စုံ၏။",
+      "translateEn": "He is not only virtuous, but also wise."
+    },
+    {
+      "paliMm": "န ကေဝလံ အတ္တနော၊ အထ ခေါ ပရဿပိ ဟိတံ စရေယျ။",
+      "paliRoman": "Na kevalaṃ attano, atha kho parassapi hitaṃ careyya.",
+      "translateMm": "မိမိအကျိုးသာမက သူတစ်ပါးအကျိုးကိုလည်း ဆောင်ရွက်ရာ၏။",
+      "translateEn": "One should work not only for one's own welfare, but also for others'."
+    },
+    {
+      "paliMm": "မယံ န ကေဝလံ ပဌာမ၊ အထ ခေါ ဓမ္မံ ပဋိပဇ္ဇာမပိ။",
+      "paliRoman": "Mayaṃ na kevalaṃ paṭhāma, atha kho dhammaṃ paṭipajjāmapi.",
+      "translateMm": "ငါတို့သည် စာဖတ်ရုံသာမက တရားကိုလည်း လက်တွေ့ကျင့်ကြ၏။",
+      "translateEn": "We do not merely read, we also practice the Dhamma."
+    },
+    {
+      "paliMm": "န ကေဝလံ မနုဿာ၊ အထ ခေါ ဒေဝါပိ ဓမ္မံ ပူဇေန္တိ။",
+      "paliRoman": "Na kevalaṃ manussā, atha kho devāpi dhammaṃ pūjenti.",
+      "translateMm": "လူတို့သာမက နတ်တို့သည်လည်း တရားတော်ကို ပူဇော်ကြ၏။",
+      "translateEn": "Not only humans, but devas too honor the Dhamma."
+    }
+  ]
+}
