@@ -2800,7 +2800,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Row(
                         children: [
                           const Icon(
-                            Icons.phone_rounded,
+                            Icons.phone_in_talk_rounded,
                             size: 16,
                             color: Color(0xFFB45309),
                           ),
