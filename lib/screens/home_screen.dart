@@ -86,6 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int _streakDays = 0;
   int _scholarXp = 0;
   String _scholarLevel = 'vidu';
+  bool _chatTabVisited = false;
+  late final Stream<List<AdminAnnouncement>> _adminAnnouncementsStream =
+      NotificationService.watchAdminAnnouncements().asBroadcastStream();
 
   List<MainCategory> get _dailyLearningCategories => appData
       .where((category) => !_dailyLearningExcludedIds.contains(category.id))
@@ -1624,8 +1627,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildSavedWords(bool isMm) {
+    final seenRomans = <String>{};
     final savedWords = _allWords()
-        .where((result) => widget.savedWords.contains(result.item.paliRoman))
+        .where(
+          (result) =>
+              widget.savedWords.contains(result.item.paliRoman) &&
+              seenRomans.add(result.item.paliRoman),
+        )
         .toList();
     if (savedWords.isEmpty) {
       return Center(
@@ -1636,6 +1644,15 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final practiceWords = savedWords.map((r) => r.item).toList();
+    final quizPool = <VocabItem>[...practiceWords];
+    if (quizPool.length < 4) {
+      for (final candidate in _allWords()) {
+        if (quizPool.length >= 4) break;
+        if (seenRomans.add(candidate.item.paliRoman)) {
+          quizPool.add(candidate.item);
+        }
+      }
+    }
     return Column(
       children: [
         Padding(
@@ -1664,7 +1681,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     context,
                     MaterialPageRoute<void>(
                       builder: (context) => VocabularyQuizScreen(
-                        words: practiceWords,
+                        words: quizPool,
                         isMyanmar: isMm,
                       ),
                     ),
@@ -2777,7 +2794,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(10),
                             child: Image.asset(
-                              'assets/palimala_logo.png',
+                              'assets/pali_bank_logo.png',
                               width: 48,
                               height: 48,
                               fit: BoxFit.contain,
@@ -3040,7 +3057,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         centerTitle: true,
                         actions: [
                           StreamBuilder<List<AdminAnnouncement>>(
-                            stream: NotificationService.watchAdminAnnouncements(),
+                            stream: _adminAnnouncementsStream,
                             builder: (context, snapshot) {
                               final items =
                                   snapshot.data ?? const <AdminAnnouncement>[];
@@ -3083,19 +3100,37 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
-                body: selectedIndex == 0
-                    ? _buildHome(isMm)
-                    : selectedIndex == 1
-                    ? _buildSearch(isMm)
-                    : selectedIndex == 2
-                    ? PaliChatScreen(
-                        isMyanmar: isMm,
-                        embedded: true,
-                        onBack: () => widget.selectedTab.value = 0,
-                      )
-                    : selectedIndex == 3
-                    ? _buildSavedWords(isMm)
-                    : _buildSettings(isMm),
+                body: Builder(
+                  builder: (context) {
+                    if (selectedIndex == 2 && !_chatTabVisited) {
+                      _chatTabVisited = true;
+                    }
+                    return Stack(
+                      children: [
+                        if (_chatTabVisited)
+                          Offstage(
+                            offstage: selectedIndex != 2,
+                            child: TickerMode(
+                              enabled: selectedIndex == 2,
+                              child: PaliChatScreen(
+                                isMyanmar: isMm,
+                                embedded: true,
+                                onBack: () => widget.selectedTab.value = 0,
+                              ),
+                            ),
+                          ),
+                        if (selectedIndex != 2)
+                          selectedIndex == 0
+                              ? _buildHome(isMm)
+                              : selectedIndex == 1
+                              ? _buildSearch(isMm)
+                              : selectedIndex == 3
+                              ? _buildSavedWords(isMm)
+                              : _buildSettings(isMm),
+                      ],
+                    );
+                  },
+                ),
               );
             },
           ),

@@ -54,10 +54,16 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
   Future<void> _finish(WelcomeStartDestination destination) async {
     if (_finishing) return;
     setState(() => _finishing = true);
-    await widget.onComplete(
-      destination,
-      enableDailyReminder: _enableDailyReminder,
-    );
+    try {
+      await widget.onComplete(
+        destination,
+        enableDailyReminder: _enableDailyReminder,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _finishing = false);
+      }
+    }
   }
 
   @override

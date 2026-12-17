@@ -819,12 +819,9 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     } else {
       String level;
       int xp;
-      if (_quizScore >= 10) {
-        level = 'mahapandita';
-        xp = 120;
-      } else if (_quizScore >= 8) {
+      if (_quizScore >= 8) {
         level = 'pandita';
-        xp = 90;
+        xp = _quizScore >= 10 ? 110 : 90;
       } else if (_quizScore >= 6) {
         level = 'aggamahavidu';
         xp = 70;

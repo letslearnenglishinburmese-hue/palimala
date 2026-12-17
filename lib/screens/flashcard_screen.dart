@@ -52,6 +52,7 @@ class _FlashcardScreenState extends State<FlashcardScreen>
 
   @override
   void dispose() {
+    TtsService.stop();
     _flipController.dispose();
     super.dispose();
   }

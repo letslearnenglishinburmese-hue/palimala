@@ -530,7 +530,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                         ),
                       ),
                       icon: const Icon(Icons.flip_to_back_rounded),
-                      label: const Text('Flashcard'),
+                      label: Text(isMm ? 'ကတ်ဖြင့်ကျက်' : 'Flashcard'),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
                           vertical: 14,

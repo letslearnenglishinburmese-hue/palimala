@@ -72,7 +72,59 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   int _postsRefreshTick = 0;
   bool _autoDeleteNoticeDismissed = false;
   bool _selectedPrivatePaliOnly = true;
-  String _composerPreview = '';
+  final ValueNotifier<String> _composerPreview = ValueNotifier<String>('');
+  int _activeRoomSlowModeSeconds = 0;
+  String? _cachedMessagesKey;
+  Stream<List<ChatMessage>>? _cachedMessagesStream;
+  String? _cachedTypingKey;
+  Stream<List<String>>? _cachedTypingStream;
+  String? _cachedSettingsRoomId;
+  Stream<ChatRoomSettings>? _cachedSettingsStream;
+  Stream<ChatSanction?>? _cachedSanctionStream;
+
+  Stream<List<ChatMessage>> _messagesStreamFor(
+    ChatScope scope,
+    String roomId,
+    int limit,
+  ) {
+    final key = '${scope.name}:$roomId:$limit';
+    if (_cachedMessagesKey != key || _cachedMessagesStream == null) {
+      _cachedMessagesKey = key;
+      _cachedMessagesStream = PaliChatService.watchMessages(
+        roomId,
+        scope: scope,
+        limit: limit,
+      ).asBroadcastStream();
+    }
+    return _cachedMessagesStream!;
+  }
+
+  Stream<List<String>> _typingStreamFor(ChatScope scope, String roomId) {
+    final key = '${scope.name}:$roomId';
+    if (_cachedTypingKey != key || _cachedTypingStream == null) {
+      _cachedTypingKey = key;
+      _cachedTypingStream = PaliChatService.watchTypingUsers(
+        scope,
+        roomId,
+      ).asBroadcastStream();
+    }
+    return _cachedTypingStream!;
+  }
+
+  Stream<ChatRoomSettings> _roomSettingsStreamFor(String roomId) {
+    if (_cachedSettingsRoomId != roomId || _cachedSettingsStream == null) {
+      _cachedSettingsRoomId = roomId;
+      _cachedSettingsStream = PaliChatService.watchRoomSettings(
+        roomId,
+      ).asBroadcastStream();
+    }
+    return _cachedSettingsStream!;
+  }
+
+  Stream<ChatSanction?> _mySanctionStream() {
+    return _cachedSanctionStream ??= PaliChatService.watchMySanction()
+        .asBroadcastStream();
+  }
   int _unseenNewCount = 0;
   int _lastKnownMessageCount = 0;
   String? _lastKnownLatestId;
@@ -319,6 +371,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _typingTimer?.cancel();
     unawaited(_adminRoleSub?.cancel());
     unawaited(PaliChatService.setOnlineStatus(false));
+    _composerPreview.dispose();
     _messageController.dispose();
     _searchController.dispose();
     _scrollController
@@ -329,7 +382,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
   bool _isRoomUnread(ChatScope scope, String roomId, DateTime lastMessageAt) {
     final lastRead = _roomLastRead[PaliChatService.roomReadKey(scope, roomId)];
-    if (lastRead == null) return false;
+    if (lastRead == null) {
+      return scope == ChatScope.directMessage;
+    }
     return lastMessageAt.isAfter(lastRead);
   }
 
@@ -535,11 +590,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     searchCtrl.dispose();
   }
 
-  String _levelLabel(String level, bool isMm) => switch (level) {
-    'intermediate' => isMm ? 'အလယ်အလတ်' : 'Intermediate',
-    'advanced' => isMm ? 'ကျွမ်းကျင်' : 'Advanced',
-    _ => isMm ? 'အခြေခံ' : 'Beginner',
-  };
+  String _levelLabel(String level, bool isMm) =>
+      paliRankMeta(level).label(isMm);
 
   ChatRoomInfo get _currentRoom => kPaliChatRooms.firstWhere(
     (r) => r.id == _selectedRoomId,
@@ -936,8 +988,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     final pendingReply = _replyTo;
     final pendingCorrection = _isCorrectionMode;
     _messageController.clear();
+    _composerPreview.value = '';
     setState(() {
-      _composerPreview = '';
       _replyTo = null;
       _isCorrectionMode = false;
       _authError = null;
@@ -957,6 +1009,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         isCorrection: pendingCorrection,
         dmTargetUid: _pendingDmTargetUid,
         dmTargetName: _pendingDmTargetName,
+        slowModeSeconds: _scope == ChatScope.publicRoom
+            ? _activeRoomSlowModeSeconds
+            : 0,
       );
     } catch (error) {
       if (!mounted) return;
@@ -2815,9 +2870,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           ),
         if (_scope == ChatScope.publicRoom)
           StreamBuilder<ChatRoomSettings>(
-            stream: PaliChatService.watchRoomSettings(_selectedRoomId),
+            stream: _roomSettingsStreamFor(_selectedRoomId),
             builder: (context, settingsSnap) {
               final settings = settingsSnap.data;
+              _activeRoomSlowModeSeconds = settings?.slowModeSeconds ?? 0;
               if (settings == null) return const SizedBox.shrink();
               return Column(
                 mainAxisSize: MainAxisSize.min,
@@ -2898,7 +2954,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             },
           ),
         StreamBuilder<ChatSanction?>(
-          stream: PaliChatService.watchMySanction(),
+          stream: _mySanctionStream(),
           builder: (context, sanctionSnap) {
             final sanction = sanctionSnap.data;
             if (sanction == null || !sanction.isActive) {
@@ -3111,10 +3167,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     Widget buildMessageStack() => Stack(
                       children: [
                         StreamBuilder<List<ChatMessage>>(
-                      stream: PaliChatService.watchMessages(
+                      stream: _messagesStreamFor(
+                        _scope,
                         activeRoomId,
-                        scope: _scope,
-                        limit: _messageLimit,
+                        _messageLimit,
                       ),
                       builder: (context, snapshot) {
                         if (snapshot.hasError) {
@@ -3409,7 +3465,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         // Typing indicator
         if (activeRoomId != null)
           StreamBuilder<List<String>>(
-            stream: PaliChatService.watchTypingUsers(_scope, activeRoomId),
+            stream: _typingStreamFor(_scope, activeRoomId),
             builder: (context, typingSnap) {
               final typers = typingSnap.data ?? const <String>[];
               if (typers.isEmpty) return const SizedBox.shrink();
@@ -5100,23 +5156,28 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   ],
                 ),
               ),
-            if (_composerPreview.isNotEmpty)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 4,
-                ),
-                color: colors.primaryContainer.withValues(alpha: 0.25),
-                child: Text(
-                  _composerPreview,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: colors.primary,
+            ValueListenableBuilder<String>(
+              valueListenable: _composerPreview,
+              builder: (context, preview, _) {
+                if (preview.isEmpty) return const SizedBox.shrink();
+                return Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 4,
                   ),
-                ),
-              ),
+                  color: colors.primaryContainer.withValues(alpha: 0.25),
+                  child: Text(
+                    preview,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: colors.primary,
+                    ),
+                  ),
+                );
+              },
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
               child: PaliDiacriticBar(
@@ -5129,8 +5190,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       : (PaliTransliteration.isRomanPali(trimmed)
                             ? PaliTransliteration.romanToMyanmar(trimmed)
                             : PaliTransliteration.myanmarToRoman(trimmed));
-                  if (nextPreview != _composerPreview) {
-                    setState(() => _composerPreview = nextPreview);
+                  if (nextPreview != _composerPreview.value) {
+                    _composerPreview.value = nextPreview;
                   }
                 },
               ),
@@ -5173,8 +5234,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                             : (PaliTransliteration.isRomanPali(trimmed)
                                   ? PaliTransliteration.romanToMyanmar(trimmed)
                                   : PaliTransliteration.myanmarToRoman(trimmed));
-                        if (nextPreview != _composerPreview) {
-                          setState(() => _composerPreview = nextPreview);
+                        if (nextPreview != _composerPreview.value) {
+                          _composerPreview.value = nextPreview;
                         }
                         final roomId = _activeRoomId;
                         if (roomId == null) return;

@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 import '../app_data.dart';
+import '../services/learning_stats_service.dart';
 import '../services/tts_service.dart';
 
 class SentenceBuilderItem {
@@ -168,14 +170,34 @@ class _SentenceBuilderScreenState extends State<SentenceBuilderScreen> {
     });
   }
 
+  @override
+  void dispose() {
+    unawaited(TtsService.stop());
+    super.dispose();
+  }
+
   void _useHint() {
-    if (_checked || _selectedBankIndices.length >= _expectedTokens.length) {
-      return;
+    if (_checked || _expectedTokens.isEmpty) return;
+    // Find the first index where the user's chosen token does not match
+    // the expected token, and trim any wrong tail before placing the hint.
+    var mismatchAt = 0;
+    while (mismatchAt < _selectedBankIndices.length &&
+        mismatchAt < _expectedTokens.length &&
+        _bankTokens[_selectedBankIndices[mismatchAt]] ==
+            _expectedTokens[mismatchAt]) {
+      mismatchAt++;
     }
-    final nextExpected = _expectedTokens[_selectedBankIndices.length];
+    if (mismatchAt >= _expectedTokens.length) return;
+    final trimmedSelection = _selectedBankIndices.sublist(0, mismatchAt);
+    final nextExpected = _expectedTokens[mismatchAt];
     for (var i = 0; i < _bankTokens.length; i++) {
-      if (!_selectedBankIndices.contains(i) && _bankTokens[i] == nextExpected) {
-        setState(() => _selectedBankIndices.add(i));
+      if (!trimmedSelection.contains(i) && _bankTokens[i] == nextExpected) {
+        setState(() {
+          _selectedBankIndices
+            ..clear()
+            ..addAll(trimmedSelection)
+            ..add(i);
+        });
         return;
       }
     }
@@ -202,6 +224,14 @@ class _SentenceBuilderScreenState extends State<SentenceBuilderScreen> {
 
   void _nextSentence() {
     if (_index + 1 >= _sessionItems.length) {
+      if (_sessionItems.isNotEmpty) {
+        unawaited(
+          LearningStatsService.recordQuizResult(
+            total: _sessionItems.length,
+            correct: _score,
+          ),
+        );
+      }
       setState(() => _isFinished = true);
       return;
     }

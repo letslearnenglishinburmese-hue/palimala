@@ -16,7 +16,7 @@ rules_version = '2';
 // Fields:
 //   - displayName: string (required, 1..80 chars)
 //   - searchName: string (required, 1..80 chars)
-//   - paliLevel: string (required, in ['vidu', 'mahavidu', 'aggamahavidu', 'pandita', 'mahapandita', 'aggamahapandita', 'beginner', 'intermediate', 'advanced']; also updatable by Super Admin)
+//   - paliLevel: string (required, in ['vidu', 'mahavidu', 'aggamahavidu', 'pandita', 'mahapandita', 'aggamahapandita', 'beginner', 'intermediate', 'advanced']; create restricted to ['vidu', 'mahavidu', 'aggamahavidu', 'pandita']; update allows same tier or +1 tier with >= 30d exam cooldown; Super Admin can set any valid level)
 //   - allowDm: bool (required)
 //   - updatedAt: timestamp (required, must equal request.time)
 //   - bio: string (optional, <= 160 chars)
@@ -24,10 +24,10 @@ rules_version = '2';
 //   - avatarIcon: string (optional, <= 40 chars)
 //   - coverTheme: string (optional, <= 30 chars)
 //   - interests: list (optional, <= 6 items)
-//   - streakDays: int (optional, >= 0)
-//   - xp: int (optional, >= 0)
+//   - streakDays: int (optional, 0..7 on create, 0..old+1 and <= 36500 on update)
+//   - xp: int (optional, 0..500 on create, 0..old+500 and <= 10000000 on update)
 //   - isOnline: bool (optional)
-//   - lastSeen: timestamp (optional, must equal request.time)
+//   - lastSeen: timestamp (optional, must equal request.time on create, or unchanged / request.time on update)
 //   - isTeacher: bool (optional, Super Admin-only toggle; regular clients cannot set or modify)
 //   - userRole: string (optional, immutable once set to non-'unspecified', <= 30 chars, in ['bhikkhu', 'samanera', 'silashin', 'upasaka', 'upasika', 'unspecified'])
 //   - age: int (optional, immutable once set, 0..130)
@@ -76,7 +76,7 @@ rules_version = '2';
 //   - replyToText: string (optional, immutable, <= 1000 chars)
 //   - editedAt: timestamp (optional on update only, must equal request.time)
 //   - reactions: map (optional on update only; keys in ['sadhu', 'like', 'helpful'], each list <= 200)
-//   - expireAt: timestamp (optional, immutable, 30-day Firestore TTL)
+//   - expireAt: timestamp (optional, immutable, 15-day Firestore TTL, bounded to <= 35 days)
 //
 // Collection: dm_rooms
 // Document ID: {dmId}
@@ -124,7 +124,7 @@ rules_version = '2';
 //   - commentCount: int (required, 0 on create, +1 only on update)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - editedAt: timestamp (optional on author update only, disallowed on create, must equal request.time)
-//   - expireAt: timestamp (optional, Firestore TTL; updatable/removable by Admin when toggling isFeatured)
+//   - expireAt: timestamp (optional, 60-day Firestore TTL bounded to <= 65 days; updatable/removable by Admin when toggling isFeatured)
 //   - isFeatured: bool (optional; true on create or update requires isAdmin())
 //   - needsCorrection: bool (optional, author-editable)
 //   - acceptedCommentId: string (optional on update only, <= 150 chars; set/cleared by author or Admin)
@@ -205,6 +205,68 @@ service cloud.firestore {
     function isValidPaliLevel(val) {
       return val is string
         && val in ['vidu', 'mahavidu', 'aggamahavidu', 'pandita', 'mahapandita', 'aggamahapandita', 'beginner', 'intermediate', 'advanced'];
+    }
+
+    function paliRankTier(level) {
+      return level == 'vidu' || level == 'beginner' ? 1
+        : level == 'mahavidu' ? 2
+        : level == 'aggamahavidu' || level == 'intermediate' ? 3
+        : level == 'pandita' ? 4
+        : level == 'mahapandita' || level == 'advanced' ? 5
+        : level == 'aggamahapandita' ? 6
+        : 0;
+    }
+
+    function isValidPaliLevelOnCreate(data) {
+      return data.paliLevel in ['vidu', 'mahavidu', 'aggamahavidu', 'pandita'];
+    }
+
+    function isValidPaliLevelOnUpdate() {
+      let oldTier = paliRankTier(resource.data.paliLevel);
+      let newTier = paliRankTier(request.resource.data.paliLevel);
+      let canTakeExam = !('lastExamAt' in resource.data)
+        || resource.data.lastExamAt == null
+        || (resource.data.lastExamAt is timestamp
+          && resource.data.lastExamAt + duration.value(30, 'd') <= request.time);
+      return newTier == oldTier
+        || (
+          newTier == oldTier + 1
+          && canTakeExam
+          && 'lastExamAt' in request.resource.data
+          && request.resource.data.lastExamAt == request.time
+          && 'rankAwardedAt' in request.resource.data
+          && request.resource.data.rankAwardedAt == request.time
+        );
+    }
+
+    function isValidXpAndStreakOnCreate(data) {
+      return (!('xp' in data) || (data.xp is int && data.xp >= 0 && data.xp <= 500))
+        && (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 7));
+    }
+
+    function isValidXpAndStreakOnUpdate(data) {
+      let oldXp = resource.data.get('xp', 0);
+      let oldStreak = resource.data.get('streakDays', 0);
+      return (!('xp' in data) || (data.xp is int && data.xp >= 0 && data.xp <= 10000000 && data.xp <= oldXp + 500))
+        && (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500 && data.streakDays <= oldStreak + 1));
+    }
+
+    function isSelfListToggle(oldList, newList) {
+      return oldList is list
+        && newList is list
+        && (
+          (
+            !(request.auth.uid in oldList)
+            && request.auth.uid in newList
+            && newList.size() == oldList.size() + 1
+            && newList.hasAll(oldList)
+          ) || (
+            request.auth.uid in oldList
+            && !(request.auth.uid in newList)
+            && newList.size() == oldList.size() - 1
+            && oldList.hasAll(newList)
+          )
+        );
     }
 
     function isSuperAdmin() {
@@ -312,7 +374,9 @@ service cloud.firestore {
         && (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0))
         && (!('xp' in data) || (data.xp is int && data.xp >= 0))
         && (!('isOnline' in data) || data.isOnline is bool)
-        && (!('lastSeen' in data) || data.lastSeen == request.time)
+        && (!('lastSeen' in data)
+          || data.lastSeen == request.time
+          || (resource != null && 'lastSeen' in resource.data && data.lastSeen == resource.data.lastSeen))
         && (!('userRole' in data) || (
           data.userRole is string
           && data.userRole.size() <= 30
@@ -391,9 +455,52 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
-    function isValidReactionList(reactions, key) {
-      return !(key in reactions)
-        || (reactions[key] is list && reactions[key].size() <= 200);
+    function isValidReactionKeyToggle(oldReactions, newReactions, key) {
+      let oldList = oldReactions.get(key, []);
+      let newList = newReactions.get(key, []);
+      return newList is list
+        && newList.size() <= 200
+        && (
+          newList == oldList
+          || isSelfListToggle(oldList, newList)
+        );
+    }
+
+    function isValidDmLastReadAtByOnCreate(data) {
+      return !('lastReadAtBy' in data)
+        || (
+          data.lastReadAtBy is map
+          && data.lastReadAtBy.keys().hasOnly([request.auth.uid])
+          && (data.lastReadAtBy.keys().size() == 0
+            || data.lastReadAtBy[request.auth.uid] == request.time)
+        );
+    }
+
+    function isValidDmLastReadAtByOnUpdate(data) {
+      return (!('lastReadAtBy' in data) && !('lastReadAtBy' in resource.data))
+        || (
+          'lastReadAtBy' in data
+          && data.lastReadAtBy is map
+          && data.lastReadAtBy.keys().size() <= 2
+          && (
+            (
+              !('lastReadAtBy' in resource.data)
+              && data.lastReadAtBy.keys().hasOnly([request.auth.uid])
+              && (data.lastReadAtBy.keys().size() == 0
+                || data.lastReadAtBy[request.auth.uid] == request.time)
+            ) || (
+              'lastReadAtBy' in resource.data
+              && (
+                data.lastReadAtBy == resource.data.lastReadAtBy
+                || (
+                  data.lastReadAtBy.diff(resource.data.lastReadAtBy).affectedKeys().hasOnly([request.auth.uid])
+                  && request.auth.uid in data.lastReadAtBy
+                  && data.lastReadAtBy[request.auth.uid] == request.time
+                )
+              )
+            )
+          )
+        );
     }
 
     function isValidMessageCreate() {
@@ -419,7 +526,10 @@ service cloud.firestore {
         && data.text.size() <= 1000
         && data.createdAt == request.time
         && data.isCorrection is bool
-        && (!('expireAt' in data) || data.expireAt is timestamp)
+        && (!('expireAt' in data)
+          || (data.expireAt is timestamp
+            && data.expireAt > request.time
+            && data.expireAt <= request.time + duration.value(35, 'd')))
         && getAfter(
           /databases/$(database)/documents/chat_rate_limits/$(request.auth.uid)
         ).data.lastMessageAt == request.time
@@ -447,12 +557,13 @@ service cloud.firestore {
         && request.resource.data.editedAt == request.time
         && resource.data.createdAt is timestamp
         && request.time <= resource.data.createdAt + duration.value(5, 'm');
+      let oldReactions = resource.data.get('reactions', {});
       let isReactionToggle = affected.hasOnly(['reactions'])
         && request.resource.data.reactions is map
         && request.resource.data.reactions.keys().hasOnly(['sadhu', 'like', 'helpful'])
-        && isValidReactionList(request.resource.data.reactions, 'sadhu')
-        && isValidReactionList(request.resource.data.reactions, 'like')
-        && isValidReactionList(request.resource.data.reactions, 'helpful');
+        && isValidReactionKeyToggle(oldReactions, request.resource.data.reactions, 'sadhu')
+        && isValidReactionKeyToggle(oldReactions, request.resource.data.reactions, 'like')
+        && isValidReactionKeyToggle(oldReactions, request.resource.data.reactions, 'helpful');
       return signedIn()
         && request.resource.data.get('senderRole', null) == resource.data.get('senderRole', null)
         && (isAuthorEdit || isReactionToggle);
@@ -513,7 +624,17 @@ service cloud.firestore {
         && data.commentCount is int
         && data.commentCount == 0
         && data.createdAt == request.time
-        && (!('expireAt' in data) || data.expireAt is timestamp)
+        && (!('expireAt' in data)
+          || (data.expireAt is timestamp
+            && data.expireAt > request.time
+            && data.expireAt <= request.time + duration.value(65, 'd')))
+        && (
+          isAdmin()
+          || (
+            existsAfter(/databases/$(database)/documents/post_rate_limits/$(request.auth.uid))
+            && getAfter(/databases/$(database)/documents/post_rate_limits/$(request.auth.uid)).data.updatedAt == request.time
+          )
+        )
         && (!('isFeatured' in data)
           || (data.isFeatured is bool && (!data.isFeatured || isAdmin())))
         && (!('needsCorrection' in data) || data.needsCorrection is bool);
@@ -523,7 +644,8 @@ service cloud.firestore {
       let affected = request.resource.data.diff(resource.data).affectedKeys();
       let isLikeToggle = affected.hasOnly(['likes'])
         && request.resource.data.likes is list
-        && request.resource.data.likes.size() <= 500;
+        && request.resource.data.likes.size() <= 500
+        && isSelfListToggle(resource.data.likes, request.resource.data.likes);
       let isCommentIncrement = affected.hasOnly(['commentCount'])
         && request.resource.data.commentCount is int
         && resource.data.commentCount is int
@@ -532,7 +654,10 @@ service cloud.firestore {
         && affected.hasOnly(['isFeatured', 'expireAt'])
         && 'isFeatured' in request.resource.data
         && request.resource.data.isFeatured is bool
-        && (!('expireAt' in request.resource.data) || request.resource.data.expireAt is timestamp);
+        && (!('expireAt' in request.resource.data)
+          || (request.resource.data.expireAt is timestamp
+            && request.resource.data.expireAt > request.time
+            && request.resource.data.expireAt <= request.time + duration.value(65, 'd')));
       let isAuthorMomentEdit = resource.data.authorId == request.auth.uid
         && isNotSanctioned()
         && affected.hasOnly([
@@ -676,10 +801,14 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if isOwner(userId)
         && isValidUserProfile(request.resource.data)
+        && isValidPaliLevelOnCreate(request.resource.data)
+        && isValidXpAndStreakOnCreate(request.resource.data)
         && isExamTimestampValidOnCreate();
       allow update: if (
           isOwner(userId)
           && isValidUserProfile(request.resource.data)
+          && isValidPaliLevelOnUpdate()
+          && isValidXpAndStreakOnUpdate(request.resource.data)
           && isUserRoleImmutableOnceSet()
           && isImmutableOnceSet('age')
           && isImmutableOnceSet('vassa')
@@ -717,7 +846,7 @@ service cloud.firestore {
         && isNotSanctioned()
         && isRoomUnlockedOrAdmin(roomId)
         && isValidMessageCreate();
-      allow update: if signedIn() && validRoom(roomId) && isValidMessageUpdate();
+      allow update: if signedIn() && validRoom(roomId) && isNotSanctioned() && isValidMessageUpdate();
       allow delete: if signedIn()
         && validRoom(roomId)
         && (resource.data.senderId == request.auth.uid || isAdmin());
@@ -732,6 +861,7 @@ service cloud.firestore {
       allow list: if isSignedIn()
         && (request.auth.uid in resource.data.participants || isSuperAdmin());
       allow create: if signedIn()
+        && isNotSanctioned()
         && request.resource.data.keys().hasAll([
           'participants', 'participantNames', 'initiatorUid', 'status',
           'lastMessage', 'lastMessageAt', 'updatedAt'
@@ -740,9 +870,7 @@ service cloud.firestore {
           'participants', 'participantNames', 'initiatorUid', 'status',
           'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy'
         ])
-        && (!('lastReadAtBy' in request.resource.data)
-          || (request.resource.data.lastReadAtBy is map
-            && request.resource.data.lastReadAtBy.keys().size() <= 2))
+        && isValidDmLastReadAtByOnCreate(request.resource.data)
         && request.resource.data.participants is list
         && request.resource.data.participants.size() == 2
         && request.resource.data.participants[0] is string
@@ -758,6 +886,7 @@ service cloud.firestore {
         && request.resource.data.lastMessageAt == request.time
         && request.resource.data.updatedAt == request.time;
       allow update: if signedIn()
+        && isNotSanctioned()
         && request.auth.uid in resource.data.participants
         && request.resource.data.keys().hasAll([
           'participants', 'participantNames', 'initiatorUid', 'status',
@@ -767,9 +896,7 @@ service cloud.firestore {
           'participants', 'participantNames', 'initiatorUid', 'status',
           'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy'
         ])
-        && (!('lastReadAtBy' in request.resource.data)
-          || (request.resource.data.lastReadAtBy is map
-            && request.resource.data.lastReadAtBy.keys().size() <= 2))
+        && isValidDmLastReadAtByOnUpdate(request.resource.data)
         && request.resource.data.participants == resource.data.participants
         && request.resource.data.initiatorUid == resource.data.initiatorUid
         && request.resource.data.status in ['pending', 'accepted', 'declined']
@@ -796,10 +923,13 @@ service cloud.firestore {
 
       match /messages/{messageId} {
         allow read: if isSignedIn() && (isDmParticipant(dmId) || isSuperAdmin());
-        allow create: if isDmParticipantAfter(dmId)
+        allow create: if isNotSanctioned()
+          && isDmParticipantAfter(dmId)
           && getAfter(/databases/$(database)/documents/dm_rooms/$(dmId)).data.status != 'declined'
           && isValidMessageCreate();
-        allow update: if isDmParticipant(dmId) && isValidMessageUpdate();
+        allow update: if isNotSanctioned()
+          && isDmParticipant(dmId)
+          && isValidMessageUpdate();
         allow delete: if isSignedIn()
           && (resource.data.senderId == request.auth.uid
             || isDmParticipant(dmId)
@@ -813,6 +943,7 @@ service cloud.firestore {
       allow list: if isSignedIn()
         && (request.auth.uid in resource.data.memberUids || isSuperAdmin());
       allow create: if signedIn()
+        && isNotSanctioned()
         && roomCode.matches('^[A-Z0-9]{6}$')
         && request.resource.data.keys().hasAll([
           'name', 'ownerUid', 'memberUids', 'createdAt',
@@ -835,6 +966,7 @@ service cloud.firestore {
         && request.resource.data.lastMessageAt == request.time
         && (!('paliOnly' in request.resource.data) || request.resource.data.paliOnly is bool);
       allow update: if signedIn()
+        && isNotSanctioned()
         && (
           // Joining an existing room via room code
           (
@@ -890,8 +1022,8 @@ service cloud.firestore {
 
       match /messages/{messageId} {
         allow read: if isPrivateMember(roomCode);
-        allow create: if isPrivateMember(roomCode) && isValidMessageCreate();
-        allow update: if isPrivateMember(roomCode) && isValidMessageUpdate();
+        allow create: if isNotSanctioned() && isPrivateMember(roomCode) && isValidMessageCreate();
+        allow update: if isNotSanctioned() && isPrivateMember(roomCode) && isValidMessageUpdate();
         allow delete: if (isPrivateMember(roomCode)
           && resource.data.senderId == request.auth.uid)
           || isSuperAdmin();
@@ -935,14 +1067,14 @@ service cloud.firestore {
       allow update: if isOwner(userId)
         && isValidPostRateLimit(request.resource.data)
         && (
-          (request.resource.data.dateKey != resource.data.dateKey
+          (request.resource.data.dateKey > resource.data.dateKey
             && request.resource.data.count == 1)
           || (request.resource.data.dateKey == resource.data.dateKey
             && resource.data.count is int
             && request.resource.data.count == resource.data.count + 1
             && request.resource.data.count <= 2)
         );
-      allow delete: if isOwner(userId) || isSuperAdmin();
+      allow delete: if isSuperAdmin();
     }
 
     // Community Moments feed and nested comments.
@@ -952,7 +1084,7 @@ service cloud.firestore {
         && isNotSanctioned()
         && canPublishPaliPost()
         && isValidMomentCreate();
-      allow update: if signedIn() && isValidMomentUpdate();
+      allow update: if signedIn() && isNotSanctioned() && isValidMomentUpdate();
       allow delete: if signedIn()
         && (resource.data.authorId == request.auth.uid || isAdmin());
 

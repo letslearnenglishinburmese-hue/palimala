@@ -53,6 +53,12 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
     }
   }
 
+  @override
+  void dispose() {
+    unawaited(TtsService.stop());
+    super.dispose();
+  }
+
   List<_QuizQuestion> _buildQuestions() {
     final totalQuestions = widget.words.length < 10 ? widget.words.length : 10;
     if (totalQuestions == 0) return const [];

@@ -109,7 +109,7 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
             if (widget.isSuperAdmin)
               Tab(
                 icon: const Icon(Icons.shield_outlined, size: 18),
-                text: isMm ? 'Admins & Logs' : 'Admins & Logs',
+                text: isMm ? 'Admin & မှတ်တမ်း' : 'Admins & Logs',
               ),
           ],
         ),

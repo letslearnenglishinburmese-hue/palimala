@@ -24,17 +24,27 @@ class WordShareDialog extends StatefulWidget {
 
   String get shareText {
     final buffer = StringBuffer();
-    buffer.writeln('🌟 ယနေ့လေ့လာရန် ပါဠိစကားလုံး (Pāḷi Word of the Day)');
-    buffer.writeln('${word.paliMm} (${word.paliRoman})');
-    buffer.writeln('အဓိပ္ပာယ်: ${word.translateMm} / ${word.translateEn}');
-    if (word.example != null) {
-      buffer.writeln('\n📖 သာဓကဝါကျ:');
-      buffer.writeln('${word.example!.paliMm} (${word.example!.paliRoman})');
-      buffer.writeln(
-        '${word.example!.translateMm} / ${word.example!.translateEn}',
-      );
+    if (isMyanmar) {
+      buffer.writeln('🌟 ယနေ့လေ့လာရန် ပါဠိစကားလုံး');
+      buffer.writeln('${word.paliMm} (${word.paliRoman})');
+      buffer.writeln('အဓိပ္ပာယ်: ${word.translateMm}');
+      if (word.example != null) {
+        buffer.writeln('\n📖 သာဓကဝါကျ:');
+        buffer.writeln('${word.example!.paliMm} (${word.example!.paliRoman})');
+        buffer.writeln(word.example!.translateMm);
+      }
+      buffer.writeln('\n— Pali Bank အက်ပ်ဖြင့် လေ့လာပါ');
+    } else {
+      buffer.writeln('🌟 Pāḷi Word of the Day');
+      buffer.writeln('${word.paliRoman} (${word.paliMm})');
+      buffer.writeln('Meaning: ${word.translateEn}');
+      if (word.example != null) {
+        buffer.writeln('\n📖 Example sentence:');
+        buffer.writeln('${word.example!.paliRoman} (${word.example!.paliMm})');
+        buffer.writeln(word.example!.translateEn);
+      }
+      buffer.writeln('\n— Learn with Pali Bank');
     }
-    buffer.writeln('\n— Pali Bank အက်ပ်ဖြင့် လေ့လာပါ');
     return buffer.toString();
   }
 
@@ -59,7 +69,12 @@ class _WordShareDialogState extends State<WordShareDialog> {
         throw StateError('Card boundary is not ready');
       }
       final image = await boundary.toImage(pixelRatio: 3.0);
-      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      final ByteData? byteData;
+      try {
+        byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      } finally {
+        image.dispose();
+      }
       if (byteData == null) {
         throw StateError('Failed to encode PNG bytes');
       }

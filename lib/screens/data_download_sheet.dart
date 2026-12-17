@@ -151,7 +151,7 @@ class _DataDownloadSheetState extends State<DataDownloadSheet> {
               dense: true,
               contentPadding: const EdgeInsets.symmetric(horizontal: 20),
               secondary: const Icon(Icons.cloud_sync_outlined),
-              title: const Text('Auto update'),
+              title: Text(isMm ? 'အလိုအလျောက် မွမ်းမံမည်' : 'Auto update'),
               subtitle: Text(
                 isMm
                     ? 'အက်ပ်ဖွင့်ချိန်တွင် အလိုလျောက် ရယူပါမည်'

@@ -120,6 +120,22 @@ void main() {
         PaliLanguageValidator.validate('အဟံ အဇ္ဇ ပါဠိဘာသံ သိက္ခာမိ။').isValid,
         isTrue,
       );
+      // Valid Roman Pāḷi containing enclitics me, no, hi
+      expect(PaliLanguageValidator.validate('Evaṃ me sutaṃ.').isValid, isTrue);
+      expect(
+        PaliLanguageValidator.validate('Na hi verena verāni.').isValid,
+        isTrue,
+      );
+      expect(
+        PaliLanguageValidator.validate("No h'etaṃ bhante.").isValid,
+        isTrue,
+      );
+      expect(
+        PaliLanguageValidator.validate(
+          'Āma, me khamanīyaṃ, sukhaṃ hoti.',
+        ).isValid,
+        isTrue,
+      );
       expect(PaliLanguageValidator.validate('သာဓု သာဓု သာဓု။').isValid, isTrue);
 
       // Valid Roman Pāḷi (with or without diacritics)

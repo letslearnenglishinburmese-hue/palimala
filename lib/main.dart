@@ -51,12 +51,19 @@ Future<void> main() async {
   }
   runApp(const PaliLearningApp());
   unawaited(
-    PaliChatService.ensureFirebaseInitialized().catchError((Object error) {
-      debugPrint(
-        'Firebase initialization failed; offline features remain available: $error',
-      );
-      return false;
-    }),
+    PaliChatService.ensureFirebaseInitialized()
+        .then((ready) {
+          if (ready) {
+            return NotificationService.ensureFcmInitialized();
+          }
+          return null;
+        })
+        .catchError((Object error) {
+          debugPrint(
+            'Firebase initialization failed; offline features remain available: $error',
+          );
+          return null;
+        }),
   );
 }
 

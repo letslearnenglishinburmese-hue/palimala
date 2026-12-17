@@ -1250,6 +1250,7 @@ class PaliChatService {
     bool isCorrection = false,
     String? dmTargetUid,
     String? dmTargetName,
+    int slowModeSeconds = 0,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
@@ -1262,8 +1263,10 @@ class PaliChatService {
     }
     _validateRoomAccess(scope, roomId);
     final now = DateTime.now();
+    final minCooldownSeconds = slowModeSeconds > 2 ? slowModeSeconds : 2;
     if (_lastMessageSentAt != null &&
-        now.difference(_lastMessageSentAt!) < const Duration(seconds: 2)) {
+        now.difference(_lastMessageSentAt!) <
+            Duration(seconds: minCooldownSeconds)) {
       throw const ChatRateLimitException();
     }
     final displayName = senderNameOverride?.trim();
@@ -1283,7 +1286,6 @@ class PaliChatService {
         ? 'super_admin'
         : (senderRole == 'admin' ? 'admin' : null);
 
-    _lastMessageSentAt = now;
     final firestore = FirebaseFirestore.instance;
     final rateLimitRef = firestore.collection('chat_rate_limits').doc(user.uid);
     final messageRef = _messagesCollection(firestore, scope, roomId).doc();
@@ -1356,6 +1358,7 @@ class PaliChatService {
     batch.set(rateLimitRef, {'lastMessageAt': FieldValue.serverTimestamp()});
     batch.set(messageRef, messagePayload);
     await batch.commit();
+    _lastMessageSentAt = DateTime.now();
     try {
       final prefs = await SharedPreferences.getInstance();
       final sent = (prefs.getInt('pali_chat_sent_count') ?? 0) + 1;
@@ -2383,6 +2386,7 @@ class PaliChatService {
         }
         await docRef.set({
           'followingUids': local.toList(),
+          'lastSeen': FieldValue.serverTimestamp(),
           'updatedAt': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
       } catch (_) {}
@@ -2394,17 +2398,20 @@ class PaliChatService {
     List<String> uids,
   ) async {
     if (!isFirebaseReady || uids.isEmpty) return const [];
-    final results = <PublicUserProfile>[];
     final firestore = FirebaseFirestore.instance;
-    for (final uid in uids.take(50)) {
-      try {
-        final doc = await firestore.collection('user_profiles').doc(uid).get();
-        if (doc.exists) {
-          results.add(PublicUserProfile.fromFirestore(doc));
+    final docs = await Future.wait(
+      uids.take(50).map((uid) async {
+        try {
+          return await firestore.collection('user_profiles').doc(uid).get();
+        } catch (_) {
+          return null;
         }
-      } catch (_) {}
-    }
-    return results;
+      }),
+    );
+    return [
+      for (final doc in docs)
+        if (doc != null && doc.exists) PublicUserProfile.fromFirestore(doc),
+    ];
   }
 
   static Stream<Set<String>> watchFriendUids() {
@@ -2651,7 +2658,6 @@ class PaliChatService {
         now.difference(_lastReportSentAt!).inSeconds < 3) {
       return;
     }
-    _lastReportSentAt = now;
     final user = await ensureSignedIn();
     if (user == null) return;
     final safeReason = reason.trim().isEmpty
@@ -2671,6 +2677,7 @@ class PaliChatService {
       'reporterUid': user.uid,
       'createdAt': FieldValue.serverTimestamp(),
     });
+    _lastReportSentAt = DateTime.now();
   }
 
   static Future<void> toggleMomentLike(String momentId) async {
@@ -2743,7 +2750,6 @@ class PaliChatService {
         now.difference(_lastCommentSentAt!).inSeconds < 3) {
       throw StateError('COMMENT_COOLDOWN');
     }
-    _lastCommentSentAt = now;
     final user = await ensureSignedIn();
     if (user == null) return;
     final name =
@@ -2767,6 +2773,7 @@ class PaliChatService {
       });
       tx.update(momentRef, {'commentCount': currentCount + 1});
     });
+    _lastCommentSentAt = DateTime.now();
     await recordActivity(xpGain: isCorrection ? 20 : 10);
   }
 
@@ -3291,21 +3298,20 @@ class PaliChatService {
     required String newLevel,
   }) async {
     if (!isFirebaseReady || !isSuperAdmin || targetUid.isEmpty) return;
-    if (!const {'beginner', 'intermediate', 'advanced'}.contains(newLevel)) {
-      return;
-    }
+    final normalized = paliRankMeta(newLevel).id;
     await FirebaseFirestore.instance
         .collection('user_profiles')
         .doc(targetUid)
         .update({
-          'paliLevel': newLevel,
+          'paliLevel': normalized,
+          'rankAwardedAt': FieldValue.serverTimestamp(),
           'updatedAt': FieldValue.serverTimestamp(),
         });
     await logAdminAction(
       action: 'override_level',
       targetUid: targetUid,
       targetName: displayName,
-      details: 'Set level to $newLevel',
+      details: 'Set level to $normalized',
     );
   }
 

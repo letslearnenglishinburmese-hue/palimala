@@ -753,8 +753,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         ? previewName.characters.first.toUpperCase()
         : 'P';
 
-    final levelTitle = paliRankMeta(_paliLevel).label(isMm);
-
     return Scaffold(
       appBar: AppBar(
         title: Text(isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
@@ -857,7 +855,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                                             '🔥 $_streakDays${isMm ? ' ရက်' : 'd'}',
                                             null,
                                           ),
-                                          _coverBadge(levelTitle, null),
                                         ],
                                       ),
                                     ],

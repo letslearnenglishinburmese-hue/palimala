@@ -1271,22 +1271,30 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
     }
   }
 
+  bool _savingResult = false;
+
   Future<void> _finishGame() async {
-    final stars = _matchedKeys.length == _pairs.length
-        ? (_hearts == 3 ? 3 : 2)
-        : (_matchedKeys.length >= 3 ? 1 : 0);
-    final xp = 10 + _matchedKeys.length * 5 + (stars == 3 ? 15 : 0);
-    await PaliChatService.saveGameResult(
-      gameId: widget.meta.id,
-      stars: stars,
-      score: _score,
-      xpGain: xp,
-    );
-    if (!mounted) return;
-    setState(() {
-      _earnedXp = xp;
-      _finished = true;
-    });
+    if (_savingResult || _finished) return;
+    _savingResult = true;
+    try {
+      final stars = _matchedKeys.length == _pairs.length
+          ? (_hearts == 3 ? 3 : 2)
+          : (_matchedKeys.length >= 3 ? 1 : 0);
+      final xp = 10 + _matchedKeys.length * 5 + (stars == 3 ? 15 : 0);
+      await PaliChatService.saveGameResult(
+        gameId: widget.meta.id,
+        stars: stars,
+        score: _score,
+        xpGain: xp,
+      );
+      if (!mounted) return;
+      setState(() {
+        _earnedXp = xp;
+        _finished = true;
+      });
+    } finally {
+      _savingResult = false;
+    }
   }
 
   @override
@@ -1486,12 +1494,19 @@ class _McqGameScreenState extends State<_McqGameScreen> {
   int _correctCount = 0;
   int _combo = 0;
   bool _finished = false;
+  bool _savingResult = false;
   int _earnedXp = 0;
 
   @override
   void initState() {
     super.initState();
     _autoSpeakCurrent();
+  }
+
+  @override
+  void dispose() {
+    unawaited(TtsService.stop());
+    super.dispose();
   }
 
   void _autoSpeakCurrent() {
@@ -1536,26 +1551,33 @@ class _McqGameScreenState extends State<_McqGameScreen> {
 
   Future<void> _next() async {
     if (_hearts <= 0 || _index + 1 >= widget.items.length) {
-      final ratio = widget.items.isEmpty ? 0.0 : _correctCount / widget.items.length;
-      final stars = ratio >= 0.85
-          ? 3
-          : ratio >= 0.6
-              ? 2
-              : ratio >= 0.3
-                  ? 1
-                  : 0;
-      final xp = 10 + _correctCount * 6 + (stars == 3 ? 15 : 0);
-      await PaliChatService.saveGameResult(
-        gameId: widget.meta.id,
-        stars: stars,
-        score: _score,
-        xpGain: xp,
-      );
-      if (!mounted) return;
-      setState(() {
-        _earnedXp = xp;
-        _finished = true;
-      });
+      if (_savingResult || _finished) return;
+      _savingResult = true;
+      try {
+        final ratio =
+            widget.items.isEmpty ? 0.0 : _correctCount / widget.items.length;
+        final stars = ratio >= 0.85
+            ? 3
+            : ratio >= 0.6
+                ? 2
+                : ratio >= 0.3
+                    ? 1
+                    : 0;
+        final xp = 10 + _correctCount * 6 + (stars == 3 ? 15 : 0);
+        await PaliChatService.saveGameResult(
+          gameId: widget.meta.id,
+          stars: stars,
+          score: _score,
+          xpGain: xp,
+        );
+        if (!mounted) return;
+        setState(() {
+          _earnedXp = xp;
+          _finished = true;
+        });
+      } finally {
+        _savingResult = false;
+      }
     } else {
       setState(() {
         _index++;
@@ -1851,28 +1873,36 @@ class _OrderPuzzleGameScreenState extends State<_OrderPuzzleGameScreen> {
     });
   }
 
+  bool _savingResult = false;
+
   Future<void> _next() async {
     if (_hearts <= 0 || _index + 1 >= widget.puzzles.length) {
-      final ratio = _correctCount / widget.puzzles.length;
-      final stars = ratio >= 0.85
-          ? 3
-          : ratio >= 0.6
-              ? 2
-              : ratio >= 0.3
-                  ? 1
-                  : 0;
-      final xp = 12 + _correctCount * 8 + (stars == 3 ? 15 : 0);
-      await PaliChatService.saveGameResult(
-        gameId: widget.meta.id,
-        stars: stars,
-        score: _score,
-        xpGain: xp,
-      );
-      if (!mounted) return;
-      setState(() {
-        _earnedXp = xp;
-        _finished = true;
-      });
+      if (_savingResult || _finished) return;
+      _savingResult = true;
+      try {
+        final ratio = _correctCount / widget.puzzles.length;
+        final stars = ratio >= 0.85
+            ? 3
+            : ratio >= 0.6
+                ? 2
+                : ratio >= 0.3
+                    ? 1
+                    : 0;
+        final xp = 12 + _correctCount * 8 + (stars == 3 ? 15 : 0);
+        await PaliChatService.saveGameResult(
+          gameId: widget.meta.id,
+          stars: stars,
+          score: _score,
+          xpGain: xp,
+        );
+        if (!mounted) return;
+        setState(() {
+          _earnedXp = xp;
+          _finished = true;
+        });
+      } finally {
+        _savingResult = false;
+      }
     } else {
       setState(() {
         _index++;

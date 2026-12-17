@@ -44,7 +44,6 @@ class PaliLanguageValidator {
   // Common English words that clearly indicate non-Pāḷi English prose.
   static const Set<String> _englishStopWords = {
     'hello',
-    'hi',
     'hey',
     'thanks',
     'thank',
@@ -98,17 +97,14 @@ class PaliLanguageValidator {
     'and',
     'for',
     'yes',
-    'no',
     'ok',
     'okay',
     'my',
-    'me',
     'we',
     'our',
     'they',
     'them',
     'their',
-    'he',
     'him',
     'his',
     'she',
@@ -151,9 +147,10 @@ class PaliLanguageValidator {
     'write',
   };
 
-  // Unrelated non-Myanmar, non-Latin scripts (CJK, Thai, Arabic, Cyrillic, etc.).
+  // Unrelated non-Myanmar, non-Latin scripts (CJK, Thai, Lao, Khmer, Indic,
+  // Arabic, Cyrillic, Greek, Hebrew, etc.).
   static final RegExp _unsupportedScripts = RegExp(
-    r'[\u0400-\u04FF\u0600-\u06FF\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]',
+    r'[\u0370-\u03FF\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u0900-\u0DFF\u0E00-\u0EFF\u1780-\u17FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]',
   );
 
   /// Checks whether [text] contains any standalone Burmese asat (`်`, U+103A)

@@ -109,72 +109,115 @@ class NotificationService {
 
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
-  static bool _initialized = false;
+  static bool _localInitialized = false;
+  static bool _fcmInitialized = false;
   static bool _tzInitialized = false;
 
-  static Future<void> initialize() async {
-    if (_initialized) return;
-    _initialized = true;
+  static void _configureLocalTimezone() {
+    if (_tzInitialized) return;
+    tz_data.initializeTimeZones();
+    _tzInitialized = true;
     try {
-      if (!_tzInitialized) {
-        tz_data.initializeTimeZones();
-        _tzInitialized = true;
+      final targetOffsetMs = DateTime.now().timeZoneOffset.inMilliseconds;
+      const preferredZones = <String>[
+        'Asia/Yangon',
+        'Asia/Kolkata',
+        'Asia/Colombo',
+        'Asia/Bangkok',
+        'Asia/Singapore',
+        'Asia/Tokyo',
+        'Europe/London',
+        'America/New_York',
+        'America/Los_Angeles',
+        'UTC',
+      ];
+      final nowMs = DateTime.now().millisecondsSinceEpoch;
+      for (final name in preferredZones) {
+        final loc = tz.timeZoneDatabase.locations[name];
+        if (loc != null && loc.timeZone(nowMs).offset == targetOffsetMs) {
+          tz.setLocalLocation(loc);
+          return;
+        }
       }
-      const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-      const darwinInit = DarwinInitializationSettings();
-      await _plugin.initialize(
-        const InitializationSettings(
-          android: androidInit,
-          iOS: darwinInit,
-          macOS: darwinInit,
-        ),
-      );
-      final androidImpl = _plugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >();
-      await androidImpl?.createNotificationChannel(
-        const AndroidNotificationChannel(
-          _vocabChannelId,
-          'Pāḷi Vocabulary Reminders',
-          description: 'Scheduled Pāḷi words and example sentences',
-          importance: Importance.defaultImportance,
-        ),
-      );
-      await androidImpl?.createNotificationChannel(
-        const AndroidNotificationChannel(
-          _adminChannelId,
-          'Pali Bank Announcements',
-          description: 'Official announcements and updates from Pali Bank',
-          importance: Importance.high,
-        ),
-      );
+      for (final loc in tz.timeZoneDatabase.locations.values) {
+        if (loc.timeZone(nowMs).offset == targetOffsetMs) {
+          tz.setLocalLocation(loc);
+          return;
+        }
+      }
     } on Object catch (e) {
-      debugPrint('Local notifications init skipped: $e');
+      debugPrint('Local timezone lookup fallback to UTC: $e');
+    }
+  }
+
+  static Future<void> initialize() async {
+    if (!_localInitialized) {
+      _localInitialized = true;
+      try {
+        _configureLocalTimezone();
+        const androidInit = AndroidInitializationSettings(
+          '@mipmap/ic_launcher',
+        );
+        const darwinInit = DarwinInitializationSettings();
+        await _plugin.initialize(
+          const InitializationSettings(
+            android: androidInit,
+            iOS: darwinInit,
+            macOS: darwinInit,
+          ),
+        );
+        final androidImpl = _plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
+        await androidImpl?.createNotificationChannel(
+          const AndroidNotificationChannel(
+            _vocabChannelId,
+            'Pāḷi Vocabulary Reminders',
+            description: 'Scheduled Pāḷi words and example sentences',
+            importance: Importance.defaultImportance,
+          ),
+        );
+        await androidImpl?.createNotificationChannel(
+          const AndroidNotificationChannel(
+            _adminChannelId,
+            'Pali Bank Announcements',
+            description: 'Official announcements and updates from Pali Bank',
+            importance: Importance.high,
+          ),
+        );
+      } on Object catch (e) {
+        debugPrint('Local notifications init skipped: $e');
+      }
     }
 
+    await ensureFcmInitialized();
+  }
+
+  static Future<void> ensureFcmInitialized() async {
+    if (_fcmInitialized || Firebase.apps.isEmpty) return;
+    _fcmInitialized = true;
     try {
-      if (Firebase.apps.isNotEmpty) {
-        FirebaseMessaging.onBackgroundMessage(
-          firebaseMessagingBackgroundHandler,
-        );
-        final messaging = FirebaseMessaging.instance;
-        await messaging.requestPermission();
-        await messaging.subscribeToTopic(_adminTopic);
-        FirebaseMessaging.onMessage.listen((message) {
-          final n = message.notification;
-          if (n != null) {
-            showImmediateNotification(
-              id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
-              title: n.title ?? 'Pali Bank',
-              body: n.body ?? '',
-              channelId: _adminChannelId,
-              channelName: 'Pali Bank Announcements',
-            );
-          }
-        });
-      }
+      FirebaseMessaging.onBackgroundMessage(
+        firebaseMessagingBackgroundHandler,
+      );
+      final messaging = FirebaseMessaging.instance;
+      await messaging.requestPermission();
+      await messaging.subscribeToTopic(_adminTopic);
+      FirebaseMessaging.onMessage.listen((message) {
+        final n = message.notification;
+        if (n != null) {
+          showImmediateNotification(
+            id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+            title: n.title ?? 'Pali Bank',
+            body: n.body ?? '',
+            channelId: _adminChannelId,
+            channelName: 'Pali Bank Announcements',
+          );
+        }
+      });
     } on Object catch (e) {
+      _fcmInitialized = false;
       debugPrint('FCM setup skipped: $e');
     }
   }
@@ -186,8 +229,17 @@ class NotificationService {
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
           >();
-      final granted = await androidImpl?.requestNotificationsPermission();
-      return granted ?? true;
+      final androidGranted = await androidImpl?.requestNotificationsPermission();
+      final iosImpl = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      final iosGranted = await iosImpl?.requestPermissions(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
+      return (androidGranted ?? true) && (iosGranted ?? true);
     } on Object {
       return false;
     }
