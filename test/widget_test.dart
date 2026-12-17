@@ -1302,6 +1302,8 @@ void main() {
         matching: find.byType(Scrollable),
       ),
     );
+    await tester.ensureVisible(find.text('ဆက်သွယ်ရန်'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('ဆက်သွယ်ရန်'));
     await tester.pumpAndSettle();
 

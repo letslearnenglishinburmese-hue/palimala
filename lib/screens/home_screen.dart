@@ -2679,7 +2679,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showAboutAppDialog(bool isMm) {
-    final foundationUri = Uri.parse('https://dhammapariyaya.org/');
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -2728,49 +2727,117 @@ class _HomeScreenState extends State<HomeScreen> {
                   heading: isMm ? 'အဓိက လုပ်ဆောင်ချက်များ' : 'Key Features',
                   description: isMm
                       ? '• ပါဠိအသံထွက်စနစ် (TTS) နှင့် တစ်ခန်းလုံး ဆက်တိုက်နားထောင်စနစ်\n'
-                        '• လေ့ကျင့်ခန်းစင်တာ (၃ မိနစ်အမြန်၊ အမှားပြန်ကျက်၊ အသံနားထောင်၊ Smart SRS) နှင့် ဂိမ်း ၉ မျိုး\n'
+                        '• လေ့ကျင့်ခန်းစင်တာ (၃ မိနစ်အမြန်၊ အမှားပြန်ကျက်၊ အသံနားထောင်၊ Smart SRS) နှင့် အဆင့်ဆင့်တက် ပါဠိဂိမ်းကွင်း\n'
+                        '• ကာရန္တ ၆ မျိုး နာမ်ဝိဘတ်ဂိုဏ်းစဉ်နှင့် ဓာတ်ဂိုဏ်း ၈ ဂိုဏ်း သဒ္ဒါဇယားများ\n'
                         '• ပါဠိပညာရှင် အဆင့် (၆) ဆင့်စနစ်၊ လစဉ်စာမေးပွဲနှင့် ဂုဏ်ပြုတံဆိပ်များ\n'
                         '• ၁၀၀% ပါဠိသီးသန့် စကားပြောခန်းနှင့် ပါဠိပို့စ် Community\n'
                         '• အော့ဖ်လိုင်း သင်ခန်းစာများနှင့် နေ့စဉ် ဝေါဟာရ အသိပေးချက်စနစ်'
                       : '• Pāḷi pronunciation (TTS) & hands-free Auto-Play\n'
-                        '• Practice Lab (Daily Sprint, Mistake Review, Listening Quiz, Smart SRS) & 9-Game Arena\n'
+                        '• Practice Lab (Daily Sprint, Mistake Review, Listening Quiz, Smart SRS) & Progressive Game Arena\n'
+                        '• Complete 6-Kāranta Noun Declensions & 8-Group Verb Conjugation Reference\n'
                         '• 6 Pāḷi Scholar Ranks, Monthly Level-Up Exam & Achievement Badges\n'
                         '• 100% Pāḷi-only Community Chat & Pāḷi Posts Feed\n'
                         '• Full offline study support & customizable daily reminders',
                 ),
-                _infoCardSection(
-                  icon: Icons.person_rounded,
-                  accent: const Color(0xFFB45309),
-                  heading: isMm ? 'အက်ပ်ဖန်တီးသူ' : 'Created by',
-                  description: isMm
-                      ? 'အရှင်ဣန္ဒကာလင်္ကာရ'
-                      : 'Ven. Indakālaṅkāra (M.A. SSBU)',
-                ),
-                _infoCardSection(
-                  icon: Icons.volunteer_activism_rounded,
-                  accent: const Color(0xFF9F1239),
-                  heading: isMm ? 'အက်ပ်အလှူရှင်' : 'Supported & Donated by',
-                  description: isMm
-                      ? 'ဓမ္မပရိယာယဖောင်ဒေးရှင်း\nသုတေသန တီထွင်ဆန်းသစ်မှု ဖွံ့ဖြိုးရေးအလှူ'
-                      : 'Dhammapariyāya Foundation\nResearch and Innovation Development Donation',
-                  footer: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
-                      foregroundColor: const Color(0xFF9F1239),
-                      side: BorderSide(
-                        color: const Color(0xFF9F1239).withValues(alpha: 0.45),
-                      ),
-                    ),
-                    onPressed: () =>
-                        _openContactLink(dialogContext, foundationUri, isMm),
-                    icon: const Icon(Icons.language_rounded, size: 16),
-                    label: const Text(
-                      'https://dhammapariyaya.org/',
-                      style: TextStyle(fontSize: 12.5),
-                    ),
-                  ),
-                ),
               ],
+            ),
+          ),
+        ),
+        actions: [
+          FilledButton.tonal(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showCreatorDialog(bool isMm) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: Row(
+          children: [
+            const Icon(Icons.person_rounded, color: Color(0xFFB45309)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                isMm ? 'အက်ပ်ဖန်တီးသူ' : 'App Creator',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: _infoCardSection(
+            icon: Icons.school_rounded,
+            accent: const Color(0xFFB45309),
+            heading: isMm ? 'အရှင်ဣန္ဒကာလင်္ကာရ' : 'Ven. Indakālaṅkāra',
+            description: isMm
+                ? 'ရှမ်းပြည်နယ်ဗုဒ္ဓတက္ကသိုလ်\nတောင်ကြီးမြို့၊ ရှမ်းပြည်နယ်'
+                : 'Shan State Buddhist University\nTaunggyi, Shan State',
+          ),
+        ),
+        actions: [
+          FilledButton.tonal(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showDonorDialog(bool isMm) {
+    final foundationUri = Uri.parse('https://dhammapariyaya.org/');
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: Row(
+          children: [
+            const Icon(
+              Icons.volunteer_activism_rounded,
+              color: Color(0xFF9F1239),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                isMm ? 'အက်ပ်အလှူရှင်' : 'App Donor',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: _infoCardSection(
+            icon: Icons.volunteer_activism_rounded,
+            accent: const Color(0xFF9F1239),
+            heading: isMm
+                ? 'ဓမ္မပရိယာယဖောင်ဒေးရှင်း'
+                : 'Dhammapariyāya Foundation',
+            description: isMm
+                ? 'သုတေသန တီထွင်ဆန်းသစ်မှု ဖွံ့ဖြိုးရေးအလှူ'
+                : 'Research and Innovation Development Donation',
+            footer: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                foregroundColor: const Color(0xFF9F1239),
+                side: BorderSide(
+                  color: const Color(0xFF9F1239).withValues(alpha: 0.45),
+                ),
+              ),
+              onPressed: () =>
+                  _openContactLink(dialogContext, foundationUri, isMm),
+              icon: const Icon(Icons.language_rounded, size: 16),
+              label: const Text(
+                'https://dhammapariyaya.org/',
+                style: TextStyle(fontSize: 12.5),
+              ),
             ),
           ),
         ),
@@ -2931,6 +2998,22 @@ class _HomeScreenState extends State<HomeScreen> {
                   onTap: () {
                     Navigator.pop(context);
                     _showAboutAppDialog(isMm);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.person_outline_rounded),
+                  title: Text(isMm ? 'အက်ပ်ဖန်တီးသူ' : 'App Creator'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _showCreatorDialog(isMm);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.volunteer_activism_outlined),
+                  title: Text(isMm ? 'အက်ပ်အလှူရှင်' : 'App Donor'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _showDonorDialog(isMm);
                   },
                 ),
                 ListTile(
