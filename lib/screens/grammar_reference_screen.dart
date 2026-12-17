@@ -1,53 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../data/pali_grammar_tables.dart';
 import '../services/tts_service.dart';
 import 'pali_game_arena_screen.dart';
 
-class _CaseRow {
-  final String nameMm;
-  final String nameEn;
-  final String meaningMm;
-  final String meaningEn;
-  final String sgMm;
-  final String sgRoman;
-  final String plMm;
-  final String plRoman;
-
-  const _CaseRow({
-    required this.nameMm,
-    required this.nameEn,
-    required this.meaningMm,
-    required this.meaningEn,
-    required this.sgMm,
-    required this.sgRoman,
-    required this.plMm,
-    required this.plRoman,
-  });
-}
-
-class _VerbRow {
-  final String personMm;
-  final String personEn;
-  final String pronounMm;
-  final String pronounRoman;
-  final String sgMm;
-  final String sgRoman;
-  final String plMm;
-  final String plRoman;
-
-  const _VerbRow({
-    required this.personMm,
-    required this.personEn,
-    required this.pronounMm,
-    required this.pronounRoman,
-    required this.sgMm,
-    required this.sgRoman,
-    required this.plMm,
-    required this.plRoman,
-  });
-}
-
-/// Interactive Quick Pāḷi Grammar & Declension Reference (Noun Cases & Verb Tenses).
+/// Interactive Pāḷi Grammar & Declension Reference:
+/// - Noun Declensions across all 6 Kāranta (အ, အာ, ဣ, ဤ, ဥ, ဦ)
+/// - Verb Conjugations by Tense AND by the 8 Kaccāyana Conjugation Groups.
 class GrammarReferenceScreen extends StatefulWidget {
   final bool isMyanmar;
 
@@ -58,8 +17,10 @@ class GrammarReferenceScreen extends StatefulWidget {
 }
 
 class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
-  int _selectedNounGender = 0; // 0: Purisa (M), 1: Kaññā (F), 2: Phala (N)
-  int _selectedVerbTense = 0; // 0: Present, 1: Future, 2: Past, 3: Imp, 4: Opt
+  int _selectedNounIndex = 0; // 0..10 (default: Purisa)
+  int _verbViewMode = 0; // 0: By Tense, 1: By 8 Verb Groups
+  int _selectedVerbTense = 0; // 0..4
+  int _selectedVerbGroup = 0; // 0..7
   final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
 
@@ -70,262 +31,10 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
     super.dispose();
   }
 
-  static const _nounTables = <List<_CaseRow>>[
-    // 0: Purisa (Masculine -a)
-    [
-      _CaseRow(
-        nameMm: 'ပထမာ (ကတ္တား)',
-        nameEn: 'Nominative',
-        meaningMm: 'သည် / က',
-        meaningEn: 'subject',
-        sgMm: 'ပုရိသော',
-        sgRoman: 'puriso',
-        plMm: 'ပုရိသာ',
-        plRoman: 'purisā',
-      ),
-      _CaseRow(
-        nameMm: 'ဒုတိယာ (ကံ)',
-        nameEn: 'Accusative',
-        meaningMm: 'ကို / သို့',
-        meaningEn: 'object / to',
-        sgMm: 'ပုရိသံ',
-        sgRoman: 'purisaṃ',
-        plMm: 'ပုရိသေ',
-        plRoman: 'purise',
-      ),
-      _CaseRow(
-        nameMm: 'တတိယာ (ကရိုဏ်း)',
-        nameEn: 'Instrumental',
-        meaningMm: 'ဖြင့် / နှင့် / ကြောင့်',
-        meaningEn: 'by / with',
-        sgMm: 'ပုရိသေန',
-        sgRoman: 'purisena',
-        plMm: 'ပုရိသေဟိ',
-        plRoman: 'purisehi',
-      ),
-      _CaseRow(
-        nameMm: 'စတုတ္ထီ (သမ္ပဒါန်)',
-        nameEn: 'Dative',
-        meaningMm: 'အား / အတွက်',
-        meaningEn: 'to / for',
-        sgMm: 'ပုရိသဿ',
-        sgRoman: 'purisassa',
-        plMm: 'ပုရိသာနံ',
-        plRoman: 'purisānaṃ',
-      ),
-      _CaseRow(
-        nameMm: 'ပဉ္စမီ (အပါဒါန်)',
-        nameEn: 'Ablative',
-        meaningMm: 'မှ / ထက်',
-        meaningEn: 'from / than',
-        sgMm: 'ပုရိသမှာ',
-        sgRoman: 'purisamhā',
-        plMm: 'ပုရိသေဟိ',
-        plRoman: 'purisehi',
-      ),
-      _CaseRow(
-        nameMm: 'ဆဋ္ဌီ (သာမိ)',
-        nameEn: 'Genitive',
-        meaningMm: '၏ / ရဲ့',
-        meaningEn: 'of / ’s',
-        sgMm: 'ပုရိသဿ',
-        sgRoman: 'purisassa',
-        plMm: 'ပုရိသာနံ',
-        plRoman: 'purisānaṃ',
-      ),
-      _CaseRow(
-        nameMm: 'သတ္တမီ (ဩကာသ)',
-        nameEn: 'Locative',
-        meaningMm: '၌ / မှာ / တွင်',
-        meaningEn: 'in / on / at',
-        sgMm: 'ပုရိသေ / ပုရိသသ္မိံ',
-        sgRoman: 'purise / purisasmiṃ',
-        plMm: 'ပုရိသေသု',
-        plRoman: 'purisesu',
-      ),
-      _CaseRow(
-        nameMm: 'အာလပန (ခေါ်ခြင်း)',
-        nameEn: 'Vocative',
-        meaningMm: 'အို...',
-        meaningEn: 'O...',
-        sgMm: 'ပုရိသ',
-        sgRoman: 'purisa',
-        plMm: 'ပုရိသာ',
-        plRoman: 'purisā',
-      ),
-    ],
-    // 1: Kaññā (Feminine -ā)
-    [
-      _CaseRow(
-        nameMm: 'ပထမာ (ကတ္တား)',
-        nameEn: 'Nominative',
-        meaningMm: 'သည် / က',
-        meaningEn: 'subject',
-        sgMm: 'ကညာ',
-        sgRoman: 'kaññā',
-        plMm: 'ကညာယော',
-        plRoman: 'kaññāyo',
-      ),
-      _CaseRow(
-        nameMm: 'ဒုတိယာ (ကံ)',
-        nameEn: 'Accusative',
-        meaningMm: 'ကို / သို့',
-        meaningEn: 'object / to',
-        sgMm: 'ကညံ',
-        sgRoman: 'kaññaṃ',
-        plMm: 'ကညာယော',
-        plRoman: 'kaññāyo',
-      ),
-      _CaseRow(
-        nameMm: 'တတိယာ (ကရိုဏ်း)',
-        nameEn: 'Instrumental',
-        meaningMm: 'ဖြင့် / နှင့်',
-        meaningEn: 'by / with',
-        sgMm: 'ကညာယ',
-        sgRoman: 'kaññāya',
-        plMm: 'ကညာဟိ',
-        plRoman: 'kaññāhi',
-      ),
-      _CaseRow(
-        nameMm: 'စတုတ္ထီ (သမ္ပဒါန်)',
-        nameEn: 'Dative',
-        meaningMm: 'အား / အတွက်',
-        meaningEn: 'to / for',
-        sgMm: 'ကညာယ',
-        sgRoman: 'kaññāya',
-        plMm: 'ကညာနံ',
-        plRoman: 'kaññānaṃ',
-      ),
-      _CaseRow(
-        nameMm: 'ပဉ္စမီ (အပါဒါန်)',
-        nameEn: 'Ablative',
-        meaningMm: 'မှ / ထက်',
-        meaningEn: 'from / than',
-        sgMm: 'ကညာယ',
-        sgRoman: 'kaññāya',
-        plMm: 'ကညာဟိ',
-        plRoman: 'kaññāhi',
-      ),
-      _CaseRow(
-        nameMm: 'ဆဋ္ဌီ (သာမိ)',
-        nameEn: 'Genitive',
-        meaningMm: '၏ / ရဲ့',
-        meaningEn: 'of / ’s',
-        sgMm: 'ကညာယ',
-        sgRoman: 'kaññāya',
-        plMm: 'ကညာနံ',
-        plRoman: 'kaññānaṃ',
-      ),
-      _CaseRow(
-        nameMm: 'သတ္တမီ (ဩကာသ)',
-        nameEn: 'Locative',
-        meaningMm: '၌ / မှာ / တွင်',
-        meaningEn: 'in / on / at',
-        sgMm: 'ကညာယံ',
-        sgRoman: 'kaññāyaṃ',
-        plMm: 'ကညာသု',
-        plRoman: 'kaññāsu',
-      ),
-      _CaseRow(
-        nameMm: 'အာလပန (ခေါ်ခြင်း)',
-        nameEn: 'Vocative',
-        meaningMm: 'အို...',
-        meaningEn: 'O...',
-        sgMm: 'ကညေ',
-        sgRoman: 'kaññe',
-        plMm: 'ကညာယော',
-        plRoman: 'kaññāyo',
-      ),
-    ],
-    // 2: Phala (Neuter -a)
-    [
-      _CaseRow(
-        nameMm: 'ပထမာ (ကတ္တား)',
-        nameEn: 'Nominative',
-        meaningMm: 'သည် / က',
-        meaningEn: 'subject',
-        sgMm: 'ဖလံ',
-        sgRoman: 'phalaṃ',
-        plMm: 'ဖလာနိ',
-        plRoman: 'phalāni',
-      ),
-      _CaseRow(
-        nameMm: 'ဒုတိယာ (ကံ)',
-        nameEn: 'Accusative',
-        meaningMm: 'ကို / သို့',
-        meaningEn: 'object / to',
-        sgMm: 'ဖလံ',
-        sgRoman: 'phalaṃ',
-        plMm: 'ဖလာနိ',
-        plRoman: 'phalāni',
-      ),
-      _CaseRow(
-        nameMm: 'တတိယာ (ကရိုဏ်း)',
-        nameEn: 'Instrumental',
-        meaningMm: 'ဖြင့် / နှင့်',
-        meaningEn: 'by / with',
-        sgMm: 'ဖလေန',
-        sgRoman: 'phalena',
-        plMm: 'ဖလေဟိ',
-        plRoman: 'phalehi',
-      ),
-      _CaseRow(
-        nameMm: 'စတုတ္ထီ (သမ္ပဒါန်)',
-        nameEn: 'Dative',
-        meaningMm: 'အား / အတွက်',
-        meaningEn: 'to / for',
-        sgMm: 'ဖလဿ',
-        sgRoman: 'phalassa',
-        plMm: 'ဖလာနံ',
-        plRoman: 'phalānaṃ',
-      ),
-      _CaseRow(
-        nameMm: 'ပဉ္စမီ (အပါဒါန်)',
-        nameEn: 'Ablative',
-        meaningMm: 'မှ / ထက်',
-        meaningEn: 'from / than',
-        sgMm: 'ဖလမှာ',
-        sgRoman: 'phalamhā',
-        plMm: 'ဖလေဟိ',
-        plRoman: 'phalehi',
-      ),
-      _CaseRow(
-        nameMm: 'ဆဋ္ဌီ (သာမိ)',
-        nameEn: 'Genitive',
-        meaningMm: '၏ / ရဲ့',
-        meaningEn: 'of / ’s',
-        sgMm: 'ဖလဿ',
-        sgRoman: 'phalassa',
-        plMm: 'ဖလာနံ',
-        plRoman: 'phalānaṃ',
-      ),
-      _CaseRow(
-        nameMm: 'သတ္တမီ (ဩကာသ)',
-        nameEn: 'Locative',
-        meaningMm: '၌ / မှာ / တွင်',
-        meaningEn: 'in / on / at',
-        sgMm: 'ဖလေ / ဖလသ္မိံ',
-        sgRoman: 'phale / phalasmiṃ',
-        plMm: 'ဖလေသု',
-        plRoman: 'phalesu',
-      ),
-      _CaseRow(
-        nameMm: 'အာလပန (ခေါ်ခြင်း)',
-        nameEn: 'Vocative',
-        meaningMm: 'အို...',
-        meaningEn: 'O...',
-        sgMm: 'ဖလ',
-        sgRoman: 'phala',
-        plMm: 'ဖလာနိ',
-        plRoman: 'phalāni',
-      ),
-    ],
-  ];
-
-  static const _verbTables = <List<_VerbRow>>[
+  static const _verbTenseTables = <List<GrammarVerbRow>>[
     // 0: Present (Vattamānā)
     [
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ပဌမပုရိသ (သူ/သူတို့)',
         personEn: '3rd Person (He/They)',
         pronounMm: 'သော / တေ',
@@ -335,7 +44,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစန္တိ',
         plRoman: 'pacanti',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'မဇ္ဈိမပုရိသ (သင်/သင်တို့)',
         personEn: '2nd Person (You)',
         pronounMm: 'တွံ / တုမှေ',
@@ -345,7 +54,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစထ',
         plRoman: 'pacatha',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ဥတ္တမပုရိသ (ငါ/ငါတို့)',
         personEn: '1st Person (I/We)',
         pronounMm: 'အဟံ / မယံ',
@@ -358,7 +67,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
     ],
     // 1: Future (Bhavissantī)
     [
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ပဌမပုရိသ (သူ/သူတို့)',
         personEn: '3rd Person (He/They)',
         pronounMm: 'သော / တေ',
@@ -368,7 +77,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစိဿန္တိ',
         plRoman: 'pacissanti',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'မဇ္ဈိမပုရိသ (သင်/သင်တို့)',
         personEn: '2nd Person (You)',
         pronounMm: 'တွံ / တုမှေ',
@@ -378,7 +87,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစိဿထ',
         plRoman: 'pacissatha',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ဥတ္တမပုရိသ (ငါ/ငါတို့)',
         personEn: '1st Person (I/We)',
         pronounMm: 'အဟံ / မယံ',
@@ -391,40 +100,40 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
     ],
     // 2: Past / Aorist (Ajjatanī)
     [
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ပဌမပုရိသ (သူ/သူတို့)',
         personEn: '3rd Person (He/They)',
         pronounMm: 'သော / တေ',
         pronounRoman: 'So / Te',
-        sgMm: 'အပစိ',
-        sgRoman: 'apaci',
-        plMm: 'အပစိံသု',
-        plRoman: 'apaciṃsu',
+        sgMm: 'အပစိ / ပစိ',
+        sgRoman: 'apaci / paci',
+        plMm: 'အပစိံသု / ပစိံသု',
+        plRoman: 'apaciṃsu / paciṃsu',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'မဇ္ဈိမပုရိသ (သင်/သင်တို့)',
         personEn: '2nd Person (You)',
         pronounMm: 'တွံ / တုမှေ',
         pronounRoman: 'Tvaṃ / Tumhe',
-        sgMm: 'အပစိ',
-        sgRoman: 'apaci',
-        plMm: 'အပစိတ္ထ',
-        plRoman: 'apacittha',
+        sgMm: 'အပစိ / ပစိ',
+        sgRoman: 'apaci / paci',
+        plMm: 'အပစိတ္ထ / ပစိတ္ထ',
+        plRoman: 'apacittha / pacittha',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ဥတ္တမပုရိသ (ငါ/ငါတို့)',
         personEn: '1st Person (I/We)',
         pronounMm: 'အဟံ / မယံ',
         pronounRoman: 'Ahaṃ / Mayaṃ',
-        sgMm: 'အပစိံ',
-        sgRoman: 'apaciṃ',
-        plMm: 'အပစိမှာ',
-        plRoman: 'apacimhā',
+        sgMm: 'အပစိံ / ပစိံ',
+        sgRoman: 'apaciṃ / paciṃ',
+        plMm: 'အပစိမှာ / ပစိမှာ',
+        plRoman: 'apacimhā / pacimhā',
       ),
     ],
     // 3: Imperative (Pañcamī)
     [
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ပဌမပုရိသ (သူ/သူတို့)',
         personEn: '3rd Person (He/They)',
         pronounMm: 'သော / တေ',
@@ -434,17 +143,17 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစန္တု',
         plRoman: 'pacantu',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'မဇ္ဈိမပုရိသ (သင်/သင်တို့)',
         personEn: '2nd Person (You)',
         pronounMm: 'တွံ / တုမှေ',
         pronounRoman: 'Tvaṃ / Tumhe',
-        sgMm: 'ပစဟိ / ပစ',
-        sgRoman: 'pacahi / paca',
+        sgMm: 'ပစ / ပစာဟိ',
+        sgRoman: 'paca / pacāhi',
         plMm: 'ပစထ',
         plRoman: 'pacatha',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ဥတ္တမပုရိသ (ငါ/ငါတို့)',
         personEn: '1st Person (I/We)',
         pronounMm: 'အဟံ / မယံ',
@@ -457,7 +166,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
     ],
     // 4: Optative (Sattamī)
     [
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ပဌမပုရိသ (သူ/သူတို့)',
         personEn: '3rd Person (He/They)',
         pronounMm: 'သော / တေ',
@@ -467,7 +176,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစေယျုံ',
         plRoman: 'paceyyuṃ',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'မဇ္ဈိမပုရိသ (သင်/သင်တို့)',
         personEn: '2nd Person (You)',
         pronounMm: 'တွံ / တုမှေ',
@@ -477,7 +186,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
         plMm: 'ပစေယျာထ',
         plRoman: 'paceyyātha',
       ),
-      _VerbRow(
+      GrammarVerbRow(
         personMm: 'ဥတ္တမပုရိသ (ငါ/ငါတို့)',
         personEn: '1st Person (I/We)',
         pronounMm: 'အဟံ / မယံ',
@@ -518,11 +227,11 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
             tabs: [
               Tab(
                 icon: const Icon(Icons.table_chart_outlined),
-                text: isMm ? 'နာမ်ဝိဘတ် ၇ ပါး' : 'Noun Cases',
+                text: isMm ? 'နာမ်ဝိဘတ် ဂိုဏ်းစဉ်' : 'Noun Declensions',
               ),
               Tab(
                 icon: const Icon(Icons.directions_run_rounded),
-                text: isMm ? 'အာချာတ် ကြိယာ' : 'Verb Tenses',
+                text: isMm ? 'အာချာတ် ကြိယာ' : 'Verb Conjugations',
               ),
             ],
           ),
@@ -536,8 +245,8 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
                 onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
                 decoration: InputDecoration(
                   hintText: isMm
-                      ? 'ဝိဘတ်၊ ပုဒ်ပြီး သို့မဟုတ် ကြိယာ ရှာရန်...'
-                      : 'Search case, ending, or form...',
+                      ? 'ကာရန္တ၊ ဝိဘတ်၊ ဓာတ်ဂိုဏ်း သို့မဟုတ် ကြိယာ ရှာရန်...'
+                      : 'Search stem, case, verb group, or form...',
                   prefixIcon: const Icon(Icons.search_rounded, size: 20),
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
@@ -585,10 +294,10 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
   }
 
   Widget _buildNounTab(bool isMm, ColorScheme colors) {
-    final allRows = _nounTables[_selectedNounGender];
+    final paradigm = kNounParadigms[_selectedNounIndex];
     final rows = _query.isEmpty
-        ? allRows
-        : allRows.where((r) {
+        ? paradigm.rows
+        : paradigm.rows.where((r) {
             return r.nameMm.toLowerCase().contains(_query) ||
                 r.nameEn.toLowerCase().contains(_query) ||
                 r.meaningMm.toLowerCase().contains(_query) ||
@@ -598,211 +307,470 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
                 r.plMm.toLowerCase().contains(_query) ||
                 r.plRoman.toLowerCase().contains(_query);
           }).toList();
-    final genderLabels = isMm
-        ? ['ပုရိသ (ပု)', 'ကညာ (ထီ)', 'ဖလ (န)']
-        : ['Purisa (M)', 'Kaññā (F)', 'Phala (N)'];
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
+        Text(
+          isMm
+              ? 'ကာရန္တ ၆ မျိုး (အ၊ အာ၊ ဣ၊ ဤ၊ ဥ၊ ဦ) — နာမ်ဂိုဏ်း ၁၁ ခု'
+              : 'All 6 Kāranta (-a, -ā, -i, -ī, -u, -ū) — 11 Noun Paradigms',
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+            color: colors.primary,
+          ),
+        ),
+        const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (var i = 0; i < genderLabels.length; i++)
+            for (var i = 0; i < kNounParadigms.length; i++)
               ChoiceChip(
-                label: Text(genderLabels[i]),
-                selected: _selectedNounGender == i,
-                onSelected: (_) => setState(() => _selectedNounGender = i),
+                label: Text(
+                  isMm
+                      ? kNounParadigms[i].chipLabelMm
+                      : kNounParadigms[i].chipLabelEn,
+                ),
+                selected: _selectedNounIndex == i,
+                onSelected: (_) => setState(() => _selectedNounIndex = i),
               ),
           ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: colors.primaryContainer.withValues(alpha: 0.42),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: colors.primary.withValues(alpha: 0.28),
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: colors.primary,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  isMm ? paradigm.karantaMm : paradigm.karantaEn,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: colors.onPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  isMm ? paradigm.noteMm : paradigm.noteEn,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    height: 1.4,
+                    color: colors.onSurface,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 8),
         Text(
           isMm
               ? 'စကားလုံးကို နှိပ်၍ ပါဠိအသံထွက် နားထောင်နိုင်ပါသည်။'
               : 'Tap any inflected form to hear its Pāḷi pronunciation.',
-          style: TextStyle(fontSize: 12.5, color: colors.onSurfaceVariant),
+          style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant),
         ),
-        const SizedBox(height: 12),
-        for (final row in rows)
-          Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          isMm ? row.nameMm : row.nameEn,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: colors.primary,
-                          ),
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.secondaryContainer,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          isMm ? row.meaningMm : row.meaningEn,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.onSecondaryContainer,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildFormButton(
-                          label: isMm ? 'ဧကဝုစ် (တစ်ခု)' : 'Singular',
-                          value: isMm ? row.sgMm : row.sgRoman,
-                          speakRoman: row.sgRoman.split('/').first.trim(),
-                          colors: colors,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _buildFormButton(
-                          label: isMm ? 'ဗဟုဝုစ် (အများ)' : 'Plural',
-                          value: isMm ? row.plMm : row.plRoman,
-                          speakRoman: row.plRoman.split('/').first.trim(),
-                          colors: colors,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+        const SizedBox(height: 10),
+        if (rows.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 28),
+            child: Center(
+              child: Text(
+                isMm
+                    ? 'ရှာဖွေသော ဝိဘတ်ပုံစံ မတွေ့ပါ။'
+                    : 'No matching declension forms found.',
+                style: TextStyle(color: colors.onSurfaceVariant),
               ),
             ),
-          ),
+          )
+        else
+          for (final row in rows)
+            Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(
+                  color: colors.outlineVariant.withValues(alpha: 0.45),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            isMm ? row.nameMm : row.nameEn,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: colors.primary,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: colors.secondaryContainer.withValues(
+                              alpha: 0.7,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            isMm ? row.meaningMm : row.meaningEn,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: colors.onSecondaryContainer,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildFormButton(
+                            label: isMm ? 'ဧကဝုစ် (တစ်ခု)' : 'Singular',
+                            value: isMm ? row.sgMm : row.sgRoman,
+                            speakRoman: row.sgRoman.split('/').first.trim(),
+                            colors: colors,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _buildFormButton(
+                            label: isMm ? 'ဗဟုဝုစ် (အများ)' : 'Plural',
+                            value: isMm ? row.plMm : row.plRoman,
+                            speakRoman: row.plRoman.split('/').first.trim(),
+                            colors: colors,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
       ],
     );
   }
 
   Widget _buildVerbTab(bool isMm, ColorScheme colors) {
-    final allRows = _verbTables[_selectedVerbTense];
-    final rows = _query.isEmpty
-        ? allRows
-        : allRows.where((r) {
-            return r.personMm.toLowerCase().contains(_query) ||
-                r.personEn.toLowerCase().contains(_query) ||
-                r.pronounMm.toLowerCase().contains(_query) ||
-                r.pronounRoman.toLowerCase().contains(_query) ||
-                r.sgMm.toLowerCase().contains(_query) ||
-                r.sgRoman.toLowerCase().contains(_query) ||
-                r.plMm.toLowerCase().contains(_query) ||
-                r.plRoman.toLowerCase().contains(_query);
-          }).toList();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      children: [
+        SegmentedButton<int>(
+          segments: [
+            ButtonSegment<int>(
+              value: 0,
+              icon: const Icon(Icons.schedule_rounded, size: 17),
+              label: Text(isMm ? 'ကာလအလိုက် (၅)' : 'By Tense (5)'),
+            ),
+            ButtonSegment<int>(
+              value: 1,
+              icon: const Icon(Icons.category_rounded, size: 17),
+              label: Text(isMm ? 'ဓာတ်ဂိုဏ်း (၈)' : 'Verb Groups (8)'),
+            ),
+          ],
+          selected: {_verbViewMode},
+          onSelectionChanged: (selection) {
+            setState(() => _verbViewMode = selection.first);
+          },
+        ),
+        const SizedBox(height: 12),
+        if (_verbViewMode == 0)
+          ..._buildVerbByTenseSection(isMm, colors)
+        else
+          ..._buildVerbByGroupSection(isMm, colors),
+      ],
+    );
+  }
+
+  List<Widget> _buildVerbByTenseSection(bool isMm, ColorScheme colors) {
+    final allRows = _verbTenseTables[_selectedVerbTense];
+    final rows = _filterVerbRows(allRows);
     final tenseLabels = isMm
         ? [
-            'ပစ္စုပ္ပန် (Present)',
-            'အနာဂတ် (Future)',
-            'အတိတ် (Past)',
+            'ဝတ္တမာန် (ပစ္စုပ္ပန်)',
+            'ဘဝိဿန္တီ (အနာဂတ်)',
+            'အဇ္ဇတနီ (အတိတ်)',
             'ပဉ္စမီ (အမိန့်)',
-            'သတ္တမီ (...သင့်)',
+            'သတ္တမီ (...ရာ၏)',
           ]
         : ['Present', 'Future', 'Past (Aorist)', 'Imperative', 'Optative'];
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (var i = 0; i < tenseLabels.length; i++)
-              ChoiceChip(
-                label: Text(tenseLabels[i]),
-                selected: _selectedVerbTense == i,
-                onSelected: (_) => setState(() => _selectedVerbTense = i),
+    return [
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (var i = 0; i < tenseLabels.length; i++)
+            ChoiceChip(
+              label: Text(tenseLabels[i]),
+              selected: _selectedVerbTense == i,
+              onSelected: (_) => setState(() => _selectedVerbTense = i),
+            ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Text(
+        isMm
+            ? 'ဥပမာကြိယာ — ပစ (ချက်ပြုတ်သည်)။ စကားလုံးကို နှိပ်၍ အသံနားထောင်ပါ။'
+            : 'Model verb: paca (to cook). Tap any form to listen.',
+        style: TextStyle(fontSize: 12.5, color: colors.onSurfaceVariant),
+      ),
+      const SizedBox(height: 12),
+      ..._buildVerbRowCards(rows, isMm, colors),
+    ];
+  }
+
+  List<Widget> _buildVerbByGroupSection(bool isMm, ColorScheme colors) {
+    final group = kVerbGroupParadigms[_selectedVerbGroup];
+    final rows = _filterVerbRows(group.rows);
+
+    return [
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (var i = 0; i < kVerbGroupParadigms.length; i++)
+            ChoiceChip(
+              label: Text(
+                isMm
+                    ? kVerbGroupParadigms[i].nameMm
+                    : kVerbGroupParadigms[i].nameEn,
               ),
+              selected: _selectedVerbGroup == i,
+              onSelected: (_) => setState(() => _selectedVerbGroup = i),
+            ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: colors.secondaryContainer.withValues(alpha: 0.45),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: colors.secondary.withValues(alpha: 0.35),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    isMm ? group.nameMm : group.nameEn,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      color: colors.primary,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.primary,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    isMm ? group.signMm : group.signEn,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: colors.onPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              isMm
+                  ? 'နမူနာဓာတ် — ${group.rootMm}'
+                  : 'Model root — ${group.rootEn}',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: colors.onSurface,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              isMm ? group.ruleMm : group.ruleEn,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.45,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 8),
-        Text(
-          isMm
-              ? 'ဥပမာကြိယာ — ပစ (ချက်ပြုတ်သည်)။ စကားလုံးကို နှိပ်၍ အသံနားထောင်ပါ။'
-              : 'Model verb: paca (to cook). Tap any form to listen.',
-          style: TextStyle(fontSize: 12.5, color: colors.onSurfaceVariant),
+      ),
+      const SizedBox(height: 12),
+      ..._buildVerbRowCards(rows, isMm, colors),
+      const SizedBox(height: 6),
+      Text(
+        isMm
+            ? 'ဤဂိုဏ်းဝင် အသုံးများသော ကြိယာများ (နှိပ်၍ အသံနားထောင်ပါ)'
+            : 'Common verbs in this group (tap to listen)',
+        style: TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w700,
+          color: colors.primary,
         ),
-        const SizedBox(height: 12),
-        for (final row in rows)
-          Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          isMm ? row.personMm : row.personEn,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: colors.primary,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        isMm ? row.pronounMm : row.pronounRoman,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          color: colors.onSurfaceVariant,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildFormButton(
-                          label: isMm ? 'ဧကဝုစ် (Sg)' : 'Singular',
-                          value: isMm ? row.sgMm : row.sgRoman,
-                          speakRoman: row.sgRoman.split('/').first.trim(),
-                          colors: colors,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _buildFormButton(
-                          label: isMm ? 'ဗဟုဝုစ် (Pl)' : 'Plural',
-                          value: isMm ? row.plMm : row.plRoman,
-                          speakRoman: row.plRoman.split('/').first.trim(),
-                          colors: colors,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final ex in group.examples)
+            ActionChip(
+              avatar: Icon(
+                Icons.volume_up_rounded,
+                size: 16,
+                color: colors.primary,
               ),
+              label: Text(
+                isMm
+                    ? '${ex.paliMm} (${ex.meaningMm})'
+                    : '${ex.paliRoman} (${ex.meaningEn})',
+                style: const TextStyle(fontSize: 12.5),
+              ),
+              onPressed: () => TtsService.speakPali(ex.paliRoman),
+            ),
+        ],
+      ),
+    ];
+  }
+
+  List<GrammarVerbRow> _filterVerbRows(List<GrammarVerbRow> allRows) {
+    if (_query.isEmpty) return allRows;
+    return allRows.where((r) {
+      return r.personMm.toLowerCase().contains(_query) ||
+          r.personEn.toLowerCase().contains(_query) ||
+          r.pronounMm.toLowerCase().contains(_query) ||
+          r.pronounRoman.toLowerCase().contains(_query) ||
+          r.sgMm.toLowerCase().contains(_query) ||
+          r.sgRoman.toLowerCase().contains(_query) ||
+          r.plMm.toLowerCase().contains(_query) ||
+          r.plRoman.toLowerCase().contains(_query);
+    }).toList();
+  }
+
+  List<Widget> _buildVerbRowCards(
+    List<GrammarVerbRow> rows,
+    bool isMm,
+    ColorScheme colors,
+  ) {
+    if (rows.isEmpty) {
+      return [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 28),
+          child: Center(
+            child: Text(
+              isMm
+                  ? 'ရှာဖွေသော ကြိယာပုံစံ မတွေ့ပါ။'
+                  : 'No matching verb forms found.',
+              style: TextStyle(color: colors.onSurfaceVariant),
             ),
           ),
-      ],
-    );
+        ),
+      ];
+    }
+    return [
+      for (final row in rows)
+        Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(
+              color: colors.outlineVariant.withValues(alpha: 0.45),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        isMm ? row.personMm : row.personEn,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      isMm ? row.pronounMm : row.pronounRoman,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: colors.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildFormButton(
+                        label: isMm ? 'ဧကဝုစ် (တစ်ခု)' : 'Singular',
+                        value: isMm ? row.sgMm : row.sgRoman,
+                        speakRoman: row.sgRoman.split('/').first.trim(),
+                        colors: colors,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _buildFormButton(
+                        label: isMm ? 'ဗဟုဝုစ် (အများ)' : 'Plural',
+                        value: isMm ? row.plMm : row.plRoman,
+                        speakRoman: row.plRoman.split('/').first.trim(),
+                        colors: colors,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+    ];
   }
 
   Widget _buildFormButton({
@@ -812,40 +780,42 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
     required ColorScheme colors,
   }) {
     return InkWell(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       onTap: () => TtsService.speakPali(speakRoman),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          color: colors.surfaceContainerHighest.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(10),
+          color: colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: colors.outlineVariant.withValues(alpha: 0.5),
+          ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            Text(
-              label,
-              style: TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
-            ),
-            const SizedBox(height: 2),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    value,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
-                ),
-                Icon(
-                  Icons.volume_up_rounded,
-                  size: 16,
-                  color: colors.primary,
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    value,
+                    style: const TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
+            Icon(Icons.volume_up_rounded, size: 18, color: colors.primary),
           ],
         ),
       ),

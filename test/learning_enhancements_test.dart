@@ -26,9 +26,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('ကညာ'), findsOneWidget);
 
+    await tester.tap(find.text('မုနိ (ပု)'));
+    await tester.pumpAndSettle();
+    expect(find.text('မုနယော / မုနီ'), findsWidgets);
+
     await tester.tap(find.text('အာချာတ် ကြိယာ'));
     await tester.pumpAndSettle();
     expect(find.text('ပစတိ'), findsOneWidget);
+
+    await tester.tap(find.text('ဓာတ်ဂိုဏ်း (၈)'));
+    await tester.pumpAndSettle();
+    expect(find.text('ဘဝတိ'), findsOneWidget);
+
+    await tester.tap(find.text('၃။ ဒိဝါဒိဂိုဏ်း'));
+    await tester.pumpAndSettle();
+    expect(find.text('ဒိဗ္ဗတိ'), findsOneWidget);
   });
 
   testWidgets('SentenceBuilderScreen lets learner assemble and check sentence', (
