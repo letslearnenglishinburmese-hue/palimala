@@ -80,7 +80,7 @@ class PaliAiCheckerService {
   /// Replace with your deployed Cloudflare Worker URL (e.g.
   /// `https://pali-bank-ai-checker.<your-subdomain>.workers.dev`).
   static const String defaultEndpoint =
-      'https://pali-bank-ai-checker.workers.dev';
+      'https://pali-bank-ai-checker.palibank.workers.dev';
 
   static const int dailyLimit = 15;
   static const String _prefCountDate = 'pali_ai_check_date';

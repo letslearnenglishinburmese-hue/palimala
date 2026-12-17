@@ -3238,7 +3238,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.auto_awesome_outlined),
+                  leading: const Icon(Icons.auto_awesome_rounded),
                   title: Text(
                     isMm ? 'AI ပါဠိသဒ္ဒါ စစ်ဆေးခန်း' : 'AI Pāḷi Grammar Checker',
                   ),

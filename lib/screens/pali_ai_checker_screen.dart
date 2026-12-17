@@ -339,7 +339,7 @@ class _PaliAiCheckerScreenState extends State<PaliAiCheckerScreen> {
                   Icon(
                     res.isCorrect
                         ? Icons.check_circle_rounded
-                        : Icons.auto_fix_high_rounded,
+                        : Icons.edit_note_rounded,
                     color: statusColor,
                   ),
                   const SizedBox(width: 8),
