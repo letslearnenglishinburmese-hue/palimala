@@ -542,6 +542,138 @@
           "translateEn": "Rest well, don't overtire yourself."
         }
       ]
+    },
+    {
+      "titleMm": "စာသင်ခန်းနှင့် ပညာလေ့လာရေး စကားစုများ",
+      "titleEn": "Study and Classroom",
+      "vocabList": [
+        {
+          "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခာမိ။",
+          "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhāmi.",
+          "translateMm": "ကျွန်တော် ပါဠိဘာသာကို လေ့လာနေပါတယ်။",
+          "translateEn": "I am studying the Pāḷi language."
+        },
+        {
+          "paliMm": "ဣမံ ပေါတ္ထကံ ဝါစေဟိ။",
+          "paliRoman": "Imaṃ potthakaṃ vācehi.",
+          "translateMm": "ဒီစာအုပ်ကို ဖတ်ပါ။",
+          "translateEn": "Please read this book."
+        },
+        {
+          "paliMm": "သုဋ္ဌု သုဏာထ၊ မနသိ ကရောထ။",
+          "paliRoman": "Suṭṭhu suṇātha, manasi karotha.",
+          "translateMm": "သေချာနားထောင်ကြပါ၊ နှလုံးသွင်းကြပါ။",
+          "translateEn": "Listen carefully and pay close attention."
+        },
+        {
+          "paliMm": "ဣမဿ ပဒဿ အတ္ထော ကော?",
+          "paliRoman": "Imassa padassa attho ko?",
+          "translateMm": "ဒီစကားလုံးရဲ့ အဓိပ္ပာယ်က ဘာလဲ။",
+          "translateEn": "What is the meaning of this word?"
+        },
+        {
+          "paliMm": "ပုန ဧကဝါရံ ဝဒေဟိ။",
+          "paliRoman": "Puna ekavāraṃ vadehi.",
+          "translateMm": "နောက်တစ်ကြိမ် ထပ်ပြောပေးပါ။",
+          "translateEn": "Please say it one more time."
+        },
+        {
+          "paliMm": "အဟံ သမ္မာ ဇာနာမိ။",
+          "paliRoman": "Ahaṃ sammā jānāmi.",
+          "translateMm": "ကျွန်တော် ကောင်းကောင်း နားလည်ပါပြီ။",
+          "translateEn": "I understand clearly."
+        },
+        {
+          "paliMm": "အဟံ ဣဒံ န ဇာနာမိ။",
+          "paliRoman": "Ahaṃ idaṃ na jānāmi.",
+          "translateMm": "ကျွန်တော် ဒါကို နားမလည်သေးပါဘူး။",
+          "translateEn": "I do not understand this yet."
+        },
+        {
+          "paliMm": "ဣမံ ဝါကျံ လိခါဟိ။",
+          "paliRoman": "Imaṃ vākyaṃ likhāhi.",
+          "translateMm": "ဒီဝါကျကို ရေးချပါ။",
+          "translateEn": "Write down this sentence."
+        },
+        {
+          "paliMm": "ဒိဝသေ ဒိဝသေ သဇ္ဈာယံ ကရောမ။",
+          "paliRoman": "Divase divase sajjhāyaṃ karoma.",
+          "translateMm": "နေ့စဉ်နေ့တိုင်း စာအံလေ့ကျင့်ကြစို့။",
+          "translateEn": "Let's recite and review every day."
+        },
+        {
+          "paliMm": "အာစရိယ၊ မယှံ ပဉှော အတ္ထိ။",
+          "paliRoman": "Ācariya, mayhaṃ pañho atthi.",
+          "translateMm": "ဆရာ၊ ကျွန်တော့်မှာ မေးခွန်းတစ်ခု ရှိပါတယ်။",
+          "translateEn": "Teacher, I have a question."
+        }
+      ]
+    },
+    {
+      "titleMm": "ခံစားချက်နှင့် အားပေးစကားစုများ",
+      "titleEn": "Feelings and Encouragement",
+      "vocabList": [
+        {
+          "paliMm": "အဟံ အတိဝိယ တုဋ္ဌော အသ္မိ။",
+          "paliRoman": "Ahaṃ ativiya tuṭṭho asmi.",
+          "translateMm": "ကျွန်တော် အလွန်ဝမ်းသာပါတယ်။",
+          "translateEn": "I am very happy."
+        },
+        {
+          "paliMm": "မာ စိန္တယိ၊ သဗ္ဗံ သုခံ ဘဝိဿတိ။",
+          "paliRoman": "Mā cintayi, sabbaṃ sukhaṃ bhavissati.",
+          "translateMm": "မစိုးရိမ်ပါနဲ့၊ အားလုံး အဆင်ပြေသွားမှာပါ။",
+          "translateEn": "Don't worry, everything will be fine."
+        },
+        {
+          "paliMm": "မာ ဘာယိ၊ အဟံ တယာ သဟ အသ္မိ။",
+          "paliRoman": "Mā bhāyi, ahaṃ tayā saha asmi.",
+          "translateMm": "မကြောက်ပါနဲ့၊ ကျွန်တော် သင်နဲ့အတူ ရှိပါတယ်။",
+          "translateEn": "Do not be afraid, I am with you."
+        },
+        {
+          "paliMm": "ဝီရိယံ ကရောဟိ၊ မာ ပမဇ္ဇိ။",
+          "paliRoman": "Vīriyaṃ karohi, mā pamajji.",
+          "translateMm": "ကြိုးစားအားထုတ်ပါ၊ မမေ့မလျော့ပါနဲ့။",
+          "translateEn": "Make effort and do not be heedless."
+        },
+        {
+          "paliMm": "သာဓု၊ တွံ သုဋ္ဌု အကာသိ။",
+          "paliRoman": "Sādhu, tvaṃ suṭṭhu akāsi.",
+          "translateMm": "သာဓုပါ၊ သင် အလွန်ကောင်းအောင် လုပ်နိုင်ခဲ့တယ်။",
+          "translateEn": "Well done! You did a great job."
+        },
+        {
+          "paliMm": "ခန္တိံ ဓာရေဟိ၊ မာ ကုဇ္ဈိ။",
+          "paliRoman": "Khantiṃ dhārehi, mā kujjhi.",
+          "translateMm": "သည်းခံပါ၊ စိတ်မဆိုးပါနဲ့။",
+          "translateEn": "Be patient and do not get angry."
+        },
+        {
+          "paliMm": "တဝ ဒဿနေန မေ စိတ္တံ ပသီဒတိ။",
+          "paliRoman": "Tava dassanena me cittaṃ pasīdati.",
+          "translateMm": "သင့်ကို တွေ့ရတာ ကျွန်တော် စိတ်ကြည်နူးမိတယ်။",
+          "translateEn": "My heart is gladdened to see you."
+        },
+        {
+          "paliMm": "အဟံ တေ အနုမောဒါမိ။",
+          "paliRoman": "Ahaṃ te anumodāmi.",
+          "translateMm": "သင့်အတွက် ကျွန်တော် ဝမ်းမြောက်အနုမောဒနာ ပြုပါတယ်။",
+          "translateEn": "I rejoice with you."
+        },
+        {
+          "paliMm": "အဇ္ဇ အဟံ ကိလန္တော အသ္မိ။",
+          "paliRoman": "Ajja ahaṃ kilanto asmi.",
+          "translateMm": "ဒီနေ့ ကျွန်တော် နည်းနည်း ပင်ပန်းနေတယ်။",
+          "translateEn": "I feel tired today."
+        },
+        {
+          "paliMm": "တဝ သဗ္ဗကမ္မာနိ သမိဇ္ဈန္တု။",
+          "paliRoman": "Tava sabbakammāni samijjhantu.",
+          "translateMm": "သင့်ရဲ့ လုပ်ငန်းဆောင်တာအားလုံး အောင်မြင်ပါစေ။",
+          "translateEn": "May all your endeavors succeed."
+        }
+      ]
     }
   ]
 }

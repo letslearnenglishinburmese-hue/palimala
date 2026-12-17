@@ -1,0 +1,66 @@
+{
+  "titleMm": "စာသင်ခန်းနှင့် ပညာလေ့လာရေး စကားစုများ",
+  "titleEn": "Study and Classroom",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခာမိ။",
+      "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhāmi.",
+      "translateMm": "ကျွန်တော် ပါဠိဘာသာကို လေ့လာနေပါတယ်။",
+      "translateEn": "I am studying the Pāḷi language."
+    },
+    {
+      "paliMm": "ဣမံ ပေါတ္ထကံ ဝါစေဟိ။",
+      "paliRoman": "Imaṃ potthakaṃ vācehi.",
+      "translateMm": "ဒီစာအုပ်ကို ဖတ်ပါ။",
+      "translateEn": "Please read this book."
+    },
+    {
+      "paliMm": "သုဋ္ဌု သုဏာထ၊ မနသိ ကရောထ။",
+      "paliRoman": "Suṭṭhu suṇātha, manasi karotha.",
+      "translateMm": "သေချာနားထောင်ကြပါ၊ နှလုံးသွင်းကြပါ။",
+      "translateEn": "Listen carefully and pay close attention."
+    },
+    {
+      "paliMm": "ဣမဿ ပဒဿ အတ္ထော ကော?",
+      "paliRoman": "Imassa padassa attho ko?",
+      "translateMm": "ဒီစကားလုံးရဲ့ အဓိပ္ပာယ်က ဘာလဲ။",
+      "translateEn": "What is the meaning of this word?"
+    },
+    {
+      "paliMm": "ပုန ဧကဝါရံ ဝဒေဟိ။",
+      "paliRoman": "Puna ekavāraṃ vadehi.",
+      "translateMm": "နောက်တစ်ကြိမ် ထပ်ပြောပေးပါ။",
+      "translateEn": "Please say it one more time."
+    },
+    {
+      "paliMm": "အဟံ သမ္မာ ဇာနာမိ။",
+      "paliRoman": "Ahaṃ sammā jānāmi.",
+      "translateMm": "ကျွန်တော် ကောင်းကောင်း နားလည်ပါပြီ။",
+      "translateEn": "I understand clearly."
+    },
+    {
+      "paliMm": "အဟံ ဣဒံ န ဇာနာမိ။",
+      "paliRoman": "Ahaṃ idaṃ na jānāmi.",
+      "translateMm": "ကျွန်တော် ဒါကို နားမလည်သေးပါဘူး။",
+      "translateEn": "I do not understand this yet."
+    },
+    {
+      "paliMm": "ဣမံ ဝါကျံ လိခါဟိ။",
+      "paliRoman": "Imaṃ vākyaṃ likhāhi.",
+      "translateMm": "ဒီဝါကျကို ရေးချပါ။",
+      "translateEn": "Write down this sentence."
+    },
+    {
+      "paliMm": "ဒိဝသေ ဒိဝသေ သဇ္ဈာယံ ကရောမ။",
+      "paliRoman": "Divase divase sajjhāyaṃ karoma.",
+      "translateMm": "နေ့စဉ်နေ့တိုင်း စာအံလေ့ကျင့်ကြစို့။",
+      "translateEn": "Let's recite and review every day."
+    },
+    {
+      "paliMm": "အာစရိယ၊ မယှံ ပဉှော အတ္ထိ။",
+      "paliRoman": "Ācariya, mayhaṃ pañho atthi.",
+      "translateMm": "ဆရာ၊ ကျွန်တော့်မှာ မေးခွန်းတစ်ခု ရှိပါတယ်။",
+      "translateEn": "Teacher, I have a question."
+    }
+  ]
+}
