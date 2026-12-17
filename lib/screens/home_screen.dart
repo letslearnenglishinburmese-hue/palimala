@@ -50,6 +50,7 @@ class HomeScreen extends StatefulWidget {
   final bool isDarkMode;
   final ValueChanged<bool> onThemeChanged;
   final VoidCallback onCheckCodeUpdate;
+  final ValueChanged<bool>? onDrawerChanged;
 
   const HomeScreen({
     super.key,
@@ -63,6 +64,7 @@ class HomeScreen extends StatefulWidget {
     required this.isDarkMode,
     required this.onThemeChanged,
     required this.onCheckCodeUpdate,
+    this.onDrawerChanged,
   });
 
   @override
@@ -2851,6 +2853,199 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _contactActionCard({
+    required BuildContext dialogContext,
+    required IconData icon,
+    required Color accent,
+    required String title,
+    required Widget subtitle,
+    required String badgeText,
+    required VoidCallback onTap,
+  }) {
+    final cs = Theme.of(dialogContext).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: accent.withValues(alpha: 0.30)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: accent,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(icon, color: Colors.white, size: 22),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          color: cs.onSurface,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      subtitle,
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    badgeText,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: accent,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showContactDialog(bool isMm) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        title: Row(
+          children: [
+            Icon(
+              Icons.support_agent_rounded,
+              color: Theme.of(dialogContext).colorScheme.primary,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                isMm ? 'ဆက်သွယ်ရန်' : 'Contact Us',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isMm
+                      ? 'မေးမြန်းရန် သို့မဟုတ် အကြံပြုရန် အောက်ပါနည်းလမ်းတစ်ခုခုကို နှိပ်၍ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။'
+                      : 'Tap any option below to reach us directly or share your feedback.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _contactActionCard(
+                  dialogContext: dialogContext,
+                  icon: Icons.email_rounded,
+                  accent: const Color(0xFF0284C7),
+                  title: 'Email',
+                  subtitle: const Text(
+                    'palimalafamily@gmail.com',
+                    style: TextStyle(fontSize: 12.5),
+                  ),
+                  badgeText: isMm ? 'ပို့မည်' : 'Mail',
+                  onTap: () => _openContactLink(
+                    dialogContext,
+                    Uri(scheme: 'mailto', path: 'palimalafamily@gmail.com'),
+                    isMm,
+                  ),
+                ),
+                _contactActionCard(
+                  dialogContext: dialogContext,
+                  icon: Icons.phone_in_talk_rounded,
+                  accent: const Color(0xFF7C3AED),
+                  title: 'Viber',
+                  subtitle: const Text(
+                    '+959426882932',
+                    locale: Locale('en', 'US'),
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  badgeText: isMm ? 'ဖွင့်မည်' : 'Open',
+                  onTap: () => _openContactLink(
+                    dialogContext,
+                    Uri(
+                      scheme: 'viber',
+                      host: 'chat',
+                      queryParameters: const {'number': '+959426882932'},
+                    ),
+                    isMm,
+                  ),
+                ),
+                _contactActionCard(
+                  dialogContext: dialogContext,
+                  icon: Icons.chat_rounded,
+                  accent: const Color(0xFF16A34A),
+                  title: 'WhatsApp',
+                  subtitle: const Text(
+                    '+94712104234',
+                    locale: Locale('en', 'US'),
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  badgeText: isMm ? 'ဖွင့်မည်' : 'Open',
+                  onTap: () => _openContactLink(
+                    dialogContext,
+                    Uri.parse('https://wa.me/94712104234'),
+                    isMm,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          FilledButton.tonal(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildDrawer(BuildContext context, bool isMm) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -3021,64 +3216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: Text(isMm ? 'ဆက်သွယ်ရန်' : 'Contact'),
                   onTap: () {
                     Navigator.pop(context);
-                    showDialog(
-                      context: context,
-                      builder: (dialogContext) => AlertDialog(
-                        title: Text(isMm ? 'ဆက်သွယ်ရန်' : 'Contact'),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              isMm
-                                  ? 'မေးမြန်းရန် သို့မဟုတ် အကြံပြုရန် အောက်ပါနည်းလမ်းကို နှိပ်ပါ။'
-                                  : 'Tap an option below to get in touch or share feedback.',
-                            ),
-                            const SizedBox(height: 12),
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.email_outlined),
-                              title: const Text('Email'),
-                              subtitle: const Text('palimalafamily@gmail.com'),
-                              onTap: () => _openContactLink(
-                                dialogContext,
-                                Uri(
-                                  scheme: 'mailto',
-                                  path: 'palimalafamily@gmail.com',
-                                ),
-                                isMm,
-                              ),
-                            ),
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.phone_in_talk_outlined),
-                              title: const Text('Viber'),
-                              subtitle: const Text(
-                                '+959426882932',
-                                locale: Locale('en', 'US'),
-                                style: TextStyle(fontFamily: 'Inter'),
-                              ),
-                              onTap: () => _openContactLink(
-                                dialogContext,
-                                Uri(
-                                  scheme: 'viber',
-                                  host: 'chat',
-                                  queryParameters: const {
-                                    'number': '+959426882932',
-                                  },
-                                ),
-                                isMm,
-                              ),
-                            ),
-                          ],
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(dialogContext),
-                            child: Text(isMm ? 'ပိတ်ပါ' : 'Close'),
-                          ),
-                        ],
-                      ),
-                    );
+                    _showContactDialog(isMm);
                   },
                 ),
               ],
@@ -3130,6 +3268,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ];
 
               return Scaffold(
+                onDrawerChanged: widget.onDrawerChanged,
                 drawer: selectedIndex == 2 ? null : _buildDrawer(context, isMm),
                 appBar: selectedIndex == 2
                     ? null

@@ -97,6 +97,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final ValueNotifier<int> _selectedTab = ValueNotifier<int>(0);
   final ValueNotifier<bool> _isAtRootRoute = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> _isDrawerOpen = ValueNotifier<bool>(false);
   late final _NestedNavObserver _nestedNavObserver =
       _NestedNavObserver(_isAtRootRoute);
   late final ShorebirdUpdateService _shorebird =
@@ -567,6 +568,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     appDataRevision.removeListener(_handleDataChanged);
     _selectedTab.dispose();
     _isAtRootRoute.dispose();
+    _isDrawerOpen.dispose();
     super.dispose();
   }
 
@@ -633,16 +635,19 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                 onThemeChanged: _toggleTheme,
                 onCheckCodeUpdate: () =>
                     _checkForShorebirdUpdate(userInitiated: true),
+                onDrawerChanged: (isOpen) => _isDrawerOpen.value = isOpen,
               ),
             ),
           ),
           bottomNavigationBar: ValueListenableBuilder<bool>(
-            valueListenable: _isAtRootRoute,
-            builder: (context, isAtRoot, _) => ValueListenableBuilder<int>(
-              valueListenable: _selectedTab,
-              builder: (context, selectedIndex, _) =>
-                  (selectedIndex == 2 || !isAtRoot)
-                  ? const SizedBox.shrink()
+            valueListenable: _isDrawerOpen,
+            builder: (context, isDrawerOpen, _) => ValueListenableBuilder<bool>(
+              valueListenable: _isAtRootRoute,
+              builder: (context, isAtRoot, _) => ValueListenableBuilder<int>(
+                valueListenable: _selectedTab,
+                builder: (context, selectedIndex, _) =>
+                    (selectedIndex == 2 || !isAtRoot || isDrawerOpen)
+                    ? const SizedBox.shrink()
                   : SafeArea(
                     top: false,
                     child: Padding(
@@ -732,6 +737,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                     ),
                   ),
               ),
+            ),
           ),
         ),
       ),
