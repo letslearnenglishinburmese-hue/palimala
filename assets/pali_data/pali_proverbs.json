@@ -134,6 +134,168 @@
           "translateEn": "May the true Dhamma last a long time."
         }
       ]
+    },
+    {
+      "titleMm": "မင်္ဂလသုတ်နှင့် မေတ္တာသုတ် ဂါထာတိုများ",
+      "titleEn": "Maṅgala & Metta Sutta Verses",
+      "vocabList": [
+        {
+          "paliMm": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။",
+          "paliRoman": "Asevanā ca bālānaṃ, paṇḍitānañca sevanā.",
+          "translateMm": "လူမိုက်တို့ကို မမှီဝဲခြင်း၊ ပညာရှိတို့ကို မှီဝဲဆည်းကပ်ခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "Not associating with the foolish, and associating with the wise. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "ပတိရူပဒေသဝါသော စ၊ ပုဗ္ဗေ စ ကတပုညတာ။",
+          "paliRoman": "Patirūpadesavāso ca, pubbe ca katapuññatā.",
+          "translateMm": "သင့်တင့်လျောက်ပတ်သော အရပ်၌ နေထိုင်ခြင်း၊ ရှေးကပြုခဲ့သော ကောင်းမှုရှိခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "Living in a suitable place, and having done meritorious deeds in the past. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "ဗာဟုသစ္စဉ္စ သိပ္ပဉ္စ၊ ဝိနယော စ သုသိက္ခိတော။",
+          "paliRoman": "Bāhusaccañca sippañca, vinayo ca susikkhito.",
+          "translateMm": "အကြားအမြင်များခြင်း၊ အတတ်ပညာတတ်မြောက်ခြင်း၊ ကောင်းစွာသင်အပ်သော ကိုယ်ကျင့်တရားရှိခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "Great learning, skill in crafts, and well-trained discipline. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "မာတာပိတု ဥပဋ္ဌာနံ၊ ပုတ္တဒါရဿ သင်္ဂဟော။",
+          "paliRoman": "Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho.",
+          "translateMm": "မိဘနှစ်ပါးကို ပြုစုလုပ်ကျွေးခြင်း၊ သားမယားတို့ကို ချီးမြှောက်ထောက်ပံ့ခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "Supporting one's mother and father, and cherishing spouse and children. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "ခန္တီ စ သောဝစဿတာ၊ သမဏာနဉ္စ ဒဿနံ။",
+          "paliRoman": "Khantī ca sovacassatā, samaṇānañca dassanaṃ.",
+          "translateMm": "သည်းခံခြင်း၊ ဆုံးမလွယ်ခြင်း၊ ရဟန်းသူတော်ကောင်းတို့ကို ဖူးမြင်ရခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "Patience, openness to advice, and seeing noble spiritual practitioners. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "ဖုဋ္ဌဿ လောကဓမ္မေဟိ၊ စိတ္တံ ယဿ န ကမ္ပတိ။",
+          "paliRoman": "Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati.",
+          "translateMm": "လောကဓံတရားတို့နှင့် တွေ့ကြုံသော်လည်း စိတ်မတုန်လှုပ်ခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "A mind unshaken when touched by the ups and downs of the world. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "သုခိနောဝ ခေမိနော ဟောန္တု၊ သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။",
+          "paliRoman": "Sukhinova khemino hontu, sabbasattā bhavantu sukhitattā.",
+          "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ၊ ဘေးကင်းကြပါစေ၊ ကိုယ်စိတ်နှစ်ဖြာ ချမ်းသာကြပါစေ။ (မေတ္တာသုတ်)",
+          "translateEn": "May all beings be happy and safe; may their hearts be wholesome and glad. (Metta Sutta)"
+        },
+        {
+          "paliMm": "မာတာ ယထာ နိယံ ပုတ္တံ၊ အာယုသာ ဧကပုတ္တမနုရက္ခေ။",
+          "paliRoman": "Mātā yathā niyaṃ puttaṃ, āyusā ekaputtamanurakkhe.",
+          "translateMm": "မိခင်သည် မိမိ၏ တစ်ဦးတည်းသောသားကို အသက်ပေး၍ စောင့်ရှောက်သကဲ့သို့ မေတ္တာပွားရာ၏။ (မေတ္တာသုတ်)",
+          "translateEn": "Just as a mother protects her only child with her own life, so cultivate boundless love. (Metta Sutta)"
+        }
+      ]
+    },
+    {
+      "titleMm": "ဇာတ်တော်နှင့် သုတ္တနိပါတ် ဂါထာတိုများ",
+      "titleEn": "Jātaka & Sutta Nipāta Verses",
+      "vocabList": [
+        {
+          "paliMm": "သဒ္ဓီဓ ဝိတ္တံ ပုရိသဿ သေဋ္ဌံ။",
+          "paliRoman": "Saddhīdha vittaṃ purisassa seṭṭhaṃ.",
+          "translateMm": "ဤလောက၌ သဒ္ဓါတရားသည် လူသား၏ အမြတ်ဆုံး ဥစ္စာပစ္စည်းဖြစ်၏။ (သုတ္တနိပါတ်-၁၈၂)",
+          "translateEn": "Faith is a person's highest treasure in this world. (Sn 182)"
+        },
+        {
+          "paliMm": "သုဿူသာ လဘတေ ပညံ။",
+          "paliRoman": "Sussūsā labhate paññaṃ.",
+          "translateMm": "ရိုသေစွာ နာယူလိုစိတ်ရှိခြင်းဖြင့် ပညာဉာဏ်ကို ရရှိ၏။ (သုတ္တနိပါတ်-၁၈၆)",
+          "translateEn": "Through eager, respectful listening, one gains wisdom. (Sn 186)"
+        },
+        {
+          "paliMm": "ဥဋ္ဌာတာ ကမ္မဓေယျသ္မိံ၊ အပ္ပမတ္တော ဝိဓာနဝါ။",
+          "paliRoman": "Uṭṭhātā kammadheyyasmiṃ, appamatto vidhānavā.",
+          "translateMm": "လုပ်ငန်းဆောင်တာ၌ ထကြွလုံ့လရှိသူ၊ မမေ့မလျော့ စီမံတတ်သူသည် ဥစ္စာကိုရ၏။ (သုတ္တနိပါတ်-၁၈၇)",
+          "translateEn": "One who is energetic, heedful, and resourceful in work attains prosperity. (Sn 187)"
+        },
+        {
+          "paliMm": "ကလျာဏကာရီ ကလျာဏံ၊ ပါပကာရီ စ ပါပကံ။",
+          "paliRoman": "Kalyāṇakārī kalyāṇaṃ, pāpakārī ca pāpakaṃ.",
+          "translateMm": "ကောင်းမှုပြုသူသည် ကောင်းကျိုးကိုရ၍၊ မကောင်းမှုပြုသူသည် မကောင်းကျိုးကို ရ၏။ (သံယုတ္တနိကာယ်)",
+          "translateEn": "The doer of good reaps good; the doer of evil reaps evil. (SN 11.10)"
+        },
+        {
+          "paliMm": "ဝါယမေထေဝ ပုရိသော၊ န နိဗ္ဗိန္ဒေယျ ပဏ္ဍိတော။",
+          "paliRoman": "Vāyametheva puriso, na nibbindeyya paṇḍito.",
+          "translateMm": "ယောက်ျားကောင်း ပညာရှိသည် ကြိုးစားအားထုတ်မြဲ အားထုတ်ရာ၏၊ စိတ်ဓာတ်မကျရာ။ (ဇာတက)",
+          "translateEn": "A wise person should keep striving and never give up in despair. (Jātaka)"
+        },
+        {
+          "paliMm": "သီလံ ဗလံ အပ္ပဋိမံ၊ သီလံ အာဝုဓမုတ္တမံ။",
+          "paliRoman": "Sīlaṃ balaṃ appaṭimaṃ, sīlaṃ āvudhamuttamaṃ.",
+          "translateMm": "သီလသည် အတုမရှိသော အားဖြစ်၏၊ သီလသည် အမြတ်ဆုံးသော လက်နက်ဖြစ်၏။ (ဇာတက)",
+          "translateEn": "Virtue is an incomparable strength; virtue is the supreme weapon. (Jātaka)"
+        },
+        {
+          "paliMm": "နိဗ္ဗာနံ ပရမံ သုခံ။",
+          "paliRoman": "Nibbānaṃ paramaṃ sukhaṃ.",
+          "translateMm": "နိဗ္ဗာန်သည် အမြတ်ဆုံးသော ချမ်းသာသုခ ဖြစ်၏။ (ဓမ္မပဒ-၂၀၃)",
+          "translateEn": "Nibbāna is the highest bliss. (Dhp 203)"
+        },
+        {
+          "paliMm": "အတ္တာနဉ္စေ ပိယံ ဇညာ၊ ရက္ခေယျ နံ သုရက္ခိတံ။",
+          "paliRoman": "Attānañce piyaṃ jaññā, rakkheyya naṃ surakkhitaṃ.",
+          "translateMm": "မိမိကိုယ်ကို ချစ်မြတ်နိုးသည်ဟု သိလျှင် မိမိကိုယ်ကို ကောင်းစွာ စောင့်ရှောက်ရာ၏။ (ဓမ္မပဒ-၁၅၇)",
+          "translateEn": "If you hold yourself dear, guard yourself well. (Dhp 157)"
+        }
+      ]
+    },
+    {
+      "titleMm": "နေ့စဉ်ဆုတောင်းမေတ္တာနှင့် ကျင့်ဝတ်ဂါထာတိုများ",
+      "titleEn": "Daily Blessings & Ethical Verses",
+      "vocabList": [
+        {
+          "paliMm": "ဘဝတု သဗ္ဗမင်္ဂလံ၊ ရက္ခန္တု သဗ္ဗဒေဝတာ။",
+          "paliRoman": "Bhavatu sabbamaṅgalaṃ, rakkhantu sabbadevatā.",
+          "translateMm": "မင်္ဂလာအပေါင်း ပြည့်စုံပါစေ၊ နတ်အပေါင်းတို့ စောင့်ရှောက်ကြပါစေ။",
+          "translateEn": "May all blessings be with you; may all guardian devas protect you."
+        },
+        {
+          "paliMm": "သဗ္ဗီတိယော ဝိဝဇ္ဇန္တု၊ သဗ္ဗရောဂေါ ဝိနဿတု။",
+          "paliRoman": "Sabbītiyo vivajjantu, sabbarogo vinassatu.",
+          "translateMm": "ဘေးဥပဒ်အားလုံး ကင်းဝေးပါစေ၊ ရောဂါအားလုံး ပျောက်ကင်းပါစေ။",
+          "translateEn": "May all misfortunes vanish and all illnesses be healed."
+        },
+        {
+          "paliMm": "အဘိဝါဒနသီလိဿ၊ နိစ္စံ ဝုဍ္ဎာပစာယိနော။",
+          "paliRoman": "Abhivādanasīlissa, niccaṃ vuḍḍhāpacāyino.",
+          "translateMm": "ရိုသေရှိခိုးလေ့ရှိသူ၊ ကြီးသူတို့ကို အမြဲအရိုအသေပြုသူအား တရားလေးပါး တိုးပွား၏။ (ဓမ္မပဒ-၁၀၉)",
+          "translateEn": "For one who is respectful and always honors elders, four blessings grow. (Dhp 109)"
+        },
+        {
+          "paliMm": "စတ္တာရော ဓမ္မာ ဝဍ္ဎန္တိ၊ အာယု ဝဏ္ဏော သုခံ ဗလံ။",
+          "paliRoman": "Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṃ balaṃ.",
+          "translateMm": "အသက်ရှည်ခြင်း၊ အဆင်းလှခြင်း၊ ချမ်းသာခြင်း၊ ခွန်အားကြီးခြင်း ဟူသော တရားလေးပါး တိုးပွား၏။ (ဓမ္မပဒ-၁၀၉)",
+          "translateEn": "Four blessings increase: long life, beauty, happiness, and strength. (Dhp 109)"
+        },
+        {
+          "paliMm": "ကာလေန ဓမ္မဿဝနံ၊ ကာလေန ဓမ္မသာကစ္ဆာ။",
+          "paliRoman": "Kālena dhammassavanaṃ, kālena dhammasākacchā.",
+          "translateMm": "သင့်လျော်သောအခါ၌ တရားနာယူခြင်း၊ သင့်လျော်သောအခါ၌ တရားဆွေးနွေးခြင်း။ (မင်္ဂလသုတ်)",
+          "translateEn": "Timely listening to the Dhamma and timely discussion of the Dhamma. (Maṅgala Sutta)"
+        },
+        {
+          "paliMm": "ဓမ္မပီတိ သုခံ သေတိ၊ ဝိပ္ပသန္နေန စေတသာ။",
+          "paliRoman": "Dhammapīti sukhaṃ seti, vippasannena cetasā.",
+          "translateMm": "တရား၌ မွေ့လျော်နှစ်သက်သူသည် ကြည်လင်သောစိတ်ဖြင့် ချမ်းသာစွာ အိပ်စက်ရ၏။ (ဓမ္မပဒ-၇၉)",
+          "translateEn": "One who drinks deeply of the Dhamma sleeps happily with a serene mind. (Dhp 79)"
+        },
+        {
+          "paliMm": "သုခါ သင်္ဃဿ သာမဂ္ဂီ။",
+          "paliRoman": "Sukhā saṅghassa sāmaggī.",
+          "translateMm": "သံဃာအဖွဲ့အစည်း၏ ညီညွတ်ခြင်းသည် ချမ်းသာခြင်း၏ အကြောင်းဖြစ်၏။ (ဓမ္မပဒ-၁၉၄)",
+          "translateEn": "Harmony within the community is a true source of happiness. (Dhp 194)"
+        },
+        {
+          "paliMm": "သဗ္ဗေ တသန္တိ ဒဏ္ဍဿ၊ သဗ္ဗေသံ ဇီဝိတံ ပိယံ။",
+          "paliRoman": "Sabbe tasanti daṇḍassa, sabbesaṃ jīvitaṃ piyaṃ.",
+          "translateMm": "သတ္တဝါအားလုံး တုတ်လက်နက်ကို ကြောက်လန့်ကြ၏၊ အားလုံးအတွက် အသက်သည် ချစ်ခင်မြတ်နိုးဖွယ်ဖြစ်၏။ (ဓမ္မပဒ-၁၃၀)",
+          "translateEn": "All tremble at violence; life is dear to all beings. (Dhp 130)"
+        }
+      ]
     }
   ]
 }

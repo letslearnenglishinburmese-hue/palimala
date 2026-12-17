@@ -8500,6 +8500,306 @@
             }
           }
         ]
+      },
+      {
+        "titleMm": "စိုက်ပျိုးရေးနှင့် ဥယျာဉ်ခြံလုပ်ငန်းဆိုင်ရာ",
+        "titleEn": "Verbs of Farming & Gardening",
+        "vocabList": [
+          {
+            "paliMm": "ကသတိ",
+            "paliRoman": "Kasati",
+            "translateMm": "ထွန်ယက်သည်",
+            "translateEn": "Plows / Tills",
+            "example": {
+              "paliMm": "ကဿကော ပါတော ခေတ္တံ ကသတိ။",
+              "paliRoman": "Kassako pāto khettaṃ kasati.",
+              "translateMm": "လယ်သမားက မနက်စောစော လယ်ကွင်းကို ထွန်ယက်နေတယ်။",
+              "translateEn": "The farmer plows the field in the morning."
+            }
+          },
+          {
+            "paliMm": "ဝပတိ",
+            "paliRoman": "Vapati",
+            "translateMm": "မျိုးစေ့ကြဲသည်",
+            "translateEn": "Sows seeds",
+            "example": {
+              "paliMm": "သော ခေတ္တေ ဓညဗီဇာနိ ဝပတိ။",
+              "paliRoman": "So khette dhaññabījāni vapati.",
+              "translateMm": "သူ လယ်ကွင်းထဲမှာ စပါးမျိုးစေ့တွေ ကြဲချနေတယ်။",
+              "translateEn": "He sows grain seeds in the field."
+            }
+          },
+          {
+            "paliMm": "လာယတိ",
+            "paliRoman": "Lāyati",
+            "translateMm": "ရိတ်သိမ်းသည်",
+            "translateEn": "Reaps / Harvests",
+            "example": {
+              "paliMm": "ကဿကာ ပက္ကံ သဿံ လာယန္တိ။",
+              "paliRoman": "Kassakā pakkaṃ sassaṃ lāyanti.",
+              "translateMm": "လယ်သမားတွေ ရင့်မှည့်နေတဲ့ စပါးတွေကို ရိတ်သိမ်းနေကြတယ်။",
+              "translateEn": "The farmers harvest the ripe crops."
+            }
+          },
+          {
+            "paliMm": "ဩစိနာတိ",
+            "paliRoman": "Ocināti",
+            "translateMm": "ခူးဆွတ်သည်၊ ကောက်ယူသည်",
+            "translateEn": "Picks / Gathers",
+            "example": {
+              "paliMm": "ကညာ ဥယျာနေ ပုပ္ဖာနိ ဩစိနာတိ။",
+              "paliRoman": "Kaññā uyyāne pupphāni ocināti.",
+              "translateMm": "မိန်းကလေးက ဥယျာဉ်ထဲမှာ ပန်းတွေ ခူးဆွတ်နေတယ်။",
+              "translateEn": "The girl gathers flowers in the garden."
+            }
+          },
+          {
+            "paliMm": "သိဉ္စတိ",
+            "paliRoman": "Siñcati",
+            "translateMm": "ရေလောင်းသည်",
+            "translateEn": "Waters / Sprinkles",
+            "example": {
+              "paliMm": "မာလာကာရော ရုက္ခေ ဥဒကေန သိဉ္စတိ။",
+              "paliRoman": "Mālākāro rukkhe udakena siñcati.",
+              "translateMm": "ဥယျာဉ်မှူးက သစ်ပင်တွေကို ရေလောင်းပေးနေတယ်။",
+              "translateEn": "The gardener waters the trees."
+            }
+          },
+          {
+            "paliMm": "ရူဟတိ",
+            "paliRoman": "Rūhati",
+            "translateMm": "ပေါက်ရောက်သည်၊ ကြီးထွားသည်",
+            "translateEn": "Grows / Sprouts",
+            "example": {
+              "paliMm": "ဝဿကာလေ တိဏာနိ ခိပ္ပံ ရူဟန္တိ။",
+              "paliRoman": "Vassakāle tiṇāni khippaṃ rūhanti.",
+              "translateMm": "မိုးရာသီမှာ မြက်ပင်တွေ မြန်မြန် ပေါက်ရောက်ကြီးထွားကြတယ်။",
+              "translateEn": "Grass grows quickly during the rainy season."
+            }
+          },
+          {
+            "paliMm": "ပုပ္ဖတိ",
+            "paliRoman": "Pupphati",
+            "translateMm": "ပန်းပွင့်သည်",
+            "translateEn": "Blooms / Blossoms",
+            "example": {
+              "paliMm": "ပဒုမာနိ သရေ သုန္ဒရံ ပုပ္ဖန္တိ။",
+              "paliRoman": "Padumāni sare sundaraṃ pupphanti.",
+              "translateMm": "ကြာပန်းတွေက ရေကန်ထဲမှာ လှလှပပ ပွင့်နေကြတယ်။",
+              "translateEn": "The lotus flowers bloom beautifully in the pond."
+            }
+          },
+          {
+            "paliMm": "ဥပ္ပါဋေတိ",
+            "paliRoman": "Uppāṭeti",
+            "translateMm": "နုတ်ပယ်သည်၊ အမြစ်နုတ်သည်",
+            "translateEn": "Uproots / Pulls out",
+            "example": {
+              "paliMm": "သော ခေတ္တတော တိဏာနိ ဥပ္ပါဋေတိ။",
+              "paliRoman": "So khettato tiṇāni uppāṭeti.",
+              "translateMm": "သူ လယ်ကွင်းထဲက ပေါင်းမြက်တွေကို နှုတ်ပစ်နေတယ်။",
+              "translateEn": "He pulls out the weeds from the field."
+            }
+          },
+          {
+            "paliMm": "ဂေါပေတိ",
+            "paliRoman": "Gopeti",
+            "translateMm": "စောင့်ရှောက်ထိန်းသိမ်းသည်",
+            "translateEn": "Guards / Tends",
+            "example": {
+              "paliMm": "ဂေါပါလကော ဝနေ ဂါဝေါ ဂေါပေတိ။",
+              "paliRoman": "Gopālako vane gāvo gopeti.",
+              "translateMm": "နွားကျောင်းသားက တောစပ်မှာ နွားတွေကို ထိန်းကျောင်းစောင့်ရှောက်နေတယ်။",
+              "translateEn": "The cowherd tends the cows in the woods."
+            }
+          },
+          {
+            "paliMm": "ပါစေတိ",
+            "paliRoman": "Pāceti",
+            "translateMm": "ကျွဲနွားမောင်းနှင်သည်",
+            "translateEn": "Drives cattle",
+            "example": {
+              "paliMm": "ဂေါပါလော ဒဏ္ဍေန ဂါဝေါ ပါစေတိ။",
+              "paliRoman": "Gopālo daṇḍena gāvo pāceti.",
+              "translateMm": "နွားကျောင်းသားက တုတ်ချောင်းနဲ့ နွားတွေကို မောင်းနှင်နေတယ်။",
+              "translateEn": "The herder drives the cattle with a stick."
+            }
+          },
+          {
+            "paliMm": "မဒ္ဒတိ",
+            "paliRoman": "Maddati",
+            "translateMm": "နင်းနယ်သည်",
+            "translateEn": "Threshes / Treads",
+            "example": {
+              "paliMm": "ဂေါဏာ ခလမဏ္ဍလေ ဓညံ မဒ္ဒန္တိ။",
+              "paliRoman": "Goṇā khalamaṇḍale dhaññaṃ maddanti.",
+              "translateMm": "နွားတွေက တလင်းပြင်မှာ စပါးကို နင်းနယ်နေကြတယ်။",
+              "translateEn": "The oxen thresh the grain on the threshing floor."
+            }
+          },
+          {
+            "paliMm": "ဩပုနာတိ",
+            "paliRoman": "Opunāti",
+            "translateMm": "စပါးလှေ့သည်",
+            "translateEn": "Winnows grain",
+            "example": {
+              "paliMm": "ကဿကော ဝါတေန ဓညံ ဩပုနာတိ။",
+              "paliRoman": "Kassako vātena dhaññaṃ opunāti.",
+              "translateMm": "လယ်သမားက လေနဲ့ စပါးကို လှေ့နေတယ်။",
+              "translateEn": "The farmer winnows the grain in the wind."
+            }
+          }
+        ]
+      },
+      {
+        "titleMm": "အနုပညာ၊ ဂီတနှင့် ကစားခြင်းဆိုင်ရာ",
+        "titleEn": "Verbs of Arts, Music & Play",
+        "vocabList": [
+          {
+            "paliMm": "ဂါယတိ",
+            "paliRoman": "Gāyati",
+            "translateMm": "သီချင်းဆိုသည်",
+            "translateEn": "Sings",
+            "example": {
+              "paliMm": "ကုမာရီ မဓုရံ ဂီတံ ဂါယတိ။",
+              "paliRoman": "Kumārī madhuraṃ gītaṃ gāyati.",
+              "translateMm": "မိန်းကလေးက ချိုသာတဲ့ သီချင်းကို ဆိုနေတယ်။",
+              "translateEn": "The girl sings a sweet song."
+            }
+          },
+          {
+            "paliMm": "နစ္စတိ",
+            "paliRoman": "Naccati",
+            "translateMm": "ကခုန်သည်",
+            "translateEn": "Dances",
+            "example": {
+              "paliMm": "မယူရော ဝဿကာလေ သုန္ဒရံ နစ္စတိ။",
+              "paliRoman": "Mayūro vassakāle sundaraṃ naccati.",
+              "translateMm": "ဥဒေါင်းက မိုးရာသီမှာ လှလှပပ ကခုန်နေတယ်။",
+              "translateEn": "The peacock dances gracefully in the rainy season."
+            }
+          },
+          {
+            "paliMm": "ဝါဒေတိ",
+            "paliRoman": "Vādeti",
+            "translateMm": "တူရိယာတီးမှုတ်သည်",
+            "translateEn": "Plays an instrument",
+            "example": {
+              "paliMm": "ဂန္ဓဗ္ဗော ဝီဏံ သုဋ္ဌု ဝါဒေတိ။",
+              "paliRoman": "Gandhabbo vīṇaṃ suṭṭhu vādeti.",
+              "translateMm": "ဂီတပညာရှင်က စောင်းကို ကျွမ်းကျင်စွာ တီးခတ်နေတယ်။",
+              "translateEn": "The musician plays the lute skillfully."
+            }
+          },
+          {
+            "paliMm": "ကီဠတိ",
+            "paliRoman": "Kīḷati",
+            "translateMm": "ကစားသည်",
+            "translateEn": "Plays",
+            "example": {
+              "paliMm": "ဒါရကာ ဥယျာနေ သုခေန ကီဠန္တိ။",
+              "paliRoman": "Dārakā uyyāne sukhena kīḷanti.",
+              "translateMm": "ကလေးငယ်တွေ ဥယျာဉ်ထဲမှာ ပျော်ပျော်ရွှင်ရွှင် ကစားနေကြတယ်။",
+              "translateEn": "The children play happily in the park."
+            }
+          },
+          {
+            "paliMm": "ဟသတိ",
+            "paliRoman": "Hasati",
+            "translateMm": "ရယ်မောသည်",
+            "translateEn": "Laughs / Smiles",
+            "example": {
+              "paliMm": "မိတ္တာ သမာဂမေ မုဒုကံ ဟသန္တိ။",
+              "paliRoman": "Mittā samāgame mudukaṃ hasanti.",
+              "translateMm": "မိတ်ဆွေတွေ တွေ့ဆုံပွဲမှာ ပြုံးရယ်နေကြတယ်။",
+              "translateEn": "The friends laugh gently at the gathering."
+            }
+          },
+          {
+            "paliMm": "အာလိခတိ",
+            "paliRoman": "Ālikhati",
+            "translateMm": "ပန်းချီရေးဆွဲသည်",
+            "translateEn": "Draws / Paints",
+            "example": {
+              "paliMm": "စိတ္တကာရော ဘိတ္တိယံ ပဒုမံ အာလိခတိ။",
+              "paliRoman": "Cittakāro bhittiyaṃ padumaṃ ālikhati.",
+              "translateMm": "ပန်းချီဆရာက နံရံပေါ်မှာ ကြာပန်းပုံ ရေးဆွဲနေတယ်။",
+              "translateEn": "The painter draws a lotus on the wall."
+            }
+          },
+          {
+            "paliMm": "တစ္ဆတိ",
+            "paliRoman": "Tacchati",
+            "translateMm": "ပန်းပုထုသည်၊ ရွေသည်",
+            "translateEn": "Carves / Planes wood",
+            "example": {
+              "paliMm": "ဝဍ္ဎကီ ဒါရုံ သုဋ္ဌု တစ္ဆတိ။",
+              "paliRoman": "Vaḍḍhakī dāruṃ suṭṭhu tacchati.",
+              "translateMm": "လက်သမားက သစ်သားကို သေသေသပ်သပ် ရွေထွင်းနေတယ်။",
+              "translateEn": "The carpenter carves the wood neatly."
+            }
+          },
+          {
+            "paliMm": "သိဗ္ဗတိ",
+            "paliRoman": "Sibbati",
+            "translateMm": "အပ်ချုပ်သည်",
+            "translateEn": "Sews / Stitches",
+            "example": {
+              "paliMm": "ဘိက္ခု နဝံ စီဝရံ သိဗ္ဗတိ။",
+              "paliRoman": "Bhikkhu navaṃ cīvaraṃ sibbati.",
+              "translateMm": "ရဟန်းတော်က သင်္ကန်းအသစ်ကို ချုပ်လုပ်နေတယ်။",
+              "translateEn": "The monk sews a new robe."
+            }
+          },
+          {
+            "paliMm": "ဂန္ထတိ",
+            "paliRoman": "Ganthati",
+            "translateMm": "ပန်းကုံးသီသည်",
+            "translateEn": "Weaves a garland",
+            "example": {
+              "paliMm": "မာလာကာရော သုဂန္ဓံ မာလံ ဂန္ထတိ။",
+              "paliRoman": "Mālākāro sugandhaṃ mālaṃ ganthati.",
+              "translateMm": "ပန်းသည်က မွှေးကြိုင်တဲ့ ပန်းကုံးကို သီကုံးနေတယ်။",
+              "translateEn": "The florist weaves a fragrant garland."
+            }
+          },
+          {
+            "paliMm": "အလင်္ကရောတိ",
+            "paliRoman": "Alaṅkaroti",
+            "translateMm": "တန်ဆာဆင်သည်",
+            "translateEn": "Decorates / Adorns",
+            "example": {
+              "paliMm": "ဂါမဝါသိနော ပုပ္ဖေဟိ မဏ္ဍပံ အလင်္ကရောန္တိ။",
+              "paliRoman": "Gāmavāsino pupphehi maṇḍapaṃ alaṅkaronti.",
+              "translateMm": "ရွာသူရွာသားတွေက မဏ္ဍပ်ကို ပန်းတွေနဲ့ အလှဆင်နေကြတယ်။",
+              "translateEn": "The villagers decorate the pavilion with flowers."
+            }
+          },
+          {
+            "paliMm": "ဓမတိ",
+            "paliRoman": "Dhamati",
+            "translateMm": "ပလွေ/ခရုသင်း မှုတ်သည်",
+            "translateEn": "Blows a horn / flute",
+            "example": {
+              "paliMm": "သော ဥဿဝေ သင်္ခံ ဓမတိ။",
+              "paliRoman": "So ussave saṅkhaṃ dhamati.",
+              "translateMm": "သူ ပွဲတော်မှာ ခရုသင်းမှုတ်နေတယ်။",
+              "translateEn": "He blows the conch shell at the festival."
+            }
+          },
+          {
+            "paliMm": "ပဟသတိ",
+            "paliRoman": "Pahasati",
+            "translateMm": "ရွှင်လန်းစွာ ပြုံးရယ်သည်",
+            "translateEn": "Laughs joyfully",
+            "example": {
+              "paliMm": "သိဿာ သုဘာသိတံ သုတွာ ပဟသန္တိ။",
+              "paliRoman": "Sissā subhāsitaṃ sutvā pahasanti.",
+              "translateMm": "တပည့်တွေက စကားကောင်းကို ကြားပြီး ဝမ်းသာအားရ ပြုံးရယ်ကြတယ်။",
+              "translateEn": "Hearing the wise saying, the students smile joyfully."
+            }
+          }
+        ]
       }
     ]
   },
@@ -9974,6 +10274,156 @@
               "paliRoman": "Vassakāle sabbā pokkharaṇiyo sītalena udakena puṇṇā honti.",
               "translateMm": "မိုးရာသီမှာ ရေကန်အားလုံး အေးမြတဲ့ရေတွေနဲ့ ပြည့်လျှံနေတယ်။",
               "translateEn": "In the rainy season, all the ponds are full of cool water."
+            }
+          }
+        ]
+      },
+      {
+        "titleMm": "လူမှုရေး၊ စီးပွားရေးနှင့် အဆင့်အတန်းပြ နာမဝိသေသနများ",
+        "titleEn": "Social, Wealth & Status Adjectives",
+        "vocabList": [
+          {
+            "paliMm": "ဓနဝန္တ",
+            "paliRoman": "Dhanavanta",
+            "translateMm": "ချမ်းသာကြွယ်ဝသော",
+            "translateEn": "Wealthy, rich",
+            "example": {
+              "paliMm": "ဓနဝန္တော သေဋ္ဌီ ယာစကာနံ ဒါနံ ဒေတိ။",
+              "paliRoman": "Dhanavanto seṭṭhī yācakānaṃ dānaṃ deti.",
+              "translateMm": "ချမ်းသာကြွယ်ဝတဲ့ သူဌေးက ဆင်းရဲသားတွေကို အလှူပေးနေတယ်။",
+              "translateEn": "The wealthy merchant gives charity to those in need."
+            }
+          },
+          {
+            "paliMm": "ဒလိဒ္ဒ",
+            "paliRoman": "Dalidda",
+            "translateMm": "ဆင်းရဲနွမ်းပါးသော",
+            "translateEn": "Poor, destitute",
+            "example": {
+              "paliMm": "မယံ ဒလိဒ္ဒေ ဇနေ ကရုဏာယ သင်္ဂဏှာမ။",
+              "paliRoman": "Mayaṃ dalidde jane karuṇāya saṅgaṇhāma.",
+              "translateMm": "ငါတို့ ဆင်းရဲနွမ်းပါးသူတွေကို ကရုဏာနဲ့ ကူညီစောင့်ရှောက်ကြမယ်။",
+              "translateEn": "We compassionately support poor people."
+            }
+          },
+          {
+            "paliMm": "ဝိဿုတ",
+            "paliRoman": "Vissuta",
+            "translateMm": "ထင်ရှားကျော်ကြားသော",
+            "translateEn": "Famous, renowned",
+            "example": {
+              "paliMm": "သော ဝိဿုတော အာစရိယော တက္ကသီလာယံ ဝသတိ။",
+              "paliRoman": "So vissuto ācariyo takkasīlāyaṃ vasati.",
+              "translateMm": "အဲဒီ ထင်ရှားကျော်ကြားတဲ့ ဆရာက တက္ကသိုလ်မှာ နေထိုင်တယ်။",
+              "translateEn": "That renowned teacher lives at the university."
+            }
+          },
+          {
+            "paliMm": "ပိယ",
+            "paliRoman": "Piya",
+            "translateMm": "ချစ်ခင်နှစ်သက်ဖွယ်ဖြစ်သော",
+            "translateEn": "Dear, beloved",
+            "example": {
+              "paliMm": "ပိယော မိတ္တော အာပဒါယံ န ဇဟာတိ။",
+              "paliRoman": "Piyo mitto āpadāyaṃ na jahāti.",
+              "translateMm": "ချစ်ခင်ရတဲ့ မိတ်ဆွေက ဒုက္ခရောက်ချိန်မှာ စွန့်ခွာမသွားဘူး။",
+              "translateEn": "A dear friend does not abandon you in trouble."
+            }
+          },
+          {
+            "paliMm": "ပူဇနီယ",
+            "paliRoman": "Pūjanīya",
+            "translateMm": "ပူဇော်ထိုက်သော",
+            "translateEn": "Venerable, worthy of honor",
+            "example": {
+              "paliMm": "မာတာပိတရော စ အာစရိယာ စ ပူဇနီယာ ဟောန္တိ။",
+              "paliRoman": "Mātāpitaro ca ācariyā ca pūjanīyā honti.",
+              "translateMm": "မိဘနှစ်ပါးနဲ့ ဆရာသမားတွေဟာ ပူဇော်ထိုက်သူတွေ ဖြစ်ကြတယ်။",
+              "translateEn": "Parents and teachers are worthy of veneration."
+            }
+          },
+          {
+            "paliMm": "သမဂ္ဂ",
+            "paliRoman": "Samagga",
+            "translateMm": "ညီညွတ်သော",
+            "translateEn": "United, harmonious",
+            "example": {
+              "paliMm": "သမဂ္ဂါ ဂါမဝါသိနော သုခေန ဝိဟရန္တိ။",
+              "paliRoman": "Samaggā gāmavāsino sukhena viharanti.",
+              "translateMm": "ညီညွတ်ကြတဲ့ ရွာသူရွာသားတွေဟာ ချမ်းသာစွာ နေထိုင်ကြတယ်။",
+              "translateEn": "United villagers live together in peace."
+            }
+          },
+          {
+            "paliMm": "အာဂန္တုက",
+            "paliRoman": "Āgantuka",
+            "translateMm": "ဧည့်သည်ဖြစ်သော",
+            "translateEn": "Visiting, guest",
+            "example": {
+              "paliMm": "မယံ အာဂန္တုကေ ဘိက္ခူ သက္ကစ္စံ ဥပဋ္ဌဟာမ။",
+              "paliRoman": "Mayaṃ āgantuke bhikkhū sakkaccaṃ upaṭṭhahāma.",
+              "translateMm": "ငါတို့ ဧည့်သည်ရဟန်းတော်တွေကို ရိုသေစွာ ပြုစုဧည့်ခံကြတယ်။",
+              "translateEn": "We respectfully attend to visiting monks."
+            }
+          },
+          {
+            "paliMm": "အာဝါသိက",
+            "paliRoman": "Āvāsika",
+            "translateMm": "ကျောင်းနေ / ဒေသခံဖြစ်သော",
+            "translateEn": "Resident, local",
+            "example": {
+              "paliMm": "အာဝါသိကော ထေရော ဝိဟာရံ သုဋ္ဌု ရက္ခတိ။",
+              "paliRoman": "Āvāsiko thero vihāraṃ suṭṭhu rakkhati.",
+              "translateMm": "ကျောင်းထိုင်မထေရ်က ကျောင်းတိုက်ကို ကောင်းစွာ စောင့်ရှောက်တယ်။",
+              "translateEn": "The resident elder takes good care of the monastery."
+            }
+          },
+          {
+            "paliMm": "ကုလီန",
+            "paliRoman": "Kulīna",
+            "translateMm": "အမျိုးမြတ်သော",
+            "translateEn": "Of noble family, well-born",
+            "example": {
+              "paliMm": "ကုလီနော ပုရိသော နိစ္စံ သာဓုဝစနံ ဘာသတိ။",
+              "paliRoman": "Kulīno puriso niccaṃ sādhuvacanaṃ bhāsati.",
+              "translateMm": "အမျိုးမြတ်တဲ့ ယောက်ျားက အမြဲတမ်း ယဉ်ကျေးတဲ့စကားကို ပြောဆိုတယ်။",
+              "translateEn": "A well-bred person always speaks courteous words."
+            }
+          },
+          {
+            "paliMm": "ဗဟုဿုတ",
+            "paliRoman": "Bahussuta",
+            "translateMm": "အကြားအမြင်များသော",
+            "translateEn": "Learned, well-educated",
+            "example": {
+              "paliMm": "ဗဟုဿုတော ပဏ္ဍိတော ဂမ္ဘီရံ ပဉှံ ဝိဿဇ္ဇေတိ။",
+              "paliRoman": "Bahussuto paṇḍito gambhīraṃ pañhaṃ vissajjeti.",
+              "translateMm": "အကြားအမြင်များတဲ့ ပညာရှိက နက်နဲတဲ့မေးခွန်းကို ဖြေရှင်းပေးတယ်။",
+              "translateEn": "The learned scholar answers the profound question."
+            }
+          },
+          {
+            "paliMm": "သုဟဒ",
+            "paliRoman": "Suhada",
+            "translateMm": "စိတ်ကောင်းနှလုံးကောင်းရှိသော",
+            "translateEn": "Kind-hearted, friendly",
+            "example": {
+              "paliMm": "သုဟဒေါ မိတ္တော သဗ္ဗေသံ ဟိတံ ဣစ္ဆတိ။",
+              "paliRoman": "Suhado mitto sabbesaṃ hitaṃ icchati.",
+              "translateMm": "စိတ်ကောင်းရှိတဲ့ မိတ်ဆွေက အားလုံးရဲ့အကျိုးကို လိုလားတယ်။",
+              "translateEn": "A kind-hearted friend wishes for everyone's welfare."
+            }
+          },
+          {
+            "paliMm": "အနာထ",
+            "paliRoman": "Anātha",
+            "translateMm": "ကိုးကွယ်ရာမဲ့သော",
+            "translateEn": "Helpless, unprotected",
+            "example": {
+              "paliMm": "သပ္ပုရိသာ အနာထာနံ ဒါရကာနံ သရဏံ ဟောန္တိ။",
+              "paliRoman": "Sappurisā anāthānaṃ dārakānaṃ saraṇaṃ honti.",
+              "translateMm": "သူတော်ကောင်းတွေဟာ ကိုးကွယ်ရာမဲ့တဲ့ ကလေးငယ်တွေရဲ့ အားကိုးရာဖြစ်ကြတယ်။",
+              "translateEn": "Good people become a refuge for unprotected children."
             }
           }
         ]
@@ -16898,6 +17348,168 @@
             "paliRoman": "Ciraṃ tiṭṭhatu saddhammo.",
             "translateMm": "သူတော်ကောင်းတရား အကြာကြီး တည်တံ့ပါစေ။",
             "translateEn": "May the true Dhamma last a long time."
+          }
+        ]
+      },
+      {
+        "titleMm": "မင်္ဂလသုတ်နှင့် မေတ္တာသုတ် ဂါထာတိုများ",
+        "titleEn": "Maṅgala & Metta Sutta Verses",
+        "vocabList": [
+          {
+            "paliMm": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။",
+            "paliRoman": "Asevanā ca bālānaṃ, paṇḍitānañca sevanā.",
+            "translateMm": "လူမိုက်တို့ကို မမှီဝဲခြင်း၊ ပညာရှိတို့ကို မှီဝဲဆည်းကပ်ခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "Not associating with the foolish, and associating with the wise. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "ပတိရူပဒေသဝါသော စ၊ ပုဗ္ဗေ စ ကတပုညတာ။",
+            "paliRoman": "Patirūpadesavāso ca, pubbe ca katapuññatā.",
+            "translateMm": "သင့်တင့်လျောက်ပတ်သော အရပ်၌ နေထိုင်ခြင်း၊ ရှေးကပြုခဲ့သော ကောင်းမှုရှိခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "Living in a suitable place, and having done meritorious deeds in the past. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "ဗာဟုသစ္စဉ္စ သိပ္ပဉ္စ၊ ဝိနယော စ သုသိက္ခိတော။",
+            "paliRoman": "Bāhusaccañca sippañca, vinayo ca susikkhito.",
+            "translateMm": "အကြားအမြင်များခြင်း၊ အတတ်ပညာတတ်မြောက်ခြင်း၊ ကောင်းစွာသင်အပ်သော ကိုယ်ကျင့်တရားရှိခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "Great learning, skill in crafts, and well-trained discipline. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "မာတာပိတု ဥပဋ္ဌာနံ၊ ပုတ္တဒါရဿ သင်္ဂဟော။",
+            "paliRoman": "Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho.",
+            "translateMm": "မိဘနှစ်ပါးကို ပြုစုလုပ်ကျွေးခြင်း၊ သားမယားတို့ကို ချီးမြှောက်ထောက်ပံ့ခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "Supporting one's mother and father, and cherishing spouse and children. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "ခန္တီ စ သောဝစဿတာ၊ သမဏာနဉ္စ ဒဿနံ။",
+            "paliRoman": "Khantī ca sovacassatā, samaṇānañca dassanaṃ.",
+            "translateMm": "သည်းခံခြင်း၊ ဆုံးမလွယ်ခြင်း၊ ရဟန်းသူတော်ကောင်းတို့ကို ဖူးမြင်ရခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "Patience, openness to advice, and seeing noble spiritual practitioners. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "ဖုဋ္ဌဿ လောကဓမ္မေဟိ၊ စိတ္တံ ယဿ န ကမ္ပတိ။",
+            "paliRoman": "Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati.",
+            "translateMm": "လောကဓံတရားတို့နှင့် တွေ့ကြုံသော်လည်း စိတ်မတုန်လှုပ်ခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "A mind unshaken when touched by the ups and downs of the world. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "သုခိနောဝ ခေမိနော ဟောန္တု၊ သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။",
+            "paliRoman": "Sukhinova khemino hontu, sabbasattā bhavantu sukhitattā.",
+            "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ၊ ဘေးကင်းကြပါစေ၊ ကိုယ်စိတ်နှစ်ဖြာ ချမ်းသာကြပါစေ။ (မေတ္တာသုတ်)",
+            "translateEn": "May all beings be happy and safe; may their hearts be wholesome and glad. (Metta Sutta)"
+          },
+          {
+            "paliMm": "မာတာ ယထာ နိယံ ပုတ္တံ၊ အာယုသာ ဧကပုတ္တမနုရက္ခေ။",
+            "paliRoman": "Mātā yathā niyaṃ puttaṃ, āyusā ekaputtamanurakkhe.",
+            "translateMm": "မိခင်သည် မိမိ၏ တစ်ဦးတည်းသောသားကို အသက်ပေး၍ စောင့်ရှောက်သကဲ့သို့ မေတ္တာပွားရာ၏။ (မေတ္တာသုတ်)",
+            "translateEn": "Just as a mother protects her only child with her own life, so cultivate boundless love. (Metta Sutta)"
+          }
+        ]
+      },
+      {
+        "titleMm": "ဇာတ်တော်နှင့် သုတ္တနိပါတ် ဂါထာတိုများ",
+        "titleEn": "Jātaka & Sutta Nipāta Verses",
+        "vocabList": [
+          {
+            "paliMm": "သဒ္ဓီဓ ဝိတ္တံ ပုရိသဿ သေဋ္ဌံ။",
+            "paliRoman": "Saddhīdha vittaṃ purisassa seṭṭhaṃ.",
+            "translateMm": "ဤလောက၌ သဒ္ဓါတရားသည် လူသား၏ အမြတ်ဆုံး ဥစ္စာပစ္စည်းဖြစ်၏။ (သုတ္တနိပါတ်-၁၈၂)",
+            "translateEn": "Faith is a person's highest treasure in this world. (Sn 182)"
+          },
+          {
+            "paliMm": "သုဿူသာ လဘတေ ပညံ။",
+            "paliRoman": "Sussūsā labhate paññaṃ.",
+            "translateMm": "ရိုသေစွာ နာယူလိုစိတ်ရှိခြင်းဖြင့် ပညာဉာဏ်ကို ရရှိ၏။ (သုတ္တနိပါတ်-၁၈၆)",
+            "translateEn": "Through eager, respectful listening, one gains wisdom. (Sn 186)"
+          },
+          {
+            "paliMm": "ဥဋ္ဌာတာ ကမ္မဓေယျသ္မိံ၊ အပ္ပမတ္တော ဝိဓာနဝါ။",
+            "paliRoman": "Uṭṭhātā kammadheyyasmiṃ, appamatto vidhānavā.",
+            "translateMm": "လုပ်ငန်းဆောင်တာ၌ ထကြွလုံ့လရှိသူ၊ မမေ့မလျော့ စီမံတတ်သူသည် ဥစ္စာကိုရ၏။ (သုတ္တနိပါတ်-၁၈၇)",
+            "translateEn": "One who is energetic, heedful, and resourceful in work attains prosperity. (Sn 187)"
+          },
+          {
+            "paliMm": "ကလျာဏကာရီ ကလျာဏံ၊ ပါပကာရီ စ ပါပကံ။",
+            "paliRoman": "Kalyāṇakārī kalyāṇaṃ, pāpakārī ca pāpakaṃ.",
+            "translateMm": "ကောင်းမှုပြုသူသည် ကောင်းကျိုးကိုရ၍၊ မကောင်းမှုပြုသူသည် မကောင်းကျိုးကို ရ၏။ (သံယုတ္တနိကာယ်)",
+            "translateEn": "The doer of good reaps good; the doer of evil reaps evil. (SN 11.10)"
+          },
+          {
+            "paliMm": "ဝါယမေထေဝ ပုရိသော၊ န နိဗ္ဗိန္ဒေယျ ပဏ္ဍိတော။",
+            "paliRoman": "Vāyametheva puriso, na nibbindeyya paṇḍito.",
+            "translateMm": "ယောက်ျားကောင်း ပညာရှိသည် ကြိုးစားအားထုတ်မြဲ အားထုတ်ရာ၏၊ စိတ်ဓာတ်မကျရာ။ (ဇာတက)",
+            "translateEn": "A wise person should keep striving and never give up in despair. (Jātaka)"
+          },
+          {
+            "paliMm": "သီလံ ဗလံ အပ္ပဋိမံ၊ သီလံ အာဝုဓမုတ္တမံ။",
+            "paliRoman": "Sīlaṃ balaṃ appaṭimaṃ, sīlaṃ āvudhamuttamaṃ.",
+            "translateMm": "သီလသည် အတုမရှိသော အားဖြစ်၏၊ သီလသည် အမြတ်ဆုံးသော လက်နက်ဖြစ်၏။ (ဇာတက)",
+            "translateEn": "Virtue is an incomparable strength; virtue is the supreme weapon. (Jātaka)"
+          },
+          {
+            "paliMm": "နိဗ္ဗာနံ ပရမံ သုခံ။",
+            "paliRoman": "Nibbānaṃ paramaṃ sukhaṃ.",
+            "translateMm": "နိဗ္ဗာန်သည် အမြတ်ဆုံးသော ချမ်းသာသုခ ဖြစ်၏။ (ဓမ္မပဒ-၂၀၃)",
+            "translateEn": "Nibbāna is the highest bliss. (Dhp 203)"
+          },
+          {
+            "paliMm": "အတ္တာနဉ္စေ ပိယံ ဇညာ၊ ရက္ခေယျ နံ သုရက္ခိတံ။",
+            "paliRoman": "Attānañce piyaṃ jaññā, rakkheyya naṃ surakkhitaṃ.",
+            "translateMm": "မိမိကိုယ်ကို ချစ်မြတ်နိုးသည်ဟု သိလျှင် မိမိကိုယ်ကို ကောင်းစွာ စောင့်ရှောက်ရာ၏။ (ဓမ္မပဒ-၁၅၇)",
+            "translateEn": "If you hold yourself dear, guard yourself well. (Dhp 157)"
+          }
+        ]
+      },
+      {
+        "titleMm": "နေ့စဉ်ဆုတောင်းမေတ္တာနှင့် ကျင့်ဝတ်ဂါထာတိုများ",
+        "titleEn": "Daily Blessings & Ethical Verses",
+        "vocabList": [
+          {
+            "paliMm": "ဘဝတု သဗ္ဗမင်္ဂလံ၊ ရက္ခန္တု သဗ္ဗဒေဝတာ။",
+            "paliRoman": "Bhavatu sabbamaṅgalaṃ, rakkhantu sabbadevatā.",
+            "translateMm": "မင်္ဂလာအပေါင်း ပြည့်စုံပါစေ၊ နတ်အပေါင်းတို့ စောင့်ရှောက်ကြပါစေ။",
+            "translateEn": "May all blessings be with you; may all guardian devas protect you."
+          },
+          {
+            "paliMm": "သဗ္ဗီတိယော ဝိဝဇ္ဇန္တု၊ သဗ္ဗရောဂေါ ဝိနဿတု။",
+            "paliRoman": "Sabbītiyo vivajjantu, sabbarogo vinassatu.",
+            "translateMm": "ဘေးဥပဒ်အားလုံး ကင်းဝေးပါစေ၊ ရောဂါအားလုံး ပျောက်ကင်းပါစေ။",
+            "translateEn": "May all misfortunes vanish and all illnesses be healed."
+          },
+          {
+            "paliMm": "အဘိဝါဒနသီလိဿ၊ နိစ္စံ ဝုဍ္ဎာပစာယိနော။",
+            "paliRoman": "Abhivādanasīlissa, niccaṃ vuḍḍhāpacāyino.",
+            "translateMm": "ရိုသေရှိခိုးလေ့ရှိသူ၊ ကြီးသူတို့ကို အမြဲအရိုအသေပြုသူအား တရားလေးပါး တိုးပွား၏။ (ဓမ္မပဒ-၁၀၉)",
+            "translateEn": "For one who is respectful and always honors elders, four blessings grow. (Dhp 109)"
+          },
+          {
+            "paliMm": "စတ္တာရော ဓမ္မာ ဝဍ္ဎန္တိ၊ အာယု ဝဏ္ဏော သုခံ ဗလံ။",
+            "paliRoman": "Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṃ balaṃ.",
+            "translateMm": "အသက်ရှည်ခြင်း၊ အဆင်းလှခြင်း၊ ချမ်းသာခြင်း၊ ခွန်အားကြီးခြင်း ဟူသော တရားလေးပါး တိုးပွား၏။ (ဓမ္မပဒ-၁၀၉)",
+            "translateEn": "Four blessings increase: long life, beauty, happiness, and strength. (Dhp 109)"
+          },
+          {
+            "paliMm": "ကာလေန ဓမ္မဿဝနံ၊ ကာလေန ဓမ္မသာကစ္ဆာ။",
+            "paliRoman": "Kālena dhammassavanaṃ, kālena dhammasākacchā.",
+            "translateMm": "သင့်လျော်သောအခါ၌ တရားနာယူခြင်း၊ သင့်လျော်သောအခါ၌ တရားဆွေးနွေးခြင်း။ (မင်္ဂလသုတ်)",
+            "translateEn": "Timely listening to the Dhamma and timely discussion of the Dhamma. (Maṅgala Sutta)"
+          },
+          {
+            "paliMm": "ဓမ္မပီတိ သုခံ သေတိ၊ ဝိပ္ပသန္နေန စေတသာ။",
+            "paliRoman": "Dhammapīti sukhaṃ seti, vippasannena cetasā.",
+            "translateMm": "တရား၌ မွေ့လျော်နှစ်သက်သူသည် ကြည်လင်သောစိတ်ဖြင့် ချမ်းသာစွာ အိပ်စက်ရ၏။ (ဓမ္မပဒ-၇၉)",
+            "translateEn": "One who drinks deeply of the Dhamma sleeps happily with a serene mind. (Dhp 79)"
+          },
+          {
+            "paliMm": "သုခါ သင်္ဃဿ သာမဂ္ဂီ။",
+            "paliRoman": "Sukhā saṅghassa sāmaggī.",
+            "translateMm": "သံဃာအဖွဲ့အစည်း၏ ညီညွတ်ခြင်းသည် ချမ်းသာခြင်း၏ အကြောင်းဖြစ်၏။ (ဓမ္မပဒ-၁၉၄)",
+            "translateEn": "Harmony within the community is a true source of happiness. (Dhp 194)"
+          },
+          {
+            "paliMm": "သဗ္ဗေ တသန္တိ ဒဏ္ဍဿ၊ သဗ္ဗေသံ ဇီဝိတံ ပိယံ။",
+            "paliRoman": "Sabbe tasanti daṇḍassa, sabbesaṃ jīvitaṃ piyaṃ.",
+            "translateMm": "သတ္တဝါအားလုံး တုတ်လက်နက်ကို ကြောက်လန့်ကြ၏၊ အားလုံးအတွက် အသက်သည် ချစ်ခင်မြတ်နိုးဖွယ်ဖြစ်၏။ (ဓမ္မပဒ-၁၃၀)",
+            "translateEn": "All tremble at violence; life is dear to all beings. (Dhp 130)"
           }
         ]
       }

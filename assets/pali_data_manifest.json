@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17T12:06:36.005087Z",
+  "version": "2026-12-17T12:12:33.542949Z",
   "datasets": [
     {
       "id": "nouns",
@@ -18,8 +18,8 @@
       "icon": "directions_run_rounded",
       "asset": "assets/pali_data/verbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/verbs.json",
-      "sha256": "cf986d5c637efc5946422f03efe38984ca447c0bba9eb5050b8525b49b8c9ee3",
-      "bytes": 215435
+      "sha256": "f4be71f9debba8868c8fd983b288774e02550f55cb2109b274fde0354f376f7f",
+      "bytes": 231640
     },
     {
       "id": "adjectives",
@@ -28,8 +28,8 @@
       "icon": "auto_awesome_rounded",
       "asset": "assets/pali_data/adjectives.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/adjectives.json",
-      "sha256": "bb69efe2bc0d2c32d068cb5ba75729906667e8553c9c110324fecb4bf1070d8a",
-      "bytes": 80515
+      "sha256": "48b1a53f38f12656e61fbe0117e0fa6e283f2d10edb3cbbae5146910dbd943f4",
+      "bytes": 89651
     },
     {
       "id": "adverbs",
@@ -128,8 +128,8 @@
       "icon": "auto_awesome_rounded",
       "asset": "assets/pali_data/pali_proverbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_proverbs.json",
-      "sha256": "83fe3989380c5925c09be4edfb4f8c38c949ada52704dd9b8fb2fc9d3a9c0a8c",
-      "bytes": 9785
+      "sha256": "9a7a3a611175ae3dd22ff79a5e9f8d42304b756118f93d22aeaa025541563f8e",
+      "bytes": 24464
     }
   ]
 }

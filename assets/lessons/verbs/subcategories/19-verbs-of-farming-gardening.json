@@ -1,0 +1,150 @@
+{
+  "titleMm": "စိုက်ပျိုးရေးနှင့် ဥယျာဉ်ခြံလုပ်ငန်းဆိုင်ရာ",
+  "titleEn": "Verbs of Farming & Gardening",
+  "vocabList": [
+    {
+      "paliMm": "ကသတိ",
+      "paliRoman": "Kasati",
+      "translateMm": "ထွန်ယက်သည်",
+      "translateEn": "Plows / Tills",
+      "example": {
+        "paliMm": "ကဿကော ပါတော ခေတ္တံ ကသတိ။",
+        "paliRoman": "Kassako pāto khettaṃ kasati.",
+        "translateMm": "လယ်သမားက မနက်စောစော လယ်ကွင်းကို ထွန်ယက်နေတယ်။",
+        "translateEn": "The farmer plows the field in the morning."
+      }
+    },
+    {
+      "paliMm": "ဝပတိ",
+      "paliRoman": "Vapati",
+      "translateMm": "မျိုးစေ့ကြဲသည်",
+      "translateEn": "Sows seeds",
+      "example": {
+        "paliMm": "သော ခေတ္တေ ဓညဗီဇာနိ ဝပတိ။",
+        "paliRoman": "So khette dhaññabījāni vapati.",
+        "translateMm": "သူ လယ်ကွင်းထဲမှာ စပါးမျိုးစေ့တွေ ကြဲချနေတယ်။",
+        "translateEn": "He sows grain seeds in the field."
+      }
+    },
+    {
+      "paliMm": "လာယတိ",
+      "paliRoman": "Lāyati",
+      "translateMm": "ရိတ်သိမ်းသည်",
+      "translateEn": "Reaps / Harvests",
+      "example": {
+        "paliMm": "ကဿကာ ပက္ကံ သဿံ လာယန္တိ။",
+        "paliRoman": "Kassakā pakkaṃ sassaṃ lāyanti.",
+        "translateMm": "လယ်သမားတွေ ရင့်မှည့်နေတဲ့ စပါးတွေကို ရိတ်သိမ်းနေကြတယ်။",
+        "translateEn": "The farmers harvest the ripe crops."
+      }
+    },
+    {
+      "paliMm": "ဩစိနာတိ",
+      "paliRoman": "Ocināti",
+      "translateMm": "ခူးဆွတ်သည်၊ ကောက်ယူသည်",
+      "translateEn": "Picks / Gathers",
+      "example": {
+        "paliMm": "ကညာ ဥယျာနေ ပုပ္ဖာနိ ဩစိနာတိ။",
+        "paliRoman": "Kaññā uyyāne pupphāni ocināti.",
+        "translateMm": "မိန်းကလေးက ဥယျာဉ်ထဲမှာ ပန်းတွေ ခူးဆွတ်နေတယ်။",
+        "translateEn": "The girl gathers flowers in the garden."
+      }
+    },
+    {
+      "paliMm": "သိဉ္စတိ",
+      "paliRoman": "Siñcati",
+      "translateMm": "ရေလောင်းသည်",
+      "translateEn": "Waters / Sprinkles",
+      "example": {
+        "paliMm": "မာလာကာရော ရုက္ခေ ဥဒကေန သိဉ္စတိ။",
+        "paliRoman": "Mālākāro rukkhe udakena siñcati.",
+        "translateMm": "ဥယျာဉ်မှူးက သစ်ပင်တွေကို ရေလောင်းပေးနေတယ်။",
+        "translateEn": "The gardener waters the trees."
+      }
+    },
+    {
+      "paliMm": "ရူဟတိ",
+      "paliRoman": "Rūhati",
+      "translateMm": "ပေါက်ရောက်သည်၊ ကြီးထွားသည်",
+      "translateEn": "Grows / Sprouts",
+      "example": {
+        "paliMm": "ဝဿကာလေ တိဏာနိ ခိပ္ပံ ရူဟန္တိ။",
+        "paliRoman": "Vassakāle tiṇāni khippaṃ rūhanti.",
+        "translateMm": "မိုးရာသီမှာ မြက်ပင်တွေ မြန်မြန် ပေါက်ရောက်ကြီးထွားကြတယ်။",
+        "translateEn": "Grass grows quickly during the rainy season."
+      }
+    },
+    {
+      "paliMm": "ပုပ္ဖတိ",
+      "paliRoman": "Pupphati",
+      "translateMm": "ပန်းပွင့်သည်",
+      "translateEn": "Blooms / Blossoms",
+      "example": {
+        "paliMm": "ပဒုမာနိ သရေ သုန္ဒရံ ပုပ္ဖန္တိ။",
+        "paliRoman": "Padumāni sare sundaraṃ pupphanti.",
+        "translateMm": "ကြာပန်းတွေက ရေကန်ထဲမှာ လှလှပပ ပွင့်နေကြတယ်။",
+        "translateEn": "The lotus flowers bloom beautifully in the pond."
+      }
+    },
+    {
+      "paliMm": "ဥပ္ပါဋေတိ",
+      "paliRoman": "Uppāṭeti",
+      "translateMm": "နုတ်ပယ်သည်၊ အမြစ်နုတ်သည်",
+      "translateEn": "Uproots / Pulls out",
+      "example": {
+        "paliMm": "သော ခေတ္တတော တိဏာနိ ဥပ္ပါဋေတိ။",
+        "paliRoman": "So khettato tiṇāni uppāṭeti.",
+        "translateMm": "သူ လယ်ကွင်းထဲက ပေါင်းမြက်တွေကို နှုတ်ပစ်နေတယ်။",
+        "translateEn": "He pulls out the weeds from the field."
+      }
+    },
+    {
+      "paliMm": "ဂေါပေတိ",
+      "paliRoman": "Gopeti",
+      "translateMm": "စောင့်ရှောက်ထိန်းသိမ်းသည်",
+      "translateEn": "Guards / Tends",
+      "example": {
+        "paliMm": "ဂေါပါလကော ဝနေ ဂါဝေါ ဂေါပေတိ။",
+        "paliRoman": "Gopālako vane gāvo gopeti.",
+        "translateMm": "နွားကျောင်းသားက တောစပ်မှာ နွားတွေကို ထိန်းကျောင်းစောင့်ရှောက်နေတယ်။",
+        "translateEn": "The cowherd tends the cows in the woods."
+      }
+    },
+    {
+      "paliMm": "ပါစေတိ",
+      "paliRoman": "Pāceti",
+      "translateMm": "ကျွဲနွားမောင်းနှင်သည်",
+      "translateEn": "Drives cattle",
+      "example": {
+        "paliMm": "ဂေါပါလော ဒဏ္ဍေန ဂါဝေါ ပါစေတိ။",
+        "paliRoman": "Gopālo daṇḍena gāvo pāceti.",
+        "translateMm": "နွားကျောင်းသားက တုတ်ချောင်းနဲ့ နွားတွေကို မောင်းနှင်နေတယ်။",
+        "translateEn": "The herder drives the cattle with a stick."
+      }
+    },
+    {
+      "paliMm": "မဒ္ဒတိ",
+      "paliRoman": "Maddati",
+      "translateMm": "နင်းနယ်သည်",
+      "translateEn": "Threshes / Treads",
+      "example": {
+        "paliMm": "ဂေါဏာ ခလမဏ္ဍလေ ဓညံ မဒ္ဒန္တိ။",
+        "paliRoman": "Goṇā khalamaṇḍale dhaññaṃ maddanti.",
+        "translateMm": "နွားတွေက တလင်းပြင်မှာ စပါးကို နင်းနယ်နေကြတယ်။",
+        "translateEn": "The oxen thresh the grain on the threshing floor."
+      }
+    },
+    {
+      "paliMm": "ဩပုနာတိ",
+      "paliRoman": "Opunāti",
+      "translateMm": "စပါးလှေ့သည်",
+      "translateEn": "Winnows grain",
+      "example": {
+        "paliMm": "ကဿကော ဝါတေန ဓညံ ဩပုနာတိ။",
+        "paliRoman": "Kassako vātena dhaññaṃ opunāti.",
+        "translateMm": "လယ်သမားက လေနဲ့ စပါးကို လှေ့နေတယ်။",
+        "translateEn": "The farmer winnows the grain in the wind."
+      }
+    }
+  ]
+}

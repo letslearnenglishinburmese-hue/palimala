@@ -1,0 +1,54 @@
+{
+  "titleMm": "မင်္ဂလသုတ်နှင့် မေတ္တာသုတ် ဂါထာတိုများ",
+  "titleEn": "Maṅgala & Metta Sutta Verses",
+  "vocabList": [
+    {
+      "paliMm": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။",
+      "paliRoman": "Asevanā ca bālānaṃ, paṇḍitānañca sevanā.",
+      "translateMm": "လူမိုက်တို့ကို မမှီဝဲခြင်း၊ ပညာရှိတို့ကို မှီဝဲဆည်းကပ်ခြင်း။ (မင်္ဂလသုတ်)",
+      "translateEn": "Not associating with the foolish, and associating with the wise. (Maṅgala Sutta)"
+    },
+    {
+      "paliMm": "ပတိရူပဒေသဝါသော စ၊ ပုဗ္ဗေ စ ကတပုညတာ။",
+      "paliRoman": "Patirūpadesavāso ca, pubbe ca katapuññatā.",
+      "translateMm": "သင့်တင့်လျောက်ပတ်သော အရပ်၌ နေထိုင်ခြင်း၊ ရှေးကပြုခဲ့သော ကောင်းမှုရှိခြင်း။ (မင်္ဂလသုတ်)",
+      "translateEn": "Living in a suitable place, and having done meritorious deeds in the past. (Maṅgala Sutta)"
+    },
+    {
+      "paliMm": "ဗာဟုသစ္စဉ္စ သိပ္ပဉ္စ၊ ဝိနယော စ သုသိက္ခိတော။",
+      "paliRoman": "Bāhusaccañca sippañca, vinayo ca susikkhito.",
+      "translateMm": "အကြားအမြင်များခြင်း၊ အတတ်ပညာတတ်မြောက်ခြင်း၊ ကောင်းစွာသင်အပ်သော ကိုယ်ကျင့်တရားရှိခြင်း။ (မင်္ဂလသုတ်)",
+      "translateEn": "Great learning, skill in crafts, and well-trained discipline. (Maṅgala Sutta)"
+    },
+    {
+      "paliMm": "မာတာပိတု ဥပဋ္ဌာနံ၊ ပုတ္တဒါရဿ သင်္ဂဟော။",
+      "paliRoman": "Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho.",
+      "translateMm": "မိဘနှစ်ပါးကို ပြုစုလုပ်ကျွေးခြင်း၊ သားမယားတို့ကို ချီးမြှောက်ထောက်ပံ့ခြင်း။ (မင်္ဂလသုတ်)",
+      "translateEn": "Supporting one's mother and father, and cherishing spouse and children. (Maṅgala Sutta)"
+    },
+    {
+      "paliMm": "ခန္တီ စ သောဝစဿတာ၊ သမဏာနဉ္စ ဒဿနံ။",
+      "paliRoman": "Khantī ca sovacassatā, samaṇānañca dassanaṃ.",
+      "translateMm": "သည်းခံခြင်း၊ ဆုံးမလွယ်ခြင်း၊ ရဟန်းသူတော်ကောင်းတို့ကို ဖူးမြင်ရခြင်း။ (မင်္ဂလသုတ်)",
+      "translateEn": "Patience, openness to advice, and seeing noble spiritual practitioners. (Maṅgala Sutta)"
+    },
+    {
+      "paliMm": "ဖုဋ္ဌဿ လောကဓမ္မေဟိ၊ စိတ္တံ ယဿ န ကမ္ပတိ။",
+      "paliRoman": "Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati.",
+      "translateMm": "လောကဓံတရားတို့နှင့် တွေ့ကြုံသော်လည်း စိတ်မတုန်လှုပ်ခြင်း။ (မင်္ဂလသုတ်)",
+      "translateEn": "A mind unshaken when touched by the ups and downs of the world. (Maṅgala Sutta)"
+    },
+    {
+      "paliMm": "သုခိနောဝ ခေမိနော ဟောန္တု၊ သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။",
+      "paliRoman": "Sukhinova khemino hontu, sabbasattā bhavantu sukhitattā.",
+      "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ၊ ဘေးကင်းကြပါစေ၊ ကိုယ်စိတ်နှစ်ဖြာ ချမ်းသာကြပါစေ။ (မေတ္တာသုတ်)",
+      "translateEn": "May all beings be happy and safe; may their hearts be wholesome and glad. (Metta Sutta)"
+    },
+    {
+      "paliMm": "မာတာ ယထာ နိယံ ပုတ္တံ၊ အာယုသာ ဧကပုတ္တမနုရက္ခေ။",
+      "paliRoman": "Mātā yathā niyaṃ puttaṃ, āyusā ekaputtamanurakkhe.",
+      "translateMm": "မိခင်သည် မိမိ၏ တစ်ဦးတည်းသောသားကို အသက်ပေး၍ စောင့်ရှောက်သကဲ့သို့ မေတ္တာပွားရာ၏။ (မေတ္တာသုတ်)",
+      "translateEn": "Just as a mother protects her only child with her own life, so cultivate boundless love. (Metta Sutta)"
+    }
+  ]
+}

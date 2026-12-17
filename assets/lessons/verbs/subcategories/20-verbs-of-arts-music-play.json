@@ -1,0 +1,150 @@
+{
+  "titleMm": "အနုပညာ၊ ဂီတနှင့် ကစားခြင်းဆိုင်ရာ",
+  "titleEn": "Verbs of Arts, Music & Play",
+  "vocabList": [
+    {
+      "paliMm": "ဂါယတိ",
+      "paliRoman": "Gāyati",
+      "translateMm": "သီချင်းဆိုသည်",
+      "translateEn": "Sings",
+      "example": {
+        "paliMm": "ကုမာရီ မဓုရံ ဂီတံ ဂါယတိ။",
+        "paliRoman": "Kumārī madhuraṃ gītaṃ gāyati.",
+        "translateMm": "မိန်းကလေးက ချိုသာတဲ့ သီချင်းကို ဆိုနေတယ်။",
+        "translateEn": "The girl sings a sweet song."
+      }
+    },
+    {
+      "paliMm": "နစ္စတိ",
+      "paliRoman": "Naccati",
+      "translateMm": "ကခုန်သည်",
+      "translateEn": "Dances",
+      "example": {
+        "paliMm": "မယူရော ဝဿကာလေ သုန္ဒရံ နစ္စတိ။",
+        "paliRoman": "Mayūro vassakāle sundaraṃ naccati.",
+        "translateMm": "ဥဒေါင်းက မိုးရာသီမှာ လှလှပပ ကခုန်နေတယ်။",
+        "translateEn": "The peacock dances gracefully in the rainy season."
+      }
+    },
+    {
+      "paliMm": "ဝါဒေတိ",
+      "paliRoman": "Vādeti",
+      "translateMm": "တူရိယာတီးမှုတ်သည်",
+      "translateEn": "Plays an instrument",
+      "example": {
+        "paliMm": "ဂန္ဓဗ္ဗော ဝီဏံ သုဋ္ဌု ဝါဒေတိ။",
+        "paliRoman": "Gandhabbo vīṇaṃ suṭṭhu vādeti.",
+        "translateMm": "ဂီတပညာရှင်က စောင်းကို ကျွမ်းကျင်စွာ တီးခတ်နေတယ်။",
+        "translateEn": "The musician plays the lute skillfully."
+      }
+    },
+    {
+      "paliMm": "ကီဠတိ",
+      "paliRoman": "Kīḷati",
+      "translateMm": "ကစားသည်",
+      "translateEn": "Plays",
+      "example": {
+        "paliMm": "ဒါရကာ ဥယျာနေ သုခေန ကီဠန္တိ။",
+        "paliRoman": "Dārakā uyyāne sukhena kīḷanti.",
+        "translateMm": "ကလေးငယ်တွေ ဥယျာဉ်ထဲမှာ ပျော်ပျော်ရွှင်ရွှင် ကစားနေကြတယ်။",
+        "translateEn": "The children play happily in the park."
+      }
+    },
+    {
+      "paliMm": "ဟသတိ",
+      "paliRoman": "Hasati",
+      "translateMm": "ရယ်မောသည်",
+      "translateEn": "Laughs / Smiles",
+      "example": {
+        "paliMm": "မိတ္တာ သမာဂမေ မုဒုကံ ဟသန္တိ။",
+        "paliRoman": "Mittā samāgame mudukaṃ hasanti.",
+        "translateMm": "မိတ်ဆွေတွေ တွေ့ဆုံပွဲမှာ ပြုံးရယ်နေကြတယ်။",
+        "translateEn": "The friends laugh gently at the gathering."
+      }
+    },
+    {
+      "paliMm": "အာလိခတိ",
+      "paliRoman": "Ālikhati",
+      "translateMm": "ပန်းချီရေးဆွဲသည်",
+      "translateEn": "Draws / Paints",
+      "example": {
+        "paliMm": "စိတ္တကာရော ဘိတ္တိယံ ပဒုမံ အာလိခတိ။",
+        "paliRoman": "Cittakāro bhittiyaṃ padumaṃ ālikhati.",
+        "translateMm": "ပန်းချီဆရာက နံရံပေါ်မှာ ကြာပန်းပုံ ရေးဆွဲနေတယ်။",
+        "translateEn": "The painter draws a lotus on the wall."
+      }
+    },
+    {
+      "paliMm": "တစ္ဆတိ",
+      "paliRoman": "Tacchati",
+      "translateMm": "ပန်းပုထုသည်၊ ရွေသည်",
+      "translateEn": "Carves / Planes wood",
+      "example": {
+        "paliMm": "ဝဍ္ဎကီ ဒါရုံ သုဋ္ဌု တစ္ဆတိ။",
+        "paliRoman": "Vaḍḍhakī dāruṃ suṭṭhu tacchati.",
+        "translateMm": "လက်သမားက သစ်သားကို သေသေသပ်သပ် ရွေထွင်းနေတယ်။",
+        "translateEn": "The carpenter carves the wood neatly."
+      }
+    },
+    {
+      "paliMm": "သိဗ္ဗတိ",
+      "paliRoman": "Sibbati",
+      "translateMm": "အပ်ချုပ်သည်",
+      "translateEn": "Sews / Stitches",
+      "example": {
+        "paliMm": "ဘိက္ခု နဝံ စီဝရံ သိဗ္ဗတိ။",
+        "paliRoman": "Bhikkhu navaṃ cīvaraṃ sibbati.",
+        "translateMm": "ရဟန်းတော်က သင်္ကန်းအသစ်ကို ချုပ်လုပ်နေတယ်။",
+        "translateEn": "The monk sews a new robe."
+      }
+    },
+    {
+      "paliMm": "ဂန္ထတိ",
+      "paliRoman": "Ganthati",
+      "translateMm": "ပန်းကုံးသီသည်",
+      "translateEn": "Weaves a garland",
+      "example": {
+        "paliMm": "မာလာကာရော သုဂန္ဓံ မာလံ ဂန္ထတိ။",
+        "paliRoman": "Mālākāro sugandhaṃ mālaṃ ganthati.",
+        "translateMm": "ပန်းသည်က မွှေးကြိုင်တဲ့ ပန်းကုံးကို သီကုံးနေတယ်။",
+        "translateEn": "The florist weaves a fragrant garland."
+      }
+    },
+    {
+      "paliMm": "အလင်္ကရောတိ",
+      "paliRoman": "Alaṅkaroti",
+      "translateMm": "တန်ဆာဆင်သည်",
+      "translateEn": "Decorates / Adorns",
+      "example": {
+        "paliMm": "ဂါမဝါသိနော ပုပ္ဖေဟိ မဏ္ဍပံ အလင်္ကရောန္တိ။",
+        "paliRoman": "Gāmavāsino pupphehi maṇḍapaṃ alaṅkaronti.",
+        "translateMm": "ရွာသူရွာသားတွေက မဏ္ဍပ်ကို ပန်းတွေနဲ့ အလှဆင်နေကြတယ်။",
+        "translateEn": "The villagers decorate the pavilion with flowers."
+      }
+    },
+    {
+      "paliMm": "ဓမတိ",
+      "paliRoman": "Dhamati",
+      "translateMm": "ပလွေ/ခရုသင်း မှုတ်သည်",
+      "translateEn": "Blows a horn / flute",
+      "example": {
+        "paliMm": "သော ဥဿဝေ သင်္ခံ ဓမတိ။",
+        "paliRoman": "So ussave saṅkhaṃ dhamati.",
+        "translateMm": "သူ ပွဲတော်မှာ ခရုသင်းမှုတ်နေတယ်။",
+        "translateEn": "He blows the conch shell at the festival."
+      }
+    },
+    {
+      "paliMm": "ပဟသတိ",
+      "paliRoman": "Pahasati",
+      "translateMm": "ရွှင်လန်းစွာ ပြုံးရယ်သည်",
+      "translateEn": "Laughs joyfully",
+      "example": {
+        "paliMm": "သိဿာ သုဘာသိတံ သုတွာ ပဟသန္တိ။",
+        "paliRoman": "Sissā subhāsitaṃ sutvā pahasanti.",
+        "translateMm": "တပည့်တွေက စကားကောင်းကို ကြားပြီး ဝမ်းသာအားရ ပြုံးရယ်ကြတယ်။",
+        "translateEn": "Hearing the wise saying, the students smile joyfully."
+      }
+    }
+  ]
+}

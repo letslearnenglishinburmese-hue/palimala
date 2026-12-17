@@ -1472,6 +1472,156 @@
           }
         }
       ]
+    },
+    {
+      "titleMm": "လူမှုရေး၊ စီးပွားရေးနှင့် အဆင့်အတန်းပြ နာမဝိသေသနများ",
+      "titleEn": "Social, Wealth & Status Adjectives",
+      "vocabList": [
+        {
+          "paliMm": "ဓနဝန္တ",
+          "paliRoman": "Dhanavanta",
+          "translateMm": "ချမ်းသာကြွယ်ဝသော",
+          "translateEn": "Wealthy, rich",
+          "example": {
+            "paliMm": "ဓနဝန္တော သေဋ္ဌီ ယာစကာနံ ဒါနံ ဒေတိ။",
+            "paliRoman": "Dhanavanto seṭṭhī yācakānaṃ dānaṃ deti.",
+            "translateMm": "ချမ်းသာကြွယ်ဝတဲ့ သူဌေးက ဆင်းရဲသားတွေကို အလှူပေးနေတယ်။",
+            "translateEn": "The wealthy merchant gives charity to those in need."
+          }
+        },
+        {
+          "paliMm": "ဒလိဒ္ဒ",
+          "paliRoman": "Dalidda",
+          "translateMm": "ဆင်းရဲနွမ်းပါးသော",
+          "translateEn": "Poor, destitute",
+          "example": {
+            "paliMm": "မယံ ဒလိဒ္ဒေ ဇနေ ကရုဏာယ သင်္ဂဏှာမ။",
+            "paliRoman": "Mayaṃ dalidde jane karuṇāya saṅgaṇhāma.",
+            "translateMm": "ငါတို့ ဆင်းရဲနွမ်းပါးသူတွေကို ကရုဏာနဲ့ ကူညီစောင့်ရှောက်ကြမယ်။",
+            "translateEn": "We compassionately support poor people."
+          }
+        },
+        {
+          "paliMm": "ဝိဿုတ",
+          "paliRoman": "Vissuta",
+          "translateMm": "ထင်ရှားကျော်ကြားသော",
+          "translateEn": "Famous, renowned",
+          "example": {
+            "paliMm": "သော ဝိဿုတော အာစရိယော တက္ကသီလာယံ ဝသတိ။",
+            "paliRoman": "So vissuto ācariyo takkasīlāyaṃ vasati.",
+            "translateMm": "အဲဒီ ထင်ရှားကျော်ကြားတဲ့ ဆရာက တက္ကသိုလ်မှာ နေထိုင်တယ်။",
+            "translateEn": "That renowned teacher lives at the university."
+          }
+        },
+        {
+          "paliMm": "ပိယ",
+          "paliRoman": "Piya",
+          "translateMm": "ချစ်ခင်နှစ်သက်ဖွယ်ဖြစ်သော",
+          "translateEn": "Dear, beloved",
+          "example": {
+            "paliMm": "ပိယော မိတ္တော အာပဒါယံ န ဇဟာတိ။",
+            "paliRoman": "Piyo mitto āpadāyaṃ na jahāti.",
+            "translateMm": "ချစ်ခင်ရတဲ့ မိတ်ဆွေက ဒုက္ခရောက်ချိန်မှာ စွန့်ခွာမသွားဘူး။",
+            "translateEn": "A dear friend does not abandon you in trouble."
+          }
+        },
+        {
+          "paliMm": "ပူဇနီယ",
+          "paliRoman": "Pūjanīya",
+          "translateMm": "ပူဇော်ထိုက်သော",
+          "translateEn": "Venerable, worthy of honor",
+          "example": {
+            "paliMm": "မာတာပိတရော စ အာစရိယာ စ ပူဇနီယာ ဟောန္တိ။",
+            "paliRoman": "Mātāpitaro ca ācariyā ca pūjanīyā honti.",
+            "translateMm": "မိဘနှစ်ပါးနဲ့ ဆရာသမားတွေဟာ ပူဇော်ထိုက်သူတွေ ဖြစ်ကြတယ်။",
+            "translateEn": "Parents and teachers are worthy of veneration."
+          }
+        },
+        {
+          "paliMm": "သမဂ္ဂ",
+          "paliRoman": "Samagga",
+          "translateMm": "ညီညွတ်သော",
+          "translateEn": "United, harmonious",
+          "example": {
+            "paliMm": "သမဂ္ဂါ ဂါမဝါသိနော သုခေန ဝိဟရန္တိ။",
+            "paliRoman": "Samaggā gāmavāsino sukhena viharanti.",
+            "translateMm": "ညီညွတ်ကြတဲ့ ရွာသူရွာသားတွေဟာ ချမ်းသာစွာ နေထိုင်ကြတယ်။",
+            "translateEn": "United villagers live together in peace."
+          }
+        },
+        {
+          "paliMm": "အာဂန္တုက",
+          "paliRoman": "Āgantuka",
+          "translateMm": "ဧည့်သည်ဖြစ်သော",
+          "translateEn": "Visiting, guest",
+          "example": {
+            "paliMm": "မယံ အာဂန္တုကေ ဘိက္ခူ သက္ကစ္စံ ဥပဋ္ဌဟာမ။",
+            "paliRoman": "Mayaṃ āgantuke bhikkhū sakkaccaṃ upaṭṭhahāma.",
+            "translateMm": "ငါတို့ ဧည့်သည်ရဟန်းတော်တွေကို ရိုသေစွာ ပြုစုဧည့်ခံကြတယ်။",
+            "translateEn": "We respectfully attend to visiting monks."
+          }
+        },
+        {
+          "paliMm": "အာဝါသိက",
+          "paliRoman": "Āvāsika",
+          "translateMm": "ကျောင်းနေ / ဒေသခံဖြစ်သော",
+          "translateEn": "Resident, local",
+          "example": {
+            "paliMm": "အာဝါသိကော ထေရော ဝိဟာရံ သုဋ္ဌု ရက္ခတိ။",
+            "paliRoman": "Āvāsiko thero vihāraṃ suṭṭhu rakkhati.",
+            "translateMm": "ကျောင်းထိုင်မထေရ်က ကျောင်းတိုက်ကို ကောင်းစွာ စောင့်ရှောက်တယ်။",
+            "translateEn": "The resident elder takes good care of the monastery."
+          }
+        },
+        {
+          "paliMm": "ကုလီန",
+          "paliRoman": "Kulīna",
+          "translateMm": "အမျိုးမြတ်သော",
+          "translateEn": "Of noble family, well-born",
+          "example": {
+            "paliMm": "ကုလီနော ပုရိသော နိစ္စံ သာဓုဝစနံ ဘာသတိ။",
+            "paliRoman": "Kulīno puriso niccaṃ sādhuvacanaṃ bhāsati.",
+            "translateMm": "အမျိုးမြတ်တဲ့ ယောက်ျားက အမြဲတမ်း ယဉ်ကျေးတဲ့စကားကို ပြောဆိုတယ်။",
+            "translateEn": "A well-bred person always speaks courteous words."
+          }
+        },
+        {
+          "paliMm": "ဗဟုဿုတ",
+          "paliRoman": "Bahussuta",
+          "translateMm": "အကြားအမြင်များသော",
+          "translateEn": "Learned, well-educated",
+          "example": {
+            "paliMm": "ဗဟုဿုတော ပဏ္ဍိတော ဂမ္ဘီရံ ပဉှံ ဝိဿဇ္ဇေတိ။",
+            "paliRoman": "Bahussuto paṇḍito gambhīraṃ pañhaṃ vissajjeti.",
+            "translateMm": "အကြားအမြင်များတဲ့ ပညာရှိက နက်နဲတဲ့မေးခွန်းကို ဖြေရှင်းပေးတယ်။",
+            "translateEn": "The learned scholar answers the profound question."
+          }
+        },
+        {
+          "paliMm": "သုဟဒ",
+          "paliRoman": "Suhada",
+          "translateMm": "စိတ်ကောင်းနှလုံးကောင်းရှိသော",
+          "translateEn": "Kind-hearted, friendly",
+          "example": {
+            "paliMm": "သုဟဒေါ မိတ္တော သဗ္ဗေသံ ဟိတံ ဣစ္ဆတိ။",
+            "paliRoman": "Suhado mitto sabbesaṃ hitaṃ icchati.",
+            "translateMm": "စိတ်ကောင်းရှိတဲ့ မိတ်ဆွေက အားလုံးရဲ့အကျိုးကို လိုလားတယ်။",
+            "translateEn": "A kind-hearted friend wishes for everyone's welfare."
+          }
+        },
+        {
+          "paliMm": "အနာထ",
+          "paliRoman": "Anātha",
+          "translateMm": "ကိုးကွယ်ရာမဲ့သော",
+          "translateEn": "Helpless, unprotected",
+          "example": {
+            "paliMm": "သပ္ပုရိသာ အနာထာနံ ဒါရကာနံ သရဏံ ဟောန္တိ။",
+            "paliRoman": "Sappurisā anāthānaṃ dārakānaṃ saraṇaṃ honti.",
+            "translateMm": "သူတော်ကောင်းတွေဟာ ကိုးကွယ်ရာမဲ့တဲ့ ကလေးငယ်တွေရဲ့ အားကိုးရာဖြစ်ကြတယ်။",
+            "translateEn": "Good people become a refuge for unprotected children."
+          }
+        }
+      ]
     }
   ]
 }
