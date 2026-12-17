@@ -86,7 +86,7 @@ Return ONLY valid JSON matching this exact schema (no markdown fences, no extra 
 }`;
 
     const geminiUrl =
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     try {
       const geminiRes = await fetch(geminiUrl, {
