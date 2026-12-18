@@ -493,6 +493,13 @@ class PaliMomentsView extends StatefulWidget {
                                 setSheetState(() => posting = false);
                                 if (!sheetCtx.mounted) return;
                                 final err = e.toString();
+                                final codeMatch = RegExp(
+                                  r'\[cloud_firestore/([a-z-]+)\]',
+                                ).firstMatch(err);
+                                final errCode = codeMatch?.group(1);
+                                final codeSuffix = errCode != null
+                                    ? ' ($errCode)'
+                                    : '';
                                 final msg = err.contains('POST_DAILY_LIMIT_REACHED')
                                     ? (isMm
                                           ? 'ယနေ့အတွက် ပို့စ်တင်ခွင့် (၂ ပုဒ်) ပြည့်သွားပါပြီ။ မနက်ဖြန် ထပ်တင်နိုင်ပါသည်။'
@@ -502,8 +509,8 @@ class PaliMomentsView extends StatefulWidget {
                                           ? 'အီးမေးလ် အတည်ပြုပြီးမှ ပါဠိပို့စ် တင်နိုင်ပါသည်။'
                                           : 'Please verify your email address before publishing.')
                                     : (isMm
-                                          ? 'ပို့စ်တင်၍ မရပါ။ ခွင့်ပြုချက်နှင့် ချိတ်ဆက်မှုကို စစ်ဆေးပါ။'
-                                          : 'Unable to publish post. Check permissions and connection.');
+                                          ? 'ပို့စ်တင်၍ မရပါ။ ခွင့်ပြုချက်နှင့် ချိတ်ဆက်မှုကို စစ်ဆေးပါ။$codeSuffix'
+                                          : 'Unable to publish post. Check permissions and connection.$codeSuffix');
                                 ScaffoldMessenger.of(
                                   sheetCtx,
                                 ).showSnackBar(SnackBar(content: Text(msg)));

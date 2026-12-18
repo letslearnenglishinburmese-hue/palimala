@@ -1516,7 +1516,16 @@ class PaliChatService {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return false;
     await user.reload();
-    return FirebaseAuth.instance.currentUser?.emailVerified ?? false;
+    final refreshed = FirebaseAuth.instance.currentUser;
+    final verified = refreshed?.emailVerified ?? false;
+    if (verified) {
+      // Force-refresh the ID token so Firestore rules immediately see
+      // `request.auth.token.email_verified == true` instead of a stale token.
+      try {
+        await refreshed?.getIdToken(true);
+      } catch (_) {}
+    }
+    return verified;
   }
 
   static Future<User?> registerWithEmail({
@@ -2541,21 +2550,35 @@ class PaliChatService {
         ),
     };
 
-    final batch = firestore.batch();
-    batch.set(momentRef, payload);
-
-    if (!eligibility.isUnlimited) {
-      final today = _todayDateKey();
-      final rateRef = firestore.collection('post_rate_limits').doc(user.uid);
-      final nextCount = eligibility.usedToday + 1;
-      batch.set(rateRef, {
-        'dateKey': today,
-        'count': nextCount,
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
+    Future<void> commitMomentBatch() async {
+      final batch = firestore.batch();
+      batch.set(momentRef, payload);
+      if (!eligibility.isUnlimited) {
+        final today = _todayDateKey();
+        final rateRef = firestore.collection('post_rate_limits').doc(user.uid);
+        final nextCount = eligibility.usedToday + 1;
+        batch.set(rateRef, {
+          'dateKey': today,
+          'count': nextCount,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
+      await batch.commit();
     }
 
-    await batch.commit();
+    try {
+      await commitMomentBatch();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') {
+        // Refresh stale Auth ID token (e.g. right after email verification or
+        // admin promotion) and retry once automatically.
+        await user.reload();
+        await user.getIdToken(true);
+        await commitMomentBatch();
+      } else {
+        rethrow;
+      }
+    }
     await recordActivity(xpGain: 15);
     unawaited(syncPublicProfile());
   }
