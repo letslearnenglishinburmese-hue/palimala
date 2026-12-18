@@ -67,10 +67,40 @@ class TtsService {
     await prefs.setDouble(_ratePrefKey, rate);
   }
 
-  /// Speaks a Pāḷi Roman line by converting it to Kannada script first.
-  static Future<void> speakPali(String paliRoman, {double? rate}) async {
+  static final RegExp _myanmarScriptRe = RegExp(r'[\u1000-\u109F]');
+  static final RegExp _nonSpeechCharsRe = RegExp(
+    r'[^\p{L}\p{M}\s.,?!;:\-–—()\[\]'"'"'"]',
+    unicode: true,
+  );
+
+  /// Normalizes either Myanmar-script Pāḷi or Roman-script Pāḷi (or mixed)
+  /// into clean Roman Pāḷi suitable for Kannada phonetic TTS.
+  static String normalizeToSpokenRoman(String paliInput) {
+    final trimmed = paliInput.trim();
+    if (trimmed.isEmpty) return '';
+    var roman = _myanmarScriptRe.hasMatch(trimmed)
+        ? PaliTransliteration.myanmarToRoman(trimmed)
+        : trimmed;
+    roman = roman
+        .replaceAll('ṁ', 'ṃ')
+        .replaceAll('Ṁ', 'ṃ')
+        .replaceAll('ŋ', 'ṅ')
+        .replaceAll('Ŋ', 'ṅ')
+        .replaceAll('။', '. ')
+        .replaceAll('၊', ', ')
+        .replaceAll(_nonSpeechCharsRe, ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    return roman;
+  }
+
+  /// Speaks a Pāḷi line (Myanmar script or Roman script) by normalizing to
+  /// Roman Pāḷi and converting to Kannada script for phonetic pronunciation.
+  static Future<void> speakPali(String paliInput, {double? rate}) async {
     await init();
-    final kannadaText = paliRomanToKannada(paliRoman);
+    final romanText = normalizeToSpokenRoman(paliInput);
+    if (romanText.isEmpty) return;
+    final kannadaText = paliRomanToKannada(romanText);
     if (kannadaText.isNotEmpty) {
       await _flutterTts.stop();
       await _flutterTts.setLanguage("kn-IN");

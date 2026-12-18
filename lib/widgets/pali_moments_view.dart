@@ -196,14 +196,6 @@ class PaliMomentsView extends StatefulWidget {
     this.blockedUids = const <String>{},
   });
 
-  static const _composerTags = [
-    ('daily', 'နေ့စဉ်မှတ်တမ်း', 'Daily Journal'),
-    ('dhamma', 'ဓမ္မနှင့်ဂါထာ', 'Dhamma & Gāthā'),
-    ('grammar', 'သဒ္ဒါအမေးအဖြေ', 'Grammar Q&A'),
-    ('practice', 'ဝါကျလေ့ကျင့်', 'Practice'),
-    ('translation', 'ဘာသာပြန်', 'Translation'),
-  ];
-
   static Future<void> showCreateMomentSheet(
     BuildContext context, {
     required bool isMyanmar,
@@ -231,9 +223,7 @@ class PaliMomentsView extends StatefulWidget {
     final transCtrl = TextEditingController(
       text: editingMoment?.translation ?? '',
     );
-    var selectedTag = editingMoment?.tag ?? 'daily';
-    if (selectedTag == 'question') selectedTag = 'grammar';
-    if (selectedTag == 'gatha') selectedTag = 'dhamma';
+    final selectedTag = editingMoment?.tag ?? 'daily';
     var selectedVisibility = editingMoment?.visibility ?? 'public';
     var needsCorrection = editingMoment?.needsCorrection ?? false;
     var isFeatured = editingMoment?.isFeatured ?? false;
@@ -325,20 +315,6 @@ class PaliMomentsView extends StatefulWidget {
                     selected: {selectedVisibility},
                     onSelectionChanged: (v) =>
                         setSheetState(() => selectedVisibility = v.first),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      for (final tag in _composerTags)
-                        ChoiceChip(
-                          label: Text(isMm ? tag.$2 : tag.$3),
-                          selected: selectedTag == tag.$1,
-                          onSelected: (_) =>
-                              setSheetState(() => selectedTag = tag.$1),
-                        ),
-                    ],
                   ),
                   const SizedBox(height: 12),
                   TextField(
@@ -719,14 +695,6 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
         '${createdAt.hour.toString().padLeft(2, '0')}:'
         '${createdAt.minute.toString().padLeft(2, '0')}';
   }
-
-  String _tagLabel(String tag, bool isMm) => switch (tag) {
-    'dhamma' || 'gatha' => isMm ? 'ဓမ္မနှင့်ဂါထာ' : 'Dhamma & Gāthā',
-    'grammar' || 'question' => isMm ? 'သဒ္ဒါအမေးအဖြေ' : 'Grammar Q&A',
-    'practice' => isMm ? 'ဝါကျလေ့ကျင့်' : 'Practice',
-    'translation' => isMm ? 'ဘာသာပြန်' : 'Translation',
-    _ => isMm ? 'နေ့စဉ်မှတ်တမ်း' : 'Daily',
-  };
 
   Widget _buildLevelBadge(String authorLevel, bool isMm) {
     final rank = paliRankMeta(authorLevel);
@@ -1403,11 +1371,6 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                 ('all', 'အားလုံး', 'All'),
                 ('friends', '👥 မိတ်ဆွေများ', '👥 Friends'),
                 ('needs_correction', '✏️ သဒ္ဒါစစ်ပေးရန်', '✏️ Needs Check'),
-                ('dhamma', 'ဓမ္မနှင့်ဂါထာ', 'Dhamma & Gāthā'),
-                ('daily', 'နေ့စဉ်မှတ်တမ်း', 'Daily'),
-                ('grammar', 'သဒ္ဒါအမေးအဖြေ', 'Grammar Q&A'),
-                ('practice', 'ဝါကျလေ့ကျင့်', 'Practice'),
-                ('translation', 'ဘာသာပြန်', 'Translation'),
                 ('mine', '👤 ကျွန်ုပ်၏ပို့စ်များ', '👤 My Posts'),
                 ('saved', '🔖 သိမ်းထားသည်', '🔖 Saved'),
               ]) ...[
@@ -1710,8 +1673,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                               child: Text(
                                                 '${_formatRelativeTime(m.createdAt, isMm)}'
                                                 '${m.editedAt != null ? (isMm ? ' • ပြင်ဆင်ပြီး' : ' • edited') : ''}'
-                                                ' • ${m.visibility == 'friends' ? '👥' : '🌍'}'
-                                                ' • ${_tagLabel(m.tag, isMm)}',
+                                                ' • ${m.visibility == 'friends' ? '👥' : '🌍'}',
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: theme

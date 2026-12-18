@@ -284,10 +284,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('ī'), findsNothing);
 
-      await tester.enterText(find.byType(TextField), 'buddho');
-      await tester.tap(find.byIcon(Icons.translate_rounded));
-      await tester.pump();
-      expect(textField.controller?.text, 'ဗုဒ္ဓော');
+      // Composer has AI grammar check icon instead of legacy script-convert icon
+      expect(find.byIcon(Icons.translate_rounded), findsNothing);
+      expect(find.byIcon(Icons.auto_awesome_rounded), findsOneWidget);
 
       // Script toggle chip in Room AppBar switches between မြန်မာ and ရိုမာန်
       expect(find.text('မြန်မာ'), findsOneWidget);

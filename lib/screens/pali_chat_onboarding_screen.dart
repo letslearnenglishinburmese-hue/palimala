@@ -1593,55 +1593,56 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Row(
-                  children: [
-                    if (monastic) ...[
-                      Expanded(
-                        child: TextField(
-                          key: const Key('onboarding_vassa_field'),
-                          controller: _vassaController,
-                          keyboardType: TextInputType.number,
-                          style: _kWesternInputStyle,
-                          inputFormatters: [
-                            const _MyanmarToWesternDigitsFormatter(),
-                            FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(2),
-                          ],
-                          decoration: InputDecoration(
-                            labelText: _t('ဝါတော် (Optional)', 'Vassa (Optional)'),
-                            hintText: '5',
-                            hintStyle: _kWesternInputStyle,
-                            prefixIcon: const Icon(
-                              Icons.calendar_today_rounded,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
+                if (monastic) ...[
+                  TextField(
+                    key: const Key('onboarding_vassa_field'),
+                    controller: _vassaController,
+                    keyboardType: TextInputType.number,
+                    style: _kWesternInputStyle,
+                    inputFormatters: [
+                      const _MyanmarToWesternDigitsFormatter(),
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(2),
                     ],
-                    Expanded(
-                      child: TextField(
-                        key: const Key('onboarding_age_field'),
-                        controller: _ageController,
-                        keyboardType: TextInputType.number,
-                        style: _kWesternInputStyle,
-                        inputFormatters: [
-                          const _MyanmarToWesternDigitsFormatter(),
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(3),
-                        ],
-                        decoration: InputDecoration(
-                          labelText: monastic
-                              ? _t('သက်တော် (Optional)', 'Age (Optional)')
-                              : _t('အသက် (Optional)', 'Age (Optional)'),
-                          hintText: '25',
-                          hintStyle: _kWesternInputStyle,
-                          prefixIcon: const Icon(Icons.cake_outlined, size: 18),
-                        ),
+                    decoration: InputDecoration(
+                      labelText: _t(
+                        'ဝါတော် (မဖြစ်မနေမဟုတ်ပါ)',
+                        'Vassa (Optional)',
+                      ),
+                      hintText: '5',
+                      hintStyle: _kWesternInputStyle,
+                      prefixIcon: const Icon(
+                        Icons.calendar_today_rounded,
+                        size: 18,
                       ),
                     ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                TextField(
+                  key: const Key('onboarding_age_field'),
+                  controller: _ageController,
+                  keyboardType: TextInputType.number,
+                  style: _kWesternInputStyle,
+                  inputFormatters: [
+                    const _MyanmarToWesternDigitsFormatter(),
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(3),
                   ],
+                  decoration: InputDecoration(
+                    labelText: monastic
+                        ? _t(
+                            'သက်တော် (မဖြစ်မနေမဟုတ်ပါ)',
+                            'Age (Optional)',
+                          )
+                        : _t(
+                            'အသက် (မဖြစ်မနေမဟုတ်ပါ)',
+                            'Age (Optional)',
+                          ),
+                    hintText: '25',
+                    hintStyle: _kWesternInputStyle,
+                    prefixIcon: const Icon(Icons.cake_outlined, size: 18),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 SwitchListTile(

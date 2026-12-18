@@ -2100,7 +2100,12 @@ class PaliChatService {
   }) async {
     if (!isFirebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
+    if (user == null ||
+        user.isAnonymous ||
+        (user.email ?? '').trim().isEmpty ||
+        !user.emailVerified) {
+      return;
+    }
     final resolvedName =
         (displayName ?? await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner')
             .trim();
@@ -2640,7 +2645,9 @@ class PaliChatService {
         .snapshots()
         .map(
           (snap) => [
-            for (final d in snap.docs) PublicUserProfile.fromFirestore(d),
+            for (final d in snap.docs)
+              if ((d.data()['onboardingCompleted'] as bool?) ?? false)
+                PublicUserProfile.fromFirestore(d),
           ],
         );
   }
@@ -2797,7 +2804,12 @@ class PaliChatService {
   static Future<void> setOnlineStatus(bool isOnline) async {
     if (!isFirebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
+    if (user == null ||
+        user.isAnonymous ||
+        (user.email ?? '').trim().isEmpty ||
+        !user.emailVerified) {
+      return;
+    }
     await syncPublicProfile(isOnline: isOnline);
   }
 
@@ -2847,7 +2859,9 @@ class PaliChatService {
         .snapshots()
         .map((snap) => [
               for (final doc in snap.docs)
-                if (doc.id != myUid) PublicUserProfile.fromFirestore(doc),
+                if (doc.id != myUid &&
+                    ((doc.data()['onboardingCompleted'] as bool?) ?? false))
+                  PublicUserProfile.fromFirestore(doc),
             ]);
   }
 
@@ -3057,12 +3071,107 @@ class PaliChatService {
   // ── Super Admin & Admin Moderation APIs ───────────────────────────────────
 
   static const String superAdminEmail = 'indakalankarathero@gmail.com';
+  static const String superAdminUid = '9aYiWMySEwhb29fzyyXLYetzmMs2';
 
   static bool get isSuperAdmin {
     if (!isFirebaseReady) return false;
     final user = FirebaseAuth.instance.currentUser;
     if (user == null || user.isAnonymous || !user.emailVerified) return false;
     return (user.email ?? '').trim().toLowerCase() == superAdminEmail;
+  }
+
+  /// Emits `'super_admin'`, `'admin'`, or `null` for any [uid].
+  static Stream<String?> watchUserAdminRole(String uid) {
+    if (!isFirebaseReady || uid.isEmpty) return Stream.value(null);
+    if (uid == superAdminUid || (uid == currentUid && isSuperAdmin)) {
+      return Stream.value('super_admin');
+    }
+    return FirebaseFirestore.instance
+        .collection('app_admins')
+        .doc(uid)
+        .snapshots()
+        .map((doc) => doc.exists ? 'admin' : null);
+  }
+
+  static bool _orphanCleanupRan = false;
+
+  /// One-time automatic cleanup run when Super Admin opens Chat: removes
+  /// known orphan/non-email profiles (e.g. legacy guest profile "ဓမ္မဉာဏ")
+  /// that no longer have a verified Firebase Auth email account.
+  static Future<void> superAdminCleanupKnownOrphans() async {
+    if (_orphanCleanupRan || !isFirebaseReady || !isSuperAdmin) return;
+    _orphanCleanupRan = true;
+    try {
+      const knownValidEmailUids = <String>{
+        '9aYiWMySEwhb29fzyyXLYetzmMs2',
+        'TptN4DssC1T8N9qmjIyJP0hSRYS2',
+        'hQR3RtLK1bOuSDdqQkfx7mMSiI33',
+        'hrV2ChCELEZ8nw2HgCwAs3KDHGk2',
+        'lrCA5ekAZ8R6YsBfGrHT4JiAk2t1',
+        'yRJWfdNWNgRoTER5RiO3cu1e3Qt2',
+      };
+      final snap = await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .where('displayName', isEqualTo: 'ဓမ္မဉာဏ')
+          .limit(10)
+          .get();
+      for (final doc in snap.docs) {
+        if (!knownValidEmailUids.contains(doc.id)) {
+          await superAdminDeleteUserAccount(
+            targetUid: doc.id,
+            targetName: (doc.data()['displayName'] as String?) ?? 'ဓမ္မဉာဏ',
+            reason: 'Orphan non-email account cleanup',
+          );
+        }
+      }
+    } catch (_) {}
+  }
+
+  // ── Local DM List Hide / Remove ──────────────────────────────────────────
+
+  static const String _hiddenDmPrefKey = 'pali_hidden_dm_rooms_v1';
+  static final ValueNotifier<Map<String, int>> hiddenDmTimestamps =
+      ValueNotifier<Map<String, int>>(const <String, int>{});
+  static bool _hiddenDmLoaded = false;
+
+  static Future<void> loadHiddenDmRooms() async {
+    if (_hiddenDmLoaded) return;
+    _hiddenDmLoaded = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_hiddenDmPrefKey);
+      if (raw == null || raw.isEmpty) return;
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      hiddenDmTimestamps.value = {
+        for (final entry in decoded.entries)
+          if (entry.value is num) entry.key: (entry.value as num).toInt(),
+      };
+    } catch (_) {}
+  }
+
+  static Future<void> hideDmRoom(String dmId) async {
+    if (dmId.isEmpty) return;
+    await loadHiddenDmRooms();
+    final updated = Map<String, int>.from(hiddenDmTimestamps.value);
+    updated[dmId] = DateTime.now().millisecondsSinceEpoch;
+    hiddenDmTimestamps.value = updated;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_hiddenDmPrefKey, jsonEncode(updated));
+    } catch (_) {}
+  }
+
+  static Future<void> unhideDmRoom(String dmId) async {
+    if (dmId.isEmpty) return;
+    await loadHiddenDmRooms();
+    if (!hiddenDmTimestamps.value.containsKey(dmId)) return;
+    final updated = Map<String, int>.from(hiddenDmTimestamps.value);
+    updated.remove(dmId);
+    hiddenDmTimestamps.value = updated;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_hiddenDmPrefKey, jsonEncode(updated));
+    } catch (_) {}
   }
 
   /// Emits `'super_admin'`, `'admin'`, or `null` for the current user.
@@ -3396,7 +3505,12 @@ class PaliChatService {
   }) async {
     if (!isFirebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
+    if (user == null ||
+        user.isAnonymous ||
+        (user.email ?? '').trim().isEmpty ||
+        !user.emailVerified) {
+      return;
+    }
     final byName = await getSavedDisplayName() ?? user.displayName ?? 'Admin';
     try {
       await FirebaseFirestore.instance.collection('admin_logs').add({
