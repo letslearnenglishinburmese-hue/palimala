@@ -129,11 +129,47 @@ ThemeData buildRemoteTheme(
     cardTheme: CardThemeData(
       elevation: 0,
       color: scheme.surface,
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         side: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: dark ? 0.45 : 0.75),
+          color: scheme.outlineVariant.withValues(alpha: dark ? 0.42 : 0.72),
           width: 1,
+        ),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      clipBehavior: Clip.antiAlias,
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
         ),
       ),
     ),
@@ -144,7 +180,7 @@ ThemeData buildRemoteTheme(
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: dark ? 0.55 : 0.85),
+          color: scheme.outlineVariant.withValues(alpha: dark ? 0.52 : 0.8),
         ),
       ),
       focusedBorder: OutlineInputBorder(

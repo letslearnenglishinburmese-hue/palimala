@@ -14,6 +14,42 @@ enum ChatScope { publicRoom, directMessage, privateRoom }
 
 enum PaliChatScript { myanmar, roman }
 
+class ChatUserSettings {
+  final bool showOnlineStatus;
+  final bool sendReadReceipts;
+  final double chatFontScale;
+  final String chatWallpaper;
+  final bool liveScriptPreview;
+  final bool mutePublicRoom;
+
+  const ChatUserSettings({
+    this.showOnlineStatus = true,
+    this.sendReadReceipts = true,
+    this.chatFontScale = 1.0,
+    this.chatWallpaper = 'default',
+    this.liveScriptPreview = true,
+    this.mutePublicRoom = false,
+  });
+
+  ChatUserSettings copyWith({
+    bool? showOnlineStatus,
+    bool? sendReadReceipts,
+    double? chatFontScale,
+    String? chatWallpaper,
+    bool? liveScriptPreview,
+    bool? mutePublicRoom,
+  }) {
+    return ChatUserSettings(
+      showOnlineStatus: showOnlineStatus ?? this.showOnlineStatus,
+      sendReadReceipts: sendReadReceipts ?? this.sendReadReceipts,
+      chatFontScale: chatFontScale ?? this.chatFontScale,
+      chatWallpaper: chatWallpaper ?? this.chatWallpaper,
+      liveScriptPreview: liveScriptPreview ?? this.liveScriptPreview,
+      mutePublicRoom: mutePublicRoom ?? this.mutePublicRoom,
+    );
+  }
+}
+
 const List<String> kPaliReactionKeys = ['sadhu', 'like', 'helpful'];
 
 class ChatRoomInfo {
@@ -1078,6 +1114,34 @@ class PaliChatService {
         );
   }
 
+  /// Loads an older page without increasing the size of the live listener.
+  static Future<List<ChatMessage>> fetchOlderMessages({
+    required String roomId,
+    required ChatScope scope,
+    required ChatMessage before,
+    int limit = 60,
+  }) async {
+    _validateRoomAccess(scope, roomId);
+    if (!isFirebaseReady || limit <= 0) return const <ChatMessage>[];
+    final snapshot = await _messagesCollection(
+      FirebaseFirestore.instance,
+      scope,
+      roomId,
+    )
+        .orderBy('createdAt', descending: true)
+        .orderBy(FieldPath.documentId, descending: true)
+        .startAfter([
+          Timestamp.fromDate(before.createdAt),
+          before.id,
+        ])
+        .limit(limit)
+        .get();
+    return [
+      for (final doc in snapshot.docs.reversed)
+        ChatMessage.fromFirestore(roomId, doc),
+    ];
+  }
+
   static Stream<List<DmRoomSummary>> watchMyDmRooms() {
     final uid = currentUid;
     if (!isFirebaseReady || uid == null) {
@@ -1086,13 +1150,36 @@ class PaliChatService {
     return FirebaseFirestore.instance
         .collection('dm_rooms')
         .where('participants', arrayContains: uid)
+        .orderBy('lastMessageAt', descending: true)
+        .limit(50)
         .snapshots()
         .map((snap) {
-          final rooms = [
+          return [
             for (final doc in snap.docs) DmRoomSummary.fromFirestore(doc),
-          ]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
-          return rooms;
+          ];
         });
+  }
+
+  static Future<List<DmRoomSummary>> fetchOlderDmRooms({
+    required DmRoomSummary before,
+    int limit = 50,
+  }) async {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null || limit <= 0) {
+      return const <DmRoomSummary>[];
+    }
+    final snapshot = await FirebaseFirestore.instance
+        .collection('dm_rooms')
+        .where('participants', arrayContains: uid)
+        .orderBy('lastMessageAt', descending: true)
+        .orderBy(FieldPath.documentId, descending: true)
+        .startAfter([
+          Timestamp.fromDate(before.lastMessageAt),
+          before.id,
+        ])
+        .limit(limit)
+        .get();
+    return [for (final doc in snapshot.docs) DmRoomSummary.fromFirestore(doc)];
   }
 
   static Stream<List<PrivateRoomSummary>> watchMyPrivateRooms() {
@@ -1103,13 +1190,38 @@ class PaliChatService {
     return FirebaseFirestore.instance
         .collection('private_rooms')
         .where('memberUids', arrayContains: uid)
+        .orderBy('lastMessageAt', descending: true)
+        .limit(50)
         .snapshots()
         .map((snap) {
-          final rooms = [
+          return [
             for (final doc in snap.docs) PrivateRoomSummary.fromFirestore(doc),
-          ]..sort((a, b) => b.lastMessageAt.compareTo(a.lastMessageAt));
-          return rooms;
+          ];
         });
+  }
+
+  static Future<List<PrivateRoomSummary>> fetchOlderPrivateRooms({
+    required PrivateRoomSummary before,
+    int limit = 50,
+  }) async {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null || limit <= 0) {
+      return const <PrivateRoomSummary>[];
+    }
+    final snapshot = await FirebaseFirestore.instance
+        .collection('private_rooms')
+        .where('memberUids', arrayContains: uid)
+        .orderBy('lastMessageAt', descending: true)
+        .orderBy(FieldPath.documentId, descending: true)
+        .startAfter([
+          Timestamp.fromDate(before.lastMessageAt),
+          before.code,
+        ])
+        .limit(limit)
+        .get();
+    return [
+      for (final doc in snapshot.docs) PrivateRoomSummary.fromFirestore(doc),
+    ];
   }
 
   static Future<void> respondToDmRequest({
@@ -1273,7 +1385,9 @@ class PaliChatService {
     if (displayName != null && displayName.length > 80) {
       throw ArgumentError.value(senderNameOverride, 'senderNameOverride');
     }
-    final user = await ensureSignedIn(preferredName: senderNameOverride);
+    // The name is stored in the message payload; avoid another profile write
+    // for every chat message.
+    final user = await ensureSignedIn();
     if (user == null) {
       throw StateError('Unable to authenticate user.');
     }
@@ -1367,7 +1481,11 @@ class PaliChatService {
         final corr = (prefs.getInt('pali_chat_correction_count') ?? 0) + 1;
         await prefs.setInt('pali_chat_correction_count', corr);
       }
-      await recordActivity(xpGain: isCorrection ? 15 : 5);
+      unawaited(
+        recordActivity(xpGain: isCorrection ? 15 : 5).catchError((Object error) {
+          debugPrint('Could not record chat activity: $error');
+        }),
+      );
     } catch (_) {}
   }
 
@@ -2140,6 +2258,10 @@ class PaliChatService {
     final resolvedOnboarding =
         onboardingCompleted ?? await isOnboardingCompleted();
     final resolvedAllowDm = allowDm ?? await getAllowDm();
+    final settings = await loadChatUserSettings();
+    final effectiveOnline = isOnline == null
+        ? null
+        : (settings.showOnlineStatus ? isOnline : false);
     final progress = await getStreakAndXp();
     try {
       await FirebaseFirestore.instance
@@ -2168,7 +2290,7 @@ class PaliChatService {
             'streakDays': progress.streakDays,
             'xp': progress.xp,
             'allowDm': resolvedAllowDm,
-            'isOnline': ?isOnline,
+            'isOnline': ?effectiveOnline,
             if (recordExamAttempt) 'lastExamAt': FieldValue.serverTimestamp(),
             if (recordRankAwarded)
               'rankAwardedAt': FieldValue.serverTimestamp(),
@@ -2925,6 +3047,8 @@ class PaliChatService {
       DateTime.now().millisecondsSinceEpoch,
     );
     if (scope == ChatScope.directMessage && isFirebaseReady) {
+      final settings = await loadChatUserSettings();
+      if (!settings.sendReadReceipts) return;
       final uid = currentUid;
       if (uid != null) {
         try {
@@ -2933,11 +3057,51 @@ class PaliChatService {
               .doc(roomId)
               .update({
                 'lastReadAtBy.$uid': FieldValue.serverTimestamp(),
-                'updatedAt': FieldValue.serverTimestamp(),
               });
         } catch (_) {}
       }
     }
+  }
+
+  static Future<Set<String>> getMutedChatRoomIds() async {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null) return <String>{};
+    try {
+      final doc = await FirebaseFirestore.instance
+          .collection('user_push_tokens')
+          .doc(uid)
+          .get();
+      final values = doc.data()?['mutedRoomIds'] as List<dynamic>? ?? const [];
+      return {for (final value in values) value.toString()};
+    } catch (_) {
+      return <String>{};
+    }
+  }
+
+  static Future<void> setChatRoomMuted(String roomId, bool muted) async {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null || roomId.isEmpty) return;
+    final ref = FirebaseFirestore.instance
+        .collection('user_push_tokens')
+        .doc(uid);
+    final snapshot = await ref.get();
+    final current = <String>{
+      for (final value
+          in snapshot.data()?['mutedRoomIds'] as List<dynamic>? ?? const [])
+        value.toString(),
+    };
+    if (muted) {
+      current.add(roomId);
+    } else {
+      current.remove(roomId);
+    }
+    if (current.length > 100) {
+      throw StateError('Maximum muted chat rooms reached.');
+    }
+    await ref.set({
+      'mutedRoomIds': current.toList(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
   }
 
   static Future<Map<String, DateTime>> getAllRoomLastRead() async {
@@ -2992,12 +3156,17 @@ class PaliChatService {
       return Stream.value(const <String>[]);
     }
     final myUid = currentUid;
-    return FirebaseFirestore.instance
+    final query = FirebaseFirestore.instance
         .collection('room_typing')
         .doc(_roomKey(scope, roomId))
         .collection('users')
-        .snapshots()
-        .map((snap) {
+        .snapshots();
+    late StreamController<List<String>> controller;
+    StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? subscription;
+    Timer? expiryTimer;
+    controller = StreamController<List<String>>(
+      onListen: () {
+        subscription = query.listen((snap) {
           final cutoff = DateTime.now().subtract(const Duration(seconds: 7));
           final names = <String>[];
           for (final doc in snap.docs) {
@@ -3009,8 +3178,21 @@ class PaliChatService {
               if (name != null && name.isNotEmpty) names.add(name);
             }
           }
-          return names;
-        });
+          controller.add(names);
+          expiryTimer?.cancel();
+          if (names.isNotEmpty) {
+            expiryTimer = Timer(const Duration(seconds: 7), () {
+              if (!controller.isClosed) controller.add(const <String>[]);
+            });
+          }
+        }, onError: controller.addError);
+      },
+      onCancel: () async {
+        expiryTimer?.cancel();
+        await subscription?.cancel();
+      },
+    );
+    return controller.stream;
   }
 
   static Future<bool> saveSentenceToSavedWords(String sentenceKey) async {
@@ -3195,6 +3377,76 @@ class PaliChatService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_hiddenDmPrefKey, jsonEncode(updated));
     } catch (_) {}
+  }
+
+  static Future<void> restoreAllHiddenDmRooms() async {
+    await loadHiddenDmRooms();
+    hiddenDmTimestamps.value = const <String, int>{};
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_hiddenDmPrefKey);
+    } catch (_) {}
+  }
+
+  // ── Dedicated Chat Settings Preferences ──────────────────────────────────
+
+  static final ValueNotifier<ChatUserSettings> chatSettingsNotifier =
+      ValueNotifier<ChatUserSettings>(const ChatUserSettings());
+  static bool _chatSettingsLoaded = false;
+
+  static Future<ChatUserSettings> loadChatUserSettings() async {
+    if (_chatSettingsLoaded) return chatSettingsNotifier.value;
+    _chatSettingsLoaded = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final loaded = ChatUserSettings(
+        showOnlineStatus: prefs.getBool('pali_chat_show_online') ?? true,
+        sendReadReceipts: prefs.getBool('pali_chat_read_receipts') ?? true,
+        chatFontScale: (prefs.getDouble('pali_chat_font_scale') ?? 1.0).clamp(
+          0.85,
+          1.25,
+        ),
+        chatWallpaper: prefs.getString('pali_chat_wallpaper') ?? 'default',
+        liveScriptPreview: prefs.getBool('pali_chat_live_preview') ?? true,
+        mutePublicRoom: prefs.getBool('pali_chat_mute_public') ?? false,
+      );
+      chatSettingsNotifier.value = loaded;
+      return loaded;
+    } catch (_) {
+      return chatSettingsNotifier.value;
+    }
+  }
+
+  static Future<void> updateChatUserSettings({
+    bool? showOnlineStatus,
+    bool? sendReadReceipts,
+    double? chatFontScale,
+    String? chatWallpaper,
+    bool? liveScriptPreview,
+    bool? mutePublicRoom,
+  }) async {
+    await loadChatUserSettings();
+    final next = chatSettingsNotifier.value.copyWith(
+      showOnlineStatus: showOnlineStatus,
+      sendReadReceipts: sendReadReceipts,
+      chatFontScale: chatFontScale?.clamp(0.85, 1.25),
+      chatWallpaper: chatWallpaper,
+      liveScriptPreview: liveScriptPreview,
+      mutePublicRoom: mutePublicRoom,
+    );
+    chatSettingsNotifier.value = next;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('pali_chat_show_online', next.showOnlineStatus);
+      await prefs.setBool('pali_chat_read_receipts', next.sendReadReceipts);
+      await prefs.setDouble('pali_chat_font_scale', next.chatFontScale);
+      await prefs.setString('pali_chat_wallpaper', next.chatWallpaper);
+      await prefs.setBool('pali_chat_live_preview', next.liveScriptPreview);
+      await prefs.setBool('pali_chat_mute_public', next.mutePublicRoom);
+    } catch (_) {}
+    if (showOnlineStatus != null) {
+      unawaited(syncPublicProfile(isOnline: showOnlineStatus));
+    }
   }
 
   /// Emits `'super_admin'`, `'admin'`, or `null` for the current user.

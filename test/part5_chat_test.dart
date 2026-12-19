@@ -239,29 +239,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Telegram Inbox shows title, pinned public room, DM & Private sections
+      // Unified Telegram/WhatsApp Inbox shows pinned public room, recent chats & settings icon
       expect(find.text('ပါဠိစကားပြောခန်း'), findsOneWidget);
+      expect(find.byKey(const Key('chat_settings_btn')), findsOneWidget);
       expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('တစ်ဦးချင်း စကားပြောခန်းများ'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.text('တစ်ဦးချင်း စကားပြောခန်းများ'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('ကိုယ်ပိုင်အခန်းများ'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.text('ကိုယ်ပိုင်အခန်းများ'), findsOneWidget);
+      expect(find.text('မကြာသေးမီ စကားပြောခန်းများ'), findsOneWidget);
 
-      // Tap pinned public room to enter clean Room view
-      await tester.scrollUntilVisible(
-        find.text('အများသုံး ပါဠိစကားပြောခန်း'),
-        -200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.text('အများသုံး ပါဠိစကားပြောခန်း'));
+      // Tap pinned public room card to enter clean Room view
+      await tester.tap(find.text('ပါဠိစကားပြောခန်း (Public)'));
       await tester.pumpAndSettle();
 
       // Clean Room AppBar without profile badge clutter or quick phrases
