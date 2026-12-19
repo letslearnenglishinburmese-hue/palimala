@@ -697,7 +697,7 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
                   SwitchListTile.adaptive(
                     secondary: _iconBadge(
                       _settings.mutePublicRoom
-                          ? Icons.notifications_off_outlined
+                          ? Icons.volume_off_rounded
                           : Icons.notifications_active_outlined,
                       const Color(0xFFE65100),
                     ),
