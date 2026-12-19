@@ -5848,7 +5848,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 leading: Icon(
                   _mutedChatRoomIds.contains(dm.id)
                       ? Icons.notifications_active_outlined
-                      : Icons.notifications_off_outlined,
+                      : Icons.volume_off_rounded,
                 ),
                 title: Text(
                   _mutedChatRoomIds.contains(dm.id)
