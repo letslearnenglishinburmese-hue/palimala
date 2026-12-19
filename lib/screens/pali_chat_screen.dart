@@ -171,8 +171,24 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _consumeRequestedHubTab();
     unawaited(PaliChatService.loadHiddenDmRooms());
     unawaited(PaliChatService.loadChatUserSettings());
-    unawaited(PaliChatService.superAdminCleanupKnownOrphans());
+    unawaited(_runSuperAdminOrphanCleanup());
     unawaited(_initChatState());
+  }
+
+  Future<void> _runSuperAdminOrphanCleanup() async {
+    await PaliChatService.ensureFirebaseInitialized();
+    final cleaned = await PaliChatService.superAdminCleanupKnownOrphans();
+    if (cleaned > 0 && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.isMyanmar
+                ? 'အီးမေးလ်မဟုတ်သော အကောင့်ဟောင်းနှင့် ဆက်စပ်စာ $cleaned ခု ရှင်းလင်းပြီးပါပြီ။'
+                : 'Cleaned $cleaned legacy non-email account items and messages.',
+          ),
+        ),
+      );
+    }
   }
 
   void _consumeRequestedHubTab() {

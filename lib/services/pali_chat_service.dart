@@ -3300,36 +3300,178 @@ class PaliChatService {
 
   static bool _orphanCleanupRan = false;
 
-  /// One-time automatic cleanup run when Super Admin opens Chat: removes
-  /// known orphan/non-email profiles (e.g. legacy guest profile "ဓမ္မဉာဏ")
-  /// that no longer have a verified Firebase Auth email account.
-  static Future<void> superAdminCleanupKnownOrphans() async {
-    if (_orphanCleanupRan || !isFirebaseReady || !isSuperAdmin) return;
+  /// Comprehensive one-time cleanup run when Super Admin opens Chat: removes
+  /// ALL legacy non-email / anonymous orphan accounts (such as ဓမ္မဉာဏ /
+  /// Dhammañāṇa) created before 2026-12-19 12:00 UTC that are not among the
+  /// verified Firebase Auth email accounts, along with all their chat messages,
+  /// DM rooms, posts, and comments.
+  static Future<int> superAdminCleanupKnownOrphans() async {
+    if (_orphanCleanupRan || !isFirebaseReady || !isSuperAdmin) return 0;
     _orphanCleanupRan = true;
     try {
-      const knownValidEmailUids = <String>{
-        '9aYiWMySEwhb29fzyyXLYetzmMs2',
-        'TptN4DssC1T8N9qmjIyJP0hSRYS2',
-        'hQR3RtLK1bOuSDdqQkfx7mMSiI33',
-        'hrV2ChCELEZ8nw2HgCwAs3KDHGk2',
-        'lrCA5ekAZ8R6YsBfGrHT4JiAk2t1',
-        'yRJWfdNWNgRoTER5RiO3cu1e3Qt2',
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('pali_orphan_cleanup_v2_done') == true) return 0;
+
+      // Exact verified Firebase Auth email UIDs exported on 2026-12-19.
+      // Any account created AFTER cutoffUtc is automatically protected.
+      const verifiedEmailUids = <String>{
+        '9aYiWMySEwhb29fzyyXLYetzmMs2', // indakalankarathero@gmail.com
+        'LdDe39f0jIX28G3nvYpOMJYf0VB3', // natthi09@gmail.com
+        'TptN4DssC1T8N9qmjIyJP0hSRYS2', // paliconversation@gmail.com
+        'hQR3RtLK1bOuSDdqQkfx7mMSiI33', // palimalafamily@gmail.com
+        'hrV2ChCELEZ8nw2HgCwAs3KDHGk2', // cartoon13541993@gmail.com
+        'lrCA5ekAZ8R6YsBfGrHT4JiAk2t1', // ashinidk1993@gmail.com
+        'yRJWfdNWNgRoTER5RiO3cu1e3Qt2', // maungayemyit@gmail.com
       };
-      final snap = await FirebaseFirestore.instance
-          .collection('user_profiles')
-          .where('displayName', isEqualTo: 'ဓမ္မဉာဏ')
-          .limit(10)
-          .get();
-      for (final doc in snap.docs) {
-        if (!knownValidEmailUids.contains(doc.id)) {
-          await superAdminDeleteUserAccount(
-            targetUid: doc.id,
-            targetName: (doc.data()['displayName'] as String?) ?? 'ဓမ္မဉာဏ',
-            reason: 'Orphan non-email account cleanup',
-          );
-        }
+      final cutoffUtc = DateTime.utc(2026, 12, 19, 12, 0);
+      final firestore = FirebaseFirestore.instance;
+
+      bool isLegacyTime(dynamic rawTs) {
+        if (rawTs == null) return true;
+        if (rawTs is Timestamp) return rawTs.toDate().toUtc().isBefore(cutoffUtc);
+        return false;
       }
-    } catch (_) {}
+
+      final orphanNames = <String, String>{};
+      var cleanedCount = 0;
+
+      // 1. Scan user_profiles for legacy non-email accounts
+      try {
+        final profileSnap = await firestore
+            .collection('user_profiles')
+            .limit(200)
+            .get();
+        for (final doc in profileSnap.docs) {
+          if (verifiedEmailUids.contains(doc.id)) continue;
+          final data = doc.data();
+          final ts = data['updatedAt'] ?? data['lastSeen'];
+          if (isLegacyTime(ts)) {
+            orphanNames[doc.id] =
+                (data['displayName'] as String?) ?? 'Legacy Account';
+          }
+        }
+      } catch (_) {}
+
+      // 2. Scan public chat rooms for orphan messages (even if profile was already deleted)
+      for (final roomId in _allowedRoomIds) {
+        try {
+          final msgSnap = await firestore
+              .collection('chat_rooms')
+              .doc(roomId)
+              .collection('messages')
+              .limit(300)
+              .get();
+          for (final doc in msgSnap.docs) {
+            final data = doc.data();
+            final senderId = (data['senderId'] as String?) ?? '';
+            if (senderId.isEmpty || verifiedEmailUids.contains(senderId)) {
+              continue;
+            }
+            if (isLegacyTime(data['createdAt'])) {
+              orphanNames.putIfAbsent(
+                senderId,
+                () => (data['senderName'] as String?) ?? 'Legacy Account',
+              );
+              try {
+                await doc.reference.delete();
+                cleanedCount++;
+              } catch (_) {}
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 3. Scan pali_moments for orphan posts & comments
+      try {
+        final postSnap = await firestore
+            .collection('pali_moments')
+            .limit(200)
+            .get();
+        for (final doc in postSnap.docs) {
+          final data = doc.data();
+          final authorId = (data['authorId'] as String?) ?? '';
+          if (authorId.isNotEmpty &&
+              !verifiedEmailUids.contains(authorId) &&
+              isLegacyTime(data['createdAt'])) {
+            orphanNames.putIfAbsent(
+              authorId,
+              () => (data['authorName'] as String?) ?? 'Legacy Account',
+            );
+            try {
+              final comments = await doc.reference
+                  .collection('comments')
+                  .limit(100)
+                  .get();
+              for (final c in comments.docs) {
+                await c.reference.delete();
+              }
+              await doc.reference.delete();
+              cleanedCount++;
+            } catch (_) {}
+          }
+        }
+      } catch (_) {}
+
+      // 4. Scan dm_rooms involving any legacy non-email participant
+      try {
+        final dmSnap = await firestore.collection('dm_rooms').limit(200).get();
+        for (final doc in dmSnap.docs) {
+          final data = doc.data();
+          final participants =
+              (data['participants'] as List<dynamic>? ?? const [])
+                  .map((e) => e.toString())
+                  .toList();
+          final hasLegacyOrphan = participants.any(
+            (p) =>
+                p.isNotEmpty &&
+                !verifiedEmailUids.contains(p) &&
+                (orphanNames.containsKey(p) ||
+                    isLegacyTime(data['lastMessageAt'] ?? data['updatedAt'])),
+          );
+          if (hasLegacyOrphan) {
+            for (final p in participants) {
+              if (p.isNotEmpty && !verifiedEmailUids.contains(p)) {
+                final namesMap =
+                    data['participantNames'] as Map<String, dynamic>? ??
+                    const {};
+                orphanNames.putIfAbsent(
+                  p,
+                  () => (namesMap[p] as String?) ?? 'Legacy Account',
+                );
+              }
+            }
+            try {
+              final dmMsgs = await doc.reference
+                  .collection('messages')
+                  .limit(200)
+                  .get();
+              for (final m in dmMsgs.docs) {
+                await m.reference.delete();
+              }
+              await doc.reference.delete();
+              cleanedCount++;
+            } catch (_) {}
+          }
+        }
+      } catch (_) {}
+
+      // 5. Permanently delete every discovered orphan account & remaining artifacts
+      for (final entry in orphanNames.entries) {
+        try {
+          await superAdminDeleteUserAccount(
+            targetUid: entry.key,
+            targetName: entry.value,
+            reason: 'Legacy non-email account cleanup',
+          );
+          cleanedCount++;
+        } catch (_) {}
+      }
+
+      await prefs.setBool('pali_orphan_cleanup_v2_done', true);
+      return cleanedCount;
+    } catch (_) {
+      return 0;
+    }
   }
 
   // ── Local DM List Hide / Remove ──────────────────────────────────────────
