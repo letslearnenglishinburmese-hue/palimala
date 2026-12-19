@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Pali Bank</title>
+  <style>
+    :root { --bg: #faf7f2; --card: #ffffff; --text: #221918; --muted: #5c4b47; --primary: #8c1d11; --border: #e6dbd6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171211; --card: #221a18; --text: #f3ecea; --muted: #bfb0ac; --primary: #ef9a8f; --border: #382c29; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pyidaungsu", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 18px 56px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px 24px; margin-bottom: 18px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; color: var(--primary); }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--primary); }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    p, li { font-size: 0.97rem; }
+    ul { padding-left: 20px; margin: 6px 0 0; }
+    a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .pill { display: inline-block; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Privacy Policy — Pali Bank</h1>
+      <p class="meta">Package: <code>com.palimala.app</code> &bull; Effective Date: December 19, 2026 &bull; Developer: Ven. Indakālaṅkāra (Shan State Buddhist University)</p>
+      <p>Pali Bank is an educational Pāḷi language learning application with vocabulary, grammar tables, interactive games, an optional AI Pāḷi grammar checker, and a moderated community chat &amp; posts space. We do not sell user data and we do not include advertising trackers.</p>
+      <div class="links">
+        <a class="pill" href="./delete-account.html">Account Deletion</a>
+        <a class="pill" href="./child-safety.html">Child Safety Standards</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Data We Collect / ကောက်ယူသော အချက်အလက်များ</h2>
+      <ul>
+        <li><strong>Account &amp; Profile (Optional — only if you use Pāḷi Chat &amp; Posts):</strong> Email address, display name, role (optional), age/vassa (optional, visibility toggleable), bio, avatar customization, Pāḷi proficiency rank, XP/streak, and friend/following list.</li>
+        <li><strong>User-Generated Content:</strong> Messages you send in public chat rooms, 1-on-1 direct messages, private rooms, Pāḷi posts, comments, reactions, and moderation reports you submit.</li>
+        <li><strong>Push Notification Token:</strong> Firebase Cloud Messaging (FCM) device token stored securely in an owner-only collection solely to deliver app notifications.</li>
+        <li><strong>Local Preferences:</strong> Language, theme, font size, bookmarks, TTS speed, game progress, and daily AI check quota are stored locally on your device.</li>
+      </ul>
+      <p>Learning lessons, vocabulary lists, grammar tables, flashcards, and games work without creating an account.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. AI Pāḷi Grammar Checker &amp; Third-Party Services</h2>
+      <ul>
+        <li><strong>Google Firebase (Authentication, Cloud Firestore, FCM):</strong> Powers verified-email sign-in, chat/post sync, moderation, and notifications.</li>
+        <li><strong>Cloudflare Workers &amp; Google Gemini API:</strong> Only when you explicitly tap <em>Check with AI</em>, the Pāḷi sentence you enter (up to 600 characters) is sent over HTTPS through our Cloudflare Worker proxy to Google's Gemini API to return grammar feedback. We do not send your email or profile details to the AI service.</li>
+        <li><strong>Shorebird Code Push:</strong> Delivers safe Dart/UI updates and bug fixes over HTTPS.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Data Retention &amp; Security</h2>
+      <p>All network traffic uses HTTPS/TLS encryption in transit. Cloud Firestore enforces strict per-user security rules. Chat messages follow a 15-day retention policy and standard Pāḷi posts follow a 60-day retention policy (with server-side automated expiry enabled when scheduled cleanup functions are active). You may delete your own messages, posts, or entire account at any time.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Account &amp; Data Deletion / အကောင့်နှင့် ဒေတာ ဖျက်သိမ်းခြင်း</h2>
+      <p>You can permanently delete your account and associated chat messages, posts, comments, DMs, profile, and push token at any time directly inside the app via <strong>Pāḷi Chat &rarr; Settings &rarr; Delete account permanently</strong> (or <strong>Chat Profile &rarr; Account &rarr; Delete Account</strong>).</p>
+      <p>If you no longer have the app installed, see our <a href="./delete-account.html">Account Deletion Request page</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Safety, Moderation &amp; Children's Privacy</h2>
+      <p>Users can report inappropriate messages, posts, or AI outputs and block abusive users directly inside the app. Administrators promptly review submitted reports and may mute, ban, or permanently remove violating content/accounts. Please review our <a href="./child-safety.html">Child Safety Standards</a>.</p>
+      <p>Pali Bank is not designed to collect personal data from children under 13 without parental/guardian consent.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Contact / ဆက်သွယ်ရန်</h2>
+      <p>For privacy, data deletion, or safety inquiries:<br />
+      Email: <a href="mailto:palimalafamily@gmail.com">palimalafamily@gmail.com</a><br />
+      Developer Email: <a href="mailto:ashinidk1993@gmail.com">ashinidk1993@gmail.com</a><br />
+      Foundation: <a href="https://dhammapariyaya.org/" target="_blank" rel="noopener noreferrer">Dhammapariyāya Foundation</a></p>
+    </div>
+  </div>
+</body>
+</html>

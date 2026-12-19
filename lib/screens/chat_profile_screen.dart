@@ -343,6 +343,43 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     passCtrl.dispose();
   }
 
+  Future<String?> _promptPasswordForDelete(bool isMm) async {
+    final ctrl = TextEditingController();
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          isMm
+              ? 'လုံခြုံရေးအတွက် စကားဝှက် ပြန်ရိုက်ထည့်ပါ'
+              : 'Confirm your password',
+        ),
+        content: TextField(
+          controller: ctrl,
+          obscureText: true,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: isMm ? 'လက်ရှိ စကားဝှက်' : 'Current password',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(isMm ? 'မဖျက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(ctx, ctrl.text),
+            child: Text(isMm ? 'အပြီးဖျက်မည်' : 'Delete permanently'),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    return (result == null || result.isEmpty) ? null : result;
+  }
+
   Future<void> _confirmDeleteAccount() async {
     final isMm = widget.isMyanmar;
     final confirmed = await showDialog<bool>(
@@ -351,8 +388,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         title: Text(isMm ? 'အကောင့် ဖျက်မလား?' : 'Delete Account?'),
         content: Text(
           isMm
-              ? 'သင့်ပရိုဖိုင်နှင့် အကောင့်အချက်အလက်များကို အပြီးတိုင် ဖျက်ပစ်ပါမည်။'
-              : 'Your profile and account will be permanently deleted.',
+              ? 'သင့်ပရိုဖိုင်၊ စကားပြောစာများ၊ DM နှင့် ပို့စ်များအားလုံးကို အပြီးတိုင် ဖျက်ပစ်ပါမည်။'
+              : 'Your profile, chat messages, DMs, and posts will be permanently deleted.',
         ),
         actions: [
           TextButton(
@@ -374,8 +411,30 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       await PaliChatService.deleteAccount();
       if (!mounted) return;
       Navigator.pop(context, true);
-    } catch (e) {
+    } on Exception catch (e) {
       if (!mounted) return;
+      if (e.toString().contains('requires-recent-login')) {
+        final pw = await _promptPasswordForDelete(isMm);
+        if (pw == null || !mounted) return;
+        try {
+          await PaliChatService.deleteAccount(currentPassword: pw);
+          if (!mounted) return;
+          Navigator.pop(context, true);
+          return;
+        } catch (retryErr) {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                isMm
+                    ? 'စကားဝှက် မှားနေပါသည် သို့မဟုတ် အကောင့်ဖျက်၍ မရပါ: $retryErr'
+                    : 'Wrong password or could not delete account: $retryErr',
+              ),
+            ),
+          );
+          return;
+        }
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(

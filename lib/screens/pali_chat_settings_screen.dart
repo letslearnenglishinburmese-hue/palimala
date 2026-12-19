@@ -260,11 +260,11 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
             '• ပါဠိစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန် ရည်ရွယ်ထားပါသည်။\n'
             '• အများသုံးအခန်းနှင့် တစ်ဦးချင်းအခန်းများတွင် ပါဠိဘာသာဖြင့်သာ စာပို့နိုင်ပါသည်။\n'
             '• အချင်းချင်း ရိုသေလေးစားစွာ ဆွေးနွေးပါ။\n'
-            '• သိုလှောင်မှု သန့်ရှင်းစေရန် ၁၅ ရက်ကျော်သော စကားပြောစာများနှင့် ၆၀ ရက်ကျော်သော ပို့စ်များကို အလိုအလျောက် ဖျက်သိမ်းပါသည်။ အရေးကြီးသော စာများကို သိမ်းဆည်းထားပါ။',
+            '• စကားပြောစာများအတွက် ၁၅ ရက်၊ ပုံမှန်ပို့စ်များအတွက် ၆၀ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပြီး၊ သင်ကိုယ်တိုင် မိမိစာ/ပို့စ် သို့မဟုတ် အကောင့်ကို အချိန်မရွေး ဖျက်သိမ်းနိုင်ပါသည်။',
             '• Pāḷi Chat is dedicated to practicing Pāḷi conversation.\n'
             '• Public and 1-on-1 rooms accept Pāḷi-only messages.\n'
             '• Please communicate respectfully with all learners.\n'
-            '• To keep storage clean, chat messages older than 15 days and non-featured posts older than 60 days are automatically deleted.',
+            '• Messages follow a 15-day retention policy and standard posts follow a 60-day retention policy. You can delete your own messages, posts, or entire account at any time.',
           ),
         ),
         actions: [
@@ -310,6 +310,46 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
     if (mounted) Navigator.pop(context, true);
   }
 
+  Future<String?> _promptPasswordForDelete() async {
+    final ctrl = TextEditingController();
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(
+          _t(
+            'လုံခြုံရေးအတွက် စကားဝှက် ပြန်ရိုက်ထည့်ပါ',
+            'Confirm your password',
+          ),
+        ),
+        content: TextField(
+          controller: ctrl,
+          obscureText: true,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: _t('လက်ရှိ စကားဝှက်', 'Current password'),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(_t('မလုပ်တော့ပါ', 'Cancel')),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(ctx, ctrl.text),
+            child: Text(_t('အပြီးဖျက်မည်', 'Delete permanently')),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    return (result == null || result.isEmpty) ? null : result;
+  }
+
   Future<void> _confirmDeleteAccount() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -350,6 +390,32 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
+      if (e.toString().contains('requires-recent-login')) {
+        final pw = await _promptPasswordForDelete();
+        if (pw == null || !mounted) return;
+        try {
+          await PaliChatService.deleteAccount(currentPassword: pw);
+          if (!mounted) return;
+          if (widget.onSignedOut != null) {
+            await widget.onSignedOut!();
+          }
+          if (mounted) Navigator.pop(context, true);
+          return;
+        } catch (_) {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                _t(
+                  'စကားဝှက် မှားနေပါသည် သို့မဟုတ် အကောင့်ဖျက်၍ မရပါ။',
+                  'Incorrect password or unable to delete account.',
+                ),
+              ),
+            ),
+          );
+          return;
+        }
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(

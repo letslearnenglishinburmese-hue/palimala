@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+const String kPaliPrivacyPolicyUrl =
+    'https://letslearnenglishinburmese-hue.github.io/palimala/privacy-policy.html';
+const String kPaliDeleteAccountUrl =
+    'https://letslearnenglishinburmese-hue.github.io/palimala/delete-account.html';
 
 /// Displays Pali Bank's clear Privacy Policy & Community Safety overview
-/// (Play Store UGC & Account Deletion compliant).
+/// (Play Store UGC, AI Content & Account Deletion compliant).
 Future<void> showPaliPrivacyPolicyDialog(
   BuildContext context, {
   required bool isMyanmar,
@@ -43,32 +49,50 @@ Future<void> showPaliPrivacyPolicyDialog(
               _policySection(
                 theme,
                 isMm
-                    ? '၂။ အလိုအလျောက် ဖျက်သိမ်းမှု (Auto-Delete)'
-                    : '2. Automatic Data Expiry',
+                    ? '၂။ AI ပါဠိသဒ္ဒါ စစ်ဆေးခန်းနှင့် ပြင်ပဝန်ဆောင်မှုများ'
+                    : '2. AI Checker & Third-Party Services',
                 isMm
-                    ? 'စကားပြောခန်း စာများကို ၁၅ ရက်ပြည့်လျှင်လည်းကောင်း၊ ပုံမှန် ပါဠိပို့စ်များကို ၆၀ ရက်ပြည့်လျှင်လည်းကောင်း အလိုအလျောက် ဖျက်သိမ်းပေးပါသည်။'
-                    : 'Chat messages automatically expire after 15 days and standard Pāḷi posts automatically expire after 60 days.',
+                    ? 'သင်ကိုယ်တိုင် AI ဖြင့် စစ်ဆေးရန် ပေးပို့သော ပါဠိဝါကျကိုသာ Cloudflare Worker မှတစ်ဆင့် Google Gemini API သို့ ပို့၍ အဖြေပြန်ပေးပါသည်။ အက်ပ်မွမ်းမံမှုများအတွက် Shorebird Code Push ကို အသုံးပြုပါသည်။'
+                    : 'Only the Pāḷi sentence you explicitly submit to the AI Grammar Checker is sent via Cloudflare Worker to the Google Gemini API. App updates may use Shorebird Code Push.',
               ),
               _policySection(
                 theme,
                 isMm
-                    ? '၃။ အကောင့်အပြီးဖျက်ပိုင်ခွင့် (Account Deletion)'
-                    : '3. Permanent Account Deletion',
+                    ? '၃။ ဒေတာသိမ်းဆည်းမှု မူဝါဒ (Retention Policy)'
+                    : '3. Data Retention Policy',
                 isMm
-                    ? 'စကားပြောခန်း ပရိုဖိုင် → ကိုယ်ရေးလုံခြုံမှု → “အကောင့်ကို အပြီးဖျက်မည်” မှတစ်ဆင့် သင့်အကောင့်၊ စာများ၊ DM နှင့် ပို့စ်များအားလုံးကို အချိန်မရွေး အပြီးဖျက်သိမ်းနိုင်ပါသည်။'
-                    : 'You can permanently delete your account and all associated chat messages, DMs, and posts anytime from Chat Profile → Privacy → Delete Account.',
+                    ? 'စကားပြောခန်း စာများကို ၁၅ ရက်၊ ပုံမှန် ပါဠိပို့စ်များကို ၆၀ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပါသည်။'
+                    : 'Chat messages follow a 15-day retention policy and standard Pāḷi posts follow a 60-day retention policy.',
               ),
               _policySection(
                 theme,
-                isMm ? '၄။ ဘေးကင်းလုံခြုံရေးနှင့် ထိန်းသိမ်းမှု' : '4. Safety & Moderation',
                 isMm
-                    ? 'မသင့်လျော်သော စာ/ပို့စ်များကို တိုင်ကြား (Report) ခြင်းနှင့် အသုံးပြုသူကို ပိတ်ဆို့ (Block) ခြင်းများ ပြုလုပ်နိုင်ပြီး Admin များက စနစ်တကျ စစ်ဆေးအရေးယူပါသည်။\n\nဆက်သွယ်ရန်: palimalafamily@gmail.com'
-                    : 'Users can report inappropriate content and block abusive users at any time. Admins review reports promptly.\n\nContact: palimalafamily@gmail.com',
+                    ? '၄။ အကောင့်အပြီးဖျက်ပိုင်ခွင့် (Account Deletion)'
+                    : '4. Permanent Account Deletion',
+                isMm
+                    ? 'စကားပြောခန်း ဆက်တင် → “အကောင့် အပြီးဖျက်ရန်” (သို့မဟုတ် Chat Profile → အကောင့်ဖျက်မည်) မှတစ်ဆင့် သင့်အကောင့်၊ စာများ၊ DM နှင့် ပို့စ်များအားလုံးကို အချိန်မရွေး အပြီးဖျက်သိမ်းနိုင်ပါသည်။'
+                    : 'You can permanently delete your account and all associated chat messages, DMs, and posts anytime from Chat Settings → Delete Account Permanently (or Chat Profile → Delete Account).',
+              ),
+              _policySection(
+                theme,
+                isMm ? '၅။ ဘေးကင်းလုံခြုံရေးနှင့် ထိန်းသိမ်းမှု' : '5. Safety & Moderation',
+                isMm
+                    ? 'မသင့်လျော်သော စာ/ပို့စ်/AI ရလဒ်များကို တိုင်ကြား (Report) ခြင်းနှင့် အသုံးပြုသူကို ပိတ်ဆို့ (Block) ခြင်းများ ပြုလုပ်နိုင်ပြီး Admin များက စနစ်တကျ စစ်ဆေးအရေးယူပါသည်။\n\nဆက်သွယ်ရန်: palimalafamily@gmail.com'
+                    : 'Users can report inappropriate messages, posts, or AI outputs and block abusive users at any time. Admins review reports promptly.\n\nContact: palimalafamily@gmail.com',
               ),
             ],
           ),
         ),
         actions: [
+          TextButton(
+            onPressed: () async {
+              final uri = Uri.parse(kPaliPrivacyPolicyUrl);
+              if (await canLaunchUrl(uri)) {
+                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              }
+            },
+            child: Text(isMm ? 'ဝဘ်ဆိုဒ်တွင် ဖတ်ရန်' : 'Open Web Policy'),
+          ),
           FilledButton(
             onPressed: () => Navigator.pop(dlgCtx),
             child: Text(isMm ? 'နားလည်ပါပြီ' : 'Got it'),

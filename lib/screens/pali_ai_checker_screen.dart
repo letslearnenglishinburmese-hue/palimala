@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/pali_ai_checker_service.dart';
+import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/pali_diacritic_bar.dart';
 
@@ -401,7 +402,46 @@ class _PaliAiCheckerScreenState extends State<PaliAiCheckerScreen> {
                     icon: const Icon(Icons.copy_rounded, size: 17),
                     label: Text(isMm ? 'ကူးယူမည်' : 'Copy'),
                   ),
+                  TextButton.icon(
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      final ok = await PaliChatService.reportAiOutput(
+                        inputText: _controller.text.trim(),
+                        aiOutput: isMm
+                            ? res.correctedPaliMm
+                            : res.correctedPaliRoman,
+                        reason: 'User flagged AI grammar result',
+                      );
+                      if (!mounted) return;
+                      messenger.showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            ok
+                                ? (isMm
+                                      ? 'AI ရလဒ်ကို စစ်ဆေးရန် တိုင်ကြားပြီးပါပြီ။'
+                                      : 'AI output flagged for review.')
+                                : (isMm
+                                      ? 'တိုင်ကြားရန် ပါဠိစကားပြောခန်း အကောင့်ဖြင့် အရင်ဝင်ပါ။'
+                                      : 'Please sign in to report AI output.'),
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.flag_outlined, size: 17),
+                    label: Text(isMm ? 'တိုင်ကြား' : 'Flag AI'),
+                  ),
                 ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                isMm
+                    ? 'မှတ်ချက် — AI မှ ထုတ်ပေးသော အဖြေဖြစ်၍ အမှားပါနိုင်ပါသည်။ ဆရာများနှင့် သဒ္ဒါကျမ်းများတွင် တိုက်ဆိုင်စစ်ဆေးပါ။'
+                    : 'Note: AI-generated output may contain errors. Please verify with teachers and Pāḷi grammars.',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: cs.onSurfaceVariant,
+                  height: 1.35,
+                ),
               ),
             ],
           ),

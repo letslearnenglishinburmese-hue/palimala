@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — Pali Bank</title>
+  <style>
+    :root { --bg: #faf7f2; --card: #ffffff; --text: #221918; --muted: #5c4b47; --primary: #8c1d11; --border: #e6dbd6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171211; --card: #221a18; --text: #f3ecea; --muted: #bfb0ac; --primary: #ef9a8f; --border: #382c29; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pyidaungsu", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 32px 18px 56px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px 24px; margin-bottom: 18px; }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; color: var(--primary); }
+    h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--primary); }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    ol, ul { padding-left: 20px; }
+    a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display: inline-block; background: var(--primary); color: #fff !important; padding: 10px 18px; border-radius: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Delete Account &amp; Data — Pali Bank</h1>
+      <p class="meta">App: Pali Bank (<code>com.palimala.app</code>) &bull; Developer: Ven. Indakālaṅkāra</p>
+      <p>You can permanently delete your Pali Bank account and all associated online data either directly inside the app or by emailing our support team.</p>
+    </div>
+
+    <div class="card">
+      <h2>Option 1: Delete Immediately Inside the App (Recommended)</h2>
+      <ol>
+        <li>Open <strong>Pali Bank</strong> and sign in to your account under <strong>Pāḷi Chat</strong>.</li>
+        <li>Tap the <strong>Settings (&u2699;)</strong> icon at the top right (or tap your profile avatar &rarr; Account tab).</li>
+        <li>Tap <strong>Delete account permanently</strong>.</li>
+        <li>Confirm deletion (if prompted for security, enter your current password).</li>
+      </ol>
+      <p><strong>မြန်မာလို —</strong> Pali Bank အက်ပ် &rarr; ပါဠိစကားပြောခန်း &rarr; ဆက်တင် (&u2699;) &rarr; <strong>အကောင့် အပြီးဖျက်ရန်</strong> ကို နှိပ်ပြီး အတည်ပြုပါ။</p>
+    </div>
+
+    <div class="card">
+      <h2>Option 2: Request Deletion via Email (If Uninstalled)</h2>
+      <p>Send an email from the <strong>exact email address registered with your Pali Bank account</strong> with the subject <code>Account Deletion Request — Pali Bank</code>:</p>
+      <a class="btn" href="mailto:palimalafamily@gmail.com?subject=Account%20Deletion%20Request%20-%20Pali%20Bank&body=Please%20permanently%20delete%20my%20Pali%20Bank%20account%20and%20all%20associated%20data.%0A%0ARegistered%20email%3A%20">Send Deletion Request Email</a>
+      <p class="meta" style="margin-top:10px;">Requests are verified and processed within <strong>7 business days</strong> (typically within 48 hours).</p>
+    </div>
+
+    <div class="card">
+      <h2>What Data Is Deleted / ဖျက်သိမ်းမည့် အချက်အလက်များ</h2>
+      <ul>
+        <li>Firebase Authentication account &amp; verified email login</li>
+        <li>Public user profile (display name, bio, rank, avatar, age/vassa, XP, streak, following list)</li>
+        <li>Public room chat messages authored by you</li>
+        <li>Your 1-on-1 Direct Message rooms &amp; messages</li>
+        <li>Pāḷi posts and nested comments authored by you</li>
+        <li>Owned private study rooms (or membership removal from rooms owned by others)</li>
+        <li>Push notification token (<code>user_push_tokens</code>)</li>
+      </ul>
+      <p class="meta">Local preferences stored only on your phone are cleared when you sign out or uninstall the app. Minimal moderation audit logs required for community safety may be retained without personal profile access.</p>
+    </div>
+
+    <div class="card">
+      <p><a href="./privacy-policy.html">&larr; Back to Privacy Policy</a></p>
+    </div>
+  </div>
+</body>
+</html>

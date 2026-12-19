@@ -182,6 +182,7 @@ class PaliMomentsView extends StatefulWidget {
   final bool isAdmin;
   final int refreshTick;
   final Set<String> blockedUids;
+  final void Function(String uid)? onUserBlocked;
 
   const PaliMomentsView({
     super.key,
@@ -194,6 +195,7 @@ class PaliMomentsView extends StatefulWidget {
     this.isAdmin = false,
     this.refreshTick = 0,
     this.blockedUids = const <String>{},
+    this.onUserBlocked,
   });
 
   static Future<void> showCreateMomentSheet(
@@ -1767,6 +1769,25 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                             isMm,
                                           );
                                           break;
+                                        case 'block':
+                                          final messenger =
+                                              ScaffoldMessenger.of(this.context);
+                                          await PaliChatService.blockUser(
+                                            m.authorId,
+                                            displayName: m.authorName,
+                                          );
+                                          widget.onUserBlocked?.call(m.authorId);
+                                          if (!mounted) return;
+                                          messenger.showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                isMm
+                                                    ? '${widget.formatName(m.authorName)} ကို ပိတ်ပင်ပြီးပါပြီ။'
+                                                    : 'Blocked ${widget.formatName(m.authorName)}.',
+                                              ),
+                                            ),
+                                          );
+                                          break;
                                       }
                                     },
                                     itemBuilder: (menuCtx) => [
@@ -1862,6 +1883,28 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                               const SizedBox(width: 8),
                                               Text(
                                                 isMm ? 'တိုင်ကြားမည်' : 'Report',
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      if (!isMine)
+                                        PopupMenuItem(
+                                          value: 'block',
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                Icons.block_rounded,
+                                                size: 18,
+                                                color: colors.error,
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Text(
+                                                isMm
+                                                    ? 'အသုံးပြုသူကို ပိတ်ပင်မည်'
+                                                    : 'Block user',
+                                                style: TextStyle(
+                                                  color: colors.error,
+                                                ),
                                               ),
                                             ],
                                           ),

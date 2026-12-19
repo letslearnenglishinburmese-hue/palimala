@@ -2159,9 +2159,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     );
     if (confirmed == true) {
       await PaliChatService.reportMessage(
-        roomId: _selectedRoomId,
+        roomId: _activeRoomId ?? _selectedRoomId,
         message: message,
         reason: selected,
+        scope: _scope,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -2717,6 +2718,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                         _myAdminRole != null || PaliChatService.isSuperAdmin,
                     refreshTick: _postsRefreshTick,
                     blockedUids: _blockedUids,
+                    onUserBlocked: (uid) =>
+                        setState(() => _blockedUids.add(uid)),
                     onLookupText: _showWordLookupSheet,
                     onTakeLevelExam: () => _openLevelExamFromPosts(isMm),
                     onAuthorTap: (uid, name) => _showUserProfileSheet(
@@ -3709,8 +3712,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 Expanded(
                   child: Text(
                     isMm
-                        ? 'ပါဠိလေ့ကျင့်ရန်သာဖြစ်ပြီး စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးပါမည်။ အရေးကြီးစာများကို သိမ်းဆည်းထားပါ။'
-                        : 'For Pāḷi practice only — messages auto-delete after 15 days. Please save important notes separately.',
+                        ? 'ပါဠိလေ့ကျင့်ရန်သာဖြစ်ပြီး ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပါသည်။ အရေးကြီးစာများကို သိမ်းဆည်းထားပါ။'
+                        : 'For Pāḷi practice only — messages follow a 15-day retention policy. Please save important notes separately.',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: colors.onSecondaryContainer,
                       height: 1.3,
@@ -5089,7 +5092,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                     : '💬 Message privately',
                               ),
                             ),
-                          if (!isMine && _scope == ChatScope.publicRoom)
+                          if (!isMine)
                             PopupMenuItem(
                               value: 'report',
                               child: Text(
@@ -6164,6 +6167,49 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                               ),
                             ),
                         ],
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                isMm
+                                    ? 'AI အဖြေသည် အမှားပါနိုင်ပါသည်။ ဆရာများနှင့် တိုက်ဆိုင်စစ်ဆေးပါ။'
+                                    : 'AI output may contain errors. Verify with a Pāḷi teacher.',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: () async {
+                                final messenger = ScaffoldMessenger.of(context);
+                                final ok = await PaliChatService.reportAiOutput(
+                                  inputText: trimmed,
+                                  aiOutput: corrected,
+                                  reason: 'User flagged AI grammar result',
+                                );
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      ok
+                                          ? (isMm
+                                                ? 'AI ရလဒ်ကို တိုင်ကြားပြီးပါပြီ။'
+                                                : 'AI output flagged for review.')
+                                          : (isMm
+                                                ? 'ကျေးဇူးပြု၍ အကောင့်ဝင်ပြီးမှ တိုင်ကြားပါ။'
+                                                : 'Please sign in to report AI output.'),
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.flag_outlined, size: 15),
+                              label: Text(
+                                isMm ? 'တိုင်ကြား' : 'Flag',
+                                style: const TextStyle(fontSize: 11.5),
+                              ),
+                            ),
+                          ],
+                        ),
                         if (allowApplyToComposer && corrected.isNotEmpty) ...[
                           const SizedBox(height: 14),
                           SizedBox(

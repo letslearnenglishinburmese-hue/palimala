@@ -1297,8 +1297,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                           ),
                           title: Text(
                             _t(
-                              'ဤစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန်အတွက်သာဖြစ်ပြီး စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးမည်ဖြစ်ကြောင်းနှင့် ယဉ်ကျေးသော စည်းကမ်းများကို သဘောတူပါသည်။',
-                              'I agree to the respectful Pāḷi learning guidelines and understand messages auto-delete after 15 days.',
+                              'ဤစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန်အတွက်သာဖြစ်ပြီး ယဉ်ကျေးသော စည်းကမ်းများနှင့် ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) ကို သဘောတူပါသည်။',
+                              'I agree to the respectful Pāḷi learning guidelines and the 15-day message retention policy.',
                             ),
                             style: TextStyle(
                               fontSize: 12,

@@ -1839,12 +1839,44 @@ class PaliChatService {
     return deletedCount;
   }
 
-  static Future<void> deleteAccount() async {
+  /// Permanently deletes the signed-in user's account and all associated
+  /// Firestore content. If [currentPassword] is provided, re-authenticates
+  /// first so `requires-recent-login` never leaves a half-deleted account.
+  /// Even when [currentPassword] is omitted, checks auth freshness via
+  /// `authTime` BEFORE purging any Firestore data so user data is never wiped
+  /// if `user.delete()` would fail with `requires-recent-login`.
+  static Future<void> deleteAccount({String? currentPassword}) async {
     if (isFirebaseReady) {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
+        final email = user.email;
+        if (currentPassword != null &&
+            currentPassword.isNotEmpty &&
+            email != null &&
+            email.isNotEmpty) {
+          final cred = EmailAuthProvider.credential(
+            email: email,
+            password: currentPassword,
+          );
+          await user.reauthenticateWithCredential(cred);
+        } else {
+          // Check recent sign-in BEFORE deleting any Firestore data!
+          final tokenResult = await user.getIdTokenResult();
+          final authTime = tokenResult.authTime;
+          if (authTime == null ||
+              DateTime.now().difference(authTime) >
+                  const Duration(minutes: 4)) {
+            throw FirebaseAuthException(
+              code: 'requires-recent-login',
+              message: 'Please confirm your password before deleting your account.',
+            );
+          }
+        }
         final firestore = FirebaseFirestore.instance;
         await _purgeAllDataForUid(user.uid);
+        try {
+          await firestore.collection('user_push_tokens').doc(user.uid).delete();
+        } catch (_) {}
         try {
           await firestore.collection('user_profiles').doc(user.uid).delete();
         } catch (_) {}
@@ -3253,24 +3285,72 @@ class PaliChatService {
     required String roomId,
     required ChatMessage message,
     required String reason,
+    ChatScope scope = ChatScope.publicRoom,
   }) async {
     if (!isFirebaseReady) return;
-    if (!_allowedRoomIds.contains(roomId)) {
+    final reportRoomId = switch (scope) {
+      ChatScope.publicRoom => roomId,
+      ChatScope.directMessage => 'direct_message',
+      ChatScope.privateRoom => 'private_room',
+    };
+    if (scope == ChatScope.publicRoom && !_allowedRoomIds.contains(roomId)) {
       throw ArgumentError.value(roomId, 'roomId');
     }
-    if (reason.trim().isEmpty || reason.trim().length > 120) {
+    final safeReason = reason.trim();
+    if (safeReason.isEmpty || safeReason.length > 120) {
       throw ArgumentError.value(reason, 'reason');
     }
     final user = await ensureSignedIn();
+    if (user == null) return;
+    final messageId = scope == ChatScope.publicRoom
+        ? message.id
+        : '${roomId}_${message.id}';
+    final safeMsgId = messageId.length > 150
+        ? messageId.substring(0, 150)
+        : messageId;
+    final safeText = message.text.length > 900
+        ? message.text.substring(0, 900)
+        : message.text;
     await FirebaseFirestore.instance.collection('chat_reports').add({
-      'roomId': roomId,
-      'messageId': message.id,
+      'roomId': reportRoomId,
+      'messageId': safeMsgId,
       'reportedUid': message.senderId,
-      'messageText': message.text,
-      'reason': reason,
-      'reporterUid': user?.uid ?? '',
+      'messageText': safeText,
+      'reason': safeReason,
+      'reporterUid': user.uid,
       'createdAt': FieldValue.serverTimestamp(),
     });
+  }
+
+  /// Submits a user flag for inaccurate or inappropriate AI-generated output
+  /// (required for Google Play AI-Generated Content policy compliance).
+  static Future<bool> reportAiOutput({
+    required String inputText,
+    required String aiOutput,
+    required String reason,
+  }) async {
+    if (!isFirebaseReady) return false;
+    final user = await ensureSignedIn();
+    if (user == null) return false;
+    final safeReason = reason.trim().isEmpty
+        ? 'Inaccurate or inappropriate AI response'
+        : reason.trim();
+    final combined = 'Q: $inputText\nA: $aiOutput';
+    final safeText = combined.length > 900
+        ? combined.substring(0, 900)
+        : combined;
+    await FirebaseFirestore.instance.collection('chat_reports').add({
+      'roomId': 'ai_checker',
+      'messageId': 'ai_${DateTime.now().millisecondsSinceEpoch}',
+      'reportedUid': 'ai_system',
+      'messageText': safeText,
+      'reason': safeReason.length > 120
+          ? safeReason.substring(0, 120)
+          : safeReason,
+      'reporterUid': user.uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    return true;
   }
 
   // ── Super Admin & Admin Moderation APIs ───────────────────────────────────

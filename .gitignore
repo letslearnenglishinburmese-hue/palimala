@@ -59,3 +59,4 @@ app.*.map.json
 # Local recovery snapshots and editor backups.
 /.codex-backups/
 /tool/generate_data_manifest.dart.save
+cloudflare_worker/pali-ai-checker/.wrangler/

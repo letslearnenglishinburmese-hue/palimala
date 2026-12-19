@@ -41,7 +41,10 @@ rules_version = '2';
 //   - lastExamAt: timestamp (optional, must equal request.time when newly set or updated; cannot be backdated or cleared once set)
 //   - rankAwardedAt: timestamp (optional)
 //   - followingUids: list of strings (optional, <= 500 items)
-//   - fcmToken: string (optional, nullable, <= 512 chars)
+// Collection: user_push_tokens/{userId}
+//   - token: string (optional, 1..512 chars; readable only by owner)
+//   - updatedAt: timestamp (required, must equal request.time)
+//   - mutedRoomIds: list (optional, <= 100 room IDs)
 //
 // Collection: room_typing/{roomKey}/users
 // Document ID: {userId} (Firebase Auth UID)
@@ -357,8 +360,7 @@ service cloud.firestore {
           'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
           'userRole', 'age', 'vassa', 'profileCreatedYear', 'showPersonalInfo',
           'profilePublic', 'learningGoals', 'dailyGoalMinutes',
-          'onboardingCompleted', 'lastExamAt', 'rankAwardedAt', 'followingUids',
-          'fcmToken'
+          'onboardingCompleted', 'lastExamAt', 'rankAwardedAt', 'followingUids'
         ])
         && data.displayName is string
         && data.displayName.size() > 0
@@ -395,7 +397,6 @@ service cloud.firestore {
         && (!('lastExamAt' in data) || data.lastExamAt is timestamp)
         && (!('rankAwardedAt' in data) || data.rankAwardedAt is timestamp)
         && (!('followingUids' in data) || (data.followingUids is list && data.followingUids.size() <= 500))
-        && (!('fcmToken' in data) || data.fcmToken == null || (data.fcmToken is string && data.fcmToken.size() <= 512))
         && data.updatedAt == request.time
         && (
           (!('isTeacher' in data) && (resource == null || !('isTeacher' in resource.data)))
@@ -447,6 +448,16 @@ service cloud.firestore {
         && data.lastMessageAt == request.time;
     }
 
+    function isValidPushTokenDocument(data) {
+      return data.keys().hasAll(['updatedAt'])
+        && data.keys().hasOnly(['token', 'updatedAt', 'mutedRoomIds'])
+        && data.updatedAt == request.time
+        && (!('token' in data)
+          || (data.token is string && data.token.size() > 0 && data.token.size() <= 512))
+        && (!('mutedRoomIds' in data)
+          || (data.mutedRoomIds is list && data.mutedRoomIds.size() <= 100));
+    }
+
     function isValidPostRateLimit(data) {
       return data.keys().hasAll(['dateKey', 'count', 'updatedAt'])
         && data.keys().hasOnly(['dateKey', 'count', 'updatedAt'])
@@ -467,6 +478,22 @@ service cloud.firestore {
           newList == oldList
           || isSelfListToggle(oldList, newList)
         );
+    }
+
+    // Server-side companion to PaliLanguageValidator. This mirrors its script,
+    // Burmese-mark, non-Pāḷi Latin-letter, and common English-word checks so a
+    // modified client cannot bypass the public/DM language policy.
+    function isPaliChatText(text) {
+      return text is string
+        && text.size() > 0
+        && (
+          text.matches('(?s).*[က-ဪ].*')
+          || text.matches('(?s).*[A-Za-zĀāĪīŪūṀṁṂṃṄṅÑñṬṭḌḍṆṇḶḷ].*')
+        )
+        && !text.matches('(?s).*[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-೿฀-๿ក-៿぀-ヿ一-鿿가-힣].*')
+        && !text.matches('(?s).*[ဲ့းှ၌၍၎၏].*')
+        && !text.matches('(?s).*[fqwxzFQWXZ].*')
+        && !text.matches('(?is).*(^|[^a-z])(hello|hey|thanks|thank|please|sorry|good|morning|evening|night|how|are|you|your|yours|what|where|when|why|who|which|the|is|am|was|were|be|been|being|have|has|had|will|would|shall|should|can|could|may|might|must|this|that|these|those|with|from|about|into|not|but|and|for|yes|ok|okay|my|we|our|they|them|their|him|his|she|her|it|its|do|does|did|done|like|love|very|much|here|there|today|tomorrow|yesterday|friend|friends|message|post|group|room|chat|english|myanmar|burmese|welcome|everyone|help|question|answer|study|learn|learning|speak|read|write)([^a-z]|$).*');
     }
 
     function isValidDmLastReadAtByOnCreate(data) {
@@ -582,6 +609,15 @@ service cloud.firestore {
       return signedIn()
         && existsAfter(/databases/$(database)/documents/dm_rooms/$(dmId))
         && request.auth.uid in getAfter(/databases/$(database)/documents/dm_rooms/$(dmId)).data.participants;
+    }
+
+    function isDmRecipientAllowingRequests(data) {
+      let recipientUid = data.participants[0] == request.auth.uid
+        ? data.participants[1]
+        : data.participants[0];
+      let recipientPath = /databases/$(database)/documents/users/$(recipientUid);
+      return !exists(recipientPath)
+        || get(recipientPath).data.get('allowDm', true) == true;
     }
 
     function isPrivateMember(roomCode) {
@@ -822,6 +858,15 @@ service cloud.firestore {
       allow delete: if isOwner(userId) || isSuperAdmin();
     }
 
+    // Device push tokens are private and must never be exposed by the public
+    // profile directory.
+    match /user_push_tokens/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && isValidPushTokenDocument(request.resource.data);
+      allow delete: if isOwner(userId) || isSuperAdmin();
+    }
+
     // Lightweight typing indicator per room.
     match /room_typing/{roomKey}/users/{userId} {
       allow read: if signedIn();
@@ -848,8 +893,13 @@ service cloud.firestore {
         && validRoom(roomId)
         && isNotSanctioned()
         && isRoomUnlockedOrAdmin(roomId)
+        && isPaliChatText(request.resource.data.text)
         && isValidMessageCreate();
-      allow update: if signedIn() && validRoom(roomId) && isNotSanctioned() && isValidMessageUpdate();
+      allow update: if signedIn()
+        && validRoom(roomId)
+        && isNotSanctioned()
+        && isPaliChatText(request.resource.data.text)
+        && isValidMessageUpdate();
       allow delete: if signedIn()
         && validRoom(roomId)
         && (resource.data.senderId == request.auth.uid || isAdmin());
@@ -880,6 +930,7 @@ service cloud.firestore {
         && request.resource.data.participants[1] is string
         && request.resource.data.participants[0] != request.resource.data.participants[1]
         && request.auth.uid in request.resource.data.participants
+        && isDmRecipientAllowingRequests(request.resource.data)
         && request.resource.data.initiatorUid == request.auth.uid
         && request.resource.data.status == 'pending'
         && request.resource.data.participantNames is map
@@ -920,7 +971,13 @@ service cloud.firestore {
           request.resource.data.lastMessageAt == resource.data.lastMessageAt
           || request.resource.data.lastMessageAt == request.time
         )
-        && request.resource.data.updatedAt == request.time;
+        && (
+          request.resource.data.updatedAt == request.time
+          || (
+            request.resource.data.updatedAt == resource.data.updatedAt
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastReadAtBy'])
+          )
+        );
       allow delete: if isSignedIn()
         && (request.auth.uid in resource.data.participants || isSuperAdmin());
 
@@ -929,9 +986,11 @@ service cloud.firestore {
         allow create: if isNotSanctioned()
           && isDmParticipantAfter(dmId)
           && getAfter(/databases/$(database)/documents/dm_rooms/$(dmId)).data.status != 'declined'
+          && isPaliChatText(request.resource.data.text)
           && isValidMessageCreate();
         allow update: if isNotSanctioned()
           && isDmParticipant(dmId)
+          && isPaliChatText(request.resource.data.text)
           && isValidMessageUpdate();
         allow delete: if isSignedIn()
           && (resource.data.senderId == request.auth.uid
@@ -1025,8 +1084,20 @@ service cloud.firestore {
 
       match /messages/{messageId} {
         allow read: if isPrivateMember(roomCode);
-        allow create: if isNotSanctioned() && isPrivateMember(roomCode) && isValidMessageCreate();
-        allow update: if isNotSanctioned() && isPrivateMember(roomCode) && isValidMessageUpdate();
+        allow create: if isNotSanctioned()
+          && isPrivateMember(roomCode)
+          && (
+            get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', true) != true
+            || isPaliChatText(request.resource.data.text)
+          )
+          && isValidMessageCreate();
+        allow update: if isNotSanctioned()
+          && isPrivateMember(roomCode)
+          && (
+            get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', true) != true
+            || isPaliChatText(request.resource.data.text)
+          )
+          && isValidMessageUpdate();
         allow delete: if (isPrivateMember(roomCode)
           && resource.data.senderId == request.auth.uid)
           || isSuperAdmin();
@@ -1044,7 +1115,7 @@ service cloud.firestore {
           'roomId', 'messageId', 'reportedUid', 'messageText', 'reason',
           'reporterUid', 'createdAt'
         ])
-        && (validRoom(request.resource.data.roomId) || request.resource.data.roomId == 'pali_posts')
+        && (validRoom(request.resource.data.roomId) || request.resource.data.roomId in ['pali_posts', 'direct_message', 'private_room', 'ai_checker'])
         && request.resource.data.messageId is string
         && request.resource.data.messageId.size() > 0
         && request.resource.data.messageId.size() <= 150

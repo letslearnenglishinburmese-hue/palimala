@@ -247,10 +247,17 @@ class NotificationService {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
     try {
-      await FirebaseFirestore.instance.collection('user_profiles').doc(uid).set({
-        'fcmToken': token,
+      final firestore = FirebaseFirestore.instance;
+      await firestore.collection('user_push_tokens').doc(uid).set({
+        'token': token,
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
+      // Remove tokens written by older app versions from the signed-in-user
+      // readable public profile collection.
+      await firestore.collection('user_profiles').doc(uid).update({
+        'fcmToken': FieldValue.delete(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
     } on Object catch (e) {
       debugPrint('FCM token save skipped: $e');
     }
