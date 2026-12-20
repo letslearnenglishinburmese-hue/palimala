@@ -1205,7 +1205,8 @@ service cloud.firestore {
     match /admin_logs/{logId} {
       allow read: if isSuperAdmin();
       allow create: if isAdmin() && isValidAdminLog(request.resource.data);
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSuperAdmin();
     }
 
     // Admin announcements are publicly readable; client writes are denied.

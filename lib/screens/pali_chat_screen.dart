@@ -1095,8 +1095,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                               pr.lastMessage.isNotEmpty
                                   ? _formatTextForScript(pr.lastMessage)
                                   : (isMm
-                                        ? 'ကုဒ်: ${pr.code}'
-                                        : 'Code: ${pr.code}'),
+                                        ? 'အဖွဲ့ဝင် ${pr.memberUids.length} ဦး'
+                                        : '${pr.memberUids.length} member(s)'),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -2442,8 +2442,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                         title: Text(pr.name),
                                         subtitle: Text(
                                           isMm
-                                              ? 'အဖွဲ့ဝင် ${pr.memberUids.length} ဦး • ကုဒ်: ${pr.code}'
-                                              : '${pr.memberUids.length} member(s) • Code: ${pr.code}',
+                                              ? 'အဖွဲ့ဝင် ${pr.memberUids.length} ဦး'
+                                              : '${pr.memberUids.length} member(s)',
                                         ),
                                         trailing: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -2594,80 +2594,147 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         ),
         title: Text(
           isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Chat',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
-          if (_myAdminRole != null || PaliChatService.isSuperAdmin)
-            IconButton(
-              key: const Key('chat_admin_console_btn'),
-              tooltip: isMm ? 'Admin ထိန်းချုပ်ခန်း' : 'Admin Console',
-              icon: Icon(
-                Icons.admin_panel_settings_rounded,
-                color: colors.primary,
-              ),
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => PaliAdminConsoleScreen(
-                      isMyanmar: isMm,
-                      isSuperAdmin:
-                          _myAdminRole == 'super_admin' ||
-                          PaliChatService.isSuperAdmin,
-                    ),
-                  ),
-                );
-              },
-            ),
-          IconButton(
-            tooltip: isMm ? 'ပါဠိပညာရှင် ဂုဏ်ပြုဇယား' : 'Scholars Leaderboard',
-            icon: Icon(
-              Icons.emoji_events_rounded,
-              color: Colors.amber.shade700,
-            ),
-            onPressed: () => showPaliLeaderboardSheet(
-              context,
-              isMyanmar: isMm,
-              formatName: _formatUserName,
-              onUserTap: (uid, name, profile) => _showUserProfileSheet(
-                context,
-                uid: uid,
-                fallbackName: name,
-                prefetched: profile,
-                isMm: isMm,
-              ),
-            ),
-          ),
           IconButton(
             tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
             icon: const Icon(Icons.person_search_rounded),
             onPressed: () => _showFindPeopleSheet(context, isMm),
           ),
-          IconButton(
-            key: const Key('chat_settings_btn'),
-            tooltip: isMm ? 'စကားပြောခန်း ဆက်တင်' : 'Chat Settings',
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => _openChatSettings(isMm),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: InkWell(
-              key: const Key('chat_inbox_profile_button'),
-              borderRadius: BorderRadius.circular(20),
-              onTap: _openChatProfile,
-              child: Tooltip(
-                message: formattedProfileName ??
-                    (isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
-                child: buildPaliAvatar(
-                  context: context,
-                  name: hasProfile ? profileName : initialChar,
-                  avatarIcon: _avatarIcon,
-                  avatarColor: _avatarColor,
-                  radius: 17,
+          PopupMenuButton<String>(
+            key: const Key('chat_hub_more_menu_btn'),
+            tooltip: isMm ? 'မီနူး' : 'Menu',
+            icon: const Icon(Icons.more_vert_rounded),
+            onSelected: (value) {
+              switch (value) {
+                case 'profile':
+                  _openChatProfile();
+                  break;
+                case 'settings':
+                  _openChatSettings(isMm);
+                  break;
+                case 'leaderboard':
+                  showPaliLeaderboardSheet(
+                    context,
+                    isMyanmar: isMm,
+                    formatName: _formatUserName,
+                    onUserTap: (uid, name, profile) => _showUserProfileSheet(
+                      context,
+                      uid: uid,
+                      fallbackName: name,
+                      prefetched: profile,
+                      isMm: isMm,
+                    ),
+                  );
+                  break;
+                case 'admin':
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PaliAdminConsoleScreen(
+                        isMyanmar: isMm,
+                        isSuperAdmin:
+                            _myAdminRole == 'super_admin' ||
+                            PaliChatService.isSuperAdmin,
+                      ),
+                    ),
+                  );
+                  break;
+              }
+            },
+            itemBuilder: (menuCtx) => [
+              PopupMenuItem<String>(
+                key: const Key('chat_inbox_profile_button'),
+                value: 'profile',
+                child: Row(
+                  children: [
+                    buildPaliAvatar(
+                      context: menuCtx,
+                      name: hasProfile ? profileName : initialChar,
+                      avatarIcon: _avatarIcon,
+                      avatarColor: _avatarColor,
+                      radius: 12,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        formattedProfileName ??
+                            (isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
+              PopupMenuItem<String>(
+                key: const Key('chat_settings_btn'),
+                value: 'settings',
+                child: Row(
+                  children: [
+                    const Icon(Icons.settings_outlined, size: 20),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Text(
+                        isMm ? 'စကားပြောခန်း ဆက်တင်' : 'Chat Settings',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'leaderboard',
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.emoji_events_rounded,
+                      size: 20,
+                      color: Colors.amber.shade700,
+                    ),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Text(
+                        isMm
+                            ? 'ပါဠိပညာရှင် ဂုဏ်ပြုဇယား'
+                            : 'Scholars Leaderboard',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (_myAdminRole != null || PaliChatService.isSuperAdmin) ...[
+                const PopupMenuDivider(),
+                PopupMenuItem<String>(
+                  key: const Key('chat_admin_console_btn'),
+                  value: 'admin',
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.admin_panel_settings_rounded,
+                        size: 20,
+                        color: colors.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Flexible(
+                        child: Text(
+                          isMm ? 'Admin ထိန်းချုပ်ခန်း' : 'Admin Console',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ),
@@ -2953,7 +3020,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               child: Text(
-                isMm ? 'မကြာသေးမီ စကားပြောခန်းများ' : 'Recent Chats',
+                isMm
+                    ? 'တစ်ဦးချင်းနှင့် ကိုယ်ပိုင်အခန်းများ'
+                    : 'Direct & Private Chats',
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: colors.primary,
                   fontWeight: FontWeight.bold,
@@ -3251,8 +3320,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                     privateRooms[i].lastMessage,
                                   )
                                 : (isMm
-                                      ? 'အဖွဲ့ဝင် ${privateRooms[i].memberUids.length} ဦး • ကုဒ်: ${privateRooms[i].code}'
-                                      : '${privateRooms[i].memberUids.length} member(s) • Code: ${privateRooms[i].code}'),
+                                      ? 'အဖွဲ့ဝင် ${privateRooms[i].memberUids.length} ဦး'
+                                      : '${privateRooms[i].memberUids.length} member(s)'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),

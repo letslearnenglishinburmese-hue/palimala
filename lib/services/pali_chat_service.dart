@@ -4037,6 +4037,49 @@ class PaliChatService {
           (snap) => [for (final d in snap.docs) AdminLogEntry.fromFirestore(d)],
         );
   }
+
+  /// Removes archived `deleted_permanent` sanction records (and expired mutes)
+  /// without affecting active bans or active mutes.
+  static Future<int> clearArchivedSanctions(List<ChatSanction> items) async {
+    if (!isFirebaseReady || !isSuperAdmin || items.isEmpty) return 0;
+    final firestore = FirebaseFirestore.instance;
+    final batch = firestore.batch();
+    var count = 0;
+    for (final s in items.take(400)) {
+      batch.delete(firestore.collection('chat_sanctions').doc(s.targetUid));
+      count++;
+    }
+    await batch.commit();
+    return count;
+  }
+
+  /// Deletes a single audit log entry (Super Admin only).
+  static Future<void> deleteAdminLog(String logId) async {
+    if (!isFirebaseReady || !isSuperAdmin || logId.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('admin_logs')
+        .doc(logId)
+        .delete();
+  }
+
+  /// Deletes all currently loaded/recent audit log entries (Super Admin only).
+  static Future<int> clearAllAdminLogs() async {
+    if (!isFirebaseReady || !isSuperAdmin) return 0;
+    final firestore = FirebaseFirestore.instance;
+    var deleted = 0;
+    while (true) {
+      final snap = await firestore.collection('admin_logs').limit(200).get();
+      if (snap.docs.isEmpty) break;
+      final batch = firestore.batch();
+      for (final doc in snap.docs) {
+        batch.delete(doc.reference);
+        deleted++;
+      }
+      await batch.commit();
+      if (snap.docs.length < 200) break;
+    }
+    return deleted;
+  }
 }
 
 class AdminEntry {

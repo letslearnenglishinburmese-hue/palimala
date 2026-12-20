@@ -239,11 +239,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Unified Telegram/WhatsApp Inbox shows pinned public room, recent chats & settings icon
+      // Unified Telegram/WhatsApp Inbox shows pinned public room, direct & private chats & compact More menu
       expect(find.text('ပါဠိစကားပြောခန်း'), findsOneWidget);
-      expect(find.byKey(const Key('chat_settings_btn')), findsOneWidget);
+      expect(find.byKey(const Key('chat_hub_more_menu_btn')), findsOneWidget);
       expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
-      expect(find.text('မကြာသေးမီ စကားပြောခန်းများ'), findsOneWidget);
+      expect(find.text('တစ်ဦးချင်းနှင့် ကိုယ်ပိုင်အခန်းများ'), findsOneWidget);
 
       // Tap pinned public room card to enter clean Room view
       await tester.tap(find.text('ပါဠိစကားပြောခန်း (Public)'));
@@ -292,6 +292,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap profile avatar in Telegram Inbox AppBar
+      await tester.tap(find.byKey(const Key('chat_hub_more_menu_btn')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('chat_inbox_profile_button')));
       await tester.pumpAndSettle();
 

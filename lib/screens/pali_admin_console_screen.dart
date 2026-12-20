@@ -279,58 +279,204 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
     return ListView(
       padding: const EdgeInsets.all(14),
       children: [
-        // Active Sanctions section
+        // Active Sanctions & Archived Deleted Accounts sections
         StreamBuilder<List<ChatSanction>>(
           stream: PaliChatService.watchAllSanctions(),
           builder: (context, snap) {
-            final sanctions = (snap.data ?? const <ChatSanction>[])
-                .where((s) => s.isActive)
+            final all = snap.data ?? const <ChatSanction>[];
+            final activeSanctions = all
+                .where(
+                  (s) => s.isActive && s.status != 'deleted_permanent',
+                )
                 .toList();
-            if (sanctions.isEmpty) return const SizedBox.shrink();
-            return Card(
-              margin: const EdgeInsets.only(bottom: 14),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isMm
-                          ? 'ပိတ်ပင် / Mute ထားသူများ (${sanctions.length})'
-                          : 'Active Sanctions (${sanctions.length})',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 8),
-                    for (final s in sanctions)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: Icon(
-                          s.status == 'banned'
-                              ? Icons.block_rounded
-                              : Icons.volume_off_rounded,
-                          color: cs.error,
-                        ),
-                        title: Text(
-                          s.targetName,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        subtitle: Text('${s.status.toUpperCase()} • ${s.reason}'),
-                        trailing: TextButton(
-                          onPressed: () async {
-                            await PaliChatService.removeSanction(
-                              s.targetUid,
-                              s.targetName,
-                            );
-                            _snack(
-                              isMm ? 'ပြန်ဖွင့်ပေးပြီးပါပြီ။' : 'Sanction removed.',
-                            );
-                          },
-                          child: Text(isMm ? 'ပြန်ဖွင့်' : 'Unban'),
-                        ),
+            final archivedSanctions = all
+                .where(
+                  (s) => !s.isActive || s.status == 'deleted_permanent',
+                )
+                .toList();
+            if (activeSanctions.isEmpty && archivedSanctions.isEmpty) {
+              return const SizedBox.shrink();
+            }
+            return Column(
+              children: [
+                if (activeSanctions.isNotEmpty)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            isMm
+                                ? 'လက်ရှိ ပိတ်ပင် / Mute ထားသူများ (${activeSanctions.length})'
+                                : 'Active Bans & Mutes (${activeSanctions.length})',
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 8),
+                          for (final s in activeSanctions)
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Icon(
+                                s.status == 'banned'
+                                    ? Icons.block_rounded
+                                    : Icons.volume_off_rounded,
+                                color: cs.error,
+                              ),
+                              title: Text(
+                                s.targetName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              subtitle: Text(
+                                '${s.status.toUpperCase()} • ${s.reason}',
+                              ),
+                              trailing: TextButton(
+                                onPressed: () async {
+                                  await PaliChatService.removeSanction(
+                                    s.targetUid,
+                                    s.targetName,
+                                  );
+                                  _snack(
+                                    isMm
+                                        ? 'ပြန်ဖွင့်ပေးပြီးပါပြီ။'
+                                        : 'Sanction removed.',
+                                  );
+                                },
+                                child: Text(isMm ? 'ပြန်ဖွင့်' : 'Unban'),
+                              ),
+                            ),
+                        ],
                       ),
-                  ],
-                ),
-              ),
+                    ),
+                  ),
+                if (archivedSanctions.isNotEmpty && widget.isSuperAdmin)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 14),
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  isMm
+                                      ? 'ဖျက်ပြီးအကောင့် / သက်တမ်းကုန် မှတ်တမ်း (${archivedSanctions.length})'
+                                      : 'Deleted / Expired Records (${archivedSanctions.length})',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              TextButton.icon(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: cs.error,
+                                  visualDensity: VisualDensity.compact,
+                                ),
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  size: 16,
+                                ),
+                                onPressed: () async {
+                                  final ok = await showDialog<bool>(
+                                    context: context,
+                                    builder: (ctx) => AlertDialog(
+                                      title: Text(
+                                        isMm
+                                            ? 'မှတ်တမ်းအားလုံး ရှင်းမလား?'
+                                            : 'Clear archived records?',
+                                      ),
+                                      content: Text(
+                                        isMm
+                                            ? 'ဖျက်ပြီးသား အကောင့်ဟောင်းနှင့် သက်တမ်းကုန် Mute မှတ်တမ်း ${archivedSanctions.length} ခုကို ရှင်းလင်းပါမည်။ လက်ရှိ Active Ban/Mute များကို မထိခိုက်ပါ။'
+                                            : 'This removes ${archivedSanctions.length} deleted/expired records. Active bans and mutes are untouched.',
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(ctx, false),
+                                          child: Text(
+                                            isMm ? 'မလုပ်တော့ပါ' : 'Cancel',
+                                          ),
+                                        ),
+                                        FilledButton(
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: cs.error,
+                                          ),
+                                          onPressed: () =>
+                                              Navigator.pop(ctx, true),
+                                          child: Text(
+                                            isMm ? 'ရှင်းမည်' : 'Clear',
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                  if (ok != true) return;
+                                  final n =
+                                      await PaliChatService.clearArchivedSanctions(
+                                        archivedSanctions,
+                                      );
+                                  _snack(
+                                    isMm
+                                        ? 'မှတ်တမ်း $n ခု ရှင်းလင်းပြီးပါပြီ။'
+                                        : 'Cleared $n archived records.',
+                                  );
+                                },
+                                label: Text(
+                                  isMm ? 'အားလုံးရှင်း' : 'Clear all',
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          for (final s in archivedSanctions)
+                            ListTile(
+                              dense: true,
+                              contentPadding: EdgeInsets.zero,
+                              leading: Icon(
+                                Icons.delete_outline_rounded,
+                                size: 20,
+                                color: cs.onSurfaceVariant,
+                              ),
+                              title: Text(
+                                s.targetName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              subtitle: Text(
+                                '${s.status.toUpperCase()} • ${s.reason}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: IconButton(
+                                tooltip: isMm ? 'ဖျက်ရန်' : 'Delete record',
+                                icon: Icon(
+                                  Icons.close_rounded,
+                                  size: 18,
+                                  color: cs.error,
+                                ),
+                                onPressed: () async {
+                                  await PaliChatService.clearArchivedSanctions(
+                                    [s],
+                                  );
+                                  _snack(
+                                    isMm
+                                        ? 'မှတ်တမ်း ဖျက်ပြီးပါပြီ။'
+                                        : 'Record deleted.',
+                                  );
+                                },
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
             );
           },
         ),
@@ -946,7 +1092,66 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                       );
                     }
                     return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton.icon(
+                            style: TextButton.styleFrom(
+                              foregroundColor: cs.error,
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            icon: const Icon(
+                              Icons.delete_outline_rounded,
+                              size: 16,
+                            ),
+                            onPressed: () async {
+                              final ok = await showDialog<bool>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  title: Text(
+                                    isMm
+                                        ? 'Admin မှတ်တမ်းအားလုံး ရှင်းမလား?'
+                                        : 'Clear all audit logs?',
+                                  ),
+                                  content: Text(
+                                    isMm
+                                        ? 'Admin မှတ်တမ်းဟောင်းများအားလုံးကို အပြီးတိုင် ဖျက်သိမ်းပါမည်။'
+                                        : 'This will permanently delete all audit log entries.',
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(ctx, false),
+                                      child: Text(
+                                        isMm ? 'မလုပ်တော့ပါ' : 'Cancel',
+                                      ),
+                                    ),
+                                    FilledButton(
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: cs.error,
+                                      ),
+                                      onPressed: () =>
+                                          Navigator.pop(ctx, true),
+                                      child: Text(isMm ? 'ရှင်းမည်' : 'Clear'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (ok != true) return;
+                              final n =
+                                  await PaliChatService.clearAllAdminLogs();
+                              _snack(
+                                isMm
+                                    ? 'Admin မှတ်တမ်း $n ခု ရှင်းလင်းပြီးပါပြီ။'
+                                    : 'Cleared $n audit log entries.',
+                              );
+                            },
+                            label: Text(
+                              isMm ? 'မှတ်တမ်းအားလုံး ရှင်း' : 'Clear logs',
+                            ),
+                          ),
+                        ),
                         for (final log in logs)
                           ListTile(
                             dense: true,
@@ -963,6 +1168,22 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontSize: 12),
+                            ),
+                            trailing: IconButton(
+                              tooltip: isMm ? 'ဖျက်ရန်' : 'Delete log',
+                              icon: Icon(
+                                Icons.close_rounded,
+                                size: 18,
+                                color: cs.error,
+                              ),
+                              onPressed: () async {
+                                await PaliChatService.deleteAdminLog(log.id);
+                                _snack(
+                                  isMm
+                                      ? 'မှတ်တမ်း ဖျက်ပြီးပါပြီ။'
+                                      : 'Log deleted.',
+                                );
+                              },
                             ),
                           ),
                       ],
