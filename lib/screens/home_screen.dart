@@ -2412,7 +2412,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ListTile(
             leading: const Icon(Icons.verified_outlined),
             title: Text(isMm ? 'ဗားရှင်း' : 'Version'),
-            subtitle: const Text('Pali Bank $kAppVersionLabel'),
+            subtitle: const Text(
+              'Pali Bank $kAppVersionLabel',
+              style: TextStyle(fontFamily: 'Inter'),
+            ),
           ),
         ]),
       ],
@@ -2837,10 +2840,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              isMm
-                                  ? 'အီးမေးလ် — ashinidk1993@gmail.com'
-                                  : 'Email — ashinidk1993@gmail.com',
+                            child: Text.rich(
+                              TextSpan(
+                                text: isMm ? 'အီးမေးလ် — ' : 'Email — ',
+                                children: const [
+                                  TextSpan(
+                                    text: 'ashinidk1993@gmail.com',
+                                    style: TextStyle(fontFamily: 'Inter'),
+                                  ),
+                                ],
+                              ),
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -3326,12 +3335,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: colors.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
+                    fontFamily: 'Inter',
                   ),
                 ),
                 Text(
                   kAppVersionLabel,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colors.onSurfaceVariant,
+                    fontFamily: 'Inter',
                   ),
                 ),
               ],

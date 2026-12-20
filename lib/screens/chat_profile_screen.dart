@@ -1602,6 +1602,9 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                                           (isMm ? 'ချိတ်ဆက်ပြီး အကောင့်' : 'Signed-in Account')),
                                 style: theme.textTheme.titleSmall?.copyWith(
                                   fontWeight: FontWeight.bold,
+                                  fontFamily: PaliChatService.isAnonymous
+                                      ? null
+                                      : 'Inter',
                                 ),
                               ),
                             ),

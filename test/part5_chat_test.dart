@@ -110,6 +110,10 @@ void main() {
       expect(PaliTransliteration.myanmarToRoman('တဿ'), 'tassa');
       expect(PaliTransliteration.romanToMyanmar('saṅgho'), 'သင်္ဃော');
       expect(PaliTransliteration.myanmarToRoman('သင်္ဃော'), 'saṅgho');
+      expect(
+        PaliTransliteration.romanToMyanmar('Kalyāṇamittehi'),
+        'ကလျာဏမိတ္တေဟိ',
+      );
       expect(PaliTransliteration.myanmarToRoman('အာစရိယ'), 'ācariya');
     });
 

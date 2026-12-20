@@ -190,8 +190,8 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
     tier: 'advanced',
     promptMm: 'အောက်ပါ ကမ္မဝါစက ဝါကျ၏ အနက်မှန်ကို ရွေးပါ။',
     promptEn: 'Choose the accurate translation of this Passive Voice sentence.',
-    paliMm: 'ဗုဒ္ဓေန ဓမ္မော ဒေသိယတိ။',
-    paliRoman: 'Buddhena dhammo desiyati.',
+    paliMm: 'ဗုဒ္ဓေန ဓမ္မော ဒေသီယတိ။',
+    paliRoman: 'Buddhena dhammo desīyati.',
     optionsMm: [
       'တရားတော်သည် ဘုရားရှင်ကို ဟော၏။',
       'မြတ်စွာဘုရားသည် တရားတော်ကို ဟောတော်မူအပ်၏။',
@@ -205,8 +205,8 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
       'The Buddha will teach the Dhamma.',
     ],
     correctIndex: 1,
-    explainMm: 'ဗုဒ္ဓေန (တတိယာ ကတ္တား) + ဓမ္မော (ပထမာ ဝုတ္တကံ) + ဒေသိယတိ (ကမ္မဝါစက)။',
-    explainEn: 'Buddhena (agent in instrumental) + dhammo (subject) + desiyati (passive).',
+    explainMm: 'ဗုဒ္ဓေန (တတိယာ ကတ္တား) + ဓမ္မော (ပထမာ ဝုတ္တကံ) + ဒေသီယတိ (ကမ္မဝါစက)။',
+    explainEn: 'Buddhena (agent in instrumental) + dhammo (subject) + desīyati (passive).',
   ),
   _PlacementQuestion(
     tier: 'advanced',
@@ -295,19 +295,19 @@ const List<_PlacementQuestion> _kPlacementQuestions = [
     paliRoman: '"The Dhamma is taught by the monk."',
     optionsMm: [
       'ဘိက္ခု ဓမ္မံ ဒေသေတိ။',
-      'ဘိက္ခုနာ ဓမ္မော ဒေသိယတိ။',
-      'ဘိက္ခုနာ ဓမ္မံ ဒေသိယတိ။',
+      'ဘိက္ခုနာ ဓမ္မော ဒေသီယတိ။',
+      'ဘိက္ခုနာ ဓမ္မံ ဒေသီယတိ။',
       'ဘိက္ခုဿ ဓမ္မော ဒေသေတိ။',
     ],
     optionsEn: [
       'Bhikkhu dhammaṃ deseti.',
-      'Bhikkhunā dhammo desiyati.',
-      'Bhikkhunā dhammaṃ desiyati.',
+      'Bhikkhunā dhammo desīyati.',
+      'Bhikkhunā dhammaṃ desīyati.',
       'Bhikkhussa dhammo deseti.',
     ],
     correctIndex: 1,
-    explainMm: 'ကမ္မဝါစကဝါကျတွင် ကတ္တားကို တတိယာ (ဘိက္ခုနာ)၊ ကံကို ပထမာ (ဓမ္မော) နှင့် ကြိယာကို ယ-ပစ္စည်း (ဒေသိယတိ) ထားရသည်။',
-    explainEn: 'In passive voice, the agent is Instrumental (bhikkhunā), subject is Nominative (dhammo), and verb takes passive -iya- (desiyati).',
+    explainMm: 'ကမ္မဝါစကဝါကျတွင် ကတ္တားကို တတိယာ (ဘိက္ခုနာ)၊ ကံကို ပထမာ (ဓမ္မော) နှင့် ကြိယာကို ယ-ပစ္စည်း (ဒေသီယတိ) ထားရသည်။',
+    explainEn: 'In passive voice, the agent is Instrumental (bhikkhunā), subject is Nominative (dhammo), and verb takes passive -īya- (desīyati).',
   ),
 ];
 
@@ -1424,17 +1424,49 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  _t(
-                    'Pali Bank (palimalafamily@gmail.com) မှ အတည်ပြုလင့်ခ်ကို $email သို့ ပို့ပေးထားပါသည်။ သင့် Gmail / Inbox ထဲဝင်၍ Confirm လင့်ခ်ကို နှိပ်ပြီးနောက် အောက်ပါခလုတ်ကို နှိပ်ပါ။',
-                    'Pali Bank (palimalafamily@gmail.com) sent an official verification link to $email. Open your inbox, tap the verification link, and then tap the button below.',
+                Text.rich(
+                  TextSpan(
+                    style: TextStyle(
+                      color: cs.onSurfaceVariant,
+                      fontSize: 13.5,
+                      height: 1.45,
+                    ),
+                    children: _isMm
+                        ? [
+                            const TextSpan(text: 'Pali Bank ('),
+                            const TextSpan(
+                              text: 'palimalafamily@gmail.com',
+                              style: TextStyle(fontFamily: 'Inter'),
+                            ),
+                            const TextSpan(text: ') မှ အတည်ပြုလင့်ခ်ကို '),
+                            TextSpan(
+                              text: email,
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const TextSpan(
+                              text: ' သို့ ပို့ပေးထားပါသည်။ သင့် Gmail / Inbox ထဲဝင်၍ Confirm လင့်ခ်ကို နှိပ်ပြီးနောက် အောက်ပါခလုတ်ကို နှိပ်ပါ။',
+                            ),
+                          ]
+                        : [
+                            const TextSpan(
+                              text: 'Pali Bank (palimalafamily@gmail.com) sent an official verification link to ',
+                            ),
+                            TextSpan(
+                              text: email,
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const TextSpan(
+                              text: '. Open your inbox, tap the verification link, and then tap the button below.',
+                            ),
+                          ],
                   ),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: cs.onSurfaceVariant,
-                    fontSize: 13.5,
-                    height: 1.45,
-                  ),
                 ),
                 const SizedBox(height: 14),
                 if (_authInfo != null)
@@ -1806,6 +1838,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
       'Ahaṃ Pāḷibhāsaṃ sikkhāmi.',
       'Tipiṭakadhammaṃ jānituṃ icchāmi.',
       'Kalyāṇamittehi saddhiṃ sallapituṃ icchāmi.',
+      'Devasikaṃ Pāḷivākyaṃ likhituṃ vāyamāmi.',
+      'Saddāñca atthañca sammā uggaṇhituṃ icchāmi.',
     ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),

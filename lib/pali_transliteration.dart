@@ -387,14 +387,14 @@ class PaliTransliteration {
           if (mSign != null &&
               (cKey != 'm' || mChar == 'h') &&
               (cKey != 'n' || mChar == 'h') &&
-              (cKey != 'l' || mChar == 'h') &&
+              (cKey != 'l' || mChar == 'h' || mChar == 'y') &&
               (matchKey(_vowelSigns, afterC + 1) != null ||
                   (afterC + 1 < lower.length && lower[afterC + 1] == 'a'))) {
             // Restrict medials to standard Pāḷi combinations
             final allowMedial =
                 (mChar == 'h' && (cKey == 'm' || cKey == 'n' || cKey == 'l' || cKey == 'y' || cKey == 'v')) ||
                 (mChar == 'v' || mChar == 'w') && (cKey == 't' || cKey == 'd' || cKey == 's' || cKey == 'k') ||
-                (mChar == 'y' && (cKey == 'k' || cKey == 'kh' || cKey == 'p' || cKey == 'b' || cKey == 'm' || cKey == 's')) ||
+                (mChar == 'y' && (cKey == 'k' || cKey == 'kh' || cKey == 'p' || cKey == 'b' || cKey == 'm' || cKey == 'l' || cKey == 's')) ||
                 (mChar == 'r' && (cKey == 'k' || cKey == 'g' || cKey == 't' || cKey == 'd' || cKey == 'p' || cKey == 'b'));
             if (allowMedial) {
               medialSign = mSign;

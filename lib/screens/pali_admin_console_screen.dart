@@ -1006,7 +1006,10 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                     Expanded(
                       child: Text(
                         'Super Admin: ${PaliChatService.superAdminEmail}',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontFamily: 'Inter',
+                        ),
                       ),
                     ),
                   ],
