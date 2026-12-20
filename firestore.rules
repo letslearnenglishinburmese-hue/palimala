@@ -493,7 +493,7 @@ service cloud.firestore {
         && !text.matches('(?s).*[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-೿฀-๿ក-៿぀-ヿ一-鿿가-힣].*')
         && !text.matches('(?s).*[ဲ့းှ၌၍၎၏].*')
         && !text.matches('(?s).*[fqwxzFQWXZ].*')
-        && !text.matches('(?is).*(^|[^a-z])(hello|hey|thanks|thank|please|sorry|good|morning|evening|night|how|are|you|your|yours|what|where|when|why|who|which|the|is|am|was|were|be|been|being|have|has|had|will|would|shall|should|can|could|may|might|must|this|that|these|those|with|from|about|into|not|but|and|for|yes|ok|okay|my|we|our|they|them|their|him|his|she|her|it|its|do|does|did|done|like|love|very|much|here|there|today|tomorrow|yesterday|friend|friends|message|post|group|room|chat|english|myanmar|burmese|welcome|everyone|help|question|answer|study|learn|learning|speak|read|write)([^a-z]|$).*');
+        && !text.matches('(?is).*(^|[^a-zA-ZĀāĪīŪūṀṁṂṃṄṅÑñṬṭḌḍṆṇḶḷ])(hello|hey|thanks|thank|please|sorry|good|morning|evening|night|how|are|you|your|yours|what|where|when|why|who|which|the|is|am|was|were|be|been|being|have|has|had|will|would|shall|should|can|could|may|might|must|this|that|these|those|with|from|about|into|not|but|and|for|yes|ok|okay|my|we|our|they|them|their|him|his|she|her|it|its|do|does|did|done|like|love|very|much|here|there|today|tomorrow|yesterday|friend|friends|message|post|group|room|chat|english|myanmar|burmese|welcome|everyone|help|question|answer|study|learn|learning|speak|read|write)([^a-zA-ZĀāĪīŪūṀṁṂṃṄṅÑñṬṭḌḍṆṇḶḷ]|$).*');
     }
 
     function isValidDmLastReadAtByOnCreate(data) {
@@ -819,8 +819,10 @@ service cloud.firestore {
 
     function isValidSuperAdminLevelUpdate() {
       return isSuperAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paliLevel', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paliLevel', 'rankAwardedAt', 'updatedAt'])
         && isValidPaliLevel(request.resource.data.paliLevel)
+        && (!('rankAwardedAt' in request.resource.data)
+          || request.resource.data.rankAwardedAt == request.time)
         && request.resource.data.updatedAt == request.time;
     }
 
@@ -898,7 +900,10 @@ service cloud.firestore {
       allow update: if signedIn()
         && validRoom(roomId)
         && isNotSanctioned()
-        && isPaliChatText(request.resource.data.text)
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['text'])
+          || isPaliChatText(request.resource.data.text)
+        )
         && isValidMessageUpdate();
       allow delete: if signedIn()
         && validRoom(roomId)
@@ -990,7 +995,10 @@ service cloud.firestore {
           && isValidMessageCreate();
         allow update: if isNotSanctioned()
           && isDmParticipant(dmId)
-          && isPaliChatText(request.resource.data.text)
+          && (
+            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['text'])
+            || isPaliChatText(request.resource.data.text)
+          )
           && isValidMessageUpdate();
         allow delete: if isSignedIn()
           && (resource.data.senderId == request.auth.uid
@@ -1094,7 +1102,8 @@ service cloud.firestore {
         allow update: if isNotSanctioned()
           && isPrivateMember(roomCode)
           && (
-            get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', true) != true
+            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['text'])
+            || get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', true) != true
             || isPaliChatText(request.resource.data.text)
           )
           && isValidMessageUpdate();

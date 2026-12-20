@@ -91,11 +91,40 @@ class _HomeScreenState extends State<HomeScreen> {
   int _scholarXp = 0;
   String _scholarLevel = 'vidu';
   bool _chatTabVisited = false;
-  late final Stream<List<AdminAnnouncement>> _adminAnnouncementsStream =
-      NotificationService.watchAdminAnnouncements().asBroadcastStream();
+  final ValueNotifier<({List<AdminAnnouncement> items, bool loading, Object? error})>
+  _announcementsState = ValueNotifier(
+    (items: const <AdminAnnouncement>[], loading: false, error: null),
+  );
+  StreamSubscription<List<AdminAnnouncement>>? _announcementsSub;
+  bool _announcementsSubscribed = false;
   Timer? _searchDebounce;
   int _cachedSearchRevision = -1;
   List<({_SearchWordResult result, String haystack})>? _cachedSearchIndex;
+
+  void _syncAnnouncementsStream() {
+    if (_announcementsSubscribed) return;
+    if (!NotificationService.firebaseReadyNotifier.value) return;
+    _announcementsSubscribed = true;
+    _announcementsState.value = (
+      items: _announcementsState.value.items,
+      loading: true,
+      error: null,
+    );
+    _announcementsSub = NotificationService.watchAdminAnnouncements().listen(
+      (items) {
+        if (!mounted) return;
+        _announcementsState.value = (items: items, loading: false, error: null);
+      },
+      onError: (Object error) {
+        if (!mounted) return;
+        _announcementsState.value = (
+          items: _announcementsState.value.items,
+          loading: false,
+          error: error,
+        );
+      },
+    );
+  }
 
   List<MainCategory> get _dailyLearningCategories => appData
       .where((category) => !_dailyLearningExcludedIds.contains(category.id))
@@ -109,6 +138,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    NotificationService.firebaseReadyNotifier.addListener(
+      _syncAnnouncementsStream,
+    );
+    _syncAnnouncementsStream();
     unawaited(_loadDailyLearningCategories());
     unawaited(_loadNotificationState());
     unawaited(_loadDailyGoalSummary());
@@ -283,11 +316,34 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 380),
-                  child: StreamBuilder<List<AdminAnnouncement>>(
-                    stream: NotificationService.watchAdminAnnouncements(),
-                    builder: (context, snapshot) {
-                      final items =
-                          snapshot.data ?? const <AdminAnnouncement>[];
+                  child: ValueListenableBuilder<
+                    ({List<AdminAnnouncement> items, bool loading, Object? error})
+                  >(
+                    valueListenable: _announcementsState,
+                    builder: (context, state, _) {
+                      if (state.error != null) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 28),
+                          child: Center(
+                            child: Text(
+                              isMm
+                                  ? 'အသိပေးချက်များ ရယူ၍ မရသေးပါ။ အင်တာနက်လိုင်း စစ်ဆေးပါ။'
+                                  : 'Could not load announcements. Check your connection.',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colors.error,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                      if (state.loading && state.items.isEmpty) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 28),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      final items = state.items;
                       if (items.isEmpty) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 28),
@@ -303,17 +359,19 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         );
                       }
-                      unawaited(
-                        NotificationService.markAdminNoticesSeen(
-                          items.map((e) => e.id),
-                        ).then((_) {
-                          if (mounted) {
-                            setState(() {
-                              _seenAdminIds.addAll(items.map((e) => e.id));
-                            });
-                          }
-                        }),
-                      );
+                      final unseenIds = [
+                        for (final item in items)
+                          if (!_seenAdminIds.contains(item.id)) item.id,
+                      ];
+                      if (unseenIds.isNotEmpty) {
+                        _seenAdminIds.addAll(unseenIds);
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          unawaited(
+                            NotificationService.markAdminNoticesSeen(unseenIds),
+                          );
+                          if (mounted) setState(() {});
+                        });
+                      }
                       return ListView.separated(
                         shrinkWrap: true,
                         itemCount: items.length,
@@ -419,6 +477,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    NotificationService.firebaseReadyNotifier.removeListener(
+      _syncAnnouncementsStream,
+    );
+    unawaited(_announcementsSub?.cancel());
+    _announcementsState.dispose();
     _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
@@ -1101,7 +1164,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 1),
                     Text(
-                      isMm ? 'ဂိမ်း ၉ မျိုး' : '9 Pāḷi Games',
+                      isMm ? 'ဂိမ်း ၇ မျိုး' : '7 Pāḷi Games',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -1790,6 +1853,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   : IconButton(
                       tooltip: isMm ? 'ဖျက်ရန်' : 'Clear',
                       onPressed: () {
+                        _searchDebounce?.cancel();
                         _searchController.clear();
                         setState(() => _searchQuery = '');
                       },
@@ -2403,8 +2467,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             subtitle: Text(
               isMm
-                  ? 'ဒေတာထိန်းသိမ်းမှု၊ ၁၅ ရက် Auto-Delete နှင့် အကောင့်ဖျက်ပိုင်ခွင့်'
-                  : 'Data handling, 15-day auto-delete & account deletion',
+                  ? 'ဒေတာထိန်းသိမ်းမှု၊ ၁၅ ရက် မူဝါဒနှင့် အကောင့်ဖျက်ပိုင်ခွင့်'
+                  : 'Data handling, 15-day retention policy & account deletion',
             ),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => showPaliPrivacyPolicyDialog(context, isMyanmar: isMm),
@@ -2622,11 +2686,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       ? '• အီးမေးလ်အစစ် အတည်ပြုပြီး အကောင့်ဖြင့် အများသုံး၊ တစ်ဦးချင်း (DM) နှင့် ကိုယ်ပိုင်အခန်းများတွင် ပါဠိစကားပြော လေ့ကျင့်နိုင်ပါသည်။\n'
                         '• အများသုံးနှင့် တစ်ဦးချင်းတွင် ပါဠိဘာသာဖြင့်သာ ပို့နိုင်ပြီး၊ ကိုယ်ပိုင်အခန်းကိုမူ အခန်းပိုင်ရှင်က ပါဠိသီးသန့် ဖွင့်/ပိတ် ရွေးနိုင်ပါသည်။\n'
                         '• စာရိုက် Box ညာဘက်အပေါ်ဒေါင့်ရှိ "ā" ခလုတ်ဖြင့် ရိုမာန်ပါဠိ အက္ခရာများ (ā ī ū ṃ ṅ ñ ṭ ḍ ṇ ḷ) ကို အလွယ်တကူ ထည့်သွင်းနိုင်ပါသည်။\n'
-                        '• စကားပြောခန်း စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးမည်ဖြစ်၍ အရေးကြီးမှတ်စုများကို သီးသန့်သိမ်းဆည်းထားပါ။'
+                        '• စကားပြောစာများအတွက် ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထား၍ အရေးကြီးမှတ်စုများကို သီးသန့်သိမ်းဆည်းထားပါ။'
                       : '• Sign in with a verified email to practice Pāḷi in Public, 1-on-1 Direct, and code-based Private rooms.\n'
                         '• Public and Direct rooms are 100% Pāḷi-only; Private room owners can toggle Pāḷi-only mode anytime.\n'
                         '• Tap the "ā" pill at the top-right of the input box to expand Roman Pāḷi diacritics (ā ī ū ṃ ṅ ñ ṭ ḍ ṇ ḷ).\n'
-                        '• Chat messages auto-delete after 15 days — please save important notes separately.',
+                        '• Chat messages follow a 15-day retention policy — please save important notes separately.',
                 ),
                 _infoCardSection(
                   icon: Icons.article_rounded,
@@ -3407,11 +3471,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         centerTitle: true,
                         actions: [
-                          StreamBuilder<List<AdminAnnouncement>>(
-                            stream: _adminAnnouncementsStream,
-                            builder: (context, snapshot) {
-                              final items =
-                                  snapshot.data ?? const <AdminAnnouncement>[];
+                          ValueListenableBuilder<
+                            ({List<AdminAnnouncement> items, bool loading, Object? error})
+                          >(
+                            valueListenable: _announcementsState,
+                            builder: (context, state, _) {
+                              final items = state.items;
                               final hasUnread = items.any(
                                 (a) => !_seenAdminIds.contains(a.id),
                               );

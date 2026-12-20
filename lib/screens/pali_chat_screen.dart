@@ -87,6 +87,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   String? _cachedSettingsRoomId;
   Stream<ChatRoomSettings>? _cachedSettingsStream;
   Stream<ChatSanction?>? _cachedSanctionStream;
+  String? _cachedDmRoomId;
+  Stream<DmRoomSummary?>? _cachedDmRoomStream;
+  bool _forcedSignOutQueued = false;
 
   void _clearCachedRoomStreams() {
     _cachedMessagesKey = null;
@@ -96,6 +99,17 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _cachedSettingsRoomId = null;
     _cachedSettingsStream = null;
     _cachedSanctionStream = null;
+    _cachedDmRoomId = null;
+    _cachedDmRoomStream = null;
+    _messageKeys.clear();
+  }
+
+  Stream<DmRoomSummary?> _dmRoomStreamFor(String dmId) {
+    if (_cachedDmRoomId != dmId || _cachedDmRoomStream == null) {
+      _cachedDmRoomId = dmId;
+      _cachedDmRoomStream = PaliChatService.watchDmRoom(dmId);
+    }
+    return _cachedDmRoomStream!;
   }
 
   Stream<List<ChatMessage>> _messagesStreamFor(
@@ -180,24 +194,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _consumeRequestedHubTab();
     unawaited(PaliChatService.loadHiddenDmRooms());
     unawaited(PaliChatService.loadChatUserSettings());
-    unawaited(_runSuperAdminOrphanCleanup());
     unawaited(_initChatState());
-  }
-
-  Future<void> _runSuperAdminOrphanCleanup() async {
-    await PaliChatService.ensureFirebaseInitialized();
-    final cleaned = await PaliChatService.superAdminCleanupKnownOrphans();
-    if (cleaned > 0 && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            widget.isMyanmar
-                ? 'အီးမေးလ်မဟုတ်သော အကောင့်ဟောင်းနှင့် ဆက်စပ်စာ $cleaned ခု ရှင်းလင်းပြီးပါပြီ။'
-                : 'Cleaned $cleaned legacy non-email account items and messages.',
-          ),
-        ),
-      );
-    }
   }
 
   void _consumeRequestedHubTab() {
@@ -419,6 +416,16 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       PaliChatScreen.activeBackHandler = null;
     }
     _typingTimer?.cancel();
+    final activeRoomId = _activeRoomId;
+    if (_lastTypingSentAt != null && activeRoomId != null) {
+      unawaited(
+        PaliChatService.setTyping(
+          scope: _scope,
+          roomId: activeRoomId,
+          isTyping: false,
+        ),
+      );
+    }
     unawaited(_adminRoleSub?.cancel());
     unawaited(PaliChatService.setOnlineStatus(false));
     _composerPreview.dispose();
@@ -1342,6 +1349,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       setState(() {
         _scope = ChatScope.privateRoom;
         _selectedPrivateCode = joined.code;
+        _selectedPrivatePaliOnly = joined.paliOnly;
         _inChatRoom = true;
         _replyTo = null;
         _editingMessage = null;
@@ -1470,6 +1478,12 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     // Optimistic 0ms send: clear composer immediately so UI feels instant
     final pendingReply = _replyTo;
     final pendingCorrection = _isCorrectionMode;
+    final capturedScope = _scope;
+    final capturedDmTargetUid = _pendingDmTargetUid;
+    final capturedDmTargetName = _pendingDmTargetName;
+    final capturedSlowMode = _scope == ChatScope.publicRoom
+        ? _activeRoomSlowModeSeconds
+        : 0;
     _messageController.clear();
     _composerPreview.value = '';
     setState(() {
@@ -1486,16 +1500,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       await PaliChatService.sendMessage(
         roomId: roomId,
         text: text,
-        scope: _scope,
+        scope: capturedScope,
         senderNameOverride: name,
         senderRole: _myAdminRole,
         replyTo: pendingReply,
         isCorrection: pendingCorrection,
-        dmTargetUid: _pendingDmTargetUid,
-        dmTargetName: _pendingDmTargetName,
-        slowModeSeconds: _scope == ChatScope.publicRoom
-            ? _activeRoomSlowModeSeconds
-            : 0,
+        dmTargetUid: capturedDmTargetUid,
+        dmTargetName: capturedDmTargetName,
+        slowModeSeconds: capturedSlowMode,
       );
     } catch (error) {
       if (!mounted) return;
@@ -1516,7 +1528,39 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           ),
           action: SnackBarAction(
             label: isMm ? 'ပြန်ပို့ရန်' : 'Retry',
-            onPressed: () => unawaited(_handleSend()),
+            onPressed: () {
+              unawaited(
+                PaliChatService.sendMessage(
+                  roomId: roomId,
+                  text: text,
+                  scope: capturedScope,
+                  senderNameOverride: name,
+                  senderRole: _myAdminRole,
+                  replyTo: pendingReply,
+                  isCorrection: pendingCorrection,
+                  dmTargetUid: capturedDmTargetUid,
+                  dmTargetName: capturedDmTargetName,
+                  slowModeSeconds: capturedSlowMode,
+                ).then((_) {
+                  if (!mounted) return;
+                  if (_messageController.text.trim() == text) {
+                    _messageController.clear();
+                    _composerPreview.value = '';
+                  }
+                }).catchError((Object retryErr) {
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        isMm
+                            ? 'စာပို့၍ မရပါ။ ${_friendlyChatError(retryErr, isMm)}'
+                            : 'Message not sent. ${_friendlyChatError(retryErr, isMm)}',
+                      ),
+                    ),
+                  );
+                }),
+              );
+            },
           ),
         ),
       );
@@ -2505,6 +2549,62 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                                 size: 18,
                                               ),
                                               onPressed: () async {
+                                                final isOwner =
+                                                    pr.ownerUid == myUid;
+                                                final confirmed = await showDialog<bool>(
+                                                  context: context,
+                                                  builder: (dlgCtx) => AlertDialog(
+                                                    title: Text(
+                                                      isOwner
+                                                          ? (isMm
+                                                                ? 'အခန်းကို ဖျက်မလား?'
+                                                                : 'Delete private room?')
+                                                          : (isMm
+                                                                ? 'အခန်းမှ ထွက်မလား?'
+                                                                : 'Leave private room?'),
+                                                    ),
+                                                    content: Text(
+                                                      isOwner
+                                                          ? (isMm
+                                                                ? '"${pr.name}" အခန်းနှင့် စာအားလုံး ပျက်သွားပါမည်။'
+                                                                : 'Room "${pr.name}" and its messages will be removed.')
+                                                          : (isMm
+                                                                ? '"${pr.name}" အခန်းမှ ထွက်ခွာမည်လား?'
+                                                                : 'Leave room "${pr.name}"?'),
+                                                    ),
+                                                    actions: [
+                                                      TextButton(
+                                                        onPressed: () =>
+                                                            Navigator.pop(
+                                                              dlgCtx,
+                                                              false,
+                                                            ),
+                                                        child: Text(
+                                                          isMm
+                                                              ? 'မလုပ်တော့ပါ'
+                                                              : 'Cancel',
+                                                        ),
+                                                      ),
+                                                      FilledButton(
+                                                        onPressed: () =>
+                                                            Navigator.pop(
+                                                              dlgCtx,
+                                                              true,
+                                                            ),
+                                                        child: Text(
+                                                          isOwner
+                                                              ? (isMm
+                                                                    ? 'ဖျက်မည်'
+                                                                    : 'Delete')
+                                                              : (isMm
+                                                                    ? 'ထွက်မည်'
+                                                                    : 'Leave'),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                );
+                                                if (confirmed != true) return;
                                                 await PaliChatService
                                                     .leavePrivateRoom(pr.code);
                                                 if (!mounted) return;
@@ -2522,6 +2622,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                           setState(() {
                                             _scope = ChatScope.privateRoom;
                                             _selectedPrivateCode = pr.code;
+                                            _selectedPrivatePaliOnly =
+                                                pr.paliOnly;
                                             _replyTo = null;
                                             _editingMessage = null;
                                             _isCorrectionMode = false;
@@ -3357,6 +3459,49 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                   ),
                                 );
                               } else if (v == 'leave') {
+                                final isOwner = pr.ownerUid == myUid;
+                                final confirmed = await showDialog<bool>(
+                                  context: context,
+                                  builder: (dlgCtx) => AlertDialog(
+                                    title: Text(
+                                      isOwner
+                                          ? (isMm
+                                                ? 'အခန်းကို ဖျက်မလား?'
+                                                : 'Delete private room?')
+                                          : (isMm
+                                                ? 'အခန်းမှ ထွက်မလား?'
+                                                : 'Leave private room?'),
+                                    ),
+                                    content: Text(
+                                      isOwner
+                                          ? (isMm
+                                                ? '"${pr.name}" အခန်းနှင့် စာအားလုံး ပျက်သွားပါမည်။'
+                                                : 'Room "${pr.name}" and its messages will be removed.')
+                                          : (isMm
+                                                ? '"${pr.name}" အခန်းမှ ထွက်ခွာမည်လား?'
+                                                : 'Leave room "${pr.name}"?'),
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(dlgCtx, false),
+                                        child: Text(
+                                          isMm ? 'မလုပ်တော့ပါ' : 'Cancel',
+                                        ),
+                                      ),
+                                      FilledButton(
+                                        onPressed: () =>
+                                            Navigator.pop(dlgCtx, true),
+                                        child: Text(
+                                          isOwner
+                                              ? (isMm ? 'ဖျက်မည်' : 'Delete')
+                                              : (isMm ? 'ထွက်မည်' : 'Leave'),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                                if (confirmed != true) return;
                                 await PaliChatService.leavePrivateRoom(pr.code);
                                 if (!mounted) return;
                                 setState(() {
@@ -3654,7 +3799,9 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             if (sanction == null || !sanction.isActive) {
               return const SizedBox.shrink();
             }
-            if (sanction.status == 'deleted_permanent') {
+            if (sanction.status == 'deleted_permanent' &&
+                !_forcedSignOutQueued) {
+              _forcedSignOutQueued = true;
               WidgetsBinding.instance.addPostFrameCallback((_) async {
                 await PaliChatService.signOutAccount();
                 if (!mounted) return;
@@ -3695,16 +3842,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           },
         ),
         if (_scope == ChatScope.directMessage && activeRoomId != null)
-          StreamBuilder<List<DmRoomSummary>>(
-            stream: PaliChatService.watchMyDmRooms(),
+          StreamBuilder<DmRoomSummary?>(
+            stream: _dmRoomStreamFor(activeRoomId),
             builder: (context, snapshot) {
-              DmRoomSummary? currentDm;
-              for (final d in snapshot.data ?? const <DmRoomSummary>[]) {
-                if (d.id == activeRoomId) {
-                  currentDm = d;
-                  break;
-                }
-              }
+              final currentDm = snapshot.data;
               final myUid = PaliChatService.currentUid;
               if (currentDm == null) return const SizedBox.shrink();
               final otherRead = myUid != null ? currentDm.otherLastReadAt(myUid) : null;
@@ -3727,14 +3868,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   actions: [
                     TextButton(
                       onPressed: () => PaliChatService.respondToDmRequest(
-                        dmId: currentDm!.id,
+                        dmId: currentDm.id,
                         accept: false,
                       ),
                       child: Text(isMm ? 'ငြင်းပယ်မည်' : 'Decline'),
                     ),
                     FilledButton(
                       onPressed: () => PaliChatService.respondToDmRequest(
-                        dmId: currentDm!.id,
+                        dmId: currentDm.id,
                         accept: true,
                       ),
                       child: Text(isMm ? 'လက်ခံမည်' : 'Accept'),
@@ -4170,8 +4311,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     if (_scope != ChatScope.directMessage) {
                       return buildMessageStack();
                     }
-                    return StreamBuilder<List<DmRoomSummary>>(
-                      stream: PaliChatService.watchMyDmRooms(),
+                    return StreamBuilder<DmRoomSummary?>(
+                      stream: _dmRoomStreamFor(activeRoomId),
                       builder: (context, dmSnapshot) {
                         if (dmSnapshot.connectionState ==
                                 ConnectionState.waiting &&
@@ -4180,11 +4321,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                             child: CircularProgressIndicator(),
                           );
                         }
-                        final dmRooms =
-                            dmSnapshot.data ?? const <DmRoomSummary>[];
-                        final dmExists = dmRooms.any(
-                          (d) => d.id == activeRoomId,
-                        );
+                        final dmExists = dmSnapshot.data != null;
                         if (!dmExists) {
                           final partner = _pendingDmTargetName?.trim();
                           return Center(
@@ -6019,7 +6156,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 ),
                 onTap: () async {
                   Navigator.pop(sheetCtx);
-                  await PaliChatService.blockUser(otherUid);
+                  await PaliChatService.blockUser(
+                    otherUid,
+                    displayName: otherName,
+                  );
                   if (!mounted) return;
                   setState(() => _blockedUids.add(otherUid));
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -6649,8 +6789,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                   const SizedBox(width: 6),
                   IconButton.filled(
                     tooltip: isMm ? 'ပို့ရန်' : 'Send',
-                    onPressed: _handleSend,
-                    icon: const Icon(Icons.send_rounded),
+                    onPressed: _isSending ? null : _handleSend,
+                    icon: _isSending
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send_rounded),
                   ),
                 ],
               ),

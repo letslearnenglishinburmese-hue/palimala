@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -144,7 +145,7 @@ class PaliAiCheckerService {
     if (trimmed.length > 600) {
       throw const PaliAiCheckerException(
         code: 'too_long',
-        messageMm: 'စာသား အများဆုံး စကားလုံး ၆၀၀ အထိသာ စစ်ဆေးနိုင်ပါသည်။',
+        messageMm: 'စာသား အများဆုံး စာလုံးအရေအတွက် ၆၀၀ အထိသာ စစ်ဆေးနိုင်ပါသည်။',
         messageEn: 'Please keep your text under 600 characters.',
       );
     }
@@ -175,17 +176,26 @@ class PaliAiCheckerService {
           )
           .timeout(const Duration(seconds: 22));
 
-      if (response.statusCode != 200) {
+      if (response.statusCode == 429) {
         throw const PaliAiCheckerException(
+          code: 'rate_limited',
+          messageMm:
+              'ယခုချိန် AI အသုံးပြုမှု များနေပါသည်။ စက္ကန့်အနည်းငယ်အကြာ ပြန်ကြိုးစားပါ။',
+          messageEn:
+              'The AI service is busy right now. Please try again in a few moments.',
+        );
+      }
+      if (response.statusCode != 200) {
+        throw PaliAiCheckerException(
           code: 'server_error',
           messageMm:
-              'AI ဝန်ဆောင်မှုသို့ ချိတ်ဆက်၍ မရသေးပါ။ အင်တာနက်လိုင်း စစ်ဆေးပြီး ခဏအကြာ ပြန်ကြိုးစားပါ။',
+              'AI ဝန်ဆောင်မှုသို့ ချိတ်ဆက်၍ မရသေးပါ (${response.statusCode})။ ခဏအကြာ ပြန်ကြိုးစားပါ။',
           messageEn:
-              'Could not reach the AI service right now. Please check your internet and try again.',
+              'Could not reach the AI service right now (${response.statusCode}). Please try again shortly.',
         );
       }
 
-      final decoded = jsonDecode(response.body);
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is! Map<String, dynamic>) {
         throw const PaliAiCheckerException(
           code: 'invalid_response',
@@ -194,10 +204,34 @@ class PaliAiCheckerService {
         );
       }
 
+      final result = PaliAiCheckResult.fromJson(decoded);
+      if (result.correctedPaliMm.isEmpty &&
+          result.correctedPaliRoman.isEmpty &&
+          result.explanation.isEmpty) {
+        throw const PaliAiCheckerException(
+          code: 'empty_response',
+          messageMm: 'AI ထံမှ အဖြေအပြည့်အစုံ မရရှိပါ။ ထပ်မံကြိုးစားပါ။',
+          messageEn: 'Received an empty AI response. Please try again.',
+        );
+      }
+
       await _recordUsage();
-      return PaliAiCheckResult.fromJson(decoded);
+      return result;
     } on PaliAiCheckerException {
       rethrow;
+    } on TimeoutException {
+      throw const PaliAiCheckerException(
+        code: 'timeout',
+        messageMm:
+            'တုံ့ပြန်ချိန် ကြာလွန်းနေပါသည်။ အင်တာနက်လိုင်း စစ်ဆေးပြီး ပြန်ကြိုးစားပါ။',
+        messageEn: 'The AI request timed out. Please try again.',
+      );
+    } on FormatException {
+      throw const PaliAiCheckerException(
+        code: 'invalid_response',
+        messageMm: 'AI တုံ့ပြန်ချက် ဖတ်၍မရပါ။ ထပ်မံကြိုးစားပါ။',
+        messageEn: 'Invalid response from AI. Please try again.',
+      );
     } on Object {
       throw const PaliAiCheckerException(
         code: 'network_error',

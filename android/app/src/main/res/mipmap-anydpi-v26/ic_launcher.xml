@@ -4,6 +4,6 @@
     <foreground>
         <inset
             android:drawable="@drawable/ic_launcher_logo"
-            android:inset="16%" />
+            android:inset="19%" />
     </foreground>
 </adaptive-icon>

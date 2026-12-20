@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -413,7 +414,10 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       Navigator.pop(context, true);
     } on Exception catch (e) {
       if (!mounted) return;
-      if (e.toString().contains('requires-recent-login')) {
+      final needsReauth =
+          (e is FirebaseAuthException && e.code == 'requires-recent-login') ||
+          e.toString().contains('requires-recent-login');
+      if (needsReauth) {
         final pw = await _promptPasswordForDelete(isMm);
         if (pw == null || !mounted) return;
         try {

@@ -1160,6 +1160,17 @@ class PaliChatService {
         });
   }
 
+  /// Watches a single DM room document directly so older DMs outside the
+  /// top-50 inbox query always display their messages properly.
+  static Stream<DmRoomSummary?> watchDmRoom(String dmId) {
+    if (!isFirebaseReady || dmId.isEmpty) return Stream.value(null);
+    return FirebaseFirestore.instance
+        .collection('dm_rooms')
+        .doc(dmId)
+        .snapshots()
+        .map((doc) => doc.exists ? DmRoomSummary.fromFirestore(doc) : null);
+  }
+
   static Future<List<DmRoomSummary>> fetchOlderDmRooms({
     required DmRoomSummary before,
     int limit = 50,
@@ -1425,10 +1436,19 @@ class PaliChatService {
 
     final batch = firestore.batch();
     if (dmRef != null) {
-      final preview = trimmed.length > 120
-          ? '${trimmed.substring(0, 120)}…'
+      final preview = trimmed.characters.length > 120
+          ? '${trimmed.characters.take(120)}…'
           : trimmed;
-      final dmSnap = await dmRef.get();
+      DocumentSnapshot<Map<String, dynamic>> dmSnap;
+      try {
+        dmSnap = await dmRef.get(const GetOptions(source: Source.cache));
+      } catch (_) {
+        dmSnap = await dmRef.get();
+      }
+      if (!dmSnap.exists) {
+        final serverSnap = await dmRef.get();
+        dmSnap = serverSnap;
+      }
       if (!dmSnap.exists) {
         if (dmTargetUid == null || dmTargetUid.isEmpty) {
           throw StateError('Target user is required to start a DM.');
@@ -1460,8 +1480,8 @@ class PaliChatService {
     }
 
     if (privateRef != null) {
-      final preview = trimmed.length > 120
-          ? '${trimmed.substring(0, 120)}…'
+      final preview = trimmed.characters.length > 120
+          ? '${trimmed.characters.take(120)}…'
           : trimmed;
       batch.update(privateRef, {
         'lastMessage': preview,
@@ -1469,10 +1489,10 @@ class PaliChatService {
       });
     }
 
+    _lastMessageSentAt = DateTime.now();
     batch.set(rateLimitRef, {'lastMessageAt': FieldValue.serverTimestamp()});
     batch.set(messageRef, messagePayload);
     await batch.commit();
-    _lastMessageSentAt = DateTime.now();
     try {
       final prefs = await SharedPreferences.getInstance();
       final sent = (prefs.getInt('pali_chat_sent_count') ?? 0) + 1;
@@ -1615,10 +1635,32 @@ class PaliChatService {
       'pali_chat_xp',
       'pali_chat_last_active_day',
       'pali_chat_last_level_exam_ms',
+      'pali_chat_rank_awarded_ms',
+      _followingUidsPrefKey,
+      _savedMomentIdsPrefKey,
+      _blockedUidsKey,
+      _blockedNamesKey,
+      'pali_chat_sent_count',
+      'pali_chat_correction_count',
+      _hiddenDmPrefKey,
+      'pali_chat_show_online',
+      'pali_chat_read_receipts',
+      'pali_chat_font_scale',
+      'pali_chat_wallpaper',
+      'pali_chat_live_preview',
+      'pali_chat_mute_public',
+      'pali_chat_wallpaper_theme',
     ];
     for (final k in keys) {
       await prefs.remove(k);
     }
+    _hiddenDmLoaded = false;
+    hiddenDmTimestamps.value = const <String, int>{};
+    _chatSettingsLoaded = false;
+    chatSettingsNotifier.value = const ChatUserSettings();
+    _lastMessageSentAt = null;
+    _lastCommentSentAt = null;
+    _lastReportSentAt = null;
   }
 
   static Future<void> sendEmailVerification() async {
@@ -1860,17 +1902,12 @@ class PaliChatService {
           );
           await user.reauthenticateWithCredential(cred);
         } else {
-          // Check recent sign-in BEFORE deleting any Firestore data!
-          final tokenResult = await user.getIdTokenResult();
-          final authTime = tokenResult.authTime;
-          if (authTime == null ||
-              DateTime.now().difference(authTime) >
-                  const Duration(minutes: 4)) {
-            throw FirebaseAuthException(
-              code: 'requires-recent-login',
-              message: 'Please confirm your password before deleting your account.',
-            );
-          }
+          // Always confirm password before purging any Firestore data so
+          // device clock skew can never leave a half-deleted active account.
+          throw FirebaseAuthException(
+            code: 'requires-recent-login',
+            message: 'Please confirm your password before deleting your account.',
+          );
         }
         final firestore = FirebaseFirestore.instance;
         await _purgeAllDataForUid(user.uid);
@@ -1963,6 +2000,13 @@ class PaliChatService {
       }
       final allowDm = data['allowDm'] as bool?;
       if (allowDm != null) await prefs.setBool(_allowDmKey, allowDm);
+      final rawFollowing = data['followingUids'] as List<dynamic>?;
+      if (rawFollowing != null) {
+        await prefs.setStringList(
+          _followingUidsPrefKey,
+          [for (final f in rawFollowing) f.toString()],
+        );
+      }
     } catch (_) {}
   }
 
@@ -2295,40 +2339,55 @@ class PaliChatService {
         ? null
         : (settings.showOnlineStatus ? isOnline : false);
     final progress = await getStreakAndXp();
+    final docRef = FirebaseFirestore.instance
+        .collection('user_profiles')
+        .doc(user.uid);
+    var safeXp = progress.xp;
+    var safeStreak = progress.streakDays;
     try {
-      await FirebaseFirestore.instance
-          .collection('user_profiles')
-          .doc(user.uid)
-          .set({
-            'displayName': resolvedName,
-            'searchName': resolvedName.toLowerCase(),
-            'paliLevel': resolvedLevel,
-            'bio': resolvedBio.length > 160
-                ? resolvedBio.substring(0, 160)
-                : resolvedBio,
-            'avatarColor': ?resolvedColor,
-            'avatarIcon': ?resolvedIcon,
-            'coverTheme': resolvedCover,
-            'interests': resolvedInterests.take(6).toList(),
-            'userRole': resolvedRole,
-            'age': ?resolvedAge,
-            'vassa': ?resolvedVassa,
-            'profileCreatedYear': ?resolvedCreatedYear,
-            'showPersonalInfo': resolvedShowPersonal,
-            'profilePublic': resolvedProfilePublic,
-            'learningGoals': resolvedGoals.take(6).toList(),
-            'dailyGoalMinutes': resolvedDailyGoal,
-            'onboardingCompleted': resolvedOnboarding,
-            'streakDays': progress.streakDays,
-            'xp': progress.xp,
-            'allowDm': resolvedAllowDm,
-            'isOnline': ?effectiveOnline,
-            if (recordExamAttempt) 'lastExamAt': FieldValue.serverTimestamp(),
-            if (recordRankAwarded)
-              'rankAwardedAt': FieldValue.serverTimestamp(),
-            'lastSeen': FieldValue.serverTimestamp(),
-            'updatedAt': FieldValue.serverTimestamp(),
-          }, SetOptions(merge: true));
+      // Clamp gamification deltas to firestore.rules limits so offline XP/streak
+      // jumps can never permanently block profile updates.
+      final existing = await docRef.get(const GetOptions(source: Source.cache));
+      if (existing.exists) {
+        final prevXp = (existing.data()?['xp'] as int?) ?? 0;
+        final prevStreak = (existing.data()?['streakDays'] as int?) ?? 0;
+        if (safeXp > prevXp + 450) safeXp = prevXp + 450;
+        if (safeXp < prevXp) safeXp = prevXp;
+        if (safeStreak > prevStreak + 1) safeStreak = prevStreak + 1;
+        if (safeStreak < prevStreak) safeStreak = prevStreak;
+      }
+    } catch (_) {}
+    try {
+      await docRef.set({
+        'displayName': resolvedName,
+        'searchName': resolvedName.toLowerCase(),
+        'paliLevel': resolvedLevel,
+        'bio': resolvedBio.length > 160
+            ? resolvedBio.substring(0, 160)
+            : resolvedBio,
+        'avatarColor': ?resolvedColor,
+        'avatarIcon': ?resolvedIcon,
+        'coverTheme': resolvedCover,
+        'interests': resolvedInterests.take(6).toList(),
+        'userRole': resolvedRole,
+        'age': ?resolvedAge,
+        'vassa': ?resolvedVassa,
+        'profileCreatedYear': ?resolvedCreatedYear,
+        'showPersonalInfo': resolvedShowPersonal,
+        'profilePublic': resolvedProfilePublic,
+        'learningGoals': resolvedGoals.take(6).toList(),
+        'dailyGoalMinutes': resolvedDailyGoal,
+        'onboardingCompleted': resolvedOnboarding,
+        'streakDays': safeStreak,
+        'xp': safeXp,
+        'allowDm': resolvedAllowDm,
+        'isOnline': ?effectiveOnline,
+        if (recordExamAttempt) 'lastExamAt': FieldValue.serverTimestamp(),
+        if (recordRankAwarded)
+          'rankAwardedAt': FieldValue.serverTimestamp(),
+        'lastSeen': FieldValue.serverTimestamp(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
     } catch (_) {}
   }
 
@@ -2552,11 +2611,13 @@ class PaliChatService {
         if (!existing.exists) {
           await syncPublicProfile();
         }
-        await docRef.set({
-          'followingUids': local.toList(),
+        await docRef.update({
+          'followingUids': nowFollowing
+              ? FieldValue.arrayUnion([targetUid])
+              : FieldValue.arrayRemove([targetUid]),
           'lastSeen': FieldValue.serverTimestamp(),
           'updatedAt': FieldValue.serverTimestamp(),
-        }, SetOptions(merge: true));
+        });
       } catch (_) {}
     }
     return nowFollowing;
@@ -2818,14 +2879,14 @@ class PaliChatService {
     return FirebaseFirestore.instance
         .collection('user_profiles')
         .orderBy('xp', descending: true)
-        .limit(limit)
+        .limit(limit * 2)
         .snapshots()
         .map(
           (snap) => [
             for (final d in snap.docs)
               if ((d.data()['onboardingCompleted'] as bool?) ?? false)
                 PublicUserProfile.fromFirestore(d),
-          ],
+          ].take(limit).toList(),
         );
   }
 
@@ -3378,181 +3439,9 @@ class PaliChatService {
         .map((doc) => doc.exists ? 'admin' : null);
   }
 
-  static bool _orphanCleanupRan = false;
-
-  /// Comprehensive one-time cleanup run when Super Admin opens Chat: removes
-  /// ALL legacy non-email / anonymous orphan accounts (such as ဓမ္မဉာဏ /
-  /// Dhammañāṇa) created before 2026-12-19 12:00 UTC that are not among the
-  /// verified Firebase Auth email accounts, along with all their chat messages,
-  /// DM rooms, posts, and comments.
-  static Future<int> superAdminCleanupKnownOrphans() async {
-    if (_orphanCleanupRan || !isFirebaseReady || !isSuperAdmin) return 0;
-    _orphanCleanupRan = true;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool('pali_orphan_cleanup_v2_done') == true) return 0;
-
-      // Exact verified Firebase Auth email UIDs exported on 2026-12-19.
-      // Any account created AFTER cutoffUtc is automatically protected.
-      const verifiedEmailUids = <String>{
-        '9aYiWMySEwhb29fzyyXLYetzmMs2', // indakalankarathero@gmail.com
-        'LdDe39f0jIX28G3nvYpOMJYf0VB3', // natthi09@gmail.com
-        'TptN4DssC1T8N9qmjIyJP0hSRYS2', // paliconversation@gmail.com
-        'hQR3RtLK1bOuSDdqQkfx7mMSiI33', // palimalafamily@gmail.com
-        'hrV2ChCELEZ8nw2HgCwAs3KDHGk2', // cartoon13541993@gmail.com
-        'lrCA5ekAZ8R6YsBfGrHT4JiAk2t1', // ashinidk1993@gmail.com
-        'yRJWfdNWNgRoTER5RiO3cu1e3Qt2', // maungayemyit@gmail.com
-      };
-      final cutoffUtc = DateTime.utc(2026, 12, 19, 12, 0);
-      final firestore = FirebaseFirestore.instance;
-
-      bool isLegacyTime(dynamic rawTs) {
-        if (rawTs == null) return true;
-        if (rawTs is Timestamp) return rawTs.toDate().toUtc().isBefore(cutoffUtc);
-        return false;
-      }
-
-      final orphanNames = <String, String>{};
-      var cleanedCount = 0;
-
-      // 1. Scan user_profiles for legacy non-email accounts
-      try {
-        final profileSnap = await firestore
-            .collection('user_profiles')
-            .limit(200)
-            .get();
-        for (final doc in profileSnap.docs) {
-          if (verifiedEmailUids.contains(doc.id)) continue;
-          final data = doc.data();
-          final ts = data['updatedAt'] ?? data['lastSeen'];
-          if (isLegacyTime(ts)) {
-            orphanNames[doc.id] =
-                (data['displayName'] as String?) ?? 'Legacy Account';
-          }
-        }
-      } catch (_) {}
-
-      // 2. Scan public chat rooms for orphan messages (even if profile was already deleted)
-      for (final roomId in _allowedRoomIds) {
-        try {
-          final msgSnap = await firestore
-              .collection('chat_rooms')
-              .doc(roomId)
-              .collection('messages')
-              .limit(300)
-              .get();
-          for (final doc in msgSnap.docs) {
-            final data = doc.data();
-            final senderId = (data['senderId'] as String?) ?? '';
-            if (senderId.isEmpty || verifiedEmailUids.contains(senderId)) {
-              continue;
-            }
-            if (isLegacyTime(data['createdAt'])) {
-              orphanNames.putIfAbsent(
-                senderId,
-                () => (data['senderName'] as String?) ?? 'Legacy Account',
-              );
-              try {
-                await doc.reference.delete();
-                cleanedCount++;
-              } catch (_) {}
-            }
-          }
-        } catch (_) {}
-      }
-
-      // 3. Scan pali_moments for orphan posts & comments
-      try {
-        final postSnap = await firestore
-            .collection('pali_moments')
-            .limit(200)
-            .get();
-        for (final doc in postSnap.docs) {
-          final data = doc.data();
-          final authorId = (data['authorId'] as String?) ?? '';
-          if (authorId.isNotEmpty &&
-              !verifiedEmailUids.contains(authorId) &&
-              isLegacyTime(data['createdAt'])) {
-            orphanNames.putIfAbsent(
-              authorId,
-              () => (data['authorName'] as String?) ?? 'Legacy Account',
-            );
-            try {
-              final comments = await doc.reference
-                  .collection('comments')
-                  .limit(100)
-                  .get();
-              for (final c in comments.docs) {
-                await c.reference.delete();
-              }
-              await doc.reference.delete();
-              cleanedCount++;
-            } catch (_) {}
-          }
-        }
-      } catch (_) {}
-
-      // 4. Scan dm_rooms involving any legacy non-email participant
-      try {
-        final dmSnap = await firestore.collection('dm_rooms').limit(200).get();
-        for (final doc in dmSnap.docs) {
-          final data = doc.data();
-          final participants =
-              (data['participants'] as List<dynamic>? ?? const [])
-                  .map((e) => e.toString())
-                  .toList();
-          final hasLegacyOrphan = participants.any(
-            (p) =>
-                p.isNotEmpty &&
-                !verifiedEmailUids.contains(p) &&
-                (orphanNames.containsKey(p) ||
-                    isLegacyTime(data['lastMessageAt'] ?? data['updatedAt'])),
-          );
-          if (hasLegacyOrphan) {
-            for (final p in participants) {
-              if (p.isNotEmpty && !verifiedEmailUids.contains(p)) {
-                final namesMap =
-                    data['participantNames'] as Map<String, dynamic>? ??
-                    const {};
-                orphanNames.putIfAbsent(
-                  p,
-                  () => (namesMap[p] as String?) ?? 'Legacy Account',
-                );
-              }
-            }
-            try {
-              final dmMsgs = await doc.reference
-                  .collection('messages')
-                  .limit(200)
-                  .get();
-              for (final m in dmMsgs.docs) {
-                await m.reference.delete();
-              }
-              await doc.reference.delete();
-              cleanedCount++;
-            } catch (_) {}
-          }
-        }
-      } catch (_) {}
-
-      // 5. Permanently delete every discovered orphan account & remaining artifacts
-      for (final entry in orphanNames.entries) {
-        try {
-          await superAdminDeleteUserAccount(
-            targetUid: entry.key,
-            targetName: entry.value,
-            reason: 'Legacy non-email account cleanup',
-          );
-          cleanedCount++;
-        } catch (_) {}
-      }
-
-      await prefs.setBool('pali_orphan_cleanup_v2_done', true);
-      return cleanedCount;
-    } catch (_) {
-      return 0;
-    }
-  }
+  /// Legacy one-time orphan sweep completed; kept as a safe no-op so a fresh
+  /// Super Admin install can never accidentally delete real accounts.
+  static Future<int> superAdminCleanupKnownOrphans() async => 0;
 
   // ── Local DM List Hide / Remove ──────────────────────────────────────────
 

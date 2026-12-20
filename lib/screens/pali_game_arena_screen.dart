@@ -809,9 +809,9 @@ class _WordMatchGameScreen extends StatefulWidget {
 
 class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
   late List<VocabItem> _pairs;
-  late List<VocabItem> _shuffledMeanings;
-  String? _selectedPaliKey;
-  final Set<String> _matchedKeys = {};
+  late List<MapEntry<int, VocabItem>> _shuffledMeanings;
+  int? _selectedPaliKey;
+  final Set<int> _matchedKeys = {};
   int _hearts = 3;
   int _score = 0;
   bool _finished = false;
@@ -833,7 +833,7 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
   void _setup() {
     final rng = Random();
     _pairs = List<VocabItem>.from(widget.stage.matchWords)..shuffle(rng);
-    _shuffledMeanings = List<VocabItem>.from(_pairs)..shuffle(rng);
+    _shuffledMeanings = _pairs.asMap().entries.toList()..shuffle(rng);
     _selectedPaliKey = null;
     _matchedKeys.clear();
     _hearts = 3;
@@ -842,12 +842,12 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
     _earnedXp = 0;
   }
 
-  Future<void> _onTapMeaning(VocabItem meaningItem) async {
+  Future<void> _onTapMeaning(int pairIndex, VocabItem meaningItem) async {
     if (_selectedPaliKey == null || _finished) return;
-    if (_selectedPaliKey == meaningItem.paliRoman) {
+    if (_selectedPaliKey == pairIndex) {
       unawaited(TtsService.speakPali(meaningItem.paliRoman));
       setState(() {
-        _matchedKeys.add(meaningItem.paliRoman);
+        _matchedKeys.add(pairIndex);
         _selectedPaliKey = null;
         _score += 20;
       });
@@ -868,26 +868,28 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
   Future<void> _finishGame() async {
     if (_savingResult || _finished) return;
     _savingResult = true;
+    final ratio = _pairs.isEmpty ? 0.0 : _matchedKeys.length / _pairs.length;
+    final stars = ratio >= 1.0
+        ? (_hearts == 3 ? 3 : 2)
+        : (ratio >= 0.6 ? 1 : 0);
+    final xp = 10 + _matchedKeys.length * 5 + (stars == 3 ? 15 : 0);
     try {
-      final ratio = _pairs.isEmpty ? 0.0 : _matchedKeys.length / _pairs.length;
-      final stars = ratio >= 1.0
-          ? (_hearts == 3 ? 3 : 2)
-          : (ratio >= 0.6 ? 1 : 0);
-      final xp = 10 + _matchedKeys.length * 5 + (stars == 3 ? 15 : 0);
       await PaliChatService.saveGameResult(
         gameId: widget.stage.id,
         stars: stars,
         score: _score,
         xpGain: xp,
       );
-      if (!mounted) return;
-      setState(() {
-        _earnedXp = xp;
-        _finished = true;
-      });
+    } on Object catch (e) {
+      debugPrint('saveGameResult failed: $e');
     } finally {
       _savingResult = false;
     }
+    if (!mounted) return;
+    setState(() {
+      _earnedXp = xp;
+      _finished = true;
+    });
   }
 
   @override
@@ -957,11 +959,8 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
                                 const SizedBox(height: 10),
                             itemBuilder: (_, idx) {
                               final item = _pairs[idx];
-                              final matched = _matchedKeys.contains(
-                                item.paliRoman,
-                              );
-                              final selected =
-                                  _selectedPaliKey == item.paliRoman;
+                              final matched = _matchedKeys.contains(idx);
+                              final selected = _selectedPaliKey == idx;
                               return InkWell(
                                 borderRadius: BorderRadius.circular(14),
                                 onTap: matched
@@ -970,10 +969,7 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
                                         unawaited(
                                           TtsService.speakPali(item.paliRoman),
                                         );
-                                        setState(
-                                          () =>
-                                              _selectedPaliKey = item.paliRoman,
-                                        );
+                                        setState(() => _selectedPaliKey = idx);
                                       },
                                 child: Container(
                                   padding: const EdgeInsets.all(14),
@@ -1018,15 +1014,15 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
                             separatorBuilder: (_, _) =>
                                 const SizedBox(height: 10),
                             itemBuilder: (_, idx) {
-                              final item = _shuffledMeanings[idx];
-                              final matched = _matchedKeys.contains(
-                                item.paliRoman,
-                              );
+                              final entry = _shuffledMeanings[idx];
+                              final pairIndex = entry.key;
+                              final item = entry.value;
+                              final matched = _matchedKeys.contains(pairIndex);
                               return InkWell(
                                 borderRadius: BorderRadius.circular(14),
                                 onTap: matched
                                     ? null
-                                    : () => _onTapMeaning(item),
+                                    : () => _onTapMeaning(pairIndex, item),
                                 child: Container(
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(

@@ -112,7 +112,10 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
   static bool _localInitialized = false;
   static bool _fcmInitialized = false;
+  static bool _fcmListenersAttached = false;
   static bool _tzInitialized = false;
+  static final ValueNotifier<bool> firebaseReadyNotifier =
+      ValueNotifier<bool>(false);
 
   static void _configureLocalTimezone() {
     if (_tzInitialized) return;
@@ -153,7 +156,6 @@ class NotificationService {
 
   static Future<void> initialize() async {
     if (!_localInitialized) {
-      _localInitialized = true;
       try {
         _configureLocalTimezone();
         const androidInit = AndroidInitializationSettings(
@@ -187,53 +189,66 @@ class NotificationService {
             importance: Importance.high,
           ),
         );
+        _localInitialized = true;
       } on Object catch (e) {
         debugPrint('Local notifications init skipped: $e');
       }
     }
 
-    await ensureFcmInitialized();
+    // Do not block local notification init on FCM network calls.
+    if (Firebase.apps.isNotEmpty) {
+      firebaseReadyNotifier.value = true;
+      await ensureFcmInitialized();
+    }
   }
 
   static Future<void> ensureFcmInitialized() async {
     if (_fcmInitialized || Firebase.apps.isEmpty) return;
+    firebaseReadyNotifier.value = true;
     _fcmInitialized = true;
     try {
       FirebaseMessaging.onBackgroundMessage(
         firebaseMessagingBackgroundHandler,
       );
       final messaging = FirebaseMessaging.instance;
-      await messaging.requestPermission();
-      await messaging.subscribeToTopic(_adminTopic);
+      if (!_fcmListenersAttached) {
+        _fcmListenersAttached = true;
+        messaging.onTokenRefresh.listen((token) {
+          _saveFcmToken(token);
+        });
+        FirebaseMessaging.onMessage.listen((message) {
+          final n = message.notification;
+          if (n != null) {
+            showImmediateNotification(
+              id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+              title: n.title ?? 'Pali Bank',
+              body: n.body ?? '',
+              channelId: _adminChannelId,
+              channelName: 'Pali Bank Announcements',
+            );
+          }
+        });
+      }
+      await messaging.requestPermission().timeout(const Duration(seconds: 6));
+      await messaging
+          .subscribeToTopic(_adminTopic)
+          .timeout(const Duration(seconds: 6));
       await syncFcmToken();
-      messaging.onTokenRefresh.listen((token) {
-        _saveFcmToken(token);
-      });
-      FirebaseMessaging.onMessage.listen((message) {
-        final n = message.notification;
-        if (n != null) {
-          showImmediateNotification(
-            id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
-            title: n.title ?? 'Pali Bank',
-            body: n.body ?? '',
-            channelId: _adminChannelId,
-            channelName: 'Pali Bank Announcements',
-          );
-        }
-      });
     } on Object catch (e) {
       _fcmInitialized = false;
       debugPrint('FCM setup skipped: $e');
     }
   }
 
-  /// Stores the current device's FCM token on `user_profiles/{uid}` so
+  /// Stores the current device's FCM token on `user_push_tokens/{uid}` so
   /// Cloud Functions can deliver push notifications automatically once
   /// upgraded to Blaze Plan without requiring an app reinstall.
   static Future<void> syncFcmToken() async {
     if (Firebase.apps.isEmpty) return;
     try {
-      final token = await FirebaseMessaging.instance.getToken();
+      final token = await FirebaseMessaging.instance
+          .getToken()
+          .timeout(const Duration(seconds: 6));
       if (token != null && token.isNotEmpty) {
         await _saveFcmToken(token);
       }

@@ -13,6 +13,7 @@ import '../pali_transliteration.dart';
 class TtsService {
   static final FlutterTts _flutterTts = FlutterTts();
   static bool _isInit = false;
+  static Future<void>? _initFuture;
   static double _speechRate = 0.45;
   static const _ratePrefKey = 'pali_pref_tts_rate';
 
@@ -22,8 +23,13 @@ class TtsService {
   static double get currentRate => _speechRate;
   static double get speechRate => _speechRate;
 
-  static Future<void> init() async {
-    if (!_isInit) {
+  static Future<void> init() {
+    if (_isInit) return Future.value();
+    return _initFuture ??= _performInit();
+  }
+
+  static Future<void> _performInit() async {
+    try {
       final prefs = await SharedPreferences.getInstance();
       _speechRate = prefs.getDouble(_ratePrefKey) ?? 0.45;
 
@@ -35,23 +41,27 @@ class TtsService {
       try {
         await _flutterTts.awaitSpeakCompletion(true);
       } catch (_) {}
-      await _flutterTts.setLanguage("kn-IN"); // Kannada voice for Pali pronunciation
-      await _flutterTts.setSpeechRate(_speechRate);
-      await _flutterTts.setPitch(1.0);
+      try {
+        await _flutterTts.setLanguage("kn-IN"); // Kannada voice for Pali pronunciation
+        await _flutterTts.setSpeechRate(_speechRate);
+        await _flutterTts.setPitch(1.0);
+      } catch (_) {}
       _isInit = true;
+    } catch (_) {
+      _initFuture = null;
     }
   }
 
   /// Checks whether the device has the Kannada ("kn-IN") TTS voice used
-  /// for Pāḷi pronunciation. A failed check is reported as unavailable so
-  /// the interface can explain why audio did not play.
+  /// for Pāḷi pronunciation. Only caches `true` so returning from installing
+  /// the voice takes effect without restarting the app.
   static Future<bool> isVoiceAvailable() async {
-    if (_cachedVoiceAvailable != null) return _cachedVoiceAvailable!;
+    if (_cachedVoiceAvailable == true) return true;
     try {
       await init();
       final result = await _flutterTts.isLanguageAvailable("kn-IN");
       final available = result == true || result == 1;
-      _cachedVoiceAvailable = available;
+      if (available) _cachedVoiceAvailable = true;
       return available;
     } catch (_) {
       return false;
@@ -97,20 +107,21 @@ class TtsService {
   /// Speaks a Pāḷi line (Myanmar script or Roman script) by normalizing to
   /// Roman Pāḷi and converting to Kannada script for phonetic pronunciation.
   static Future<void> speakPali(String paliInput, {double? rate}) async {
-    await init();
-    final romanText = normalizeToSpokenRoman(paliInput);
-    if (romanText.isEmpty) return;
-    final kannadaText = paliRomanToKannada(romanText);
-    if (kannadaText.isNotEmpty) {
-      await _flutterTts.stop();
-      await _flutterTts.setLanguage("kn-IN");
-      if (rate != null) {
-        await _flutterTts.setSpeechRate(rate);
-      } else {
-        await _flutterTts.setSpeechRate(_speechRate);
+    try {
+      await init();
+      final romanText = normalizeToSpokenRoman(paliInput);
+      if (romanText.isEmpty) return;
+      final kannadaText = paliRomanToKannada(romanText);
+      if (kannadaText.isNotEmpty) {
+        await _flutterTts.stop();
+        await _flutterTts.setLanguage("kn-IN");
+        await _flutterTts.setSpeechRate(rate ?? _speechRate);
+        isSpeaking.value = true;
+        final res = await _flutterTts.speak(kannadaText);
+        if (res == 0) isSpeaking.value = false;
       }
-      isSpeaking.value = true;
-      await _flutterTts.speak(kannadaText);
+    } catch (_) {
+      isSpeaking.value = false;
     }
   }
 
@@ -121,16 +132,23 @@ class TtsService {
   }
 
   static Future<void> speak(String text) async {
-    await init();
-    if (text.isNotEmpty) {
-      await _flutterTts.stop();
-      isSpeaking.value = true;
-      await _flutterTts.speak(text);
+    try {
+      await init();
+      if (text.isNotEmpty) {
+        await _flutterTts.stop();
+        isSpeaking.value = true;
+        final res = await _flutterTts.speak(text);
+        if (res == 0) isSpeaking.value = false;
+      }
+    } catch (_) {
+      isSpeaking.value = false;
     }
   }
 
   static Future<void> stop() async {
     isSpeaking.value = false;
-    await _flutterTts.stop();
+    try {
+      await _flutterTts.stop();
+    } catch (_) {}
   }
 }

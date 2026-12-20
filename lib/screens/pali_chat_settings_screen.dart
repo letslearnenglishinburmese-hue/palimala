@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/pali_ai_checker_service.dart';
@@ -207,7 +208,9 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
                         separatorBuilder: (_, _) => const Divider(height: 1),
                         itemBuilder: (_, idx) {
                           final uid = _blockedUids[idx];
-                          final name = nameByUid[uid] ?? uid.substring(0, 8);
+                          final name =
+                              nameByUid[uid] ??
+                              (uid.length > 8 ? uid.substring(0, 8) : uid);
                           return ListTile(
                             contentPadding: EdgeInsets.zero,
                             leading: CircleAvatar(
@@ -229,7 +232,9 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
                                       .where((e) => e != uid)
                                       .toList();
                                 });
-                                setSheetState(() {});
+                                if (ctx.mounted) {
+                                  setSheetState(() {});
+                                }
                                 widget.onSettingsChanged?.call();
                               },
                               child: Text(_t('ပြန်ဖွင့်မည်', 'Unblock')),
@@ -390,7 +395,10 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
-      if (e.toString().contains('requires-recent-login')) {
+      final needsReauth =
+          (e is FirebaseAuthException && e.code == 'requires-recent-login') ||
+          e.toString().contains('requires-recent-login');
+      if (needsReauth) {
         final pw = await _promptPasswordForDelete();
         if (pw == null || !mounted) return;
         try {

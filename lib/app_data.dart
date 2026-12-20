@@ -580,8 +580,10 @@ final class AppDataRepository {
       _manifestVersion(manifestJson);
       _manifestFetchedRemotely = true;
       final cached = preferences.getString(_cachedManifestKey);
-      if (_manifestVersion(manifestJson).compareTo(_manifestVersion(bundled)) <
-          0) {
+      if (_isVersionBefore(
+        _manifestVersion(manifestJson),
+        _manifestVersion(bundled),
+      )) {
         // GitHub can briefly lag behind a locally rebuilt app. Do not let its
         // older manifest select cached data over the newer bundled assets.
         return bundled;
@@ -622,7 +624,10 @@ final class AppDataRepository {
     if (cached != null) {
       try {
         _parseManifest(cached);
-        return _manifestVersion(cached).compareTo(_manifestVersion(bundled)) < 0
+        return _isVersionBefore(
+          _manifestVersion(cached),
+          _manifestVersion(bundled),
+        )
             ? bundled
             : cached;
       } on FormatException catch (error) {

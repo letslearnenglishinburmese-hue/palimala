@@ -659,14 +659,13 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         final verified = await PaliChatService.reloadAndCheckEmailVerified();
         if (!mounted) return;
         if (!verified) {
-          await PaliChatService.sendEmailVerification();
           if (!mounted) return;
           setState(() {
             _authBusy = false;
             _awaitingEmailVerification = true;
             _authInfo = _t(
-              'အီးမေးလ် အတည်ပြုလင့်ခ်ကို $email သို့ ပို့ပေးထားပါသည်။',
-              'Verification link sent to $email.',
+              'အီးမေးလ် အတည်ပြုမှု မပြီးသေးပါ။ Gmail / Inbox (သို့မဟုတ် Spam) ထဲရှိ လင့်ခ်ကို နှိပ်ပြီးမှ ရှေ့ဆက်ပါ။ လင့်ခ်မရပါက အောက်မှ ပြန်ပို့နိုင်ပါသည်။',
+              'Email not verified yet. Please tap the link in your inbox (or Spam), or use Resend below.',
             );
           });
           return;
@@ -732,6 +731,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         widget.onCompleted();
         return;
       }
+      await _prefillExisting();
+      if (!mounted) return;
       setState(() {
         _authBusy = false;
         _awaitingEmailVerification = false;
@@ -771,16 +772,22 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
   }
 
   Future<void> _sendForgotPassword() async {
+    if (_authBusy) return;
     final email = _emailController.text.trim();
-    if (!email.contains('@')) {
+    final emailValid = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
+    if (!emailValid) {
       setState(() {
         _authError = _t(
-          'စကားဝှက်ပြန်ယူရန် အီးမေးလ်ကို အရင်ထည့်ပါ။',
-          'Enter your email first to reset your password.',
+          'စကားဝှက်ပြန်ယူရန် မှန်ကန်သော အီးမေးလ်ကို အရင်ထည့်ပါ။',
+          'Enter a valid email first to reset your password.',
         );
       });
       return;
     }
+    setState(() {
+      _authBusy = true;
+      _authError = null;
+    });
     try {
       await PaliChatService.sendPasswordReset(email);
       if (!mounted) return;
@@ -797,6 +804,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     } on Object catch (e) {
       if (!mounted) return;
       setState(() => _authError = _friendlyAuthError(e));
+    } finally {
+      if (mounted) setState(() => _authBusy = false);
     }
   }
 
@@ -922,49 +931,64 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     final bio = _bioController.text.trim();
     final goals = _learningGoals.toList();
 
-    final nowYear = DateTime.now().year;
-    await PaliChatService.setSavedDisplayName(name);
-    await PaliChatService.setSavedUserRole(_userRole);
-    await PaliChatService.setSavedAge(age);
-    await PaliChatService.setSavedVassa(vassa);
-    await PaliChatService.setSavedProfileCreatedYear(nowYear);
-    await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
-    await PaliChatService.setProfilePublic(_profilePublic);
-    await PaliChatService.setPreferredScript(_preferredScript);
-    await PaliChatService.setSavedAvatarIcon(_avatarIcon);
-    await PaliChatService.setSavedCoverTheme(_coverTheme);
-    await PaliChatService.setSavedLearningGoals(goals);
-    await PaliChatService.setSavedInterests(goals);
-    await PaliChatService.setSavedDailyGoalMinutes(_dailyGoalMinutes);
-    await PaliChatService.setSavedBio(bio);
-    await PaliChatService.setSavedPaliLevel(_assignedLevel);
-    await PaliChatService.recordActivity(xpGain: _earnedStarterXp);
-    await PaliChatService.setOnboardingCompleted(true);
+    try {
+      final nowYear = DateTime.now().year;
+      await PaliChatService.setSavedDisplayName(name);
+      await PaliChatService.setSavedUserRole(_userRole);
+      await PaliChatService.setSavedAge(age);
+      await PaliChatService.setSavedVassa(vassa);
+      await PaliChatService.setSavedProfileCreatedYear(nowYear);
+      await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
+      await PaliChatService.setProfilePublic(_profilePublic);
+      await PaliChatService.setPreferredScript(_preferredScript);
+      await PaliChatService.setSavedAvatarIcon(_avatarIcon);
+      await PaliChatService.setSavedCoverTheme(_coverTheme);
+      await PaliChatService.setSavedLearningGoals(goals);
+      await PaliChatService.setSavedInterests(goals);
+      await PaliChatService.setSavedDailyGoalMinutes(_dailyGoalMinutes);
+      await PaliChatService.setSavedBio(bio);
+      await PaliChatService.setSavedPaliLevel(_assignedLevel);
+      await PaliChatService.recordActivity(xpGain: _earnedStarterXp);
+      await PaliChatService.setOnboardingCompleted(true);
 
-    unawaited(
-      PaliChatService.syncPublicProfile(
-        displayName: name,
-        paliLevel: _assignedLevel,
-        bio: bio,
-        avatarIcon: _avatarIcon,
-        coverTheme: _coverTheme,
-        interests: goals,
-        userRole: _userRole,
-        age: age,
-        vassa: vassa,
-        profileCreatedYear: nowYear,
-        showPersonalInfo: _showPersonalInfo,
-        profilePublic: _profilePublic,
-        learningGoals: goals,
-        dailyGoalMinutes: _dailyGoalMinutes,
-        onboardingCompleted: true,
-        isOnline: true,
-      ),
-    );
+      unawaited(
+        PaliChatService.syncPublicProfile(
+          displayName: name,
+          paliLevel: _assignedLevel,
+          bio: bio,
+          avatarIcon: _avatarIcon,
+          coverTheme: _coverTheme,
+          interests: goals,
+          userRole: _userRole,
+          age: age,
+          vassa: vassa,
+          profileCreatedYear: nowYear,
+          showPersonalInfo: _showPersonalInfo,
+          profilePublic: _profilePublic,
+          learningGoals: goals,
+          dailyGoalMinutes: _dailyGoalMinutes,
+          onboardingCompleted: true,
+          isOnline: true,
+        ),
+      );
 
-    if (!mounted) return;
-    setState(() => _savingFinal = false);
-    widget.onCompleted();
+      if (!mounted) return;
+      widget.onCompleted();
+    } on Object catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _t(
+              'ပရိုဖိုင်သိမ်း၍ မရပါ။ ပြန်ကြိုးစားပါ ($e)',
+              'Could not save profile. Please retry ($e)',
+            ),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _savingFinal = false);
+    }
   }
 
   @override
@@ -972,7 +996,21 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     final cs = Theme.of(context).colorScheme;
     final progress = (_step + 1) / _totalSteps;
 
-    return Scaffold(
+    return PopScope(
+      canPop: _step == 0 && !_awaitingEmailVerification,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_step > 0) {
+          setState(() => _step--);
+        } else if (_awaitingEmailVerification) {
+          setState(() {
+            _awaitingEmailVerification = false;
+            _authError = null;
+            _authInfo = null;
+          });
+        }
+      },
+      child: Scaffold(
       body: SafeArea(
         child: Column(
           children: [
@@ -1046,6 +1084,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -1541,11 +1580,15 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                 TextButton(
                   onPressed: _authBusy
                       ? null
-                      : () => setState(() {
+                      : () async {
+                          await PaliChatService.signOutAccount();
+                          if (!mounted) return;
+                          setState(() {
                             _awaitingEmailVerification = false;
                             _authError = null;
                             _authInfo = null;
-                          }),
+                          });
+                        },
                   child: Text(
                     _t('အခြားအီးမေးလ်ဖြင့် ပြောင်းဝင်မည်', 'Use a different email'),
                   ),
@@ -1994,8 +2037,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
           icon: const Icon(Icons.quiz_rounded),
           label: Text(
             _t(
-              'ပါဠိအဆင့် စစ်ဆေးကြည့်မည် (မေးခွန်း ၉ ခု)',
-              'Take 3-Tier Pāḷi Level Check (9 Questions)',
+              'ပါဠိအဆင့် စစ်ဆေးကြည့်မည် (မေးခွန်း ၁၂ ခု)',
+              'Take 3-Tier Pāḷi Level Check (12 Questions)',
             ),
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
@@ -2422,7 +2465,11 @@ class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
   void initState() {
     super.initState();
     _targetRank = nextPaliRank(widget.currentLevel);
-    final tier = _targetRank?.tier ?? 6;
+    if (_targetRank == null) {
+      _questions = const [];
+      return;
+    }
+    final tier = _targetRank.tier;
     final pool = <_PlacementQuestion>[
       ..._kPlacementQuestions,
       ..._kEliteScholarQuestions,
@@ -2466,10 +2513,28 @@ class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
   Widget build(BuildContext context) {
     final isMm = widget.isMyanmar;
     final cs = Theme.of(context).colorScheme;
+    if (_targetRank == null || _questions.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(isMm ? 'လစဉ်စာမေးပွဲ' : 'Monthly Exam'),
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              isMm
+                  ? 'သင်သည် အမြင့်ဆုံးအဆင့်သို့ ရောက်ရှိပြီး ဖြစ်ပါသည်။'
+                  : 'You have already reached the highest rank.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      );
+    }
     final q = _questions[_index];
     final options = isMm ? q.optionsMm : q.optionsEn;
     final quote = isMm ? q.paliMm : q.paliRoman;
-    final targetLabel = _targetRank?.label(isMm) ?? '';
+    final targetLabel = _targetRank.label(isMm);
 
     return Scaffold(
       appBar: AppBar(
@@ -2487,7 +2552,7 @@ class _PaliLevelExamScreenState extends State<PaliLevelExamScreen> {
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: Color(_targetRank!.colorValue).withValues(alpha: 0.12),
+                color: Color(_targetRank.colorValue).withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: Color(_targetRank.colorValue).withValues(alpha: 0.35),

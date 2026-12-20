@@ -492,6 +492,7 @@ class PaliMomentsView extends StatefulWidget {
                                   ),
                                 );
                               } catch (e) {
+                                if (!ctx.mounted) return;
                                 setSheetState(() => posting = false);
                                 if (!sheetCtx.mounted) return;
                                 final err = e.toString();
@@ -1240,12 +1241,23 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                             isCorrection: isCorrection,
                                           );
                                           commentCtrl.clear();
+                                          if (!ctx.mounted) return;
                                           setSheetState(() {
                                             sending = false;
                                             isCorrection = false;
                                           });
-                                        } catch (_) {
+                                        } catch (e) {
+                                          if (!ctx.mounted) return;
                                           setSheetState(() => sending = false);
+                                          ScaffoldMessenger.of(ctx).showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                isMm
+                                                    ? 'မှတ်ချက်ပို့၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                                    : 'Could not post comment. Please retry.',
+                                              ),
+                                            ),
+                                          );
                                         }
                                       },
                                 icon: const Icon(Icons.send_rounded, size: 18),

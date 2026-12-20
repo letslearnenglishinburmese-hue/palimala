@@ -86,9 +86,34 @@ Future<void> showPaliPrivacyPolicyDialog(
         actions: [
           TextButton(
             onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
               final uri = Uri.parse(kPaliPrivacyPolicyUrl);
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              try {
+                final opened = await launchUrl(
+                  uri,
+                  mode: LaunchMode.externalApplication,
+                );
+                if (!opened) {
+                  messenger.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        isMm
+                            ? 'ဝဘ်ဆိုဒ်ကို ဖွင့်၍ မရပါ။'
+                            : 'Could not open the privacy policy link.',
+                      ),
+                    ),
+                  );
+                }
+              } catch (_) {
+                messenger.showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      isMm
+                          ? 'ဝဘ်ဆိုဒ်ကို ဖွင့်၍ မရပါ။'
+                          : 'Could not open the privacy policy link.',
+                    ),
+                  ),
+                );
               }
             },
             child: Text(isMm ? 'ဝဘ်ဆိုဒ်တွင် ဖတ်ရန်' : 'Open Web Policy'),

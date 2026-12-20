@@ -123,15 +123,17 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     );
     appDataRevision.addListener(_handleDataChanged);
     _loadSavedWords();
-    _loadSettings();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_checkForShorebirdUpdate());
+    _loadSettings().then((_) {
+      if (!mounted) return;
       unawaited(
         NotificationService.rescheduleVocabNotifications(
           categories: AppDataRepository.categories,
           isMyanmar: currentLang == AppLanguage.myanmar,
         ),
       );
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_checkForShorebirdUpdate());
     });
   }
 
@@ -318,7 +320,9 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     if (dialogHostContext == null || !mounted || _isUpdatingShorebird) return;
     final isMm = currentLang == AppLanguage.myanmar;
     _isUpdatingShorebird = true;
-    final download = _shorebird.downloadAndVerify();
+    final download = _shorebird.downloadAndVerify().timeout(
+      const Duration(minutes: 2),
+    );
     try {
       await showDialog<void>(
         context: dialogHostContext,
@@ -372,23 +376,26 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                           ? 'အပ်ဒိတ်အခြေအနေကို အတည်မပြုနိုင်ပါ။ နောက်မှ ထပ်စစ်ဆေးပါ။'
                           : 'The update status could not be verified. Please check again later.',
                   };
-            return AlertDialog(
-              title: Text(title),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (!done) const LinearProgressIndicator(),
-                  if (!done) const SizedBox(height: 16),
-                  Text(detail),
+            return PopScope(
+              canPop: done,
+              child: AlertDialog(
+                title: Text(title),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!done) const LinearProgressIndicator(),
+                    if (!done) const SizedBox(height: 16),
+                    Text(detail),
+                  ],
+                ),
+                actions: [
+                  if (done)
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      child: Text(isMm ? 'နောက်မှ' : 'Later'),
+                    ),
                 ],
               ),
-              actions: [
-                if (done)
-                  TextButton(
-                    onPressed: () => Navigator.pop(dialogContext),
-                    child: Text(isMm ? 'နောက်မှ' : 'Later'),
-                  ),
-              ],
             );
           },
         ),
@@ -525,12 +532,15 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setBool(_prefKeyWelcomeCompleted, true);
     if (enableDailyReminder) {
-      unawaited(
-        NotificationService.rescheduleVocabNotifications(
+      unawaited(() async {
+        final prefs = await NotificationService.loadPrefs();
+        await NotificationService.savePrefs(prefs.copyWith(enabled: true));
+        await NotificationService.requestPermissions();
+        await NotificationService.rescheduleVocabNotifications(
           categories: AppDataRepository.categories,
           isMyanmar: currentLang == AppLanguage.myanmar,
-        ),
-      );
+        );
+      }());
     }
     if (!mounted) return;
     setState(() => _showWelcome = false);
@@ -582,7 +592,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
       navigatorKey: _rootNavigatorKey,
       scaffoldMessengerKey: _scaffoldMessengerKey,
       debugShowCheckedModeBanner: false,
-      title: 'Pāḷi Learning App',
+      title: 'Pali Bank',
       theme: buildRemoteTheme(config, dark: false, isMyanmar: isMm),
       darkTheme: buildRemoteTheme(config, dark: true, isMyanmar: isMm),
       themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,

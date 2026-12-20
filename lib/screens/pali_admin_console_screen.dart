@@ -132,6 +132,23 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
     return StreamBuilder<List<ChatReportItem>>(
       stream: PaliChatService.watchReports(),
       builder: (context, snap) {
+        if (snap.hasError) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                isMm
+                    ? 'တိုင်ကြားချက်များကို ရယူ၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                    : 'Could not load reports. Please retry.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: cs.error),
+              ),
+            ),
+          );
+        }
+        if (snap.connectionState == ConnectionState.waiting && !snap.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
         final reports = snap.data ?? const <ChatReportItem>[];
         if (reports.isEmpty) {
           return Center(
@@ -200,65 +217,126 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                       spacing: 8,
                       runSpacing: 6,
                       children: [
-                        FilledButton.tonalIcon(
-                          onPressed: () async {
-                            await PaliChatService.deleteMessage(
-                              roomId: r.roomId,
-                              messageId: r.messageId,
-                              scope: ChatScope.publicRoom,
-                            );
-                            await PaliChatService.logAdminAction(
-                              action: 'delete_reported_message',
-                              targetUid: r.reportedUid,
-                              targetName: r.reportedUid,
-                              details: r.messageText,
-                            );
-                            await PaliChatService.dismissReport(r.id);
-                            _snack(
-                              isMm ? 'စာကို ဖျက်ပြီးပါပြီ။' : 'Message deleted.',
-                            );
-                          },
-                          icon: const Icon(Icons.delete_outline, size: 16),
-                          label: Text(isMm ? 'စာဖျက်မည်' : 'Delete Msg'),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () async {
-                            await PaliChatService.sanctionUser(
-                              targetUid: r.reportedUid,
-                              targetName: r.reportedUid,
-                              status: 'muted',
-                              reason: r.reason,
-                              duration: const Duration(hours: 24),
-                            );
-                            await PaliChatService.dismissReport(r.id);
-                            _snack(
-                              isMm ? '၂၄ နာရီ Mute ပြီးပါပြီ။' : 'Muted for 24h.',
-                            );
-                          },
-                          icon: const Icon(Icons.volume_off_rounded, size: 16),
-                          label: Text(isMm ? '24h Mute' : 'Mute 24h'),
-                        ),
-                        OutlinedButton.icon(
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: cs.error,
+                        if (r.roomId != 'direct_message' &&
+                            r.roomId != 'private_room' &&
+                            r.roomId != 'ai_checker')
+                          FilledButton.tonalIcon(
+                            onPressed: () async {
+                              try {
+                                if (r.roomId == 'pali_posts') {
+                                  await PaliChatService.deleteMoment(
+                                    r.messageId,
+                                  );
+                                } else {
+                                  await PaliChatService.deleteMessage(
+                                    roomId: r.roomId,
+                                    messageId: r.messageId,
+                                    scope: ChatScope.publicRoom,
+                                  );
+                                }
+                                await PaliChatService.logAdminAction(
+                                  action: r.roomId == 'pali_posts'
+                                      ? 'delete_reported_post'
+                                      : 'delete_reported_message',
+                                  targetUid: r.reportedUid,
+                                  targetName: r.reportedUid,
+                                  details: r.messageText,
+                                );
+                                await PaliChatService.dismissReport(r.id);
+                                _snack(
+                                  isMm
+                                      ? 'စာကို ဖျက်ပြီးပါပြီ။'
+                                      : 'Message deleted.',
+                                );
+                              } on Object catch (e) {
+                                _snack(
+                                  isMm
+                                      ? 'လုပ်ဆောင်၍ မရပါ: $e'
+                                      : 'Action failed: $e',
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.delete_outline, size: 16),
+                            label: Text(
+                              isMm
+                                  ? (r.roomId == 'pali_posts'
+                                        ? 'ပို့စ်ဖျက်မည်'
+                                        : 'စာဖျက်မည်')
+                                  : (r.roomId == 'pali_posts'
+                                        ? 'Delete Post'
+                                        : 'Delete Msg'),
+                            ),
                           ),
-                          onPressed: () async {
-                            await PaliChatService.sanctionUser(
-                              targetUid: r.reportedUid,
-                              targetName: r.reportedUid,
-                              status: 'banned',
-                              reason: r.reason,
-                            );
-                            await PaliChatService.dismissReport(r.id);
-                            _snack(
-                              isMm ? 'အသုံးပြုသူကို Ban ပြီးပါပြီ။' : 'User banned.',
-                            );
-                          },
-                          icon: const Icon(Icons.block_rounded, size: 16),
-                          label: Text(isMm ? 'Ban မည်' : 'Ban'),
-                        ),
+                        if (r.reportedUid != 'ai_system') ...[
+                          OutlinedButton.icon(
+                            onPressed: () async {
+                              try {
+                                await PaliChatService.sanctionUser(
+                                  targetUid: r.reportedUid,
+                                  targetName: r.reportedUid,
+                                  status: 'muted',
+                                  reason: r.reason,
+                                  duration: const Duration(hours: 24),
+                                );
+                                await PaliChatService.dismissReport(r.id);
+                                _snack(
+                                  isMm
+                                      ? '၂၄ နာရီ Mute ပြီးပါပြီ။'
+                                      : 'Muted for 24h.',
+                                );
+                              } on Object catch (e) {
+                                _snack(
+                                  isMm
+                                      ? 'လုပ်ဆောင်၍ မရပါ: $e'
+                                      : 'Action failed: $e',
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.volume_off_rounded, size: 16),
+                            label: Text(isMm ? '24h Mute' : 'Mute 24h'),
+                          ),
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: cs.error,
+                            ),
+                            onPressed: () async {
+                              try {
+                                await PaliChatService.sanctionUser(
+                                  targetUid: r.reportedUid,
+                                  targetName: r.reportedUid,
+                                  status: 'banned',
+                                  reason: r.reason,
+                                );
+                                await PaliChatService.dismissReport(r.id);
+                                _snack(
+                                  isMm
+                                      ? 'အသုံးပြုသူကို Ban ပြီးပါပြီ။'
+                                      : 'User banned.',
+                                );
+                              } on Object catch (e) {
+                                _snack(
+                                  isMm
+                                      ? 'လုပ်ဆောင်၍ မရပါ: $e'
+                                      : 'Action failed: $e',
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.block_rounded, size: 16),
+                            label: Text(isMm ? 'Ban မည်' : 'Ban'),
+                          ),
+                        ],
                         TextButton(
-                          onPressed: () => PaliChatService.dismissReport(r.id),
+                          onPressed: () async {
+                            try {
+                              await PaliChatService.dismissReport(r.id);
+                            } on Object catch (e) {
+                              _snack(
+                                isMm
+                                    ? 'ပယ်ဖျက်၍ မရပါ: $e'
+                                    : 'Dismiss failed: $e',
+                              );
+                            }
+                          },
                           child: Text(isMm ? 'ပယ်ဖျက်' : 'Dismiss'),
                         ),
                       ],
@@ -283,6 +361,24 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
         StreamBuilder<List<ChatSanction>>(
           stream: PaliChatService.watchAllSanctions(),
           builder: (context, snap) {
+            if (snap.hasError) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  isMm
+                      ? 'ပိတ်ပင်/Mute စာရင်းကို ရယူ၍ မရပါ။'
+                      : 'Could not load sanctions.',
+                  style: TextStyle(color: cs.error),
+                ),
+              );
+            }
+            if (snap.connectionState == ConnectionState.waiting &&
+                !snap.hasData) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
             final all = snap.data ?? const <ChatSanction>[];
             final activeSanctions = all
                 .where(
@@ -656,6 +752,21 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
     return StreamBuilder<ChatRoomSettings>(
       stream: PaliChatService.watchRoomSettings('general'),
       builder: (context, snap) {
+        if (snap.hasError) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                isMm
+                    ? 'အခန်းဆက်တင်ကို ရယူ၍ မရပါ။'
+                    : 'Could not load room settings.',
+              ),
+            ),
+          );
+        }
+        if (snap.connectionState == ConnectionState.waiting && !snap.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
         final settings = snap.data;
         if (settings != null && !_roomSettingsLoaded) {
           _roomSettingsLoaded = true;
@@ -1023,6 +1134,21 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                 StreamBuilder<List<AdminEntry>>(
                   stream: PaliChatService.watchAdmins(),
                   builder: (context, snap) {
+                    if (snap.hasError) {
+                      return Text(
+                        isMm
+                            ? 'Admin စာရင်းကို ရယူ၍ မရပါ။'
+                            : 'Could not load admins.',
+                        style: TextStyle(color: cs.error),
+                      );
+                    }
+                    if (snap.connectionState == ConnectionState.waiting &&
+                        !snap.hasData) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    }
                     final admins = snap.data ?? const <AdminEntry>[];
                     if (admins.isEmpty) {
                       return Padding(
@@ -1051,15 +1177,23 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                                 foregroundColor: cs.error,
                               ),
                               onPressed: () async {
-                                await PaliChatService.revokeAdmin(
-                                  targetUid: a.uid,
-                                  displayName: a.displayName,
-                                );
-                                _snack(
-                                  isMm
-                                      ? 'Admin ရုပ်သိမ်းပြီးပါပြီ။'
-                                      : 'Admin revoked.',
-                                );
+                                try {
+                                  await PaliChatService.revokeAdmin(
+                                    targetUid: a.uid,
+                                    displayName: a.displayName,
+                                  );
+                                  _snack(
+                                    isMm
+                                        ? 'Admin ရုပ်သိမ်းပြီးပါပြီ။'
+                                        : 'Admin revoked.',
+                                  );
+                                } on Object catch (e) {
+                                  _snack(
+                                    isMm
+                                        ? 'ရုပ်သိမ်း၍ မရပါ: $e'
+                                        : 'Revoke failed: $e',
+                                  );
+                                }
                               },
                               child: Text(isMm ? 'ရုပ်သိမ်း' : 'Revoke'),
                             ),
@@ -1087,6 +1221,21 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                 StreamBuilder<List<AdminLogEntry>>(
                   stream: PaliChatService.watchAdminLogs(),
                   builder: (context, snap) {
+                    if (snap.hasError) {
+                      return Text(
+                        isMm
+                            ? 'Admin မှတ်တမ်းကို ရယူ၍ မရပါ။'
+                            : 'Could not load audit logs.',
+                        style: TextStyle(color: cs.error),
+                      );
+                    }
+                    if (snap.connectionState == ConnectionState.waiting &&
+                        !snap.hasData) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    }
                     final logs = snap.data ?? const <AdminLogEntry>[];
                     if (logs.isEmpty) {
                       return Text(

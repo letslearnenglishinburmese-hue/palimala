@@ -62,7 +62,7 @@ class _PaliAiCheckerScreenState extends State<PaliAiCheckerScreen> {
   @override
   void dispose() {
     _controller.dispose();
-    unawaited(TtsService.stop());
+    unawaited(TtsService.stop().catchError((_) {}));
     super.dispose();
   }
 
@@ -405,27 +405,40 @@ class _PaliAiCheckerScreenState extends State<PaliAiCheckerScreen> {
                   TextButton.icon(
                     onPressed: () async {
                       final messenger = ScaffoldMessenger.of(context);
-                      final ok = await PaliChatService.reportAiOutput(
-                        inputText: _controller.text.trim(),
-                        aiOutput: isMm
-                            ? res.correctedPaliMm
-                            : res.correctedPaliRoman,
-                        reason: 'User flagged AI grammar result',
-                      );
-                      if (!mounted) return;
-                      messenger.showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            ok
-                                ? (isMm
-                                      ? 'AI ရလဒ်ကို စစ်ဆေးရန် တိုင်ကြားပြီးပါပြီ။'
-                                      : 'AI output flagged for review.')
-                                : (isMm
-                                      ? 'တိုင်ကြားရန် ပါဠိစကားပြောခန်း အကောင့်ဖြင့် အရင်ဝင်ပါ။'
-                                      : 'Please sign in to report AI output.'),
+                      try {
+                        final ok = await PaliChatService.reportAiOutput(
+                          inputText: _controller.text.trim(),
+                          aiOutput: isMm
+                              ? res.correctedPaliMm
+                              : res.correctedPaliRoman,
+                          reason: 'User flagged AI grammar result',
+                        );
+                        if (!mounted) return;
+                        messenger.showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              ok
+                                  ? (isMm
+                                        ? 'AI ရလဒ်ကို စစ်ဆေးရန် တိုင်ကြားပြီးပါပြီ။'
+                                        : 'AI output flagged for review.')
+                                  : (isMm
+                                        ? 'တိုင်ကြားရန် ပါဠိစကားပြောခန်း အကောင့်ဖြင့် အရင်ဝင်ပါ။ (သို့မဟုတ် palimalafamily@gmail.com သို့ ပေးပို့နိုင်ပါသည်။)'
+                                        : 'Please sign in to report AI output (or email palimalafamily@gmail.com).'),
+                            ),
                           ),
-                        ),
-                      );
+                        );
+                      } catch (_) {
+                        if (!mounted) return;
+                        messenger.showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              isMm
+                                  ? 'တိုင်ကြားချက် ပေးပို့၍ မရပါ။ အင်တာနက်လိုင်း စစ်ဆေးပါ။'
+                                  : 'Could not submit report. Please check your connection.',
+                            ),
+                          ),
+                        );
+                      }
                     },
                     icon: const Icon(Icons.flag_outlined, size: 17),
                     label: Text(isMm ? 'တိုင်ကြား' : 'Flag AI'),
