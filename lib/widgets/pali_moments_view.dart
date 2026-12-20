@@ -643,16 +643,15 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
   void _ensureStreams() {
     if (_cachedStreamEpoch != _streamEpoch) {
       _cachedStreamEpoch = _streamEpoch;
-      _followingStream = PaliChatService.watchFollowingUids()
-          .asBroadcastStream();
-      _friendStream = PaliChatService.watchFriendUids().asBroadcastStream();
+      _followingStream = PaliChatService.watchFollowingUids();
+      _friendStream = PaliChatService.watchFriendUids();
       _cachedMomentsLimit = -1;
     }
     if (_cachedMomentsLimit != _momentsLimit || _momentsStream == null) {
       _cachedMomentsLimit = _momentsLimit;
       _momentsStream = PaliChatService.watchMoments(
         limit: _momentsLimit,
-      ).asBroadcastStream();
+      );
     }
   }
 

@@ -88,6 +88,16 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   Stream<ChatRoomSettings>? _cachedSettingsStream;
   Stream<ChatSanction?>? _cachedSanctionStream;
 
+  void _clearCachedRoomStreams() {
+    _cachedMessagesKey = null;
+    _cachedMessagesStream = null;
+    _cachedTypingKey = null;
+    _cachedTypingStream = null;
+    _cachedSettingsRoomId = null;
+    _cachedSettingsStream = null;
+    _cachedSanctionStream = null;
+  }
+
   Stream<List<ChatMessage>> _messagesStreamFor(
     ChatScope scope,
     String roomId,
@@ -100,7 +110,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         roomId,
         scope: scope,
         limit: limit,
-      ).asBroadcastStream();
+      );
     }
     return _cachedMessagesStream!;
   }
@@ -112,7 +122,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       _cachedTypingStream = PaliChatService.watchTypingUsers(
         scope,
         roomId,
-      ).asBroadcastStream();
+      );
     }
     return _cachedTypingStream!;
   }
@@ -122,14 +132,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       _cachedSettingsRoomId = roomId;
       _cachedSettingsStream = PaliChatService.watchRoomSettings(
         roomId,
-      ).asBroadcastStream();
+      );
     }
     return _cachedSettingsStream!;
   }
 
   Stream<ChatSanction?> _mySanctionStream() {
-    return _cachedSanctionStream ??= PaliChatService.watchMySanction()
-        .asBroadcastStream();
+    return _cachedSanctionStream ??= PaliChatService.watchMySanction();
   }
   int _unseenNewCount = 0;
   int _lastKnownMessageCount = 0;
@@ -198,11 +207,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     if (!mounted) {
       _hubTab = target;
       _inChatRoom = false;
+      _clearCachedRoomStreams();
       return;
     }
     setState(() {
       _hubTab = target;
       _inChatRoom = false;
+      _clearCachedRoomStreams();
     });
   }
 
@@ -210,6 +221,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     if (_inChatRoom) {
       setState(() {
         _inChatRoom = false;
+        _clearCachedRoomStreams();
         _isSearchingMessages = false;
         _searchController.clear();
         _searchQuery = '';
@@ -292,6 +304,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         _onboardingChecked = true;
         _needsOnboarding = true;
         _inChatRoom = false;
+        _clearCachedRoomStreams();
         _displayName = null;
       });
       return;
@@ -874,6 +887,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             setState(() {
               _needsOnboarding = true;
               _inChatRoom = false;
+              _clearCachedRoomStreams();
             });
           },
           onSettingsChanged: () async {
@@ -3647,6 +3661,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 setState(() {
                   _needsOnboarding = true;
                   _inChatRoom = false;
+                  _clearCachedRoomStreams();
                 });
               });
             }
@@ -4249,7 +4264,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _inChatRoom) {
-          setState(() => _inChatRoom = false);
+          setState(() {
+            _inChatRoom = false;
+            _clearCachedRoomStreams();
+          });
         }
       },
       child: Scaffold(
@@ -4257,7 +4275,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
           leading: IconButton(
             tooltip: isMm ? 'နောက်သို့' : 'Back',
             icon: const Icon(Icons.arrow_back_rounded),
-            onPressed: () => setState(() => _inChatRoom = false),
+            onPressed: () => setState(() {
+              _inChatRoom = false;
+              _clearCachedRoomStreams();
+            }),
           ),
           titleSpacing: 0,
           title: InkWell(
