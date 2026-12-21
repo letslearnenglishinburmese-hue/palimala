@@ -130,7 +130,7 @@
     "enableImageUploads": true,
     "provider": "cloudinary",
     "cloudinaryCloudName": "qjlgfdfu",
-    "cloudinaryUploadPreset": "ml_default",
+    "cloudinaryUploadPreset": "osfn6qbi",
     "maxImageWidth": 1280,
     "imageQuality": 75
   }
