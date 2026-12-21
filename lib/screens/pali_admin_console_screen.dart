@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../pali_transliteration.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
 
@@ -601,7 +602,11 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
               child: ListTile(
                 leading: buildPaliAvatar(
                   context: context,
-                  name: u.displayName,
+                  name: PaliTransliteration.convertScript(
+                    u.displayName,
+                    toMyanmar: isMm,
+                    capitalizeWords: true,
+                  ),
                   avatarIcon: u.avatarIcon,
                   avatarColor: u.avatarColor,
                   radius: 20,
@@ -610,7 +615,11 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                   children: [
                     Flexible(
                       child: Text(
-                        u.displayName,
+                        PaliTransliteration.convertScript(
+                          u.displayName,
+                          toMyanmar: isMm,
+                          capitalizeWords: true,
+                        ),
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),

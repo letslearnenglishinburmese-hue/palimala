@@ -22,17 +22,23 @@ class RemoteAppConfig {
   final Map<String, Color> lightColors;
   final Map<String, Color> darkColors;
   final HomeOptions home;
+  final MediaOptions media;
 
   const RemoteAppConfig({
     required this.categories,
     required this.lightColors,
     required this.darkColors,
     required this.home,
+    this.media = const MediaOptions(),
   });
 
   static RemoteAppConfig parse(String source) {
     final root = _map(jsonDecode(source), 'config');
-    _keys(root, {'schemaVersion', 'categories', 'theme', 'home'}, 'config');
+    _keys(
+      root,
+      {'schemaVersion', 'categories', 'theme', 'home', 'media'},
+      'config',
+    );
     if (root['schemaVersion'] != 1) {
       throw const FormatException('Unsupported config schemaVersion.');
     }
@@ -53,11 +59,15 @@ class RemoteAppConfig {
     final theme = _map(root['theme'], 'theme');
     _keys(theme, {'light', 'dark'}, 'theme');
     final home = HomeOptions.parse(_map(root['home'], 'home'));
+    final media = root.containsKey('media') && root['media'] != null
+        ? MediaOptions.parse(_map(root['media'], 'media'))
+        : const MediaOptions();
     return RemoteAppConfig(
       categories: categories,
       lightColors: _colors(_map(theme['light'], 'theme.light')),
       darkColors: _colors(_map(theme['dark'], 'theme.dark')),
       home: home,
+      media: media,
     );
   }
 
@@ -242,6 +252,67 @@ class RemoteCategoryConfig {
       icon: icon,
       visible: visible,
       order: order,
+    );
+  }
+}
+
+@immutable
+class MediaOptions {
+  final bool enableImageUploads;
+  final String provider; // 'cloudinary' | 'firebase'
+  final String cloudinaryCloudName;
+  final String cloudinaryUploadPreset;
+  final int maxImageWidth;
+  final int imageQuality;
+
+  const MediaOptions({
+    this.enableImageUploads = false,
+    this.provider = 'cloudinary',
+    this.cloudinaryCloudName = '',
+    this.cloudinaryUploadPreset = '',
+    this.maxImageWidth = 1280,
+    this.imageQuality = 75,
+  });
+
+  factory MediaOptions.parse(Map<String, dynamic> value) {
+    _keys(
+      value,
+      {
+        'enableImageUploads',
+        'provider',
+        'cloudinaryCloudName',
+        'cloudinaryUploadPreset',
+        'maxImageWidth',
+        'imageQuality',
+      },
+      'media',
+    );
+    final enabled = value['enableImageUploads'] ?? false;
+    final provider = value['provider'] ?? 'cloudinary';
+    final cloudName = value['cloudinaryCloudName'] ?? '';
+    final uploadPreset = value['cloudinaryUploadPreset'] ?? '';
+    final maxWidth = value['maxImageWidth'] ?? 1280;
+    final quality = value['imageQuality'] ?? 75;
+    if (enabled is! bool ||
+        provider is! String ||
+        (provider != 'cloudinary' && provider != 'firebase') ||
+        cloudName is! String ||
+        uploadPreset is! String ||
+        maxWidth is! int ||
+        maxWidth < 256 ||
+        maxWidth > 4096 ||
+        quality is! int ||
+        quality < 20 ||
+        quality > 100) {
+      throw const FormatException('media options are invalid.');
+    }
+    return MediaOptions(
+      enableImageUploads: enabled,
+      provider: provider,
+      cloudinaryCloudName: cloudName.trim(),
+      cloudinaryUploadPreset: uploadPreset.trim(),
+      maxImageWidth: maxWidth,
+      imageQuality: quality,
     );
   }
 }

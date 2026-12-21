@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../services/pali_ai_checker_service.dart';
+import '../pali_transliteration.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import 'chat_profile_screen.dart';
@@ -164,7 +165,14 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
 
   Future<void> _showBlockedUsersSheet() async {
     final profiles = await PaliChatService.getUsersByUids(_blockedUids);
-    final nameByUid = {for (final p in profiles) p.uid: p.displayName};
+    final nameByUid = {
+      for (final p in profiles)
+        p.uid: PaliTransliteration.convertScript(
+          p.displayName,
+          toMyanmar: widget.isMyanmar,
+          capitalizeWords: true,
+        ),
+    };
     if (!mounted) return;
     await showModalBottomSheet<void>(
       context: context,

@@ -484,9 +484,11 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
 
   String _t(String mm, String en) => _isMm ? mm : en;
 
-  String _formatPali(String roman) => _isMm
-      ? PaliTransliteration.romanToMyanmar(roman)
-      : roman;
+  String _formatPali(String text) => PaliTransliteration.convertScript(
+    text,
+    toMyanmar: _isMm,
+    capitalizeSentences: true,
+  );
 
   String _roleLabel(String role) {
     switch (role) {
@@ -2259,8 +2261,12 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     final coverColors =
         kPaliCoverThemes[_coverTheme] ?? kPaliCoverThemes['saffron']!;
     final displayName = _nameController.text.trim().isEmpty
-        ? 'Pāḷi Learner'
-        : _nameController.text.trim();
+        ? (_isMm ? 'ပါဠိသင်ယူသူ' : 'Pāḷi Learner')
+        : PaliTransliteration.convertScript(
+            _nameController.text.trim(),
+            toMyanmar: _isMm,
+            capitalizeWords: true,
+          );
     final age = int.tryParse(_ageController.text.trim());
     final vassa = isMonasticRole(_userRole)
         ? int.tryParse(_vassaController.text.trim())

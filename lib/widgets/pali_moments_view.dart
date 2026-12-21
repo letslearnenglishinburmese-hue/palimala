@@ -1,10 +1,14 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../pali_validator.dart';
+import '../services/media_upload_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import 'pali_diacritic_bar.dart';
+import 'pali_image_attachment.dart';
 
 /// Renders a polished Pāḷi avatar using either a curated Pāḷi theme icon or
 /// the user's initial, with an optional glowing online ring.
@@ -231,6 +235,8 @@ class PaliMomentsView extends StatefulWidget {
     var isFeatured = editingMoment?.isFeatured ?? false;
     var posting = false;
     String? paliError;
+    XFile? selectedImage;
+    Uint8List? selectedImageBytes;
     final canFeature =
         (eligibility?.isAdmin ?? false) ||
         (eligibility?.isSuperAdmin ?? false) ||
@@ -416,6 +422,63 @@ class PaliMomentsView extends StatefulWidget {
                       value: isFeatured,
                       onChanged: (v) => setSheetState(() => isFeatured = v),
                     ),
+                  if (!isEditing && MediaUploadService.isImageUploadEnabled) ...[
+                    const SizedBox(height: 8),
+                    if (selectedImageBytes != null) ...[
+                      Stack(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.memory(
+                              selectedImageBytes!,
+                              height: 160,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          Positioned(
+                            top: 6,
+                            right: 6,
+                            child: IconButton.filled(
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.black54,
+                                foregroundColor: Colors.white,
+                              ),
+                              icon: const Icon(Icons.close_rounded, size: 18),
+                              onPressed: posting
+                                  ? null
+                                  : () => setSheetState(() {
+                                      selectedImage = null;
+                                      selectedImageBytes = null;
+                                    }),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    OutlinedButton.icon(
+                      onPressed: posting
+                          ? null
+                          : () async {
+                              final picked =
+                                  await MediaUploadService.pickImage();
+                              if (picked == null) return;
+                              final bytes = await picked.readAsBytes();
+                              if (!ctx.mounted) return;
+                              setSheetState(() {
+                                selectedImage = picked;
+                                selectedImageBytes = bytes;
+                              });
+                            },
+                      icon: const Icon(Icons.add_photo_alternate_outlined),
+                      label: Text(
+                        selectedImageBytes == null
+                            ? (isMm ? 'ဓာတ်ပုံ ထည့်ရန် (ရွေးချယ်နိုင်)' : 'Add Photo (Optional)')
+                            : (isMm ? 'ဓာတ်ပုံ ပြောင်းရန်' : 'Change Photo'),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
@@ -465,9 +528,18 @@ class PaliMomentsView extends StatefulWidget {
                                     needsCorrection: needsCorrection,
                                   );
                                 } else {
+                                  String? uploadedImageUrl;
+                                  if (selectedImage != null) {
+                                    uploadedImageUrl =
+                                        await MediaUploadService.uploadImage(
+                                          selectedImage!,
+                                          folder: 'moment_images',
+                                        );
+                                  }
                                   await PaliChatService.createMoment(
                                     title: titleCtrl.text,
                                     text: paliCtrl.text,
+                                    imageUrl: uploadedImageUrl,
                                     translation: transCtrl.text,
                                     tag: selectedTag,
                                     visibility: selectedVisibility,
@@ -503,7 +575,9 @@ class PaliMomentsView extends StatefulWidget {
                                 final codeSuffix = errCode != null
                                     ? ' ($errCode)'
                                     : '';
-                                final msg = err.contains('POST_DAILY_LIMIT_REACHED')
+                                final msg = e is MediaUploadException
+                                    ? (isMm ? e.messageMm : e.messageEn)
+                                    : err.contains('POST_DAILY_LIMIT_REACHED')
                                     ? (isMm
                                           ? 'ယနေ့အတွက် ပို့စ်တင်ခွင့် (၂ ပုဒ်) ပြည့်သွားပါပြီ။ မနက်ဖြန် ထပ်တင်နိုင်ပါသည်။'
                                           : 'Daily limit (2 posts/day) reached. Try again tomorrow.')
@@ -1654,7 +1728,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                           ),
                                     child: buildPaliAvatar(
                                       context: context,
-                                      name: m.authorName,
+                                      name: widget.formatName(m.authorName),
                                       avatarIcon: m.authorAvatarIcon,
                                       avatarColor: m.authorAvatarColor,
                                       radius: 19,
@@ -1942,6 +2016,14 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   height: 1.5,
                                 ),
                               ),
+                              if (m.imageUrl != null &&
+                                  m.imageUrl!.isNotEmpty) ...[
+                                const SizedBox(height: 10),
+                                PaliImageAttachment(
+                                  imageUrl: m.imageUrl!,
+                                  maxHeight: 260,
+                                ),
+                              ],
                               if (m.translation.isNotEmpty) ...[
                                 const SizedBox(height: 8),
                                 InkWell(
@@ -2387,7 +2469,7 @@ Future<void> showPaliLeaderboardSheet(
                                 const SizedBox(width: 6),
                                 buildPaliAvatar(
                                   context: context,
-                                  name: u.displayName,
+                                  name: formatName(u.displayName),
                                   avatarIcon: u.avatarIcon,
                                   avatarColor: u.avatarColor,
                                   radius: 19,

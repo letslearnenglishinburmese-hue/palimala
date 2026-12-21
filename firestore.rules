@@ -73,6 +73,7 @@ rules_version = '2';
 //   - senderName: string (required, immutable, 1..80 chars)
 //   - senderRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin())
 //   - text: string (required, 1..1000 chars; editable by sender within 5m)
+//   - imageUrl: string (optional, immutable, 1..1000 chars, must match ^https://.+)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - isCorrection: bool (required, immutable)
 //   - replyToId: string (optional, immutable, <= 150 chars; all 3 replyTo* fields together)
@@ -123,6 +124,7 @@ rules_version = '2';
 //   - text: string (required, author-editable, 1..800 chars)
 //   - translation: string (optional, author-editable, <= 400 chars)
 //   - tag: string (required, author-editable, in ['daily', 'dhamma', 'grammar', 'practice', 'translation', 'question', 'gatha'])
+//   - imageUrl: string (optional, author-editable, 1..1000 chars, must match ^https://.+)
 //   - visibility: string (optional, author-editable, in ['public', 'friends'])
 //   - likes: list (required, empty on create, <= 500 on update)
 //   - commentCount: int (required, 0 on create, +1 only on update)
@@ -204,6 +206,13 @@ service cloud.firestore {
 
     function isValidString(val, minLen, maxLen) {
       return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidHttpsUrl(val) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= 1000
+        && val.matches('^https://.+');
     }
 
     function isValidPaliLevel(val) {
@@ -541,8 +550,8 @@ service cloud.firestore {
           'senderId', 'senderName', 'text', 'createdAt', 'isCorrection'
         ])
         && data.keys().hasOnly([
-          'senderId', 'senderName', 'senderRole', 'text', 'createdAt', 'isCorrection',
-          'replyToId', 'replyToSender', 'replyToText', 'expireAt'
+          'senderId', 'senderName', 'senderRole', 'text', 'imageUrl', 'createdAt',
+          'isCorrection', 'replyToId', 'replyToSender', 'replyToText', 'expireAt'
         ])
         && data.senderId == request.auth.uid
         && data.senderName is string
@@ -554,6 +563,7 @@ service cloud.firestore {
         && data.text is string
         && data.text.size() > 0
         && data.text.size() <= 1000
+        && (!('imageUrl' in data) || isValidHttpsUrl(data.imageUrl))
         && data.createdAt == request.time
         && data.isCorrection is bool
         && (!('expireAt' in data)
@@ -596,6 +606,7 @@ service cloud.firestore {
         && isValidReactionKeyToggle(oldReactions, request.resource.data.reactions, 'helpful');
       return signedIn()
         && request.resource.data.get('senderRole', null) == resource.data.get('senderRole', null)
+        && request.resource.data.get('imageUrl', null) == resource.data.get('imageUrl', null)
         && (isAuthorEdit || isReactionToggle);
     }
 
@@ -636,8 +647,8 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'authorId', 'authorName', 'authorAvatarIcon', 'authorAvatarColor',
           'authorLevel', 'authorRole', 'title', 'text', 'translation', 'tag',
-          'visibility', 'likes', 'commentCount', 'createdAt', 'expireAt',
-          'isFeatured', 'needsCorrection'
+          'imageUrl', 'visibility', 'likes', 'commentCount', 'createdAt',
+          'expireAt', 'isFeatured', 'needsCorrection'
         ])
         && data.authorId == request.auth.uid
         && data.authorName is string
@@ -657,6 +668,7 @@ service cloud.firestore {
         && (!('translation' in data)
           || (data.translation is string && data.translation.size() <= 400))
         && data.tag in ['daily', 'dhamma', 'grammar', 'practice', 'translation', 'question', 'gatha']
+        && (!('imageUrl' in data) || isValidHttpsUrl(data.imageUrl))
         && (!('visibility' in data) || data.visibility in ['public', 'friends'])
         && data.likes is list
         && data.likes.size() == 0
@@ -700,7 +712,7 @@ service cloud.firestore {
       let isAuthorMomentEdit = resource.data.authorId == request.auth.uid
         && isNotSanctioned()
         && affected.hasOnly([
-          'title', 'text', 'translation', 'tag',
+          'title', 'text', 'translation', 'tag', 'imageUrl',
           'visibility', 'needsCorrection', 'editedAt'
         ])
         && request.resource.data.editedAt == request.time
@@ -712,6 +724,8 @@ service cloud.firestore {
         && (!('translation' in request.resource.data)
           || (request.resource.data.translation is string && request.resource.data.translation.size() <= 400))
         && request.resource.data.tag in ['daily', 'dhamma', 'grammar', 'practice', 'translation', 'question', 'gatha']
+        && (!('imageUrl' in request.resource.data)
+          || isValidHttpsUrl(request.resource.data.imageUrl))
         && (!('visibility' in request.resource.data)
           || request.resource.data.visibility in ['public', 'friends'])
         && (!('needsCorrection' in request.resource.data)

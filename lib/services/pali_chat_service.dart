@@ -513,6 +513,7 @@ class PaliMoment {
   final String? authorRole; // 'super_admin' | 'admin' | 'teacher' | null
   final String title;
   final String text;
+  final String? imageUrl;
   final String translation;
   final String tag;
   final String visibility; // 'public' | 'friends'
@@ -534,6 +535,7 @@ class PaliMoment {
     this.authorRole,
     this.title = '',
     required this.text,
+    this.imageUrl,
     this.translation = '',
     this.tag = 'daily',
     this.visibility = 'public',
@@ -561,6 +563,7 @@ class PaliMoment {
       authorRole: data['authorRole'] as String?,
       title: (data['title'] as String?) ?? '',
       text: (data['text'] as String?) ?? '',
+      imageUrl: data['imageUrl'] as String?,
       translation: (data['translation'] as String?) ?? '',
       tag: (data['tag'] as String?) ?? 'daily',
       visibility: (data['visibility'] as String?) ?? 'public',
@@ -823,6 +826,7 @@ class ChatMessage {
   final String senderName;
   final String? senderRole;
   final String text;
+  final String? imageUrl;
   final DateTime createdAt;
   final DateTime? editedAt;
   final String? replyToId;
@@ -838,6 +842,7 @@ class ChatMessage {
     required this.senderName,
     this.senderRole,
     required this.text,
+    this.imageUrl,
     required this.createdAt,
     this.editedAt,
     this.replyToId,
@@ -872,6 +877,7 @@ class ChatMessage {
       senderName: (data['senderName'] as String?) ?? 'Pāḷi Learner',
       senderRole: data['senderRole'] as String?,
       text: (data['text'] as String?) ?? '',
+      imageUrl: data['imageUrl'] as String?,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
       editedAt: editedTs is Timestamp ? editedTs.toDate() : null,
       replyToId: data['replyToId'] as String?,
@@ -1366,6 +1372,7 @@ class PaliChatService {
   static Future<void> sendMessage({
     required String roomId,
     required String text,
+    String? imageUrl,
     ChatScope scope = ChatScope.publicRoom,
     String? senderNameOverride,
     String? senderRole,
@@ -1376,13 +1383,22 @@ class PaliChatService {
     int slowModeSeconds = 0,
   }) async {
     final trimmed = text.trim();
-    if (trimmed.isEmpty) return;
-    if (trimmed.length > 1000) {
+    final safeImageUrl = imageUrl?.trim();
+    if (trimmed.isEmpty && (safeImageUrl == null || safeImageUrl.isEmpty)) {
+      return;
+    }
+    final effectiveText = trimmed.isNotEmpty ? trimmed : 'ရူပံ';
+    if (effectiveText.length > 1000) {
       throw ArgumentError.value(
         text,
         'text',
         'Maximum message length is 1,000 characters.',
       );
+    }
+    if (safeImageUrl != null &&
+        safeImageUrl.isNotEmpty &&
+        (!safeImageUrl.startsWith('https://') || safeImageUrl.length > 1000)) {
+      throw ArgumentError.value(imageUrl, 'imageUrl', 'Invalid HTTPS image URL.');
     }
     _validateRoomAccess(scope, roomId);
     final now = DateTime.now();
@@ -1425,7 +1441,9 @@ class PaliChatService {
       'senderId': user.uid,
       'senderName': senderName,
       'senderRole': ?resolvedRole,
-      'text': trimmed,
+      'text': effectiveText,
+      if (safeImageUrl != null && safeImageUrl.isNotEmpty)
+        'imageUrl': safeImageUrl,
       'createdAt': FieldValue.serverTimestamp(),
       'expireAt': Timestamp.fromDate(now.add(const Duration(days: 15))),
       if (replyTo != null) 'replyToId': replyTo.id,
@@ -1436,17 +1454,19 @@ class PaliChatService {
 
     final batch = firestore.batch();
     if (dmRef != null) {
-      final preview = trimmed.characters.length > 120
-          ? '${trimmed.characters.take(120)}…'
-          : trimmed;
+      final preview = effectiveText.characters.length > 120
+          ? '${effectiveText.characters.take(120)}…'
+          : effectiveText;
       DocumentSnapshot<Map<String, dynamic>> dmSnap;
       try {
         dmSnap = await dmRef.get(const GetOptions(source: Source.cache));
       } catch (_) {
-        dmSnap = await dmRef.get();
+        dmSnap = await dmRef.get().timeout(const Duration(seconds: 8));
       }
       if (!dmSnap.exists) {
-        final serverSnap = await dmRef.get();
+        final serverSnap = await dmRef.get().timeout(
+          const Duration(seconds: 8),
+        );
         dmSnap = serverSnap;
       }
       if (!dmSnap.exists) {
@@ -1480,9 +1500,9 @@ class PaliChatService {
     }
 
     if (privateRef != null) {
-      final preview = trimmed.characters.length > 120
-          ? '${trimmed.characters.take(120)}…'
-          : trimmed;
+      final preview = effectiveText.characters.length > 120
+          ? '${effectiveText.characters.take(120)}…'
+          : effectiveText;
       batch.update(privateRef, {
         'lastMessage': preview,
         'lastMessageAt': FieldValue.serverTimestamp(),
@@ -1492,7 +1512,19 @@ class PaliChatService {
     _lastMessageSentAt = DateTime.now();
     batch.set(rateLimitRef, {'lastMessageAt': FieldValue.serverTimestamp()});
     batch.set(messageRef, messagePayload);
-    await batch.commit();
+    // Firestore persists writes locally in ~5ms. Wait briefly for immediate
+    // server validation errors, but never block the send button forever on
+    // slow mobile networks — Firestore's offline queue will complete the sync.
+    final commitFuture = batch.commit();
+    try {
+      await commitFuture.timeout(const Duration(seconds: 3));
+    } on TimeoutException {
+      unawaited(
+        commitFuture.catchError((Object error) {
+          debugPrint('Deferred message sync error: $error');
+        }),
+      );
+    }
     try {
       final prefs = await SharedPreferences.getInstance();
       final sent = (prefs.getInt('pali_chat_sent_count') ?? 0) + 1;
@@ -2695,6 +2727,7 @@ class PaliChatService {
   static Future<void> createMoment({
     String title = '',
     required String text,
+    String? imageUrl,
     String translation = '',
     String tag = 'daily',
     String visibility = 'public',
@@ -2702,8 +2735,14 @@ class PaliChatService {
     bool isFeatured = false,
   }) async {
     final trimmed = text.trim();
+    final safeImageUrl = imageUrl?.trim();
     if (trimmed.isEmpty || trimmed.length > 800) {
       throw ArgumentError.value(text, 'text');
+    }
+    if (safeImageUrl != null &&
+        safeImageUrl.isNotEmpty &&
+        (!safeImageUrl.startsWith('https://') || safeImageUrl.length > 1000)) {
+      throw ArgumentError.value(imageUrl, 'imageUrl');
     }
     final trimmedTitle = title.trim();
     if (trimmedTitle.length > 100) {
@@ -2751,6 +2790,8 @@ class PaliChatService {
       'authorRole': ?authorRole,
       if (trimmedTitle.isNotEmpty) 'title': trimmedTitle,
       'text': trimmed,
+      if (safeImageUrl != null && safeImageUrl.isNotEmpty)
+        'imageUrl': safeImageUrl,
       if (translation.trim().isNotEmpty) 'translation': translation.trim(),
       'tag': tag,
       'visibility': safeVisibility,
@@ -2778,7 +2819,7 @@ class PaliChatService {
           'updatedAt': FieldValue.serverTimestamp(),
         });
       }
-      await batch.commit();
+      await batch.commit().timeout(const Duration(seconds: 15));
     }
 
     try {
@@ -2794,7 +2835,11 @@ class PaliChatService {
         rethrow;
       }
     }
-    await recordActivity(xpGain: 15);
+    unawaited(
+      recordActivity(xpGain: 15).catchError((Object error) {
+        debugPrint('Could not record post activity: $error');
+      }),
+    );
     unawaited(syncPublicProfile());
   }
 

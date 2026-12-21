@@ -268,9 +268,54 @@ String normalizePaliSearch(String input) {
 /// Bidirectional transliteration between Pāḷi Roman (IAST) and Myanmar script.
 class PaliTransliteration {
   static final _romanPattern = RegExp(r'[a-zA-ZāīūṃṁṅñṇṭḍḷĀĪŪṂṀṄÑṆṬḌḶ]');
+  static final _myanmarPattern = RegExp(r'[\u1000-\u109F]');
 
   static bool isRomanPali(String text) {
     return _romanPattern.hasMatch(text);
+  }
+
+  static bool hasMyanmarPali(String text) {
+    return _myanmarPattern.hasMatch(text);
+  }
+
+  /// Converts Pāḷi text into the target script ([toMyanmar] == true for
+  /// Myanmar Pāḷi, false for Roman Pāḷi). Handles mixed-script strings cleanly
+  /// so every Pāḷi segment is converted while preserving punctuation/digits.
+  static String convertScript(
+    String input, {
+    required bool toMyanmar,
+    bool capitalizeWords = false,
+    bool capitalizeSentences = false,
+  }) {
+    if (input.trim().isEmpty) return input;
+    if (toMyanmar) {
+      if (!isRomanPali(input)) return input;
+      return romanToMyanmar(input);
+    } else {
+      if (!hasMyanmarPali(input)) return input;
+      final converted = myanmarToRoman(input);
+      if (capitalizeWords) {
+        return _capitalizeWords(converted);
+      }
+      if (capitalizeSentences) {
+        return _capitalizeSentences(converted);
+      }
+      return converted;
+    }
+  }
+
+  static String _capitalizeWords(String text) {
+    return text.replaceAllMapped(
+      RegExp(r'(^|[\s(\["“/-])([a-zāīūṃṁṅñṇṭḍḷ])'),
+      (m) => '${m.group(1)}${m.group(2)!.toUpperCase()}',
+    );
+  }
+
+  static String _capitalizeSentences(String text) {
+    return text.replaceAllMapped(
+      RegExp(r'(^|[.!?\n]\s+)([a-zāīūṃṁṅñṇṭḍḷ])'),
+      (m) => '${m.group(1)}${m.group(2)!.toUpperCase()}',
+    );
   }
 
   static const _consonantsRomanToMm = <String, String>{
@@ -348,6 +393,7 @@ class PaliTransliteration {
     final lower = input.toLowerCase();
     final buffer = StringBuffer();
     var i = 0;
+    var prevWasSubscript = false;
 
     String? matchKey(Map<String, String> map, int idx) {
       for (final key in map.keys) {
@@ -362,6 +408,7 @@ class PaliTransliteration {
       // Anusvara
       if (ch == 'ṃ' || ch == 'ṁ') {
         buffer.write('ံ');
+        prevWasSubscript = false;
         i++;
         continue;
       }
@@ -371,7 +418,9 @@ class PaliTransliteration {
       if (cKey != null) {
         final cChar = _consonantsRomanToMm[cKey]!;
         var afterC = i + cKey.length;
-        final useTallAa = _tallAaConsonants.contains(cChar);
+        final useTallAa =
+            _tallAaConsonants.contains(cChar) && !prevWasSubscript;
+        prevWasSubscript = false;
 
         // Check for medial (y/r/v/h) when no vowel immediately follows,
         // e.g., tvam -> တွံ, brahma -> ဗြဟ္မ, sākya -> သာကျ, mayhaṃ -> မယှံ
@@ -429,6 +478,7 @@ class PaliTransliteration {
             buffer.write('င်္');
           } else if (nextC != null) {
             buffer.write('$cChar္');
+            prevWasSubscript = true;
           } else {
             buffer.write('$cChar်');
           }
@@ -505,7 +555,11 @@ class PaliTransliteration {
       }
 
       if (_mmToRomanConsonants.containsKey(ch)) {
-        final rConsonant = _mmToRomanConsonants[ch]!;
+        final isWordStart =
+            i == 0 || !_myanmarPattern.hasMatch(input[i - 1]);
+        final rConsonant = (ch == 'ည' && isWordStart)
+            ? 'ñ'
+            : _mmToRomanConsonants[ch]!;
         var nextIdx = i + 1;
         var hasAsat = false;
         var hasSubscript = false;

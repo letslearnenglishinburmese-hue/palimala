@@ -125,5 +125,13 @@
     "showStatistics": true,
     "showExploreHeading": true,
     "columns": 2
+  },
+  "media": {
+    "enableImageUploads": true,
+    "provider": "cloudinary",
+    "cloudinaryCloudName": "qjlgfdfu",
+    "cloudinaryUploadPreset": "ml_default",
+    "maxImageWidth": 1280,
+    "imageQuality": 75
   }
 }

@@ -3,16 +3,19 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../app_data.dart';
 import '../pali_transliteration.dart';
 import '../pali_validator.dart';
 import '../remote_app_config.dart';
+import '../services/media_upload_service.dart';
 import '../services/pali_ai_checker_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/notification_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/pali_diacritic_bar.dart';
+import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
 import 'chat_profile_screen.dart';
 import 'pali_admin_console_screen.dart';
@@ -61,6 +64,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   ChatMessage? _editingMessage;
   bool _isCorrectionMode = false;
   bool _isSending = false;
+  XFile? _pendingImage;
+  Uint8List? _pendingImageBytes;
   bool _showScrollToBottom = false;
   final Map<String, List<ChatMessage>> _olderMessagesByRoom = {};
   final Map<String, bool> _hasMoreOlderByRoom = {};
@@ -195,6 +200,16 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     unawaited(PaliChatService.loadHiddenDmRooms());
     unawaited(PaliChatService.loadChatUserSettings());
     unawaited(_initChatState());
+  }
+
+  @override
+  void didUpdateWidget(covariant PaliChatScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isMyanmar != widget.isMyanmar) {
+      _preferredScript = widget.isMyanmar
+          ? PaliChatScript.myanmar
+          : PaliChatScript.roman;
+    }
   }
 
   void _consumeRequestedHubTab() {
@@ -758,7 +773,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                                   ),
                                   subtitle: Text(
                                     u.bio.isNotEmpty
-                                        ? u.bio
+                                        ? _formatTextForScript(u.bio)
                                         : _levelLabel(u.paliLevel, isMm),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -844,30 +859,35 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
 
   String _formatTextForScript(String text) {
     if (text.trim().isEmpty) return text;
-    final isRoman = PaliTransliteration.isRomanPali(text);
-    if (_preferredScript == PaliChatScript.myanmar) {
-      return isRoman ? PaliTransliteration.romanToMyanmar(text) : text;
-    } else {
-      return isRoman ? text : PaliTransliteration.myanmarToRoman(text);
-    }
+    return PaliTransliteration.convertScript(
+      text,
+      toMyanmar: _preferredScript == PaliChatScript.myanmar,
+      capitalizeSentences: true,
+    );
   }
 
-  String _formatUserName(String rawName) => _formatTextForScript(rawName);
+  String _formatUserName(String rawName) {
+    if (rawName.trim().isEmpty) return rawName;
+    return PaliTransliteration.convertScript(
+      rawName,
+      toMyanmar: _preferredScript == PaliChatScript.myanmar,
+      capitalizeWords: true,
+    );
+  }
 
   String _getDisplayText(ChatMessage message) {
     final text = message.text;
-    final isRoman = PaliTransliteration.isRomanPali(text);
     final isToggled = _toggledScriptMessageIds.contains(message.id);
     final targetScript = isToggled
         ? (_preferredScript == PaliChatScript.myanmar
               ? PaliChatScript.roman
               : PaliChatScript.myanmar)
         : _preferredScript;
-    if (targetScript == PaliChatScript.myanmar) {
-      return isRoman ? PaliTransliteration.romanToMyanmar(text) : text;
-    } else {
-      return isRoman ? text : PaliTransliteration.myanmarToRoman(text);
-    }
+    return PaliTransliteration.convertScript(
+      text,
+      toMyanmar: targetScript == PaliChatScript.myanmar,
+      capitalizeSentences: true,
+    );
   }
 
   Future<void> _openChatProfile() async {
@@ -1412,10 +1432,27 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     return null;
   }
 
+  Future<void> _pickChatImage() async {
+    final picked = await MediaUploadService.pickImage();
+    if (picked == null || !mounted) return;
+    final bytes = await picked.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _pendingImage = picked;
+      _pendingImageBytes = bytes;
+    });
+  }
+
   Future<void> _handleSend() async {
     final text = _messageController.text.trim();
+    final pendingImage = _pendingImage;
+    final pendingImageBytes = _pendingImageBytes;
     final roomId = _activeRoomId;
-    if (text.isEmpty || _isSending || roomId == null) return;
+    if ((text.isEmpty && pendingImage == null) ||
+        _isSending ||
+        roomId == null) {
+      return;
+    }
     final isMm = widget.isMyanmar;
 
     // Enforce 100% Pāḷi-only in Public Rooms, Direct Messages, and Pāḷi-only Private Rooms
@@ -1423,7 +1460,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         _scope == ChatScope.publicRoom ||
         _scope == ChatScope.directMessage ||
         (_scope == ChatScope.privateRoom && _selectedPrivatePaliOnly);
-    if (enforcePaliOnly) {
+    if (enforcePaliOnly && text.isNotEmpty) {
       final check = PaliLanguageValidator.validate(text);
       if (!check.isValid) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -1488,6 +1525,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _composerPreview.value = '';
     setState(() {
       _isSending = true;
+      _pendingImage = null;
+      _pendingImageBytes = null;
       _replyTo = null;
       _isCorrectionMode = false;
       _authError = null;
@@ -1497,9 +1536,17 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     });
 
     try {
+      String? uploadedImageUrl;
+      if (pendingImage != null) {
+        uploadedImageUrl = await MediaUploadService.uploadImage(
+          pendingImage,
+          folder: 'chat_images',
+        );
+      }
       await PaliChatService.sendMessage(
         roomId: roomId,
         text: text,
+        imageUrl: uploadedImageUrl,
         scope: capturedScope,
         senderNameOverride: name,
         senderRole: _myAdminRole,
@@ -1515,9 +1562,13 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         _messageController.text = text;
       }
       _composerPreview.value = _formatTextForScript(text);
-      final errStr = _friendlyChatError(error, isMm);
+      final errStr = error is MediaUploadException
+          ? (isMm ? error.messageMm : error.messageEn)
+          : _friendlyChatError(error, isMm);
       setState(() {
         _authError = errStr;
+        _pendingImage = pendingImage;
+        _pendingImageBytes = pendingImageBytes;
         _replyTo = pendingReply;
         _isCorrectionMode = pendingCorrection;
       });
@@ -5115,6 +5166,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     isMm,
                   ),
                 ],
+                if (message.imageUrl != null &&
+                    message.imageUrl!.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  PaliImageAttachment(
+                    imageUrl: message.imageUrl!,
+                    maxHeight: 220,
+                  ),
+                ],
                 const SizedBox(height: 6),
                 _buildInteractiveMessageText(context, message, isMm),
                 if (message.reactions.isNotEmpty) ...[
@@ -5659,7 +5718,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
             final rankMeta = paliRankMeta(profile?.paliLevel ?? 'vidu');
             final rankColor = Color(rankMeta.colorValue);
             final level = rankMeta.label(isMm);
-            final bio = profile?.bio ?? '';
+            final bio = _formatTextForScript(profile?.bio ?? '');
             final allowDm = profile?.allowDm ?? true;
             final isOnline = profile?.isOnline ?? false;
             final isTeacher = profile?.isTeacher ?? false;
@@ -6787,6 +6846,14 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                     ),
                   ),
                   const SizedBox(width: 6),
+                  if (MediaUploadService.isImageUploadEnabled &&
+                      _editingMessage == null) ...[
+                    IconButton(
+                      tooltip: isMm ? 'ဓာတ်ပုံထည့်ရန်' : 'Add photo',
+                      onPressed: _isSending ? null : _pickChatImage,
+                      icon: const Icon(Icons.add_photo_alternate_outlined),
+                    ),
+                  ],
                   IconButton.filled(
                     tooltip: isMm ? 'ပို့ရန်' : 'Send',
                     onPressed: _isSending ? null : _handleSend,
@@ -6801,6 +6868,38 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                 ],
               ),
             ),
+            if (_pendingImageBytes != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.memory(
+                        _pendingImageBytes!,
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        isMm ? 'ဓာတ်ပုံ ပို့ရန် အသင့်ဖြစ်ပါပြီ' : 'Photo attached',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: isMm ? 'ဖယ်ရှားရန်' : 'Remove photo',
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                      onPressed: () => setState(() {
+                        _pendingImage = null;
+                        _pendingImageBytes = null;
+                      }),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),

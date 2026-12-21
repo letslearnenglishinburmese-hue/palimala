@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../pali_transliteration.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -54,6 +55,18 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   int _streakDays = 0;
   int _xp = 0;
 
+  String _formatProfileName(String text) => PaliTransliteration.convertScript(
+    text,
+    toMyanmar: widget.isMyanmar,
+    capitalizeWords: true,
+  );
+
+  String _formatProfileBio(String text) => PaliTransliteration.convertScript(
+    text,
+    toMyanmar: widget.isMyanmar,
+    capitalizeSentences: true,
+  );
+
   @override
   void initState() {
     super.initState();
@@ -61,6 +74,18 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         ? PaliChatScript.myanmar
         : PaliChatScript.roman;
     _loadProfile();
+  }
+
+  @override
+  void didUpdateWidget(covariant ChatProfileScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isMyanmar != widget.isMyanmar) {
+      _preferredScript = widget.isMyanmar
+          ? PaliChatScript.myanmar
+          : PaliChatScript.roman;
+      _nameController.text = _formatProfileName(_nameController.text);
+      _bioController.text = _formatProfileBio(_bioController.text);
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -88,8 +113,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final stats = await PaliChatService.getChatStats();
     final progress = await PaliChatService.getStreakAndXp();
     if (!mounted) return;
-    _nameController.text = name ?? '';
-    _bioController.text = bio ?? '';
+    _nameController.text = _formatProfileName(name ?? '');
+    _bioController.text = _formatProfileBio(bio ?? '');
     setState(() {
       _allowDm = allowDm;
       _userRole = userRole;
@@ -607,13 +632,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                                 child: ListTile(
                                   leading: buildPaliAvatar(
                                     context: ctx,
-                                    name: u.displayName,
+                                    name: _formatProfileName(u.displayName),
                                     avatarIcon: u.avatarIcon,
                                     avatarColor: u.avatarColor,
                                     radius: 19,
                                   ),
                                   title: Text(
-                                    u.displayName,
+                                    _formatProfileName(u.displayName),
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -811,7 +836,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final uid = PaliChatService.currentUid;
-    final previewName = _nameController.text.trim();
+    final previewName = _formatProfileName(_nameController.text.trim());
     final initialChar = previewName.isNotEmpty
         ? previewName.characters.first.toUpperCase()
         : 'P';
@@ -933,7 +958,9 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                               children: [
                                 if (_bioController.text.trim().isNotEmpty) ...[
                                   Text(
-                                    _bioController.text.trim(),
+                                    _formatProfileBio(
+                                      _bioController.text.trim(),
+                                    ),
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: colors.onSurfaceVariant,
                                     ),
@@ -1712,10 +1739,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                               contentPadding: EdgeInsets.zero,
                               leading: const Icon(Icons.block_rounded),
                               title: Text(
-                                _blockedNames[blockedUid] ??
-                                    (blockedUid.length >= 10
-                                        ? '${blockedUid.substring(0, 10)}...'
-                                        : blockedUid),
+                                _blockedNames[blockedUid] != null
+                                    ? _formatProfileName(
+                                        _blockedNames[blockedUid]!,
+                                      )
+                                    : (blockedUid.length >= 10
+                                          ? '${blockedUid.substring(0, 10)}...'
+                                          : blockedUid),
                               ),
                               trailing: TextButton(
                                 onPressed: () async {
