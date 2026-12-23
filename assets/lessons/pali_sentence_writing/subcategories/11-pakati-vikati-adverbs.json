@@ -1,0 +1,50 @@
+{
+  "titleMm": "တတိယအဆင့် (၁) — ပကတိ-ဝိကတိပုဒ်နှင့် ကြိယာဝိသေသန",
+  "titleEn": "Level 3 (1) — Predicate Complements & Adverbs",
+  "descriptionMm": "ပုံစံ — (၁) ပကတိ-ဝိကတိ: မူလပုဒ် (ပကတိ) + ပြောင်းလဲဖြစ်လာသောပုဒ် (ဝိကတိ — ဝိဘတ်တူ) + ဟောတိ/ကရောတိ  |  (၂) ကြိယာဝိသေသန: နပုလ္လိင်ဧကဝုစ် (-ံ) ဖြင့် ကြိယာကို အထူးပြုခြင်း\nလိုရင်းစည်းမျဉ်း — 'ပညာရှိ ဖြစ်လာ၏'၊ 'သားကို ပညာရှိဖြစ်အောင် ပြု၏' စသော ဝါကျများတွင် ပကတိနှင့် ဝိကတိပုဒ်တို့ ဝိဘတ်တူညီရသည်။",
+  "descriptionEn": "Pattern — (1) Predicate Complement (Pakati–Vikati): Base noun + Resulting state (matching case) + hoti/karoti  |  (2) Manner Adverbs (neuter acc. -ṃ) modifying verbs\nKey Rule — In 'X becomes Y' or 'makes X into Y', the complement (vikati) matches the case of the base noun (pakati).",
+  "vocabList": [
+    {
+      "paliMm": "သိဿော ဝီရိယေန ပဏ္ဍိတော ဟောတိ။",
+      "paliRoman": "Sisso vīriyena paṇḍito hoti.",
+      "translateMm": "တပည့်သည် ဝီရိယကြောင့် ပညာရှိ ဖြစ်လာ၏။ (ကတ္တားပကတိ-ဝိကတိ — ပထမာ)",
+      "translateEn": "Through diligence, the student becomes wise. (Nom. complement)"
+    },
+    {
+      "paliMm": "အာစရိယော ဗာလံ သိဿံ ပဏ္ဍိတံ ကရောတိ။",
+      "paliRoman": "Ācariyo bālaṃ sissaṃ paṇḍitaṃ karoti.",
+      "translateMm": "ဆရာသည် မသိနားမလည်သော တပည့်ကို ပညာရှိဖြစ်အောင် ပြု၏။ (ကံပကတိ-ဝိကတိ — ဒုတိယာ)",
+      "translateEn": "The teacher makes an ignorant student wise. (Acc. complement)"
+    },
+    {
+      "paliMm": "ရာဇာ တံ အမစ္စံ သေနာပတိံ အကာသိ။",
+      "paliRoman": "Rājā taṃ amaccaṃ senāpatiṃ akāsi.",
+      "translateMm": "မင်းကြီးသည် ထိုအမတ်ကို စစ်သူကြီးအဖြစ် ခန့်အပ်ခဲ့၏။",
+      "translateEn": "The king appointed that minister as commander-in-chief."
+    },
+    {
+      "paliMm": "မနုဿာ တံ ဘိက္ခုံ မဟာထေရံ မညန္တိ။",
+      "paliRoman": "Manussā taṃ bhikkhuṃ mahātheraṃ maññanti.",
+      "translateMm": "လူတို့သည် ထိုရဟန်းကို မထေရ်ကြီးဟု မှတ်ထင်ကြကုန်၏။",
+      "translateEn": "People regard that monk as a great elder."
+    },
+    {
+      "paliMm": "သော သုဋ္ဌု ပါဠိဘာသံ ဘာသတိ။",
+      "paliRoman": "So suṭṭhu pāḷibhāsaṃ bhāsati.",
+      "translateMm": "သူသည် ပါဠိဘာသာကို ကောင်းမွန်စွာ ပြောဆို၏။ (ကြိယာဝိသေသန)",
+      "translateEn": "He speaks the Pāḷi language very well. (Adverb)"
+    },
+    {
+      "paliMm": "ဘိက္ခု မုဒုကံ သနိကံ ဓမ္မံ ဒေသေတိ။",
+      "paliRoman": "Bhikkhu mudukaṃ sanikaṃ dhammaṃ deseti.",
+      "translateMm": "ရဟန်းသည် နူးညံ့ဖြည်းညင်းစွာ တရားဟောတော်မူ၏။ (နပုလ္လိင် -ံ ကြိယာဝိသေသန)",
+      "translateEn": "The monk teaches the Dhamma gently and calmly."
+    },
+    {
+      "paliMm": "သပ္ပုရိသော ခိပ္ပမေဝ ပုညံ ကရောတိ။",
+      "paliRoman": "Sappuriso khippameva puññaṃ karoti.",
+      "translateMm": "သူတော်ကောင်းသည် လျင်မြန်စွာပင် ကုသိုလ်ကို ပြု၏။",
+      "translateEn": "A virtuous person promptly performs wholesome deeds."
+    }
+  ]
+}

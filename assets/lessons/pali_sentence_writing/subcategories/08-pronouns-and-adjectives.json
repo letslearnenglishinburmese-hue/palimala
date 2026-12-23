@@ -1,0 +1,50 @@
+{
+  "titleMm": "ဒုတိယအဆင့် (၃) — သဗ္ဗနာမ်နှင့် နာမဝိသေသန တွဲရေးနည်း",
+  "titleEn": "Level 2 (3) — Pronouns & Adjective Agreement",
+  "descriptionMm": "ပုံစံ — (၁) နိဒဿနနာမ်စား (အယံ ဤ / ဧသော ဤ / သော ထို / အသု ဟို) + နာမ်  |  (၂) အနွယီနာမ်စား (ယော... သော... အကြင်သူ... ထိုသူ...)  |  (၃) နာမဝိသေသန (လိင်၊ ဝုစ်၊ ဝိဘတ်ညှိ) + နာမ်\nလိုရင်းစည်းမျဉ်း — နာမ်စားနှင့် နာမဝိသေသနများသည် မိမိအထူးပြုသော နာမ်ပုဒ်နှင့် လိင်၊ ဝုစ်၊ ဝိဘတ် တူညီရမည်။",
+  "descriptionEn": "Pattern — (1) Demonstratives (ayaṃ / eso / so / asu) + Noun  |  (2) Relative–Correlative (yo... so...)  |  (3) Adjective + Noun (matching gender, number & case)\nKey Rule — Demonstrative pronouns and adjectives always match the gender, number, and case of their noun.",
+  "vocabList": [
+    {
+      "paliMm": "အယံ ပဏ္ဍိတော ပုရိသော သစ္စံ ဘာသတိ။",
+      "paliRoman": "Ayaṃ paṇḍito puriso saccaṃ bhāsati.",
+      "translateMm": "ဤပညာရှိသော ယောက်ျားသည် အမှန်တရားကို ပြောဆို၏။ (ပုလ္လိင်ညှိ)",
+      "translateEn": "This wise man speaks the truth. (Masc. agreement)"
+    },
+    {
+      "paliMm": "အယံ သုန္ဒရာ ကညာ ပုပ္ဖံ ပူဇေတိ။",
+      "paliRoman": "Ayaṃ sundarā kaññā pupphaṃ pūjeti.",
+      "translateMm": "ဤလှပသော မိန်းကလေးသည် ပန်းကို ပူဇော်၏။ (ဣတ္ထိလိင်ညှိ)",
+      "translateEn": "This beautiful girl offers a flower. (Fem. agreement)"
+    },
+    {
+      "paliMm": "ဣဒံ နဝံ ပေါတ္ထကံ ဗဟူပကာရံ ဟောတိ။",
+      "paliRoman": "Idaṃ navaṃ potthakaṃ bahūpakāraṃ hoti.",
+      "translateMm": "ဤစာအုပ်အသစ်သည် များစွာကျေးဇူးပြု၏။ (နပုလ္လိင်ညှိ)",
+      "translateEn": "This new book is very helpful. (Neut. agreement)"
+    },
+    {
+      "paliMm": "ဧသော ဘိက္ခု မဟန္တေ ဝိဟာရေ ဝသတိ။",
+      "paliRoman": "Eso bhikkhu mahante vihāre vasati.",
+      "translateMm": "ဤရဟန်းသည် ကြီးမြတ်သော ကျောင်း၌ နေတော်မူ၏။ (သတ္တမီဝိဘတ်ညှိ)",
+      "translateEn": "This monk lives in a large monastery. (Locative agreement)"
+    },
+    {
+      "paliMm": "ယော ပုရိသော သီလံ ရက္ခတိ၊ သော သုခံ လဘတိ။",
+      "paliRoman": "Yo puriso sīlaṃ rakkhati, so sukhaṃ labhati.",
+      "translateMm": "အကြင်ယောက်ျားသည် သီလကို စောင့်ထိန်း၏၊ ထိုယောက်ျားသည် ချမ်းသာကို ရ၏။ (ယ-တ)",
+      "translateEn": "The man who guards virtue gains happiness. (Relative–correlative)"
+    },
+    {
+      "paliMm": "ယေ သိဿာ ဝီရိယံ ကရောန္တိ၊ တေ ပညံ လဘန္တိ။",
+      "paliRoman": "Ye sissā vīriyaṃ karonti, te paññaṃ labhanti.",
+      "translateMm": "အကြင်တပည့်တို့သည် ဝီရိယပြုကြကုန်၏၊ ထိုတပည့်တို့သည် ပညာကို ရကြကုန်၏။",
+      "translateEn": "The students who make effort attain wisdom."
+    },
+    {
+      "paliMm": "အက္ခိနာ ကာဏော နရော သနိကံ စရတိ။",
+      "paliRoman": "Akkhinā kāṇo naro sanikaṃ carati.",
+      "translateMm": "မျက်စိဖြင့် ကန်းသော လူသည် ဖြည်းညင်းစွာ လျှောက်၏။ (အင်္ဂဝိကာရ ဝိသေသန — တတိယာ)",
+      "translateEn": "The man blind in one eye walks slowly. (Instrumental of defect)"
+    }
+  ]
+}

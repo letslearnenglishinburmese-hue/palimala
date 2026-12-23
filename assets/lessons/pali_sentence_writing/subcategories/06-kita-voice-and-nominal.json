@@ -1,0 +1,50 @@
+{
+  "titleMm": "ဒုတိယအဆင့် (၁) — ကိတ်ဝါကျ ၃ မျိုးနှင့် နာမသတ်ဝါကျ",
+  "titleEn": "Level 2 (1) — Participle Voices & Nominal Predicates",
+  "descriptionMm": "ပုံစံ — (၁) ကိတ်ကတ္တားဟော: ကတ္တား (ပထမာ) + ကိတ် (လိင်/ဝုစ်ညှိ)  |  (၂) ကိတ်ကံဟော: ကတ္တား (တတိယာ) + ကံ (ပထမာ) + ကိတ် (-တ/-တဗ္ဗ)  |  (၃) ကိတ်ဘောဟော: ကတ္တား (တတိယာ) + နပုလ္လိင်ဧကဝုစ် (-တဗ္ဗံ)  |  (၄) နာမသတ်: ကတ္တား (ပထမာ) + နာမ် (ပထမာ — ကြိယာမပါဘဲ 'တည်း/ဖြစ်၏')\nလိုရင်းစည်းမျဉ်း — ကိတ်ကြိယာများသည် နာမ်ကဲ့သို့ လိင်၊ ဝုစ်၊ ဝိဘတ် ညှိရပြီး၊ နာမသတ်ဝါကျတွင် ဟောတိ မပါဘဲ နာမ်နှစ်ခုတွဲ၍ ရေးနိုင်သည်။",
+  "descriptionEn": "Pattern — (1) Active participle (Nom.+agreeing participle)  |  (2) Passive participle (Inst.+Nom.+agreeing -ta/-tabba)  |  (3) Impersonal (-tabbaṃ neut. sg.)  |  (4) Nominal sentence (Nom.+Nom. without 'hoti')\nKey Rule — Participles agree in gender, number, and case; nominal sentences equate two nominatives directly.",
+  "vocabList": [
+    {
+      "paliMm": "ပုရိသော ဂါမံ ဂတော။",
+      "paliRoman": "Puriso gāmaṃ gato.",
+      "translateMm": "ယောက်ျားသည် ရွာသို့ သွားပြီ။ (ကိတ်ကတ္တားဟော — ပုလ္လိင်)",
+      "translateEn": "The man has gone to the village. (Active participle, masc.)"
+    },
+    {
+      "paliMm": "ကညာ ဝိဟာရံ ဂတာ။",
+      "paliRoman": "Kaññā vihāraṃ gatā.",
+      "translateMm": "မိန်းကလေးသည် ကျောင်းသို့ သွားပြီ။ (ကိတ်ကတ္တားဟော — ဣတ္ထိလိင်)",
+      "translateEn": "The girl has gone to the monastery. (Active participle, fem.)"
+    },
+    {
+      "paliMm": "စိတ္တံ ကိလေသေဟိ ဝိမုတ္တံ။",
+      "paliRoman": "Cittaṃ kilesehi vimuttaṃ.",
+      "translateMm": "စိတ်သည် ကိလေသာတို့မှ လွတ်မြောက်ပြီ။ (ကိတ်ကတ္တားဟော — နပုလ္လိင်)",
+      "translateEn": "The mind is freed from defilements. (Active participle, neut.)"
+    },
+    {
+      "paliMm": "သိဿေန ဂါထာ ဘဏိတဗ္ဗာ။",
+      "paliRoman": "Sissena gāthā bhaṇitabbā.",
+      "translateMm": "တပည့်သည် ဂါထာကို ရွတ်ဆိုအပ်၏။ (ကိတ်ကံဟော — ကံပုဒ်ဣတ္ထိလိင်နှင့်ညှိ)",
+      "translateEn": "The verse should be recited by the student. (Passive participle)"
+    },
+    {
+      "paliMm": "မယာ ဣမာနိ ပေါတ္ထကာနိ ပဌိတာနိ။",
+      "paliRoman": "Mayā imāni potthakāni paṭhitāni.",
+      "translateMm": "ငါသည် ဤစာအုပ်တို့ကို ဖတ်အပ်ပြီးပြီ။ (ကိတ်ကံဟော ဗဟုဝုစ်)",
+      "translateEn": "These books have been read by me. (Passive pl.)"
+    },
+    {
+      "paliMm": "ဘိက္ခုနာ သန္တေ ဌာနေ ဝသိတဗ္ဗံ။",
+      "paliRoman": "Bhikkhunā sante ṭhāne vasitabbaṃ.",
+      "translateMm": "ရဟန်းသည် ငြိမ်းချမ်းသောအရပ်၌ နေအပ်၏။ (ကိတ်ဘောဟော — နပုလ္လိင်ဧကဝုစ်အမြဲ)",
+      "translateEn": "A monk should dwell in a peaceful place. (Impersonal gerundive)"
+    },
+    {
+      "paliMm": "သော အမှာကံ သတ္ထာ။",
+      "paliRoman": "So amhākaṃ satthā.",
+      "translateMm": "ထိုမြတ်စွာဘုရားသည် ငါတို့၏ ဆရာတည်း။ (နာမသတ်ဝါကျ — ကြိယာမပါ)",
+      "translateEn": "He is our Teacher. (Nominal sentence)"
+    }
+  ]
+}

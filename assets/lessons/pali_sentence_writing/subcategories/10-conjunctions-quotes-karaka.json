@@ -1,0 +1,56 @@
+{
+  "titleMm": "ဒုတိယအဆင့် (၅) — ဆက်စပ်နိပါတ်၊ အာကာရ (... တိ) နှင့် ကာရကအထူးသုံး",
+  "titleEn": "Level 2 (5) — Conjunctions, Direct Quotes & Special Cases",
+  "descriptionMm": "ပုံစံ — (၁) ဆက်စပ်: သစေ (အကယ်၍) • ကိဉ္စာပိ... ပန (သော်လည်း) • ဥဒါဟု (သို့မဟုတ်) • ယဒါ... တဒါ (အခါ)  |  (၂) အာကာရ: \"...\" တိ အာဟ  |  (၃) ကာရကအထူးသုံး: အစ္စန္တသံယောဂ (မာသံ တစ်လပတ်လုံး) • နိဒ္ဓါရဏ (မနုဿာနံ တို့တွင်) • လက္ခဏ/အနာဒရ (သတ္တမီ/ဆဋ္ဌီတွဲ)\nလိုရင်းစည်းမျဉ်း — ဤပုံစံများသည် ပိဋကတ်နှင့် အဋ္ဌကထာဝါကျရှည်များ ဖွဲ့စည်းရာတွင် အသုံးအများဆုံး အခြေခံတံတားများ ဖြစ်သည်။",
+  "descriptionEn": "Pattern — (1) Conjunctions: sace, kiñcāpi... pana, udāhu, yadā... tadā  |  (2) Direct quote: \"...\" ti āha  |  (3) Special cases: duration (Acc.), selection (Gen./Loc. pl.), Locative/Genitive Absolute\nKey Rule — Mastering these connectors and special case constructions bridges basic sentences to real sutta prose.",
+  "vocabList": [
+    {
+      "paliMm": "သစေ တွံ ဓမ္မံ ရက္ခသိ၊ ဓမ္မော တံ ရက္ခိဿတိ။",
+      "paliRoman": "Sace tvaṃ dhammaṃ rakkhasi, dhammo taṃ rakkhissati.",
+      "translateMm": "အကယ်၍ သင်သည် တရားကို စောင့်ရှောက်အံ့၊ တရားသည် သင့်ကို စောင့်ရှောက်လတ္တံ့။ (သစေ)",
+      "translateEn": "If you protect the Dhamma, the Dhamma will protect you."
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ သော ဒလိဒ္ဒေါ ဟောတိ၊ သီလဝါ ပန ဟောတိ။",
+      "paliRoman": "Kiñcāpi so daliddo hoti, sīlavā pana hoti.",
+      "translateMm": "သူသည် ဆင်းရဲသော်လည်း သီလရှိသူ ဖြစ်၏။ (ကိဉ္စာပိ... ပန)",
+      "translateEn": "Although he is poor, yet he is virtuous."
+    },
+    {
+      "paliMm": "အာစရိယော \"သက္ကစ္စံ ဥဂ္ဂဏှထ\" တိ အာဟ။",
+      "paliRoman": "Ācariyo \"sakkaccaṃ uggaṇhatha\" ti āha.",
+      "translateMm": "ဆရာသည် \"ရိုသေဂရုတစိုက် သင်ယူကြလော့\" ဟု မိန့်ဆို၏။ (အာကာရဝါကျ — တိ)",
+      "translateEn": "The teacher said, \"Study diligently.\""
+    },
+    {
+      "paliMm": "ရုက္ခဿ ဥပရိ သကုဏော နိသီဒတိ၊ ဟေဋ္ဌာ ဒါရကာ ကီဠန္တိ။",
+      "paliRoman": "Rukkhassa upari sakuṇo nisīdati, heṭṭhā dārakā kīḷanti.",
+      "translateMm": "သစ်ပင်၏ အပေါ်၌ ငှက်နားနေ၏၊ အောက်၌ ကလေးတို့ ကစားနေကြ၏။ (သာမိတွဲနိပါတ်)",
+      "translateEn": "A bird sits above the tree, and children play beneath it."
+    },
+    {
+      "paliMm": "ဘိက္ခဝေါ တေမာသံ ဝိဟာရေ ဝသန္တိ။",
+      "paliRoman": "Bhikkhavo temāsaṃ vihāre vasanti.",
+      "translateMm": "ရဟန်းတို့သည် သုံးလပတ်လုံး ကျောင်း၌ ဝါဆိုသီတင်းသုံးကြကုန်၏။ (အစ္စန္တသံယောဂ — ဒုတိယာ)",
+      "translateEn": "The monks reside in the monastery for three whole months. (Acc. of duration)"
+    },
+    {
+      "paliMm": "မနုဿာနံ ပဏ္ဍိတော သေဋ္ဌော ဟောတိ။",
+      "paliRoman": "Manussānaṃ paṇḍito seṭṭho hoti.",
+      "translateMm": "လူတို့တွင် ပညာရှိသည် အမြတ်ဆုံး ဖြစ်၏။ (နိဒ္ဓါရဏ — ဆဋ္ဌီဗဟုဝုစ်)",
+      "translateEn": "Among human beings, the wise person is foremost. (Partitive genitive)"
+    },
+    {
+      "paliMm": "သူရိယေ ဥဂ္ဂတေ ပက္ခိနော ဥဍ္ဍေန္တိ။",
+      "paliRoman": "Sūriye uggate pakkhino uḍḍenti.",
+      "translateMm": "နေထွက်သည်ရှိသော် ငှက်တို့ ပျံသန်းကြကုန်၏။ (လက္ခဏဝါကျ — သတ္တမီတွဲ)",
+      "translateEn": "When the sun has risen, the birds fly. (Locative absolute)"
+    },
+    {
+      "paliMm": "မာတာပိတူနံ ရုဒန္တာနံ ဗောဓိသတ္တော ပဗ္ဗဇိ။",
+      "paliRoman": "Mātāpitūnaṃ rudantānaṃ bodhisatto pabbaji.",
+      "translateMm": "မိဘနှစ်ပါးတို့ ငိုကြွေးနေကြစဉ် ဘုရားလောင်းသည် တောထွက်ရဟန်းပြုတော်မူခဲ့၏။ (အနာဒရ — ဆဋ္ဌီတွဲ)",
+      "translateEn": "While his parents were weeping, the Bodhisatta went forth. (Genitive absolute)"
+    }
+  ]
+}

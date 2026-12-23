@@ -1,0 +1,50 @@
+{
+  "titleMm": "ပထမအဆင့် (၄) — အာချာတ် ကံဟောနှင့် ဘောဟောဝါကျ",
+  "titleEn": "Level 1 (4) — Passive & Impersonal Sentences",
+  "descriptionMm": "ပုံစံ — (၁) ကံဟော: ကတ္တား (တတိယာ) + ကံ (ပထမာ) + ကြိယာ (-ဣယတိ/-ဣယန္တိ)  |  (၂) ဘောဟော: ကတ္တား (တတိယာ) + အကမ္မကကြိယာ (-ဣယတိ ဧကဝုစ်အမြဲ)\nလိုရင်းစည်းမျဉ်း — ကံဟောတွင် ကြိယာက ကံပုဒ်နှင့် ဝုစ်ညှိရပြီး၊ ဘောဟော (ကံမရှိသောကြိယာ) တွင် ကြိယာက အမြဲ ပထမပုရိသ် ဧကဝုစ် ဖြစ်သည်။",
+  "descriptionEn": "Pattern — (1) Passive: Agent (Inst.) + Patient (Nom.) + Verb (-iyati/-iyanti)  |  (2) Impersonal: Agent (Inst.) + Intransitive Passive (always 3rd sg.)\nKey Rule — Passive verbs agree with the nominative object; impersonal passives (bhāvavācaka) always stay 3rd person singular.",
+  "vocabList": [
+    {
+      "paliMm": "ဘိက္ခုနာ ဓမ္မော ဒေသိယတိ။",
+      "paliRoman": "Bhikkhunā dhammo desiyati.",
+      "translateMm": "ရဟန်းသည် တရားကို ဟောတော်မူအပ်၏။ (ကံဟော ဧကဝုစ်)",
+      "translateEn": "The Dhamma is taught by the monk. (Passive sg.)"
+    },
+    {
+      "paliMm": "သိဿေန ပေါတ္ထကာနိ ပဌိယန္တိ။",
+      "paliRoman": "Sissena potthakāni paṭhiyanti.",
+      "translateMm": "တပည့်သည် စာအုပ်တို့ကို ဖတ်အပ်ကုန်၏။ (ကံဟော ဗဟုဝုစ်)",
+      "translateEn": "Books are read by the student. (Passive pl.)"
+    },
+    {
+      "paliMm": "မယာ သဒါ သစ္စံ ဘာသိယတိ။",
+      "paliRoman": "Mayā sadā saccaṃ bhāsiyati.",
+      "translateMm": "ငါသည် အခါခပ်သိမ်း အမှန်တရားကို ပြောဆိုအပ်၏။",
+      "translateEn": "The truth is always spoken by me."
+    },
+    {
+      "paliMm": "ဥပါသကေဟိ ပုပ္ဖာနိ ဗုဒ္ဓဿ ပူဇိယန္တိ။",
+      "paliRoman": "Upāsakehi pupphāni buddhassa pūjiyanti.",
+      "translateMm": "ဥပါသကာတို့သည် ပန်းတို့ကို ဘုရားအား ပူဇော်အပ်ကုန်၏။",
+      "translateEn": "Flowers are offered to the Buddha by the lay devotees."
+    },
+    {
+      "paliMm": "ပုရိသေန အာသနေ နိသီဒိယတိ။",
+      "paliRoman": "Purisena āsane nisīdiyati.",
+      "translateMm": "ယောက်ျားသည် နေရာ၌ ထိုင်အပ်၏။ (ဘောဟော — အကမ္မကကြိယာ)",
+      "translateEn": "Sitting is done by the man on the seat. (Impersonal)"
+    },
+    {
+      "paliMm": "ဒါရကေဟိ ဂေဟေ သုပိယတိ။",
+      "paliRoman": "Dārakehi gehe supiyati.",
+      "translateMm": "ကလေးတို့သည် အိမ်၌ အိပ်အပ်၏။ (ကတ္တားဗဟုဝုစ်ဖြစ်သော်လည်း ဘောဟောကြိယာ ဧကဝုစ်)",
+      "translateEn": "Sleeping is done by the children at home. (Impersonal)"
+    },
+    {
+      "paliMm": "အမှေဟိ ဝိဟာရေ သုခံ ဝသိယတိ။",
+      "paliRoman": "Amhehi vihāre sukhaṃ vasiyati.",
+      "translateMm": "ငါတို့သည် ကျောင်း၌ ချမ်းသာစွာ နေအပ်၏။ (ဘောဟော)",
+      "translateEn": "Living happily is done by us in the monastery. (Impersonal)"
+    }
+  ]
+}

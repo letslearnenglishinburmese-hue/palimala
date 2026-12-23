@@ -1,0 +1,50 @@
+{
+  "titleMm": "ပထမအဆင့် (၅) — အာချာတ် ကာရိတ်ဝါကျနှင့် ပုရိသ်ယှက်နည်း",
+  "titleEn": "Level 1 (5) — Causative Verbs & Mixed Subjects",
+  "descriptionMm": "ပုံစံ — (၁) ကာရိတ်: စေခိုင်းသူ (ပထမာ) + ခိုင်းခံရသူ (ဒုတိယာ/တတိယာ) + ကံ + ကာရိတ်ကြိယာ (-ေတိ/-ာပေတိ)  |  (၂) ပုရိသ်ယှက်: အဟံ ပါလျှင် ဥတ္တမဗဟုဝုစ် (-မ)၊ တွံ ပါလျှင် မဇ္ဈိမဗဟုဝုစ် (-ထ)\nလိုရင်းစည်းမျဉ်း — ကတ္တားနှစ်ဦး တွဲသောအခါ ငါ (အဟံ) ပါလျှင် '-မ'၊ သင် (တွံ) နှင့် သူ (သော) တွဲလျှင် '-ထ' သုံးရသည်။",
+  "descriptionEn": "Pattern — (1) Causative: Causer (Nom.) + Causee (Acc./Inst.) + Object + Causative (-eti/-āpeti)  |  (2) Mixed subjects: any + ahaṃ → 1st pl. (-ma); 3rd + tvaṃ → 2nd pl. (-tha)\nKey Rule — When subjects of different persons are joined with 'ca', 1st person takes priority over 2nd, and 2nd over 3rd.",
+  "vocabList": [
+    {
+      "paliMm": "အာစရိယော သိဿံ ပါဠိဘာသံ ဥဂ္ဂဏှာပေတိ။",
+      "paliRoman": "Ācariyo sissaṃ pāḷibhāsaṃ uggaṇhāpeti.",
+      "translateMm": "ဆရာသည် တပည့်ကို ပါဠိဘာသာ သင်ယူစေ၏။ (ကာရိတ်)",
+      "translateEn": "The teacher has the student learn Pāḷi. (Causative)"
+    },
+    {
+      "paliMm": "မာတာ ပုတ္တံ ဩဒနံ ဘောဇေတိ။",
+      "paliRoman": "Mātā puttaṃ odanaṃ bhojeti.",
+      "translateMm": "အမိသည် သားကို ထမင်းစားစေ၏ (ကျွေး၏)။ (ကာရိတ်)",
+      "translateEn": "The mother feeds rice to her son. (Causative)"
+    },
+    {
+      "paliMm": "သေဋ္ဌီ ဝဍ္ဎကီဟိ ဝိဟာရံ ကာရေတိ။",
+      "paliRoman": "Seṭṭhī vaḍḍhakīhi vihāraṃ kāreti.",
+      "translateMm": "သူဌေးသည် လက်သမားတို့ဖြင့် ကျောင်းဆောက်စေ၏။ (တတိယာခိုင်းခံရသူ)",
+      "translateEn": "The merchant has a monastery built by carpenters."
+    },
+    {
+      "paliMm": "ပိတာ ဒါရကံ ပါဌသာလံ ဂမာပေတိ။",
+      "paliRoman": "Pitā dārakaṃ pāṭhasālaṃ gamāpeti.",
+      "translateMm": "အဖသည် ကလေးကို ကျောင်းသို့ သွားစေ၏။",
+      "translateEn": "The father sends the child to school."
+    },
+    {
+      "paliMm": "တွံ စ အဟံ စ ဝိဟာရံ ဂစ္ဆာမ။",
+      "paliRoman": "Tvaṃ ca ahaṃ ca vihāraṃ gacchāma.",
+      "translateMm": "သင်ရော ငါပါ ကျောင်းသို့ သွားကြကုန်၏။ (ပုရိသ်ယှက် — အဟံ ပါ၍ -မ)",
+      "translateEn": "Both you and I go to the monastery. (Mixed 2nd+1st → 1st pl.)"
+    },
+    {
+      "paliMm": "သော စ အဟံ စ ဓမ္မံ သုဏာမ။",
+      "paliRoman": "So ca ahaṃ ca dhammaṃ suṇāma.",
+      "translateMm": "သူရော ငါပါ တရားနာကြကုန်၏။ (ပုရိသ်ယှက် — အဟံ ပါ၍ -မ)",
+      "translateEn": "Both he and I listen to the Dhamma. (Mixed 3rd+1st → 1st pl.)"
+    },
+    {
+      "paliMm": "သော စ တွံ စ ပုညံ ကရောထ။",
+      "paliRoman": "So ca tvaṃ ca puññaṃ karotha.",
+      "translateMm": "သူရော သင်ပါ ကုသိုလ်ပြုကြကုန်၏။ (ပုရိသ်ယှက် — တွံ ပါ၍ -ထ)",
+      "translateEn": "Both he and you perform wholesome deeds. (Mixed 3rd+2nd → 2nd pl.)"
+    }
+  ]
+}

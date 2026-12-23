@@ -1,0 +1,50 @@
+{
+  "titleMm": "တတိယအဆင့် (၄) — အကြောင်းပြ၊ သက်သေပြနှင့် ပိဋကတ်အထူးအသုံး",
+  "titleEn": "Level 3 (4) — Reasoning Clauses & Tipiṭaka Idioms",
+  "descriptionMm": "ပုံစံ — (၁) အကြောင်းပြ: ယသ္မာ... တသ္မာ... • တေန (ထို့ကြောင့်) • ဟိ / တထာ ဟိ (မှန်၏)  |  (၂) ပိဋကတ်အသုံး: အဋ္ဌာနမေတံ (မဖြစ်နိုင်) • ဌာနံ ခေါ ဧတံ (ဖြစ်နိုင်၏) • န ပတိရူပံ (မသင့်လျော်) • အလံ (တော်ပြီ/အကျိုးမရှိ) • ဟန္ဒ (တိုက်တွန်း — ကဲ...)\nလိုရင်းစည်းမျဉ်း — ဤဝါကျပုံစံများကို သိထားလျှင် သုတ္တန်နှင့် အဋ္ဌကထာ စာပိုဒ်များကို ဖတ်ရှုနားလည်ရန် များစွာလွယ်ကူလာသည်။",
+  "descriptionEn": "Pattern — (1) Reasoning: yasmā... tasmā, tena, tathā hi  |  (2) Tipiṭaka idioms: aṭṭhānametaṃ (impossible), ṭhānaṃ kho etaṃ (possible), na patirūpaṃ (improper), alaṃ (enough), handa (come now!)\nKey Rule — These idiomatic discourse frames appear throughout the Nikāyas and commentaries.",
+  "vocabList": [
+    {
+      "paliMm": "ယသ္မာ သော အပ္ပမတ္တော ဝိဟရတိ၊ တသ္မာ သန္တိံ ပါပုဏာတိ။",
+      "paliRoman": "Yasmā so appamatto viharati, tasmā santiṃ pāpuṇāti.",
+      "translateMm": "သူသည် မမေ့မလျော့ နေထိုင်သောကြောင့် ငြိမ်းအေးမှုသို့ ရောက်၏။ (ယသ္မာ... တသ္မာ)",
+      "translateEn": "Because he dwells diligently, therefore he attains peace."
+    },
+    {
+      "paliMm": "ဓမ္မော ရက္ခိတဗ္ဗော၊ တထာ ဟိ ဓမ္မော ရက္ခိတော သုခမာဝဟတိ။",
+      "paliRoman": "Dhammo rakkhitabbo, tathā hi dhammo rakkhito sukhamāvahati.",
+      "translateMm": "တရားကို စောင့်ရှောက်အပ်၏၊ မှန်၏ — စောင့်ရှောက်အပ်သောတရားသည် ချမ်းသာကို ဆောင်၏။ (တထာ ဟိ)",
+      "translateEn": "The Dhamma should be guarded; indeed, the Dhamma well-guarded brings happiness."
+    },
+    {
+      "paliMm": "အဋ္ဌာနမေတံ ယံ ကုသလံ ကမ္မံ ဒုက္ခံ ဖလံ ဒဒေယျ။",
+      "paliRoman": "Aṭṭhānametaṃ yaṃ kusalaṃ kammaṃ dukkhaṃ phalaṃ dadeyya.",
+      "translateMm": "ကုသိုလ်ကံသည် ဆင်းရဲအကျိုးကို ပေးရာ၏ဟူသော ဤအကြောင်းသည် မဖြစ်နိုင်။ (အဋ္ဌာနမေတံ)",
+      "translateEn": "It is impossible that a wholesome deed should yield a painful result."
+    },
+    {
+      "paliMm": "ဌာနံ ခေါ ဧတံ ဝိဇ္ဇတိ ယံ သိဿော ဝီရိယေန ပဏ္ဍိတော ဘဝေယျ။",
+      "paliRoman": "Ṭhānaṃ kho etaṃ vijjati yaṃ sisso vīriyena paṇḍito bhaveyya.",
+      "translateMm": "တပည့်သည် ဝီရိယဖြင့် ပညာရှိဖြစ်နိုင်၏ဟူသော အကြောင်းသည် ဖြစ်နိုင်၏။ (ဌာနံ ခေါ ဧတံ)",
+      "translateEn": "It is indeed possible that a student becomes wise through effort."
+    },
+    {
+      "paliMm": "န ခေါ ပနေတံ ပတိရူပံ ယံ တွံ ပမတ္တော ဝိဟရေယျာသိ။",
+      "paliRoman": "Na kho panetaṃ patirūpaṃ yaṃ tvaṃ pamatto vihareyyāsi.",
+      "translateMm": "သင် မေ့လျော့စွာ နေထိုင်ခြင်းသည် မသင့်လျော်ပေ။ (န ခေါ ပနေတံ ပတိရူပံ)",
+      "translateEn": "It is truly not fitting that you should live heedlessly."
+    },
+    {
+      "paliMm": "အလံ တေ သောကေန၊ အပ္ပမာဒေန ဓမ္မံ စရ။",
+      "paliRoman": "Alaṃ te sokena, appamādena dhammaṃ cara.",
+      "translateMm": "သင့်အဖို့ စိုးရိမ်ပူဆွေးနေခြင်းဖြင့် အကျိုးမရှိ (တော်ပြီ)၊ မမေ့မလျော့ တရားကျင့်လော့။ (အလံ)",
+      "translateEn": "Enough of your sorrow; practice the Dhamma with diligence."
+    },
+    {
+      "paliMm": "ဟန္ဒ ဒါနိ မယံ ဂစ္ဆာမ၊ ဗဟုကိစ္စာ မယံ။",
+      "paliRoman": "Handa dāni mayaṃ gacchāma, bahukiccā mayaṃ.",
+      "translateMm": "ကဲ ယခုအခါ ငါတို့ သွားကြစို့၊ ငါတို့သည် ကိစ္စများကြကုန်၏။ (ဟန္ဒ — တိုက်တွန်း)",
+      "translateEn": "Come now, let us go; we have many duties."
+    }
+  ]
+}
