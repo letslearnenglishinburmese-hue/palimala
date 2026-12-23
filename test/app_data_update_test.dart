@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:palimala/app_data.dart';
+import 'package:palimala/services/dataset_file_cache_io.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _manifestUri = 'https://example.invalid/pali_data_manifest.json';
@@ -268,4 +270,83 @@ void main() {
     expect(AppDataRepository.statusOf(restartedDataset), DatasetStatus.upToDate);
     expect(AppDataRepository.hasDownloadedCopy(restartedDataset), isTrue);
   });
+
+  test(
+    'persists large (>64KB) datasets via file cache instead of SharedPreferences',
+    () async {
+      final tempDir = await Directory.systemTemp.createTemp('palimala_cache_');
+      DatasetFileCache.testDirectoryOverride = tempDir;
+      addTearDown(() async {
+        DatasetFileCache.testDirectoryOverride = null;
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      final largeItems = List.generate(
+        350,
+        (i) => {
+          'paliMm': 'အဟံ ပါဠိဘာသံ ဥဂ္ဂဏှာမိ ($i)။',
+          'paliRoman': 'Ahaṃ pāḷibhāsaṃ uggaṇhāmi ($i).',
+          'translateMm': 'ငါသည် ပါဠိဘာသာကို သင်ယူ၏ ($i)။',
+          'translateEn': 'I learn the Pāḷi language ($i).',
+        },
+      );
+      final largeDatasetJson = jsonEncode({
+        'titleMm': 'ပါဠိဝါကျရေးနည်း',
+        'titleEn': 'Pāḷi Sentence Writing',
+        'icon': 'school_rounded',
+        'subCategories': [
+          {
+            'titleMm': 'ပထမပိုင်း (၁)',
+            'titleEn': 'Part 1 (1)',
+            'vocabList': largeItems,
+          },
+        ],
+      });
+      final bytes = utf8.encode(largeDatasetJson);
+      expect(bytes.length, greaterThan(65535));
+      final digest = sha256.convert(bytes).toString();
+      final manifest = _manifest(hash: digest, id: 'pali_sentence_writing');
+
+      final online = MockClient((request) async {
+        if (request.url.path.endsWith('pali_data_manifest.json')) {
+          return http.Response.bytes(utf8.encode(manifest), 200);
+        }
+        return http.Response.bytes(Uint8List.fromList(bytes), 200);
+      });
+
+      await AppDataRepository.loadBundled();
+      await AppDataRepository.checkForUpdates(
+        client: online,
+        manifestUri: Uri.parse(_manifestUri),
+      );
+      final dataset = AppDataRepository.datasets.single;
+      expect(
+        await AppDataRepository.downloadDataset(dataset, client: online),
+        isTrue,
+      );
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('pali_dataset_json_pali_sentence_writing'), isNull);
+      expect(
+        File('${tempDir.path}/pali_datasets/pali_sentence_writing.json')
+            .existsSync(),
+        isTrue,
+      );
+
+      // Simulate app restart and confirm it loads from the file cache as upToDate.
+      await AppDataRepository.load(
+        client: online,
+        manifestUri: Uri.parse(_manifestUri),
+      );
+      final restarted = AppDataRepository.datasets.single;
+      expect(AppDataRepository.statusOf(restarted), DatasetStatus.upToDate);
+      expect(AppDataRepository.hasDownloadedCopy(restarted), isTrue);
+      expect(
+        AppDataRepository.categories.single.subCategories.single.vocabList,
+        hasLength(350),
+      );
+    },
+  );
 }

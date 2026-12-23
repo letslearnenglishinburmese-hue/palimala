@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'services/dataset_file_cache.dart';
+
 /// Bumped whenever the in-memory data set changes so widgets can rebuild and
 /// pick up freshly downloaded chapters.
 final ValueNotifier<int> appDataRevision = ValueNotifier<int>(0);
@@ -700,9 +702,9 @@ final class AppDataRepository {
       final lessonHash = lessonJson == null
           ? null
           : _sha256(utf8.encode(lessonJson));
-      final cachedJson = preferences.getString(
-        '$_cachedJsonPrefix${dataset.id}',
-      );
+      final cachedJson =
+          await DatasetFileCache.readDataset(dataset.id) ??
+          preferences.getString('$_cachedJsonPrefix${dataset.id}');
       final cachedHash = preferences.getString(
         '$_cachedHashPrefix${dataset.id}',
       );
@@ -853,10 +855,18 @@ final class AppDataRepository {
     }
     final downloadedJson = utf8.decode(bytes);
     MainCategory.fromJson(_object(jsonDecode(downloadedJson), 'dataset'));
-    await preferences.setString(
-      '$_cachedJsonPrefix${dataset.id}',
+    final savedToFile = await DatasetFileCache.writeDataset(
+      dataset.id,
       downloadedJson,
     );
+    if (savedToFile) {
+      await preferences.remove('$_cachedJsonPrefix${dataset.id}');
+    } else {
+      await preferences.setString(
+        '$_cachedJsonPrefix${dataset.id}',
+        downloadedJson,
+      );
+    }
     await preferences.setString(
       '$_cachedHashPrefix${dataset.id}',
       downloadedHash,

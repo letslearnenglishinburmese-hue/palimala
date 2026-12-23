@@ -44,18 +44,6 @@
           "paliRoman": "Sā likhati.",
           "translateMm": "သူမ ရေးသား၏။",
           "translateEn": "She writes."
-        },
-        {
-          "paliMm": "တေ နိသီဒန္တိ။",
-          "paliRoman": "Te nisīdanti.",
-          "translateMm": "သူတို့ ထိုင်ကြကုန်၏။",
-          "translateEn": "They sit."
-        },
-        {
-          "paliMm": "သိဿာ သုဏန္တိ။",
-          "paliRoman": "Sissā suṇanti.",
-          "translateMm": "တပည့်တို့ နားထောင်ကြကုန်၏။",
-          "translateEn": "The students listen."
         }
       ]
     },
@@ -100,18 +88,6 @@
           "paliRoman": "Upāsakā buddhaṃ vandanti.",
           "translateMm": "ဥပါသကာတို့သည် ဘုရားကို ရှိခိုးကြကုန်၏။",
           "translateEn": "The lay devotees pay homage to the Buddha."
-        },
-        {
-          "paliMm": "ကညာ ပုပ္ဖာနိ ဩစိနာတိ။",
-          "paliRoman": "Kaññā pupphāni ocināti.",
-          "translateMm": "မိန်းကလေးသည် ပန်းတို့ကို ခူး၏။",
-          "translateEn": "The girl gathers flowers."
-        },
-        {
-          "paliMm": "ဒါရကာ ဥဒကံ ပိဝန္တိ။",
-          "paliRoman": "Dārakā udakaṃ pivanti.",
-          "translateMm": "ကလေးတို့သည် ရေကို သောက်ကြကုန်၏။",
-          "translateEn": "The children drink water."
         }
       ]
     },
@@ -162,12 +138,6 @@
           "paliRoman": "Buddhassa dhammo sabbesaṃ hitāya hoti.",
           "translateMm": "မြတ်စွာဘုရား၏ တရားတော်သည် အလုံးစုံသောသူတို့၏ အကျိုးငှာ ဖြစ်၏။ (ဆဋ္ဌီ — ၏)",
           "translateEn": "The Buddha's Dhamma is for the welfare of all. (Genitive)"
-        },
-        {
-          "paliMm": "ဘိက္ခု ဝိဟာရေ ဝသတိ။",
-          "paliRoman": "Bhikkhu vihāre vasati.",
-          "translateMm": "ရဟန်းသည် ကျောင်း၌ နေတော်မူ၏။ (သတ္တမီ — ၌)",
-          "translateEn": "The monk lives in the monastery. (Locative)"
         }
       ]
     },
@@ -212,18 +182,6 @@
           "paliRoman": "So potthakaṃ paṭhissati.",
           "translateMm": "သူသည် စာအုပ်ကို ဖတ်လတ္တံ့။ (အနာဂတ်)",
           "translateEn": "He will read the book. (Future)"
-        },
-        {
-          "paliMm": "တေ ဓမ္မံ အဿောသုံ။",
-          "paliRoman": "Te dhammaṃ assosuṃ.",
-          "translateMm": "သူတို့သည် တရားကို နာကြားခဲ့ကြကုန်၏။ (အတိတ် — ဗဟုဝုစ်)",
-          "translateEn": "They listened to the Dhamma. (Past plural)"
-        },
-        {
-          "paliMm": "မယံ ပုညံ ကရိဿာမ။",
-          "paliRoman": "Mayaṃ puññaṃ karissāma.",
-          "translateMm": "ငါတို့သည် ကုသိုလ်ကောင်းမှုကို ပြုကြကုန်လတ္တံ့။ (အနာဂတ် — ဗဟုဝုစ်)",
-          "translateEn": "We will perform wholesome deeds. (Future plural)"
         }
       ]
     },
@@ -268,18 +226,6 @@
           "paliRoman": "Ko idha vasati?",
           "translateMm": "ဤနေရာ၌ အဘယ်သူ နေသနည်း။",
           "translateEn": "Who lives here?"
-        },
-        {
-          "paliMm": "တွံ ကဒါ ဝိဟာရံ အာဂမိဿသိ?",
-          "paliRoman": "Tvaṃ kadā vihāraṃ āgamissasi?",
-          "translateMm": "သင် ဘယ်တော့ ကျောင်းသို့ လာမည်နည်း။",
-          "translateEn": "When will you come to the monastery?"
-        },
-        {
-          "paliMm": "ကိံ တွံ ပါဠိဘာသံ ဇာနာသိ?",
-          "paliRoman": "Kiṃ tvaṃ pāḷibhāsaṃ jānāsi?",
-          "translateMm": "သင် ပါဠိဘာသာကို တတ်သလား။",
-          "translateEn": "Do you know the Pāḷi language?"
         }
       ]
     },
@@ -324,18 +270,6 @@
           "paliRoman": "Bhikkhu mahante vihāre vasati.",
           "translateMm": "ရဟန်းသည် ကြီးမြတ်သော ကျောင်း၌ နေတော်မူ၏။ (သတ္တမီဝိဘတ်ညှိ)",
           "translateEn": "The monk lives in a large monastery. (Locative agreement)"
-        },
-        {
-          "paliMm": "သာ ဝုဍ္ဎာယ မာတုယာ ဘတ္တံ ဒေတိ။",
-          "paliRoman": "Sā vuḍḍhāya mātuyā bhattaṃ deti.",
-          "translateMm": "သူမသည် အိုမင်းသော အမိအား ထမင်းကို ပေး၏။ (စတုတ္ထီ ဣတ္ထိလိင်)",
-          "translateEn": "She gives food to her aged mother. (Dat. fem.)"
-        },
-        {
-          "paliMm": "ကုသလံ ကမ္မံ သုခံ ဖလံ ဒေတိ။",
-          "paliRoman": "Kusalaṃ kammaṃ sukhaṃ phalaṃ deti.",
-          "translateMm": "ကုသိုလ်ကံသည် ချမ်းသာသော အကျိုးကို ပေး၏။",
-          "translateEn": "Wholesome action brings a happy result."
         }
       ]
     },
@@ -380,18 +314,6 @@
           "paliRoman": "Bhikkhavo tattha tuṇhī nisīdanti.",
           "translateMm": "ရဟန်းတို့သည် ထိုနေရာ၌ ဆိတ်ဆိတ် ထိုင်နေကြကုန်၏။",
           "translateEn": "The monks sit there silently."
-        },
-        {
-          "paliMm": "သာ ဣဒါနိ ဂေဟေ ကမ္မံ ကရောတိ။",
-          "paliRoman": "Sā idāni gehe kammaṃ karoti.",
-          "translateMm": "သူမသည် ယခုအခါ အိမ်၌ အလုပ်ကို လုပ်နေ၏။",
-          "translateEn": "She is working at home right now."
-        },
-        {
-          "paliMm": "ပဏ္ဍိတော သုဋ္ဌု ပါဠိဘာသံ လိခတိ။",
-          "paliRoman": "Paṇḍito suṭṭhu pāḷibhāsaṃ likhati.",
-          "translateMm": "ပညာရှိသည် ပါဠိဘာသာကို ကောင်းမွန်စွာ ရေးသား၏။",
-          "translateEn": "The scholar writes the Pāḷi language very well."
         }
       ]
     },
@@ -436,18 +358,6 @@
           "paliRoman": "Yasmā so vīriyaṃ karoti, tasmā so paññaṃ labhati.",
           "translateMm": "အကြင်ကြောင့် သူသည် ဝီရိယပြု၏၊ ထို့ကြောင့် သူသည် ပညာကို ရ၏။",
           "translateEn": "Because he makes effort, therefore he gains wisdom."
-        },
-        {
-          "paliMm": "သစေ တွံ ဓမ္မံ ရက္ခသိ၊ ဓမ္မော တံ ရက္ခိဿတိ။",
-          "paliRoman": "Sace tvaṃ dhammaṃ rakkhasi, dhammo taṃ rakkhissati.",
-          "translateMm": "အကယ်၍ သင်သည် တရားကို စောင့်ရှောက်အံ့၊ တရားသည် သင့်ကို စောင့်ရှောက်လတ္တံ့။",
-          "translateEn": "If you protect the Dhamma, the Dhamma will protect you."
-        },
-        {
-          "paliMm": "သာ ဂိလာနာ ဟောတိ၊ တထာပိ သာ ပုညံ ကရောတိ။",
-          "paliRoman": "Sā gilānā hoti, tathāpi sā puññaṃ karoti.",
-          "translateMm": "သူမသည် နေမကောင်း ဖြစ်နေ၏၊ သို့သော်လည်း သူမသည် ကုသိုလ်ကို ပြု၏။",
-          "translateEn": "She is unwell, yet she still performs wholesome deeds."
         }
       ]
     },
@@ -492,18 +402,6 @@
           "paliRoman": "Sisso pāḷibhāsaṃ uggaṇhituṃ icchati.",
           "translateMm": "တပည့်သည် ပါဠိဘာသာကို သင်ယူခြင်းငှာ အလိုရှိ၏။",
           "translateEn": "The student wishes to learn the Pāḷi language."
-        },
-        {
-          "paliMm": "သာ ပုပ္ဖာနိ ကိဏိတုံ အာပဏံ ဂစ္ဆတိ။",
-          "paliRoman": "Sā pupphāni kiṇituṃ āpaṇaṃ gacchati.",
-          "translateMm": "သူမသည် ပန်းများဝယ်ခြင်းငှာ ဈေးဆိုင်သို့ သွား၏။",
-          "translateEn": "She goes to the shop to buy flowers."
-        },
-        {
-          "paliMm": "ဘိက္ခု ဘာဝနံ ဘာဝေတုံ အရညံ ပဝိသတိ။",
-          "paliRoman": "Bhikkhu bhāvanaṃ bhāvetuṃ araññaṃ pavisati.",
-          "translateMm": "ရဟန်းသည် ဘာဝနာပွားများခြင်းငှာ တောသို့ ဝင်တော်မူ၏။",
-          "translateEn": "The monk enters the forest to practice meditation."
         }
       ]
     },
@@ -548,18 +446,6 @@
           "paliRoman": "Sisso ācariyaṃ garuṃ kareyya.",
           "translateMm": "တပည့်သည် ဆရာကို ရိုသေလေးစားရာ၏။",
           "translateEn": "A student should respect the teacher."
-        },
-        {
-          "paliMm": "မယံ အပ္ပမာဒေန ကုသလံ ဘာဝေယျာမ။",
-          "paliRoman": "Mayaṃ appamādena kusalaṃ bhāveyyāma.",
-          "translateMm": "ငါတို့သည် မမေ့မလျော့ခြင်းဖြင့် ကုသိုလ်ကို ပွားများကြရာ၏။",
-          "translateEn": "We should cultivate wholesomeness with diligence."
-        },
-        {
-          "paliMm": "ပဏ္ဍိတာ န ကဒါစိ ပါပံ ကရေယျုံ။",
-          "paliRoman": "Paṇḍitā na kadāci pāpaṃ kareyyuṃ.",
-          "translateMm": "ပညာရှိတို့သည် မည်သည့်အခါမျှ မကောင်းမှုကို မပြုကြရာ။",
-          "translateEn": "The wise should never commit evil."
         }
       ]
     },
@@ -604,18 +490,6 @@
           "paliRoman": "Tena kusalaṃ kammaṃ kataṃ.",
           "translateMm": "သူသည် ကုသိုလ်ကံကို ပြုအပ်ပြီးပြီ။",
           "translateEn": "A wholesome deed was done by him."
-        },
-        {
-          "paliMm": "ကညာယ ပုပ္ဖာနိ ဩစိနိယန္တိ။",
-          "paliRoman": "Kaññāya pupphāni ociniyanti.",
-          "translateMm": "မိန်းကလေးသည် ပန်းတို့ကို ခူးအပ်ကုန်၏။",
-          "translateEn": "Flowers are gathered by the girl."
-        },
-        {
-          "paliMm": "အမှေဟိ သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
-          "paliRoman": "Amhehi sadā saccaṃ bhāsitabbaṃ.",
-          "translateMm": "ငါတို့သည် အခါခပ်သိမ်း မှန်ကန်သောစကားကို ပြောဆိုအပ်၏။",
-          "translateEn": "The truth should always be spoken by us."
         }
       ]
     },
@@ -660,18 +534,6 @@
           "paliRoman": "Seṭṭhī dāsena khettaṃ kasāpeti.",
           "translateMm": "သူဌေးသည် အလုပ်သမားဖြင့် လယ်ကို ထွန်ယက်စေ၏။",
           "translateEn": "The wealthy man has the field ploughed by the servant."
-        },
-        {
-          "paliMm": "မိတ္တော မံ ပါဠိလေခံ လိခါပေတိ။",
-          "paliRoman": "Mitto maṃ pāḷilekhaṃ likhāpeti.",
-          "translateMm": "မိတ်ဆွေသည် ငါ့ကို ပါဠိစာ ရေးစေ၏။",
-          "translateEn": "My friend has me write a Pāḷi letter."
-        },
-        {
-          "paliMm": "ဗုဒ္ဓေါ သတ္တေ ဓမ္မံ ဗောဓေတိ။",
-          "paliRoman": "Buddho satte dhammaṃ bodheti.",
-          "translateMm": "မြတ်စွာဘုရားသည် သတ္တဝါတို့ကို တရားသိမြင်စေတော်မူ၏။",
-          "translateEn": "The Buddha awakens beings to the Dhamma."
         }
       ]
     },
@@ -716,18 +578,6 @@
           "paliRoman": "Kamme niṭṭhite mayaṃ gehaṃ gacchāma.",
           "translateMm": "အလုပ်ပြီးဆုံးသည်ရှိသော် ငါတို့ အိမ်သို့ ပြန်ကြကုန်၏။",
           "translateEn": "When the work is finished, we go home."
-        },
-        {
-          "paliMm": "ပုပ္ဖေသု ဝိကသိတေသု ဘမရာ အာဂစ္ဆန္တိ။",
-          "paliRoman": "Pupphesu vikasitesu bhamarā āgacchanti.",
-          "translateMm": "ပန်းတို့ ပွင့်ကြကုန်သည်ရှိသော် ပျားပိတုန်းတို့ လာကြကုန်၏။",
-          "translateEn": "When the flowers have bloomed, the bees come."
-        },
-        {
-          "paliMm": "ရတ္တိယာ ဝိဘာတာယ ဘိက္ခု ပိဏ္ဍာယ စရတိ။",
-          "paliRoman": "Rattiyā vibhātāya bhikkhu piṇḍāya carati.",
-          "translateMm": "ညဉ့်မိုးသောက်လင်းသည်ရှိသော် ရဟန်းသည် ဆွမ်းခံကြွတော်မူ၏။",
-          "translateEn": "When the night has dawned, the monk goes on almsround."
         }
       ]
     },
@@ -772,18 +622,6 @@
           "paliRoman": "Ācariyo \"sādhu, suṭṭhu likhitaṃ\" ti vadi.",
           "translateMm": "ဆရာသည် \"သာဓု၊ ကောင်းစွာ ရေးသားအပ်ပြီ\" ဟု မိန့်ဆို၏။",
           "translateEn": "The teacher said, \"Well done, it is well written.\""
-        },
-        {
-          "paliMm": "သိဿော \"အဟံ ပါဠိဘာသံ သိက္ခိဿာမိ\" တိ စိန္တေသိ။",
-          "paliRoman": "Sisso \"ahaṃ pāḷibhāsaṃ sikkhissāmi\" ti cintesi.",
-          "translateMm": "တပည့်သည် \"ငါ ပါဠိဘာသာကို သင်ယူမည်\" ဟု ကြံစည်၏။",
-          "translateEn": "The student thought, \"I will study the Pāḷi language.\""
-        },
-        {
-          "paliMm": "မာတာ \"တွံ ကုဟိံ ဂစ္ဆသိ\" တိ ပုတ္တံ ပုစ္ဆိ။",
-          "paliRoman": "Mātā \"tvaṃ kuhiṃ gacchasi\" ti puttaṃ pucchi.",
-          "translateMm": "အမိသည် \"သင် ဘယ်ကိုသွားမလဲ\" ဟု သားကို မေး၏။",
-          "translateEn": "The mother asked her son, \"Where are you going?\""
         }
       ]
     },
@@ -822,12 +660,6 @@
           "paliRoman": "Pāḷibhāsā buddhavacanassa bhāsā hoti. Yo pāḷibhāsaṃ jānāti, so suttante sukhena bujjhati. Tasmā mayaṃ vīriyena pāḷibhāsaṃ sikkhāma.",
           "translateMm": "【ပါဠိဘာသာ】 ပါဠိဘာသာသည် ဘုရားဟောတရားတော်၏ ဘာသာစကား ဖြစ်၏။ ပါဠိဘာသာကို တတ်ကျွမ်းသူသည် သုတ္တန်များကို လွယ်ကူစွာ နားလည်၏။ ထို့ကြောင့် ငါတို့သည် ဝီရိယဖြင့် ပါဠိဘာသာကို လေ့လာကြကုန်၏။",
           "translateEn": "[The Pāḷi Language] Pāḷi is the language of the Buddha's teachings. Whoever knows Pāḷi understands the suttas with ease. Therefore, we study Pāḷi diligently."
-        },
-        {
-          "paliMm": "သီလံ မနုဿာနံ ဥတ္တမံ အာဘရဏံ ဟောတိ။ ယော သီလံ ရက္ခတိ၊ သော ဣဓ စ ပရတ္ထ စ သုခံ လဘတိ။ သဗ္ဗေ မနုဿာ သီလံ ရက္ခေယျုံ။",
-          "paliRoman": "Sīlaṃ manussānaṃ uttamaṃ ābharaṇaṃ hoti. Yo sīlaṃ rakkhati, so idha ca parattha ca sukhaṃ labhati. Sabbe manussā sīlaṃ rakkheyyuṃ.",
-          "translateMm": "【သီလ၏အကျိုး】 သီလသည် လူတို့၏ အမြတ်ဆုံး တန်ဆာဖြစ်၏။ သီလကို စောင့်ထိန်းသူသည် ဤဘဝ၌လည်းကောင်း၊ တမလွန်၌လည်းကောင်း ချမ်းသာကို ရ၏။ လူအားလုံး သီလကို စောင့်ထိန်းကြရာ၏။",
-          "translateEn": "[The Value of Virtue] Moral virtue is the highest ornament of human beings. Whoever guards virtue gains happiness both here and hereafter. All people should guard virtue."
         }
       ]
     }
