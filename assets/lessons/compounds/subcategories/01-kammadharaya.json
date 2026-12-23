@@ -1,0 +1,104 @@
+{
+  "titleMm": "ကမ္မဓာရည်းသမာသ် (Kammadhāraya)",
+  "titleEn": "Descriptive Compounds (Kammadhāraya)",
+  "descriptionMm": "သဘောတရား — ရှေ့ပုဒ် (ဝိသေသန) နှင့် နောက်ပုဒ် (ဝိသေသျ) တို့သည် ဝိဘတ်တူညီပြီး အရာဝတ္ထုတစ်ခုတည်းကိုသာ ဟောသော သမာသ်ဖြစ်သည်။\nဥပမာ — မဟန္တော စ သော ပုရိသော စ = မဟာပုရိသော (မြတ်သော ယောက်ျား)။",
+  "descriptionEn": "Concept — A descriptive compound where the first member modifies the second, both sharing the same case and referring to a single entity.\nExample — mahanto puriso → mahāpuriso (great person).",
+  "vocabList": [
+    {
+      "paliMm": "မဟာပုရိသော",
+      "paliRoman": "mahāpuriso",
+      "translateMm": "မြတ်သော ယောက်ျား (မဟန္တ + ပုရိသ)",
+      "translateEn": "great person (mahanta + purisa)",
+      "example": {
+        "paliMm": "ဗုဒ္ဓေါ မဟာပုရိသော ဟောတိ။",
+        "paliRoman": "Buddho mahāpuriso hoti.",
+        "translateMm": "မြတ်စွာဘုရားသည် မြတ်သော ယောက်ျား ဖြစ်တော်မူ၏။",
+        "translateEn": "The Buddha is a great being."
+      }
+    },
+    {
+      "paliMm": "သဒ္ဓမ္မော",
+      "paliRoman": "saddhammo",
+      "translateMm": "သူတော်ကောင်းတရား (သန္တ + ဓမ္မ)",
+      "translateEn": "the true Dhamma (santa + dhamma)",
+      "example": {
+        "paliMm": "သဒ္ဓမ္မော စိရံ တိဋ္ဌတု။",
+        "paliRoman": "Saddhammo ciraṃ tiṭṭhatu.",
+        "translateMm": "သူတော်ကောင်းတရားသည် ကြာမြင့်စွာ တည်တံ့ပါစေ။",
+        "translateEn": "May the true Dhamma endure long."
+      }
+    },
+    {
+      "paliMm": "ကလျာဏမိတ္တော",
+      "paliRoman": "kalyāṇamitto",
+      "translateMm": "မိတ်ဆွေကောင်း (ကလျာဏ + မိတ္တ)",
+      "translateEn": "noble/good friend (kalyāṇa + mitta)",
+      "example": {
+        "paliMm": "ပဏ္ဍိတာ ကလျာဏမိတ္တံ သေဝန္တိ။",
+        "paliRoman": "Paṇḍitā kalyāṇamittaṃ sevanti.",
+        "translateMm": "ပညာရှိတို့သည် မိတ်ဆွေကောင်းကို မှီဝဲကြကုန်၏။",
+        "translateEn": "The wise associate with good friends."
+      }
+    },
+    {
+      "paliMm": "နီလုပ္ပလံ",
+      "paliRoman": "nīluppalaṃ",
+      "translateMm": "ကြာညိုပန်း (နီလ + ဥပ္ပလ)",
+      "translateEn": "blue lotus (nīla + uppala)",
+      "example": {
+        "paliMm": "နီလုပ္ပလံ သရေ ဝိကသတိ။",
+        "paliRoman": "Nīluppalaṃ sare vikasati.",
+        "translateMm": "ကြာညိုပန်းသည် ရေကန်၌ ပွင့်၏။",
+        "translateEn": "The blue lotus blooms in the pond."
+      }
+    },
+    {
+      "paliMm": "သပ္ပုရိသော",
+      "paliRoman": "sappuriso",
+      "translateMm": "သူတော်ကောင်း (သန္တ + ပုရိသ)",
+      "translateEn": "virtuous person (santa + purisa)",
+      "example": {
+        "paliMm": "သပ္ပုရိသော သဒါ ဓမ္မံ စရတိ။",
+        "paliRoman": "Sappuriso sadā dhammaṃ carati.",
+        "translateMm": "သူတော်ကောင်းသည် အခါခပ်သိမ်း တရားကို ကျင့်၏။",
+        "translateEn": "A virtuous person always practices the Dhamma."
+      }
+    },
+    {
+      "paliMm": "ပါပမိတ္တော",
+      "paliRoman": "pāpamitto",
+      "translateMm": "မိတ်ဆွေယုတ် (ပါပ + မိတ္တ)",
+      "translateEn": "bad friend (pāpa + mitta)",
+      "example": {
+        "paliMm": "ပါပမိတ္တံ န ဘဇေယျ။",
+        "paliRoman": "Pāpamittaṃ na bhajeyya.",
+        "translateMm": "မိတ်ဆွေယုတ်ကို မပေါင်းဖော်ရာ။",
+        "translateEn": "One should not associate with a bad friend."
+      }
+    },
+    {
+      "paliMm": "သီတောဒကံ",
+      "paliRoman": "sītodakaṃ",
+      "translateMm": "ရေအေး (သီတ + ဥဒက)",
+      "translateEn": "cool water (sīta + udaka)",
+      "example": {
+        "paliMm": "ပထိကော သီတောဒကံ ပိဝတိ။",
+        "paliRoman": "Pathiko sītodakaṃ pivati.",
+        "translateMm": "ခရီးသည်သည် ရေအေးကို သောက်၏။",
+        "translateEn": "The traveler drinks cool water."
+      }
+    },
+    {
+      "paliMm": "မဟာထေရော",
+      "paliRoman": "mahāthero",
+      "translateMm": "မထေရ်ကြီး (မဟန္တ + ထေရ)",
+      "translateEn": "senior elder monk (mahanta + thera)",
+      "example": {
+        "paliMm": "မဟာထေရော ဝိဟာရေ ဝသတိ။",
+        "paliRoman": "Mahāthero vihāre vasati.",
+        "translateMm": "မထေရ်ကြီးသည် ကျောင်း၌ သီတင်းသုံးတော်မူ၏။",
+        "translateEn": "The senior elder resides in the monastery."
+      }
+    }
+  ]
+}

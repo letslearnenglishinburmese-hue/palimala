@@ -1,0 +1,92 @@
+{
+  "titleMm": "အတိတ်ကိတ် (-တ / -န — ပြီးသော / အပ်သော)",
+  "titleEn": "Past Participles (-ta / -na)",
+  "descriptionMm": "သဘောတရား — ဓာတ်နောက်၌ '-တ' သို့မဟုတ် '-န' ပစ္စည်းသက်၍ ပြီးဆုံးသွားသော အတိတ်ကာလကို ပြသည်။ အကမ္မကဓာတ် (ဥပမာ ဂတော — သွားပြီးသော) တွင် ကတ္တားအနက်၊ သကမ္မကဓာတ် (ဥပမာ ကတံ — ပြုအပ်ပြီးသော) တွင် ကံအနက် ဟောလေ့ရှိသည်။",
+  "descriptionEn": "Concept — Adds -ta or -na to a verb root to show completed action. With intransitive roots it is active (gato = gone); with transitive roots it is usually passive (kataṃ = done).",
+  "vocabList": [
+    {
+      "paliMm": "ဂတော",
+      "paliRoman": "gato",
+      "translateMm": "သွားပြီးသော (√ဂမ် + တ)",
+      "translateEn": "gone (√gam + ta)",
+      "example": {
+        "paliMm": "သော ဂါမံ ဂတော ဟောတိ။",
+        "paliRoman": "So gāmaṃ gato hoti.",
+        "translateMm": "သူသည် ရွာသို့ သွားပြီးပြီ။",
+        "translateEn": "He has gone to the village."
+      }
+    },
+    {
+      "paliMm": "ကတံ",
+      "paliRoman": "kataṃ",
+      "translateMm": "ပြုအပ်ပြီးသော (√ကရ် + တ)",
+      "translateEn": "done / made (√kar + ta)",
+      "example": {
+        "paliMm": "မယာ ကုသလံ ကမ္မံ ကတံ။",
+        "paliRoman": "Mayā kusalaṃ kammaṃ kataṃ.",
+        "translateMm": "ငါသည် ကုသိုလ်ကံကို ပြုအပ်ပြီးပြီ။",
+        "translateEn": "A wholesome deed was done by me."
+      }
+    },
+    {
+      "paliMm": "ဒိဋ္ဌော",
+      "paliRoman": "diṭṭho",
+      "translateMm": "မြင်အပ်ပြီးသော (√ဒိသ် + တ)",
+      "translateEn": "seen (√dis + ta)",
+      "example": {
+        "paliMm": "တေန ဗုဒ္ဓေါ ဒိဋ္ဌော။",
+        "paliRoman": "Tena buddho diṭṭho.",
+        "translateMm": "သူသည် မြတ်စွာဘုရားကို ဖူးမြင်အပ်ပြီးပြီ။",
+        "translateEn": "The Buddha was seen by him."
+      }
+    },
+    {
+      "paliMm": "သုတံ",
+      "paliRoman": "sutaṃ",
+      "translateMm": "ကြားအပ်ပြီးသော (√သု + တ)",
+      "translateEn": "heard (√su + ta)",
+      "example": {
+        "paliMm": "ဧဝံ မေ သုတံ။",
+        "paliRoman": "Evaṃ me sutaṃ.",
+        "translateMm": "ဤသို့ ငါသည် ကြားနာအပ်ခဲ့ပြီ။",
+        "translateEn": "Thus have I heard."
+      }
+    },
+    {
+      "paliMm": "ဒိန္နံ",
+      "paliRoman": "dinnaṃ",
+      "translateMm": "ပေးလှူအပ်ပြီးသော (√ဒါ + န)",
+      "translateEn": "given (√dā + na)",
+      "example": {
+        "paliMm": "ဥပါသကေန ဒါနံ ဒိန္နံ။",
+        "paliRoman": "Upāsakena dānaṃ dinnaṃ.",
+        "translateMm": "ဥပါသကာသည် အလှူကို ပေးလှူအပ်ပြီးပြီ။",
+        "translateEn": "Charity was given by the lay devotee."
+      }
+    },
+    {
+      "paliMm": "ဘူတော",
+      "paliRoman": "bhūto",
+      "translateMm": "ဖြစ်ပြီးသော (√ဘူ + တ)",
+      "translateEn": "become / existed (√bhū + ta)",
+      "example": {
+        "paliMm": "သော ပဏ္ဍိတော ဘူတော ဟောတိ။",
+        "paliRoman": "So paṇḍito bhūto hoti.",
+        "translateMm": "သူသည် ပညာရှိ ဖြစ်ပြီးပြီ။",
+        "translateEn": "He has become wise."
+      }
+    },
+    {
+      "paliMm": "လိခိတံ",
+      "paliRoman": "likhitaṃ",
+      "translateMm": "ရေးသားအပ်ပြီးသော (√လိခ် + ဣတ)",
+      "translateEn": "written (√likh + ita)",
+      "example": {
+        "paliMm": "သိဿေန ဣဒံ ပေါတ္ထကံ လိခိတံ။",
+        "paliRoman": "Sissena idaṃ potthakaṃ likhitaṃ.",
+        "translateMm": "တပည့်သည် ဤစာအုပ်ကို ရေးသားအပ်ပြီးပြီ။",
+        "translateEn": "This book was written by the student."
+      }
+    }
+  ]
+}

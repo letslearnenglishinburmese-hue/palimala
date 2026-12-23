@@ -1,0 +1,92 @@
+{
+  "titleMm": "သွားလာလှုပ်ရှားမှု ဓာတ်များ",
+  "titleEn": "Roots of Motion & Posture",
+  "descriptionMm": "သဘောတရား — ဓာတ် (Dhātu) ဆိုသည်မှာ ပါဠိဝေါဟာရများ၏ အရင်းအမြစ်ဖြစ်သည်။ ဓာတ်တစ်ခုတည်းကို ဥပသာရနှင့် ပစ္စည်းများ ပြောင်းဆက်ရုံဖြင့် ကြိယာ၊ ကိတ်နှင့် နာမ်ပုဒ်များစွာ ပွားယူနိုင်သည်။",
+  "descriptionEn": "Concept — A Dhātu (verbal root) is the core seed of Pāḷi vocabulary. Knowing one root unlocks an entire family of verbs, participles, and nouns.",
+  "vocabList": [
+    {
+      "paliMm": "√ဂမ်",
+      "paliRoman": "√gam",
+      "translateMm": "သွားခြင်း",
+      "translateEn": "to go",
+      "example": {
+        "paliMm": "ဂစ္ဆတိ • ဂတော • ဂန္တွာ • အာဂစ္ဆတိ • ဂမနံ",
+        "paliRoman": "gacchati • gato • gantvā • āgacchati • gamanaṃ",
+        "translateMm": "သွား၏ • သွားပြီး • သွား၍ • လာ၏ • သွားခြင်း",
+        "translateEn": "goes • gone • having gone • comes • going"
+      }
+    },
+    {
+      "paliMm": "√စရ်",
+      "paliRoman": "√car",
+      "translateMm": "ကျင့်ခြင်း / လှည့်လည်ခြင်း",
+      "translateEn": "to walk / to practice",
+      "example": {
+        "paliMm": "စရတိ • စရိတံ • အာစာရော • ဗြဟ္မစရိယံ",
+        "paliRoman": "carati • caritaṃ • ācāro • brahmacariyaṃ",
+        "translateMm": "ကျင့်၏ • အကျင့် • အကျင့်ကောင်း • မြတ်သောအကျင့်",
+        "translateEn": "walks/practices • conduct • good behavior • holy life"
+      }
+    },
+    {
+      "paliMm": "√ဌာ",
+      "paliRoman": "√ṭhā",
+      "translateMm": "တည်ခြင်း / ရပ်ခြင်း",
+      "translateEn": "to stand / to remain",
+      "example": {
+        "paliMm": "တိဋ္ဌတိ • ဌိတော • ဌာနံ • ဥဋ္ဌဟတိ • ပတိဋ္ဌာ",
+        "paliRoman": "tiṭṭhati • ṭhito • ṭhānaṃ • uṭṭhahati • patiṭṭhā",
+        "translateMm": "ရပ်၏ • တည်သော • နေရာ • ထ၏ • မှီခိုရာ",
+        "translateEn": "stands • established • place • rises • support"
+      }
+    },
+    {
+      "paliMm": "√ပတ်",
+      "paliRoman": "√pat",
+      "translateMm": "ကျခြင်း / ရောက်ခြင်း",
+      "translateEn": "to fall",
+      "example": {
+        "paliMm": "ပတတိ • ပတိတော • နိပတတိ • သမ္ပတ္တိ",
+        "paliRoman": "patati • patito • nipatati • sampatti",
+        "translateMm": "ကျ၏ • ကျပြီးသော • ဝပ်စင်း၏ • ပြည့်စုံမှု",
+        "translateEn": "falls • fallen • falls down • attainment"
+      }
+    },
+    {
+      "paliMm": "√ဝိသ်",
+      "paliRoman": "√vis",
+      "translateMm": "ဝင်ခြင်း",
+      "translateEn": "to enter",
+      "example": {
+        "paliMm": "ပဝိသတိ • ပဝိဋ္ဌော • နိဝေသနံ • ဥပဝိသတိ",
+        "paliRoman": "pavisati • paviṭṭho • nivesanaṃ • upavisati",
+        "translateMm": "ဝင်၏ • ဝင်ပြီးသော • အိမ် • ချဉ်းကပ်ထိုင်၏",
+        "translateEn": "enters • entered • dwelling • sits near"
+      }
+    },
+    {
+      "paliMm": "√သဒ်",
+      "paliRoman": "√sad",
+      "translateMm": "ထိုင်ခြင်း / ကြည်လင်ခြင်း",
+      "translateEn": "to sit / to settle",
+      "example": {
+        "paliMm": "နိသီဒတိ • နိသိန္နော • ပသာဒေါ • ပသီဒတိ",
+        "paliRoman": "nisīdati • nisinno • pasādo • pasīdati",
+        "translateMm": "ထိုင်၏ • ထိုင်နေသော • ကြည်ညိုမှု • ကြည်လင်၏",
+        "translateEn": "sits • seated • serene faith • becomes clear"
+      }
+    },
+    {
+      "paliMm": "√တရ်",
+      "paliRoman": "√tar",
+      "translateMm": "ကူးမြောက်ခြင်း",
+      "translateEn": "to cross over",
+      "example": {
+        "paliMm": "တရတိ • တိဏ္ဏော • ဩတရတိ • ဥတ္တရတိ",
+        "paliRoman": "tarati • tiṇṇo • otarati • uttarati",
+        "translateMm": "ကူး၏ • ကူးမြောက်ပြီးသူ • ဆင်းသက်၏ • တက်မြောက်၏",
+        "translateEn": "crosses • crossed over • descends • comes out"
+      }
+    }
+  ]
+}

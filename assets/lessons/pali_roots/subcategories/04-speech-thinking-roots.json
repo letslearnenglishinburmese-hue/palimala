@@ -1,0 +1,92 @@
+{
+  "titleMm": "ပြောဆိုတွေးတောမှု ဓာတ်များ",
+  "titleEn": "Roots of Speech & Thought",
+  "descriptionMm": "သဘောတရား — စကားပြောဆိုခြင်း၊ မေးမြန်းခြင်း၊ ကြံစည်တွေးတောခြင်းဆိုင်ရာ အခြေခံဓာတ်များနှင့် ၎င်းတို့မှ ပွားလာသော အသုံးများပုဒ်များ ဖြစ်သည်။",
+  "descriptionEn": "Concept — Core roots for speaking, asking, thinking, and reflecting, with their most common derived words.",
+  "vocabList": [
+    {
+      "paliMm": "√ဝစ်",
+      "paliRoman": "√vac",
+      "translateMm": "ပြောဆိုခြင်း",
+      "translateEn": "to speak / to say",
+      "example": {
+        "paliMm": "ဝတ္တိ • ဝုတ္တံ • ဝစနံ • ဝါစာ • ဗုဒ္ဓဝစနံ",
+        "paliRoman": "vatti • vuttaṃ • vacanaṃ • vācā • buddhavacanaṃ",
+        "translateMm": "ပြော၏ • ဟောအပ်ပြီး • စကား • နှုတ် • ဘုရားစကားတော်",
+        "translateEn": "speaks • spoken • word • speech • Buddha's word"
+      }
+    },
+    {
+      "paliMm": "√ဘာသ်",
+      "paliRoman": "√bhās",
+      "translateMm": "ဟောပြောခြင်း",
+      "translateEn": "to speak / to converse",
+      "example": {
+        "paliMm": "ဘာသတိ • ဘာသိတံ • ဘာသာ • သုဘာသိတံ",
+        "paliRoman": "bhāsati • bhāsitaṃ • bhāsā • subhāsitaṃ",
+        "translateMm": "ပြော၏ • ပြောအပ်ပြီး • ဘာသာစကား • ကောင်းသောစကား",
+        "translateEn": "speaks • spoken • language • well-spoken word"
+      }
+    },
+    {
+      "paliMm": "√ဝဒ်",
+      "paliRoman": "√vad",
+      "translateMm": "ဆိုခြင်း / ဩဝါဒပေးခြင်း",
+      "translateEn": "to say / to advise",
+      "example": {
+        "paliMm": "ဝဒတိ • ဝါဒေါ • ဩဝါဒေါ • သစ္စဝါဒီ",
+        "paliRoman": "vadati • vādo • ovādo • saccavādī",
+        "translateMm": "ဆို၏ • အယူဝါဒ • ဩဝါဒ • အမှန်ပြောသူ",
+        "translateEn": "says • doctrine • advice • speaker of truth"
+      }
+    },
+    {
+      "paliMm": "√ကထ်",
+      "paliRoman": "√kath",
+      "translateMm": "ပြောပြခြင်း",
+      "translateEn": "to tell / to narrate",
+      "example": {
+        "paliMm": "ကထေတိ • ကထာ • ဓမ္မကထိကော • သလ္လာပကထာ",
+        "paliRoman": "katheti • kathā • dhammakathiko • sallāpakathā",
+        "translateMm": "ပြောပြ၏ • စကား/ဇာတ်လမ်း • ဓမ္မကထိက • နှုတ်ဆက်စကား",
+        "translateEn": "tells • talk/story • Dhamma speaker • friendly conversation"
+      }
+    },
+    {
+      "paliMm": "√ပုစ္ဆ်",
+      "paliRoman": "√pucch",
+      "translateMm": "မေးမြန်းခြင်း",
+      "translateEn": "to ask / to question",
+      "example": {
+        "paliMm": "ပုစ္ဆတိ • ပုဋ္ဌော • ပုစ္ဆာ • ပရိပုစ္ဆာ",
+        "paliRoman": "pucchati • puṭṭho • pucchā • paripucchā",
+        "translateMm": "မေး၏ • မေးအပ်ပြီး • မေးခွန်း • ဆွေးနွေးမေးမြန်းခြင်း",
+        "translateEn": "asks • asked • question • inquiry"
+      }
+    },
+    {
+      "paliMm": "√စိန္တ်",
+      "paliRoman": "√cint",
+      "translateMm": "ကြံစည်တွေးတောခြင်း",
+      "translateEn": "to think / to reflect",
+      "example": {
+        "paliMm": "စိန္တေတိ • စိတ္တံ • စေတနာ • စေတသိကံ",
+        "paliRoman": "cinteti • cittaṃ • cetanā • cetasikaṃ",
+        "translateMm": "ကြံစည်၏ • စိတ် • စေတနာ • စေတသိက်",
+        "translateEn": "thinks • mind • intention • mental factor"
+      }
+    },
+    {
+      "paliMm": "√မန်",
+      "paliRoman": "√man",
+      "translateMm": "ထင်မှတ်ခြင်း / နှလုံးသွင်းခြင်း",
+      "translateEn": "to think / to consider",
+      "example": {
+        "paliMm": "မညတိ • မနော • မနုဿော • မနသိကာရော",
+        "paliRoman": "maññati • mano • manusso • manasikāro",
+        "translateMm": "ထင်မှတ်၏ • စိတ် • လူသား • နှလုံးသွင်းမှု",
+        "translateEn": "thinks • mind • human • attention"
+      }
+    }
+  ]
+}

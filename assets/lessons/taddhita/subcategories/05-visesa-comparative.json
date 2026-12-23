@@ -1,0 +1,80 @@
+{
+  "titleMm": "ဝိသေသတဒ္ဓိတ် (-တရ / -တမ — ပို၍ / အဆုံး)",
+  "titleEn": "Comparative & Superlative (Visesa: -tara / -tama)",
+  "descriptionMm": "သဘောတရား — နာမဝိသေသနနောက်၌ '-တရ' (ပို၍ — နှစ်ခုနှိုင်းယှဉ်) နှင့် '-တမ' (အဆုံး — အများထဲမှ အလွန်ဆုံး) ပစ္စည်းဆက်သော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — ပိယ + တရ = ပိယတရော (ပို၍ချစ်အပ်သော)၊ ပိယ + တမ = ပိယတမော (အချစ်ဆုံးသော)။",
+  "descriptionEn": "Concept — Adds -tara (comparative: '-er / more') and -tama (superlative: '-est / most') to adjectives.\nExample — piya + tara → piyatara (dearer); piya + tama → piyatama (dearest).",
+  "vocabList": [
+    {
+      "paliMm": "ပိယတရော",
+      "paliRoman": "piyataro",
+      "translateMm": "ပို၍ ချစ်ခင်အပ်သော (ပိယ + တရ)",
+      "translateEn": "dearer / more beloved (piya + tara)",
+      "example": {
+        "paliMm": "ဓမ္မော ဓနမှာ ပိယတရော ဟောတိ။",
+        "paliRoman": "Dhammo dhanamhā piyataro hoti.",
+        "translateMm": "တရားသည် ဥစ္စာထက် ပို၍ ချစ်မြတ်နိုးအပ်၏။",
+        "translateEn": "The Dhamma is dearer than wealth."
+      }
+    },
+    {
+      "paliMm": "ပဏီတတရံ",
+      "paliRoman": "paṇītataraṃ",
+      "translateMm": "ပို၍ မွန်မြတ်သော (ပဏီတ + တရ)",
+      "translateEn": "more refined / superior (paṇīta + tara)",
+      "example": {
+        "paliMm": "နိဗ္ဗာနံ သဗ္ဗသုခေဟိ ပဏီတတရံ။",
+        "paliRoman": "Nibbānaṃ sabbasukhehi paṇītataraṃ.",
+        "translateMm": "နိဗ္ဗာန်သည် ချမ်းသာအားလုံးထက် ပို၍ မွန်မြတ်၏။",
+        "translateEn": "Nibbāna is more refined than all other joys."
+      }
+    },
+    {
+      "paliMm": "ဥတ္တမော",
+      "paliRoman": "uttamo",
+      "translateMm": "အမြတ်ဆုံးသော (ဥ + တမ)",
+      "translateEn": "highest / supreme (u + tama)",
+      "example": {
+        "paliMm": "ဗုဒ္ဓေါ လောကေ ဥတ္တမော ပုဂ္ဂလော။",
+        "paliRoman": "Buddho loke uttamo puggalo.",
+        "translateMm": "မြတ်စွာဘုရားသည် လောက၌ အမြတ်ဆုံးပုဂ္ဂိုလ် ဖြစ်တော်မူ၏။",
+        "translateEn": "The Buddha is the supreme person in the world."
+      }
+    },
+    {
+      "paliMm": "ပိယတမော",
+      "paliRoman": "piyatamo",
+      "translateMm": "အချစ်ဆုံးသော (ပိယ + တမ)",
+      "translateEn": "dearest / most beloved (piya + tama)",
+      "example": {
+        "paliMm": "သစ္စဝါဒီ မိတ္တော ပိယတမော ဟောတိ။",
+        "paliRoman": "Saccavādī mitto piyatamo hoti.",
+        "translateMm": "အမှန်ပြောသော မိတ်ဆွေသည် အချစ်ခင်ဆုံး ဖြစ်၏။",
+        "translateEn": "A truthful friend is the dearest."
+      }
+    },
+    {
+      "paliMm": "ပါပတရော",
+      "paliRoman": "pāpataro",
+      "translateMm": "ပို၍ ယုတ်မာသော (ပါပ + တရ)",
+      "translateEn": "worse / more evil (pāpa + tara)",
+      "example": {
+        "paliMm": "ကောဓော သတ္တုမှာ ပါပတရော ဟောတိ။",
+        "paliRoman": "Kodho sattumhā pāpataro hoti.",
+        "translateMm": "အမျက်ဒေါသသည် ရန်သူထက် ပို၍ ဆိုးရွား၏။",
+        "translateEn": "Anger is worse than an enemy."
+      }
+    },
+    {
+      "paliMm": "သေဋ္ဌော",
+      "paliRoman": "seṭṭho",
+      "translateMm": "အမြတ်ဆုံး / အကောင်းဆုံး (ပသတ္ထ + ဣဋ္ဌ)",
+      "translateEn": "best / foremost (pasattha + iṭṭha)",
+      "example": {
+        "paliMm": "ဓမ္မဒါနံ သဗ္ဗဒါနံ ဇိနာတိ၊ တံ သေဋ္ဌံ ဟောတိ။",
+        "paliRoman": "Dhammadānaṃ sabbadānaṃ jināti, taṃ seṭṭhaṃ hoti.",
+        "translateMm": "တရားအလှူသည် အလှူအားလုံးကို အောင်နိုင်၍ အမြတ်ဆုံး ဖြစ်၏။",
+        "translateEn": "The gift of Dhamma surpasses all gifts and is the foremost."
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "titleMm": "တုံပစ္စည်းကိတ် (-တုံ — ခြင်းငှာ)",
+  "titleEn": "Infinitives (-tuṃ)",
+  "descriptionMm": "သဘောတရား — ဓာတ်နောက်၌ '-တုံ' ပစ္စည်းသက်၍ 'ပြုလုပ်ခြင်းငှာ / ပြုလုပ်ရန်' ဟူသော ရည်ရွယ်ချက်ကို ဖော်ပြသည်။ လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းဘဲ ဣစ္ဆတိ (အလိုရှိ၏)၊ သက္ကောတိ (တတ်နိုင်၏) တို့နှင့် တွဲသုံးလေ့ရှိသည်။",
+  "descriptionEn": "Concept — Indeclinable infinitive ending in -tuṃ expressing purpose ('to do / in order to'), frequently paired with verbs like icchati (wishes) and sakkoti (is able).",
+  "vocabList": [
+    {
+      "paliMm": "ဂန္တုံ",
+      "paliRoman": "gantuṃ",
+      "translateMm": "သွားခြင်းငှာ (√ဂမ် + တုံ)",
+      "translateEn": "to go (√gam + tuṃ)",
+      "example": {
+        "paliMm": "အဟံ ဝိဟာရံ ဂန္တုံ ဣစ္ဆာမိ။",
+        "paliRoman": "Ahaṃ vihāraṃ gantuṃ icchāmi.",
+        "translateMm": "ငါသည် ကျောင်းသို့ သွားခြင်းငှာ အလိုရှိ၏။",
+        "translateEn": "I wish to go to the monastery."
+      }
+    },
+    {
+      "paliMm": "ကာတုံ",
+      "paliRoman": "kātuṃ",
+      "translateMm": "ပြုလုပ်ခြင်းငှာ (√ကရ် + တုံ)",
+      "translateEn": "to do / to make (√kar + tuṃ)",
+      "example": {
+        "paliMm": "သော ပုညံ ကာတုံ ဝါယမတိ။",
+        "paliRoman": "So puññaṃ kātuṃ vāyamati.",
+        "translateMm": "သူသည် ကုသိုလ်ပြုခြင်းငှာ အားထုတ်၏။",
+        "translateEn": "He strives to perform wholesome deeds."
+      }
+    },
+    {
+      "paliMm": "သောတုံ",
+      "paliRoman": "sotuṃ",
+      "translateMm": "နာကြားခြင်းငှာ (√သု + တုံ)",
+      "translateEn": "to hear / listen (√su + tuṃ)",
+      "example": {
+        "paliMm": "မယံ ဓမ္မံ သောတုံ အာဂစ္ဆာမ။",
+        "paliRoman": "Mayaṃ dhammaṃ sotuṃ āgacchāma.",
+        "translateMm": "ငါတို့သည် တရားနာခြင်းငှာ လာကြကုန်၏။",
+        "translateEn": "We come to listen to the Dhamma."
+      }
+    },
+    {
+      "paliMm": "ဒါတုံ",
+      "paliRoman": "dātuṃ",
+      "translateMm": "ပေးလှူခြင်းငှာ (√ဒါ + တုံ)",
+      "translateEn": "to give (√dā + tuṃ)",
+      "example": {
+        "paliMm": "သာ ဒါနံ ဒါတုံ ဣစ္ဆတိ။",
+        "paliRoman": "Sā dānaṃ dātuṃ icchati.",
+        "translateMm": "သူမသည် အလှူပေးခြင်းငှာ အလိုရှိ၏။",
+        "translateEn": "She wishes to give charity."
+      }
+    },
+    {
+      "paliMm": "ပဌိတုံ",
+      "paliRoman": "paṭhituṃ",
+      "translateMm": "ဖတ်ရှုခြင်းငှာ (√ပဌ် + ဣတုံ)",
+      "translateEn": "to read (√paṭh + ituṃ)",
+      "example": {
+        "paliMm": "ဒါရကော ပေါတ္ထကံ ပဌိတုံ သက္ကောတိ။",
+        "paliRoman": "Dārako potthakaṃ paṭhituṃ sakkoti.",
+        "translateMm": "ကလေးသည် စာအုပ်ဖတ်တတ်၏။",
+        "translateEn": "The child is able to read the book."
+      }
+    },
+    {
+      "paliMm": "ဒဋ္ဌုံ",
+      "paliRoman": "daṭṭhuṃ",
+      "translateMm": "မြင်ခြင်းငှာ (√ဒိသ် + တုံ)",
+      "translateEn": "to see (√dis + tuṃ)",
+      "example": {
+        "paliMm": "ဥပါသကော ထေရံ ဒဋ္ဌုံ ဂစ္ဆတိ။",
+        "paliRoman": "Upāsako theraṃ daṭṭhuṃ gacchati.",
+        "translateMm": "ဥပါသကာသည် မထေရ်ကို ဖူးမြင်ခြင်းငှာ သွား၏။",
+        "translateEn": "The lay devotee goes to see the elder."
+      }
+    },
+    {
+      "paliMm": "ဉာတုံ",
+      "paliRoman": "ñātuṃ",
+      "translateMm": "သိခြင်းငှာ (√ဉာ + တုံ)",
+      "translateEn": "to know (√ñā + tuṃ)",
+      "example": {
+        "paliMm": "သိဿော သစ္စံ ဉာတုံ ပုစ္ဆတိ။",
+        "paliRoman": "Sisso saccaṃ ñātuṃ pucchati.",
+        "translateMm": "တပည့်သည် အမှန်ကို သိခြင်းငှာ မေးမြန်း၏။",
+        "translateEn": "The student asks in order to know the truth."
+      }
+    }
+  ]
+}

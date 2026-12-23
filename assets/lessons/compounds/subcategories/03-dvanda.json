@@ -1,0 +1,104 @@
+{
+  "titleMm": "ဒွန္ဒသမာသ် (Dvanda)",
+  "titleEn": "Copulative Compounds (Dvanda)",
+  "descriptionMm": "သဘောတရား — 'စ' (နှင့်/လည်းကောင်း) ဟူသော အနက်ဖြင့် နာမ်ပုဒ်နှစ်ခု (သို့) နှစ်ခုထက်ပို၍ ပေါင်းစပ်ထားပြီး ပုဒ်အားလုံး၏ အနက် ပြဓာန်းသော သမာသ်ဖြစ်သည်။\nဥပမာ — မာတာ စ ပိတာ စ = မာတာပိတရော (အမိနှင့် အဖ)။",
+  "descriptionEn": "Concept — A copulative compound joining two or more nouns with an implied 'and', where every member carries equal weight.\nExample — mātā ca pitā ca → mātāpitaro (mother and father).",
+  "vocabList": [
+    {
+      "paliMm": "မာတာပိတရော",
+      "paliRoman": "mātāpitaro",
+      "translateMm": "အမိနှင့် အဖ (မာတာ + ပိတာ)",
+      "translateEn": "mother and father / parents",
+      "example": {
+        "paliMm": "ပုတ္တော မာတာပိတရော ဥပဋ္ဌဟတိ။",
+        "paliRoman": "Putto mātāpitaro upaṭṭhahati.",
+        "translateMm": "သားသည် မိဘနှစ်ပါးကို လုပ်ကျွေးပြုစု၏။",
+        "translateEn": "The son cares for his mother and father."
+      }
+    },
+    {
+      "paliMm": "သုခဒုက္ခံ",
+      "paliRoman": "sukhadukkhaṃ",
+      "translateMm": "ချမ်းသာနှင့် ဆင်းရဲ (သုခ + ဒုက္ခ)",
+      "translateEn": "happiness and suffering",
+      "example": {
+        "paliMm": "သတ္တာ သုခဒုက္ခံ အနုဘဝန္တိ။",
+        "paliRoman": "Sattā sukhadukkhaṃ anubhavanti.",
+        "translateMm": "သတ္တဝါတို့သည် ချမ်းသာဆင်းရဲကို ခံစားကြကုန်၏။",
+        "translateEn": "Beings experience happiness and suffering."
+      }
+    },
+    {
+      "paliMm": "စန္ဒိမသူရိယာ",
+      "paliRoman": "candimasūriyā",
+      "translateMm": "လနှင့် နေ (စန္ဒိမ + သူရိယ)",
+      "translateEn": "the moon and the sun",
+      "example": {
+        "paliMm": "စန္ဒိမသူရိယာ အာကာသေ တပန္တိ။",
+        "paliRoman": "Candimasūriyā ākāse tapanti.",
+        "translateMm": "လနှင့်နေတို့သည် ကောင်းကင်၌ ထွန်းလင်းကြကုန်၏။",
+        "translateEn": "The moon and sun shine in the sky."
+      }
+    },
+    {
+      "paliMm": "နာမရူပံ",
+      "paliRoman": "nāmarūpaṃ",
+      "translateMm": "နာမ်နှင့် ရုပ် (နာမ + ရူပ)",
+      "translateEn": "mind and matter (nāma + rūpa)",
+      "example": {
+        "paliMm": "နာမရူပံ အနိစ္စံ ဟောတိ။",
+        "paliRoman": "Nāmarūpaṃ aniccaṃ hoti.",
+        "translateMm": "နာမ်နှင့်ရုပ်သည် မမြဲ။",
+        "translateEn": "Mind and matter are impermanent."
+      }
+    },
+    {
+      "paliMm": "ဒေဝမနုဿာ",
+      "paliRoman": "devamanussā",
+      "translateMm": "နတ်နှင့် လူတို့ (ဒေဝ + မနုဿ)",
+      "translateEn": "gods and humans",
+      "example": {
+        "paliMm": "ဒေဝမနုဿာ ဗုဒ္ဓံ ပူဇေန္တိ။",
+        "paliRoman": "Devamanussā buddhaṃ pūjenti.",
+        "translateMm": "နတ်နှင့်လူတို့သည် မြတ်စွာဘုရားကို ပူဇော်ကြကုန်၏။",
+        "translateEn": "Gods and humans revere the Buddha."
+      }
+    },
+    {
+      "paliMm": "ကုသလာကုသလံ",
+      "paliRoman": "kusalākusalaṃ",
+      "translateMm": "ကုသိုလ်နှင့် အကုသိုလ် (ကုသလ + အကုသလ)",
+      "translateEn": "wholesome and unwholesome",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော ကုသလာကုသလံ ဇာနာတိ။",
+        "paliRoman": "Paṇḍito kusalākusalaṃ jānāti.",
+        "translateMm": "ပညာရှိသည် ကုသိုလ်အကုသိုလ်ကို သိ၏။",
+        "translateEn": "The wise person knows wholesome from unwholesome."
+      }
+    },
+    {
+      "paliMm": "ဟတ္ထပါဒါ",
+      "paliRoman": "hatthapādā",
+      "translateMm": "လက်နှင့် ခြေတို့ (ဟတ္ထ + ပါဒ)",
+      "translateEn": "hands and feet",
+      "example": {
+        "paliMm": "သော ဟတ္ထပါဒေ ဓောဝတိ။",
+        "paliRoman": "So hatthapāde dhovati.",
+        "translateMm": "သူသည် လက်ခြေတို့ကို ဆေးကြော၏။",
+        "translateEn": "He washes his hands and feet."
+      }
+    },
+    {
+      "paliMm": "ရတ္တိန္ဒိဝံ",
+      "paliRoman": "rattindivaṃ",
+      "translateMm": "ညဉ့်နှင့် နေ့ (ရတ္တိ + ဒိဝ)",
+      "translateEn": "night and day",
+      "example": {
+        "paliMm": "ဘိက္ခု ရတ္တိန္ဒိဝံ ဘာဝနံ ဘာဝေတိ။",
+        "paliRoman": "Bhikkhu rattindivaṃ bhāvanaṃ bhāveti.",
+        "translateMm": "ရဟန်းသည် နေ့ညမပြတ် ဘာဝနာပွားများတော်မူ၏။",
+        "translateEn": "The monk practices meditation night and day."
+      }
+    }
+  ]
+}

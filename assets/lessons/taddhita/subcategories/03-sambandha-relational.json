@@ -1,0 +1,92 @@
+{
+  "titleMm": "ဆိုင်ရာတဒ္ဓိတ် (-ဣက — နှင့်ဆိုင်သော)",
+  "titleEn": "Relational Derivatives (Sambandha: -ika)",
+  "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နောက်၌ '-ဣက' ပစ္စည်းဆက်၍ 'ထိုအရာနှင့်ဆိုင်သော / ထိုအရာ၌ဖြစ်သော' ဟူသော နာမဝိသေသန ပြုလုပ်သော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — ဓမ္မ + ဣက = ဓမ္မိကော (တရားနှင့်လျော်သော)၊ ကာယ + ဣက = ကာယိကံ (ကိုယ်နှင့်ဆိုင်သော)။",
+  "descriptionEn": "Concept — Adds -ika to nouns (often strengthening the initial vowel) to form adjectives meaning 'relating to' or 'connected with'.\nExample — dhamma + ika → dhammika (righteous); kāya + ika → kāyika (bodily).",
+  "vocabList": [
+    {
+      "paliMm": "ဓမ္မိကော",
+      "paliRoman": "dhammiko",
+      "translateMm": "တရားနှင့်လျော်သော (ဓမ္မ + ဣက)",
+      "translateEn": "righteous / lawful (dhamma + ika)",
+      "example": {
+        "paliMm": "ဓမ္မိကော ရာဇာ ရဋ္ဌံ ပါလေတိ။",
+        "paliRoman": "Dhammiko rājā raṭṭhaṃ pāleti.",
+        "translateMm": "တရားစောင့်သောမင်းသည် တိုင်းပြည်ကို အုပ်ချုပ်၏။",
+        "translateEn": "The righteous king governs the country."
+      }
+    },
+    {
+      "paliMm": "ကာယိကံ",
+      "paliRoman": "kāyikaṃ",
+      "translateMm": "ကိုယ်နှင့်ဆိုင်သော (ကာယ + ဣက)",
+      "translateEn": "bodily / physical (kāya + ika)",
+      "example": {
+        "paliMm": "ကာယိကံ သုခံ အာရောဂျေန ဟောတိ။",
+        "paliRoman": "Kāyikaṃ sukhaṃ ārogyena hoti.",
+        "translateMm": "ကိုယ်ချမ်းသာမှုသည် ကျန်းမာခြင်းဖြင့် ဖြစ်၏။",
+        "translateEn": "Physical comfort comes from good health."
+      }
+    },
+    {
+      "paliMm": "စေတသိကံ",
+      "paliRoman": "cetasikaṃ",
+      "translateMm": "စိတ်နှင့်ဆိုင်သော (စေတသ + ဣက)",
+      "translateEn": "mental (cetasa + ika)",
+      "example": {
+        "paliMm": "စေတသိကံ သုခံ သမာဓိနာ ဟောတိ။",
+        "paliRoman": "Cetasikaṃ sukhaṃ samādhinā hoti.",
+        "translateMm": "စိတ်ချမ်းသာမှုသည် သမာဓိဖြင့် ဖြစ်၏။",
+        "translateEn": "Mental happiness comes from concentration."
+      }
+    },
+    {
+      "paliMm": "လောကိကော",
+      "paliRoman": "lokiko",
+      "translateMm": "လောကနှင့်ဆိုင်သော / လောကီ (လောက + ဣက)",
+      "translateEn": "worldly / mundane (loka + ika)",
+      "example": {
+        "paliMm": "လောကိကော လာဘော အနိစ္စော ဟောတိ။",
+        "paliRoman": "Lokiko lābho anicco hoti.",
+        "translateMm": "လောကီလာဘ်လာဘသည် မမြဲ။",
+        "translateEn": "Worldly gain is impermanent."
+      }
+    },
+    {
+      "paliMm": "နာဂရိကော",
+      "paliRoman": "nāgariko",
+      "translateMm": "မြို့သူမြို့သား / ယဉ်ကျေးသော (နဂရ + ဣက)",
+      "translateEn": "citizen / urbane (nagara + ika)",
+      "example": {
+        "paliMm": "နာဂရိကာ ဥယျာနေ ဝိဟရန္တိ။",
+        "paliRoman": "Nāgarikā uyyāne viharanti.",
+        "translateMm": "မြို့သူမြို့သားတို့သည် ဥယျာဉ်၌ အပန်းဖြေကြကုန်၏။",
+        "translateEn": "The citizens relax in the park."
+      }
+    },
+    {
+      "paliMm": "နာဝိကော",
+      "paliRoman": "nāviko",
+      "translateMm": "လှေသမား / သင်္ဘောသား (နာဝါ + ဣက)",
+      "translateEn": "boatman / sailor (nāvā + ika)",
+      "example": {
+        "paliMm": "နာဝိကော နဒိံ တရတိ။",
+        "paliRoman": "Nāviko nadiṃ tarati.",
+        "translateMm": "လှေသမားသည် မြစ်ကို ဖြတ်ကူး၏။",
+        "translateEn": "The boatman crosses the river."
+      }
+    },
+    {
+      "paliMm": "သင်္ဃိကံ",
+      "paliRoman": "saṅghikaṃ",
+      "translateMm": "သံဃာနှင့်ဆိုင်သော (သံဃ + ဣက)",
+      "translateEn": "belonging to the Saṅgha (saṅgha + ika)",
+      "example": {
+        "paliMm": "ဥပါသကော သင်္ဃိကံ ဒါနံ ဒေတိ။",
+        "paliRoman": "Upāsako saṅghikaṃ dānaṃ deti.",
+        "translateMm": "ဥပါသကာသည် သံဃိကအလှူကို ပေးလှူ၏။",
+        "translateEn": "The lay devotee makes an offering to the Saṅgha."
+      }
+    }
+  ]
+}

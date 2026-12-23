@@ -104,6 +104,38 @@
       "icon": "record_voice_over_rounded",
       "visible": true,
       "order": 130
+    },
+    {
+      "id": "compounds",
+      "titleMm": "သမာသ်ပုဒ်များ",
+      "titleEn": "Compound Words (Samāsa)",
+      "icon": "category_rounded",
+      "visible": true,
+      "order": 140
+    },
+    {
+      "id": "taddhita",
+      "titleMm": "တဒ္ဓိတ်ပုဒ်များ",
+      "titleEn": "Secondary Derivatives (Taddhita)",
+      "icon": "auto_awesome_rounded",
+      "visible": true,
+      "order": 150
+    },
+    {
+      "id": "participles",
+      "titleMm": "ကိတ်ပုဒ်များ",
+      "titleEn": "Participles & Verbal Derivatives (Kita)",
+      "icon": "auto_awesome_mosaic_rounded",
+      "visible": true,
+      "order": 160
+    },
+    {
+      "id": "pali_roots",
+      "titleMm": "ဓာတ်ပုဒ်နှင့် ပုဒ်ပွားများ",
+      "titleEn": "Pāli Roots & Word Families (Dhātu)",
+      "icon": "school_rounded",
+      "visible": true,
+      "order": 170
     }
   ],
   "theme": {

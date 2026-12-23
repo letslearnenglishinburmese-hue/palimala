@@ -1,0 +1,104 @@
+{
+  "titleMm": "ဗဟုဗ္ဗီဟိသမာသ် (Bahubbīhi)",
+  "titleEn": "Possessive Compounds (Bahubbīhi)",
+  "descriptionMm": "သဘောတရား — ပုဒ်နှစ်ခု ပေါင်းစပ်၍ ၎င်းတို့အနက်ကိုသာမက 'ထိုဂုဏ်ရှိသော အခြားပုဂ္ဂိုလ်/အရာ' ကို နာမဝိသေသနအဖြစ် ညွှန်ပြသော သမာသ်ဖြစ်သည်။\nဥပမာ — မဟန္တီ ပညာ ယဿ သော = မဟာပညော (ကြီးမြတ်သော ပညာရှိသူ)။",
+  "descriptionEn": "Concept — A possessive/exocentric compound functioning as an adjective describing someone who possesses the quality named by the compound.\nExample — mahāpañño (one who has great wisdom).",
+  "vocabList": [
+    {
+      "paliMm": "မဟာပညော",
+      "paliRoman": "mahāpañño",
+      "translateMm": "ကြီးမြတ်သော ပညာရှိသူ (မဟာ + ပညာ)",
+      "translateEn": "one of great wisdom (mahā + paññā)",
+      "example": {
+        "paliMm": "သာရိပုတ္တော မဟာပညော ထေရော ဟောတိ။",
+        "paliRoman": "Sāriputto mahāpañño thero hoti.",
+        "translateMm": "အရှင်သာရိပုတ္တရာသည် ကြီးမြတ်သော ပညာရှိမထေရ် ဖြစ်တော်မူ၏။",
+        "translateEn": "Sāriputta is an elder of great wisdom."
+      }
+    },
+    {
+      "paliMm": "သီလသမ္ပန္နော",
+      "paliRoman": "sīlasampanno",
+      "translateMm": "သီလနှင့် ပြည့်စုံသူ (သီလ + သမ္ပန္န)",
+      "translateEn": "endowed with virtue (sīla + sampanna)",
+      "example": {
+        "paliMm": "သီလသမ္ပန္နော ဘိက္ခု သဗ္ဗေဟိ ပူဇိတော ဟောတိ။",
+        "paliRoman": "Sīlasampanno bhikkhu sabbehi pūjito hoti.",
+        "translateMm": "သီလနှင့်ပြည့်စုံသော ရဟန်းသည် အားလုံး၏ ပူဇော်မှုကို ခံရ၏။",
+        "translateEn": "A monk endowed with virtue is honored by all."
+      }
+    },
+    {
+      "paliMm": "ဇိတိန္ဒြိယော",
+      "paliRoman": "jitindriyo",
+      "translateMm": "ဣန္ဒြေကို အောင်နိုင်ပြီးသူ (ဇိတ + ဣန္ဒြိယ)",
+      "translateEn": "one who has mastered the senses (jita + indriya)",
+      "example": {
+        "paliMm": "ဇိတိန္ဒြိယော မုနိ သုခံ ဝသတိ။",
+        "paliRoman": "Jitindriyo muni sukhaṃ vasati.",
+        "translateMm": "ဣန္ဒြေကို အောင်နိုင်ပြီးသော ရဟန်းသည် ချမ်းသာစွာ နေရ၏။",
+        "translateEn": "The sage who has mastered the senses lives happily."
+      }
+    },
+    {
+      "paliMm": "ဒီဃာယုကော",
+      "paliRoman": "dīghāyuko",
+      "translateMm": "အသက်ရှည်သူ (ဒီဃ + အာယု)",
+      "translateEn": "long-lived (dīgha + āyu)",
+      "example": {
+        "paliMm": "တွံ ဒီဃာယုကော ဟောဟိ။",
+        "paliRoman": "Tvaṃ dīghāyuko hohi.",
+        "translateMm": "သင်သည် အသက်ရှည်သူ ဖြစ်ပါစေ။",
+        "translateEn": "May you be long-lived."
+      }
+    },
+    {
+      "paliMm": "သန္တစိတ္တော",
+      "paliRoman": "santacitto",
+      "translateMm": "ငြိမ်းချမ်းသော စိတ်ရှိသူ (သန္တ + စိတ္တ)",
+      "translateEn": "peaceful-minded (santa + citta)",
+      "example": {
+        "paliMm": "သန္တစိတ္တော ပုရိသော န ကုဇ္ဈတိ။",
+        "paliRoman": "Santacitto puriso na kujjhati.",
+        "translateMm": "ငြိမ်းချမ်းသောစိတ်ရှိသူသည် အမျက်မထွက်။",
+        "translateEn": "A peaceful-minded person does not get angry."
+      }
+    },
+    {
+      "paliMm": "ဝီတရာဂေါ",
+      "paliRoman": "vītarāgo",
+      "translateMm": "ရာဂကင်းပြီးသူ (ဝီတ + ရာဂ)",
+      "translateEn": "free from passion (vīta + rāga)",
+      "example": {
+        "paliMm": "အရဟာ ဝီတရာဂေါ ဟောတိ။",
+        "paliRoman": "Arahā vītarāgo hoti.",
+        "translateMm": "ရဟန္တာပုဂ္ဂိုလ်သည် ရာဂကင်းပြီး ဖြစ်တော်မူ၏။",
+        "translateEn": "An arahant is free from passion."
+      }
+    },
+    {
+      "paliMm": "ကတညူ",
+      "paliRoman": "kataññū",
+      "translateMm": "ကျေးဇူးသိတတ်သူ (ကတ + ညူ)",
+      "translateEn": "grateful person (kata + ñū)",
+      "example": {
+        "paliMm": "ကတညူ ပုဂ္ဂလော ဒုလ္လဘော လောကသ္မိံ။",
+        "paliRoman": "Kataññū puggalo dullabho lokasmiṃ.",
+        "translateMm": "ကျေးဇူးသိတတ်သူသည် လောက၌ ရခဲ၏။",
+        "translateEn": "A grateful person is rare in the world."
+      }
+    },
+    {
+      "paliMm": "အနာထော",
+      "paliRoman": "anātho",
+      "translateMm": "ကိုးကွယ်ရာမဲ့သူ (န + နာထ)",
+      "translateEn": "helpless / without protector (na + nātha)",
+      "example": {
+        "paliMm": "သပ္ပုရိသော အနာထာနံ ဒါနံ ဒေတိ။",
+        "paliRoman": "Sappuriso anāthānaṃ dānaṃ deti.",
+        "translateMm": "သူတော်ကောင်းသည် ကိုးကွယ်ရာမဲ့သူတို့အား ပေးကမ်း၏။",
+        "translateEn": "A good person gives charity to the helpless."
+      }
+    }
+  ]
+}

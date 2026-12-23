@@ -1,0 +1,12 @@
+{
+  "titleMm": "တဒ္ဓိတ်ပုဒ်များ",
+  "titleEn": "Secondary Derivatives (Taddhita)",
+  "icon": "auto_awesome_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-bhava-abstract.json",
+    "subcategories/02-assatthi-possessive.json",
+    "subcategories/03-sambandha-relational.json",
+    "subcategories/04-pakati-made-of.json",
+    "subcategories/05-visesa-comparative.json"
+  ]
+}

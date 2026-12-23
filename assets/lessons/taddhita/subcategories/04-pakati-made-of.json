@@ -1,0 +1,80 @@
+{
+  "titleMm": "ပကတိတဒ္ဓိတ် (-မယ — ဖြင့်ပြီးသော)",
+  "titleEn": "Material Derivatives (Pakati: -maya)",
+  "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နောက်၌ '-မယ' ပစ္စည်းဆက်၍ 'ထိုအရာဖြင့် ပြုလုပ်ထားသော / ထိုအရာဖြင့် ပြီးသော' ဟူသော အနက်ကို ဖော်ပြသော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — သုဝဏ္ဏ + မယ = သုဝဏ္ဏမယံ (ရွှေဖြင့်ပြီးသော)၊ မနော + မယ = မနောမယံ (စိတ်ဖြင့်ပြီးသော)။",
+  "descriptionEn": "Concept — Adds -maya to nouns to express 'made of', 'consisting of', or 'produced by'.\nExample — suvaṇṇa + maya → suvaṇṇamaya (made of gold); mano + maya → manomaya (mind-made).",
+  "vocabList": [
+    {
+      "paliMm": "သုဝဏ္ဏမယံ",
+      "paliRoman": "suvaṇṇamayaṃ",
+      "translateMm": "ရွှေဖြင့်ပြီးသော (သုဝဏ္ဏ + မယ)",
+      "translateEn": "made of gold (suvaṇṇa + maya)",
+      "example": {
+        "paliMm": "ဣဒံ ဘာဇနံ သုဝဏ္ဏမယံ ဟောတိ။",
+        "paliRoman": "Idaṃ bhājanaṃ suvaṇṇamayaṃ hoti.",
+        "translateMm": "ဤခွက်သည် ရွှေဖြင့်ပြီးသောခွက် ဖြစ်၏။",
+        "translateEn": "This vessel is made of gold."
+      }
+    },
+    {
+      "paliMm": "မနောမယံ",
+      "paliRoman": "manomayaṃ",
+      "translateMm": "စိတ်ဖြင့်ပြီးသော (မနော + မယ)",
+      "translateEn": "mind-made (mano + maya)",
+      "example": {
+        "paliMm": "ဓမ္မာ မနောမယာ ဟောန္တိ။",
+        "paliRoman": "Dhammā manomayā honti.",
+        "translateMm": "တရားတို့သည် စိတ်ဖြင့်ပြီးကုန်၏။",
+        "translateEn": "Mental phenomena are mind-made."
+      }
+    },
+    {
+      "paliMm": "ဒါရုမယံ",
+      "paliRoman": "dārumayaṃ",
+      "translateMm": "သစ်သားဖြင့်ပြီးသော (ဒါရု + မယ)",
+      "translateEn": "made of wood (dāru + maya)",
+      "example": {
+        "paliMm": "တံ အာသနံ ဒါရုမယံ ဟောတိ။",
+        "paliRoman": "Taṃ āsanaṃ dārumayaṃ hoti.",
+        "translateMm": "ထိုထိုင်ခုံသည် သစ်သားဖြင့်ပြီး၏။",
+        "translateEn": "That seat is made of wood."
+      }
+    },
+    {
+      "paliMm": "မတ္တိကာမယံ",
+      "paliRoman": "mattikāmayaṃ",
+      "translateMm": "မြေဖြင့်ပြီးသော (မတ္တိကာ + မယ)",
+      "translateEn": "made of clay (mattikā + maya)",
+      "example": {
+        "paliMm": "ဃဋော မတ္တိကာမယော ဟောတိ။",
+        "paliRoman": "Ghaṭo mattikāmayo hoti.",
+        "translateMm": "ရေအိုးသည် မြေဖြင့်ပြီး၏။",
+        "translateEn": "The water pot is made of clay."
+      }
+    },
+    {
+      "paliMm": "ပုညမယံ",
+      "paliRoman": "puññamayaṃ",
+      "translateMm": "ကုသိုလ်ဖြင့်ပြီးသော (ပုည + မယ)",
+      "translateEn": "consisted of merit (puñña + maya)",
+      "example": {
+        "paliMm": "ဒါနမယံ ကုသလံ သုခံ အာဝဟတိ။",
+        "paliRoman": "Dānamayaṃ kusalaṃ sukhaṃ āvahati.",
+        "translateMm": "ဒါနဖြင့်ပြီးသော ကုသိုလ်သည် ချမ်းသာကို ဆောင်၏။",
+        "translateEn": "Wholesomeness born of generosity brings happiness."
+      }
+    },
+    {
+      "paliMm": "ဘာဝနာမယံ",
+      "paliRoman": "bhāvanāmayaṃ",
+      "translateMm": "ဘာဝနာဖြင့်ပြီးသော (ဘာဝနာ + မယ)",
+      "translateEn": "developed through meditation (bhāvanā + maya)",
+      "example": {
+        "paliMm": "ဘာဝနာမယာ ပညာ ဥတ္တမာ ဟောတိ။",
+        "paliRoman": "Bhāvanāmayā paññā uttamā hoti.",
+        "translateMm": "ဘာဝနာဖြင့်ပြီးသော ပညာသည် အမြတ်ဆုံး ဖြစ်၏။",
+        "translateEn": "Wisdom developed through meditation is supreme."
+      }
+    }
+  ]
+}

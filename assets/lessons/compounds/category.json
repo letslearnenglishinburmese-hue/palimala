@@ -1,0 +1,13 @@
+{
+  "titleMm": "သမာသ်ပုဒ်များ",
+  "titleEn": "Compound Words (Samāsa)",
+  "icon": "category_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-kammadharaya.json",
+    "subcategories/02-tappurisa.json",
+    "subcategories/03-dvanda.json",
+    "subcategories/04-bahubbihi.json",
+    "subcategories/05-digu.json",
+    "subcategories/06-abyayibhava.json"
+  ]
+}

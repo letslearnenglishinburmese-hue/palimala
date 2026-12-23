@@ -1,0 +1,92 @@
+{
+  "titleMm": "စိတ်ခံစားမှုနှင့် ဓမ္မဓာတ်များ",
+  "titleEn": "Roots of Mind, Emotion & Dhamma",
+  "descriptionMm": "သဘောတရား — သမထ၊ ဝိပဿနာ၊ သတိ၊ သမာဓိ၊ မုတ္တိ စသည့် ဗုဒ္ဓဘာသာ၏ အနှစ်သာရဝေါဟာရများ ပေါက်ဖွားရာ အဓိကဓာတ်များ ဖြစ်သည်။",
+  "descriptionEn": "Concept — Core roots behind key Buddhist spiritual terms such as samatha, sati, jhāna, vimutti, and dhamma.",
+  "vocabList": [
+    {
+      "paliMm": "√ဓရ်",
+      "paliRoman": "√dhar",
+      "translateMm": "ဆောင်ခြင်း / ထိန်းသိမ်းခြင်း",
+      "translateEn": "to hold / to uphold",
+      "example": {
+        "paliMm": "ဓာရေတိ • ဓမ္မော • ဓာရဏံ • ဝိနယဓရော",
+        "paliRoman": "dhāreti • dhammo • dhāraṇaṃ • vinayadharo",
+        "translateMm": "ဆောင်၏ • တရားတော် • မှတ်ဆောင်ခြင်း • ဝိနည်းဆောင်ပုဂ္ဂိုလ်",
+        "translateEn": "holds • Dhamma • bearing in mind • expert in Vinaya"
+      }
+    },
+    {
+      "paliMm": "√သမ်",
+      "paliRoman": "√sam",
+      "translateMm": "ငြိမ်းအေးခြင်း",
+      "translateEn": "to become calm / peaceful",
+      "example": {
+        "paliMm": "သမ္မတိ • သန္တော • သန္တိ • သမထော • သမဏော",
+        "paliRoman": "sammati • santo • santi • samatho • samaṇo",
+        "translateMm": "ငြိမ်း၏ • ငြိမ်းချမ်းသော • ငြိမ်းချမ်းမှု • သမထ • ရဟန်း",
+        "translateEn": "calms down • peaceful • peace • calm meditation • monk"
+      }
+    },
+    {
+      "paliMm": "√မုစ်",
+      "paliRoman": "√muc",
+      "translateMm": "လွတ်မြောက်ခြင်း",
+      "translateEn": "to release / to free",
+      "example": {
+        "paliMm": "မုဉ္စတိ • မုတ္တော • ဝိမုတ္တိ • မောက္ခော",
+        "paliRoman": "muñcati • mutto • vimutti • mokkho",
+        "translateMm": "လွှတ်၏ • လွတ်မြောက်ပြီး • ဝိမုတ္တိ • နိဗ္ဗာန်လွတ်မြောက်မှု",
+        "translateEn": "releases • freed • liberation • deliverance"
+      }
+    },
+    {
+      "paliMm": "√ဈဲ / √ဈာ",
+      "paliRoman": "√jhā",
+      "translateMm": "ရှုမှတ်ခြင်း / ဈာန်ဝင်စားခြင်း",
+      "translateEn": "to meditate / to contemplate",
+      "example": {
+        "paliMm": "ဈာယတိ • ဈာနံ • ဈာယီ",
+        "paliRoman": "jhāyati • jhānaṃ • jhāyī",
+        "translateMm": "ရှုမှတ်၏ • ဈာန် • ဈာန်ဝင်စားသူ",
+        "translateEn": "meditates • meditative absorption • meditator"
+      }
+    },
+    {
+      "paliMm": "√တုသ်",
+      "paliRoman": "√tus",
+      "translateMm": "နှစ်သက်ရောင့်ရဲခြင်း",
+      "translateEn": "to be pleased / content",
+      "example": {
+        "paliMm": "တုဿတိ • တုဋ္ဌော • သန္တုဋ္ဌိ • သန္တောသော",
+        "paliRoman": "tussati • tuṭṭho • santuṭṭhi • santoso",
+        "translateMm": "ဝမ်းမြောက်၏ • ဝမ်းမြောက်သော • ရောင့်ရဲမှု • ကျေနပ်မှု",
+        "translateEn": "rejoices • pleased • contentment • satisfaction"
+      }
+    },
+    {
+      "paliMm": "√သရ်",
+      "paliRoman": "√sar",
+      "translateMm": "အောက်မေ့သတိရခြင်း",
+      "translateEn": "to remember / to be mindful",
+      "example": {
+        "paliMm": "သရတိ • သတိ • အနုဿတိ • သတိပဋ္ဌာနံ",
+        "paliRoman": "sarati • sati • anussati • satipaṭṭhānaṃ",
+        "translateMm": "အောက်မေ့၏ • သတိ • အနုဿတိ • သတိပဋ္ဌာန်",
+        "translateEn": "remembers • mindfulness • recollection • foundation of mindfulness"
+      }
+    },
+    {
+      "paliMm": "√ဇိ",
+      "paliRoman": "√ji",
+      "translateMm": "အောင်မြင်ခြင်း",
+      "translateEn": "to conquer / to win",
+      "example": {
+        "paliMm": "ဇိနာတိ • ဇိတော • ဇယော • ဇိနော • ဝိဇယော",
+        "paliRoman": "jināti • jito • jayo • jino • vijayo",
+        "translateMm": "အောင်၏ • အောင်ပြီး • အောင်မြင်မှု • မာရ်အောင်မြတ်စွာဘုရား • အောင်ပွဲ",
+        "translateEn": "conquers • conquered • victory • conqueror/Buddha • triumph"
+      }
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "titleMm": "ကိတ်ပုဒ်များ",
+  "titleEn": "Participles & Verbal Derivatives (Kita)",
+  "icon": "auto_awesome_mosaic_rounded",
+  "subCategories": [
+    {
+      "titleMm": "ပစ္စုပ္ပန်ကိတ် (-န္တ / -မာန — နေသော)",
+      "titleEn": "Present Participles (-nta / -māna)",
+      "descriptionMm": "သဘောတရား — ကြိယာအရင်းနောက်၌ '-န္တ' သို့မဟုတ် '-မာန' ပစ္စည်းသက်၍ 'ပြုလုပ်နေသော / ပြုလုပ်စဉ်' ဟူသော အနက်ဖြင့် နာမဝိသေသနကဲ့သို့ လိင်၊ ဝုစ်၊ ဝိဘတ်ညှိ၍ သုံးသော ကိတ်ပုဒ်ဖြစ်သည်။\nဥပမာ — ဂစ္ဆ + န္တ = ဂစ္ဆန္တော (သွားနေသော)၊ ပစ + မာန = ပစမာနာ (ချက်ပြုတ်နေသော)။",
+      "descriptionEn": "Concept — Adds -nta or -māna to a present verb stem to express an ongoing action ('doing / while doing'), declining like an adjective to agree with its noun.\nExample — gaccha + nta → gacchanto (going / while going).",
+      "vocabList": [
+        {
+          "paliMm": "ဂစ္ဆန္တော",
+          "paliRoman": "gacchanto",
+          "translateMm": "သွားနေသော (√ဂမ် + န္တ)",
+          "translateEn": "going (√gam + nta)",
+          "example": {
+            "paliMm": "ဂစ္ဆန္တော ပုရိသော ဓမ္မံ စိန္တေတိ။",
+            "paliRoman": "Gacchanto puriso dhammaṃ cinteti.",
+            "translateMm": "သွားနေသော ယောက်ျားသည် တရားကို ဆင်ခြင်၏။",
+            "translateEn": "The man reflects on the Dhamma while walking."
+          }
+        },
+        {
+          "paliMm": "ပဌန္တော",
+          "paliRoman": "paṭhanto",
+          "translateMm": "ဖတ်နေသော (√ပဌ် + န္တ)",
+          "translateEn": "reading (√paṭh + nta)",
+          "example": {
+            "paliMm": "ပေါတ္ထကံ ပဌန္တော သိဿော တုဿတိ။",
+            "paliRoman": "Potthakaṃ paṭhanto sisso tussati.",
+            "translateMm": "စာအုပ်ဖတ်နေသော တပည့်သည် ဝမ်းမြောက်၏။",
+            "translateEn": "The student reading the book is glad."
+          }
+        },
+        {
+          "paliMm": "သုဏန္တော",
+          "paliRoman": "suṇanto",
+          "translateMm": "နားထောင်နေသော (√သု + န္တ)",
+          "translateEn": "listening (√su + nta)",
+          "example": {
+            "paliMm": "ဓမ္မံ သုဏန္တော ဥပါသကော ပီတိံ လဘတိ။",
+            "paliRoman": "Dhammaṃ suṇanto upāsako pītiṃ labhati.",
+            "translateMm": "တရားနာနေသော ဥပါသကာသည် ပီတိကို ရ၏။",
+            "translateEn": "The devotee listening to the Dhamma experiences joy."
+          }
+        },
+        {
+          "paliMm": "ပစမာနာ",
+          "paliRoman": "pacamānā",
+          "translateMm": "ချက်ပြုတ်နေသော (ဣတ္ထိလိင်: √ပစ် + မာန)",
+          "translateEn": "cooking (fem.: √pac + māna)",
+          "example": {
+            "paliMm": "ဘတ္တံ ပစမာနာ မာတာ ဂီတံ ဂါယတိ။",
+            "paliRoman": "Bhattaṃ pacamānā mātā gītaṃ gāyati.",
+            "translateMm": "ထမင်းချက်နေသော အမိသည် သီချင်းဆို၏။",
+            "translateEn": "The mother sings while cooking rice."
+          }
+        },
+        {
+          "paliMm": "ဒေသေန္တော",
+          "paliRoman": "desento",
+          "translateMm": "ဟောကြားနေသော (√ဒိသ် + ေ + န္တ)",
+          "translateEn": "teaching / preaching (√dis + e + nta)",
+          "example": {
+            "paliMm": "ဓမ္မံ ဒေသေန္တော ဘိက္ခု အာသနေ နိသီဒတိ။",
+            "paliRoman": "Dhammaṃ desento bhikkhu āsane nisīdati.",
+            "translateMm": "တရားဟောနေသော ရဟန်းသည် နေရာ၌ ထိုင်တော်မူ၏။",
+            "translateEn": "The monk teaching the Dhamma sits on the seat."
+          }
+        },
+        {
+          "paliMm": "ဘုဉ္ဇမာနော",
+          "paliRoman": "bhuñjamāno",
+          "translateMm": "စားသောက်နေသော (√ဘုဇ် + မာန)",
+          "translateEn": "eating (√bhuj + māna)",
+          "example": {
+            "paliMm": "ဩဒနံ ဘုဉ္ဇမာနော ဒါရကော န ဘာသတိ။",
+            "paliRoman": "Odanaṃ bhuñjamāno dārako na bhāsati.",
+            "translateMm": "ထမင်းစားနေသော ကလေးသည် စကားမပြော။",
+            "translateEn": "The child does not speak while eating."
+          }
+        },
+        {
+          "paliMm": "နိသီဒန္တော",
+          "paliRoman": "nisīdanto",
+          "translateMm": "ထိုင်နေသော (နိ + √သဒ် + န္တ)",
+          "translateEn": "sitting (ni + √sad + nta)",
+          "example": {
+            "paliMm": "ရုက္ခမူလေ နိသီဒန္တော ယောဂီ ဘာဝနံ ဘာဝေတိ။",
+            "paliRoman": "Rukkhamūle nisīdanto yogī bhāvanaṃ bhāveti.",
+            "translateMm": "သစ်ပင်ရင်း၌ ထိုင်နေသော ယောဂီသည် ဘာဝနာပွားများ၏။",
+            "translateEn": "Sitting at the foot of the tree, the meditator practices meditation."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အတိတ်ကိတ် (-တ / -န — ပြီးသော / အပ်သော)",
+      "titleEn": "Past Participles (-ta / -na)",
+      "descriptionMm": "သဘောတရား — ဓာတ်နောက်၌ '-တ' သို့မဟုတ် '-န' ပစ္စည်းသက်၍ ပြီးဆုံးသွားသော အတိတ်ကာလကို ပြသည်။ အကမ္မကဓာတ် (ဥပမာ ဂတော — သွားပြီးသော) တွင် ကတ္တားအနက်၊ သကမ္မကဓာတ် (ဥပမာ ကတံ — ပြုအပ်ပြီးသော) တွင် ကံအနက် ဟောလေ့ရှိသည်။",
+      "descriptionEn": "Concept — Adds -ta or -na to a verb root to show completed action. With intransitive roots it is active (gato = gone); with transitive roots it is usually passive (kataṃ = done).",
+      "vocabList": [
+        {
+          "paliMm": "ဂတော",
+          "paliRoman": "gato",
+          "translateMm": "သွားပြီးသော (√ဂမ် + တ)",
+          "translateEn": "gone (√gam + ta)",
+          "example": {
+            "paliMm": "သော ဂါမံ ဂတော ဟောတိ။",
+            "paliRoman": "So gāmaṃ gato hoti.",
+            "translateMm": "သူသည် ရွာသို့ သွားပြီးပြီ။",
+            "translateEn": "He has gone to the village."
+          }
+        },
+        {
+          "paliMm": "ကတံ",
+          "paliRoman": "kataṃ",
+          "translateMm": "ပြုအပ်ပြီးသော (√ကရ် + တ)",
+          "translateEn": "done / made (√kar + ta)",
+          "example": {
+            "paliMm": "မယာ ကုသလံ ကမ္မံ ကတံ။",
+            "paliRoman": "Mayā kusalaṃ kammaṃ kataṃ.",
+            "translateMm": "ငါသည် ကုသိုလ်ကံကို ပြုအပ်ပြီးပြီ။",
+            "translateEn": "A wholesome deed was done by me."
+          }
+        },
+        {
+          "paliMm": "ဒိဋ္ဌော",
+          "paliRoman": "diṭṭho",
+          "translateMm": "မြင်အပ်ပြီးသော (√ဒိသ် + တ)",
+          "translateEn": "seen (√dis + ta)",
+          "example": {
+            "paliMm": "တေန ဗုဒ္ဓေါ ဒိဋ္ဌော။",
+            "paliRoman": "Tena buddho diṭṭho.",
+            "translateMm": "သူသည် မြတ်စွာဘုရားကို ဖူးမြင်အပ်ပြီးပြီ။",
+            "translateEn": "The Buddha was seen by him."
+          }
+        },
+        {
+          "paliMm": "သုတံ",
+          "paliRoman": "sutaṃ",
+          "translateMm": "ကြားအပ်ပြီးသော (√သု + တ)",
+          "translateEn": "heard (√su + ta)",
+          "example": {
+            "paliMm": "ဧဝံ မေ သုတံ။",
+            "paliRoman": "Evaṃ me sutaṃ.",
+            "translateMm": "ဤသို့ ငါသည် ကြားနာအပ်ခဲ့ပြီ။",
+            "translateEn": "Thus have I heard."
+          }
+        },
+        {
+          "paliMm": "ဒိန္နံ",
+          "paliRoman": "dinnaṃ",
+          "translateMm": "ပေးလှူအပ်ပြီးသော (√ဒါ + န)",
+          "translateEn": "given (√dā + na)",
+          "example": {
+            "paliMm": "ဥပါသကေန ဒါနံ ဒိန္နံ။",
+            "paliRoman": "Upāsakena dānaṃ dinnaṃ.",
+            "translateMm": "ဥပါသကာသည် အလှူကို ပေးလှူအပ်ပြီးပြီ။",
+            "translateEn": "Charity was given by the lay devotee."
+          }
+        },
+        {
+          "paliMm": "ဘူတော",
+          "paliRoman": "bhūto",
+          "translateMm": "ဖြစ်ပြီးသော (√ဘူ + တ)",
+          "translateEn": "become / existed (√bhū + ta)",
+          "example": {
+            "paliMm": "သော ပဏ္ဍိတော ဘူတော ဟောတိ။",
+            "paliRoman": "So paṇḍito bhūto hoti.",
+            "translateMm": "သူသည် ပညာရှိ ဖြစ်ပြီးပြီ။",
+            "translateEn": "He has become wise."
+          }
+        },
+        {
+          "paliMm": "လိခိတံ",
+          "paliRoman": "likhitaṃ",
+          "translateMm": "ရေးသားအပ်ပြီးသော (√လိခ် + ဣတ)",
+          "translateEn": "written (√likh + ita)",
+          "example": {
+            "paliMm": "သိဿေန ဣဒံ ပေါတ္ထကံ လိခိတံ။",
+            "paliRoman": "Sissena idaṃ potthakaṃ likhitaṃ.",
+            "translateMm": "တပည့်သည် ဤစာအုပ်ကို ရေးသားအပ်ပြီးပြီ။",
+            "translateEn": "This book was written by the student."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "တွာပစ္စည်းကိတ် (-တွာ / -ယ — ပြီး၍)",
+      "titleEn": "Absolutives / Gerunds (-tvā / -ya)",
+      "descriptionMm": "သဘောတရား — ကတ္တားတစ်ဦးတည်းက အလုပ်နှစ်ခု ဆက်တိုက်ပြုလုပ်ရာတွင် ရှေးဦးစွာပြီးသော ကြိယာကို '-တွာ' သို့မဟုတ် '-ယ' ပစ္စည်းသက်၍ ရေးသည်။ လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းသော အဗျယကိတ် ဖြစ်သည်။\nဥပမာ — ဂန္တွာ (သွား၍)၊ အာဒါယ (ယူ၍)။",
+      "descriptionEn": "Concept — Indeclinable verbal forms ending in -tvā or -ya indicating an action completed prior to the main verb ('having done').\nExample — gantvā (having gone), ādāya (having taken).",
+      "vocabList": [
+        {
+          "paliMm": "ဂန္တွာ",
+          "paliRoman": "gantvā",
+          "translateMm": "သွားပြီး၍ (√ဂမ် + တွာ)",
+          "translateEn": "having gone (√gam + tvā)",
+          "example": {
+            "paliMm": "သော ဝိဟာရံ ဂန္တွာ ဗုဒ္ဓံ ဝန္ဒတိ။",
+            "paliRoman": "So vihāraṃ gantvā buddhaṃ vandati.",
+            "translateMm": "သူသည် ကျောင်းသို့ သွားပြီး၍ ဘုရားရှိခိုး၏။",
+            "translateEn": "Having gone to the monastery, he pays homage to the Buddha."
+          }
+        },
+        {
+          "paliMm": "ကတွာ",
+          "paliRoman": "katvā",
+          "translateMm": "ပြုလုပ်ပြီး၍ (√ကရ် + တွာ)",
+          "translateEn": "having done (√kar + tvā)",
+          "example": {
+            "paliMm": "ကုသလံ ကတွာ သော သုခံ လဘတိ။",
+            "paliRoman": "Kusalaṃ katvā so sukhaṃ labhati.",
+            "translateMm": "ကုသိုလ်ပြုပြီး၍ သူသည် ချမ်းသာကို ရ၏။",
+            "translateEn": "Having done good, he gains happiness."
+          }
+        },
+        {
+          "paliMm": "သုတွာ",
+          "paliRoman": "sutvā",
+          "translateMm": "ကြားနာပြီး၍ (√သု + တွာ)",
+          "translateEn": "having heard (√su + tvā)",
+          "example": {
+            "paliMm": "ဓမ္မံ သုတွာ ဥပါသကာ တုဿန္တိ။",
+            "paliRoman": "Dhammaṃ sutvā upāsakā tussanti.",
+            "translateMm": "တရားနာပြီး၍ ဥပါသကာတို့ ဝမ်းမြောက်ကြကုန်၏။",
+            "translateEn": "Having heard the Dhamma, the lay devotees rejoice."
+          }
+        },
+        {
+          "paliMm": "ဒိသွာ",
+          "paliRoman": "disvā",
+          "translateMm": "မြင်ပြီး၍ (√ဒိသ် + တွာ)",
+          "translateEn": "having seen (√dis + tvā)",
+          "example": {
+            "paliMm": "မိတ္တံ ဒိသွာ အဟံ ဟသာမိ။",
+            "paliRoman": "Mittaṃ disvā ahaṃ hasāmi.",
+            "translateMm": "မိတ်ဆွေကို မြင်၍ ငါ ပြုံးရယ်၏။",
+            "translateEn": "Having seen my friend, I smile."
+          }
+        },
+        {
+          "paliMm": "ဒတွာ",
+          "paliRoman": "datvā",
+          "translateMm": "ပေးလှူပြီး၍ (√ဒါ + တွာ)",
+          "translateEn": "having given (√dā + tvā)",
+          "example": {
+            "paliMm": "ဘိက္ခုနော ဘတ္တံ ဒတွာ သာ ဝန္ဒတိ။",
+            "paliRoman": "Bhikkhuno bhattaṃ datvā sā vandati.",
+            "translateMm": "ရဟန်းအား ဆွမ်းလောင်းပြီး၍ သူမ ရှိခိုး၏။",
+            "translateEn": "Having offered food to the monk, she pays homage."
+          }
+        },
+        {
+          "paliMm": "အာဒါယ",
+          "paliRoman": "ādāya",
+          "translateMm": "ယူပြီး၍ (အာ + √ဒါ + ယ)",
+          "translateEn": "having taken (ā + √dā + ya)",
+          "example": {
+            "paliMm": "ဘိက္ခု ပတ္တံ အာဒါယ ဂါမံ ပဝိသတိ။",
+            "paliRoman": "Bhikkhu pattaṃ ādāya gāmaṃ pavisati.",
+            "translateMm": "ရဟန်းသည် သပိတ်ကို ယူ၍ ရွာသို့ ဝင်တော်မူ၏။",
+            "translateEn": "Having taken his bowl, the monk enters the village."
+          }
+        },
+        {
+          "paliMm": "ပဟာယ",
+          "paliRoman": "pahāya",
+          "translateMm": "ပယ်စွန့်ပြီး၍ (ပ + √ဟာ + ယ)",
+          "translateEn": "having abandoned (pa + √hā + ya)",
+          "example": {
+            "paliMm": "ကောဓံ ပဟာယ သော သုခံ သေတိ။",
+            "paliRoman": "Kodhaṃ pahāya so sukhaṃ seti.",
+            "translateMm": "အမျက်ဒေါသကို ပယ်စွန့်၍ သူသည် ချမ်းသာစွာ အိပ်ရ၏။",
+            "translateEn": "Having abandoned anger, he sleeps peacefully."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "တုံပစ္စည်းကိတ် (-တုံ — ခြင်းငှာ)",
+      "titleEn": "Infinitives (-tuṃ)",
+      "descriptionMm": "သဘောတရား — ဓာတ်နောက်၌ '-တုံ' ပစ္စည်းသက်၍ 'ပြုလုပ်ခြင်းငှာ / ပြုလုပ်ရန်' ဟူသော ရည်ရွယ်ချက်ကို ဖော်ပြသည်။ လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းဘဲ ဣစ္ဆတိ (အလိုရှိ၏)၊ သက္ကောတိ (တတ်နိုင်၏) တို့နှင့် တွဲသုံးလေ့ရှိသည်။",
+      "descriptionEn": "Concept — Indeclinable infinitive ending in -tuṃ expressing purpose ('to do / in order to'), frequently paired with verbs like icchati (wishes) and sakkoti (is able).",
+      "vocabList": [
+        {
+          "paliMm": "ဂန္တုံ",
+          "paliRoman": "gantuṃ",
+          "translateMm": "သွားခြင်းငှာ (√ဂမ် + တုံ)",
+          "translateEn": "to go (√gam + tuṃ)",
+          "example": {
+            "paliMm": "အဟံ ဝိဟာရံ ဂန္တုံ ဣစ္ဆာမိ။",
+            "paliRoman": "Ahaṃ vihāraṃ gantuṃ icchāmi.",
+            "translateMm": "ငါသည် ကျောင်းသို့ သွားခြင်းငှာ အလိုရှိ၏။",
+            "translateEn": "I wish to go to the monastery."
+          }
+        },
+        {
+          "paliMm": "ကာတုံ",
+          "paliRoman": "kātuṃ",
+          "translateMm": "ပြုလုပ်ခြင်းငှာ (√ကရ် + တုံ)",
+          "translateEn": "to do / to make (√kar + tuṃ)",
+          "example": {
+            "paliMm": "သော ပုညံ ကာတုံ ဝါယမတိ။",
+            "paliRoman": "So puññaṃ kātuṃ vāyamati.",
+            "translateMm": "သူသည် ကုသိုလ်ပြုခြင်းငှာ အားထုတ်၏။",
+            "translateEn": "He strives to perform wholesome deeds."
+          }
+        },
+        {
+          "paliMm": "သောတုံ",
+          "paliRoman": "sotuṃ",
+          "translateMm": "နာကြားခြင်းငှာ (√သု + တုံ)",
+          "translateEn": "to hear / listen (√su + tuṃ)",
+          "example": {
+            "paliMm": "မယံ ဓမ္မံ သောတုံ အာဂစ္ဆာမ။",
+            "paliRoman": "Mayaṃ dhammaṃ sotuṃ āgacchāma.",
+            "translateMm": "ငါတို့သည် တရားနာခြင်းငှာ လာကြကုန်၏။",
+            "translateEn": "We come to listen to the Dhamma."
+          }
+        },
+        {
+          "paliMm": "ဒါတုံ",
+          "paliRoman": "dātuṃ",
+          "translateMm": "ပေးလှူခြင်းငှာ (√ဒါ + တုံ)",
+          "translateEn": "to give (√dā + tuṃ)",
+          "example": {
+            "paliMm": "သာ ဒါနံ ဒါတုံ ဣစ္ဆတိ။",
+            "paliRoman": "Sā dānaṃ dātuṃ icchati.",
+            "translateMm": "သူမသည် အလှူပေးခြင်းငှာ အလိုရှိ၏။",
+            "translateEn": "She wishes to give charity."
+          }
+        },
+        {
+          "paliMm": "ပဌိတုံ",
+          "paliRoman": "paṭhituṃ",
+          "translateMm": "ဖတ်ရှုခြင်းငှာ (√ပဌ် + ဣတုံ)",
+          "translateEn": "to read (√paṭh + ituṃ)",
+          "example": {
+            "paliMm": "ဒါရကော ပေါတ္ထကံ ပဌိတုံ သက္ကောတိ။",
+            "paliRoman": "Dārako potthakaṃ paṭhituṃ sakkoti.",
+            "translateMm": "ကလေးသည် စာအုပ်ဖတ်တတ်၏။",
+            "translateEn": "The child is able to read the book."
+          }
+        },
+        {
+          "paliMm": "ဒဋ္ဌုံ",
+          "paliRoman": "daṭṭhuṃ",
+          "translateMm": "မြင်ခြင်းငှာ (√ဒိသ် + တုံ)",
+          "translateEn": "to see (√dis + tuṃ)",
+          "example": {
+            "paliMm": "ဥပါသကော ထေရံ ဒဋ္ဌုံ ဂစ္ဆတိ။",
+            "paliRoman": "Upāsako theraṃ daṭṭhuṃ gacchati.",
+            "translateMm": "ဥပါသကာသည် မထေရ်ကို ဖူးမြင်ခြင်းငှာ သွား၏။",
+            "translateEn": "The lay devotee goes to see the elder."
+          }
+        },
+        {
+          "paliMm": "ဉာတုံ",
+          "paliRoman": "ñātuṃ",
+          "translateMm": "သိခြင်းငှာ (√ဉာ + တုံ)",
+          "translateEn": "to know (√ñā + tuṃ)",
+          "example": {
+            "paliMm": "သိဿော သစ္စံ ဉာတုံ ပုစ္ဆတိ။",
+            "paliRoman": "Sisso saccaṃ ñātuṃ pucchati.",
+            "translateMm": "တပည့်သည် အမှန်ကို သိခြင်းငှာ မေးမြန်း၏။",
+            "translateEn": "The student asks in order to know the truth."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "တဗ္ဗ / အနီယကိတ် (-တဗ္ဗ / -အနီယ — အပ်သော)",
+      "titleEn": "Gerundives / Future Passive Participles (-tabba / -anīya)",
+      "descriptionMm": "သဘောတရား — ဓာတ်နောက်၌ '-တဗ္ဗ' သို့မဟုတ် '-အနီယ' ပစ္စည်းသက်၍ 'ပြုသင့်အပ်သော / ပြုထိုက်သော' ဟူသော တာဝန်နှင့် ထိုက်တန်မှုကို ပြသည်။ ကမ္မဝါစကအနက်ဖြစ်၍ ပြုလုပ်သူက တတိယာဝိဘတ်ဖြင့် လိုက်လေ့ရှိသည်။",
+      "descriptionEn": "Concept — Adds -tabba or -anīya to express obligation or worthiness ('ought to be done / worthy of being done'). Passive in sense, taking an instrumental agent.",
+      "vocabList": [
+        {
+          "paliMm": "ကာတဗ္ဗံ",
+          "paliRoman": "kātabbaṃ",
+          "translateMm": "ပြုသင့်အပ်သော (√ကရ် + တဗ္ဗ)",
+          "translateEn": "ought to be done (√kar + tabba)",
+          "example": {
+            "paliMm": "အမှေဟိ ကုသလံ ကမ္မံ ကာတဗ္ဗံ။",
+            "paliRoman": "Amhehi kusalaṃ kammaṃ kātabbaṃ.",
+            "translateMm": "ငါတို့သည် ကုသိုလ်ကံကို ပြုသင့်အပ်၏။",
+            "translateEn": "Wholesome deeds ought to be done by us."
+          }
+        },
+        {
+          "paliMm": "ဘာသိတဗ္ဗံ",
+          "paliRoman": "bhāsitabbaṃ",
+          "translateMm": "ပြောဆိုသင့်အပ်သော (√ဘာသ် + ဣတဗ္ဗ)",
+          "translateEn": "should be spoken (√bhās + itabba)",
+          "example": {
+            "paliMm": "သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
+            "paliRoman": "Sadā saccaṃ bhāsitabbaṃ.",
+            "translateMm": "အခါခပ်သိမ်း မှန်ကန်သောစကားကို ပြောဆိုအပ်၏။",
+            "translateEn": "The truth should always be spoken."
+          }
+        },
+        {
+          "paliMm": "ရက္ခိတဗ္ဗံ",
+          "paliRoman": "rakkhitabbaṃ",
+          "translateMm": "စောင့်ရှောက်အပ်သော (√ရက္ခ် + ဣတဗ္ဗ)",
+          "translateEn": "should be guarded (√rakkh + itabba)",
+          "example": {
+            "paliMm": "သီလံ အပ္ပမာဒေန ရက္ခိတဗ္ဗံ။",
+            "paliRoman": "Sīlaṃ appamādena rakkhitabbaṃ.",
+            "translateMm": "သီလကို မမေ့မလျော့ စောင့်ထိန်းအပ်၏။",
+            "translateEn": "Virtue should be guarded with diligence."
+          }
+        },
+        {
+          "paliMm": "ဒဿနီယော",
+          "paliRoman": "dassanīyo",
+          "translateMm": "ရှုမြင်ထိုက်သော / ကြည်ညိုဖွယ်ကောင်းသော (√ဒိသ် + အနီယ)",
+          "translateEn": "worth seeing / pleasant to behold (√dis + anīya)",
+          "example": {
+            "paliMm": "ဝိဟာရော အတိဝိယ ဒဿနီယော ဟောတိ။",
+            "paliRoman": "Vihāro ativiya dassanīyo hoti.",
+            "translateMm": "ကျောင်းတိုက်သည် အလွန် ကြည်ညိုဖွယ်ကောင်း၏။",
+            "translateEn": "The monastery is exceedingly pleasant to behold."
+          }
+        },
+        {
+          "paliMm": "ပူဇနီယော",
+          "paliRoman": "pūjanīyo",
+          "translateMm": "ပူဇော်ထိုက်သော (√ပူဇ် + အနီယ)",
+          "translateEn": "worthy of veneration (√pūj + anīya)",
+          "example": {
+            "paliMm": "မာတာပိတရော ပူဇနီယာ ဟောန္တိ။",
+            "paliRoman": "Mātāpitaro pūjanīyā honti.",
+            "translateMm": "မိဘနှစ်ပါးတို့သည် ပူဇော်ထိုက်သူများ ဖြစ်ကုန်၏။",
+            "translateEn": "Parents are worthy of veneration."
+          }
+        },
+        {
+          "paliMm": "သေဝိတဗ္ဗော",
+          "paliRoman": "sevitabbo",
+          "translateMm": "မှီဝဲဆည်းကပ်အပ်သော (√သေဝ် + ဣတဗ္ဗ)",
+          "translateEn": "should be associated with (√sev + itabba)",
+          "example": {
+            "paliMm": "ကလျာဏမိတ္တော သေဝိတဗ္ဗော ဟောတိ။",
+            "paliRoman": "Kalyāṇamitto sevitabbo hoti.",
+            "translateMm": "မိတ်ဆွေကောင်းကို မှီဝဲဆည်းကပ်အပ်၏။",
+            "translateEn": "A noble friend ought to be associated with."
+          }
+        },
+        {
+          "paliMm": "ပဟာတဗ္ဗော",
+          "paliRoman": "pahātabbo",
+          "translateMm": "ပယ်စွန့်အပ်သော (ပ + √ဟာ + တဗ္ဗ)",
+          "translateEn": "ought to be abandoned (pa + √hā + tabba)",
+          "example": {
+            "paliMm": "လောဘော စ ဒေါသော စ ပဟာတဗ္ဗာ။",
+            "paliRoman": "Lobho ca doso ca pahātabbā.",
+            "translateMm": "လောဘနှင့် ဒေါသတို့ကို ပယ်စွန့်အပ်ကုန်၏။",
+            "translateEn": "Greed and hatred ought to be abandoned."
+          }
+        }
+      ]
+    }
+  ]
+}

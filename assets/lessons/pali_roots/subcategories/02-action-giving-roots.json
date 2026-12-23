@@ -1,0 +1,92 @@
+{
+  "titleMm": "ပြုလုပ်ပေးကမ်းမှု ဓာတ်များ",
+  "titleEn": "Roots of Action, Giving & Becoming",
+  "descriptionMm": "သဘောတရား — ပါဠိစာပေတွင် အကြိမ်ရေအများဆုံး တွေ့ရသော ပြုလုပ်ခြင်း (√ကရ်)၊ ပေးလှူခြင်း (√ဒါ)၊ ဖြစ်ခြင်း (√ဘူ) စသည့် အခြေခံဓာတ်များနှင့် ၎င်းတို့၏ ပုဒ်ပွားများဖြစ်သည်။",
+  "descriptionEn": "Concept — The highest-frequency Pāḷi roots for doing, giving, taking, and becoming, along with their core derived words.",
+  "vocabList": [
+    {
+      "paliMm": "√ကရ်",
+      "paliRoman": "√kar",
+      "translateMm": "ပြုလုပ်ခြင်း",
+      "translateEn": "to do / to make",
+      "example": {
+        "paliMm": "ကရောတိ • ကတံ • ကတွာ • ကမ္မံ • ကာရကော",
+        "paliRoman": "karoti • kataṃ • katvā • kammaṃ • kārako",
+        "translateMm": "ပြု၏ • ပြုအပ်ပြီး • ပြု၍ • အလုပ်/ကံ • ပြုလုပ်သူ",
+        "translateEn": "does • done • having done • action/kamma • doer"
+      }
+    },
+    {
+      "paliMm": "√ဒါ",
+      "paliRoman": "√dā",
+      "translateMm": "ပေးလှူခြင်း",
+      "translateEn": "to give",
+      "example": {
+        "paliMm": "ဒေတိ • ဒိန္နံ • ဒါနံ • ဒါယကော • အာဒါယ",
+        "paliRoman": "deti • dinnaṃ • dānaṃ • dāyako • ādāya",
+        "translateMm": "ပေး၏ • ပေးပြီး • အလှူ • အလှူရှင် • ယူ၍",
+        "translateEn": "gives • given • charity • donor • having taken"
+      }
+    },
+    {
+      "paliMm": "√ဘူ",
+      "paliRoman": "√bhū",
+      "translateMm": "ဖြစ်ခြင်း",
+      "translateEn": "to be / to become",
+      "example": {
+        "paliMm": "ဘဝတိ • ဟောတိ • ဘူတော • ဘဝေါ • ဘာဝနာ",
+        "paliRoman": "bhavati • hoti • bhūto • bhavo • bhāvanā",
+        "translateMm": "ဖြစ်၏ • ဖြစ်၏ • ဖြစ်ပြီး • ဘဝ • ပွားများခြင်း",
+        "translateEn": "becomes • is • existed • existence • meditation"
+      }
+    },
+    {
+      "paliMm": "√ဂဟ်",
+      "paliRoman": "√gah",
+      "translateMm": "ယူခြင်း / သင်ယူခြင်း",
+      "translateEn": "to grasp / to take",
+      "example": {
+        "paliMm": "ဂဏှာတိ • ဂဟိတံ • ဥဂ္ဂဏှာတိ • သင်္ဂဟော",
+        "paliRoman": "gaṇhāti • gahitaṃ • uggaṇhāti • saṅgaho",
+        "translateMm": "ယူ၏ • ယူပြီး • သင်ယူ၏ • ချီးမြှောက်မှု",
+        "translateEn": "takes • grasped • learns • support/collection"
+      }
+    },
+    {
+      "paliMm": "√လဘ်",
+      "paliRoman": "√labh",
+      "translateMm": "ရရှိခြင်း",
+      "translateEn": "to obtain / to gain",
+      "example": {
+        "paliMm": "လဘတိ • လဒ္ဓံ • လာဘော • ဒုလ္လဘော",
+        "paliRoman": "labhati • laddhaṃ • lābho • dullabho",
+        "translateMm": "ရ၏ • ရပြီး • လာဘ် • ရခဲသော",
+        "translateEn": "gains • obtained • gain • hard to obtain"
+      }
+    },
+    {
+      "paliMm": "√ဟရ်",
+      "paliRoman": "√har",
+      "translateMm": "ဆောင်ယူခြင်း",
+      "translateEn": "to carry / to bring",
+      "example": {
+        "paliMm": "ဟရတိ • အာဟရတိ • အာဟာရော • ဝိဟာရော",
+        "paliRoman": "harati • āharati • āhāro • vihāro",
+        "translateMm": "ဆောင်၏ • ယူလာ၏ • အာဟာရ • ကျောင်း/နေထိုင်ခြင်း",
+        "translateEn": "carries • brings • food • monastery/abiding"
+      }
+    },
+    {
+      "paliMm": "√ဟာ",
+      "paliRoman": "√hā",
+      "translateMm": "စွန့်ပယ်ခြင်း",
+      "translateEn": "to abandon / to leave",
+      "example": {
+        "paliMm": "ဇဟတိ • ပဟာယ • ပဟီနော • ပဟာနံ",
+        "paliRoman": "jahati • pahāya • pahīno • pahānaṃ",
+        "translateMm": "စွန့်၏ • ပယ်၍ • ပယ်ပြီး • ပယ်ခြင်း",
+        "translateEn": "abandons • having abandoned • given up • abandonment"
+      }
+    }
+  ]
+}

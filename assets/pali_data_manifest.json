@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T15:15:12.730657Z",
+  "version": "2026-12-23T15:53:57.439476Z",
   "datasets": [
     {
       "id": "nouns",
@@ -82,6 +82,16 @@
       "bytes": 15100
     },
     {
+      "id": "compounds",
+      "titleMm": "သမာသ်ပုဒ်များ",
+      "titleEn": "Compound Words (Samāsa)",
+      "icon": "category_rounded",
+      "asset": "assets/pali_data/compounds.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/compounds.json",
+      "sha256": "9506803d45a5fbd0b77d51ed9f42701ce4d6c1516f42a5f9eb46b2d5d4c94fb8",
+      "bytes": 37269
+    },
+    {
       "id": "everyday_phrases",
       "titleMm": "နေ့စဉ်သုံး စကားစုတိုများ",
       "titleEn": "Everyday Phrases & Greetings",
@@ -130,6 +140,36 @@
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_proverbs.json",
       "sha256": "9a7a3a611175ae3dd22ff79a5e9f8d42304b756118f93d22aeaa025541563f8e",
       "bytes": 24464
+    },
+    {
+      "id": "taddhita",
+      "titleMm": "တဒ္ဓိတ်ပုဒ်များ",
+      "titleEn": "Secondary Derivatives (Taddhita)",
+      "icon": "auto_awesome_rounded",
+      "asset": "assets/pali_data/taddhita.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/taddhita.json",
+      "sha256": "fedecd2d520f1412f8ea6ffd89e1e97b80fcb759684ba8774ec5865346808133",
+      "bytes": 27488
+    },
+    {
+      "id": "pali_roots",
+      "titleMm": "ဓာတ်ပုဒ်နှင့် ပုဒ်ပွားများ",
+      "titleEn": "Pāli Roots & Word Families (Dhātu)",
+      "icon": "school_rounded",
+      "asset": "assets/pali_data/pali_roots.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_roots.json",
+      "sha256": "33f79f282987101bf85d442a6b8c9aa4a307c3a23596ae53d43a2bf5d0715cbd",
+      "bytes": 33585
+    },
+    {
+      "id": "participles",
+      "titleMm": "ကိတ်ပုဒ်များ",
+      "titleEn": "Participles & Verbal Derivatives (Kita)",
+      "icon": "auto_awesome_mosaic_rounded",
+      "asset": "assets/pali_data/participles.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/participles.json",
+      "sha256": "cbf7688441996793811cc39e1de42b9fa1bb95e08d7bbc3da3bd492d2f896b55",
+      "bytes": 28302
     }
   ]
 }

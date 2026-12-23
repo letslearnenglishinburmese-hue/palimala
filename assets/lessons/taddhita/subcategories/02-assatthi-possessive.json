@@ -1,0 +1,92 @@
+{
+  "titleMm": "အဿတ္ထိတဒ္ဓိတ် (-ဝန္တု / -မန္တု / -ဤ — ရှိသော)",
+  "titleEn": "Possessive Derivatives (Assatthi: -vantu / -mantu / -ī)",
+  "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နောက်၌ '-ဝန္တု (-ဝါ)'၊ '-မန္တု (-မာ)' သို့မဟုတ် '-ဤ' ပစ္စည်းဆက်၍ 'ထိုအရာရှိသော / ပြည့်စုံသော' ဟူသော အနက်ကို ပြသော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — ပညာ + ဝန္တု = ပညဝါ (ပညာရှိသော)၊ သတိ + မန္တု = သတိမာ (သတိရှိသော)။",
+  "descriptionEn": "Concept — Adds -vantu (-vā), -mantu (-mā), or -ī to nouns to form possessive adjectives meaning 'having' or 'endowed with'.\nExample — paññā + vantu → paññavā (wise); sati + mantu → satimā (mindful).",
+  "vocabList": [
+    {
+      "paliMm": "ပညဝါ",
+      "paliRoman": "paññavā",
+      "translateMm": "ပညာရှိသော (ပညာ + ဝန္တု)",
+      "translateEn": "wise / endowed with wisdom (paññā + vantu)",
+      "example": {
+        "paliMm": "ပညဝါ ပုရိသော သစ္စံ ပဿတိ။",
+        "paliRoman": "Paññavā puriso saccaṃ passati.",
+        "translateMm": "ပညာရှိသော ယောက်ျားသည် အမှန်တရားကို မြင်၏။",
+        "translateEn": "A wise person sees the truth."
+      }
+    },
+    {
+      "paliMm": "သီလဝါ",
+      "paliRoman": "sīlavā",
+      "translateMm": "သီလရှိသော (သီလ + ဝန္တု)",
+      "translateEn": "virtuous (sīla + vantu)",
+      "example": {
+        "paliMm": "သီလဝါ ပုဂ္ဂလော ဝိဿာသနီယော ဟောတိ။",
+        "paliRoman": "Sīlavā puggalo vissāsanīyo hoti.",
+        "translateMm": "သီလရှိသောပုဂ္ဂိုလ်သည် ယုံကြည်စိတ်ချထိုက်၏။",
+        "translateEn": "A virtuous person is trustworthy."
+      }
+    },
+    {
+      "paliMm": "သတိမာ",
+      "paliRoman": "satimā",
+      "translateMm": "သတိရှိသော (သတိ + မန္တု)",
+      "translateEn": "mindful (sati + mantu)",
+      "example": {
+        "paliMm": "ဘိက္ခု သတိမာ ဝိဟရတိ။",
+        "paliRoman": "Bhikkhu satimā viharati.",
+        "translateMm": "ရဟန်းသည် သတိရှိလျက် နေတော်မူ၏။",
+        "translateEn": "The monk dwells mindfully."
+      }
+    },
+    {
+      "paliMm": "ဂုဏဝါ",
+      "paliRoman": "guṇavā",
+      "translateMm": "ဂုဏ်ကျေးဇူးရှိသော (ဂုဏ + ဝန္တု)",
+      "translateEn": "virtuous / meritorious (guṇa + vantu)",
+      "example": {
+        "paliMm": "ဂုဏဝါ အာစရိယော သဗ္ဗေဟိ ပူဇိယတိ။",
+        "paliRoman": "Guṇavā ācariyo sabbehi pūjiyati.",
+        "translateMm": "ဂုဏ်ကျေးဇူးရှိသော ဆရာကို အားလုံးက ပူဇော်ကြ၏။",
+        "translateEn": "A meritorious teacher is honored by all."
+      }
+    },
+    {
+      "paliMm": "ဗလဝါ",
+      "paliRoman": "balavā",
+      "translateMm": "ခွန်အားရှိသော (ဗလ + ဝန္တု)",
+      "translateEn": "strong / powerful (bala + vantu)",
+      "example": {
+        "paliMm": "ဗလဝါ ပုရိသော ဘာရံ ဝဟတိ။",
+        "paliRoman": "Balavā puriso bhāraṃ vahati.",
+        "translateMm": "ခွန်အားရှိသော ယောက်ျားသည် ဝန်ကို ထမ်း၏။",
+        "translateEn": "The strong man carries the load."
+      }
+    },
+    {
+      "paliMm": "ဓနီ",
+      "paliRoman": "dhanī",
+      "translateMm": "ဥစ္စာရှိသော / ချမ်းသာသူ (ဓန + ဤ)",
+      "translateEn": "wealthy person (dhana + ī)",
+      "example": {
+        "paliMm": "ဓနီ သေဋ္ဌီ ဝိဟာရံ ကာရေသိ။",
+        "paliRoman": "Dhanī seṭṭhī vihāraṃ kāresi.",
+        "translateMm": "ဥစ္စာကြွယ်ဝသော သူဌေးသည် ကျောင်းဆောက်လှူခဲ့၏။",
+        "translateEn": "The wealthy merchant built a monastery."
+      }
+    },
+    {
+      "paliMm": "သုခီ",
+      "paliRoman": "sukhī",
+      "translateMm": "ချမ်းသာရှိသော (သုခ + ဤ)",
+      "translateEn": "happy / at ease (sukha + ī)",
+      "example": {
+        "paliMm": "တွံ သဒါ သုခီ ဟောဟိ။",
+        "paliRoman": "Tvaṃ sadā sukhī hohi.",
+        "translateMm": "သင်သည် အခါခပ်သိမ်း ချမ်းသာပါစေ။",
+        "translateEn": "May you always be happy."
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "titleMm": "ဘာဝတဒ္ဓိတ် (-တာ / -တ္တ — အဖြစ်)",
+  "titleEn": "Abstract Nouns (Bhāva Taddhita: -tā / -tta)",
+  "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နှင့် နာမဝိသေသနတို့၏ နောက်၌ '-တာ' (ဣတ္ထိလိင်) သို့မဟုတ် '-တ္တ' (နပုလ္လိင်) ပစ္စည်းဆက်၍ 'အဖြစ် / သဘော' ဟူသော ဘာဝနာမ်ပုဒ် ပြုလုပ်သော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — မနုဿ + တ္တ = မနုဿတ္တံ (လူ၏အဖြစ်)၊ အနိစ္စ + တာ = အနိစ္စတာ (မမြဲသောအဖြစ်)။",
+  "descriptionEn": "Concept — Adds -tā (feminine) or -tta (neuter) to nouns and adjectives to form abstract nouns meaning '-ness' or 'state of being'.\nExample — manussa + tta → manussattaṃ (humanity / state of being human).",
+  "vocabList": [
+    {
+      "paliMm": "မနုဿတ္တံ",
+      "paliRoman": "manussattaṃ",
+      "translateMm": "လူ၏အဖြစ် (မနုဿ + တ္တ)",
+      "translateEn": "humanity / human state (manussa + tta)",
+      "example": {
+        "paliMm": "မနုဿတ္တံ ဒုလ္လဘံ ဟောတိ။",
+        "paliRoman": "Manussattaṃ dullabhaṃ hoti.",
+        "translateMm": "လူ့အဖြစ်သည် ရခဲ၏။",
+        "translateEn": "Human birth is hard to obtain."
+      }
+    },
+    {
+      "paliMm": "အနိစ္စတာ",
+      "paliRoman": "aniccatā",
+      "translateMm": "မမြဲသောသဘော (အနိစ္စ + တာ)",
+      "translateEn": "impermanence (anicca + tā)",
+      "example": {
+        "paliMm": "သဗ္ဗသင်္ခါရာနံ အနိစ္စတာ ဟောတိ။",
+        "paliRoman": "Sabbe saṅkhārānaṃ aniccatā hoti.",
+        "translateMm": "သင်္ခါရအားလုံးတို့၏ မမြဲသောသဘော ရှိ၏။",
+        "translateEn": "Impermanence belongs to all conditioned things."
+      }
+    },
+    {
+      "paliMm": "ဒုက္ခတာ",
+      "paliRoman": "dukkhatā",
+      "translateMm": "ဆင်းရဲသောသဘော (ဒုက္ခ + တာ)",
+      "translateEn": "state of suffering (dukkha + tā)",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော ဒုက္ခတံ ပဇာနာတိ။",
+        "paliRoman": "Paṇḍito dukkhataṃ pajānāti.",
+        "translateMm": "ပညာရှိသည် ဆင်းရဲခြင်းသဘောကို သိ၏။",
+        "translateEn": "The wise person understands the nature of suffering."
+      }
+    },
+    {
+      "paliMm": "မိတ္တတာ",
+      "paliRoman": "mittatā",
+      "translateMm": "မိတ်ဆွေဖြစ်မှု / ချစ်ခင်မှု (မိတ္တ + တာ)",
+      "translateEn": "friendship (mitta + tā)",
+      "example": {
+        "paliMm": "အမှာကံ မိတ္တတာ စိရံ တိဋ္ဌတု။",
+        "paliRoman": "Amhākaṃ mittatā ciraṃ tiṭṭhatu.",
+        "translateMm": "ငါတို့၏ ခင်မင်ရင်းနှီးမှုသည် ကြာရှည်တည်တံ့ပါစေ။",
+        "translateEn": "May our friendship endure long."
+      }
+    },
+    {
+      "paliMm": "ဗုဒ္ဓတ္တံ",
+      "paliRoman": "buddhattaṃ",
+      "translateMm": "ဘုရားအဖြစ် (ဗုဒ္ဓ + တ္တ)",
+      "translateEn": "Buddhahood (buddha + tta)",
+      "example": {
+        "paliMm": "ဗောဓိသတ္တော ဗုဒ္ဓတ္တံ ပတ္ထေတိ။",
+        "paliRoman": "Bodhisatto buddhattaṃ pattheti.",
+        "translateMm": "ဘုရားလောင်းသည် ဘုရားအဖြစ်ကို တောင့်တ၏။",
+        "translateEn": "The Bodhisatta aspires to Buddhahood."
+      }
+    },
+    {
+      "paliMm": "အရဟတ္တံ",
+      "paliRoman": "arahattaṃ",
+      "translateMm": "ရဟန္တာအဖြစ် (အရဟန္တ + တ္တ)",
+      "translateEn": "arahantship (arahanta + tta)",
+      "example": {
+        "paliMm": "ထေရော အရဟတ္တံ ပါပုဏိ။",
+        "paliRoman": "Thero arahattaṃ pāpuṇi.",
+        "translateMm": "မထေရ်သည် ရဟန္တာအဖြစ်သို့ ရောက်တော်မူခဲ့၏။",
+        "translateEn": "The elder attained arahantship."
+      }
+    },
+    {
+      "paliMm": "သုစိတာ",
+      "paliRoman": "sucitā",
+      "translateMm": "စင်ကြယ်ခြင်း (သုစိ + တာ)",
+      "translateEn": "purity / cleanliness (suci + tā)",
+      "example": {
+        "paliMm": "စိတ္တဿ သုစိတာ သုခံ ဒေတိ။",
+        "paliRoman": "Cittassa sucitā sukhaṃ deti.",
+        "translateMm": "စိတ်၏စင်ကြယ်ခြင်းသည် ချမ်းသာကို ပေး၏။",
+        "translateEn": "Purity of mind brings happiness."
+      }
+    }
+  ]
+}

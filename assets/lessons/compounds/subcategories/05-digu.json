@@ -1,0 +1,92 @@
+{
+  "titleMm": "ဒိဂုသမာသ် (Digu)",
+  "titleEn": "Numeral Compounds (Digu)",
+  "descriptionMm": "သဘောတရား — ရှေ့ပုဒ်၌ သင်္ချာ (ဂဏန်း) ပုဒ်ပါဝင်ပြီး နောက်နာမ်ပုဒ်နှင့် ပေါင်းစပ်၍ အစုအပေါင်းအဖြစ် ဟောသော သမာသ်ဖြစ်သည်။\nဥပမာ — တီဏိ သရဏာနိ = တိသရဏံ (သရဏဂုံ ၃ ပါးအပေါင်း)။",
+  "descriptionEn": "Concept — A numerical compound whose first member is a numeral, typically denoting a collective group.\nExample — tīṇi saraṇāni → tisaraṇaṃ (the Three Refuges).",
+  "vocabList": [
+    {
+      "paliMm": "တိသရဏံ",
+      "paliRoman": "tisaraṇaṃ",
+      "translateMm": "သရဏဂုံ ၃ ပါး (တိ + သရဏ)",
+      "translateEn": "the Three Refuges (ti + saraṇa)",
+      "example": {
+        "paliMm": "ဥပါသကော တိသရဏံ သမာဒိယတိ။",
+        "paliRoman": "Upāsako tisaraṇaṃ samādiyati.",
+        "translateMm": "ဥပါသကာသည် သရဏဂုံ ၃ ပါးကို ဆောက်တည်၏။",
+        "translateEn": "The lay devotee undertakes the Three Refuges."
+      }
+    },
+    {
+      "paliMm": "ပဉ္စသီလံ",
+      "paliRoman": "pañcasīlaṃ",
+      "translateMm": "ငါးပါးသီလ (ပဉ္စ + သီလ)",
+      "translateEn": "the Five Precepts (pañca + sīla)",
+      "example": {
+        "paliMm": "မယံ ဒိဝသေ ဒိဝသေ ပဉ္စသီလံ ရက္ခာမ။",
+        "paliRoman": "Mayaṃ divase divase pañcasīlaṃ rakkhāma.",
+        "translateMm": "ငါတို့သည် နေ့စဉ် ငါးပါးသီလကို စောင့်ထိန်းကြကုန်၏။",
+        "translateEn": "We observe the Five Precepts every day."
+      }
+    },
+    {
+      "paliMm": "တိလောကံ",
+      "paliRoman": "tilokaṃ",
+      "translateMm": "လောက ၃ ပါး (တိ + လောက)",
+      "translateEn": "the three worlds (ti + loka)",
+      "example": {
+        "paliMm": "ဗုဒ္ဓေါ တိလောကေ အဂ္ဂေါ ဟောတိ။",
+        "paliRoman": "Buddho tiloke aggo hoti.",
+        "translateMm": "မြတ်စွာဘုရားသည် လောက ၃ ပါး၌ အမြတ်ဆုံး ဖြစ်တော်မူ၏။",
+        "translateEn": "The Buddha is supreme in the three worlds."
+      }
+    },
+    {
+      "paliMm": "တိပိဋကံ",
+      "paliRoman": "tipiṭakaṃ",
+      "translateMm": "ပိဋကတ် ၃ ပုံ (တိ + ပိဋက)",
+      "translateEn": "the Three Baskets / Pali Canon (ti + piṭaka)",
+      "example": {
+        "paliMm": "တိပိဋကံ ပါဠိဘာသာယ လိခိတံ ဟောတိ။",
+        "paliRoman": "Tipiṭakaṃ pāḷibhāsāya likhitaṃ hoti.",
+        "translateMm": "ပိဋကတ် ၃ ပုံသည် ပါဠိဘာသာဖြင့် ရေးသားထား၏။",
+        "translateEn": "The Tipiṭaka is written in the Pāḷi language."
+      }
+    },
+    {
+      "paliMm": "စတုဒ္ဒိသာ",
+      "paliRoman": "catuddisā",
+      "translateMm": "အရပ်လေးမျက်နှာ (စတု + ဒိသာ)",
+      "translateEn": "the four directions (catu + disā)",
+      "example": {
+        "paliMm": "သံဃော စတုဒ္ဒိသာယ အာဂစ္ဆတိ။",
+        "paliRoman": "Saṅgho catuddisāya āgacchati.",
+        "translateMm": "သံဃာတော်သည် အရပ်လေးမျက်နှာမှ ကြွလာတော်မူ၏။",
+        "translateEn": "The Saṅgha arrives from the four directions."
+      }
+    },
+    {
+      "paliMm": "သတ္တာဟံ",
+      "paliRoman": "sattāhaṃ",
+      "translateMm": "ခုနစ်ရက် / တစ်ပတ် (သတ္တ + အဟ)",
+      "translateEn": "seven days / a week (satta + aha)",
+      "example": {
+        "paliMm": "သော သတ္တာဟံ ဝိဟာရေ ဝသိ။",
+        "paliRoman": "So sattāhaṃ vihāre vasi.",
+        "translateMm": "သူသည် ခုနစ်ရက်ပတ်လုံး ကျောင်း၌ နေခဲ့၏။",
+        "translateEn": "He stayed at the monastery for seven days."
+      }
+    },
+    {
+      "paliMm": "ပဉ္စက္ခန္ဓာ",
+      "paliRoman": "pañcakkhandhā",
+      "translateMm": "ခန္ဓာ ၅ ပါး (ပဉ္စ + ခန္ဓ)",
+      "translateEn": "the Five Aggregates (pañca + khandha)",
+      "example": {
+        "paliMm": "ပဉ္စက္ခန္ဓာ အနိစ္စာ ဒုက္ခာ အနတ္တာ။",
+        "paliRoman": "Pañcakkhandhā aniccā dukkhā anattā.",
+        "translateMm": "ခန္ဓာ ၅ ပါးတို့သည် အနိစ္စ၊ ဒုက္ခ၊ အနတ္တ ဖြစ်ကုန်၏။",
+        "translateEn": "The Five Aggregates are impermanent, suffering, and non-self."
+      }
+    }
+  ]
+}

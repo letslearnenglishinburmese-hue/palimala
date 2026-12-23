@@ -1,0 +1,13 @@
+{
+  "titleMm": "ဓာတ်ပုဒ်နှင့် ပုဒ်ပွားများ",
+  "titleEn": "Pāli Roots & Word Families (Dhātu)",
+  "icon": "school_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-motion-roots.json",
+    "subcategories/02-action-giving-roots.json",
+    "subcategories/03-knowing-seeing-roots.json",
+    "subcategories/04-speech-thinking-roots.json",
+    "subcategories/05-living-eating-roots.json",
+    "subcategories/06-mind-dhamma-roots.json"
+  ]
+}

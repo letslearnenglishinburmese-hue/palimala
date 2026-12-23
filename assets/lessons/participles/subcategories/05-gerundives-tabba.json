@@ -1,0 +1,92 @@
+{
+  "titleMm": "တဗ္ဗ / အနီယကိတ် (-တဗ္ဗ / -အနီယ — အပ်သော)",
+  "titleEn": "Gerundives / Future Passive Participles (-tabba / -anīya)",
+  "descriptionMm": "သဘောတရား — ဓာတ်နောက်၌ '-တဗ္ဗ' သို့မဟုတ် '-အနီယ' ပစ္စည်းသက်၍ 'ပြုသင့်အပ်သော / ပြုထိုက်သော' ဟူသော တာဝန်နှင့် ထိုက်တန်မှုကို ပြသည်။ ကမ္မဝါစကအနက်ဖြစ်၍ ပြုလုပ်သူက တတိယာဝိဘတ်ဖြင့် လိုက်လေ့ရှိသည်။",
+  "descriptionEn": "Concept — Adds -tabba or -anīya to express obligation or worthiness ('ought to be done / worthy of being done'). Passive in sense, taking an instrumental agent.",
+  "vocabList": [
+    {
+      "paliMm": "ကာတဗ္ဗံ",
+      "paliRoman": "kātabbaṃ",
+      "translateMm": "ပြုသင့်အပ်သော (√ကရ် + တဗ္ဗ)",
+      "translateEn": "ought to be done (√kar + tabba)",
+      "example": {
+        "paliMm": "အမှေဟိ ကုသလံ ကမ္မံ ကာတဗ္ဗံ။",
+        "paliRoman": "Amhehi kusalaṃ kammaṃ kātabbaṃ.",
+        "translateMm": "ငါတို့သည် ကုသိုလ်ကံကို ပြုသင့်အပ်၏။",
+        "translateEn": "Wholesome deeds ought to be done by us."
+      }
+    },
+    {
+      "paliMm": "ဘာသိတဗ္ဗံ",
+      "paliRoman": "bhāsitabbaṃ",
+      "translateMm": "ပြောဆိုသင့်အပ်သော (√ဘာသ် + ဣတဗ္ဗ)",
+      "translateEn": "should be spoken (√bhās + itabba)",
+      "example": {
+        "paliMm": "သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
+        "paliRoman": "Sadā saccaṃ bhāsitabbaṃ.",
+        "translateMm": "အခါခပ်သိမ်း မှန်ကန်သောစကားကို ပြောဆိုအပ်၏။",
+        "translateEn": "The truth should always be spoken."
+      }
+    },
+    {
+      "paliMm": "ရက္ခိတဗ္ဗံ",
+      "paliRoman": "rakkhitabbaṃ",
+      "translateMm": "စောင့်ရှောက်အပ်သော (√ရက္ခ် + ဣတဗ္ဗ)",
+      "translateEn": "should be guarded (√rakkh + itabba)",
+      "example": {
+        "paliMm": "သီလံ အပ္ပမာဒေန ရက္ခိတဗ္ဗံ။",
+        "paliRoman": "Sīlaṃ appamādena rakkhitabbaṃ.",
+        "translateMm": "သီလကို မမေ့မလျော့ စောင့်ထိန်းအပ်၏။",
+        "translateEn": "Virtue should be guarded with diligence."
+      }
+    },
+    {
+      "paliMm": "ဒဿနီယော",
+      "paliRoman": "dassanīyo",
+      "translateMm": "ရှုမြင်ထိုက်သော / ကြည်ညိုဖွယ်ကောင်းသော (√ဒိသ် + အနီယ)",
+      "translateEn": "worth seeing / pleasant to behold (√dis + anīya)",
+      "example": {
+        "paliMm": "ဝိဟာရော အတိဝိယ ဒဿနီယော ဟောတိ။",
+        "paliRoman": "Vihāro ativiya dassanīyo hoti.",
+        "translateMm": "ကျောင်းတိုက်သည် အလွန် ကြည်ညိုဖွယ်ကောင်း၏။",
+        "translateEn": "The monastery is exceedingly pleasant to behold."
+      }
+    },
+    {
+      "paliMm": "ပူဇနီယော",
+      "paliRoman": "pūjanīyo",
+      "translateMm": "ပူဇော်ထိုက်သော (√ပူဇ် + အနီယ)",
+      "translateEn": "worthy of veneration (√pūj + anīya)",
+      "example": {
+        "paliMm": "မာတာပိတရော ပူဇနီယာ ဟောန္တိ။",
+        "paliRoman": "Mātāpitaro pūjanīyā honti.",
+        "translateMm": "မိဘနှစ်ပါးတို့သည် ပူဇော်ထိုက်သူများ ဖြစ်ကုန်၏။",
+        "translateEn": "Parents are worthy of veneration."
+      }
+    },
+    {
+      "paliMm": "သေဝိတဗ္ဗော",
+      "paliRoman": "sevitabbo",
+      "translateMm": "မှီဝဲဆည်းကပ်အပ်သော (√သေဝ် + ဣတဗ္ဗ)",
+      "translateEn": "should be associated with (√sev + itabba)",
+      "example": {
+        "paliMm": "ကလျာဏမိတ္တော သေဝိတဗ္ဗော ဟောတိ။",
+        "paliRoman": "Kalyāṇamitto sevitabbo hoti.",
+        "translateMm": "မိတ်ဆွေကောင်းကို မှီဝဲဆည်းကပ်အပ်၏။",
+        "translateEn": "A noble friend ought to be associated with."
+      }
+    },
+    {
+      "paliMm": "ပဟာတဗ္ဗော",
+      "paliRoman": "pahātabbo",
+      "translateMm": "ပယ်စွန့်အပ်သော (ပ + √ဟာ + တဗ္ဗ)",
+      "translateEn": "ought to be abandoned (pa + √hā + tabba)",
+      "example": {
+        "paliMm": "လောဘော စ ဒေါသော စ ပဟာတဗ္ဗာ။",
+        "paliRoman": "Lobho ca doso ca pahātabbā.",
+        "translateMm": "လောဘနှင့် ဒေါသတို့ကို ပယ်စွန့်အပ်ကုန်၏။",
+        "translateEn": "Greed and hatred ought to be abandoned."
+      }
+    }
+  ]
+}

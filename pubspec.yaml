@@ -101,6 +101,14 @@ flutter:
     - assets/lessons/pali_proverbs/subcategories/
     - assets/lessons/everyday_phrases/
     - assets/lessons/everyday_phrases/subcategories/
+    - assets/lessons/compounds/
+    - assets/lessons/compounds/subcategories/
+    - assets/lessons/taddhita/
+    - assets/lessons/taddhita/subcategories/
+    - assets/lessons/participles/
+    - assets/lessons/participles/subcategories/
+    - assets/lessons/pali_roots/
+    - assets/lessons/pali_roots/subcategories/
     # Generated category data consumed by the app.
     - assets/pali_data/
     # Per-dataset index (id, url, sha256) used for downloads and updates.

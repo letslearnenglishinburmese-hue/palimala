@@ -1,0 +1,104 @@
+{
+  "titleMm": "တပ္ပုရိသ်သမာသ် (Tappurisa)",
+  "titleEn": "Dependent Compounds (Tappurisa)",
+  "descriptionMm": "သဘောတရား — ရှေ့ပုဒ်၌ ဒုတိယာမှ သတ္တမီအထိ ဝိဘတ်တစ်ခုခု ကျေပျောက်ပြီး နောက်ပုဒ်အနက် ပြဓာန်းသော သမာသ်ဖြစ်သည်။\nဥပမာ — ဓမ္မဿ ဒေသနာ = ဓမ္မဒေသနာ (တရားကို ဟောကြားခြင်း)။",
+  "descriptionEn": "Concept — A dependent determinative compound where the first member stands in an oblique case (Acc.–Loc.) relationship to the second member.\nExample — dhammassa desanā → dhammadesanā (teaching of the Dhamma).",
+  "vocabList": [
+    {
+      "paliMm": "ဓမ္မဒေသနာ",
+      "paliRoman": "dhammadesanā",
+      "translateMm": "တရားဟောကြားခြင်း (ဓမ္မ + ဒေသနာ)",
+      "translateEn": "teaching of the Dhamma (dhamma + desanā)",
+      "example": {
+        "paliMm": "ဘိက္ခုနော ဓမ္မဒေသနာ မဓုရာ ဟောတိ။",
+        "paliRoman": "Bhikkhuno dhammadesanā madhurā hoti.",
+        "translateMm": "ရဟန်း၏ တရားဟောကြားခြင်းသည် ချိုမြိန်၏။",
+        "translateEn": "The monk's Dhamma teaching is sweet."
+      }
+    },
+    {
+      "paliMm": "ဗုဒ္ဓဝစနံ",
+      "paliRoman": "buddhavacanaṃ",
+      "translateMm": "ဘုရားဟောတရားတော် (ဗုဒ္ဓဿ + ဝစနံ)",
+      "translateEn": "the word of the Buddha (buddha + vacana)",
+      "example": {
+        "paliMm": "မယံ ဗုဒ္ဓဝစနံ ဥဂ္ဂဏှာမ။",
+        "paliRoman": "Mayaṃ buddhavacanaṃ uggaṇhāma.",
+        "translateMm": "ငါတို့သည် ဘုရားဟောတရားတော်ကို သင်ယူကြကုန်၏။",
+        "translateEn": "We study the word of the Buddha."
+      }
+    },
+    {
+      "paliMm": "ရာဇပုတ္တော",
+      "paliRoman": "rājaputto",
+      "translateMm": "မင်းသား (ရညော + ပုတ္တော)",
+      "translateEn": "prince / king's son (rāja + putta)",
+      "example": {
+        "paliMm": "ရာဇပုတ္တော ဥယျာနံ ဂစ္ဆတိ။",
+        "paliRoman": "Rājaputto uyyānaṃ gacchati.",
+        "translateMm": "မင်းသားသည် ဥယျာဉ်သို့ သွား၏။",
+        "translateEn": "The prince goes to the park."
+      }
+    },
+    {
+      "paliMm": "ရုက္ခမူလံ",
+      "paliRoman": "rukkhamūlaṃ",
+      "translateMm": "သစ်ပင်ရင်း (ရုက္ခဿ + မူလံ)",
+      "translateEn": "foot of a tree (rukkha + mūla)",
+      "example": {
+        "paliMm": "ဘိက္ခု ရုက္ခမူလေ နိသီဒတိ။",
+        "paliRoman": "Bhikkhu rukkhamūle nisīdati.",
+        "translateMm": "ရဟန်းသည် သစ်ပင်ရင်း၌ ထိုင်တော်မူ၏။",
+        "translateEn": "The monk sits at the foot of a tree."
+      }
+    },
+    {
+      "paliMm": "သုခပ္ပတ္တော",
+      "paliRoman": "sukhappatto",
+      "translateMm": "ချမ်းသာသို့ ရောက်သော (သုခံ + ပတ္တော)",
+      "translateEn": "having attained happiness (sukha + patta)",
+      "example": {
+        "paliMm": "သီလဝါ သုခပ္ပတ္တော ဟောတိ။",
+        "paliRoman": "Sīlavā sukhappatto hoti.",
+        "translateMm": "သီလရှိသူသည် ချမ်းသာသို့ ရောက်၏။",
+        "translateEn": "A virtuous person attains happiness."
+      }
+    },
+    {
+      "paliMm": "ဂါမဝါသီ",
+      "paliRoman": "gāmavāsī",
+      "translateMm": "ရွာ၌နေသူ (ဂါမေ + ဝါသီ)",
+      "translateEn": "villager (gāma + vāsī)",
+      "example": {
+        "paliMm": "ဂါမဝါသိနော ဝိဟာရံ အာဂစ္ဆန္တိ။",
+        "paliRoman": "Gāmavāsino vihāraṃ āgacchanti.",
+        "translateMm": "ရွာသူရွာသားတို့သည် ကျောင်းသို့ လာကြကုန်၏။",
+        "translateEn": "The villagers come to the monastery."
+      }
+    },
+    {
+      "paliMm": "ဗုဒ္ဓဘာသိတံ",
+      "paliRoman": "buddhabhāsitaṃ",
+      "translateMm": "ဘုရားဟောကြားအပ်သော (ဗုဒ္ဓေန + ဘာသိတံ)",
+      "translateEn": "spoken by the Buddha (buddha + bhāsita)",
+      "example": {
+        "paliMm": "ဣဒံ သုတ္တံ ဗုဒ္ဓဘာသိတံ ဟောတိ။",
+        "paliRoman": "Idaṃ suttaṃ buddhabhāsitaṃ hoti.",
+        "translateMm": "ဤသုတ်သည် မြတ်စွာဘုရား ဟောကြားအပ်သော သုတ်ဖြစ်၏။",
+        "translateEn": "This sutta was spoken by the Buddha."
+      }
+    },
+    {
+      "paliMm": "ဒုက္ခနိရောဓော",
+      "paliRoman": "dukkhanirodho",
+      "translateMm": "ဆင်းရဲချုပ်ငြိမ်းခြင်း (ဒုက္ခဿ + နိရောဓော)",
+      "translateEn": "cessation of suffering (dukkha + nirodha)",
+      "example": {
+        "paliMm": "နိဗ္ဗာနံ ဒုက္ခနိရောဓော ဟောတိ။",
+        "paliRoman": "Nibbānaṃ dukkhanirodho hoti.",
+        "translateMm": "နိဗ္ဗာန်သည် ဆင်းရဲချုပ်ငြိမ်းခြင်း ဖြစ်၏။",
+        "translateEn": "Nibbāna is the cessation of suffering."
+      }
+    }
+  ]
+}

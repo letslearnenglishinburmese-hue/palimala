@@ -1,0 +1,92 @@
+{
+  "titleMm": "အဗျယီဘာဝသမာသ် (Abyayībhāva)",
+  "titleEn": "Adverbial Compounds (Abyayībhāva)",
+  "descriptionMm": "သဘောတရား — ရှေ့ပုဒ်၌ ဥပသာရ သို့မဟုတ် နိပါတ်ပုဒ် ပါဝင်ပြီး နောက်နာမ်ပုဒ်နှင့် ပေါင်းစပ်၍ ကြိယာဝိသေသန (နပုလ္လိင် ဧကဝုစ် -ံ) အဖြစ် သုံးသော သမာသ်ဖြစ်သည်။\nဥပမာ — ဘူတံ အနတိက္ကမ္မ = ယထာဘူတံ (ဟုတ်တိုင်းမှန်စွာ)။",
+  "descriptionEn": "Concept — An adverbial compound beginning with an indeclinable prefix or particle, functioning as an invariable adverb (usually neuter singular -ṃ).\nExample — yathābhūtaṃ (as it truly is).",
+  "vocabList": [
+    {
+      "paliMm": "ယထာဘူတံ",
+      "paliRoman": "yathābhūtaṃ",
+      "translateMm": "ဟုတ်တိုင်းမှန်စွာ (ယထာ + ဘူတ)",
+      "translateEn": "as it really is (yathā + bhūta)",
+      "example": {
+        "paliMm": "ပဏ္ဍိတော ဓမ္မံ ယထာဘူတံ ပဇာနာတိ။",
+        "paliRoman": "Paṇḍito dhammaṃ yathābhūtaṃ pajānāti.",
+        "translateMm": "ပညာရှိသည် တရားကို ဟုတ်တိုင်းမှန်စွာ သိ၏။",
+        "translateEn": "The wise person understands reality as it truly is."
+      }
+    },
+    {
+      "paliMm": "ယာဝဇီဝံ",
+      "paliRoman": "yāvajīvaṃ",
+      "translateMm": "အသက်ထက်ဆုံး (ယာဝ + ဇီဝ)",
+      "translateEn": "as long as life lasts (yāva + jīva)",
+      "example": {
+        "paliMm": "အဟံ ယာဝဇီဝံ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "paliRoman": "Ahaṃ yāvajīvaṃ buddhaṃ saraṇaṃ gacchāmi.",
+        "translateMm": "ငါသည် အသက်ထက်ဆုံး ဘုရားကို ကိုးကွယ်ရာဟူ၍ ဆည်းကပ်၏။",
+        "translateEn": "I go to the Buddha for refuge for as long as life lasts."
+      }
+    },
+    {
+      "paliMm": "ဥပနဂရံ",
+      "paliRoman": "upanagaraṃ",
+      "translateMm": "မြို့အနီး၌ (ဥပ + နဂရ)",
+      "translateEn": "near the city (upa + nagara)",
+      "example": {
+        "paliMm": "ဝိဟာရော ဥပနဂရံ တိဋ္ဌတိ။",
+        "paliRoman": "Vihāro upanagaraṃ tiṭṭhati.",
+        "translateMm": "ကျောင်းတိုက်သည် မြို့အနီး၌ တည်ရှိ၏။",
+        "translateEn": "The monastery stands near the city."
+      }
+    },
+    {
+      "paliMm": "အနုက္ကမံ",
+      "paliRoman": "anukkamaṃ",
+      "translateMm": "အစဉ်အတိုင်း (အနု + ကမ)",
+      "translateEn": "in due order / gradually (anu + kama)",
+      "example": {
+        "paliMm": "သိဿော ပါဠိဘာသံ အနုက္ကမံ သိက္ခတိ။",
+        "paliRoman": "Sisso pāḷibhāsaṃ anukkamaṃ sikkhati.",
+        "translateMm": "တပည့်သည် ပါဠိဘာသာကို အစဉ်အတိုင်း သင်ယူ၏။",
+        "translateEn": "The student learns Pāḷi step by step."
+      }
+    },
+    {
+      "paliMm": "ယထာဗလံ",
+      "paliRoman": "yathābalaṃ",
+      "translateMm": "အစွမ်းရှိသမျှ (ယထာ + ဗလ)",
+      "translateEn": "according to one's strength (yathā + bala)",
+      "example": {
+        "paliMm": "မယံ ယထာဗလံ ဒါနံ ဒေမ။",
+        "paliRoman": "Mayaṃ yathābalaṃ dānaṃ dema.",
+        "translateMm": "ငါတို့သည် အစွမ်းရှိသမျှ အလှူပေးကြကုန်၏။",
+        "translateEn": "We give charity according to our ability."
+      }
+    },
+    {
+      "paliMm": "ပစ္ဆာဘတ္တံ",
+      "paliRoman": "pacchābhattaṃ",
+      "translateMm": "ဆွမ်းစားပြီးနောက် / မွန်းလွဲအခါ (ပစ္ဆာ + ဘတ္တ)",
+      "translateEn": "after the meal / afternoon (pacchā + bhatta)",
+      "example": {
+        "paliMm": "ဘိက္ခု ပစ္ဆာဘတ္တံ ဓမ္မံ ဒေသေတိ။",
+        "paliRoman": "Bhikkhu pacchābhattaṃ dhammaṃ deseti.",
+        "translateMm": "ရဟန်းသည် မွန်းလွဲအခါ၌ တရားဟောတော်မူ၏။",
+        "translateEn": "The monk teaches the Dhamma in the afternoon."
+      }
+    },
+    {
+      "paliMm": "အဇ္ဈတ္တံ",
+      "paliRoman": "ajjhattaṃ",
+      "translateMm": "မိမိအတွင်း၌ (အဓိ + အတ္တ)",
+      "translateEn": "internally / within oneself (adhi + atta)",
+      "example": {
+        "paliMm": "ယောဂီ အဇ္ဈတ္တံ သတိံ ဥပဋ္ဌပေတိ။",
+        "paliRoman": "Yogī ajjhattaṃ satiṃ upaṭṭhapeti.",
+        "translateMm": "ယောဂီသည် မိမိအတွင်း၌ သတိကို တည်စေ၏။",
+        "translateEn": "The meditator establishes mindfulness internally."
+      }
+    }
+  ]
+}

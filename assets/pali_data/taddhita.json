@@ -1,0 +1,443 @@
+{
+  "titleMm": "တဒ္ဓိတ်ပုဒ်များ",
+  "titleEn": "Secondary Derivatives (Taddhita)",
+  "icon": "auto_awesome_rounded",
+  "subCategories": [
+    {
+      "titleMm": "ဘာဝတဒ္ဓိတ် (-တာ / -တ္တ — အဖြစ်)",
+      "titleEn": "Abstract Nouns (Bhāva Taddhita: -tā / -tta)",
+      "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နှင့် နာမဝိသေသနတို့၏ နောက်၌ '-တာ' (ဣတ္ထိလိင်) သို့မဟုတ် '-တ္တ' (နပုလ္လိင်) ပစ္စည်းဆက်၍ 'အဖြစ် / သဘော' ဟူသော ဘာဝနာမ်ပုဒ် ပြုလုပ်သော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — မနုဿ + တ္တ = မနုဿတ္တံ (လူ၏အဖြစ်)၊ အနိစ္စ + တာ = အနိစ္စတာ (မမြဲသောအဖြစ်)။",
+      "descriptionEn": "Concept — Adds -tā (feminine) or -tta (neuter) to nouns and adjectives to form abstract nouns meaning '-ness' or 'state of being'.\nExample — manussa + tta → manussattaṃ (humanity / state of being human).",
+      "vocabList": [
+        {
+          "paliMm": "မနုဿတ္တံ",
+          "paliRoman": "manussattaṃ",
+          "translateMm": "လူ၏အဖြစ် (မနုဿ + တ္တ)",
+          "translateEn": "humanity / human state (manussa + tta)",
+          "example": {
+            "paliMm": "မနုဿတ္တံ ဒုလ္လဘံ ဟောတိ။",
+            "paliRoman": "Manussattaṃ dullabhaṃ hoti.",
+            "translateMm": "လူ့အဖြစ်သည် ရခဲ၏။",
+            "translateEn": "Human birth is hard to obtain."
+          }
+        },
+        {
+          "paliMm": "အနိစ္စတာ",
+          "paliRoman": "aniccatā",
+          "translateMm": "မမြဲသောသဘော (အနိစ္စ + တာ)",
+          "translateEn": "impermanence (anicca + tā)",
+          "example": {
+            "paliMm": "သဗ္ဗသင်္ခါရာနံ အနိစ္စတာ ဟောတိ။",
+            "paliRoman": "Sabbe saṅkhārānaṃ aniccatā hoti.",
+            "translateMm": "သင်္ခါရအားလုံးတို့၏ မမြဲသောသဘော ရှိ၏။",
+            "translateEn": "Impermanence belongs to all conditioned things."
+          }
+        },
+        {
+          "paliMm": "ဒုက္ခတာ",
+          "paliRoman": "dukkhatā",
+          "translateMm": "ဆင်းရဲသောသဘော (ဒုက္ခ + တာ)",
+          "translateEn": "state of suffering (dukkha + tā)",
+          "example": {
+            "paliMm": "ပဏ္ဍိတော ဒုက္ခတံ ပဇာနာတိ။",
+            "paliRoman": "Paṇḍito dukkhataṃ pajānāti.",
+            "translateMm": "ပညာရှိသည် ဆင်းရဲခြင်းသဘောကို သိ၏။",
+            "translateEn": "The wise person understands the nature of suffering."
+          }
+        },
+        {
+          "paliMm": "မိတ္တတာ",
+          "paliRoman": "mittatā",
+          "translateMm": "မိတ်ဆွေဖြစ်မှု / ချစ်ခင်မှု (မိတ္တ + တာ)",
+          "translateEn": "friendship (mitta + tā)",
+          "example": {
+            "paliMm": "အမှာကံ မိတ္တတာ စိရံ တိဋ္ဌတု။",
+            "paliRoman": "Amhākaṃ mittatā ciraṃ tiṭṭhatu.",
+            "translateMm": "ငါတို့၏ ခင်မင်ရင်းနှီးမှုသည် ကြာရှည်တည်တံ့ပါစေ။",
+            "translateEn": "May our friendship endure long."
+          }
+        },
+        {
+          "paliMm": "ဗုဒ္ဓတ္တံ",
+          "paliRoman": "buddhattaṃ",
+          "translateMm": "ဘုရားအဖြစ် (ဗုဒ္ဓ + တ္တ)",
+          "translateEn": "Buddhahood (buddha + tta)",
+          "example": {
+            "paliMm": "ဗောဓိသတ္တော ဗုဒ္ဓတ္တံ ပတ္ထေတိ။",
+            "paliRoman": "Bodhisatto buddhattaṃ pattheti.",
+            "translateMm": "ဘုရားလောင်းသည် ဘုရားအဖြစ်ကို တောင့်တ၏။",
+            "translateEn": "The Bodhisatta aspires to Buddhahood."
+          }
+        },
+        {
+          "paliMm": "အရဟတ္တံ",
+          "paliRoman": "arahattaṃ",
+          "translateMm": "ရဟန္တာအဖြစ် (အရဟန္တ + တ္တ)",
+          "translateEn": "arahantship (arahanta + tta)",
+          "example": {
+            "paliMm": "ထေရော အရဟတ္တံ ပါပုဏိ။",
+            "paliRoman": "Thero arahattaṃ pāpuṇi.",
+            "translateMm": "မထေရ်သည် ရဟန္တာအဖြစ်သို့ ရောက်တော်မူခဲ့၏။",
+            "translateEn": "The elder attained arahantship."
+          }
+        },
+        {
+          "paliMm": "သုစိတာ",
+          "paliRoman": "sucitā",
+          "translateMm": "စင်ကြယ်ခြင်း (သုစိ + တာ)",
+          "translateEn": "purity / cleanliness (suci + tā)",
+          "example": {
+            "paliMm": "စိတ္တဿ သုစိတာ သုခံ ဒေတိ။",
+            "paliRoman": "Cittassa sucitā sukhaṃ deti.",
+            "translateMm": "စိတ်၏စင်ကြယ်ခြင်းသည် ချမ်းသာကို ပေး၏။",
+            "translateEn": "Purity of mind brings happiness."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "အဿတ္ထိတဒ္ဓိတ် (-ဝန္တု / -မန္တု / -ဤ — ရှိသော)",
+      "titleEn": "Possessive Derivatives (Assatthi: -vantu / -mantu / -ī)",
+      "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နောက်၌ '-ဝန္တု (-ဝါ)'၊ '-မန္တု (-မာ)' သို့မဟုတ် '-ဤ' ပစ္စည်းဆက်၍ 'ထိုအရာရှိသော / ပြည့်စုံသော' ဟူသော အနက်ကို ပြသော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — ပညာ + ဝန္တု = ပညဝါ (ပညာရှိသော)၊ သတိ + မန္တု = သတိမာ (သတိရှိသော)။",
+      "descriptionEn": "Concept — Adds -vantu (-vā), -mantu (-mā), or -ī to nouns to form possessive adjectives meaning 'having' or 'endowed with'.\nExample — paññā + vantu → paññavā (wise); sati + mantu → satimā (mindful).",
+      "vocabList": [
+        {
+          "paliMm": "ပညဝါ",
+          "paliRoman": "paññavā",
+          "translateMm": "ပညာရှိသော (ပညာ + ဝန္တု)",
+          "translateEn": "wise / endowed with wisdom (paññā + vantu)",
+          "example": {
+            "paliMm": "ပညဝါ ပုရိသော သစ္စံ ပဿတိ။",
+            "paliRoman": "Paññavā puriso saccaṃ passati.",
+            "translateMm": "ပညာရှိသော ယောက်ျားသည် အမှန်တရားကို မြင်၏။",
+            "translateEn": "A wise person sees the truth."
+          }
+        },
+        {
+          "paliMm": "သီလဝါ",
+          "paliRoman": "sīlavā",
+          "translateMm": "သီလရှိသော (သီလ + ဝန္တု)",
+          "translateEn": "virtuous (sīla + vantu)",
+          "example": {
+            "paliMm": "သီလဝါ ပုဂ္ဂလော ဝိဿာသနီယော ဟောတိ။",
+            "paliRoman": "Sīlavā puggalo vissāsanīyo hoti.",
+            "translateMm": "သီလရှိသောပုဂ္ဂိုလ်သည် ယုံကြည်စိတ်ချထိုက်၏။",
+            "translateEn": "A virtuous person is trustworthy."
+          }
+        },
+        {
+          "paliMm": "သတိမာ",
+          "paliRoman": "satimā",
+          "translateMm": "သတိရှိသော (သတိ + မန္တု)",
+          "translateEn": "mindful (sati + mantu)",
+          "example": {
+            "paliMm": "ဘိက္ခု သတိမာ ဝိဟရတိ။",
+            "paliRoman": "Bhikkhu satimā viharati.",
+            "translateMm": "ရဟန်းသည် သတိရှိလျက် နေတော်မူ၏။",
+            "translateEn": "The monk dwells mindfully."
+          }
+        },
+        {
+          "paliMm": "ဂုဏဝါ",
+          "paliRoman": "guṇavā",
+          "translateMm": "ဂုဏ်ကျေးဇူးရှိသော (ဂုဏ + ဝန္တု)",
+          "translateEn": "virtuous / meritorious (guṇa + vantu)",
+          "example": {
+            "paliMm": "ဂုဏဝါ အာစရိယော သဗ္ဗေဟိ ပူဇိယတိ။",
+            "paliRoman": "Guṇavā ācariyo sabbehi pūjiyati.",
+            "translateMm": "ဂုဏ်ကျေးဇူးရှိသော ဆရာကို အားလုံးက ပူဇော်ကြ၏။",
+            "translateEn": "A meritorious teacher is honored by all."
+          }
+        },
+        {
+          "paliMm": "ဗလဝါ",
+          "paliRoman": "balavā",
+          "translateMm": "ခွန်အားရှိသော (ဗလ + ဝန္တု)",
+          "translateEn": "strong / powerful (bala + vantu)",
+          "example": {
+            "paliMm": "ဗလဝါ ပုရိသော ဘာရံ ဝဟတိ။",
+            "paliRoman": "Balavā puriso bhāraṃ vahati.",
+            "translateMm": "ခွန်အားရှိသော ယောက်ျားသည် ဝန်ကို ထမ်း၏။",
+            "translateEn": "The strong man carries the load."
+          }
+        },
+        {
+          "paliMm": "ဓနီ",
+          "paliRoman": "dhanī",
+          "translateMm": "ဥစ္စာရှိသော / ချမ်းသာသူ (ဓန + ဤ)",
+          "translateEn": "wealthy person (dhana + ī)",
+          "example": {
+            "paliMm": "ဓနီ သေဋ္ဌီ ဝိဟာရံ ကာရေသိ။",
+            "paliRoman": "Dhanī seṭṭhī vihāraṃ kāresi.",
+            "translateMm": "ဥစ္စာကြွယ်ဝသော သူဌေးသည် ကျောင်းဆောက်လှူခဲ့၏။",
+            "translateEn": "The wealthy merchant built a monastery."
+          }
+        },
+        {
+          "paliMm": "သုခီ",
+          "paliRoman": "sukhī",
+          "translateMm": "ချမ်းသာရှိသော (သုခ + ဤ)",
+          "translateEn": "happy / at ease (sukha + ī)",
+          "example": {
+            "paliMm": "တွံ သဒါ သုခီ ဟောဟိ။",
+            "paliRoman": "Tvaṃ sadā sukhī hohi.",
+            "translateMm": "သင်သည် အခါခပ်သိမ်း ချမ်းသာပါစေ။",
+            "translateEn": "May you always be happy."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ဆိုင်ရာတဒ္ဓိတ် (-ဣက — နှင့်ဆိုင်သော)",
+      "titleEn": "Relational Derivatives (Sambandha: -ika)",
+      "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နောက်၌ '-ဣက' ပစ္စည်းဆက်၍ 'ထိုအရာနှင့်ဆိုင်သော / ထိုအရာ၌ဖြစ်သော' ဟူသော နာမဝိသေသန ပြုလုပ်သော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — ဓမ္မ + ဣက = ဓမ္မိကော (တရားနှင့်လျော်သော)၊ ကာယ + ဣက = ကာယိကံ (ကိုယ်နှင့်ဆိုင်သော)။",
+      "descriptionEn": "Concept — Adds -ika to nouns (often strengthening the initial vowel) to form adjectives meaning 'relating to' or 'connected with'.\nExample — dhamma + ika → dhammika (righteous); kāya + ika → kāyika (bodily).",
+      "vocabList": [
+        {
+          "paliMm": "ဓမ္မိကော",
+          "paliRoman": "dhammiko",
+          "translateMm": "တရားနှင့်လျော်သော (ဓမ္မ + ဣက)",
+          "translateEn": "righteous / lawful (dhamma + ika)",
+          "example": {
+            "paliMm": "ဓမ္မိကော ရာဇာ ရဋ္ဌံ ပါလေတိ။",
+            "paliRoman": "Dhammiko rājā raṭṭhaṃ pāleti.",
+            "translateMm": "တရားစောင့်သောမင်းသည် တိုင်းပြည်ကို အုပ်ချုပ်၏။",
+            "translateEn": "The righteous king governs the country."
+          }
+        },
+        {
+          "paliMm": "ကာယိကံ",
+          "paliRoman": "kāyikaṃ",
+          "translateMm": "ကိုယ်နှင့်ဆိုင်သော (ကာယ + ဣက)",
+          "translateEn": "bodily / physical (kāya + ika)",
+          "example": {
+            "paliMm": "ကာယိကံ သုခံ အာရောဂျေန ဟောတိ။",
+            "paliRoman": "Kāyikaṃ sukhaṃ ārogyena hoti.",
+            "translateMm": "ကိုယ်ချမ်းသာမှုသည် ကျန်းမာခြင်းဖြင့် ဖြစ်၏။",
+            "translateEn": "Physical comfort comes from good health."
+          }
+        },
+        {
+          "paliMm": "စေတသိကံ",
+          "paliRoman": "cetasikaṃ",
+          "translateMm": "စိတ်နှင့်ဆိုင်သော (စေတသ + ဣက)",
+          "translateEn": "mental (cetasa + ika)",
+          "example": {
+            "paliMm": "စေတသိကံ သုခံ သမာဓိနာ ဟောတိ။",
+            "paliRoman": "Cetasikaṃ sukhaṃ samādhinā hoti.",
+            "translateMm": "စိတ်ချမ်းသာမှုသည် သမာဓိဖြင့် ဖြစ်၏။",
+            "translateEn": "Mental happiness comes from concentration."
+          }
+        },
+        {
+          "paliMm": "လောကိကော",
+          "paliRoman": "lokiko",
+          "translateMm": "လောကနှင့်ဆိုင်သော / လောကီ (လောက + ဣက)",
+          "translateEn": "worldly / mundane (loka + ika)",
+          "example": {
+            "paliMm": "လောကိကော လာဘော အနိစ္စော ဟောတိ။",
+            "paliRoman": "Lokiko lābho anicco hoti.",
+            "translateMm": "လောကီလာဘ်လာဘသည် မမြဲ။",
+            "translateEn": "Worldly gain is impermanent."
+          }
+        },
+        {
+          "paliMm": "နာဂရိကော",
+          "paliRoman": "nāgariko",
+          "translateMm": "မြို့သူမြို့သား / ယဉ်ကျေးသော (နဂရ + ဣက)",
+          "translateEn": "citizen / urbane (nagara + ika)",
+          "example": {
+            "paliMm": "နာဂရိကာ ဥယျာနေ ဝိဟရန္တိ။",
+            "paliRoman": "Nāgarikā uyyāne viharanti.",
+            "translateMm": "မြို့သူမြို့သားတို့သည် ဥယျာဉ်၌ အပန်းဖြေကြကုန်၏။",
+            "translateEn": "The citizens relax in the park."
+          }
+        },
+        {
+          "paliMm": "နာဝိကော",
+          "paliRoman": "nāviko",
+          "translateMm": "လှေသမား / သင်္ဘောသား (နာဝါ + ဣက)",
+          "translateEn": "boatman / sailor (nāvā + ika)",
+          "example": {
+            "paliMm": "နာဝိကော နဒိံ တရတိ။",
+            "paliRoman": "Nāviko nadiṃ tarati.",
+            "translateMm": "လှေသမားသည် မြစ်ကို ဖြတ်ကူး၏။",
+            "translateEn": "The boatman crosses the river."
+          }
+        },
+        {
+          "paliMm": "သင်္ဃိကံ",
+          "paliRoman": "saṅghikaṃ",
+          "translateMm": "သံဃာနှင့်ဆိုင်သော (သံဃ + ဣက)",
+          "translateEn": "belonging to the Saṅgha (saṅgha + ika)",
+          "example": {
+            "paliMm": "ဥပါသကော သင်္ဃိကံ ဒါနံ ဒေတိ။",
+            "paliRoman": "Upāsako saṅghikaṃ dānaṃ deti.",
+            "translateMm": "ဥပါသကာသည် သံဃိကအလှူကို ပေးလှူ၏။",
+            "translateEn": "The lay devotee makes an offering to the Saṅgha."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ပကတိတဒ္ဓိတ် (-မယ — ဖြင့်ပြီးသော)",
+      "titleEn": "Material Derivatives (Pakati: -maya)",
+      "descriptionMm": "သဘောတရား — နာမ်ပုဒ်နောက်၌ '-မယ' ပစ္စည်းဆက်၍ 'ထိုအရာဖြင့် ပြုလုပ်ထားသော / ထိုအရာဖြင့် ပြီးသော' ဟူသော အနက်ကို ဖော်ပြသော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — သုဝဏ္ဏ + မယ = သုဝဏ္ဏမယံ (ရွှေဖြင့်ပြီးသော)၊ မနော + မယ = မနောမယံ (စိတ်ဖြင့်ပြီးသော)။",
+      "descriptionEn": "Concept — Adds -maya to nouns to express 'made of', 'consisting of', or 'produced by'.\nExample — suvaṇṇa + maya → suvaṇṇamaya (made of gold); mano + maya → manomaya (mind-made).",
+      "vocabList": [
+        {
+          "paliMm": "သုဝဏ္ဏမယံ",
+          "paliRoman": "suvaṇṇamayaṃ",
+          "translateMm": "ရွှေဖြင့်ပြီးသော (သုဝဏ္ဏ + မယ)",
+          "translateEn": "made of gold (suvaṇṇa + maya)",
+          "example": {
+            "paliMm": "ဣဒံ ဘာဇနံ သုဝဏ္ဏမယံ ဟောတိ။",
+            "paliRoman": "Idaṃ bhājanaṃ suvaṇṇamayaṃ hoti.",
+            "translateMm": "ဤခွက်သည် ရွှေဖြင့်ပြီးသောခွက် ဖြစ်၏။",
+            "translateEn": "This vessel is made of gold."
+          }
+        },
+        {
+          "paliMm": "မနောမယံ",
+          "paliRoman": "manomayaṃ",
+          "translateMm": "စိတ်ဖြင့်ပြီးသော (မနော + မယ)",
+          "translateEn": "mind-made (mano + maya)",
+          "example": {
+            "paliMm": "ဓမ္မာ မနောမယာ ဟောန္တိ။",
+            "paliRoman": "Dhammā manomayā honti.",
+            "translateMm": "တရားတို့သည် စိတ်ဖြင့်ပြီးကုန်၏။",
+            "translateEn": "Mental phenomena are mind-made."
+          }
+        },
+        {
+          "paliMm": "ဒါရုမယံ",
+          "paliRoman": "dārumayaṃ",
+          "translateMm": "သစ်သားဖြင့်ပြီးသော (ဒါရု + မယ)",
+          "translateEn": "made of wood (dāru + maya)",
+          "example": {
+            "paliMm": "တံ အာသနံ ဒါရုမယံ ဟောတိ။",
+            "paliRoman": "Taṃ āsanaṃ dārumayaṃ hoti.",
+            "translateMm": "ထိုထိုင်ခုံသည် သစ်သားဖြင့်ပြီး၏။",
+            "translateEn": "That seat is made of wood."
+          }
+        },
+        {
+          "paliMm": "မတ္တိကာမယံ",
+          "paliRoman": "mattikāmayaṃ",
+          "translateMm": "မြေဖြင့်ပြီးသော (မတ္တိကာ + မယ)",
+          "translateEn": "made of clay (mattikā + maya)",
+          "example": {
+            "paliMm": "ဃဋော မတ္တိကာမယော ဟောတိ။",
+            "paliRoman": "Ghaṭo mattikāmayo hoti.",
+            "translateMm": "ရေအိုးသည် မြေဖြင့်ပြီး၏။",
+            "translateEn": "The water pot is made of clay."
+          }
+        },
+        {
+          "paliMm": "ပုညမယံ",
+          "paliRoman": "puññamayaṃ",
+          "translateMm": "ကုသိုလ်ဖြင့်ပြီးသော (ပုည + မယ)",
+          "translateEn": "consisted of merit (puñña + maya)",
+          "example": {
+            "paliMm": "ဒါနမယံ ကုသလံ သုခံ အာဝဟတိ။",
+            "paliRoman": "Dānamayaṃ kusalaṃ sukhaṃ āvahati.",
+            "translateMm": "ဒါနဖြင့်ပြီးသော ကုသိုလ်သည် ချမ်းသာကို ဆောင်၏။",
+            "translateEn": "Wholesomeness born of generosity brings happiness."
+          }
+        },
+        {
+          "paliMm": "ဘာဝနာမယံ",
+          "paliRoman": "bhāvanāmayaṃ",
+          "translateMm": "ဘာဝနာဖြင့်ပြီးသော (ဘာဝနာ + မယ)",
+          "translateEn": "developed through meditation (bhāvanā + maya)",
+          "example": {
+            "paliMm": "ဘာဝနာမယာ ပညာ ဥတ္တမာ ဟောတိ။",
+            "paliRoman": "Bhāvanāmayā paññā uttamā hoti.",
+            "translateMm": "ဘာဝနာဖြင့်ပြီးသော ပညာသည် အမြတ်ဆုံး ဖြစ်၏။",
+            "translateEn": "Wisdom developed through meditation is supreme."
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ဝိသေသတဒ္ဓိတ် (-တရ / -တမ — ပို၍ / အဆုံး)",
+      "titleEn": "Comparative & Superlative (Visesa: -tara / -tama)",
+      "descriptionMm": "သဘောတရား — နာမဝိသေသနနောက်၌ '-တရ' (ပို၍ — နှစ်ခုနှိုင်းယှဉ်) နှင့် '-တမ' (အဆုံး — အများထဲမှ အလွန်ဆုံး) ပစ္စည်းဆက်သော တဒ္ဓိတ်ဖြစ်သည်။\nဥပမာ — ပိယ + တရ = ပိယတရော (ပို၍ချစ်အပ်သော)၊ ပိယ + တမ = ပိယတမော (အချစ်ဆုံးသော)။",
+      "descriptionEn": "Concept — Adds -tara (comparative: '-er / more') and -tama (superlative: '-est / most') to adjectives.\nExample — piya + tara → piyatara (dearer); piya + tama → piyatama (dearest).",
+      "vocabList": [
+        {
+          "paliMm": "ပိယတရော",
+          "paliRoman": "piyataro",
+          "translateMm": "ပို၍ ချစ်ခင်အပ်သော (ပိယ + တရ)",
+          "translateEn": "dearer / more beloved (piya + tara)",
+          "example": {
+            "paliMm": "ဓမ္မော ဓနမှာ ပိယတရော ဟောတိ။",
+            "paliRoman": "Dhammo dhanamhā piyataro hoti.",
+            "translateMm": "တရားသည် ဥစ္စာထက် ပို၍ ချစ်မြတ်နိုးအပ်၏။",
+            "translateEn": "The Dhamma is dearer than wealth."
+          }
+        },
+        {
+          "paliMm": "ပဏီတတရံ",
+          "paliRoman": "paṇītataraṃ",
+          "translateMm": "ပို၍ မွန်မြတ်သော (ပဏီတ + တရ)",
+          "translateEn": "more refined / superior (paṇīta + tara)",
+          "example": {
+            "paliMm": "နိဗ္ဗာနံ သဗ္ဗသုခေဟိ ပဏီတတရံ။",
+            "paliRoman": "Nibbānaṃ sabbasukhehi paṇītataraṃ.",
+            "translateMm": "နိဗ္ဗာန်သည် ချမ်းသာအားလုံးထက် ပို၍ မွန်မြတ်၏။",
+            "translateEn": "Nibbāna is more refined than all other joys."
+          }
+        },
+        {
+          "paliMm": "ဥတ္တမော",
+          "paliRoman": "uttamo",
+          "translateMm": "အမြတ်ဆုံးသော (ဥ + တမ)",
+          "translateEn": "highest / supreme (u + tama)",
+          "example": {
+            "paliMm": "ဗုဒ္ဓေါ လောကေ ဥတ္တမော ပုဂ္ဂလော။",
+            "paliRoman": "Buddho loke uttamo puggalo.",
+            "translateMm": "မြတ်စွာဘုရားသည် လောက၌ အမြတ်ဆုံးပုဂ္ဂိုလ် ဖြစ်တော်မူ၏။",
+            "translateEn": "The Buddha is the supreme person in the world."
+          }
+        },
+        {
+          "paliMm": "ပိယတမော",
+          "paliRoman": "piyatamo",
+          "translateMm": "အချစ်ဆုံးသော (ပိယ + တမ)",
+          "translateEn": "dearest / most beloved (piya + tama)",
+          "example": {
+            "paliMm": "သစ္စဝါဒီ မိတ္တော ပိယတမော ဟောတိ။",
+            "paliRoman": "Saccavādī mitto piyatamo hoti.",
+            "translateMm": "အမှန်ပြောသော မိတ်ဆွေသည် အချစ်ခင်ဆုံး ဖြစ်၏။",
+            "translateEn": "A truthful friend is the dearest."
+          }
+        },
+        {
+          "paliMm": "ပါပတရော",
+          "paliRoman": "pāpataro",
+          "translateMm": "ပို၍ ယုတ်မာသော (ပါပ + တရ)",
+          "translateEn": "worse / more evil (pāpa + tara)",
+          "example": {
+            "paliMm": "ကောဓော သတ္တုမှာ ပါပတရော ဟောတိ။",
+            "paliRoman": "Kodho sattumhā pāpataro hoti.",
+            "translateMm": "အမျက်ဒေါသသည် ရန်သူထက် ပို၍ ဆိုးရွား၏။",
+            "translateEn": "Anger is worse than an enemy."
+          }
+        },
+        {
+          "paliMm": "သေဋ္ဌော",
+          "paliRoman": "seṭṭho",
+          "translateMm": "အမြတ်ဆုံး / အကောင်းဆုံး (ပသတ္ထ + ဣဋ္ဌ)",
+          "translateEn": "best / foremost (pasattha + iṭṭha)",
+          "example": {
+            "paliMm": "ဓမ္မဒါနံ သဗ္ဗဒါနံ ဇိနာတိ၊ တံ သေဋ္ဌံ ဟောတိ။",
+            "paliRoman": "Dhammadānaṃ sabbadānaṃ jināti, taṃ seṭṭhaṃ hoti.",
+            "translateMm": "တရားအလှူသည် အလှူအားလုံးကို အောင်နိုင်၍ အမြတ်ဆုံး ဖြစ်၏။",
+            "translateEn": "The gift of Dhamma surpasses all gifts and is the foremost."
+          }
+        }
+      ]
+    }
+  ]
+}

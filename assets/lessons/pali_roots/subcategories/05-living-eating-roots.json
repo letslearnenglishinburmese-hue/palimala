@@ -1,0 +1,92 @@
+{
+  "titleMm": "နေထိုင်စားသောက်မှု ဓာတ်များ",
+  "titleEn": "Roots of Living, Eating & Guarding",
+  "descriptionMm": "သဘောတရား — နေ့စဉ်ဘဝတွင် မကြာခဏသုံးရသော နေထိုင်ခြင်း၊ အသက်ရှင်ခြင်း၊ စားသောက်ခြင်း၊ စောင့်ရှောက်ခြင်းဆိုင်ရာ ဓာတ်များနှင့် ပုဒ်ပွားများဖြစ်သည်။",
+  "descriptionEn": "Concept — Everyday roots for dwelling, living, eating, drinking, and protecting, along with their derived vocabulary.",
+  "vocabList": [
+    {
+      "paliMm": "√ဝသ်",
+      "paliRoman": "√vas",
+      "translateMm": "နေထိုင်ခြင်း",
+      "translateEn": "to dwell / to live",
+      "example": {
+        "paliMm": "ဝသတိ • ဝုတ္ထော • ဝါသော • အာဝါသော • ဥပဝသတိ",
+        "paliRoman": "vasati • vuttho • vāso • āvāso • upavasati",
+        "translateMm": "နေ၏ • နေခဲ့ပြီး • နေထိုင်ခြင်း • ကျောင်းနေရာ • ဥပုသ်စောင့်၏",
+        "translateEn": "dwells • dwelt • living • residence • observes uposatha"
+      }
+    },
+    {
+      "paliMm": "√ဇီဝ်",
+      "paliRoman": "√jīv",
+      "translateMm": "အသက်ရှင်ခြင်း",
+      "translateEn": "to live",
+      "example": {
+        "paliMm": "ဇီဝတိ • ဇီဝိတံ • အာဇီဝေါ • သမ္မာအာဇီဝေါ",
+        "paliRoman": "jīvati • jīvitaṃ • ājīvo • sammā-ājīvo",
+        "translateMm": "အသက်ရှင်၏ • အသက် • အသက်မွေးမှု • မှန်ကန်သောအသက်မွေးမှု",
+        "translateEn": "lives • life • livelihood • right livelihood"
+      }
+    },
+    {
+      "paliMm": "√ဘုဇ်",
+      "paliRoman": "√bhuj",
+      "translateMm": "စားသုံးခြင်း / ခံစားခြင်း",
+      "translateEn": "to eat / to enjoy",
+      "example": {
+        "paliMm": "ဘုဉ္ဇတိ • ဘုတ္တံ • ဘောဇနံ • ဘောဂေါ",
+        "paliRoman": "bhuñjati • bhuttaṃ • bhojanaṃ • bhogo",
+        "translateMm": "စား၏ • စားပြီး • အစားအစာ • စည်းစိမ်ဥစ္စာ",
+        "translateEn": "eats • eaten • food • wealth/enjoyment"
+      }
+    },
+    {
+      "paliMm": "√ပါ",
+      "paliRoman": "√pā",
+      "translateMm": "သောက်ခြင်း / စောင့်ရှောက်ခြင်း",
+      "translateEn": "to drink / to protect",
+      "example": {
+        "paliMm": "ပိဝတိ • ပီတံ • ပါနံ • ပါနီယံ • ပါလေတိ",
+        "paliRoman": "pivati • pītaṃ • pānaṃ • pānīyaṃ • pāleti",
+        "translateMm": "သောက်၏ • သောက်ပြီး • သောက်စရာ • သောက်ရေ • စောင့်ရှောက်၏",
+        "translateEn": "drinks • drunk • beverage • drinking water • protects"
+      }
+    },
+    {
+      "paliMm": "√ပစ်",
+      "paliRoman": "√pac",
+      "translateMm": "ချက်ပြုတ်ခြင်း / ရင့်ကျက်ခြင်း",
+      "translateEn": "to cook / to ripen",
+      "example": {
+        "paliMm": "ပစတိ • ပက္ကံ • ပါစကော • ဝိပါကော",
+        "paliRoman": "pacati • pakkaṃ • pācako • vipāko",
+        "translateMm": "ချက်၏ • ကျက်ပြီး • စားဖိုမှူး • ကံ၏အကျိုးဝိပါက်",
+        "translateEn": "cooks • cooked/ripe • cook • kammic result"
+      }
+    },
+    {
+      "paliMm": "√ရက္ခ်",
+      "paliRoman": "√rakkh",
+      "translateMm": "စောင့်ရှောက်ခြင်း",
+      "translateEn": "to protect / to guard",
+      "example": {
+        "paliMm": "ရက္ခတိ • ရက္ခိတော • အာရက္ခော • ရက္ခာ",
+        "paliRoman": "rakkhati • rakkhito • ārakkho • rakkhā",
+        "translateMm": "စောင့်ရှောက်၏ • စောင့်ရှောက်အပ်ပြီး • အစောင့်အရှောက် • ကာကွယ်မှု",
+        "translateEn": "guards • protected • protection • shelter"
+      }
+    },
+    {
+      "paliMm": "√သုပ်",
+      "paliRoman": "√sup",
+      "translateMm": "အိပ်စက်ခြင်း",
+      "translateEn": "to sleep",
+      "example": {
+        "paliMm": "သုပတိ • သုတ္တော • သုပိနံ",
+        "paliRoman": "supati • sutto • supinaṃ",
+        "translateMm": "အိပ်၏ • အိပ်ပျော်သော • အိပ်မက်",
+        "translateEn": "sleeps • asleep • dream"
+      }
+    }
+  ]
+}

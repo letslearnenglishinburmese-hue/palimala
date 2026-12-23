@@ -691,7 +691,7 @@ void main() {
           .map((category) => category.titleMm)
           .toSet();
 
-      expect(appData, hasLength(13));
+      expect(appData, hasLength(17));
       expect(
         categoryTitles,
         containsAll([
@@ -1093,7 +1093,7 @@ void main() {
   });
 
   test('Data manifest exposes every split data set with a valid hash', () {
-    expect(AppDataRepository.datasets, hasLength(13));
+    expect(AppDataRepository.datasets, hasLength(17));
     for (final dataset in AppDataRepository.datasets) {
       expect(dataset.sha256, matches(RegExp(r'^[a-f0-9]{64}$')));
       expect(dataset.bytes, greaterThan(0), reason: dataset.id);

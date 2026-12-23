@@ -1,0 +1,92 @@
+{
+  "titleMm": "သိမြင်ကြားနာမှု ဓာတ်များ",
+  "titleEn": "Roots of Knowing, Seeing & Hearing",
+  "descriptionMm": "သဘောတရား — ဗုဒ္ဓစာပေတွင် ပညာ၊ ဉာဏ်၊ ဒဿန၊ သုတ စသည့် အဓိကဝေါဟာရများသည် √ဉာ၊ √ဒိသ်၊ √သု၊ √ဗုဓ် စသော ဓာတ်များမှ ပေါက်ဖွားလာကြသည်။",
+  "descriptionEn": "Concept — Major Dhamma words like paññā, ñāṇa, dassana, suta, and buddha all grow from these core roots of perception and knowledge.",
+  "vocabList": [
+    {
+      "paliMm": "√ဉာ",
+      "paliRoman": "√ñā",
+      "translateMm": "သိခြင်း",
+      "translateEn": "to know",
+      "example": {
+        "paliMm": "ဇာနာတိ • ဉာဏံ • ပညာ • ဝိညာဏံ • အဘိညာ",
+        "paliRoman": "jānāti • ñāṇaṃ • paññā • viññāṇaṃ • abhiññā",
+        "translateMm": "သိ၏ • ဉာဏ် • ပညာ • ဝိညာဏ် • အဘိညာဉ်",
+        "translateEn": "knows • knowledge • wisdom • consciousness • higher knowledge"
+      }
+    },
+    {
+      "paliMm": "√ဒိသ်",
+      "paliRoman": "√dis",
+      "translateMm": "မြင်ခြင်း / ညွှန်ပြခြင်း",
+      "translateEn": "to see / to point out",
+      "example": {
+        "paliMm": "ပဿတိ • ဒိဋ္ဌော • ဒဿနံ • ဒိဋ္ဌိ • ဒေသနာ",
+        "paliRoman": "passati • diṭṭho • dassanaṃ • diṭṭhi • desanā",
+        "translateMm": "မြင်၏ • မြင်ပြီး • မြင်ခြင်း • အယူဝါဒ • ဟောကြားခြင်း",
+        "translateEn": "sees • seen • vision • view • teaching"
+      }
+    },
+    {
+      "paliMm": "√သု",
+      "paliRoman": "√su",
+      "translateMm": "ကြားနာခြင်း",
+      "translateEn": "to hear / to listen",
+      "example": {
+        "paliMm": "သုဏာတိ • သုတံ • သုတွာ • သာဝကော • ဗဟုဿုတော",
+        "paliRoman": "suṇāti • sutaṃ • sutvā • sāvako • bahussuto",
+        "translateMm": "နားထောင်၏ • ကြားပြီး • ကြား၍ • တပည့်သာဝက • ဗဟုသုတရှိသူ",
+        "translateEn": "listens • heard • having heard • disciple • learned"
+      }
+    },
+    {
+      "paliMm": "√ဗုဓ်",
+      "paliRoman": "√budh",
+      "translateMm": "သိမြင်နိုးကြားခြင်း",
+      "translateEn": "to awaken / to understand",
+      "example": {
+        "paliMm": "ဗုဇ္ဈတိ • ဗုဒ္ဓေါ • ဗောဓိ • ဗောဇ္ဈင်္ဂေါ",
+        "paliRoman": "bujjhati • buddho • bodhi • bojjhaṅgo",
+        "translateMm": "သိမြင်၏ • ဘုရား • ဗောဓိဉာဏ် • ဗောဇ္ဈင်",
+        "translateEn": "awakens • Buddha • enlightenment • factor of awakening"
+      }
+    },
+    {
+      "paliMm": "√ဝိဒ်",
+      "paliRoman": "√vid",
+      "translateMm": "သိခြင်း / ခံစားခြင်း",
+      "translateEn": "to know / to feel",
+      "example": {
+        "paliMm": "ဝေဒေတိ • ဝိဇ္ဇာ • ဝေဒနာ • လောကဝိဒူ",
+        "paliRoman": "vedeti • vijjā • vedanā • lokavidū",
+        "translateMm": "ခံစား၏ • ဝိဇ္ဇာဉာဏ် • ဝေဒနာ • လောကကိုသိတော်မူသူ",
+        "translateEn": "feels • knowledge • feeling • knower of worlds"
+      }
+    },
+    {
+      "paliMm": "√သိက္ခ်",
+      "paliRoman": "√sikkh",
+      "translateMm": "လေ့ကျင့်သင်ယူခြင်း",
+      "translateEn": "to train / to learn",
+      "example": {
+        "paliMm": "သိက္ခတိ • သိက္ခာ • သိက္ခာပဒံ • သေခေါ",
+        "paliRoman": "sikkhati • sikkhā • sikkhāpadaṃ • sekho",
+        "translateMm": "သင်ယူ၏ • သိက္ခာ • သိက္ခာပုဒ် • သေက္ခပုဂ္ဂိုလ်",
+        "translateEn": "trains • training • precept • trainee"
+      }
+    },
+    {
+      "paliMm": "√ပဌ်",
+      "paliRoman": "√paṭh",
+      "translateMm": "ဖတ်ရွတ်ခြင်း",
+      "translateEn": "to read / to recite",
+      "example": {
+        "paliMm": "ပဌတိ • ပဌိတုံ • ပါဌော • ပါဌသာလာ",
+        "paliRoman": "paṭhati • paṭhituṃ • pāṭho • pāṭhasālā",
+        "translateMm": "ဖတ်၏ • ဖတ်ခြင်းငှာ • စာသား/ပါဌ် • စာသင်ကျောင်း",
+        "translateEn": "reads • to read • text/passage • school"
+      }
+    }
+  ]
+}

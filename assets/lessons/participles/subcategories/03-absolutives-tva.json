@@ -1,0 +1,92 @@
+{
+  "titleMm": "တွာပစ္စည်းကိတ် (-တွာ / -ယ — ပြီး၍)",
+  "titleEn": "Absolutives / Gerunds (-tvā / -ya)",
+  "descriptionMm": "သဘောတရား — ကတ္တားတစ်ဦးတည်းက အလုပ်နှစ်ခု ဆက်တိုက်ပြုလုပ်ရာတွင် ရှေးဦးစွာပြီးသော ကြိယာကို '-တွာ' သို့မဟုတ် '-ယ' ပစ္စည်းသက်၍ ရေးသည်။ လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းသော အဗျယကိတ် ဖြစ်သည်။\nဥပမာ — ဂန္တွာ (သွား၍)၊ အာဒါယ (ယူ၍)။",
+  "descriptionEn": "Concept — Indeclinable verbal forms ending in -tvā or -ya indicating an action completed prior to the main verb ('having done').\nExample — gantvā (having gone), ādāya (having taken).",
+  "vocabList": [
+    {
+      "paliMm": "ဂန္တွာ",
+      "paliRoman": "gantvā",
+      "translateMm": "သွားပြီး၍ (√ဂမ် + တွာ)",
+      "translateEn": "having gone (√gam + tvā)",
+      "example": {
+        "paliMm": "သော ဝိဟာရံ ဂန္တွာ ဗုဒ္ဓံ ဝန္ဒတိ။",
+        "paliRoman": "So vihāraṃ gantvā buddhaṃ vandati.",
+        "translateMm": "သူသည် ကျောင်းသို့ သွားပြီး၍ ဘုရားရှိခိုး၏။",
+        "translateEn": "Having gone to the monastery, he pays homage to the Buddha."
+      }
+    },
+    {
+      "paliMm": "ကတွာ",
+      "paliRoman": "katvā",
+      "translateMm": "ပြုလုပ်ပြီး၍ (√ကရ် + တွာ)",
+      "translateEn": "having done (√kar + tvā)",
+      "example": {
+        "paliMm": "ကုသလံ ကတွာ သော သုခံ လဘတိ။",
+        "paliRoman": "Kusalaṃ katvā so sukhaṃ labhati.",
+        "translateMm": "ကုသိုလ်ပြုပြီး၍ သူသည် ချမ်းသာကို ရ၏။",
+        "translateEn": "Having done good, he gains happiness."
+      }
+    },
+    {
+      "paliMm": "သုတွာ",
+      "paliRoman": "sutvā",
+      "translateMm": "ကြားနာပြီး၍ (√သု + တွာ)",
+      "translateEn": "having heard (√su + tvā)",
+      "example": {
+        "paliMm": "ဓမ္မံ သုတွာ ဥပါသကာ တုဿန္တိ။",
+        "paliRoman": "Dhammaṃ sutvā upāsakā tussanti.",
+        "translateMm": "တရားနာပြီး၍ ဥပါသကာတို့ ဝမ်းမြောက်ကြကုန်၏။",
+        "translateEn": "Having heard the Dhamma, the lay devotees rejoice."
+      }
+    },
+    {
+      "paliMm": "ဒိသွာ",
+      "paliRoman": "disvā",
+      "translateMm": "မြင်ပြီး၍ (√ဒိသ် + တွာ)",
+      "translateEn": "having seen (√dis + tvā)",
+      "example": {
+        "paliMm": "မိတ္တံ ဒိသွာ အဟံ ဟသာမိ။",
+        "paliRoman": "Mittaṃ disvā ahaṃ hasāmi.",
+        "translateMm": "မိတ်ဆွေကို မြင်၍ ငါ ပြုံးရယ်၏။",
+        "translateEn": "Having seen my friend, I smile."
+      }
+    },
+    {
+      "paliMm": "ဒတွာ",
+      "paliRoman": "datvā",
+      "translateMm": "ပေးလှူပြီး၍ (√ဒါ + တွာ)",
+      "translateEn": "having given (√dā + tvā)",
+      "example": {
+        "paliMm": "ဘိက္ခုနော ဘတ္တံ ဒတွာ သာ ဝန္ဒတိ။",
+        "paliRoman": "Bhikkhuno bhattaṃ datvā sā vandati.",
+        "translateMm": "ရဟန်းအား ဆွမ်းလောင်းပြီး၍ သူမ ရှိခိုး၏။",
+        "translateEn": "Having offered food to the monk, she pays homage."
+      }
+    },
+    {
+      "paliMm": "အာဒါယ",
+      "paliRoman": "ādāya",
+      "translateMm": "ယူပြီး၍ (အာ + √ဒါ + ယ)",
+      "translateEn": "having taken (ā + √dā + ya)",
+      "example": {
+        "paliMm": "ဘိက္ခု ပတ္တံ အာဒါယ ဂါမံ ပဝိသတိ။",
+        "paliRoman": "Bhikkhu pattaṃ ādāya gāmaṃ pavisati.",
+        "translateMm": "ရဟန်းသည် သပိတ်ကို ယူ၍ ရွာသို့ ဝင်တော်မူ၏။",
+        "translateEn": "Having taken his bowl, the monk enters the village."
+      }
+    },
+    {
+      "paliMm": "ပဟာယ",
+      "paliRoman": "pahāya",
+      "translateMm": "ပယ်စွန့်ပြီး၍ (ပ + √ဟာ + ယ)",
+      "translateEn": "having abandoned (pa + √hā + ya)",
+      "example": {
+        "paliMm": "ကောဓံ ပဟာယ သော သုခံ သေတိ။",
+        "paliRoman": "Kodhaṃ pahāya so sukhaṃ seti.",
+        "translateMm": "အမျက်ဒေါသကို ပယ်စွန့်၍ သူသည် ချမ်းသာစွာ အိပ်ရ၏။",
+        "translateEn": "Having abandoned anger, he sleeps peacefully."
+      }
+    }
+  ]
+}

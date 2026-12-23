@@ -1,0 +1,559 @@
+{
+  "titleMm": "ဓာတ်ပုဒ်နှင့် ပုဒ်ပွားများ",
+  "titleEn": "Pāli Roots & Word Families (Dhātu)",
+  "icon": "school_rounded",
+  "subCategories": [
+    {
+      "titleMm": "သွားလာလှုပ်ရှားမှု ဓာတ်များ",
+      "titleEn": "Roots of Motion & Posture",
+      "descriptionMm": "သဘောတရား — ဓာတ် (Dhātu) ဆိုသည်မှာ ပါဠိဝေါဟာရများ၏ အရင်းအမြစ်ဖြစ်သည်။ ဓာတ်တစ်ခုတည်းကို ဥပသာရနှင့် ပစ္စည်းများ ပြောင်းဆက်ရုံဖြင့် ကြိယာ၊ ကိတ်နှင့် နာမ်ပုဒ်များစွာ ပွားယူနိုင်သည်။",
+      "descriptionEn": "Concept — A Dhātu (verbal root) is the core seed of Pāḷi vocabulary. Knowing one root unlocks an entire family of verbs, participles, and nouns.",
+      "vocabList": [
+        {
+          "paliMm": "√ဂမ်",
+          "paliRoman": "√gam",
+          "translateMm": "သွားခြင်း",
+          "translateEn": "to go",
+          "example": {
+            "paliMm": "ဂစ္ဆတိ • ဂတော • ဂန္တွာ • အာဂစ္ဆတိ • ဂမနံ",
+            "paliRoman": "gacchati • gato • gantvā • āgacchati • gamanaṃ",
+            "translateMm": "သွား၏ • သွားပြီး • သွား၍ • လာ၏ • သွားခြင်း",
+            "translateEn": "goes • gone • having gone • comes • going"
+          }
+        },
+        {
+          "paliMm": "√စရ်",
+          "paliRoman": "√car",
+          "translateMm": "ကျင့်ခြင်း / လှည့်လည်ခြင်း",
+          "translateEn": "to walk / to practice",
+          "example": {
+            "paliMm": "စရတိ • စရိတံ • အာစာရော • ဗြဟ္မစရိယံ",
+            "paliRoman": "carati • caritaṃ • ācāro • brahmacariyaṃ",
+            "translateMm": "ကျင့်၏ • အကျင့် • အကျင့်ကောင်း • မြတ်သောအကျင့်",
+            "translateEn": "walks/practices • conduct • good behavior • holy life"
+          }
+        },
+        {
+          "paliMm": "√ဌာ",
+          "paliRoman": "√ṭhā",
+          "translateMm": "တည်ခြင်း / ရပ်ခြင်း",
+          "translateEn": "to stand / to remain",
+          "example": {
+            "paliMm": "တိဋ္ဌတိ • ဌိတော • ဌာနံ • ဥဋ္ဌဟတိ • ပတိဋ္ဌာ",
+            "paliRoman": "tiṭṭhati • ṭhito • ṭhānaṃ • uṭṭhahati • patiṭṭhā",
+            "translateMm": "ရပ်၏ • တည်သော • နေရာ • ထ၏ • မှီခိုရာ",
+            "translateEn": "stands • established • place • rises • support"
+          }
+        },
+        {
+          "paliMm": "√ပတ်",
+          "paliRoman": "√pat",
+          "translateMm": "ကျခြင်း / ရောက်ခြင်း",
+          "translateEn": "to fall",
+          "example": {
+            "paliMm": "ပတတိ • ပတိတော • နိပတတိ • သမ္ပတ္တိ",
+            "paliRoman": "patati • patito • nipatati • sampatti",
+            "translateMm": "ကျ၏ • ကျပြီးသော • ဝပ်စင်း၏ • ပြည့်စုံမှု",
+            "translateEn": "falls • fallen • falls down • attainment"
+          }
+        },
+        {
+          "paliMm": "√ဝိသ်",
+          "paliRoman": "√vis",
+          "translateMm": "ဝင်ခြင်း",
+          "translateEn": "to enter",
+          "example": {
+            "paliMm": "ပဝိသတိ • ပဝိဋ္ဌော • နိဝေသနံ • ဥပဝိသတိ",
+            "paliRoman": "pavisati • paviṭṭho • nivesanaṃ • upavisati",
+            "translateMm": "ဝင်၏ • ဝင်ပြီးသော • အိမ် • ချဉ်းကပ်ထိုင်၏",
+            "translateEn": "enters • entered • dwelling • sits near"
+          }
+        },
+        {
+          "paliMm": "√သဒ်",
+          "paliRoman": "√sad",
+          "translateMm": "ထိုင်ခြင်း / ကြည်လင်ခြင်း",
+          "translateEn": "to sit / to settle",
+          "example": {
+            "paliMm": "နိသီဒတိ • နိသိန္နော • ပသာဒေါ • ပသီဒတိ",
+            "paliRoman": "nisīdati • nisinno • pasādo • pasīdati",
+            "translateMm": "ထိုင်၏ • ထိုင်နေသော • ကြည်ညိုမှု • ကြည်လင်၏",
+            "translateEn": "sits • seated • serene faith • becomes clear"
+          }
+        },
+        {
+          "paliMm": "√တရ်",
+          "paliRoman": "√tar",
+          "translateMm": "ကူးမြောက်ခြင်း",
+          "translateEn": "to cross over",
+          "example": {
+            "paliMm": "တရတိ • တိဏ္ဏော • ဩတရတိ • ဥတ္တရတိ",
+            "paliRoman": "tarati • tiṇṇo • otarati • uttarati",
+            "translateMm": "ကူး၏ • ကူးမြောက်ပြီးသူ • ဆင်းသက်၏ • တက်မြောက်၏",
+            "translateEn": "crosses • crossed over • descends • comes out"
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ပြုလုပ်ပေးကမ်းမှု ဓာတ်များ",
+      "titleEn": "Roots of Action, Giving & Becoming",
+      "descriptionMm": "သဘောတရား — ပါဠိစာပေတွင် အကြိမ်ရေအများဆုံး တွေ့ရသော ပြုလုပ်ခြင်း (√ကရ်)၊ ပေးလှူခြင်း (√ဒါ)၊ ဖြစ်ခြင်း (√ဘူ) စသည့် အခြေခံဓာတ်များနှင့် ၎င်းတို့၏ ပုဒ်ပွားများဖြစ်သည်။",
+      "descriptionEn": "Concept — The highest-frequency Pāḷi roots for doing, giving, taking, and becoming, along with their core derived words.",
+      "vocabList": [
+        {
+          "paliMm": "√ကရ်",
+          "paliRoman": "√kar",
+          "translateMm": "ပြုလုပ်ခြင်း",
+          "translateEn": "to do / to make",
+          "example": {
+            "paliMm": "ကရောတိ • ကတံ • ကတွာ • ကမ္မံ • ကာရကော",
+            "paliRoman": "karoti • kataṃ • katvā • kammaṃ • kārako",
+            "translateMm": "ပြု၏ • ပြုအပ်ပြီး • ပြု၍ • အလုပ်/ကံ • ပြုလုပ်သူ",
+            "translateEn": "does • done • having done • action/kamma • doer"
+          }
+        },
+        {
+          "paliMm": "√ဒါ",
+          "paliRoman": "√dā",
+          "translateMm": "ပေးလှူခြင်း",
+          "translateEn": "to give",
+          "example": {
+            "paliMm": "ဒေတိ • ဒိန္နံ • ဒါနံ • ဒါယကော • အာဒါယ",
+            "paliRoman": "deti • dinnaṃ • dānaṃ • dāyako • ādāya",
+            "translateMm": "ပေး၏ • ပေးပြီး • အလှူ • အလှူရှင် • ယူ၍",
+            "translateEn": "gives • given • charity • donor • having taken"
+          }
+        },
+        {
+          "paliMm": "√ဘူ",
+          "paliRoman": "√bhū",
+          "translateMm": "ဖြစ်ခြင်း",
+          "translateEn": "to be / to become",
+          "example": {
+            "paliMm": "ဘဝတိ • ဟောတိ • ဘူတော • ဘဝေါ • ဘာဝနာ",
+            "paliRoman": "bhavati • hoti • bhūto • bhavo • bhāvanā",
+            "translateMm": "ဖြစ်၏ • ဖြစ်၏ • ဖြစ်ပြီး • ဘဝ • ပွားများခြင်း",
+            "translateEn": "becomes • is • existed • existence • meditation"
+          }
+        },
+        {
+          "paliMm": "√ဂဟ်",
+          "paliRoman": "√gah",
+          "translateMm": "ယူခြင်း / သင်ယူခြင်း",
+          "translateEn": "to grasp / to take",
+          "example": {
+            "paliMm": "ဂဏှာတိ • ဂဟိတံ • ဥဂ္ဂဏှာတိ • သင်္ဂဟော",
+            "paliRoman": "gaṇhāti • gahitaṃ • uggaṇhāti • saṅgaho",
+            "translateMm": "ယူ၏ • ယူပြီး • သင်ယူ၏ • ချီးမြှောက်မှု",
+            "translateEn": "takes • grasped • learns • support/collection"
+          }
+        },
+        {
+          "paliMm": "√လဘ်",
+          "paliRoman": "√labh",
+          "translateMm": "ရရှိခြင်း",
+          "translateEn": "to obtain / to gain",
+          "example": {
+            "paliMm": "လဘတိ • လဒ္ဓံ • လာဘော • ဒုလ္လဘော",
+            "paliRoman": "labhati • laddhaṃ • lābho • dullabho",
+            "translateMm": "ရ၏ • ရပြီး • လာဘ် • ရခဲသော",
+            "translateEn": "gains • obtained • gain • hard to obtain"
+          }
+        },
+        {
+          "paliMm": "√ဟရ်",
+          "paliRoman": "√har",
+          "translateMm": "ဆောင်ယူခြင်း",
+          "translateEn": "to carry / to bring",
+          "example": {
+            "paliMm": "ဟရတိ • အာဟရတိ • အာဟာရော • ဝိဟာရော",
+            "paliRoman": "harati • āharati • āhāro • vihāro",
+            "translateMm": "ဆောင်၏ • ယူလာ၏ • အာဟာရ • ကျောင်း/နေထိုင်ခြင်း",
+            "translateEn": "carries • brings • food • monastery/abiding"
+          }
+        },
+        {
+          "paliMm": "√ဟာ",
+          "paliRoman": "√hā",
+          "translateMm": "စွန့်ပယ်ခြင်း",
+          "translateEn": "to abandon / to leave",
+          "example": {
+            "paliMm": "ဇဟတိ • ပဟာယ • ပဟီနော • ပဟာနံ",
+            "paliRoman": "jahati • pahāya • pahīno • pahānaṃ",
+            "translateMm": "စွန့်၏ • ပယ်၍ • ပယ်ပြီး • ပယ်ခြင်း",
+            "translateEn": "abandons • having abandoned • given up • abandonment"
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "သိမြင်ကြားနာမှု ဓာတ်များ",
+      "titleEn": "Roots of Knowing, Seeing & Hearing",
+      "descriptionMm": "သဘောတရား — ဗုဒ္ဓစာပေတွင် ပညာ၊ ဉာဏ်၊ ဒဿန၊ သုတ စသည့် အဓိကဝေါဟာရများသည် √ဉာ၊ √ဒိသ်၊ √သု၊ √ဗုဓ် စသော ဓာတ်များမှ ပေါက်ဖွားလာကြသည်။",
+      "descriptionEn": "Concept — Major Dhamma words like paññā, ñāṇa, dassana, suta, and buddha all grow from these core roots of perception and knowledge.",
+      "vocabList": [
+        {
+          "paliMm": "√ဉာ",
+          "paliRoman": "√ñā",
+          "translateMm": "သိခြင်း",
+          "translateEn": "to know",
+          "example": {
+            "paliMm": "ဇာနာတိ • ဉာဏံ • ပညာ • ဝိညာဏံ • အဘိညာ",
+            "paliRoman": "jānāti • ñāṇaṃ • paññā • viññāṇaṃ • abhiññā",
+            "translateMm": "သိ၏ • ဉာဏ် • ပညာ • ဝိညာဏ် • အဘိညာဉ်",
+            "translateEn": "knows • knowledge • wisdom • consciousness • higher knowledge"
+          }
+        },
+        {
+          "paliMm": "√ဒိသ်",
+          "paliRoman": "√dis",
+          "translateMm": "မြင်ခြင်း / ညွှန်ပြခြင်း",
+          "translateEn": "to see / to point out",
+          "example": {
+            "paliMm": "ပဿတိ • ဒိဋ္ဌော • ဒဿနံ • ဒိဋ္ဌိ • ဒေသနာ",
+            "paliRoman": "passati • diṭṭho • dassanaṃ • diṭṭhi • desanā",
+            "translateMm": "မြင်၏ • မြင်ပြီး • မြင်ခြင်း • အယူဝါဒ • ဟောကြားခြင်း",
+            "translateEn": "sees • seen • vision • view • teaching"
+          }
+        },
+        {
+          "paliMm": "√သု",
+          "paliRoman": "√su",
+          "translateMm": "ကြားနာခြင်း",
+          "translateEn": "to hear / to listen",
+          "example": {
+            "paliMm": "သုဏာတိ • သုတံ • သုတွာ • သာဝကော • ဗဟုဿုတော",
+            "paliRoman": "suṇāti • sutaṃ • sutvā • sāvako • bahussuto",
+            "translateMm": "နားထောင်၏ • ကြားပြီး • ကြား၍ • တပည့်သာဝက • ဗဟုသုတရှိသူ",
+            "translateEn": "listens • heard • having heard • disciple • learned"
+          }
+        },
+        {
+          "paliMm": "√ဗုဓ်",
+          "paliRoman": "√budh",
+          "translateMm": "သိမြင်နိုးကြားခြင်း",
+          "translateEn": "to awaken / to understand",
+          "example": {
+            "paliMm": "ဗုဇ္ဈတိ • ဗုဒ္ဓေါ • ဗောဓိ • ဗောဇ္ဈင်္ဂေါ",
+            "paliRoman": "bujjhati • buddho • bodhi • bojjhaṅgo",
+            "translateMm": "သိမြင်၏ • ဘုရား • ဗောဓိဉာဏ် • ဗောဇ္ဈင်",
+            "translateEn": "awakens • Buddha • enlightenment • factor of awakening"
+          }
+        },
+        {
+          "paliMm": "√ဝိဒ်",
+          "paliRoman": "√vid",
+          "translateMm": "သိခြင်း / ခံစားခြင်း",
+          "translateEn": "to know / to feel",
+          "example": {
+            "paliMm": "ဝေဒေတိ • ဝိဇ္ဇာ • ဝေဒနာ • လောကဝိဒူ",
+            "paliRoman": "vedeti • vijjā • vedanā • lokavidū",
+            "translateMm": "ခံစား၏ • ဝိဇ္ဇာဉာဏ် • ဝေဒနာ • လောကကိုသိတော်မူသူ",
+            "translateEn": "feels • knowledge • feeling • knower of worlds"
+          }
+        },
+        {
+          "paliMm": "√သိက္ခ်",
+          "paliRoman": "√sikkh",
+          "translateMm": "လေ့ကျင့်သင်ယူခြင်း",
+          "translateEn": "to train / to learn",
+          "example": {
+            "paliMm": "သိက္ခတိ • သိက္ခာ • သိက္ခာပဒံ • သေခေါ",
+            "paliRoman": "sikkhati • sikkhā • sikkhāpadaṃ • sekho",
+            "translateMm": "သင်ယူ၏ • သိက္ခာ • သိက္ခာပုဒ် • သေက္ခပုဂ္ဂိုလ်",
+            "translateEn": "trains • training • precept • trainee"
+          }
+        },
+        {
+          "paliMm": "√ပဌ်",
+          "paliRoman": "√paṭh",
+          "translateMm": "ဖတ်ရွတ်ခြင်း",
+          "translateEn": "to read / to recite",
+          "example": {
+            "paliMm": "ပဌတိ • ပဌိတုံ • ပါဌော • ပါဌသာလာ",
+            "paliRoman": "paṭhati • paṭhituṃ • pāṭho • pāṭhasālā",
+            "translateMm": "ဖတ်၏ • ဖတ်ခြင်းငှာ • စာသား/ပါဌ် • စာသင်ကျောင်း",
+            "translateEn": "reads • to read • text/passage • school"
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "ပြောဆိုတွေးတောမှု ဓာတ်များ",
+      "titleEn": "Roots of Speech & Thought",
+      "descriptionMm": "သဘောတရား — စကားပြောဆိုခြင်း၊ မေးမြန်းခြင်း၊ ကြံစည်တွေးတောခြင်းဆိုင်ရာ အခြေခံဓာတ်များနှင့် ၎င်းတို့မှ ပွားလာသော အသုံးများပုဒ်များ ဖြစ်သည်။",
+      "descriptionEn": "Concept — Core roots for speaking, asking, thinking, and reflecting, with their most common derived words.",
+      "vocabList": [
+        {
+          "paliMm": "√ဝစ်",
+          "paliRoman": "√vac",
+          "translateMm": "ပြောဆိုခြင်း",
+          "translateEn": "to speak / to say",
+          "example": {
+            "paliMm": "ဝတ္တိ • ဝုတ္တံ • ဝစနံ • ဝါစာ • ဗုဒ္ဓဝစနံ",
+            "paliRoman": "vatti • vuttaṃ • vacanaṃ • vācā • buddhavacanaṃ",
+            "translateMm": "ပြော၏ • ဟောအပ်ပြီး • စကား • နှုတ် • ဘုရားစကားတော်",
+            "translateEn": "speaks • spoken • word • speech • Buddha's word"
+          }
+        },
+        {
+          "paliMm": "√ဘာသ်",
+          "paliRoman": "√bhās",
+          "translateMm": "ဟောပြောခြင်း",
+          "translateEn": "to speak / to converse",
+          "example": {
+            "paliMm": "ဘာသတိ • ဘာသိတံ • ဘာသာ • သုဘာသိတံ",
+            "paliRoman": "bhāsati • bhāsitaṃ • bhāsā • subhāsitaṃ",
+            "translateMm": "ပြော၏ • ပြောအပ်ပြီး • ဘာသာစကား • ကောင်းသောစကား",
+            "translateEn": "speaks • spoken • language • well-spoken word"
+          }
+        },
+        {
+          "paliMm": "√ဝဒ်",
+          "paliRoman": "√vad",
+          "translateMm": "ဆိုခြင်း / ဩဝါဒပေးခြင်း",
+          "translateEn": "to say / to advise",
+          "example": {
+            "paliMm": "ဝဒတိ • ဝါဒေါ • ဩဝါဒေါ • သစ္စဝါဒီ",
+            "paliRoman": "vadati • vādo • ovādo • saccavādī",
+            "translateMm": "ဆို၏ • အယူဝါဒ • ဩဝါဒ • အမှန်ပြောသူ",
+            "translateEn": "says • doctrine • advice • speaker of truth"
+          }
+        },
+        {
+          "paliMm": "√ကထ်",
+          "paliRoman": "√kath",
+          "translateMm": "ပြောပြခြင်း",
+          "translateEn": "to tell / to narrate",
+          "example": {
+            "paliMm": "ကထေတိ • ကထာ • ဓမ္မကထိကော • သလ္လာပကထာ",
+            "paliRoman": "katheti • kathā • dhammakathiko • sallāpakathā",
+            "translateMm": "ပြောပြ၏ • စကား/ဇာတ်လမ်း • ဓမ္မကထိက • နှုတ်ဆက်စကား",
+            "translateEn": "tells • talk/story • Dhamma speaker • friendly conversation"
+          }
+        },
+        {
+          "paliMm": "√ပုစ္ဆ်",
+          "paliRoman": "√pucch",
+          "translateMm": "မေးမြန်းခြင်း",
+          "translateEn": "to ask / to question",
+          "example": {
+            "paliMm": "ပုစ္ဆတိ • ပုဋ္ဌော • ပုစ္ဆာ • ပရိပုစ္ဆာ",
+            "paliRoman": "pucchati • puṭṭho • pucchā • paripucchā",
+            "translateMm": "မေး၏ • မေးအပ်ပြီး • မေးခွန်း • ဆွေးနွေးမေးမြန်းခြင်း",
+            "translateEn": "asks • asked • question • inquiry"
+          }
+        },
+        {
+          "paliMm": "√စိန္တ်",
+          "paliRoman": "√cint",
+          "translateMm": "ကြံစည်တွေးတောခြင်း",
+          "translateEn": "to think / to reflect",
+          "example": {
+            "paliMm": "စိန္တေတိ • စိတ္တံ • စေတနာ • စေတသိကံ",
+            "paliRoman": "cinteti • cittaṃ • cetanā • cetasikaṃ",
+            "translateMm": "ကြံစည်၏ • စိတ် • စေတနာ • စေတသိက်",
+            "translateEn": "thinks • mind • intention • mental factor"
+          }
+        },
+        {
+          "paliMm": "√မန်",
+          "paliRoman": "√man",
+          "translateMm": "ထင်မှတ်ခြင်း / နှလုံးသွင်းခြင်း",
+          "translateEn": "to think / to consider",
+          "example": {
+            "paliMm": "မညတိ • မနော • မနုဿော • မနသိကာရော",
+            "paliRoman": "maññati • mano • manusso • manasikāro",
+            "translateMm": "ထင်မှတ်၏ • စိတ် • လူသား • နှလုံးသွင်းမှု",
+            "translateEn": "thinks • mind • human • attention"
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "နေထိုင်စားသောက်မှု ဓာတ်များ",
+      "titleEn": "Roots of Living, Eating & Guarding",
+      "descriptionMm": "သဘောတရား — နေ့စဉ်ဘဝတွင် မကြာခဏသုံးရသော နေထိုင်ခြင်း၊ အသက်ရှင်ခြင်း၊ စားသောက်ခြင်း၊ စောင့်ရှောက်ခြင်းဆိုင်ရာ ဓာတ်များနှင့် ပုဒ်ပွားများဖြစ်သည်။",
+      "descriptionEn": "Concept — Everyday roots for dwelling, living, eating, drinking, and protecting, along with their derived vocabulary.",
+      "vocabList": [
+        {
+          "paliMm": "√ဝသ်",
+          "paliRoman": "√vas",
+          "translateMm": "နေထိုင်ခြင်း",
+          "translateEn": "to dwell / to live",
+          "example": {
+            "paliMm": "ဝသတိ • ဝုတ္ထော • ဝါသော • အာဝါသော • ဥပဝသတိ",
+            "paliRoman": "vasati • vuttho • vāso • āvāso • upavasati",
+            "translateMm": "နေ၏ • နေခဲ့ပြီး • နေထိုင်ခြင်း • ကျောင်းနေရာ • ဥပုသ်စောင့်၏",
+            "translateEn": "dwells • dwelt • living • residence • observes uposatha"
+          }
+        },
+        {
+          "paliMm": "√ဇီဝ်",
+          "paliRoman": "√jīv",
+          "translateMm": "အသက်ရှင်ခြင်း",
+          "translateEn": "to live",
+          "example": {
+            "paliMm": "ဇီဝတိ • ဇီဝိတံ • အာဇီဝေါ • သမ္မာအာဇီဝေါ",
+            "paliRoman": "jīvati • jīvitaṃ • ājīvo • sammā-ājīvo",
+            "translateMm": "အသက်ရှင်၏ • အသက် • အသက်မွေးမှု • မှန်ကန်သောအသက်မွေးမှု",
+            "translateEn": "lives • life • livelihood • right livelihood"
+          }
+        },
+        {
+          "paliMm": "√ဘုဇ်",
+          "paliRoman": "√bhuj",
+          "translateMm": "စားသုံးခြင်း / ခံစားခြင်း",
+          "translateEn": "to eat / to enjoy",
+          "example": {
+            "paliMm": "ဘုဉ္ဇတိ • ဘုတ္တံ • ဘောဇနံ • ဘောဂေါ",
+            "paliRoman": "bhuñjati • bhuttaṃ • bhojanaṃ • bhogo",
+            "translateMm": "စား၏ • စားပြီး • အစားအစာ • စည်းစိမ်ဥစ္စာ",
+            "translateEn": "eats • eaten • food • wealth/enjoyment"
+          }
+        },
+        {
+          "paliMm": "√ပါ",
+          "paliRoman": "√pā",
+          "translateMm": "သောက်ခြင်း / စောင့်ရှောက်ခြင်း",
+          "translateEn": "to drink / to protect",
+          "example": {
+            "paliMm": "ပိဝတိ • ပီတံ • ပါနံ • ပါနီယံ • ပါလေတိ",
+            "paliRoman": "pivati • pītaṃ • pānaṃ • pānīyaṃ • pāleti",
+            "translateMm": "သောက်၏ • သောက်ပြီး • သောက်စရာ • သောက်ရေ • စောင့်ရှောက်၏",
+            "translateEn": "drinks • drunk • beverage • drinking water • protects"
+          }
+        },
+        {
+          "paliMm": "√ပစ်",
+          "paliRoman": "√pac",
+          "translateMm": "ချက်ပြုတ်ခြင်း / ရင့်ကျက်ခြင်း",
+          "translateEn": "to cook / to ripen",
+          "example": {
+            "paliMm": "ပစတိ • ပက္ကံ • ပါစကော • ဝိပါကော",
+            "paliRoman": "pacati • pakkaṃ • pācako • vipāko",
+            "translateMm": "ချက်၏ • ကျက်ပြီး • စားဖိုမှူး • ကံ၏အကျိုးဝိပါက်",
+            "translateEn": "cooks • cooked/ripe • cook • kammic result"
+          }
+        },
+        {
+          "paliMm": "√ရက္ခ်",
+          "paliRoman": "√rakkh",
+          "translateMm": "စောင့်ရှောက်ခြင်း",
+          "translateEn": "to protect / to guard",
+          "example": {
+            "paliMm": "ရက္ခတိ • ရက္ခိတော • အာရက္ခော • ရက္ခာ",
+            "paliRoman": "rakkhati • rakkhito • ārakkho • rakkhā",
+            "translateMm": "စောင့်ရှောက်၏ • စောင့်ရှောက်အပ်ပြီး • အစောင့်အရှောက် • ကာကွယ်မှု",
+            "translateEn": "guards • protected • protection • shelter"
+          }
+        },
+        {
+          "paliMm": "√သုပ်",
+          "paliRoman": "√sup",
+          "translateMm": "အိပ်စက်ခြင်း",
+          "translateEn": "to sleep",
+          "example": {
+            "paliMm": "သုပတိ • သုတ္တော • သုပိနံ",
+            "paliRoman": "supati • sutto • supinaṃ",
+            "translateMm": "အိပ်၏ • အိပ်ပျော်သော • အိပ်မက်",
+            "translateEn": "sleeps • asleep • dream"
+          }
+        }
+      ]
+    },
+    {
+      "titleMm": "စိတ်ခံစားမှုနှင့် ဓမ္မဓာတ်များ",
+      "titleEn": "Roots of Mind, Emotion & Dhamma",
+      "descriptionMm": "သဘောတရား — သမထ၊ ဝိပဿနာ၊ သတိ၊ သမာဓိ၊ မုတ္တိ စသည့် ဗုဒ္ဓဘာသာ၏ အနှစ်သာရဝေါဟာရများ ပေါက်ဖွားရာ အဓိကဓာတ်များ ဖြစ်သည်။",
+      "descriptionEn": "Concept — Core roots behind key Buddhist spiritual terms such as samatha, sati, jhāna, vimutti, and dhamma.",
+      "vocabList": [
+        {
+          "paliMm": "√ဓရ်",
+          "paliRoman": "√dhar",
+          "translateMm": "ဆောင်ခြင်း / ထိန်းသိမ်းခြင်း",
+          "translateEn": "to hold / to uphold",
+          "example": {
+            "paliMm": "ဓာရေတိ • ဓမ္မော • ဓာရဏံ • ဝိနယဓရော",
+            "paliRoman": "dhāreti • dhammo • dhāraṇaṃ • vinayadharo",
+            "translateMm": "ဆောင်၏ • တရားတော် • မှတ်ဆောင်ခြင်း • ဝိနည်းဆောင်ပုဂ္ဂိုလ်",
+            "translateEn": "holds • Dhamma • bearing in mind • expert in Vinaya"
+          }
+        },
+        {
+          "paliMm": "√သမ်",
+          "paliRoman": "√sam",
+          "translateMm": "ငြိမ်းအေးခြင်း",
+          "translateEn": "to become calm / peaceful",
+          "example": {
+            "paliMm": "သမ္မတိ • သန္တော • သန္တိ • သမထော • သမဏော",
+            "paliRoman": "sammati • santo • santi • samatho • samaṇo",
+            "translateMm": "ငြိမ်း၏ • ငြိမ်းချမ်းသော • ငြိမ်းချမ်းမှု • သမထ • ရဟန်း",
+            "translateEn": "calms down • peaceful • peace • calm meditation • monk"
+          }
+        },
+        {
+          "paliMm": "√မုစ်",
+          "paliRoman": "√muc",
+          "translateMm": "လွတ်မြောက်ခြင်း",
+          "translateEn": "to release / to free",
+          "example": {
+            "paliMm": "မုဉ္စတိ • မုတ္တော • ဝိမုတ္တိ • မောက္ခော",
+            "paliRoman": "muñcati • mutto • vimutti • mokkho",
+            "translateMm": "လွှတ်၏ • လွတ်မြောက်ပြီး • ဝိမုတ္တိ • နိဗ္ဗာန်လွတ်မြောက်မှု",
+            "translateEn": "releases • freed • liberation • deliverance"
+          }
+        },
+        {
+          "paliMm": "√ဈဲ / √ဈာ",
+          "paliRoman": "√jhā",
+          "translateMm": "ရှုမှတ်ခြင်း / ဈာန်ဝင်စားခြင်း",
+          "translateEn": "to meditate / to contemplate",
+          "example": {
+            "paliMm": "ဈာယတိ • ဈာနံ • ဈာယီ",
+            "paliRoman": "jhāyati • jhānaṃ • jhāyī",
+            "translateMm": "ရှုမှတ်၏ • ဈာန် • ဈာန်ဝင်စားသူ",
+            "translateEn": "meditates • meditative absorption • meditator"
+          }
+        },
+        {
+          "paliMm": "√တုသ်",
+          "paliRoman": "√tus",
+          "translateMm": "နှစ်သက်ရောင့်ရဲခြင်း",
+          "translateEn": "to be pleased / content",
+          "example": {
+            "paliMm": "တုဿတိ • တုဋ္ဌော • သန္တုဋ္ဌိ • သန္တောသော",
+            "paliRoman": "tussati • tuṭṭho • santuṭṭhi • santoso",
+            "translateMm": "ဝမ်းမြောက်၏ • ဝမ်းမြောက်သော • ရောင့်ရဲမှု • ကျေနပ်မှု",
+            "translateEn": "rejoices • pleased • contentment • satisfaction"
+          }
+        },
+        {
+          "paliMm": "√သရ်",
+          "paliRoman": "√sar",
+          "translateMm": "အောက်မေ့သတိရခြင်း",
+          "translateEn": "to remember / to be mindful",
+          "example": {
+            "paliMm": "သရတိ • သတိ • အနုဿတိ • သတိပဋ္ဌာနံ",
+            "paliRoman": "sarati • sati • anussati • satipaṭṭhānaṃ",
+            "translateMm": "အောက်မေ့၏ • သတိ • အနုဿတိ • သတိပဋ္ဌာန်",
+            "translateEn": "remembers • mindfulness • recollection • foundation of mindfulness"
+          }
+        },
+        {
+          "paliMm": "√ဇိ",
+          "paliRoman": "√ji",
+          "translateMm": "အောင်မြင်ခြင်း",
+          "translateEn": "to conquer / to win",
+          "example": {
+            "paliMm": "ဇိနာတိ • ဇိတော • ဇယော • ဇိနော • ဝိဇယော",
+            "paliRoman": "jināti • jito • jayo • jino • vijayo",
+            "translateMm": "အောင်၏ • အောင်ပြီး • အောင်မြင်မှု • မာရ်အောင်မြတ်စွာဘုရား • အောင်ပွဲ",
+            "translateEn": "conquers • conquered • victory • conqueror/Buddha • triumph"
+          }
+        }
+      ]
+    }
+  ]
+}
