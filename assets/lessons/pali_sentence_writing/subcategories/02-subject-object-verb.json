@@ -1,0 +1,56 @@
+{
+  "titleMm": "ပထမပိုင်း (၂) — ကတ္တား + ကံ + ကြိယာ ဝါကျ",
+  "titleEn": "Part 1 (2) — Subject + Object + Verb (SOV)",
+  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကံ (ဒုတိယာ -ံ / -ေ) + ကြိယာ\nစည်းမျဉ်း — ပါဠိဝါကျတွင် ကံပုဒ်ကို ကြိယာရှေ့၌ ထားလေ့ရှိပြီး ဒုတိယာဝိဘတ် (-ံ) သက်ရသည်။\nလေ့ကျင့်ရန် — AI Checker တွင် နေ့စဉ်ပြုလုပ်နေကျ အလုပ်များကို SOV ပုံစံဖြင့် ရေးစစ်ကြည့်ပါ။",
+  "descriptionEn": "Pattern — Subject (Nominative) + Object (Accusative -ṃ / -e) + Verb\nRule — Pāḷi typically follows SOV word order, with the direct object taking the accusative case (-ṃ).\nPractice — Write daily actions in SOV order and verify them in the AI Checker.",
+  "vocabList": [
+    {
+      "paliMm": "ပုရိသော ဩဒနံ ဘုဉ္ဇတိ။",
+      "paliRoman": "Puriso odanaṃ bhuñjati.",
+      "translateMm": "ယောက်ျားသည် ထမင်းကို စား၏။",
+      "translateEn": "The man eats rice."
+    },
+    {
+      "paliMm": "သိဿော ပေါတ္ထကံ ပဌတိ။",
+      "paliRoman": "Sisso potthakaṃ paṭhati.",
+      "translateMm": "တပည့်သည် စာအုပ်ကို ဖတ်၏။",
+      "translateEn": "The student reads a book."
+    },
+    {
+      "paliMm": "အဟံ ပါဠိဘာသံ ဥဂ္ဂဏှာမိ။",
+      "paliRoman": "Ahaṃ pāḷibhāsaṃ uggaṇhāmi.",
+      "translateMm": "ငါသည် ပါဠိဘာသာကို သင်ယူ၏။",
+      "translateEn": "I learn the Pāḷi language."
+    },
+    {
+      "paliMm": "မာတာ ဘတ္တံ ပစတိ။",
+      "paliRoman": "Mātā bhattaṃ pacati.",
+      "translateMm": "အမိသည် ထမင်းကို ချက်၏။",
+      "translateEn": "The mother cooks rice."
+    },
+    {
+      "paliMm": "ဘိက္ခု ဓမ္မံ ဒေသေတိ။",
+      "paliRoman": "Bhikkhu dhammaṃ deseti.",
+      "translateMm": "ရဟန်းသည် တရားကို ဟောတော်မူ၏။",
+      "translateEn": "The monk teaches the Dhamma."
+    },
+    {
+      "paliMm": "ဥပါသကာ ဗုဒ္ဓံ ဝန္ဒန္တိ။",
+      "paliRoman": "Upāsakā buddhaṃ vandanti.",
+      "translateMm": "ဥပါသကာတို့သည် ဘုရားကို ရှိခိုးကြကုန်၏။",
+      "translateEn": "The lay devotees pay homage to the Buddha."
+    },
+    {
+      "paliMm": "ကညာ ပုပ္ဖာနိ ဩစိနာတိ။",
+      "paliRoman": "Kaññā pupphāni ocināti.",
+      "translateMm": "မိန်းကလေးသည် ပန်းတို့ကို ခူး၏။",
+      "translateEn": "The girl gathers flowers."
+    },
+    {
+      "paliMm": "ဒါရကာ ဥဒကံ ပိဝန္တိ။",
+      "paliRoman": "Dārakā udakaṃ pivanti.",
+      "translateMm": "ကလေးတို့သည် ရေကို သောက်ကြကုန်၏။",
+      "translateEn": "The children drink water."
+    }
+  ]
+}

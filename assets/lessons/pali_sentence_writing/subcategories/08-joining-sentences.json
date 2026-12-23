@@ -1,0 +1,56 @@
+{
+  "titleMm": "ဒုတိယပိုင်း (၃) — ဝါကျ ၂ ကြောင်း ဆက်ရေးနည်း",
+  "titleEn": "Part 2 (3) — Joining Two Sentences",
+  "descriptionMm": "ပုံစံ — ဝါကျ (၁) + စ / ဝါ / ပန / တသ္မာ / ယသ္မာ... တသ္မာ + ဝါကျ (၂)\nစည်းမျဉ်း — 'စ' (နှင့်/လည်း)၊ 'ဝါ' (သို့မဟုတ်)၊ 'ပန' (သို့သော်) တို့သည် မိမိဆက်လိုသော ပုဒ်၏ နောက်တွင် လိုက်ရသည်။\nလေ့ကျင့်ရန် — ရိုးရှင်းသော ဝါကျ ၂ ကြောင်းကို စ၊ ပန၊ ယသ္မာ... တသ္မာ တို့ဖြင့် ဆက်၍ AI Checker တွင် စစ်ကြည့်ပါ။",
+  "descriptionEn": "Pattern — Clause 1 + ca / vā / pana / tasmā / yasmā... tasmā + Clause 2\nRule — Enclitic conjunctions like 'ca' (and), 'vā' (or), and 'pana' (but/however) are placed after the word they connect.\nPractice — Combine two simple sentences with ca, pana, or yasmā... tasmā in the AI Checker.",
+  "vocabList": [
+    {
+      "paliMm": "မာတာ စ ပိတာ စ ပုတ္တံ ရက္ခန္တိ။",
+      "paliRoman": "Mātā ca pitā ca puttaṃ rakkhanti.",
+      "translateMm": "အမိသည်လည်းကောင်း၊ အဖသည်လည်းကောင်း သားကို စောင့်ရှောက်ကြကုန်၏။",
+      "translateEn": "Both the mother and the father protect their son."
+    },
+    {
+      "paliMm": "သော ပေါတ္ထကံ ပဌတိ လေခံ စ လိခတိ။",
+      "paliRoman": "So potthakaṃ paṭhati lekhaṃ ca likhati.",
+      "translateMm": "သူသည် စာအုပ်ကို ဖတ်၏၊ စာကိုလည်း ရေး၏။",
+      "translateEn": "He reads a book and writes a letter."
+    },
+    {
+      "paliMm": "တွံ ဥဒကံ ဝါ ခီရံ ဝါ ပိဝသိ?",
+      "paliRoman": "Tvaṃ udakaṃ vā khīraṃ vā pivasi?",
+      "translateMm": "သင်သည် ရေကိုသော်လည်းကောင်း၊ နို့ကိုသော်လည်းကောင်း သောက်သလား။",
+      "translateEn": "Do you drink water or milk?"
+    },
+    {
+      "paliMm": "အဟံ ဂါမံ ဂစ္ဆာမိ၊ သော ပန ဂေဟေ တိဋ္ဌတိ။",
+      "paliRoman": "Ahaṃ gāmaṃ gacchāmi, so pana gehe tiṭṭhati.",
+      "translateMm": "ငါသည် ရွာသို့ သွား၏၊ သူကား အိမ်၌ နေခဲ့၏။",
+      "translateEn": "I go to the village, whereas he stays at home."
+    },
+    {
+      "paliMm": "အဇ္ဇ ဝဿံ ဝဿတိ၊ တသ္မာ မယံ ဗဟိ န ဂစ္ဆာမ။",
+      "paliRoman": "Ajja vassaṃ vassati, tasmā mayaṃ bahi na gacchāma.",
+      "translateMm": "ယနေ့ မိုးရွာ၏၊ ထို့ကြောင့် ငါတို့ အပြင်သို့ မသွားကြ။",
+      "translateEn": "It is raining today; therefore, we do not go outside."
+    },
+    {
+      "paliMm": "ယသ္မာ သော ဝီရိယံ ကရောတိ၊ တသ္မာ သော ပညံ လဘတိ။",
+      "paliRoman": "Yasmā so vīriyaṃ karoti, tasmā so paññaṃ labhati.",
+      "translateMm": "အကြင်ကြောင့် သူသည် ဝီရိယပြု၏၊ ထို့ကြောင့် သူသည် ပညာကို ရ၏။",
+      "translateEn": "Because he makes effort, therefore he gains wisdom."
+    },
+    {
+      "paliMm": "သစေ တွံ ဓမ္မံ ရက္ခသိ၊ ဓမ္မော တံ ရက္ခိဿတိ။",
+      "paliRoman": "Sace tvaṃ dhammaṃ rakkhasi, dhammo taṃ rakkhissati.",
+      "translateMm": "အကယ်၍ သင်သည် တရားကို စောင့်ရှောက်အံ့၊ တရားသည် သင့်ကို စောင့်ရှောက်လတ္တံ့။",
+      "translateEn": "If you protect the Dhamma, the Dhamma will protect you."
+    },
+    {
+      "paliMm": "သာ ဂိလာနာ ဟောတိ၊ တထာပိ သာ ပုညံ ကရောတိ။",
+      "paliRoman": "Sā gilānā hoti, tathāpi sā puññaṃ karoti.",
+      "translateMm": "သူမသည် နေမကောင်း ဖြစ်နေ၏၊ သို့သော်လည်း သူမသည် ကုသိုလ်ကို ပြု၏။",
+      "translateEn": "She is unwell, yet she still performs wholesome deeds."
+    }
+  ]
+}

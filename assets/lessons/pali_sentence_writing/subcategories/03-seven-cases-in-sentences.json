@@ -1,0 +1,56 @@
+{
+  "titleMm": "ပထမပိုင်း (၃) — ဝိဘတ် ၇ သွယ် အသုံးချ ဝါကျတိုများ",
+  "titleEn": "Part 1 (3) — Using the Seven Cases",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ဝိဘတ်ပုဒ် (တတိယာ/စတုတ္ထီ/ပဉ္စမီ/ဆဋ္ဌီ/သတ္တမီ) + ကြိယာ\nစည်းမျဉ်း — ဖြင့်/နှင့် (-ေန)၊ အား/ငှာ (-ဿ/-ာယ)၊ မှ (-သ္မာ/-မှာ)၊ ၏ (-ဿ)၊ ၌/တွင် (-ေ/-သ္မိံ)။\nလေ့ကျင့်ရန် — ဝိဘတ်တစ်ခုစီဖြင့် ကိုယ်ပိုင်ဝါကျတစ်ကြောင်းစီ AI Checker တွင် ရေးစစ်ကြည့်ပါ။",
+  "descriptionEn": "Pattern — Subject + Oblique Case Noun (Inst./Dat./Abl./Gen./Loc.) + Verb\nRule — by/with (-ena), to/for (-ssa/-āya), from (-smā/-mhā), of (-ssa), in/on (-e/-smiṃ).\nPractice — Compose one sentence for each case and verify it in the AI Checker.",
+  "vocabList": [
+    {
+      "paliMm": "သိဿော ဟတ္ထေန လေခံ လိခတိ။",
+      "paliRoman": "Sisso hatthena lekhaṃ likhati.",
+      "translateMm": "တပည့်သည် လက်ဖြင့် စာကို ရေး၏။ (တတိယာ — ဖြင့်)",
+      "translateEn": "The student writes a letter by hand. (Instrumental)"
+    },
+    {
+      "paliMm": "အဟံ မိတ္တေန သဟ ဝိဟာရံ ဂစ္ဆာမိ။",
+      "paliRoman": "Ahaṃ mittena saha vihāraṃ gacchāmi.",
+      "translateMm": "ငါသည် မိတ်ဆွေနှင့်အတူ ကျောင်းသို့ သွား၏။ (တတိယာ — နှင့်အတူ)",
+      "translateEn": "I go to the monastery with a friend. (Instrumental + saha)"
+    },
+    {
+      "paliMm": "ဥပါသကော ဘိက္ခုနော ဒါနံ ဒေတိ။",
+      "paliRoman": "Upāsako bhikkhuno dānaṃ deti.",
+      "translateMm": "ဥပါသကာသည် ရဟန်းအား အလှူကို ပေးလှူ၏။ (စတုတ္ထီ — အား)",
+      "translateEn": "The lay devotee gives an offering to the monk. (Dative)"
+    },
+    {
+      "paliMm": "သော ဉာဏာယ ဓမ္မံ ဥဂ္ဂဏှာတိ။",
+      "paliRoman": "So ñāṇāya dhammaṃ uggaṇhāti.",
+      "translateMm": "သူသည် ဉာဏ်ပညာအလို့ငှာ တရားကို သင်ယူ၏။ (စတုတ္ထီ — အလို့ငှာ)",
+      "translateEn": "He studies the Dhamma for wisdom. (Dative of purpose)"
+    },
+    {
+      "paliMm": "ဒါရကော ဂါမသ္မာ နဂရံ အာဂစ္ဆတိ။",
+      "paliRoman": "Dārako gāmasmā nagaraṃ āgacchati.",
+      "translateMm": "ကလေးသည် ရွာမှ မြို့သို့ လာ၏။ (ပဉ္စမီ — မှ)",
+      "translateEn": "The child comes from the village to the city. (Ablative)"
+    },
+    {
+      "paliMm": "ရုက္ခမှာ ပဏ္ဏာနိ ပတန္တိ။",
+      "paliRoman": "Rukkhamhā paṇṇāni patanti.",
+      "translateMm": "သစ်ပင်မှ သစ်ရွက်တို့ ကြွေကျကုန်၏။ (ပဉ္စမီ — မှ)",
+      "translateEn": "Leaves fall from the tree. (Ablative)"
+    },
+    {
+      "paliMm": "ဗုဒ္ဓဿ ဓမ္မော သဗ္ဗေသံ ဟိတာယ ဟောတိ။",
+      "paliRoman": "Buddhassa dhammo sabbesaṃ hitāya hoti.",
+      "translateMm": "မြတ်စွာဘုရား၏ တရားတော်သည် အလုံးစုံသောသူတို့၏ အကျိုးငှာ ဖြစ်၏။ (ဆဋ္ဌီ — ၏)",
+      "translateEn": "The Buddha's Dhamma is for the welfare of all. (Genitive)"
+    },
+    {
+      "paliMm": "ဘိက္ခု ဝိဟာရေ ဝသတိ။",
+      "paliRoman": "Bhikkhu vihāre vasati.",
+      "translateMm": "ရဟန်းသည် ကျောင်း၌ နေတော်မူ၏။ (သတ္တမီ — ၌)",
+      "translateEn": "The monk lives in the monastery. (Locative)"
+    }
+  ]
+}

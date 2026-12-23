@@ -1,0 +1,44 @@
+{
+  "titleMm": "တတိယပိုင်း (၅) — စာပိုဒ်တို ရေးကျင့်နည်း",
+  "titleEn": "Part 3 (5) — Mini Paragraph Writing",
+  "descriptionMm": "ပုံစံ — ခေါင်းစဉ်တစ်ခုအတွက် ဝါကျ ၃–၄ ကြောင်း ချိတ်ဆက်ရေးသားခြင်း\nစည်းမျဉ်း — ပထမပိုင်းနှင့် ဒုတိယပိုင်းတွင် သင်ယူခဲ့သော ကတ္တား၊ ဝိဘတ်၊ တွာပစ္စည်းနှင့် သမ္ဗန္ဓပုဒ်များကို ပေါင်းစပ်၍ စာပိုဒ်တို ဖွဲ့ပါ။\nလေ့ကျင့်ရန် — မိမိ၏ နေ့စဉ်ဘဝ သို့မဟုတ် မိမိနေထိုင်ရာအရပ်အကြောင်း ဝါကျ ၃ ကြောင်းရေးပြီး AI Checker တွင် စစ်ကြည့်ပါ။",
+  "descriptionEn": "Pattern — Connecting 3–4 sentences into a cohesive mini paragraph on one topic\nRule — Combine subjects, cases, absolutives (-tvā), and connectors learned in Parts 1–3 to write short compositions.\nPractice — Write a 3-sentence paragraph about your daily routine and check it in the AI Checker.",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ ပါတော ဥဋ္ဌဟာမိ။ မုခံ ဓောဝိတွာ ဗုဒ္ဓံ ဝန္ဒာမိ။ တတော ဘတ္တံ ဘုဉ္ဇိတွာ ပါဠိဘာသံ ဥဂ္ဂဏှာမိ။",
+      "paliRoman": "Ahaṃ pāto uṭṭhahāmi. Mukhaṃ dhovitvā buddhaṃ vandāmi. Tato bhattaṃ bhuñjitvā pāḷibhāsaṃ uggaṇhāmi.",
+      "translateMm": "【မိမိနေ့စဉ်ဘဝ】 ငါသည် နံနက်စောစော ထ၏။ မျက်နှာသစ်ပြီး၍ ဘုရားရှိခိုး၏။ ထို့နောက် ထမင်းစားပြီး၍ ပါဠိဘာသာကို သင်ယူ၏။",
+      "translateEn": "[My Daily Routine] I wake up early in the morning. Having washed my face, I pay homage to the Buddha. Then, having eaten breakfast, I study Pāḷi."
+    },
+    {
+      "paliMm": "အမှာကံ ဝိဟာရော သန္တော ရမဏီယော စ ဟောတိ။ တတ္ထ ဗဟဝေါ ဘိက္ခဝေါ ဝသန္တိ။ ဥပါသကာ ဒိဝသေ ဒိဝသေ ဝိဟာရံ အာဂန္တွာ ဓမ္မံ သုဏန္တိ။",
+      "paliRoman": "Amhākaṃ vihāro santo ramaṇīyo ca hoti. Tattha bahavo bhikkhavo vasanti. Upāsakā divase divase vihāraṃ āgantvā dhammaṃ suṇanti.",
+      "translateMm": "【ငါတို့ကျောင်းတိုက်】 ငါတို့၏ ကျောင်းတိုက်သည် ငြိမ်းချမ်း၍ မွေ့လျော်ဖွယ် ဖြစ်၏။ ထိုကျောင်း၌ ရဟန်းများစွာ သီတင်းသုံးကြကုန်၏။ ဥပါသကာတို့သည် နေ့စဉ် ကျောင်းသို့လာ၍ တရားနာကြကုန်၏။",
+      "translateEn": "[Our Monastery] Our monastery is peaceful and delightful. Many monks reside there. Every day lay devotees come to the monastery and listen to the Dhamma."
+    },
+    {
+      "paliMm": "မမ အာစရိယော ပဏ္ဍိတော ကရုဏာဝါ စ ဟောတိ။ သော သိဿေ သက္ကစ္စံ ပါဠိဘာသံ သိက္ခာပေတိ။ တသ္မာ သဗ္ဗေ သိဿာ တံ ဂရုံ ကရောန္တိ။",
+      "paliRoman": "Mama ācariyo paṇḍito karuṇāvā ca hoti. So sisse sakkaccaṃ pāḷibhāsaṃ sikkhāpeti. Tasmā sabbe sissā taṃ garuṃ karonti.",
+      "translateMm": "【ငါ၏ဆရာ】 ငါ၏ဆရာသည် ပညာရှိ၍ ကရုဏာရှိသူ ဖြစ်၏။ ဆရာသည် တပည့်တို့ကို ဂရုတစိုက် ပါဠိဘာသာ သင်ကြားပေး၏။ ထို့ကြောင့် တပည့်အားလုံး ဆရာကို ရိုသေလေးစားကြကုန်၏။",
+      "translateEn": "[My Teacher] My teacher is wise and compassionate. He teaches Pāḷi carefully to the students. Therefore, all the students respect him."
+    },
+    {
+      "paliMm": "ကလျာဏမိတ္တော သဒါ ဟိတံ ဝဒတိ။ သော ဒုက္ခေ ကာလေ မိတ္တံ န ဇဟတိ။ တသ္မာ ပဏ္ဍိတာ ကလျာဏမိတ္တံ သေဝန္တိ။",
+      "paliRoman": "Kalyāṇamitto sadā hitaṃ vadati. So dukkhe kāle mittaṃ na jahati. Tasmā paṇḍitā kalyāṇamittaṃ sevanti.",
+      "translateMm": "【မိတ်ဆွေကောင်း】 မိတ်ဆွေကောင်းသည် အခါခပ်သိမ်း အကျိုးရှိသောစကားကို ပြော၏။ ဒုက္ခရောက်ချိန်၌ မိတ်ဆွေကို မစွန့်ပစ်။ ထို့ကြောင့် ပညာရှိတို့သည် မိတ်ဆွေကောင်းကို မှီဝဲဆည်းကပ်ကြကုန်၏။",
+      "translateEn": "[A Good Friend] A noble friend always speaks what is beneficial. He does not abandon a friend in times of hardship. Therefore, the wise associate with good friends."
+    },
+    {
+      "paliMm": "ပါဠိဘာသာ ဗုဒ္ဓဝစနဿ ဘာသာ ဟောတိ။ ယော ပါဠိဘာသံ ဇာနာတိ၊ သော သုတ္တန္တေ သုခေန ဗုဇ္ဈတိ။ တသ္မာ မယံ ဝီရိယေန ပါဠိဘာသံ သိက္ခာမ။",
+      "paliRoman": "Pāḷibhāsā buddhavacanassa bhāsā hoti. Yo pāḷibhāsaṃ jānāti, so suttante sukhena bujjhati. Tasmā mayaṃ vīriyena pāḷibhāsaṃ sikkhāma.",
+      "translateMm": "【ပါဠိဘာသာ】 ပါဠိဘာသာသည် ဘုရားဟောတရားတော်၏ ဘာသာစကား ဖြစ်၏။ ပါဠိဘာသာကို တတ်ကျွမ်းသူသည် သုတ္တန်များကို လွယ်ကူစွာ နားလည်၏။ ထို့ကြောင့် ငါတို့သည် ဝီရိယဖြင့် ပါဠိဘာသာကို လေ့လာကြကုန်၏။",
+      "translateEn": "[The Pāḷi Language] Pāḷi is the language of the Buddha's teachings. Whoever knows Pāḷi understands the suttas with ease. Therefore, we study Pāḷi diligently."
+    },
+    {
+      "paliMm": "သီလံ မနုဿာနံ ဥတ္တမံ အာဘရဏံ ဟောတိ။ ယော သီလံ ရက္ခတိ၊ သော ဣဓ စ ပရတ္ထ စ သုခံ လဘတိ။ သဗ္ဗေ မနုဿာ သီလံ ရက္ခေယျုံ။",
+      "paliRoman": "Sīlaṃ manussānaṃ uttamaṃ ābharaṇaṃ hoti. Yo sīlaṃ rakkhati, so idha ca parattha ca sukhaṃ labhati. Sabbe manussā sīlaṃ rakkheyyuṃ.",
+      "translateMm": "【သီလ၏အကျိုး】 သီလသည် လူတို့၏ အမြတ်ဆုံး တန်ဆာဖြစ်၏။ သီလကို စောင့်ထိန်းသူသည် ဤဘဝ၌လည်းကောင်း၊ တမလွန်၌လည်းကောင်း ချမ်းသာကို ရ၏။ လူအားလုံး သီလကို စောင့်ထိန်းကြရာ၏။",
+      "translateEn": "[The Value of Virtue] Moral virtue is the highest ornament of human beings. Whoever guards virtue gains happiness both here and hereafter. All people should guard virtue."
+    }
+  ]
+}

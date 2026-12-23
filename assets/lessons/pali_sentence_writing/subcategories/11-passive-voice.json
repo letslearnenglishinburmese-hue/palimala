@@ -1,0 +1,56 @@
+{
+  "titleMm": "တတိယပိုင်း (၁) — ကမ္မဝါစက ဝါကျရေးနည်း",
+  "titleEn": "Part 3 (1) — Passive Voice Sentences",
+  "descriptionMm": "ပုံစံ — ကတ္တား (တတိယာဝိဘတ်) + ကံ (ပထမာဝိဘတ်) + ကမ္မဝါစကကြိယာ (-ဣယတိ / -တ)\nစည်းမျဉ်း — ကမ္မဝါစကတွင် ပြုလုပ်သူက တတိယာဝိဘတ် (-ေန/မယာ/တေန) ဖြစ်ပြီး၊ ခံရသူကံက ပထမာဝိဘတ်ဖြင့် ကြိယာနှင့် ဝုစ်ညှိရသည်။\nလေ့ကျင့်ရန် — ကတ္တုဝါစကဝါကျတိုများကို ကမ္မဝါစကသို့ ပြောင်းရေး၍ AI Checker တွင် စစ်ကြည့်ပါ။",
+  "descriptionEn": "Pattern — Agent (Instrumental) + Patient/Subject (Nominative) + Passive Verb (-iyati / past participle)\nRule — In passive sentences, the agent takes the instrumental case and the verb agrees with the nominative patient.\nPractice — Convert active sentences into passive voice and test them in the AI Checker.",
+  "vocabList": [
+    {
+      "paliMm": "ပုရိသေန ဩဒနော ဘုဉ္ဇိယတိ။",
+      "paliRoman": "Purisena odano bhuñjiyati.",
+      "translateMm": "ယောက်ျားသည် ထမင်းကို စားအပ်၏။",
+      "translateEn": "Rice is eaten by the man."
+    },
+    {
+      "paliMm": "ဘိက္ခုနာ ဓမ္မော ဒေသိယတိ။",
+      "paliRoman": "Bhikkhunā dhammo desiyati.",
+      "translateMm": "ရဟန်းသည် တရားကို ဟောတော်မူအပ်၏။",
+      "translateEn": "The Dhamma is taught by the monk."
+    },
+    {
+      "paliMm": "သိဿေန ပေါတ္ထကံ ပဌိယတိ။",
+      "paliRoman": "Sissena potthakaṃ paṭhiyati.",
+      "translateMm": "တပည့်သည် စာအုပ်ကို ဖတ်အပ်၏။",
+      "translateEn": "The book is read by the student."
+    },
+    {
+      "paliMm": "မယာ အယံ လေခေါ လိခိတော။",
+      "paliRoman": "Mayā ayaṃ lekho likhito.",
+      "translateMm": "ငါသည် ဤစာကို ရေးသားအပ်ပြီးပြီ။",
+      "translateEn": "This letter was written by me."
+    },
+    {
+      "paliMm": "ဥပါသကေဟိ ဗုဒ္ဓေါ ဝန္ဒိယတိ။",
+      "paliRoman": "Upāsakehi buddho vandiyati.",
+      "translateMm": "ဥပါသကာတို့သည် ဘုရားကို ရှိခိုးအပ်၏။",
+      "translateEn": "The Buddha is venerated by the lay devotees."
+    },
+    {
+      "paliMm": "တေန ကုသလံ ကမ္မံ ကတံ။",
+      "paliRoman": "Tena kusalaṃ kammaṃ kataṃ.",
+      "translateMm": "သူသည် ကုသိုလ်ကံကို ပြုအပ်ပြီးပြီ။",
+      "translateEn": "A wholesome deed was done by him."
+    },
+    {
+      "paliMm": "ကညာယ ပုပ္ဖာနိ ဩစိနိယန္တိ။",
+      "paliRoman": "Kaññāya pupphāni ociniyanti.",
+      "translateMm": "မိန်းကလေးသည် ပန်းတို့ကို ခူးအပ်ကုန်၏။",
+      "translateEn": "Flowers are gathered by the girl."
+    },
+    {
+      "paliMm": "အမှေဟိ သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
+      "paliRoman": "Amhehi sadā saccaṃ bhāsitabbaṃ.",
+      "translateMm": "ငါတို့သည် အခါခပ်သိမ်း မှန်ကန်သောစကားကို ပြောဆိုအပ်၏။",
+      "translateEn": "The truth should always be spoken by us."
+    }
+  ]
+}

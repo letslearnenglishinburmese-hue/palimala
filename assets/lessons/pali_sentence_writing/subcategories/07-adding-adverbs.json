@@ -1,0 +1,56 @@
+{
+  "titleMm": "ဒုတိယပိုင်း (၂) — ကြိယာဝိသေသန ထည့်ရေးနည်း",
+  "titleEn": "Part 2 (2) — Expanding with Adverbs",
+  "descriptionMm": "ပုံစံ — ကတ္တား + အချိန်/နေရာ/အမူအရာ ကြိယာဝိသေသန + ကံ + ကြိယာ\nစည်းမျဉ်း — ကြိယာဝိသေသနများသည် လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းဘဲ ကြိယာကို တိုက်ရိုက်အထူးပြုသည်။\nလေ့ကျင့်ရန် — ဝါကျတိုများတွင် ပါတော၊ သီဃံ၊ သနိကံ၊ သဒါ စသည်တို့ ထည့်ချဲ့၍ AI Checker တွင် စစ်ကြည့်ပါ။",
+  "descriptionEn": "Pattern — Subject + Adverb (Time / Place / Manner) + Object + Verb\nRule — Adverbs are indeclinable and directly modify the verb (often using neuter accusative -ṃ for manner).\nPractice — Expand short sentences with adverbs like pāto, sīghaṃ, sanikaṃ, and sadā in the AI Checker.",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ ပါတော ဥဋ္ဌဟာမိ။",
+      "paliRoman": "Ahaṃ pāto uṭṭhahāmi.",
+      "translateMm": "ငါသည် နံနက်စောစော ထ၏။",
+      "translateEn": "I wake up early in the morning."
+    },
+    {
+      "paliMm": "သော သီဃံ ဂါမံ ဂစ္ဆတိ။",
+      "paliRoman": "So sīghaṃ gāmaṃ gacchati.",
+      "translateMm": "သူသည် လျင်မြန်စွာ ရွာသို့ သွား၏။",
+      "translateEn": "He goes quickly to the village."
+    },
+    {
+      "paliMm": "ဝုဍ္ဎော ပုရိသော သနိကံ စရတိ။",
+      "paliRoman": "Vuḍḍho puriso sanikaṃ carati.",
+      "translateMm": "အိုမင်းသော ယောက်ျားသည် ဖြည်းညင်းစွာ လမ်းလျှောက်၏။",
+      "translateEn": "The old man walks slowly."
+    },
+    {
+      "paliMm": "သိဿာ သက္ကစ္စံ ဓမ္မံ သုဏန္တိ။",
+      "paliRoman": "Sissā sakkaccaṃ dhammaṃ suṇanti.",
+      "translateMm": "တပည့်တို့သည် ရိုသေလေးစားစွာ တရားကို နာကြားကြကုန်၏။",
+      "translateEn": "The students listen to the Dhamma respectfully."
+    },
+    {
+      "paliMm": "မယံ သဒါ သစ္စံ ဘာသာမ။",
+      "paliRoman": "Mayaṃ sadā saccaṃ bhāsāma.",
+      "translateMm": "ငါတို့သည် အခါခပ်သိမ်း မှန်ကန်သောစကားကို ပြောဆိုကြကုန်၏။",
+      "translateEn": "We always speak the truth."
+    },
+    {
+      "paliMm": "ဘိက္ခဝေါ တတ္ထ တုဏှီ နိသီဒန္တိ။",
+      "paliRoman": "Bhikkhavo tattha tuṇhī nisīdanti.",
+      "translateMm": "ရဟန်းတို့သည် ထိုနေရာ၌ ဆိတ်ဆိတ် ထိုင်နေကြကုန်၏။",
+      "translateEn": "The monks sit there silently."
+    },
+    {
+      "paliMm": "သာ ဣဒါနိ ဂေဟေ ကမ္မံ ကရောတိ။",
+      "paliRoman": "Sā idāni gehe kammaṃ karoti.",
+      "translateMm": "သူမသည် ယခုအခါ အိမ်၌ အလုပ်ကို လုပ်နေ၏။",
+      "translateEn": "She is working at home right now."
+    },
+    {
+      "paliMm": "ပဏ္ဍိတော သုဋ္ဌု ပါဠိဘာသံ လိခတိ။",
+      "paliRoman": "Paṇḍito suṭṭhu pāḷibhāsaṃ likhati.",
+      "translateMm": "ပညာရှိသည် ပါဠိဘာသာကို ကောင်းမွန်စွာ ရေးသား၏။",
+      "translateEn": "The scholar writes the Pāḷi language very well."
+    }
+  ]
+}

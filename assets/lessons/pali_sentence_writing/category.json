@@ -3,8 +3,20 @@
   "titleEn": "Pāḷi Sentence Writing",
   "icon": "school_rounded",
   "subCategoryFiles": [
-    "subcategories/01-first-part.json",
-    "subcategories/02-second-part.json",
-    "subcategories/03-third-part.json"
+    "subcategories/01-subject-verb-agreement.json",
+    "subcategories/02-subject-object-verb.json",
+    "subcategories/03-seven-cases-in-sentences.json",
+    "subcategories/04-three-tenses.json",
+    "subcategories/05-negatives-and-questions.json",
+    "subcategories/06-adjective-agreement.json",
+    "subcategories/07-adding-adverbs.json",
+    "subcategories/08-joining-sentences.json",
+    "subcategories/09-absolutives-and-infinitives.json",
+    "subcategories/10-imperative-and-optative.json",
+    "subcategories/11-passive-voice.json",
+    "subcategories/12-causative-sentences.json",
+    "subcategories/13-locative-absolute.json",
+    "subcategories/14-relative-clauses-and-quotes.json",
+    "subcategories/15-mini-paragraphs.json"
   ]
 }
