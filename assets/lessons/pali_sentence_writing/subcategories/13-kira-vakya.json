@@ -1,0 +1,51 @@
+{
+  "titleMm": "၃။ ကိရဝါကျရေးနည်း",
+  "titleEn": "3. Hearsay Particle Sentences (Kira)",
+  "level": "advanced",
+  "descriptionMm": "ပုံစံ — ပထမပုဒ် + ကိရ + ကျန်ဝါကျပုဒ်များ + ကြိယာ\nညွှန်ကြားချက် —\n၁။ ကိုယ်တိုင်မျက်မြင်မဟုတ်ဘဲ သူတစ်ပါးထံမှ တစ်ဆင့်ကြားသိရသော အကြောင်းအရာ (အနုဿဝနတ္ထ) ကို ဖော်ပြလိုသောအခါ \"ကိရ\" နိပါတ်ပုဒ်ကို ထည့်သွင်းရေးသားရမည်။\n၂။ \"ကိရ\" သည် ဝါကျ၏ အစဆုံးနေရာ၌ မနေရဘဲ၊ ဝါကျ၏ ပထမပုဒ်ပြီးနောက် ဒုတိယနေရာ၌သာ အမြဲထားရေးရမည်။\n၃။ ရှေးဟောင်းပုံပြင်များ၊ ဝတ္ထုဇာတ်ကြောင်းများ (ဥပမာ — အတီတေ ကိရ...) နှင့် သတင်းစကား တစ်ဆင့်ပြောကြားရာတွင် အထူးအသုံးများသည်။\n၄။ \"ကိရ\" သည် နိပါတ်ပုဒ်ဖြစ်သောကြောင့် လိင်၊ ဝုစ်၊ ဝိဘတ် ပြောင်းလဲခြင်းမရှိဘဲ ဝါကျ၏ ကာလအလိုက် သင့်လျော်သော ကြိယာနှင့် တွဲသုံးနိုင်သည်။",
+  "descriptionEn": "Pattern — First Word + kira + Rest of Sentence + Verb\nGuidelines —\n1. Use the indeclinable particle kira to indicate hearsay, tradition, or reported information (\"it is said\", \"they say\", \"apparently\").\n2. Never place kira at the very beginning of a sentence; place it in the second position immediately after the first word.\n3. It is especially common in past-tense narratives (e.g., Atīte kira...) and when relaying what others say.\n4. Because kira is an indeclinable particle, it never changes form and can be used with any tense.",
+  "vocabList": [
+    {
+      "paliMm": "အတီတေ ကိရ ဗာရာဏသိယံ ဓမ္မိကော ရာဇာ အဟောသိ။",
+      "paliRoman": "Atīte kira Bārāṇasiyaṃ dhammiko rājā ahosi.",
+      "translateMm": "ရှေးတုန်းက ဗာရာဏသီပြည်မှာ တရားစောင့်တဲ့ မင်းတစ်ပါး ရှိခဲ့ဖူးသတဲ့။",
+      "translateEn": "Long ago, it is said, there was a righteous king in Varanasi."
+    },
+    {
+      "paliMm": "တသ္မိံ ကိရ ဂါမေ ဧကော ပဏ္ဍိတော ဝသတိ။",
+      "paliRoman": "Tasmiṃ kira gāme eko paṇḍito vasati.",
+      "translateMm": "အဲဒီရွာမှာ ပညာရှိတစ်ယောက် နေတယ်လို့ ကြားရတယ်။",
+      "translateEn": "They say a wise man lives in that village."
+    },
+    {
+      "paliMm": "သော ကိရ ဘိက္ခု ဟိမဝန္တေ ဈာနံ ဘာဝေသိ။",
+      "paliRoman": "So kira bhikkhu Himavante jhānaṃ bhāvesi.",
+      "translateMm": "အဲဒီရဟန်းက ဟိမဝန္တာတောမှာ ဈာန်ပွားများခဲ့ဖူးသတဲ့။",
+      "translateEn": "It is said that monk practiced meditation in the Himalayas."
+    },
+    {
+      "paliMm": "သေဋ္ဌီ ကိရ ယာစကာနံ မဟာဒါနံ အဒါသိ။",
+      "paliRoman": "Seṭṭhī kira yācakānaṃ mahādānaṃ adāsi.",
+      "translateMm": "သူဌေးကြီးက ဆင်းရဲသားတွေကို အလှူကြီးပေးခဲ့သတဲ့။",
+      "translateEn": "They say the wealthy merchant gave great charity to the poor."
+    },
+    {
+      "paliMm": "အယံ ကိရ ပေါတ္ထကော အတိဝိယ ဥပကာရော ဟောတိ။",
+      "paliRoman": "Ayaṃ kira potthako ativiya upakāro hoti.",
+      "translateMm": "ဒီစာအုပ်က အရမ်းအသုံးဝင်တယ်လို့ ပြောကြတယ်။",
+      "translateEn": "People say this book is extremely helpful."
+    },
+    {
+      "paliMm": "တေ ကိရ ဝါဏိဇာ သုဝဏ္ဏဘူမိံ အဂမိံသု။",
+      "paliRoman": "Te kira vāṇijā Suvaṇṇabhūmiṃ agamiṃsu.",
+      "translateMm": "အဲဒီကုန်သည်တွေ သုဝဏ္ဏဘူမိကို သွားခဲ့ကြသတဲ့။",
+      "translateEn": "It is reported that those merchants traveled to Suvaṇṇabhūmi."
+    },
+    {
+      "paliMm": "သာ ကိရ ဒါရိကာ ပါဠိဘာသံ သီဃံ ဥဂ္ဂဏှိ။",
+      "paliRoman": "Sā kira dārikā pāḷibhāsaṃ sīghaṃ uggaṇhi.",
+      "translateMm": "အဲဒီကောင်မလေးက ပါဠိစာကို မြန်မြန်တတ်သွားသတဲ့။",
+      "translateEn": "Apparently, that girl learned Pāḷi very quickly."
+    }
+  ]
+}

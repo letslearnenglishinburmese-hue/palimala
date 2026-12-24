@@ -1,0 +1,51 @@
+{
+  "titleMm": "၃။ အာလုပ်ပုဒ်ရေးနည်း",
+  "titleEn": "3. Vocative Address (Ālapana)",
+  "level": "beginner",
+  "descriptionMm": "ပုံစံ — အာလုပ်ပုဒ် (ခေါ်ဆိုခံရသူ) + ဝါကျ (သို့) ပထမပုဒ် + အာလုပ်ပုဒ် + ကျန်ဝါကျ\nညွှန်ကြားချက် —\n၁။ တစ်စုံတစ်ယောက်ကို 'အရှင်ဘုရား၊ ငါ့ရှင်၊ သား၊ မိတ်ဆွေ' စသည်ဖြင့် ခေါ်ဆိုပြောကြားသော ပုဒ်ကို အာလုပ်ပုဒ် (အာလပန) ဟု ခေါ်သည်။\n၂။ အာလုပ်ပုဒ်ကို ဝါကျ၏ အစ၌ဖြစ်စေ၊ ပထမပုဒ်၏ နောက်၌ဖြစ်စေ ထား၍ ရေးသားနိုင်သည်။\n၃။ အာလုပ်ပုဒ် ဧကဝုစ်တွင် အ-ကာရန္တ ပုလ္လိင်၌ 'ပုရိသ / ပုတ္တ / မိတ္တ' ဟု ရဿ 'အ' ဖြင့် ဆုံးပြီး၊ အာ-ကာရန္တ ဣတ္ထိလိင်၌ 'ကညေ / အမ္မေ' ဟု '-ေ' ဖြင့် ဆုံးလေ့ရှိသည်။\n၄။ အာလုပ်ပုဒ်သည် ကတ္တားပုဒ် မဟုတ်သဖြင့် ကြိယာ၏ ပုရိသ်နှင့် ဝုစ်ကို ဝါကျတွင်းရှိ ကတ္တားပုဒ်နှင့်သာ ညှိရမည်။",
+  "descriptionEn": "Pattern — Vocative (person addressed) + Sentence (or placed right after the first word)\nGuidelines —\n1. Use the vocative case (ālapana) when directly addressing someone.\n2. Masculine -a stems end in short -a (putta, mitta) in the singular; feminine -ā stems typically end in -e (kaññe, amme).\n3. The vocative is independent of the main clause—always match the verb to the actual subject.",
+  "vocabList": [
+    {
+      "paliMm": "ဘန္တေ၊ အဟံ ဓမ္မံ သောတုံ အာဂစ္ဆာမိ။",
+      "paliRoman": "Bhante, ahaṃ dhammaṃ sotuṃ āgacchāmi.",
+      "translateMm": "အရှင်ဘုရား၊ တပည့်တော် တရားနာဖို့ လာတာပါ။",
+      "translateEn": "Venerable Sir, I have come to listen to the Dhamma."
+    },
+    {
+      "paliMm": "အာဝုသော၊ တွံ ကုဟိံ ဂစ္ဆသိ?",
+      "paliRoman": "Āvuso, tvaṃ kuhiṃ gacchasi?",
+      "translateMm": "ငါ့ရှင်၊ ဘယ်သွားမလို့လဲ။",
+      "translateEn": "Friend, where are you going?"
+    },
+    {
+      "paliMm": "တာတ၊ တွံ ပါဌသာလာယံ သက္ကစ္စံ ပဌသိ။",
+      "paliRoman": "Tāta, tvaṃ pāṭhasālāyaṃ sakkaccaṃ paṭhasi.",
+      "translateMm": "သားလေး၊ မင်း ကျောင်းမှာ စာဂရုတစိုက် ဖတ်တယ်နော်။",
+      "translateEn": "Dear son, you study carefully at school."
+    },
+    {
+      "paliMm": "အမ္မေ၊ အဟံ အဇ္ဇ ဝိဟာရံ ဂစ္ဆာမိ။",
+      "paliRoman": "Amme, ahaṃ ajja vihāraṃ gacchāmi.",
+      "translateMm": "အမေ၊ ကျွန်တော် ဒီနေ့ ကျောင်းသွားမယ်နော်။",
+      "translateEn": "Mom, I'm going to the monastery today."
+    },
+    {
+      "paliMm": "မိတ္တ၊ ဣဒံ ပေါတ္ထကံ အတိဝိယ သုန္ဒရံ ဟောတိ။",
+      "paliRoman": "Mitta, idaṃ potthakaṃ ativiya sundaraṃ hoti.",
+      "translateMm": "သူငယ်ချင်း၊ ဒီစာအုပ်က အရမ်းကောင်းတာပဲ။",
+      "translateEn": "Friend, this book is really great."
+    },
+    {
+      "paliMm": "ကုဟိံ ဘိက္ခဝေ တုမှေ ဝသထ?",
+      "paliRoman": "Kuhiṃ bhikkhave tumhe vasatha?",
+      "translateMm": "ရဟန်းတို့၊ ဘယ်မှာ သီတင်းသုံးနေကြတာလဲ။",
+      "translateEn": "Monks, where are you all residing?"
+    },
+    {
+      "paliMm": "ကညေ၊ တွံ ကဒါ ဂေဟံ အာဂစ္ဆသိ?",
+      "paliRoman": "Kaññe, tvaṃ kadā gehaṃ āgacchasi?",
+      "translateMm": "ညီမလေး၊ ဘယ်တော့ အိမ်ပြန်လာမှာလဲ။",
+      "translateEn": "Girl, when are you coming home?"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "titleMm": "၄။ အပ္ပေဝ နာမဝါကျရေးနည်း",
+  "titleEn": "4. Possibility Sentences (Appeva Nāma)",
+  "level": "advanced",
+  "descriptionMm": "ပုံစံ — အပ္ပေဝ နာမ + ကတ္တား + (ကံ/အခြားပုဒ်) + သတ္တမီဝိဘတ်ကြိယာ (-ေယျ / -ေယျုံ / -ေယျံ / -ေယျာမ)\nညွှန်ကြားချက် —\n၁။ ဖြစ်နိုင်ခြေရှိခြင်း သို့မဟုတ် ဖြစ်လာနိုင်ကောင်းရာ၏ဟု မျှော်လင့်တွေးတောခြင်း (ပရိကပ္ပတ္ထ / သမ္ဘာဝနတ္ထ) ကို ဖော်ပြလိုသောအခါ \"အပ္ပေဝ နာမ\" ကို သုံး၍ ရေးသားရမည်။\n၂။ \"အပ္ပေဝ နာမ\" ကို ဝါကျ၏ အစဆုံးနေရာ၌ အမြဲထားရေးရမည်။\n၃။ \"အပ္ပေဝ နာမ\" ပါသော ဝါကျ၏ ကြိယာကို သတ္တမီဝိဘတ် (Optative — ပရဿပုဒ် ဧကဝုစ် -ေယျ၊ ဗဟုဝုစ် -ေယျုံ၊ မဇ္ဈိမ -ေယျာသိ/-ေယျာထ၊ ဥတ္တမ -ေယျံ/-ေယျာမိ/-ေယျာမ) ဖြင့် အများဆုံး ရေးသားရမည်။",
+  "descriptionEn": "Pattern — Appeva nāma + Subject + (Object/Modifiers) + Optative Verb (-eyya / -eyyuṃ / -eyyaṃ / -eyyāma)\nGuidelines —\n1. Use appeva nāma (\"perhaps\", \"maybe\", \"hopefully\") to express a hopeful possibility or gentle expectation.\n2. Always place appeva nāma at the very beginning of the sentence.\n3. Pair it with a verb in the optative mood (sattamī vibhatti: -eyya, -eyyuṃ, -eyyāsi, -eyyaṃ, -eyyāma) matching the person and number of the subject.",
+  "vocabList": [
+    {
+      "paliMm": "အပ္ပေဝ နာမ သော အဇ္ဇ ဣဓ အာဂစ္ဆေယျ။",
+      "paliRoman": "Appeva nāma so ajja idha āgaccheyya.",
+      "translateMm": "သူ ဒီနေ့ ဒီကို လာဖြစ်ချင် လာဖြစ်နိုင်တယ်။",
+      "translateEn": "Perhaps he might come here today."
+    },
+    {
+      "paliMm": "အပ္ပေဝ နာမ အဟံ ဣမံ ဓမ္မံ အာဇာနေယျံ။",
+      "paliRoman": "Appeva nāma ahaṃ imaṃ dhammaṃ ājāneyyaṃ.",
+      "translateMm": "ငါ ဒီတရားကို နားလည်သွားနိုင်ကောင်းပါရဲ့။",
+      "translateEn": "Perhaps I might come to understand this teaching."
+    },
+    {
+      "paliMm": "အပ္ပေဝ နာမ မယံ ဗုဒ္ဓံ ပဿေယျာမ။",
+      "paliRoman": "Appeva nāma mayaṃ Buddhaṃ passeyyāma.",
+      "translateMm": "ငါတို့ မြတ်စွာဘုရားကို ဖူးတွေ့ခွင့် ရနိုင်ကောင်းပါရဲ့။",
+      "translateEn": "Maybe we might get to see the Buddha."
+    },
+    {
+      "paliMm": "အပ္ပေဝ နာမ တေ သိဿာ ပရိက္ခံ ဥတ္တရေယျုံ။",
+      "paliRoman": "Appeva nāma te sissā parikkhaṃ uttareyyuṃ.",
+      "translateMm": "အဲဒီတပည့်တွေ စာမေးပွဲ အောင်ချင်အောင်နိုင်တယ်။",
+      "translateEn": "Those students might well pass the exam."
+    },
+    {
+      "paliMm": "အပ္ပေဝ နာမ တွံ အနာဂတေ ပဏ္ဍိတော ဘဝေယျာသိ။",
+      "paliRoman": "Appeva nāma tvaṃ anāgate paṇḍito bhaveyyāsi.",
+      "translateMm": "မင်း နောင်တစ်ချိန်မှာ ပညာရှိ ဖြစ်လာနိုင်ကောင်းပါရဲ့။",
+      "translateEn": "Maybe you will become a wise person in the future."
+    },
+    {
+      "paliMm": "အပ္ပေဝ နာမ ဂိလာနော သီဃံ အရောဂေါ ဘဝေယျ။",
+      "paliRoman": "Appeva nāma gilāno sīghaṃ arogo bhaveyya.",
+      "translateMm": "လူနာက မြန်မြန် နေပြန်ကောင်းလာနိုင်ကောင်းပါရဲ့။",
+      "translateEn": "Hopefully the sick person might recover soon."
+    },
+    {
+      "paliMm": "အပ္ပေဝ နာမ အဇ္ဇ ဒေဝေါ ဝဿေယျ။",
+      "paliRoman": "Appeva nāma ajja devo vasseyya.",
+      "translateMm": "ဒီနေ့ မိုးရွာချင်ရွာနိုင်တယ်။",
+      "translateEn": "It might rain today."
+    }
+  ]
+}

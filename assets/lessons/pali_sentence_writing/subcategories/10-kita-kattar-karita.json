@@ -1,0 +1,51 @@
+{
+  "titleMm": "၅။ ကိတ်ကတ္တားဟောကာရိတ်ဝါကျရေးနည်း",
+  "titleEn": "5. Active Causative Participle Sentences",
+  "level": "intermediate",
+  "descriptionMm": "ပုံစံ — ကာရိတ်ကတ္တား (ပထမာ) + ကာရိတ်ကံ/ခိုင်းခံရသူ (ဒုတိယာ/တတိယာ) + ဓာတ်ကံ (ဒုတိယာ) + ကာရိတ်ကိတ်ကြိယာ (-ာပကော / -ေတာ / -ာပိတော)\nညွှန်ကြားချက် —\n၁။ သူတစ်ပါးအား ပြုလုပ်စေခြင်း (စေခိုင်းခြင်း) အနက်ကို ကိတ်ကြိယာဖြင့် ကတ္တားဟော ရေးသားသောဝါကျကို ကိတ်ကတ္တားဟောကာရိတ်ဝါကျ (ဟေတုကတ္တားဟော) ဟု ခေါ်သည်။\n၂။ စေခိုင်းသူ ကာရိတ်ကတ္တားကို ပထမာဝိဘတ်၊ ခိုင်းခံရသူ ကာရိတ်ကံကို ဒုတိယာ (သို့) တတိယာဝိဘတ်၊ မူလဓာတ်ကံကို ဒုတိယာဝိဘတ်ဖြင့် ရေးရမည်။\n၃။ ကာရိတ်ကိတ်ကြိယာကို စေခိုင်းသူ ကာရိတ်ကတ္တားနှင့် လိင်၊ ဝုစ်၊ ဝိဘတ် တူညီအောင် ညှိရေးရမည်။",
+  "descriptionEn": "Pattern — Causer (Nom.) + Causee (Acc./Inst.) + Direct Object (Acc.) + Causative Participle (agreeing with causer)\nGuidelines —\n1. Use an active causative verbal derivative (e.g., pācetā, dāpako, bodhetā, kārāpako) to show who causes another to act.\n2. Put the causer in the nominative, the causee in the accusative or instrumental, and the object in the accusative.\n3. Match the causative participle in gender, number, and case to the causer.",
+  "vocabList": [
+    {
+      "paliMm": "ပုရိသော ဣတ္ထိံ ဩဒနံ ပါစေတာ။",
+      "paliRoman": "Puriso itthiṃ odanaṃ pācetā.",
+      "translateMm": "ယောက်ျားက မိန်းမကို ထမင်းချက်ခိုင်းတယ်။",
+      "translateEn": "The man has the woman cook rice."
+    },
+    {
+      "paliMm": "မာတာ ဓီတရံ ဘတ္တံ ပါစေတာ။",
+      "paliRoman": "Mātā dhītaraṃ bhattaṃ pācetā.",
+      "translateMm": "အမေက သမီးကို ထမင်းချက်ခိုင်းတယ်။",
+      "translateEn": "The mother has her daughter cook rice."
+    },
+    {
+      "paliMm": "ဗုဒ္ဓေါ ဇနံ ဓမ္မံ ဗောဓေတာ။",
+      "paliRoman": "Buddho janaṃ dhammaṃ bodhetā.",
+      "translateMm": "မြတ်စွာဘုရားက လူတွေကို တရားသိအောင် ဟောပြတော်မူတယ်။",
+      "translateEn": "The Buddha awakens people to the Dhamma."
+    },
+    {
+      "paliMm": "အာစရိယော သိဿေ ဓမ္မံ ဘာဝေတာ။",
+      "paliRoman": "Ācariyo sisse dhammaṃ bhāvetā.",
+      "translateMm": "ဆရာက တပည့်တွေကို တရားပွားများခိုင်းတယ်။",
+      "translateEn": "The teacher guides the students to practice meditation."
+    },
+    {
+      "paliMm": "ပိတာ ပုတ္တံ ဂေဟံ ကာရာပကော။",
+      "paliRoman": "Pitā puttaṃ gehaṃ kārāpako.",
+      "translateMm": "အဖေက သားကို အိမ်ဆောက်ခိုင်းတယ်။",
+      "translateEn": "The father has his son build a house."
+    },
+    {
+      "paliMm": "သေဋ္ဌီ ယာစကာနံ ဩဒနံ ဒါပကော။",
+      "paliRoman": "Seṭṭhī yācakānaṃ odanaṃ dāpako.",
+      "translateMm": "သူဌေးက ဆင်းရဲသားတွေကို ထမင်းဝေခိုင်းတယ်။",
+      "translateEn": "The wealthy man has food distributed to the needy."
+    },
+    {
+      "paliMm": "ဘာတာ ကနိဋ္ဌံ ပေါတ္ထကံ ပဌာပကော။",
+      "paliRoman": "Bhātā kaniṭṭhaṃ potthakaṃ paṭhāpako.",
+      "translateMm": "အစ်ကိုက ညီလေးကို စာအုပ်ဖတ်ခိုင်းတယ်။",
+      "translateEn": "The older brother makes his younger brother read a book."
+    }
+  ]
+}

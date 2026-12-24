@@ -1,0 +1,51 @@
+{
+  "titleMm": "၄။ ကိတ်ဘောဟောဝါကျရေးနည်း",
+  "titleEn": "4. Impersonal Participle Sentences (Kita Bhāva)",
+  "level": "intermediate",
+  "descriptionMm": "ပုံစံ — ကတ္တား (တတိယာဝိဘတ်) + [ကံရှိလျှင် ဒုတိယာ/ဆဋ္ဌီ] + ကိတ်ဘောဟောကြိယာ (-တဗ္ဗံ / -အနီယံ နပုလ္လိင်ဧကဝုစ်အမြဲ)\nညွှန်ကြားချက် —\n၁။ ပြုလုပ်သူကတ္တားနှင့် ခံရသူကံကို မဟောဘဲ ကြိယာ၏ အမူအရာသဘော (ဘော) ကိုသာ အဓိကဟောသော ကိတ်ဝါကျကို ကိတ်ဘောဟောဝါကျဟု ခေါ်သည်။\n၂။ ကတ္တားပုဒ်ကို တတိယာဝိဘတ်ဖြင့် ရေးရမည်။ အကယ်၍ ကံပုဒ်ပါရှိလျှင် ဒုတိယာဝိဘတ် သို့မဟုတ် ဆဋ္ဌီဝိဘတ်ဖြင့် ရေးနိုင်သည်။\n၃။ ကိတ်ဘောဟောကြိယာပုဒ်ကို '-တဗ္ဗံ / -အနီယံ' ဟု အမြဲ နပုလ္လိင် ဧကဝုစ်ဖြင့်သာ ရေးရမည်။ ကတ္တား သို့မဟုတ် ကံပုဒ်နှင့် လိင်၊ ဝုစ် ညှိရန် မလိုပါ။",
+  "descriptionEn": "Pattern — Agent (Inst.) + [optional Object (Acc./Gen.)] + Impersonal Gerundive (-tabbaṃ / -anīyaṃ, always neut. sg.)\nGuidelines —\n1. An impersonal participial sentence highlights the action itself rather than an object.\n2. Put the agent in the instrumental case; any object remains in the accusative or genitive.\n3. The gerundive always stays neuter singular (-tabbaṃ) regardless of the agent's gender or number.",
+  "vocabList": [
+    {
+      "paliMm": "ဘိက္ခုနာ သန္တေ ဌာနေ ဝသိတဗ္ဗံ။",
+      "paliRoman": "Bhikkhunā sante ṭhāne vasitabbaṃ.",
+      "translateMm": "ရဟန်းက အေးချမ်းတဲ့နေရာမှာ နေသင့်တယ်။",
+      "translateEn": "A monk should live in a peaceful place."
+    },
+    {
+      "paliMm": "ပုရိသေန မဂ္ဂံ ဂန္တဗ္ဗံ။",
+      "paliRoman": "Purisena maggaṃ gantabbaṃ.",
+      "translateMm": "ယောက်ျားက လမ်းကို သွားသင့်တယ်။",
+      "translateEn": "The man should go along the road."
+    },
+    {
+      "paliMm": "သိဿေဟိ အာသနေ နိသီဒိတဗ္ဗံ။",
+      "paliRoman": "Sissehi āsane nisīditabbaṃ.",
+      "translateMm": "တပည့်တွေက နေရာမှာ ထိုင်သင့်တယ်။",
+      "translateEn": "The students should sit in their seats."
+    },
+    {
+      "paliMm": "မာတရာ သယနေ သယိတဗ္ဗံ။",
+      "paliRoman": "Mātarā sayane sayitabbaṃ.",
+      "translateMm": "အမေ အိပ်ရာမှာ အိပ်သင့်တယ်။",
+      "translateEn": "Mom should sleep in bed."
+    },
+    {
+      "paliMm": "သာမဏေရေန စေတိယာနိ ဂန္တဗ္ဗံ။",
+      "paliRoman": "Sāmaṇerena cetiyāni gantabbaṃ.",
+      "translateMm": "ကိုရင်က စေတီတွေဆီ သွားသင့်တယ်။",
+      "translateEn": "The novice should go to the pagodas."
+    },
+    {
+      "paliMm": "ပုတ္တေန မာတရံ ပူဇေတဗ္ဗံ။",
+      "paliRoman": "Puttena mātaraṃ pūjetabbaṃ.",
+      "translateMm": "သားက အမေ့ကို ပူဇော်သင့်တယ်။",
+      "translateEn": "A son should honor his mother."
+    },
+    {
+      "paliMm": "မနုဿေဟိ အပ္ပမာဒေန ဝိဟရိတဗ္ဗံ။",
+      "paliRoman": "Manussehi appamādena viharitabbaṃ.",
+      "translateMm": "လူတွေက မမေ့မလျော့ဘဲ နေထိုင်သင့်တယ်။",
+      "translateEn": "People should live mindfully."
+    }
+  ]
+}

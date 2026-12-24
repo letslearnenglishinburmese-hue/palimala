@@ -1,0 +1,51 @@
+{
+  "titleMm": "၂။ ဝတ္တမာန်ဝိဘတ်ရေးနည်း",
+  "titleEn": "2. Present Tense (Vattamānā)",
+  "level": "beginner",
+  "descriptionMm": "ပုံစံ — ဓာတ် + ပစ္စည်း + ဝတ္တမာန်ဝိဘတ် (-တိ၊ -န္တိ၊ -သိ၊ -ထ၊ -မိ၊ -မ)\nညွှန်ကြားချက် —\n၁။ ယခုလက်ရှိ ဖြစ်ပျက်နေသော အပြုအမူ၊ နေ့စဉ်ပြုလုပ်နေကျ အလေ့အကျင့်နှင့် အမြဲမှန်ကန်သော သဘာဝတရားတို့ကို ရေးသားရာ၌ ဝတ္တမာန်ဝိဘတ်ကို အသုံးပြုရသည်။\n၂။ ဝတ္တမာန် ပရဿပုဒ် ၆ လုံးမှာ — ပထမပုရိသ် (-တိ / -န္တိ)၊ မဇ္ဈိမပုရိသ် (-သိ / -ထ)၊ ဥတ္တမပုရိသ် (-မိ / -မ) ဖြစ်သည်။\n၃။ ဥတ္တမပုရိသ် (-မိ / -မ) ဝိဘတ်သက်သောအခါ ရှေ့ရှိ 'အ' သရကို 'အာ' ဒီဃပြုရမည် (ဥပမာ — ပဌ + မိ = ပဌာမိ၊ ဂစ္ဆ + မ = ဂစ္ဆာမ)။\n၄။ ဝတ္တမာန်ဝိဘတ်သည် အနီးအတိတ်နှင့် အနီးအနာဂတ် (ယခုသွားတော့မည် စသည်) ကိုလည်း ရံဖန်ရံခါ ဟောနိုင်သည်။",
+  "descriptionEn": "Pattern — Root + Stem Sign + Present Ending (-ti, -nti, -si, -tha, -mi, -ma)\nGuidelines —\n1. Use the Vattamānā (present tense) for ongoing actions, daily habits, and general truths.\n2. Before 1st person endings (-mi, -ma), a final short '-a' of the verb stem lengthens to '-ā' (paṭha + mi → paṭhāmi).\n3. In conversation, the present tense can also express immediate future actions.",
+  "vocabList": [
+    {
+      "paliMm": "သူရိယော ပါတော ဥဂ္ဂစ္ဆတိ။",
+      "paliRoman": "Sūriyo pāto uggacchati.",
+      "translateMm": "နေမင်းက မနက်တိုင်း ထွက်တယ်။",
+      "translateEn": "The sun rises every morning."
+    },
+    {
+      "paliMm": "မာတာ ဂေဟေ ဘတ္တံ ပစတိ။",
+      "paliRoman": "Mātā gehe bhattaṃ pacati.",
+      "translateMm": "အမေ အိမ်မှာ ထမင်းချက်နေတယ်။",
+      "translateEn": "Mom is cooking rice at home."
+    },
+    {
+      "paliMm": "ဒါရကာ အင်္ဂဏေ ကီဠန္တိ။",
+      "paliRoman": "Dārakā aṅgaṇe kīḷanti.",
+      "translateMm": "ကလေးတွေ ခြံဝင်းထဲမှာ ကစားနေကြတယ်။",
+      "translateEn": "The kids are playing in the courtyard."
+    },
+    {
+      "paliMm": "တွံ ဣဒါနိ ကိံ ကရောသိ?",
+      "paliRoman": "Tvaṃ idāni kiṃ karosi?",
+      "translateMm": "မင်း အခု ဘာလုပ်နေတာလဲ။",
+      "translateEn": "What are you doing right now?"
+    },
+    {
+      "paliMm": "အဟံ ဣဒါနိ မိတ္တဿ လေခံ လိခါမိ။",
+      "paliRoman": "Ahaṃ idāni mittassa lekhaṃ likhāmi.",
+      "translateMm": "ငါ အခု သူငယ်ချင်းဆီ စာရေးနေတယ်။",
+      "translateEn": "I'm writing a letter to my friend right now."
+    },
+    {
+      "paliMm": "တုမှေ ပါတော ဥဒကံ ပိဝထ။",
+      "paliRoman": "Tumhe pāto udakaṃ pivatha.",
+      "translateMm": "မင်းတို့ မနက်ပိုင်း ရေသောက်ကြတယ်။",
+      "translateEn": "You all drink water in the morning."
+    },
+    {
+      "paliMm": "မယံ သာယံ ဝိဟာရံ ဂစ္ဆာမ။",
+      "paliRoman": "Mayaṃ sāyaṃ vihāraṃ gacchāma.",
+      "translateMm": "ငါတို့ ညနေပိုင်း ကျောင်းကို သွားကြတယ်။",
+      "translateEn": "We go to the monastery in the evening."
+    }
+  ]
+}

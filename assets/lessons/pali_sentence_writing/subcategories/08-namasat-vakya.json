@@ -1,0 +1,51 @@
+{
+  "titleMm": "၃။ နာမသတ်ဝါကျရေးနည်း",
+  "titleEn": "3. Nominal Predicate Sentences (Nāmasat)",
+  "level": "intermediate",
+  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာဝိဘတ်) + ဝါကျအဆုံးသတ် နာမ်ပုဒ် (ပထမာဝိဘတ် — ကြိယာမပါ)\nညွှန်ကြားချက် —\n၁။ အာချာတ်ကြိယာ (ဟောတိ စသည်) မပါဘဲ နာမ်ပုဒ်တစ်ခုခု (နာမနာမ်၊ သဗ္ဗနာမ်၊ သမာသ်နာမ်၊ တဒ္ဓိတ်နာမ်၊ ကိတ်နာမ်) ဖြင့် ဝါကျအဆုံးသတ်၍ 'သူတည်း၊ ဖြစ်ပါတယ်၊ ပါပဲ' ဟု ဖော်ပြသော ဝါကျကို နာမသတ်ဝါကျ (တုလျတ်လိင်္ဂဝါကျ) ဟု ခေါ်သည်။\n၂။ ကတ္တားပုဒ်နှင့် အဆုံးသတ်နာမ်ပုဒ် နှစ်ခုလုံးကို ပထမာဝိဘတ်ဖြင့် တူညီအောင် ရေးရမည်။\n၃။ ကတ္တားနှင့် အဆုံးသတ်နာမ်ပုဒ်တို့သည် အများအားဖြင့် လိင်နှင့် ဝုစ် တူညီကြသော်လည်း ရံဖန်ရံခါ လိင်မတူသော နာမ်များလည်း တွဲစပ်နိုင်သည်။",
+  "descriptionEn": "Pattern — Subject (Nom.) + Predicate Noun (Nom., without 'hoti')\nGuidelines —\n1. A nominal sentence (nāmasat) equates a subject directly with a predicate noun—simple noun, pronoun, compound, derivative, or agent noun—without needing 'hoti'.\n2. Both subject and predicate noun take the nominative case and usually agree in gender and number.",
+  "vocabList": [
+    {
+      "paliMm": "သော အမှာကံ သတ္ထာ။",
+      "paliRoman": "So amhākaṃ satthā.",
+      "translateMm": "သူက ငါတို့ရဲ့ ဆရာပါပဲ။",
+      "translateEn": "He is our teacher."
+    },
+    {
+      "paliMm": "အယံ သာမဏေရော တိဿော နာမ။",
+      "paliRoman": "Ayaṃ sāmaṇero tisso nāma.",
+      "translateMm": "ဒီကိုရင်က တိဿဆိုတဲ့ ကိုရင်ပါ။",
+      "translateEn": "This novice is named Tissa."
+    },
+    {
+      "paliMm": "သော ရာဇပုတ္တော။",
+      "paliRoman": "So rājaputto.",
+      "translateMm": "သူက မင်းသားပါ။",
+      "translateEn": "He is a prince."
+    },
+    {
+      "paliMm": "သာ မမ ဘဂိနီ။",
+      "paliRoman": "Sā mama bhaginī.",
+      "translateMm": "သူမက ငါ့ညီမလေးပါ။",
+      "translateEn": "She is my sister."
+    },
+    {
+      "paliMm": "သော လောကေ မဟာပုရိသော။",
+      "paliRoman": "So loke mahāpuriso.",
+      "translateMm": "သူက လောကမှာ မြတ်တဲ့ပုဂ္ဂိုလ်ကြီးပါ။",
+      "translateEn": "He is a great being in the world."
+    },
+    {
+      "paliMm": "အယံ အမှာကံ ဂါမေ ဝေဇ္ဇော။",
+      "paliRoman": "Ayaṃ amhākaṃ gāme vejjo.",
+      "translateMm": "သူက ငါတို့ရွာက ဆရာဝန်ပါ။",
+      "translateEn": "He is the doctor in our village."
+    },
+    {
+      "paliMm": "သီလံ မနုဿာနံ ဥတ္တမံ အာဘရဏံ။",
+      "paliRoman": "Sīlaṃ manussānaṃ uttamaṃ ābharaṇaṃ.",
+      "translateMm": "သီလဆိုတာ လူတွေအတွက် အမြတ်ဆုံး တန်ဆာပါပဲ။",
+      "translateEn": "Virtue is the highest ornament for people."
+    }
+  ]
+}

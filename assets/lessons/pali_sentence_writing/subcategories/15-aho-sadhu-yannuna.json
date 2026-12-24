@@ -1,0 +1,51 @@
+{
+  "titleMm": "၅။ အဟော ဝတ၊ သာဓု ဝတ၊ ယန္နူနဝါကျရေးနည်း",
+  "titleEn": "5. Exclamation & Resolve Sentences (Aho Vata, Sādhu Vata, Yannūna)",
+  "level": "advanced",
+  "descriptionMm": "ပုံစံ — အဟော ဝတ / သာဓု ဝတ / ယန္နူန + ကတ္တား + (ကံ/အခြားပုဒ်) + ကြိယာ (အများအားဖြင့် သတ္တမီဝိဘတ်)\nညွှန်ကြားချက် —\n၁။ \"အဟော ဝတ\" ကို အံ့ဩဝမ်းမြောက်ခြင်း သို့မဟုတ် ပြင်းပြစွာ ဆန္ဒပြုတောင့်တခြင်း အနက်၌ ဝါကျအစတွင် ထား၍ ရေးသားရမည်။\n၂။ \"သာဓု ဝတ\" ကို ကောင်းမြတ်ခြင်းကို ချီးကျူးရာ၌လည်းကောင်း၊ ဖြစ်စေလိုသော ဆန္ဒဖြင့် တောင်းပန်လျှောက်ထားရာ၌လည်းကောင်း သတ္တမီဝိဘတ်ကြိယာနှင့် တွဲ၍ ရေးသားရမည်။\n၃။ \"ယန္နူန\" (ယံ + နူန) ကို မိမိကိုယ်တိုင် တစ်စုံတစ်ခု ပြုလုပ်ရန် ကြံစည်ဆုံးဖြတ်ခြင်း အနက်၌ သုံးရပြီး၊ ဥတ္တမပုရိသ် (အဟံ / မယံ) ကတ္တားနှင့် သတ္တမီဝိဘတ်ကြိယာ (-ေယျံ / -ေယျာမိ / -ေယျာမ) တို့ဖြင့် တွဲရေးရမည်။ \"ယန္နူန\" နှင့် \"အဟံ\" ကို သန္ဓိစပ်၍ \"ယန္နူနာဟံ\" ဟု ရေးလေ့ရှိသည်။",
+  "descriptionEn": "Pattern — Aho vata / Sādhu vata / Yannūna + Subject + (Object/Modifiers) + Verb (usually Optative)\nGuidelines —\n1. Use aho vata at the start of a sentence to express strong wonder, joy, or an earnest wish (\"Oh, how...!\" / \"If only...\").\n2. Use sādhu vata at the start of a sentence with an optative verb to express a polite wish or approval (\"It would be wonderful if...\").\n3. Use yannūna (yaṃ + nūna) for first-person deliberation or resolve (\"I should... / Why don't we...\"), paired with a first-person subject (ahaṃ/mayaṃ) and an optative verb (-eyyaṃ / -eyyāma). Yannūna + ahaṃ commonly contracts to yannūnāhaṃ.",
+  "vocabList": [
+    {
+      "paliMm": "အဟော ဝတ ဗုဒ္ဓဿ ဓမ္မော သွာက္ခာတော။",
+      "paliRoman": "Aho vata Buddhassa dhammo svākkhāto.",
+      "translateMm": "ဪ... မြတ်စွာဘုရားရဲ့ တရားတော်ဟာ တကယ်ကို ကောင်းကောင်းဟောထားတာပဲ။",
+      "translateEn": "Oh, how well-expounded the Buddha's teaching truly is!"
+    },
+    {
+      "paliMm": "အဟော ဝတ မယံ သဒါ သမဂ္ဂါ ဝသေယျာမ။",
+      "paliRoman": "Aho vata mayaṃ sadā samaggā vaseyyāma.",
+      "translateMm": "ဪ... ငါတို့ အမြဲတမ်း ညီညီညွတ်ညွတ် နေနိုင်ကြရင် ဘယ်လောက်ကောင်းမလဲ။",
+      "translateEn": "Oh, if only we could always live in harmony!"
+    },
+    {
+      "paliMm": "သာဓု ဝတ ဘန္တေ၊ ဘဂဝါ မယှံ ဓမ္မံ ဒေသေယျ။",
+      "paliRoman": "Sādhu vata bhante, Bhagavā mayhaṃ dhammaṃ deseyya.",
+      "translateMm": "အရှင်ဘုရား၊ မြတ်စွာဘုရားက တပည့်တော်ကို တရားဟောပေးရင် တကယ်ကောင်းမှာပါဘုရား။",
+      "translateEn": "It would be wonderful, venerable sir, if the Blessed One would teach me the Dhamma."
+    },
+    {
+      "paliMm": "သာဓု ဝတ သဗ္ဗေ သတ္တာ သုခိတာ ဘဝေယျုံ။",
+      "paliRoman": "Sādhu vata sabbe sattā sukhitā bhaveyyuṃ.",
+      "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြရင် တကယ်ကောင်းမှာပဲ။",
+      "translateEn": "How wonderful it would be if all beings were happy!"
+    },
+    {
+      "paliMm": "ယန္နူနာဟံ ဣဒါနိ ဝိဟာရံ ဂစ္ဆေယျံ။",
+      "paliRoman": "Yannūnāhaṃ idāni vihāraṃ gaccheyyaṃ.",
+      "translateMm": "ငါ အခု ကျောင်းကို သွားလိုက်ရင် ကောင်းမယ်။",
+      "translateEn": "I think I should go to the monastery now."
+    },
+    {
+      "paliMm": "ယန္နူနာဟံ အာစရိယံ ဥပသင်္ကမိတွာ ပဉှံ ပုစ္ဆေယျံ။",
+      "paliRoman": "Yannūnāhaṃ ācariyaṃ upasaṅkamitvā pañhaṃ puccheyyaṃ.",
+      "translateMm": "ငါ ဆရာ့ဆီသွားပြီး မေးခွန်းမေးလိုက်ရင် ကောင်းမယ်။",
+      "translateEn": "I should go to the teacher and ask this question."
+    },
+    {
+      "paliMm": "ယန္နူန မယံ ပုညာနိ ကရေယျာမ။",
+      "paliRoman": "Yannūna mayaṃ puññāni kareyyāma.",
+      "translateMm": "ငါတို့ ကုသိုလ်ကောင်းမှုတွေ လုပ်ကြရင် ကောင်းမယ်။",
+      "translateEn": "Why don't we do some good deeds?"
+    }
+  ]
+}

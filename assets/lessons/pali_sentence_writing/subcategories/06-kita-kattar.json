@@ -1,45 +1,51 @@
 {
   "titleMm": "၁။ ကိတ်ကတ္တားဟောဝါကျရေးနည်း",
-  "titleEn": "1. Active Participle Sentences",
+  "titleEn": "1. Active Participle Sentences (Kita Kattu)",
   "level": "intermediate",
-  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကံ (ဒုတိယာ -ံ) + ကိတ်ကြိယာ (ကတ္တားနှင့် လိင်၊ ဝုစ်၊ ဝိဘတ်ညှိ)\nမှတ်ရန် — ကတ္တားက ပုလ္လိင်ဆိုရင် 'ဂတော/ဂတာ'၊ ဣတ္ထိလိင်ဆိုရင် 'ဂတာ/ဂတာယော'၊ နပုလ္လိင်ဆိုရင် 'ဂတံ/ဂတာနိ' လို့ ညှိရေးရမယ်။",
-  "descriptionEn": "Pattern — Subject (Nom.) + Object (Acc.) + Active Participle (agreeing in gender, number & case)\nRule — Unlike finite verbs, participles decline like nouns/adjectives to match the subject.",
+  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကံ (ဒုတိယာ) + ကိတ်ကတ္တားဟောကြိယာ (-တ / -ဏွု / -တုကာမ စသည်)\nညွှန်ကြားချက် —\n၁။ ကိတ်ကြိယာပုဒ်ဖြင့် ပြုလုပ်သူ ကတ္တားကို အဓိကဟောသော ဝါကျကို ကိတ်ကတ္တားဟောဝါကျဟု ခေါ်သည်။\n၂။ ကတ္တားပုဒ်ကို ပထမာဝိဘတ်၊ ကံပုဒ်ကို ဒုတိယာဝိဘတ်ဖြင့် ရေးရမည်။\n၃။ ကိတ်ကြိယာပုဒ်သည် နာမ်ပုဒ်ကဲ့သို့ လိင်၊ ဝုစ်၊ ဝိဘတ် ရှိသဖြင့် ကတ္တားပုဒ်နှင့် လိင်၊ ဝုစ်၊ ဝိဘတ် အမြဲတူညီအောင် ရေးရမည်။\n၄။ ကတ္တားပုဒ်က ပုလ္လိင်ဖြစ်လျှင် ကြိယာကို ပုလ္လိင် (ဂတော/ဂတာ)၊ ဣတ္ထိလိင်ဖြစ်လျှင် ဣတ္ထိလိင် (ဂတာ/ဂတာယော)၊ နပုလ္လိင်ဖြစ်လျှင် နပုလ္လိင် (ဂတံ/ဂတာနိ) ဖြင့် ညှိရေးရမည်။",
+  "descriptionEn": "Pattern — Subject (Nom.) + Object (Acc.) + Active Participle (-ta / -ṇvu / -tukāma)\nGuidelines —\n1. An active participial sentence uses a verbal derivative (kita) as the main predicate focusing on the doer.\n2. Put the subject in the nominative and the object in the accusative.\n3. Match the participle to the subject in gender, number, and case (masc. gato/gatā, fem. gatā/gatāyo, neut. gataṃ/gatāni).",
   "vocabList": [
     {
       "paliMm": "ပုရိသော ဂါမံ ဂတော။",
       "paliRoman": "Puriso gāmaṃ gato.",
-      "translateMm": "ယောက်ျားက ရွာကို သွားသွားပြီ။ (ပုလ္လိင် ဧကဝုစ်)",
-      "translateEn": "The man has gone to the village. (Masc. sg.)"
+      "translateMm": "ယောက်ျားက ရွာကို သွားသွားပြီ။",
+      "translateEn": "The man has gone to the village."
     },
     {
       "paliMm": "သာမဏေရာ ဝိဟာရေ နိသိန္နာ။",
       "paliRoman": "Sāmaṇerā vihāre nisinnā.",
-      "translateMm": "ကိုရင်တွေ ကျောင်းထဲမှာ ထိုင်နေကြတယ်။ (ပုလ္လိင် ဗဟုဝုစ်)",
-      "translateEn": "The novices are seated in the monastery. (Masc. pl.)"
+      "translateMm": "ကိုရင်တွေ ကျောင်းထဲမှာ ထိုင်နေကြတယ်။",
+      "translateEn": "The novices are sitting in the monastery."
     },
     {
-      "paliMm": "ကညာ ဂေဟမှာ အာဂတာ။",
-      "paliRoman": "Kaññā gehamhā āgatā.",
-      "translateMm": "ကောင်မလေးက အိမ်ကနေ ပြန်လာပြီ။ (ဣတ္ထိလိင် ဧကဝုစ်)",
-      "translateEn": "The girl has come back from home. (Fem. sg.)"
+      "paliMm": "ကညာ အာပဏမှာ အာဂတာ။",
+      "paliRoman": "Kaññā āpaṇamhā āgatā.",
+      "translateMm": "ကောင်မလေးက ဈေးဆိုင်ကနေ ပြန်လာပြီ။",
+      "translateEn": "The girl has come back from the shop."
     },
     {
-      "paliMm": "ဣတ္ထိယော အာပဏံ ဂတာ။",
-      "paliRoman": "Itthiyo āpaṇaṃ gatā.",
-      "translateMm": "မိန်းမတွေ ဈေးဆိုင်ကို သွားကြပြီ။ (ဣတ္ထိလိင် ဗဟုဝုစ်)",
-      "translateEn": "The women have gone to the shop. (Fem. pl.)"
+      "paliMm": "ဣတ္ထိယော ဥယျာနံ ဂတာ။",
+      "paliRoman": "Itthiyo uyyānaṃ gatā.",
+      "translateMm": "မိန်းမတွေ ဥယျာဉ်ကို သွားကြပြီ။",
+      "translateEn": "The women have gone to the park."
     },
     {
       "paliMm": "စိတ္တံ ကိလေသေဟိ ဝိမုတ္တံ။",
       "paliRoman": "Cittaṃ kilesehi vimuttaṃ.",
-      "translateMm": "စိတ်က ကိလေသာတွေကနေ လွတ်မြောက်သွားပြီ။ (နပုလ္လိင် ဧကဝုစ်)",
-      "translateEn": "The mind is freed from defilements. (Neut. sg.)"
+      "translateMm": "စိတ်က ကိလေသာတွေကနေ လွတ်မြောက်သွားပြီ။",
+      "translateEn": "The mind is freed from defilements."
     },
     {
       "paliMm": "အဟံ အာစရိယံ ပုစ္ဆိတုကာမော။",
       "paliRoman": "Ahaṃ ācariyaṃ pucchitukāmo.",
-      "translateMm": "ငါ ဆရာ့ကို မေးချင်နေတယ်။ (-တုကာမ ကိတ်ပုဒ်)",
+      "translateMm": "ငါ ဆရာ့ကို မေးချင်နေတယ်။",
       "translateEn": "I want to ask the teacher."
+    },
+    {
+      "paliMm": "ပဏ္ဍိတာ သဒါ သစ္စဝါဒိနော။",
+      "paliRoman": "Paṇḍitā sadā saccavādino.",
+      "translateMm": "ပညာရှိတွေက အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောတတ်ကြတယ်။",
+      "translateEn": "The wise always speak the truth."
     }
   ]
 }

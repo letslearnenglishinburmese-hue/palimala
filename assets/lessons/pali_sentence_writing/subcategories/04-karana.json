@@ -1,0 +1,51 @@
+{
+  "titleMm": "၄။ ကရိုဏ်းပုဒ်ရေးနည်း",
+  "titleEn": "4. Instrumental Case (Karaṇa)",
+  "level": "beginner",
+  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကရိုဏ်းပုဒ် (တတိယာဝိဘတ် -ေန / -ေဟိ / -ာယ) + ကံ + ကြိယာ\nညွှန်ကြားချက် —\n၁။ ကြိယာတစ်ခု ပြီးမြောက်အောင် အထူးကူညီပေးသော ကိရိယာ၊ အသုံးအဆောင် သို့မဟုတ် နည်းလမ်းကို ကရိုဏ်း (ကရဏကာရက) ဟု ခေါ်သည်။\n၂။ ကရိုဏ်းပုဒ်ကို အမြဲ တတိယာဝိဘတ်ဖြင့် ရေးသားရမည် — အ-ကာရန္တ ပုလ္လိင်/နပုလ္လိင် ဧကဝုစ်၌ '-ေန'၊ ဗဟုဝုစ်၌ '-ေဟိ'၊ အာ-ကာရန္တ ဣတ္ထိလိင်၌ '-ာယ / -ာဟိ' ဖြင့် ရေးရသည်။\n၃။ မြန်မာဘာသာတွင် 'ဖြင့် / နှင့် / နဲ့' ဟု ပြန်ဆိုသော ကိရိယာပုဒ်များကို ကရိုဏ်းပုဒ်အဖြစ် ရေးသားရသည်။",
+  "descriptionEn": "Pattern — Subject (Nom.) + Instrument (Instrumental: -ena / -ehi / -āya) + Object + Verb\nGuidelines —\n1. The instrumental case (karaṇa) expresses the tool, means, or method by which an action is accomplished ('by / with').\n2. Masculine/neuter -a stems take -ena (sg.) and -ehi (pl.); feminine -ā stems take -āya (sg.) and -āhi (pl.).",
+  "vocabList": [
+    {
+      "paliMm": "သိဿော ဟတ္ထေန လေခံ လိခတိ။",
+      "paliRoman": "Sisso hatthena lekhaṃ likhati.",
+      "translateMm": "တပည့်က လက်နဲ့ စာရေးနေတယ်။",
+      "translateEn": "The student writes a letter by hand."
+    },
+    {
+      "paliMm": "ပထိကော ပါဒေဟိ ဂါမံ ဂစ္ဆတိ။",
+      "paliRoman": "Pathiko pādehi gāmaṃ gacchati.",
+      "translateMm": "ခရီးသည်က ခြေကျင်ပဲ ရွာကို သွားနေတယ်။",
+      "translateEn": "The traveler goes to the village on foot."
+    },
+    {
+      "paliMm": "ကဿကော နင်္ဂလေန ခေတ္တံ ကသတိ။",
+      "paliRoman": "Kassako naṅgalena khettaṃ kasati.",
+      "translateMm": "လယ်သမားက ထယ်နဲ့ လယ်ထွန်နေတယ်။",
+      "translateEn": "The farmer ploughs the field with a plough."
+    },
+    {
+      "paliMm": "မယံ စက္ခူဟိ ရူပံ ပဿာမ။",
+      "paliRoman": "Mayaṃ cakkhūhi rūpaṃ passāma.",
+      "translateMm": "ငါတို့ မျက်စိနဲ့ အဆင်းကို မြင်ကြတယ်။",
+      "translateEn": "We see sights with our eyes."
+    },
+    {
+      "paliMm": "နာဝိကော နာဝါယ နဒိံ တရတိ။",
+      "paliRoman": "Nāviko nāvāya nadiṃ tarati.",
+      "translateMm": "လှေသမားက လှေနဲ့ မြစ်ကို ကူးနေတယ်။",
+      "translateEn": "The boatman crosses the river by boat."
+    },
+    {
+      "paliMm": "သာ သူစိယာ ဝတ္ထံ သိဗ္ဗတိ။",
+      "paliRoman": "Sā sūciyā vatthaṃ sibbati.",
+      "translateMm": "သူမက အပ်နဲ့ အဝတ်ချုပ်နေတယ်။",
+      "translateEn": "She is sewing cloth with a needle."
+    },
+    {
+      "paliMm": "ဥပါသကာ သဒ္ဓါယ ဒါနံ ဒေန္တိ။",
+      "paliRoman": "Upāsakā saddhāya dānaṃ denti.",
+      "translateMm": "ဒကာတွေက သဒ္ဓါတရားနဲ့ အလှူပေးကြတယ်။",
+      "translateEn": "The lay devotees give charity with faith."
+    }
+  ]
+}

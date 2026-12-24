@@ -1,0 +1,51 @@
+{
+  "titleMm": "၅။ အာချာတ်ပဉ္စမီဝိဘတ်ရေးနည်း",
+  "titleEn": "5. Imperative Mood (Pañcamī)",
+  "level": "beginner",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကံ + ပဉ္စမီကြိယာ (-တု၊ -န္တု၊ -ဟိ/အ၊ -ထ၊ -မိ၊ -မ)\nညွှန်ကြားချက် —\n၁။ စေခိုင်းခြင်း (အာဏတ္တိ)၊ တိုက်တွန်းတောင်းပန်ခြင်းနှင့် မေတ္တာပို့ဆုတောင်းခြင်း (အာသီသ) အနက်တို့၌ အာချာတ်ပဉ္စမီဝိဘတ်ကို အသုံးပြုရသည်။\n၂။ ပဉ္စမီ ပရဿပုဒ် ၆ လုံးမှာ — ပထမပုရိသ် (-တု / -န္တု)၊ မဇ္ဈိမပုရိသ် (-ဟိ သို့မဟုတ် ဝိဘတ်ချေ / -ထ)၊ ဥတ္တမပုရိသ် (-မိ / -မ) ဖြစ်သည်။\n၃။ မဇ္ဈိမပုရိသ် ဧကဝုစ် '-ဟိ' ဝိဘတ်သက်ရာ၌ ဝိဘတ်ချေ၍ ဓာတ်အရင်းအတိုင်းလည်း ရေးနိုင်သည် (ဥပမာ — ဂစ္ဆာဟိ သို့မဟုတ် ဂစ္ဆ = သွားပါ)။\n၄။ မေတ္တာပို့ဆုတောင်းရာ၌ ပထမပုရိသ် '-တု / -န္တု' ကို အများဆုံး အသုံးပြုသည်။",
+  "descriptionEn": "Pattern — Subject + Object + Imperative Verb (-tu, -ntu, -hi/-a, -tha, -mi, -ma)\nGuidelines —\n1. Use the Pañcamī (imperative) mood for commands, polite requests, and blessings/wishes.\n2. The 2nd person singular may either take -hi (with lengthened -āhi) or drop the ending (gacchāhi / gaccha = go!).\n3. Use 3rd person -tu / -ntu for wishes and blessings ('may...').",
+  "vocabList": [
+    {
+      "paliMm": "တွံ ဣဓ အာဂစ္ဆ၊ အာသနေ နိသီဒ။",
+      "paliRoman": "Tvaṃ idha āgaccha, āsane nisīda.",
+      "translateMm": "မင်း ဒီကို လာပါ၊ ထိုင်ခုံမှာ ထိုင်ပါ။",
+      "translateEn": "Come here and have a seat."
+    },
+    {
+      "paliMm": "တွံ သဒါ သစ္စံ ဘာသာဟိ။",
+      "paliRoman": "Tvaṃ sadā saccaṃ bhāsāhi.",
+      "translateMm": "မင်း အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောပါ။",
+      "translateEn": "Always tell the truth."
+    },
+    {
+      "paliMm": "တုမှေ သက္ကစ္စံ ပါဠိဘာသံ ဥဂ္ဂဏှထ။",
+      "paliRoman": "Tumhe sakkaccaṃ pāḷibhāsaṃ uggaṇhatha.",
+      "translateMm": "မင်းတို့ ပါဠိစာကို ဂရုတစိုက် သင်ကြပါ။",
+      "translateEn": "Please study Pāḷi carefully."
+    },
+    {
+      "paliMm": "သော အဇ္ဇ ဝိဟာရံ ဂစ္ဆတု။",
+      "paliRoman": "So ajja vihāraṃ gacchatu.",
+      "translateMm": "သူ ဒီနေ့ ကျောင်းကို သွားပါစေ။",
+      "translateEn": "Let him go to the monastery today."
+    },
+    {
+      "paliMm": "သဗ္ဗေ သတ္တာ သုခိတာ ဟောန္တု။",
+      "paliRoman": "Sabbe sattā sukhitā hontu.",
+      "translateMm": "သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+      "translateEn": "May all beings be happy."
+    },
+    {
+      "paliMm": "တွံ ဒီဃာယုကော ဟောဟိ။",
+      "paliRoman": "Tvaṃ dīghāyuko hohi.",
+      "translateMm": "မင်း အသက်ရှည်ပါစေ။",
+      "translateEn": "May you have a long life."
+    },
+    {
+      "paliMm": "မယံ သဗ္ဗေ ပုညံ ကရောမ။",
+      "paliRoman": "Mayaṃ sabbe puññaṃ karoma.",
+      "translateMm": "ငါတို့အားလုံး ကုသိုလ်ကောင်းမှု လုပ်ကြစို့။",
+      "translateEn": "Let us all do good deeds."
+    }
+  ]
+}

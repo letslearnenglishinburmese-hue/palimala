@@ -2,44 +2,50 @@
   "titleMm": "၁။ ပကတိ-ဝိကတိပုဒ်ရေးနည်း",
   "titleEn": "1. Predicate Complements (Pakati–Vikati)",
   "level": "advanced",
-  "descriptionMm": "ပုံစံ — မူလပုဒ် (ပကတိ) + ပြောင်းလဲဖြစ်လာတဲ့ပုဒ် (ဝိကတိ — ဝိဘတ်တူ) + ဟောတိ / ကရောတိ\nမှတ်ရန် — 'ပညာရှိ ဖြစ်လာတယ်'၊ 'သားကို ပညာရှိဖြစ်အောင် လုပ်ပေးတယ်' လို ဝါကျတွေမှာ ပကတိပုဒ်နဲ့ ဝိကတိပုဒ် ဝိဘတ်တူအောင် ထားရမယ်။",
-  "descriptionEn": "Pattern — Base Noun (Pakati) + Resulting State (Vikati, same case) + hoti / karoti\nRule — The predicate complement matches the case of the noun it describes (nominative with hoti, accusative with karoti).",
+  "descriptionMm": "ပုံစံ — ပကတိကတ္တား (ပထမာ) + ဝိကတိကတ္တား (ပထမာ) + ဟောတိ/ဘဝတိ ကြိယာ ။ (သို့) ကတ္တား + ပကတိကံ (ဒုတိယာ) + ဝိကတိကံ (ဒုတိယာ) + ကရောတိ/မညတိ/ပဿတိ ကြိယာ\nညွှန်ကြားချက် —\n၁။ မူလအခြေအနေကို ဖော်ပြသောပုဒ်ကို ပကတိပုဒ်ဟု ခေါ်၍၊ ယင်းပုဒ်၏ ဖြစ်လာသောအခြေအနေ သို့မဟုတ် သတ်မှတ်ခံရသောအခြေအနေကို ဖော်ပြသောပုဒ်ကို ဝိကတိပုဒ်ဟု ခေါ်သည်။\n၂။ ဟောတိ၊ ဘဝတိ၊ ဇာယတိ စသော ဖြစ်ခြင်းအနက်ရှိသည့်ကြိယာများနှင့် တွဲသုံးသောအခါ ပကတိကတ္တားနှင့် ဝိကတိကတ္တား နှစ်ပုဒ်လုံးကို ပထမာဝိဘတ်ဖြင့် ရေးရမည်။\n၃။ ကရောတိ၊ မညတိ၊ ပဿတိ၊ ဂစ္ဆတိ စသော ကြိယာများနှင့် တွဲသုံးသောအခါ ပကတိကံနှင့် ဝိကတိကံ နှစ်ပုဒ်လုံးကို ဒုတိယာဝိဘတ်ဖြင့် ရေးရမည်။\n၄။ ဝိကတိပုဒ်သည် ဂုဏ်နာမ် (ဝိသေသန) ဖြစ်လျှင် ပကတိပုဒ်နှင့် လိင်၊ ဝုစ်၊ ဝိဘတ် တူညီအောင် ညှိရေးရမည်။ ဝိကတိပုဒ်ကို ပကတိပုဒ်၏ နောက်၊ ကြိယာ၏ ရှေ့၌ ထားရေးရမည်။",
+  "descriptionEn": "Pattern — Subject (Nom.) + Subject Complement (Nom.) + hoti/bhavati | OR Subject + Object (Acc.) + Object Complement (Acc.) + karoti/maññati/passati\nGuidelines —\n1. Pakati denotes the base subject or object, while vikati denotes what it becomes, is, or is regarded as.\n2. With copular verbs like hoti and bhavati, both pakati-kattā and vikati-kattā take the nominative case.\n3. With verbs like karoti (make/appoint), maññati (regard as), passati (see as), or saraṇaṃ gacchati, both pakati-kamma and vikati-kamma take the accusative case.\n4. Place the vikati complement immediately before the verb; if it is an adjective, match its gender, number, and case to the pakati noun.",
   "vocabList": [
     {
-      "paliMm": "သိဿော ဝီရိယေန ပဏ္ဍိတော ဟောတိ။",
-      "paliRoman": "Sisso vīriyena paṇḍito hoti.",
-      "translateMm": "တပည့်က ကြိုးစားအားထုတ်လို့ ပညာရှိ ဖြစ်လာတယ်။",
-      "translateEn": "Through diligence, the student becomes wise."
+      "paliMm": "သော ကုမာရော ပဏ္ဍိတော ဟောတိ။",
+      "paliRoman": "So kumāro paṇḍito hoti.",
+      "translateMm": "အဲဒီကောင်လေးက ပညာရှိဖြစ်တယ်။",
+      "translateEn": "That boy is wise."
     },
     {
-      "paliMm": "အာစရိယော ဗာလံ သိဿံ ပဏ္ဍိတံ ကရောတိ။",
-      "paliRoman": "Ācariyo bālaṃ sissaṃ paṇḍitaṃ karoti.",
-      "translateMm": "ဆရာက မသိနားမလည်တဲ့ တပည့်ကို ပညာရှိဖြစ်အောင် သင်ပေးတယ်။",
-      "translateEn": "The teacher makes an ignorant student wise."
+      "paliMm": "သာ ဓီတာ သီလဝတီ ဘဝတိ။",
+      "paliRoman": "Sā dhītā sīlavatī bhavati.",
+      "translateMm": "အဲဒီသမီးလေးက ကိုယ်ကျင့်တရားကောင်းသူ ဖြစ်တယ်။",
+      "translateEn": "That daughter becomes virtuous."
     },
     {
-      "paliMm": "ရာဇာ တံ အမစ္စံ သေနာပတိံ အကာသိ။",
-      "paliRoman": "Rājā taṃ amaccaṃ senāpatiṃ akāsi.",
-      "translateMm": "ဘုရင်က အဲဒီအမတ်ကို စစ်သူကြီးအဖြစ် ခန့်လိုက်တယ်။",
-      "translateEn": "The king appointed that minister as commander."
+      "paliMm": "အယံ ဒါရကော မယှံ သဟာယော ဟောတိ။",
+      "paliRoman": "Ayaṃ dārako mayhaṃ sahāyo hoti.",
+      "translateMm": "ဒီကလေးက ငါ့သူငယ်ချင်း ဖြစ်တယ်။",
+      "translateEn": "This child is my friend."
     },
     {
-      "paliMm": "မနုဿာ တံ ဘိက္ခုံ မဟာထေရံ မညန္တိ။",
-      "paliRoman": "Manussā taṃ bhikkhuṃ mahātheraṃ maññanti.",
-      "translateMm": "လူတွေက အဲဒီဘုန်းကြီးကို မထေရ်ကြီးလို့ သတ်မှတ်ကြတယ်။",
-      "translateEn": "People regard that monk as a great elder."
+      "paliMm": "ရာဇာ ပဏ္ဍိတံ အမစ္စံ ကရောတိ။",
+      "paliRoman": "Rājā paṇḍitaṃ amaccaṃ karoti.",
+      "translateMm": "မင်းကြီးက ပညာရှိကို အမတ်ခန့်တယ်။",
+      "translateEn": "The king appoints the wise man as minister."
     },
     {
-      "paliMm": "ခီရံ ဒဓိ ဟောတိ။",
-      "paliRoman": "Khīraṃ dadhi hoti.",
-      "translateMm": "နွားနို့က ဒိန်ချဉ် ဖြစ်သွားတယ်။",
-      "translateEn": "Milk turns into curd."
+      "paliMm": "သိဿာ တံ ဘိက္ခုံ အာစရိယံ မညန္တိ။",
+      "paliRoman": "Sissā taṃ bhikkhuṃ ācariyaṃ maññanti.",
+      "translateMm": "တပည့်တွေက အဲဒီရဟန်းကို ဆရာလို့ သတ်မှတ်ကြတယ်။",
+      "translateEn": "The students regard that monk as their teacher."
     },
     {
-      "paliMm": "သုဝဏ္ဏကာရော သုဝဏ္ဏံ အာဘရဏံ ကရောတိ။",
-      "paliRoman": "Suvaṇṇakāro suvaṇṇaṃ ābharaṇaṃ karoti.",
-      "translateMm": "ပန်းထိမ်ဆရာက ရွှေကို လက်ဝတ်ရတနာဖြစ်အောင် လုပ်တယ်။",
-      "translateEn": "The goldsmith turns gold into ornaments."
+      "paliMm": "မာတာ ပုတ္တံ သုခိတံ ပဿတိ။",
+      "paliRoman": "Mātā puttaṃ sukhitaṃ passati.",
+      "translateMm": "အမေက သားကို ပျော်ရွှင်နေတာ မြင်တယ်။",
+      "translateEn": "The mother sees her son happy."
+    },
+    {
+      "paliMm": "တေ မနုဿာ ဓမ္မံ သရဏံ ဂစ္ဆန္တိ။",
+      "paliRoman": "Te manussā dhammaṃ saraṇaṃ gacchanti.",
+      "translateMm": "အဲဒီလူတွေက တရားတော်ကို ကိုးကွယ်ရာအဖြစ် ဆည်းကပ်ကြတယ်။",
+      "translateEn": "Those people take the Dhamma as their refuge."
     }
   ]
 }

@@ -1,45 +1,51 @@
 {
   "titleMm": "၂။ ကြိယာဝိသေသနပုဒ်ရေးနည်း",
-  "titleEn": "2. Adverbial Sentences",
+  "titleEn": "2. Adverbs (Kriyāvisesana)",
   "level": "advanced",
-  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာဝိသေသန (နပုလ္လိင် -ံ / နိပါတ်) + ကံ + ကြိယာ\nမှတ်ရန် — 'မြန်မြန်၊ ဖြည်းဖြည်း၊ ကောင်းကောင်း၊ ရိုရိုသေသေ' စတဲ့ ကြိယာဝိသေသနတွေက လိင်၊ ဝုစ် မပြောင်းဘဲ ကြိယာရှေ့မှာ ထည့်ရေးရုံပဲ။",
-  "descriptionEn": "Pattern — Subject + Adverb (neuter acc. -ṃ or indeclinable) + Object + Verb\nRule — Manner adverbs usually take the invariable neuter singular -ṃ form.",
+  "descriptionMm": "ပုံစံ — ကတ္တား + (ကံ/အခြားပုဒ်) + ကြိယာဝိသေသန (-ံ / နိပါတ်) + ကြိယာ\nညွှန်ကြားချက် —\n၁။ ကြိယာ၏ ပြုမူပုံ၊ အမြန်အနှေး၊ အခြေအနေ စသည်ကို အထူးပြုဖော်ပြသောပုဒ်ကို ကြိယာဝိသေသနပုဒ်ဟု ခေါ်သည်။\n၂။ ဝိသေသနပုဒ်များကို ကြိယာဝိသေသနအဖြစ် သုံးသောအခါ ကတ္တား၏ လိင်၊ ဝုစ် မည်သို့ပင်ရှိစေကာမူ နပုံးလိင် ဒုတိယာဝိဘတ် ဧကဝုစ် (-ံ) ပုံစံဖြင့်သာ (ဥပမာ — သုခံ၊ သီဃံ၊ သဏိကံ၊ မဓုရံ၊ သာဓုကံ) အမြဲရေးရမည်။\n၃။ သမ္မာ၊ တုဏှီ စသော နိပါတ်ပုဒ်များသည် လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းလဲဘဲ ကြိယာဝိသေသနအဖြစ် တိုက်ရိုက်သုံးနိုင်သည်။\n၄။ ကြိယာဝိသေသနပုဒ်ကို ယင်းအထူးပြုသော ကြိယာ၏ ရှေ့ကပ်လျက် ထားရေးလေ့ရှိသည်။",
+  "descriptionEn": "Pattern — Subject + (Object/Modifiers) + Adverb (-ṃ neuter Acc. sg. or indeclinable) + Verb\nGuidelines —\n1. An adverb (kriyāvisesana) modifies a verb by describing how, how fast, or in what manner an action happens.\n2. Adjectives used as adverbs always take the neuter accusative singular ending -ṃ (e.g., sukhaṃ, sīghaṃ, saṇikaṃ, madhuraṃ, sādhukaṃ), regardless of the subject's gender or number.\n3. Indeclinable adverbs such as sammā (properly) and tuṇhī (silently) never change form.\n4. Place the adverb directly before the verb it modifies.",
   "vocabList": [
     {
-      "paliMm": "သော သုဋ္ဌု ပါဠိဘာသံ ဘာသတိ။",
-      "paliRoman": "So suṭṭhu pāḷibhāsaṃ bhāsati.",
-      "translateMm": "သူ ပါဠိစကားကို ကောင်းကောင်း ပြောတတ်တယ်။",
-      "translateEn": "He speaks Pāḷi very well."
+      "paliMm": "သီလဝါ ပုရိသော သုခံ သယတိ။",
+      "paliRoman": "Sīlavā puriso sukhaṃ sayati.",
+      "translateMm": "သီလရှိတဲ့သူက အေးအေးချမ်းချမ်း အိပ်ရတယ်။",
+      "translateEn": "A virtuous person sleeps peacefully."
     },
     {
-      "paliMm": "ဘိက္ခု မုဒုကံ သနိကံ ဓမ္မံ ဒေသေတိ။",
-      "paliRoman": "Bhikkhu mudukaṃ sanikaṃ dhammaṃ deseti.",
-      "translateMm": "ဘုန်းကြီးက နူးနူးညံ့ညံ့ ဖြည်းဖြည်းလေး တရားဟောနေတယ်။",
-      "translateEn": "The monk teaches the Dhamma gently and calmly."
+      "paliMm": "အဿော မဂ္ဂေန သီဃံ ဓာဝတိ။",
+      "paliRoman": "Asso maggena sīghaṃ dhāvati.",
+      "translateMm": "မြင်းက လမ်းပေါ်မှာ မြန်မြန်ပြေးနေတယ်။",
+      "translateEn": "The horse runs quickly along the road."
     },
     {
-      "paliMm": "သိဿာ သက္ကစ္စံ ဂါထာယော ပဌန္တိ။",
-      "paliRoman": "Sissā sakkaccaṃ gāthāyo paṭhanti.",
-      "translateMm": "တပည့်တွေက ရိုရိုသေသေ ဂါထာတွေ ရွတ်နေကြတယ်။",
-      "translateEn": "The students recite the verses respectfully."
+      "paliMm": "မဟလ္လကော ဝနံ သဏိကံ ဂစ္ဆတိ။",
+      "paliRoman": "Mahallako vanaṃ saṇikaṃ gacchati.",
+      "translateMm": "အဘိုးကြီးက တောထဲကို ဖြည်းဖြည်းချင်း သွားနေတယ်။",
+      "translateEn": "The old man walks slowly into the forest."
     },
     {
-      "paliMm": "ပထိကော ခိပ္ပမေဝ ဂါမံ ဂစ္ဆတိ။",
-      "paliRoman": "Pathiko khippameva gāmaṃ gacchati.",
-      "translateMm": "ခရီးသည်က မြန်မြန်ပဲ ရွာကို သွားနေတယ်။",
-      "translateEn": "The traveler goes quickly to the village."
+      "paliMm": "ထေရော ပရိသာယ မဓုရံ ဓမ္မံ ဒေသေတိ။",
+      "paliRoman": "Thero parisāya madhuraṃ dhammaṃ deseti.",
+      "translateMm": "မထေရ်ကြီးက ပရိသတ်ကို တရားတော် ချိုချိုသာသာ ဟောနေတယ်။",
+      "translateEn": "The elder preaches the Dhamma sweetly to the assembly."
     },
     {
-      "paliMm": "ယောဂီ တုဏှီ နိသီဒိတွာ ဘာဝနံ ဘာဝေတိ။",
-      "paliRoman": "Yogī tuṇhī nisīditvā bhāvanaṃ bhāveti.",
-      "translateMm": "ယောဂီက တိတ်တိတ်လေး ထိုင်ပြီး တရားမှတ်နေတယ်။",
-      "translateEn": "Sitting silently, the meditator practices meditation."
+      "paliMm": "သိဿာ အာစရိယဿ ဝစနံ သာဓုကံ သုဏန္တိ။",
+      "paliRoman": "Sissā ācariyassa vacanaṃ sādhukaṃ suṇanti.",
+      "translateMm": "တပည့်တွေက ဆရာ့စကားကို ကောင်းကောင်း နားထောင်ကြတယ်။",
+      "translateEn": "The students listen carefully to the teacher's words."
     },
     {
-      "paliMm": "မယံ သုခံ ဝိဟာရေ ဝသာမ။",
-      "paliRoman": "Mayaṃ sukhaṃ vihāre vasāma.",
-      "translateMm": "ငါတို့ ကျောင်းမှာ အေးအေးချမ်းချမ်း နေကြတယ်။",
-      "translateEn": "We live happily in the monastery."
+      "paliMm": "ဘိက္ခဝေ၊ ဓမ္မံ သမ္မာ ပဋိပဇ္ဇထ။",
+      "paliRoman": "Bhikkhave, dhammaṃ sammā paṭipajjatha.",
+      "translateMm": "ရဟန်းတို့၊ တရားကို မှန်မှန်ကန်ကန် ကျင့်ကြပါ။",
+      "translateEn": "Monks, practice the Dhamma properly."
+    },
+    {
+      "paliMm": "ဥပါသကာ သဘာယံ တုဏှီ နိသီဒန္တိ။",
+      "paliRoman": "Upāsakā sabhāyaṃ tuṇhī nisīdanti.",
+      "translateMm": "ဥပါသကာတွေက ခန်းမထဲမှာ တိတ်တိတ်ဆိတ်ဆိတ် ထိုင်နေကြတယ်။",
+      "translateEn": "The lay followers sit silently in the hall."
     }
   ]
 }

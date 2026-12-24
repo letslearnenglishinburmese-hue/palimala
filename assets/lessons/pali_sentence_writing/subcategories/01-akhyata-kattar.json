@@ -2,8 +2,8 @@
   "titleMm": "၁။ အာချာတ်ကတ္တားဟောဝါကျရေးနည်း",
   "titleEn": "1. Active Finite Verb Sentences",
   "level": "beginner",
-  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကံ (ဒုတိယာ -ံ) + အာချာတ်ကြိယာ\nမှတ်ရန် — ပြုလုပ်သူကတ္တားအလိုက် ကြိယာအဆုံးသတ် ပြောင်းပေးရမယ် (ငါ→-မိ၊ ငါတို့→-မ၊ မင်း→-သိ၊ မင်းတို့→-ထ၊ သူ→-တိ၊ သူတို့→-န္တိ)။",
-  "descriptionEn": "Pattern — Subject (Nom.) + Object (Acc. -ṃ) + Finite Verb\nRule — Match the verb ending to the subject: ahaṃ (-mi), mayaṃ (-ma), tvaṃ (-si), tumhe (-tha), sg. noun (-ti), pl. noun (-nti).",
+  "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာဝိဘတ်) + ကံ (ဒုတိယာဝိဘတ် -ံ) + အာချာတ်ကြိယာ\nညွှန်ကြားချက် —\n၁။ နောက်ဆုံးကြိယာပုဒ်၌ 'အပ်၊ သင့်၊ ထိုက်၊ ရာ' စသော ကံဟော/ဘောဟော စကားလုံးများ မပါဘဲ ပြုလုပ်သူ ကတ္တားကို အဓိကဟောသော ဝါကျကို ကတ္တားဟောဝါကျဟု ခေါ်သည်။\n၂။ ပြုလုပ်သူ ကတ္တားပုဒ်ကို ပထမာဝိဘတ်ဖြင့် ရေးရမည်။ ပြုလုပ်ခံရသော ကံပုဒ်ကို ဒုတိယာဝိဘတ်ဖြင့် ရေးရမည်။\n၃။ ကတ္တားနှင့် ကြိယာတို့သည် ပုရိသ်နှင့် ဝုစ် တူညီရမည် — နာမသဒ္ဒါ (သူ/နာမ်) ဖြစ်လျှင် ပထမပုရိသ် (-တိ / -န္တိ)၊ တုမှသဒ္ဒါ (တွံ/တုမှေ) ဖြစ်လျှင် မဇ္ဈိမပုရိသ် (-သိ / -ထ)၊ အမှသဒ္ဒါ (အဟံ/မယံ) ဖြစ်လျှင် ဥတ္တမပုရိသ် (-မိ / -မ) ဖြင့် ရေးရမည်။\n၄။ ကတ္တားသည် ဧကဝုစ်ဖြစ်လျှင် ကြိယာကို ဧကဝုစ်၊ ဗဟုဝုစ်ဖြစ်လျှင် ကြိယာကို ဗဟုဝုစ်ဖြင့် ညှိရေးရမည်။",
+  "descriptionEn": "Pattern — Subject (Nominative) + Object (Accusative -ṃ) + Active Finite Verb\nGuidelines —\n1. An active sentence focuses on the doer (subject) performing the action.\n2. Put the subject in the nominative case and the direct object in the accusative case.\n3. Match verb person and number to the subject: 3rd person (-ti/-nti) for nouns/he/she/they, 2nd person (-si/-tha) for tvaṃ/tumhe, and 1st person (-mi/-ma) for ahaṃ/mayaṃ.",
   "vocabList": [
     {
       "paliMm": "အဟံ ပါတော ဝိဟာရံ ဂစ္ဆာမိ။",
@@ -12,10 +12,10 @@
       "translateEn": "I go to the monastery early in the morning."
     },
     {
-      "paliMm": "မယံ ပါဠိဘာသံ သိက္ခာမ။",
-      "paliRoman": "Mayaṃ pāḷibhāsaṃ sikkhāma.",
+      "paliMm": "မယံ ပါဠိဘာသံ ဥဂ္ဂဏှာမ။",
+      "paliRoman": "Mayaṃ pāḷibhāsaṃ uggaṇhāma.",
       "translateMm": "ငါတို့ ပါဠိစကား သင်နေကြတယ်။",
-      "translateEn": "We are learning the Pāḷi language."
+      "translateEn": "We are learning Pāḷi."
     },
     {
       "paliMm": "တွံ နိစ္စံ ပေါတ္ထကံ ပဌသိ။",
@@ -24,22 +24,28 @@
       "translateEn": "You always read books."
     },
     {
-      "paliMm": "တုမှေ ဥယျာနေ သုခံ ဝိဟရထ။",
-      "paliRoman": "Tumhe uyyāne sukhaṃ viharatha.",
-      "translateMm": "မင်းတို့ ဥယျာဉ်ထဲမှာ အေးအေးဆေးဆေး နေကြတယ်။",
-      "translateEn": "You all spend time happily in the park."
+      "paliMm": "တုမှေ ဓမ္မံ သက္ကစ္စံ သုဏာထ။",
+      "paliRoman": "Tumhe dhammaṃ sakkaccaṃ suṇātha.",
+      "translateMm": "မင်းတို့ တရားကို ဂရုတစိုက် နာနေကြတယ်။",
+      "translateEn": "You all listen carefully to the Dhamma."
     },
     {
-      "paliMm": "သာမဏေရော ဟတ္ထေန လေခံ လိခတိ။",
-      "paliRoman": "Sāmaṇero hatthena lekhaṃ likhati.",
-      "translateMm": "ကိုရင်က လက်နဲ့ စာရေးနေတယ်။",
-      "translateEn": "The novice monk writes a letter by hand."
+      "paliMm": "သာမဏေရော ဂါထံ လိခတိ။",
+      "paliRoman": "Sāmaṇero gāthaṃ likhati.",
+      "translateMm": "ကိုရင်က ဂါထာရေးနေတယ်။",
+      "translateEn": "The novice monk is writing a verse."
     },
     {
-      "paliMm": "ဥပါသကာ သဒ္ဓါယ ဓမ္မံ သုဏန္တိ။",
-      "paliRoman": "Upāsakā saddhāya dhammaṃ suṇanti.",
-      "translateMm": "ဒကာတွေက သဒ္ဓါတရားနဲ့ တရားနာနေကြတယ်။",
-      "translateEn": "The lay devotees listen to the Dhamma with faith."
+      "paliMm": "ကညာ ဥယျာနေ ပုပ္ဖာနိ ဩစိနာတိ။",
+      "paliRoman": "Kaññā uyyāne pupphāni ocināti.",
+      "translateMm": "ကောင်မလေးက ဥယျာဉ်ထဲမှာ ပန်းတွေ ခူးနေတယ်။",
+      "translateEn": "The girl is picking flowers in the garden."
+    },
+    {
+      "paliMm": "ဥပါသကာ ဗုဒ္ဓံ ဝန္ဒန္တိ။",
+      "paliRoman": "Upāsakā buddhaṃ vandanti.",
+      "translateMm": "ဒကာတွေ ဘုရားရှိခိုးနေကြတယ်။",
+      "translateEn": "The lay devotees are paying homage to the Buddha."
     }
   ]
 }

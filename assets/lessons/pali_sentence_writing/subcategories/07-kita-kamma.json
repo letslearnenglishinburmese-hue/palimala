@@ -1,45 +1,51 @@
 {
   "titleMm": "၂။ ကိတ်ကံဟောဝါကျရေးနည်း",
-  "titleEn": "2. Passive Participle Sentences",
+  "titleEn": "2. Passive Participle Sentences (Kita Kamma)",
   "level": "intermediate",
-  "descriptionMm": "ပုံစံ — ပြုလုပ်သူကတ္တား (တတိယာ) + ခံရသူကံ (ပထမာ) + ကိတ်ကံဟော (-တ / -တဗ္ဗ / -အနီယ — ကံပုဒ်နှင့် လိင်/ဝုစ်ညှိ)\nမှတ်ရန် — 'လုပ်ပြီးပြီ / လုပ်သင့်တယ် / လုပ်ထိုက်တယ်' ဆိုတဲ့ ဝါကျတွေမှာ ကိတ်ကြိယာကို ကံပုဒ်နဲ့ လိင်၊ ဝုစ် ညှိပေးရမယ်။",
-  "descriptionEn": "Pattern — Agent (Inst.) + Patient (Nom.) + Passive Participle (-ta / -tabba / -anīya matching the patient)\nRule — Match gender, number, and case of the participle to the nominative patient.",
+  "descriptionMm": "ပုံစံ — ပြုလုပ်သူကတ္တား (တတိယာဝိဘတ်) + ခံရသူကံ (ပထမာဝိဘတ်) + ကိတ်ကံဟောကြိယာ (-တ / -တဗ္ဗ / -အနီယ)\nညွှန်ကြားချက် —\n၁။ ကြိယာပုဒ်၌ 'အပ်၊ သင့်၊ ထိုက်' ဟူသော အနက် သို့မဟုတ် ပြီးဆုံးသော ကံဟောအနက်ကို ဖော်ပြသော ကိတ်ဝါကျကို ကိတ်ကံဟောဝါကျဟု ခေါ်သည်။\n၂။ ပြုလုပ်သူ ကတ္တားပုဒ်ကို တတိယာဝိဘတ်ဖြင့် ရေး၍၊ ခံရသူ ကံပုဒ်ကို ပထမာဝိဘတ်ဖြင့် ရေးရမည်။\n၃။ ကိတ်ကံဟောကြိယာပုဒ်ကို ကံပုဒ်နှင့် လိင်၊ ဝုစ်၊ ဝိဘတ် အမြဲတူညီအောင် ညှိရေးရမည် — ကံပုဒ်က ပုလ္လိင်ဖြစ်လျှင် ပုလ္လိင် (-တော/-တဗ္ဗော)၊ ဣတ္ထိလိင်ဖြစ်လျှင် ဣတ္ထိလိင် (-တာ/-တဗ္ဗာ)၊ နပုလ္လိင်ဖြစ်လျှင် နပုလ္လိင် (-တံ/-တဗ္ဗံ) ဖြင့် ရေးရမည်။",
+  "descriptionEn": "Pattern — Agent (Inst.) + Patient (Nom.) + Passive Participle (-ta / -tabba / -anīya)\nGuidelines —\n1. Use a passive participle (-ta for completed action; -tabba/-anīya for 'ought to / worthy of').\n2. Put the agent in the instrumental case and the patient in the nominative case.\n3. Match the participle in gender, number, and case to the nominative patient.",
   "vocabList": [
+    {
+      "paliMm": "ပုရိသေန မဂ္ဂေါ ဂန္တဗ္ဗော။",
+      "paliRoman": "Purisena maggo gantabbo.",
+      "translateMm": "ယောက်ျားက လမ်းကို သွားသင့်တယ်။",
+      "translateEn": "The man should go along the road."
+    },
     {
       "paliMm": "သာမဏေရေန ဂါထာ ဘဏိတဗ္ဗာ။",
       "paliRoman": "Sāmaṇerena gāthā bhaṇitabbā.",
-      "translateMm": "ကိုရင်က ဂါထာကို ရွတ်ဆိုသင့်တယ်။ (ကံ ဣတ္ထိလိင်)",
-      "translateEn": "The novice should recite the verse. (Fem. patient)"
+      "translateMm": "ကိုရင်က ဂါထာကို ရွတ်သင့်တယ်။",
+      "translateEn": "The novice should recite the verse."
     },
     {
       "paliMm": "မယာ ဣမာနိ ပေါတ္ထကာနိ ပဌိတာနိ။",
       "paliRoman": "Mayā imāni potthakāni paṭhitāni.",
-      "translateMm": "ငါ ဒီစာအုပ်တွေကို ဖတ်ပြီးသွားပြီ။ (ကံ နပုလ္လိင် ဗဟုဝုစ်)",
-      "translateEn": "I have read these books. (Neut. pl. patient)"
+      "translateMm": "ငါ ဒီစာအုပ်တွေကို ဖတ်ပြီးသွားပြီ။",
+      "translateEn": "I have finished reading these books."
     },
     {
-      "paliMm": "သိဿေဟိ အာစရိယော ပူဇေတဗ္ဗော။",
-      "paliRoman": "Sissehi ācariyo pūjetabbo.",
-      "translateMm": "တပည့်တွေက ဆရာ့ကို ပူဇော်သင့်တယ်။ (ကံ ပုလ္လိင်)",
-      "translateEn": "The students ought to honor the teacher. (Masc. patient)"
+      "paliMm": "ဥပါသကေန ဘိက္ခုနော ဒါနံ ဒိန္နံ။",
+      "paliRoman": "Upāsakena bhikkhuno dānaṃ dinnaṃ.",
+      "translateMm": "ဒကာက ဘုန်းကြီးကို အလှူပေးလှူပြီးပြီ။",
+      "translateEn": "The lay devotee has given an offering to the monk."
     },
     {
-      "paliMm": "တေန ကုသလံ ကမ္မံ ကတံ။",
-      "paliRoman": "Tena kusalaṃ kammaṃ kataṃ.",
-      "translateMm": "သူ ကုသိုလ်ကောင်းမှု လုပ်ခဲ့ပြီးပြီ။",
-      "translateEn": "He has done a wholesome deed."
+      "paliMm": "သိဿေဟိ အာစရိယော ပူဇနီယော။",
+      "paliRoman": "Sissehi ācariyo pūjanīyo.",
+      "translateMm": "တပည့်တွေက ဆရာ့ကို ပူဇော်ထိုက်တယ်။",
+      "translateEn": "The teacher deserves to be honored by the students."
+    },
+    {
+      "paliMm": "မာတာပိတရော ပုတ္တေဟိ ရက္ခိတဗ္ဗာ။",
+      "paliRoman": "Mātāpitaro puttehi rakkhitabbā.",
+      "translateMm": "သားသမီးတွေက မိဘတွေကို စောင့်ရှောက်သင့်တယ်။",
+      "translateEn": "Children should take care of their parents."
     },
     {
       "paliMm": "အမှေဟိ သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
       "paliRoman": "Amhehi sadā saccaṃ bhāsitabbaṃ.",
       "translateMm": "ငါတို့ အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောသင့်တယ်။",
       "translateEn": "We should always speak the truth."
-    },
-    {
-      "paliMm": "မာတာပိတရော ပုတ္တေဟိ ဥပဋ္ဌာတဗ္ဗာ။",
-      "paliRoman": "Mātāpitaro puttehi upaṭṭhātabbā.",
-      "translateMm": "သားသမီးတွေက မိဘတွေကို ပြုစုလုပ်ကျွေးသင့်တယ်။",
-      "translateEn": "Children should take care of their parents."
     }
   ]
 }

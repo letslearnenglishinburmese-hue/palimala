@@ -4,19 +4,19 @@
   "icon": "school_rounded",
   "subCategoryFiles": [
     "subcategories/01-akhyata-kattar.json",
-    "subcategories/02-akhyata-kamma.json",
-    "subcategories/03-akhyata-bhava.json",
-    "subcategories/04-akhyata-karita.json",
-    "subcategories/05-tenses-and-mixed-person.json",
+    "subcategories/02-vattamana-vibhatti.json",
+    "subcategories/03-alapana.json",
+    "subcategories/04-karana.json",
+    "subcategories/05-pancami-vibhatti.json",
     "subcategories/06-kita-kattar.json",
     "subcategories/07-kita-kamma.json",
-    "subcategories/08-namasat-kita-bhava.json",
-    "subcategories/09-tvadi-tumadi.json",
-    "subcategories/10-pronouns-questions-nipata.json",
+    "subcategories/08-namasat-vakya.json",
+    "subcategories/09-kita-bhava.json",
+    "subcategories/10-kita-kattar-karita.json",
     "subcategories/11-pakati-vikati.json",
     "subcategories/12-kriya-visesana.json",
-    "subcategories/13-kira-appeva-aho.json",
-    "subcategories/14-yava-tava-upama.json",
-    "subcategories/15-idioms-samasa-taddhita.json"
+    "subcategories/13-kira-vakya.json",
+    "subcategories/14-appeva-nama-vakya.json",
+    "subcategories/15-aho-sadhu-yannuna.json"
   ]
 }
