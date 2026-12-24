@@ -1,0 +1,45 @@
+{
+  "titleMm": "၂။ ကိတ်ကံဟောဝါကျရေးနည်း",
+  "titleEn": "2. Passive Participle Sentences",
+  "level": "intermediate",
+  "descriptionMm": "ပုံစံ — ပြုလုပ်သူကတ္တား (တတိယာ) + ခံရသူကံ (ပထမာ) + ကိတ်ကံဟော (-တ / -တဗ္ဗ / -အနီယ — ကံပုဒ်နှင့် လိင်/ဝုစ်ညှိ)\nမှတ်ရန် — 'လုပ်ပြီးပြီ / လုပ်သင့်တယ် / လုပ်ထိုက်တယ်' ဆိုတဲ့ ဝါကျတွေမှာ ကိတ်ကြိယာကို ကံပုဒ်နဲ့ လိင်၊ ဝုစ် ညှိပေးရမယ်။",
+  "descriptionEn": "Pattern — Agent (Inst.) + Patient (Nom.) + Passive Participle (-ta / -tabba / -anīya matching the patient)\nRule — Match gender, number, and case of the participle to the nominative patient.",
+  "vocabList": [
+    {
+      "paliMm": "သာမဏေရေန ဂါထာ ဘဏိတဗ္ဗာ။",
+      "paliRoman": "Sāmaṇerena gāthā bhaṇitabbā.",
+      "translateMm": "ကိုရင်က ဂါထာကို ရွတ်ဆိုသင့်တယ်။ (ကံ ဣတ္ထိလိင်)",
+      "translateEn": "The novice should recite the verse. (Fem. patient)"
+    },
+    {
+      "paliMm": "မယာ ဣမာနိ ပေါတ္ထကာနိ ပဌိတာနိ။",
+      "paliRoman": "Mayā imāni potthakāni paṭhitāni.",
+      "translateMm": "ငါ ဒီစာအုပ်တွေကို ဖတ်ပြီးသွားပြီ။ (ကံ နပုလ္လိင် ဗဟုဝုစ်)",
+      "translateEn": "I have read these books. (Neut. pl. patient)"
+    },
+    {
+      "paliMm": "သိဿေဟိ အာစရိယော ပူဇေတဗ္ဗော။",
+      "paliRoman": "Sissehi ācariyo pūjetabbo.",
+      "translateMm": "တပည့်တွေက ဆရာ့ကို ပူဇော်သင့်တယ်။ (ကံ ပုလ္လိင်)",
+      "translateEn": "The students ought to honor the teacher. (Masc. patient)"
+    },
+    {
+      "paliMm": "တေန ကုသလံ ကမ္မံ ကတံ။",
+      "paliRoman": "Tena kusalaṃ kammaṃ kataṃ.",
+      "translateMm": "သူ ကုသိုလ်ကောင်းမှု လုပ်ခဲ့ပြီးပြီ။",
+      "translateEn": "He has done a wholesome deed."
+    },
+    {
+      "paliMm": "အမှေဟိ သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
+      "paliRoman": "Amhehi sadā saccaṃ bhāsitabbaṃ.",
+      "translateMm": "ငါတို့ အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောသင့်တယ်။",
+      "translateEn": "We should always speak the truth."
+    },
+    {
+      "paliMm": "မာတာပိတရော ပုတ္တေဟိ ဥပဋ္ဌာတဗ္ဗာ။",
+      "paliRoman": "Mātāpitaro puttehi upaṭṭhātabbā.",
+      "translateMm": "သားသမီးတွေက မိဘတွေကို ပြုစုလုပ်ကျွေးသင့်တယ်။",
+      "translateEn": "Children should take care of their parents."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "titleMm": "၅။ သဗ္ဗနာမ်၊ ပုစ္ဆာနှင့် နိပါတ်ဝါကျရေးနည်း",
+  "titleEn": "5. Pronouns, Questions & Particle Clauses",
+  "level": "intermediate",
+  "descriptionMm": "ပုံစံ — နာမ်စား (အယံ/သော/ယော...သော) • ပုစ္ဆာ (ကိံ/ကထံ/ကုဟိံ/ကသ္မာ/နနု) • နိပါတ် (န/မာ/သစေ/ကိဉ္စာပိ...ပန/တိ) • လက္ခဏဝါကျ\nမှတ်ရန် — ဟုတ်/မဟုတ် မေးရင် 'ကိံ'၊ မဟုတ်လား မေးရင် 'နနု'၊ တိုက်ရိုက်စကားဆုံးရင် 'တိ' ထည့်ပေးရမယ်။",
+  "descriptionEn": "Pattern — Pronouns (ayaṃ/yo...so) • Questions (kiṃ/kathaṃ/kasmā/nanu) • Particles (na/mā/sace/kiñcāpi...pana/ti) • Locative Absolute\nRule — Use kiṃ for yes/no questions, nanu for 'isn't it?', and ti to close direct quotes.",
+  "vocabList": [
+    {
+      "paliMm": "ယော သီလံ ရက္ခတိ၊ သော သုခံ လဘတိ။",
+      "paliRoman": "Yo sīlaṃ rakkhati, so sukhaṃ labhati.",
+      "translateMm": "သီလစောင့်တဲ့သူက ချမ်းသာရတယ်။ (ယ-တ အနွယီနာမ်စား)",
+      "translateEn": "Whoever guards virtue gains happiness."
+    },
+    {
+      "paliMm": "ကိံ တွံ အဇ္ဇ ဝိဟာရံ ဂစ္ဆသိ?",
+      "paliRoman": "Kiṃ tvaṃ ajja vihāraṃ gacchasi?",
+      "translateMm": "မင်း ဒီနေ့ ကျောင်းသွားမှာလား။ (ကိံ — ပုစ္ဆာ)",
+      "translateEn": "Are you going to the monastery today?"
+    },
+    {
+      "paliMm": "ကသ္မာ သော ဣဒါနိ ရောဒတိ?",
+      "paliRoman": "Kasmā so idāni rodati?",
+      "translateMm": "သူ အခု ဘာလို့ ငိုနေတာလဲ။ (ကသ္မာ — ဘာလို့)",
+      "translateEn": "Why is he crying right now?"
+    },
+    {
+      "paliMm": "နနု ပဏ္ဍိတော သစ္စံ ဘာသတိ?",
+      "paliRoman": "Nanu paṇḍito saccaṃ bhāsati?",
+      "translateMm": "ပညာရှိဆိုတာ အမှန်ပဲ ပြောတယ် မဟုတ်လား။ (နနု)",
+      "translateEn": "Doesn't a wise person speak the truth?"
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ သော ဒလိဒ္ဒေါ ဟောတိ၊ သီလဝါ ပန ဟောတိ။",
+      "paliRoman": "Kiñcāpi so daliddo hoti, sīlavā pana hoti.",
+      "translateMm": "သူက ဆင်းရဲပေမယ့် သီလတော့ ရှိတယ်။ (ကိဉ္စာပိ... ပန)",
+      "translateEn": "Although he is poor, he is virtuous."
+    },
+    {
+      "paliMm": "အာစရိယော \"သက္ကစ္စံ ဥဂ္ဂဏှထ\" တိ အာဟ။",
+      "paliRoman": "Ācariyo \"sakkaccaṃ uggaṇhatha\" ti āha.",
+      "translateMm": "ဆရာက \"ဂရုတစိုက် သင်ကြပါ\" လို့ ပြောတယ်။ (အာကာရ — တိ)",
+      "translateEn": "The teacher said, \"Study carefully.\""
+    },
+    {
+      "paliMm": "သူရိယေ ဥဂ္ဂတေ ပက္ခိနော ဥဍ္ဍေန္တိ။",
+      "paliRoman": "Sūriye uggate pakkhino uḍḍenti.",
+      "translateMm": "နေထွက်လာတဲ့အခါ ငှက်တွေ ပျံသွားကြတယ်။ (လက္ခဏဝါကျ)",
+      "translateEn": "When the sun rises, the birds fly away."
+    }
+  ]
+}

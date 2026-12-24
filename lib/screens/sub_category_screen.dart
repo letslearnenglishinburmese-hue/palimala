@@ -376,7 +376,8 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
     final colors = Theme.of(context).colorScheme;
 
     final showPatternLevels =
-        widget.category.id == 'conversation_patterns' &&
+        (widget.category.id == 'conversation_patterns' ||
+            widget.category.id == 'pali_sentence_writing') &&
         widget.levelFilter == null &&
         widget.category.subCategories.isNotEmpty;
     final visibleSubCategories = widget.levelFilter == null
@@ -563,13 +564,18 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
     final intermediate = all.where((s) => s.level == 'intermediate').toList();
     final advanced = all.where((s) => s.level == 'advanced').toList();
 
+    final isWriting = widget.category.id == 'pali_sentence_writing';
     final levels = [
       (
         id: 'beginner',
         titleMm: 'အခြေခံ',
         titleEn: 'Beginner',
-        subtitleMm: 'အခြေခံ ပါဠိစကားပြောပုံစံများ (${beginner.length} ခန်း)',
-        subtitleEn: 'Essential Pāḷi conversation patterns (${beginner.length} lessons)',
+        subtitleMm: isWriting
+            ? 'အခြေခံ ပါဠိဝါကျရေးနည်း (${beginner.length} ခန်း)'
+            : 'အခြေခံ ပါဠိစကားပြောပုံစံများ (${beginner.length} ခန်း)',
+        subtitleEn: isWriting
+            ? 'Basic Pāḷi sentence writing (${beginner.length} lessons)'
+            : 'Essential Pāḷi conversation patterns (${beginner.length} lessons)',
         icon: Icons.looks_one_rounded,
         count: beginner.length,
       ),
@@ -579,10 +585,14 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
         titleEn: 'Intermediate',
         subtitleMm: intermediate.isEmpty
             ? 'မကြာမီ ထည့်သွင်းပါမည်'
-            : 'အလယ်အလတ် စကားပြောပုံစံများ (${intermediate.length} ခန်း)',
+            : (isWriting
+                  ? 'အလယ်အလတ် ပါဠိဝါကျရေးနည်း (${intermediate.length} ခန်း)'
+                  : 'အလယ်အလတ် စကားပြောပုံစံများ (${intermediate.length} ခန်း)'),
         subtitleEn: intermediate.isEmpty
             ? 'Coming soon'
-            : 'Intermediate patterns (${intermediate.length} lessons)',
+            : (isWriting
+                  ? 'Intermediate sentence writing (${intermediate.length} lessons)'
+                  : 'Intermediate patterns (${intermediate.length} lessons)'),
         icon: Icons.looks_two_rounded,
         count: intermediate.length,
       ),
@@ -592,10 +602,14 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
         titleEn: 'Advanced',
         subtitleMm: advanced.isEmpty
             ? 'မကြာမီ ထည့်သွင်းပါမည်'
-            : 'အဆင့်မြင့် စကားပြောပုံစံများ (${advanced.length} ခန်း)',
+            : (isWriting
+                  ? 'အဆင့်မြင့် ပါဠိဝါကျရေးနည်း (${advanced.length} ခန်း)'
+                  : 'အဆင့်မြင့် စကားပြောပုံစံများ (${advanced.length} ခန်း)'),
         subtitleEn: advanced.isEmpty
             ? 'Coming soon'
-            : 'Advanced patterns (${advanced.length} lessons)',
+            : (isWriting
+                  ? 'Advanced sentence writing (${advanced.length} lessons)'
+                  : 'Advanced patterns (${advanced.length} lessons)'),
         icon: Icons.looks_3_rounded,
         count: advanced.length,
       ),

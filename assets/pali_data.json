@@ -14143,746 +14143,683 @@
     "icon": "school_rounded",
     "subCategories": [
       {
-        "titleMm": "ပထမအဆင့် (၁) — အာချာတ် ကတ္တားဟောဝါကျ",
-        "titleEn": "Level 1 (1) — Active Finite Verbs (Person & Number)",
-        "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာဝိဘတ်) + အာချာတ်ကြိယာ (ပုရိသ်နှင့် ဝုစ်ညှိ)\nလိုရင်းစည်းမျဉ်း — ပြုလုပ်သူ ကတ္တားအလိုက် ကြိယာအဆုံးသတ် ပြောင်းရသည် — ငါ (အဟံ → -မိ)၊ ငါတို့ (မယံ → -မ)၊ သင် (တွံ → -သိ)၊ သင်တို့ (တုမှေ → -ထ)၊ သူ/နာမ် (သော → -တိ)၊ သူတို့/နာမ်ဗဟုဝုစ် (တေ → -န္တိ)။",
-        "descriptionEn": "Pattern — Subject (Nominative) + Finite Verb (matching person & number)\nKey Rule — Match the verb ending to the subject: ahaṃ (-mi), mayaṃ (-ma), tvaṃ (-si), tumhe (-tha), singular noun/so (-ti), plural noun/te (-nti).",
+        "titleMm": "၁။ အာချာတ်ကတ္တားဟောဝါကျရေးနည်း",
+        "titleEn": "1. Active Finite Verb Sentences",
+        "level": "beginner",
+        "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကံ (ဒုတိယာ -ံ) + အာချာတ်ကြိယာ\nမှတ်ရန် — ပြုလုပ်သူကတ္တားအလိုက် ကြိယာအဆုံးသတ် ပြောင်းပေးရမယ် (ငါ→-မိ၊ ငါတို့→-မ၊ မင်း→-သိ၊ မင်းတို့→-ထ၊ သူ→-တိ၊ သူတို့→-န္တိ)။",
+        "descriptionEn": "Pattern — Subject (Nom.) + Object (Acc. -ṃ) + Finite Verb\nRule — Match the verb ending to the subject: ahaṃ (-mi), mayaṃ (-ma), tvaṃ (-si), tumhe (-tha), sg. noun (-ti), pl. noun (-nti).",
         "vocabList": [
           {
             "paliMm": "အဟံ ပါတော ဝိဟာရံ ဂစ္ဆာမိ။",
             "paliRoman": "Ahaṃ pāto vihāraṃ gacchāmi.",
-            "translateMm": "ငါသည် နံနက်စောစော ကျောင်းသို့ သွား၏။ (ဥတ္တမပုရိသ် ဧကဝုစ်)",
-            "translateEn": "I go to the monastery in the morning. (1st sg.)"
+            "translateMm": "ငါ မနက်စောစော ကျောင်းကို သွားတယ်။",
+            "translateEn": "I go to the monastery early in the morning."
           },
           {
-            "paliMm": "မယံ သက္ကစ္စံ ပါဠိဘာသံ သိက္ခာမ။",
-            "paliRoman": "Mayaṃ sakkaccaṃ pāḷibhāsaṃ sikkhāma.",
-            "translateMm": "ငါတို့သည် ရိုသေစွာ ပါဠိဘာသာကို သင်ယူကြကုန်၏။ (ဥတ္တမပုရိသ် ဗဟုဝုစ်)",
-            "translateEn": "We study the Pāḷi language diligently. (1st pl.)"
+            "paliMm": "မယံ ပါဠိဘာသံ သိက္ခာမ။",
+            "paliRoman": "Mayaṃ pāḷibhāsaṃ sikkhāma.",
+            "translateMm": "ငါတို့ ပါဠိစကား သင်နေကြတယ်။",
+            "translateEn": "We are learning the Pāḷi language."
           },
           {
-            "paliMm": "တွံ ဒိဝသေ ဒိဝသေ ပေါတ္ထကံ ပဌသိ။",
-            "paliRoman": "Tvaṃ divase divase potthakaṃ paṭhasi.",
-            "translateMm": "သင်သည် နေ့စဉ် စာအုပ်ကို ဖတ်၏။ (မဇ္ဈိမပုရိသ် ဧကဝုစ်)",
-            "translateEn": "You read a book every day. (2nd sg.)"
+            "paliMm": "တွံ နိစ္စံ ပေါတ္ထကံ ပဌသိ။",
+            "paliRoman": "Tvaṃ niccaṃ potthakaṃ paṭhasi.",
+            "translateMm": "မင်း အမြဲတမ်း စာအုပ်ဖတ်တယ်။",
+            "translateEn": "You always read books."
           },
           {
             "paliMm": "တုမှေ ဥယျာနေ သုခံ ဝိဟရထ။",
             "paliRoman": "Tumhe uyyāne sukhaṃ viharatha.",
-            "translateMm": "သင်တို့သည် ဥယျာဉ်၌ ချမ်းသာစွာ နေထိုင်ကြကုန်၏။ (မဇ္ဈိမပုရိသ် ဗဟုဝုစ်)",
-            "translateEn": "You all stay happily in the park. (2nd pl.)"
+            "translateMm": "မင်းတို့ ဥယျာဉ်ထဲမှာ အေးအေးဆေးဆေး နေကြတယ်။",
+            "translateEn": "You all spend time happily in the park."
           },
           {
-            "paliMm": "သာမဏေရော သနိကံ ဂါမံ ပဝိသတိ။",
-            "paliRoman": "Sāmaṇero sanikaṃ gāmaṃ pavisati.",
-            "translateMm": "ကိုရင်သည် ဖြည်းညင်းစွာ ရွာသို့ ဝင်၏။ (ပထမပုရိသ် ဧကဝုစ်)",
-            "translateEn": "The novice monk enters the village calmly. (3rd sg.)"
+            "paliMm": "သာမဏေရော ဟတ္ထေန လေခံ လိခတိ။",
+            "paliRoman": "Sāmaṇero hatthena lekhaṃ likhati.",
+            "translateMm": "ကိုရင်က လက်နဲ့ စာရေးနေတယ်။",
+            "translateEn": "The novice monk writes a letter by hand."
           },
           {
             "paliMm": "ဥပါသကာ သဒ္ဓါယ ဓမ္မံ သုဏန္တိ။",
             "paliRoman": "Upāsakā saddhāya dhammaṃ suṇanti.",
-            "translateMm": "ဥပါသကာတို့သည် သဒ္ဓါတရားဖြင့် တရားနာကြကုန်၏။ (ပထမပုရိသ် ဗဟုဝုစ်)",
-            "translateEn": "The lay devotees listen to the Dhamma with faith. (3rd pl.)"
-          },
-          {
-            "paliMm": "ကညာယော သရေ ပုပ္ဖာနိ ဩစိနန္တိ။",
-            "paliRoman": "Kaññāyo sare pupphāni ocinanti.",
-            "translateMm": "မိန်းကလေးတို့သည် ရေကန်၌ ပန်းတို့ကို ခူးကြကုန်၏။ (ဣတ္ထိလိင် ဗဟုဝုစ်)",
-            "translateEn": "The girls gather flowers by the pond. (Fem. pl.)"
+            "translateMm": "ဒကာတွေက သဒ္ဓါတရားနဲ့ တရားနာနေကြတယ်။",
+            "translateEn": "The lay devotees listen to the Dhamma with faith."
           }
         ]
       },
       {
-        "titleMm": "ပထမအဆင့် (၂) — ကတ္တား + ကံ + ကြိယာ နှင့် ဝိဘတ် ၇ သွယ်",
-        "titleEn": "Level 1 (2) — SOV Order & Using the Seven Cases",
-        "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ဝိဘတ်ပုဒ် (ဒုတိယာ–သတ္တမီ) + ကြိယာ\nလိုရင်းစည်းမျဉ်း — ကို/သို့ (ဒုတိယာ -ံ)၊ ဖြင့်/နှင့် (တတိယာ -ေန)၊ အား/ငှာ (စတုတ္ထီ -ဿ/-ာယ)၊ မှ (ပဉ္စမီ -သ္မာ/-မှာ)၊ ၏ (ဆဋ္ဌီ -ဿ)၊ ၌/တွင် (သတ္တမီ -ေ/-သ္မိံ)။",
-        "descriptionEn": "Pattern — Subject (Nom.) + Case Phrases (Acc.–Loc.) + Verb\nKey Rule — Object (-ṃ), by/with (-ena), to/for (-ssa/-āya), from (-smā/-mhā), of (-ssa), in/on (-e/-smiṃ).",
-        "vocabList": [
-          {
-            "paliMm": "သိဿော ဟတ္ထေန ပါဠိလေခံ လိခတိ။",
-            "paliRoman": "Sisso hatthena pāḷilekhaṃ likhati.",
-            "translateMm": "တပည့်သည် လက်ဖြင့် ပါဠိစာကို ရေး၏။ (တတိယာ + ဒုတိယာ)",
-            "translateEn": "The student writes a Pāḷi letter by hand. (Inst. + Acc.)"
-          },
-          {
-            "paliMm": "မာတာ ဘိက္ခုနော သုစိံ ဘောဇနံ ဒေတိ။",
-            "paliRoman": "Mātā bhikkhuno suciṃ bhojanaṃ deti.",
-            "translateMm": "အမိသည် ရဟန်းအား သန့်ရှင်းသော ဆွမ်းကို လှူဒါန်း၏။ (စတုတ္ထီ — အား)",
-            "translateEn": "The mother offers clean food to the monk. (Dative)"
-          },
-          {
-            "paliMm": "ပထိကော ဂါမသ္မာ နဂရံ ဂစ္ဆတိ။",
-            "paliRoman": "Pathiko gāmasmā nagaraṃ gacchati.",
-            "translateMm": "ခရီးသည်သည် ရွာမှ မြို့သို့ သွား၏။ (ပဉ္စမီ — မှ)",
-            "translateEn": "The traveler goes from the village to the city. (Ablative)"
-          },
-          {
-            "paliMm": "အာစရိယဿ ဩဝါဒေါ သိဿာနံ ဟိတာယ ဟောတိ။",
-            "paliRoman": "Ācariyassa ovādo sissānaṃ hitāya hoti.",
-            "translateMm": "ဆရာ၏ ဩဝါဒသည် တပည့်တို့၏ အကျိုးငှာ ဖြစ်၏။ (ဆဋ္ဌီ + စတုတ္ထီ)",
-            "translateEn": "The teacher's advice is for the welfare of the students. (Gen. + Dat.)"
-          },
-          {
-            "paliMm": "ဘိက္ခဝေါ သန္တေ ဝိဟာရေ ဓမ္မံ ဘာဝေန္တိ။",
-            "paliRoman": "Bhikkhavo sante vihāre dhammaṃ bhāventi.",
-            "translateMm": "ရဟန်းတို့သည် ငြိမ်းချမ်းသော ကျောင်း၌ တရားပွားများကြကုန်၏။ (သတ္တမီ — ၌)",
-            "translateEn": "The monks cultivate the Dhamma in a peaceful monastery. (Locative)"
-          },
-          {
-            "paliMm": "ရုက္ခမှာ ပက္ကာနိ ဖလာနိ ဘူမိယံ ပတန္တိ။",
-            "paliRoman": "Rukkhamhā pakkāni phalāni bhūmiyaṃ patanti.",
-            "translateMm": "သစ်ပင်မှ မှည့်သော အသီးတို့သည် မြေ၌ ကြွေကျကုန်၏။ (ပဉ္စမီ + သတ္တမီ)",
-            "translateEn": "Ripe fruits fall from the tree onto the ground. (Abl. + Loc.)"
-          },
-          {
-            "paliMm": "ဒါရကာ မိတ္တေဟိ သဟ ဥယျာနေ ကီဠန္တိ။",
-            "paliRoman": "Dārakā mittehi saha uyyāne kīḷanti.",
-            "translateMm": "ကလေးတို့သည် မိတ်ဆွေတို့နှင့်အတူ ဥယျာဉ်၌ ကစားကြကုန်၏။ (တတိယာဗဟုဝုစ်)",
-            "translateEn": "The children play in the park with their friends. (Inst. pl.)"
-          }
-        ]
-      },
-      {
-        "titleMm": "ပထမအဆင့် (၃) — အာချာတ်ဝိဘတ် ၅ မျိုး (ကာလနှင့် ဆန္ဒ)",
-        "titleEn": "Level 1 (3) — Five Verb Tenses & Moods",
-        "descriptionMm": "ပုံစံ — ဝတ္တမာန် (ပစ္စုပ္ပန် -တိ) • ပဉ္စမီ (အမိန့်/ဆုတောင်း -တု/-ဟိ) • သတ္တမီ (အကြံပြု -ေယျ) • အဇ္ဇတနီ (အတိတ် -ဣ/-ဣံ) • ဘဝိဿန္တီ (အနာဂတ် -ဣဿတိ)\nလိုရင်းစည်းမျဉ်း — အာချာတ်ဝိဘတ် ၈ မျိုးအနက် ဤ ၅ မျိုးသည် ပါဠိဝါကျရေးရာတွင် အသုံးအများဆုံး ဖြစ်သည်။",
-        "descriptionEn": "Pattern — Present (-ti) • Imperative (-tu/-hi) • Optative (-eyya) • Past/Aorist (-i/-iṃ) • Future (-issati)\nKey Rule — Mastering these five core finite verb paradigms covers over 95% of Pāḷi sentences.",
-        "vocabList": [
-          {
-            "paliMm": "အဟံ အဇ္ဇ ဓမ္မံ ဥဂ္ဂဏှာမိ။",
-            "paliRoman": "Ahaṃ ajja dhammaṃ uggaṇhāmi.",
-            "translateMm": "ငါသည် ယနေ့ တရားကို သင်ယူ၏။ (ဝတ္တမာန် — ပစ္စုပ္ပန်)",
-            "translateEn": "I study the Dhamma today. (Present)"
-          },
-          {
-            "paliMm": "အဟံ ဟိယျော ဝိဟာရံ အဂစ္ဆိံ။",
-            "paliRoman": "Ahaṃ hiyyo vihāraṃ agacchiṃ.",
-            "translateMm": "ငါသည် မနေ့က ကျောင်းသို့ သွားခဲ့၏။ (အဇ္ဇတနီ — အတိတ်)",
-            "translateEn": "I went to the monastery yesterday. (Past / Aorist)"
-          },
-          {
-            "paliMm": "အဟံ သွေ အာစရိယံ ဝန္ဒိဿာမိ။",
-            "paliRoman": "Ahaṃ sve ācariyaṃ vandissāmi.",
-            "translateMm": "ငါသည် မနက်ဖြန် ဆရာကို ရှိခိုးလတ္တံ့။ (ဘဝိဿန္တီ — အနာဂတ်)",
-            "translateEn": "I will pay homage to the teacher tomorrow. (Future)"
-          },
-          {
-            "paliMm": "တွံ သဒါ သစ္စံ ဘာသာဟိ။",
-            "paliRoman": "Tvaṃ sadā saccaṃ bhāsāhi.",
-            "translateMm": "သင်သည် အခါခပ်သိမ်း အမှန်တရားကို ပြောဆိုလော့။ (ပဉ္စမီ — အမိန့်/တိုက်တွန်း)",
-            "translateEn": "Always speak the truth. (Imperative)"
-          },
-          {
-            "paliMm": "သဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု။",
-            "paliRoman": "Sabbe sattā averā hontu.",
-            "translateMm": "အလုံးစုံသော သတ္တဝါတို့သည် ဘေးရန်ကင်းကြပါစေ။ (ပဉ္စမီ — မေတ္တာဆုတောင်း)",
-            "translateEn": "May all beings be free from enmity. (Imperative blessing)"
-          },
-          {
-            "paliMm": "ပဏ္ဍိတော ကလျာဏမိတ္တံ ဘဇေယျ။",
-            "paliRoman": "Paṇḍito kalyāṇamittaṃ bhajeyya.",
-            "translateMm": "ပညာရှိသည် မိတ်ဆွေကောင်းကို ပေါင်းဖော်ရာ၏။ (သတ္တမီ — အကြံပြု)",
-            "translateEn": "A wise person should associate with good friends. (Optative)"
-          },
-          {
-            "paliMm": "မယံ အပ္ပမာဒေန ပုညံ ကရိဿာမ။",
-            "paliRoman": "Mayaṃ appamādena puññaṃ karissāma.",
-            "translateMm": "ငါတို့သည် မမေ့မလျော့ခြင်းဖြင့် ကုသိုလ်ကို ပြုကြကုန်လတ္တံ့။ (ဘဝိဿန္တီ ဗဟုဝုစ်)",
-            "translateEn": "We will perform wholesome deeds with diligence. (Future pl.)"
-          }
-        ]
-      },
-      {
-        "titleMm": "ပထမအဆင့် (၄) — အာချာတ် ကံဟောနှင့် ဘောဟောဝါကျ",
-        "titleEn": "Level 1 (4) — Passive & Impersonal Sentences",
-        "descriptionMm": "ပုံစံ — (၁) ကံဟော: ကတ္တား (တတိယာ) + ကံ (ပထမာ) + ကြိယာ (-ဣယတိ/-ဣယန္တိ)  |  (၂) ဘောဟော: ကတ္တား (တတိယာ) + အကမ္မကကြိယာ (-ဣယတိ ဧကဝုစ်အမြဲ)\nလိုရင်းစည်းမျဉ်း — ကံဟောတွင် ကြိယာက ကံပုဒ်နှင့် ဝုစ်ညှိရပြီး၊ ဘောဟော (ကံမရှိသောကြိယာ) တွင် ကြိယာက အမြဲ ပထမပုရိသ် ဧကဝုစ် ဖြစ်သည်။",
-        "descriptionEn": "Pattern — (1) Passive: Agent (Inst.) + Patient (Nom.) + Verb (-iyati/-iyanti)  |  (2) Impersonal: Agent (Inst.) + Intransitive Passive (always 3rd sg.)\nKey Rule — Passive verbs agree with the nominative object; impersonal passives (bhāvavācaka) always stay 3rd person singular.",
+        "titleMm": "၂။ အာချာတ်ကံဟောဝါကျရေးနည်း",
+        "titleEn": "2. Passive Finite Verb Sentences",
+        "level": "beginner",
+        "descriptionMm": "ပုံစံ — ပြုလုပ်သူကတ္တား (တတိယာ -ေန/မယာ) + ခံရသူကံ (ပထမာ) + ကံဟောကြိယာ (-ဣယတိ/-ဣယန္တိ)\nမှတ်ရန် — ကံပုဒ်က ဧကဝုစ်ဆိုရင် '-ဣယတိ'၊ ဗဟုဝုစ်ဆိုရင် '-ဣယန္တိ' နဲ့ ညှိရေးရမယ်။",
+        "descriptionEn": "Pattern — Agent (Inst.) + Patient (Nom.) + Passive Verb (-iyati / -iyanti)\nRule — The passive verb agrees in number with the nominative patient, not the agent.",
         "vocabList": [
           {
             "paliMm": "ဘိက္ခုနာ ဓမ္မော ဒေသိယတိ။",
             "paliRoman": "Bhikkhunā dhammo desiyati.",
-            "translateMm": "ရဟန်းသည် တရားကို ဟောတော်မူအပ်၏။ (ကံဟော ဧကဝုစ်)",
-            "translateEn": "The Dhamma is taught by the monk. (Passive sg.)"
+            "translateMm": "ဘုန်းကြီးက တရားဟောနေတယ် (တရားကို ဘုန်းကြီးက ဟောအပ်တယ်)။",
+            "translateEn": "The Dhamma is taught by the monk."
           },
           {
             "paliMm": "သိဿေန ပေါတ္ထကာနိ ပဌိယန္တိ။",
             "paliRoman": "Sissena potthakāni paṭhiyanti.",
-            "translateMm": "တပည့်သည် စာအုပ်တို့ကို ဖတ်အပ်ကုန်၏။ (ကံဟော ဗဟုဝုစ်)",
-            "translateEn": "Books are read by the student. (Passive pl.)"
+            "translateMm": "တပည့်က စာအုပ်တွေကို ဖတ်နေတယ် (စာအုပ်တွေကို တပည့်က ဖတ်အပ်တယ်)။",
+            "translateEn": "The books are read by the student."
           },
           {
             "paliMm": "မယာ သဒါ သစ္စံ ဘာသိယတိ။",
             "paliRoman": "Mayā sadā saccaṃ bhāsiyati.",
-            "translateMm": "ငါသည် အခါခပ်သိမ်း အမှန်တရားကို ပြောဆိုအပ်၏။",
+            "translateMm": "ငါက အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောတယ်။",
             "translateEn": "The truth is always spoken by me."
           },
           {
-            "paliMm": "ဥပါသကေဟိ ပုပ္ဖာနိ ဗုဒ္ဓဿ ပူဇိယန္တိ။",
-            "paliRoman": "Upāsakehi pupphāni buddhassa pūjiyanti.",
-            "translateMm": "ဥပါသကာတို့သည် ပန်းတို့ကို ဘုရားအား ပူဇော်အပ်ကုန်၏။",
-            "translateEn": "Flowers are offered to the Buddha by the lay devotees."
+            "paliMm": "မာတရာ ဘတ္တံ ပစိယတိ။",
+            "paliRoman": "Mātarā bhattaṃ paciyati.",
+            "translateMm": "အမေက ထမင်းချက်နေတယ် (ထမင်းကို အမေက ချက်အပ်တယ်)။",
+            "translateEn": "Rice is cooked by the mother."
           },
+          {
+            "paliMm": "ဥပါသကေဟိ ပုပ္ဖာနိ ပူဇိယန္တိ။",
+            "paliRoman": "Upāsakehi pupphāni pūjiyanti.",
+            "translateMm": "ဒကာတွေက ပန်းတွေကို ပူဇော်နေကြတယ်။",
+            "translateEn": "Flowers are offered by the lay devotees."
+          },
+          {
+            "paliMm": "ကဿကေန ခေတ္တံ ကသိယတိ။",
+            "paliRoman": "Kassakena khettaṃ kasiyati.",
+            "translateMm": "လယ်သမားက လယ်ထွန်နေတယ်။",
+            "translateEn": "The field is ploughed by the farmer."
+          }
+        ]
+      },
+      {
+        "titleMm": "၃။ အာချာတ်ဘောဟောဝါကျရေးနည်း",
+        "titleEn": "3. Impersonal Passive Sentences",
+        "level": "beginner",
+        "descriptionMm": "ပုံစံ — ပြုလုပ်သူကတ္တား (တတိယာ) + ကံမရှိသော ကြိယာ (-ဣယတိ အမြဲဧကဝုစ်)\nမှတ်ရန် — ထိုင်တယ်၊ အိပ်တယ်၊ နေတယ်လို ကံပုဒ်မပါတဲ့ ကြိယာတွေကို ဘောဟောရေးတဲ့အခါ ကတ္တားက ဗဟုဝုစ်ဖြစ်နေပါစေ ကြိယာက အမြဲ '-ဣယတိ' (ဧကဝုစ်) ပဲ ထားရမယ်။",
+        "descriptionEn": "Pattern — Agent (Inst.) + Intransitive Passive Verb (-iyati, always 3rd sg.)\nRule — Impersonal passives have no direct object, so the verb stays 3rd person singular even when the agent is plural.",
+        "vocabList": [
           {
             "paliMm": "ပုရိသေန အာသနေ နိသီဒိယတိ။",
             "paliRoman": "Purisena āsane nisīdiyati.",
-            "translateMm": "ယောက်ျားသည် နေရာ၌ ထိုင်အပ်၏။ (ဘောဟော — အကမ္မကကြိယာ)",
-            "translateEn": "Sitting is done by the man on the seat. (Impersonal)"
+            "translateMm": "ယောက်ျားက ခုံပေါ်မှာ ထိုင်နေတယ်။",
+            "translateEn": "The man is sitting on the seat."
           },
           {
             "paliMm": "ဒါရကေဟိ ဂေဟေ သုပိယတိ။",
             "paliRoman": "Dārakehi gehe supiyati.",
-            "translateMm": "ကလေးတို့သည် အိမ်၌ အိပ်အပ်၏။ (ကတ္တားဗဟုဝုစ်ဖြစ်သော်လည်း ဘောဟောကြိယာ ဧကဝုစ်)",
-            "translateEn": "Sleeping is done by the children at home. (Impersonal)"
+            "translateMm": "ကလေးတွေ အိမ်ထဲမှာ အိပ်နေကြတယ်။",
+            "translateEn": "The children are sleeping at home."
           },
           {
             "paliMm": "အမှေဟိ ဝိဟာရေ သုခံ ဝသိယတိ။",
             "paliRoman": "Amhehi vihāre sukhaṃ vasiyati.",
-            "translateMm": "ငါတို့သည် ကျောင်း၌ ချမ်းသာစွာ နေအပ်၏။ (ဘောဟော)",
-            "translateEn": "Living happily is done by us in the monastery. (Impersonal)"
+            "translateMm": "ငါတို့ ကျောင်းမှာ အေးအေးချမ်းချမ်း နေကြတယ်။",
+            "translateEn": "We live peacefully in the monastery."
+          },
+          {
+            "paliMm": "တယာ မဂ္ဂေ သနိကံ ဌီယတိ။",
+            "paliRoman": "Tayā magge sanikaṃ ṭhīyati.",
+            "translateMm": "မင်း လမ်းပေါ်မှာ ငြိမ်ငြိမ်လေး ရပ်နေတယ်။",
+            "translateEn": "You are standing quietly on the road."
+          },
+          {
+            "paliMm": "ဘိက္ခူဟိ အရညေ ဈာယိယတိ။",
+            "paliRoman": "Bhikkhūhi araññe jhāyiyati.",
+            "translateMm": "ရဟန်းတွေ တောထဲမှာ တရားထိုင်နေကြတယ်။",
+            "translateEn": "The monks are meditating in the forest."
+          },
+          {
+            "paliMm": "သိဿေဟိ သက္ကစ္စံ ဘူယတိ။",
+            "paliRoman": "Sissehi sakkaccaṃ bhūyati.",
+            "translateMm": "တပည့်တွေက ရိုရိုသေသေ နေထိုင်ကြတယ်။",
+            "translateEn": "The students behave respectfully."
           }
         ]
       },
       {
-        "titleMm": "ပထမအဆင့် (၅) — အာချာတ် ကာရိတ်ဝါကျနှင့် ပုရိသ်ယှက်နည်း",
-        "titleEn": "Level 1 (5) — Causative Verbs & Mixed Subjects",
-        "descriptionMm": "ပုံစံ — (၁) ကာရိတ်: စေခိုင်းသူ (ပထမာ) + ခိုင်းခံရသူ (ဒုတိယာ/တတိယာ) + ကံ + ကာရိတ်ကြိယာ (-ေတိ/-ာပေတိ)  |  (၂) ပုရိသ်ယှက်: အဟံ ပါလျှင် ဥတ္တမဗဟုဝုစ် (-မ)၊ တွံ ပါလျှင် မဇ္ဈိမဗဟုဝုစ် (-ထ)\nလိုရင်းစည်းမျဉ်း — ကတ္တားနှစ်ဦး တွဲသောအခါ ငါ (အဟံ) ပါလျှင် '-မ'၊ သင် (တွံ) နှင့် သူ (သော) တွဲလျှင် '-ထ' သုံးရသည်။",
-        "descriptionEn": "Pattern — (1) Causative: Causer (Nom.) + Causee (Acc./Inst.) + Object + Causative (-eti/-āpeti)  |  (2) Mixed subjects: any + ahaṃ → 1st pl. (-ma); 3rd + tvaṃ → 2nd pl. (-tha)\nKey Rule — When subjects of different persons are joined with 'ca', 1st person takes priority over 2nd, and 2nd over 3rd.",
+        "titleMm": "၄။ အာချာတ်ကာရိတ်ဝါကျရေးနည်း",
+        "titleEn": "4. Causative Finite Verb Sentences",
+        "level": "beginner",
+        "descriptionMm": "ပုံစံ — စေခိုင်းသူ (ပထမာ) + ခိုင်းခံရသူ (ဒုတိယာ/တတိယာ) + ကံ + ကာရိတ်ကြိယာ (-ေတိ / -ာပေတိ)\nမှတ်ရန် — သူများကို '...ခိုင်းတယ် / ...စေတယ်' လို့ ရေးချင်ရင် ကြိယာမှာ '-ေတိ' ဒါမှမဟုတ် '-ာပေတိ' ပေါင်းပေးရမယ်။",
+        "descriptionEn": "Pattern — Causer (Nom.) + Causee (Acc./Inst.) + Object + Causative Verb (-eti / -āpeti)\nRule — Add -e or -āpe to express making, having, or letting someone do something.",
         "vocabList": [
           {
             "paliMm": "အာစရိယော သိဿံ ပါဠိဘာသံ ဥဂ္ဂဏှာပေတိ။",
             "paliRoman": "Ācariyo sissaṃ pāḷibhāsaṃ uggaṇhāpeti.",
-            "translateMm": "ဆရာသည် တပည့်ကို ပါဠိဘာသာ သင်ယူစေ၏။ (ကာရိတ်)",
-            "translateEn": "The teacher has the student learn Pāḷi. (Causative)"
+            "translateMm": "ဆရာက တပည့်ကို ပါဠိစာ သင်ခိုင်းနေတယ်။",
+            "translateEn": "The teacher has the student learn Pāḷi."
           },
           {
             "paliMm": "မာတာ ပုတ္တံ ဩဒနံ ဘောဇေတိ။",
             "paliRoman": "Mātā puttaṃ odanaṃ bhojeti.",
-            "translateMm": "အမိသည် သားကို ထမင်းစားစေ၏ (ကျွေး၏)။ (ကာရိတ်)",
-            "translateEn": "The mother feeds rice to her son. (Causative)"
+            "translateMm": "အမေက သားကို ထမင်းကျွေးနေတယ်။",
+            "translateEn": "The mother feeds rice to her son."
           },
           {
             "paliMm": "သေဋ္ဌီ ဝဍ္ဎကီဟိ ဝိဟာရံ ကာရေတိ။",
             "paliRoman": "Seṭṭhī vaḍḍhakīhi vihāraṃ kāreti.",
-            "translateMm": "သူဌေးသည် လက်သမားတို့ဖြင့် ကျောင်းဆောက်စေ၏။ (တတိယာခိုင်းခံရသူ)",
-            "translateEn": "The merchant has a monastery built by carpenters."
+            "translateMm": "သူဌေးက လက်သမားတွေနဲ့ ကျောင်းဆောက်ခိုင်းတယ်။",
+            "translateEn": "The wealthy man has a monastery built by carpenters."
           },
           {
             "paliMm": "ပိတာ ဒါရကံ ပါဌသာလံ ဂမာပေတိ။",
             "paliRoman": "Pitā dārakaṃ pāṭhasālaṃ gamāpeti.",
-            "translateMm": "အဖသည် ကလေးကို ကျောင်းသို့ သွားစေ၏။",
+            "translateMm": "အဖေက ကလေးကို ကျောင်းသွားခိုင်းတယ်။",
             "translateEn": "The father sends the child to school."
+          },
+          {
+            "paliMm": "မိတ္တော မံ လေခံ လိခါပေတိ။",
+            "paliRoman": "Mitto maṃ lekhaṃ likhāpeti.",
+            "translateMm": "သူငယ်ချင်းက ငါ့ကို စာရေးခိုင်းတယ်။",
+            "translateEn": "My friend has me write a letter."
+          },
+          {
+            "paliMm": "အာစရိယော သိဿေ ပေါတ္ထကံ ပဌာပေတိ။",
+            "paliRoman": "Ācariyo sisse potthakaṃ paṭhāpeti.",
+            "translateMm": "ဆရာက တပည့်တွေကို စာအုပ်ဖတ်ခိုင်းနေတယ်။",
+            "translateEn": "The teacher makes the students read the book."
+          }
+        ]
+      },
+      {
+        "titleMm": "၅။ အာချာတ်ဝိဘတ် ၅ မျိုးနှင့် ပုရိသ်ယှက်ဝါကျ",
+        "titleEn": "5. Five Verb Tenses & Mixed Subjects",
+        "level": "beginner",
+        "descriptionMm": "ပုံစံ — ပစ္စုပ္ပန် (-တိ) • အတိတ် (-ဣ) • အနာဂတ် (-ဣဿတိ) • အမိန့် (-ဟိ/-တု) • အကြံပြု (-ေယျ)  |  ပုရိသ်ယှက်: အဟံ ပါရင် '-မ'၊ တွံ ပါရင် '-ထ'\nမှတ်ရန် — ကတ္တားနှစ်ယောက်တွဲရေးတဲ့အခါ 'ငါ' ပါရင် အမြဲ '-မ' နဲ့ဆုံးပြီး၊ 'မင်းနဲ့သူ' တွဲရင် '-ထ' နဲ့ ဆုံးရမယ်။",
+        "descriptionEn": "Pattern — Present (-ti) • Past (-i) • Future (-issati) • Imperative (-hi/-tu) • Optative (-eyya)  |  Mixed: any + ahaṃ → -ma; 3rd + tvaṃ → -tha\nRule — In compound subjects, 1st person overrides 2nd, and 2nd overrides 3rd.",
+        "vocabList": [
+          {
+            "paliMm": "အဟံ ဟိယျော ဝိဟာရံ အဂစ္ဆိံ။",
+            "paliRoman": "Ahaṃ hiyyo vihāraṃ agacchiṃ.",
+            "translateMm": "ငါ မနေ့က ကျောင်းကို သွားခဲ့တယ်။ (အတိတ်)",
+            "translateEn": "I went to the monastery yesterday. (Past)"
+          },
+          {
+            "paliMm": "အဟံ သွေ အာစရိယံ ဝန္ဒိဿာမိ။",
+            "paliRoman": "Ahaṃ sve ācariyaṃ vandissāmi.",
+            "translateMm": "ငါ မနက်ဖြန် ဆရာ့ကို သွားကန်တော့မယ်။ (အနာဂတ်)",
+            "translateEn": "I will pay respects to the teacher tomorrow. (Future)"
+          },
+          {
+            "paliMm": "တွံ သဒါ သစ္စံ ဘာသာဟိ။",
+            "paliRoman": "Tvaṃ sadā saccaṃ bhāsāhi.",
+            "translateMm": "မင်း အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောပါ။ (အမိန့်/တိုက်တွန်း)",
+            "translateEn": "Always speak the truth. (Imperative)"
+          },
+          {
+            "paliMm": "ပဏ္ဍိတော ကလျာဏမိတ္တံ ဘဇေယျ။",
+            "paliRoman": "Paṇḍito kalyāṇamittaṃ bhajeyya.",
+            "translateMm": "ပညာရှိဆိုတာ မိတ်ဆွေကောင်းနဲ့ပဲ ပေါင်းသင့်တယ်။ (အကြံပြု)",
+            "translateEn": "A wise person should associate with good friends. (Optative)"
           },
           {
             "paliMm": "တွံ စ အဟံ စ ဝိဟာရံ ဂစ္ဆာမ။",
             "paliRoman": "Tvaṃ ca ahaṃ ca vihāraṃ gacchāma.",
-            "translateMm": "သင်ရော ငါပါ ကျောင်းသို့ သွားကြကုန်၏။ (ပုရိသ်ယှက် — အဟံ ပါ၍ -မ)",
-            "translateEn": "Both you and I go to the monastery. (Mixed 2nd+1st → 1st pl.)"
-          },
-          {
-            "paliMm": "သော စ အဟံ စ ဓမ္မံ သုဏာမ။",
-            "paliRoman": "So ca ahaṃ ca dhammaṃ suṇāma.",
-            "translateMm": "သူရော ငါပါ တရားနာကြကုန်၏။ (ပုရိသ်ယှက် — အဟံ ပါ၍ -မ)",
-            "translateEn": "Both he and I listen to the Dhamma. (Mixed 3rd+1st → 1st pl.)"
+            "translateMm": "မင်းရော ငါပါ ကျောင်းကို သွားကြမယ်။ (ပုရိသ်ယှက် — -မ)",
+            "translateEn": "Both you and I go to the monastery. (Mixed → 1st pl.)"
           },
           {
             "paliMm": "သော စ တွံ စ ပုညံ ကရောထ။",
             "paliRoman": "So ca tvaṃ ca puññaṃ karotha.",
-            "translateMm": "သူရော သင်ပါ ကုသိုလ်ပြုကြကုန်၏။ (ပုရိသ်ယှက် — တွံ ပါ၍ -ထ)",
-            "translateEn": "Both he and you perform wholesome deeds. (Mixed 3rd+2nd → 2nd pl.)"
+            "translateMm": "သူရော မင်းပါ ကုသိုလ်လုပ်ကြတယ်။ (ပုရိသ်ယှက် — -ထ)",
+            "translateEn": "Both he and you do good deeds. (Mixed → 2nd pl.)"
           }
         ]
       },
       {
-        "titleMm": "ဒုတိယအဆင့် (၁) — ကိတ်ဝါကျ ၃ မျိုးနှင့် နာမသတ်ဝါကျ",
-        "titleEn": "Level 2 (1) — Participle Voices & Nominal Predicates",
-        "descriptionMm": "ပုံစံ — (၁) ကိတ်ကတ္တားဟော: ကတ္တား (ပထမာ) + ကိတ် (လိင်/ဝုစ်ညှိ)  |  (၂) ကိတ်ကံဟော: ကတ္တား (တတိယာ) + ကံ (ပထမာ) + ကိတ် (-တ/-တဗ္ဗ)  |  (၃) ကိတ်ဘောဟော: ကတ္တား (တတိယာ) + နပုလ္လိင်ဧကဝုစ် (-တဗ္ဗံ)  |  (၄) နာမသတ်: ကတ္တား (ပထမာ) + နာမ် (ပထမာ — ကြိယာမပါဘဲ 'တည်း/ဖြစ်၏')\nလိုရင်းစည်းမျဉ်း — ကိတ်ကြိယာများသည် နာမ်ကဲ့သို့ လိင်၊ ဝုစ်၊ ဝိဘတ် ညှိရပြီး၊ နာမသတ်ဝါကျတွင် ဟောတိ မပါဘဲ နာမ်နှစ်ခုတွဲ၍ ရေးနိုင်သည်။",
-        "descriptionEn": "Pattern — (1) Active participle (Nom.+agreeing participle)  |  (2) Passive participle (Inst.+Nom.+agreeing -ta/-tabba)  |  (3) Impersonal (-tabbaṃ neut. sg.)  |  (4) Nominal sentence (Nom.+Nom. without 'hoti')\nKey Rule — Participles agree in gender, number, and case; nominal sentences equate two nominatives directly.",
+        "titleMm": "၁။ ကိတ်ကတ္တားဟောဝါကျရေးနည်း",
+        "titleEn": "1. Active Participle Sentences",
+        "level": "intermediate",
+        "descriptionMm": "ပုံစံ — ကတ္တား (ပထမာ) + ကံ (ဒုတိယာ -ံ) + ကိတ်ကြိယာ (ကတ္တားနှင့် လိင်၊ ဝုစ်၊ ဝိဘတ်ညှိ)\nမှတ်ရန် — ကတ္တားက ပုလ္လိင်ဆိုရင် 'ဂတော/ဂတာ'၊ ဣတ္ထိလိင်ဆိုရင် 'ဂတာ/ဂတာယော'၊ နပုလ္လိင်ဆိုရင် 'ဂတံ/ဂတာနိ' လို့ ညှိရေးရမယ်။",
+        "descriptionEn": "Pattern — Subject (Nom.) + Object (Acc.) + Active Participle (agreeing in gender, number & case)\nRule — Unlike finite verbs, participles decline like nouns/adjectives to match the subject.",
         "vocabList": [
           {
             "paliMm": "ပုရိသော ဂါမံ ဂတော။",
             "paliRoman": "Puriso gāmaṃ gato.",
-            "translateMm": "ယောက်ျားသည် ရွာသို့ သွားပြီ။ (ကိတ်ကတ္တားဟော — ပုလ္လိင်)",
-            "translateEn": "The man has gone to the village. (Active participle, masc.)"
+            "translateMm": "ယောက်ျားက ရွာကို သွားသွားပြီ။ (ပုလ္လိင် ဧကဝုစ်)",
+            "translateEn": "The man has gone to the village. (Masc. sg.)"
           },
           {
-            "paliMm": "ကညာ ဝိဟာရံ ဂတာ။",
-            "paliRoman": "Kaññā vihāraṃ gatā.",
-            "translateMm": "မိန်းကလေးသည် ကျောင်းသို့ သွားပြီ။ (ကိတ်ကတ္တားဟော — ဣတ္ထိလိင်)",
-            "translateEn": "The girl has gone to the monastery. (Active participle, fem.)"
+            "paliMm": "သာမဏေရာ ဝိဟာရေ နိသိန္နာ။",
+            "paliRoman": "Sāmaṇerā vihāre nisinnā.",
+            "translateMm": "ကိုရင်တွေ ကျောင်းထဲမှာ ထိုင်နေကြတယ်။ (ပုလ္လိင် ဗဟုဝုစ်)",
+            "translateEn": "The novices are seated in the monastery. (Masc. pl.)"
+          },
+          {
+            "paliMm": "ကညာ ဂေဟမှာ အာဂတာ။",
+            "paliRoman": "Kaññā gehamhā āgatā.",
+            "translateMm": "ကောင်မလေးက အိမ်ကနေ ပြန်လာပြီ။ (ဣတ္ထိလိင် ဧကဝုစ်)",
+            "translateEn": "The girl has come back from home. (Fem. sg.)"
+          },
+          {
+            "paliMm": "ဣတ္ထိယော အာပဏံ ဂတာ။",
+            "paliRoman": "Itthiyo āpaṇaṃ gatā.",
+            "translateMm": "မိန်းမတွေ ဈေးဆိုင်ကို သွားကြပြီ။ (ဣတ္ထိလိင် ဗဟုဝုစ်)",
+            "translateEn": "The women have gone to the shop. (Fem. pl.)"
           },
           {
             "paliMm": "စိတ္တံ ကိလေသေဟိ ဝိမုတ္တံ။",
             "paliRoman": "Cittaṃ kilesehi vimuttaṃ.",
-            "translateMm": "စိတ်သည် ကိလေသာတို့မှ လွတ်မြောက်ပြီ။ (ကိတ်ကတ္တားဟော — နပုလ္လိင်)",
-            "translateEn": "The mind is freed from defilements. (Active participle, neut.)"
+            "translateMm": "စိတ်က ကိလေသာတွေကနေ လွတ်မြောက်သွားပြီ။ (နပုလ္လိင် ဧကဝုစ်)",
+            "translateEn": "The mind is freed from defilements. (Neut. sg.)"
           },
           {
-            "paliMm": "သိဿေန ဂါထာ ဘဏိတဗ္ဗာ။",
-            "paliRoman": "Sissena gāthā bhaṇitabbā.",
-            "translateMm": "တပည့်သည် ဂါထာကို ရွတ်ဆိုအပ်၏။ (ကိတ်ကံဟော — ကံပုဒ်ဣတ္ထိလိင်နှင့်ညှိ)",
-            "translateEn": "The verse should be recited by the student. (Passive participle)"
+            "paliMm": "အဟံ အာစရိယံ ပုစ္ဆိတုကာမော။",
+            "paliRoman": "Ahaṃ ācariyaṃ pucchitukāmo.",
+            "translateMm": "ငါ ဆရာ့ကို မေးချင်နေတယ်။ (-တုကာမ ကိတ်ပုဒ်)",
+            "translateEn": "I want to ask the teacher."
+          }
+        ]
+      },
+      {
+        "titleMm": "၂။ ကိတ်ကံဟောဝါကျရေးနည်း",
+        "titleEn": "2. Passive Participle Sentences",
+        "level": "intermediate",
+        "descriptionMm": "ပုံစံ — ပြုလုပ်သူကတ္တား (တတိယာ) + ခံရသူကံ (ပထမာ) + ကိတ်ကံဟော (-တ / -တဗ္ဗ / -အနီယ — ကံပုဒ်နှင့် လိင်/ဝုစ်ညှိ)\nမှတ်ရန် — 'လုပ်ပြီးပြီ / လုပ်သင့်တယ် / လုပ်ထိုက်တယ်' ဆိုတဲ့ ဝါကျတွေမှာ ကိတ်ကြိယာကို ကံပုဒ်နဲ့ လိင်၊ ဝုစ် ညှိပေးရမယ်။",
+        "descriptionEn": "Pattern — Agent (Inst.) + Patient (Nom.) + Passive Participle (-ta / -tabba / -anīya matching the patient)\nRule — Match gender, number, and case of the participle to the nominative patient.",
+        "vocabList": [
+          {
+            "paliMm": "သာမဏေရေန ဂါထာ ဘဏိတဗ္ဗာ။",
+            "paliRoman": "Sāmaṇerena gāthā bhaṇitabbā.",
+            "translateMm": "ကိုရင်က ဂါထာကို ရွတ်ဆိုသင့်တယ်။ (ကံ ဣတ္ထိလိင်)",
+            "translateEn": "The novice should recite the verse. (Fem. patient)"
           },
           {
             "paliMm": "မယာ ဣမာနိ ပေါတ္ထကာနိ ပဌိတာနိ။",
             "paliRoman": "Mayā imāni potthakāni paṭhitāni.",
-            "translateMm": "ငါသည် ဤစာအုပ်တို့ကို ဖတ်အပ်ပြီးပြီ။ (ကိတ်ကံဟော ဗဟုဝုစ်)",
-            "translateEn": "These books have been read by me. (Passive pl.)"
+            "translateMm": "ငါ ဒီစာအုပ်တွေကို ဖတ်ပြီးသွားပြီ။ (ကံ နပုလ္လိင် ဗဟုဝုစ်)",
+            "translateEn": "I have read these books. (Neut. pl. patient)"
+          },
+          {
+            "paliMm": "သိဿေဟိ အာစရိယော ပူဇေတဗ္ဗော။",
+            "paliRoman": "Sissehi ācariyo pūjetabbo.",
+            "translateMm": "တပည့်တွေက ဆရာ့ကို ပူဇော်သင့်တယ်။ (ကံ ပုလ္လိင်)",
+            "translateEn": "The students ought to honor the teacher. (Masc. patient)"
+          },
+          {
+            "paliMm": "တေန ကုသလံ ကမ္မံ ကတံ။",
+            "paliRoman": "Tena kusalaṃ kammaṃ kataṃ.",
+            "translateMm": "သူ ကုသိုလ်ကောင်းမှု လုပ်ခဲ့ပြီးပြီ။",
+            "translateEn": "He has done a wholesome deed."
+          },
+          {
+            "paliMm": "အမှေဟိ သဒါ သစ္စံ ဘာသိတဗ္ဗံ။",
+            "paliRoman": "Amhehi sadā saccaṃ bhāsitabbaṃ.",
+            "translateMm": "ငါတို့ အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောသင့်တယ်။",
+            "translateEn": "We should always speak the truth."
+          },
+          {
+            "paliMm": "မာတာပိတရော ပုတ္တေဟိ ဥပဋ္ဌာတဗ္ဗာ။",
+            "paliRoman": "Mātāpitaro puttehi upaṭṭhātabbā.",
+            "translateMm": "သားသမီးတွေက မိဘတွေကို ပြုစုလုပ်ကျွေးသင့်တယ်။",
+            "translateEn": "Children should take care of their parents."
+          }
+        ]
+      },
+      {
+        "titleMm": "၃။ နာမသတ်ဝါကျနှင့် ကိတ်ဘောဟောဝါကျ",
+        "titleEn": "3. Nominal Predicates & Impersonal Participles",
+        "level": "intermediate",
+        "descriptionMm": "ပုံစံ — (၁) နာမသတ်: ကတ္တား (ပထမာ) + နာမ် (ပထမာ — 'ဟောတိ' မပါဘဲ 'ပါပဲ/ဖြစ်တယ်')  |  (၂) ကိတ်ဘောဟော: ကတ္တား (တတိယာ) + ကိတ် (-တဗ္ဗံ နပုလ္လိင်ဧကဝုစ်အမြဲ)\nမှတ်ရန် — နာမသတ်ဝါကျမှာ ကြိယာမလိုဘဲ နာမ်နှစ်လုံးတည်းနဲ့ ဝါကျပြီးနိုင်တယ်။ ကိတ်ဘောဟောမှာတော့ ကြိယာက အမြဲ '-တဗ္ဗံ' (နပုလ္လိင်ဧကဝုစ်) ပဲ ဖြစ်ရမယ်။",
+        "descriptionEn": "Pattern — (1) Nominal: Subject (Nom.) + Predicate Noun (Nom.)  |  (2) Impersonal Participle: Agent (Inst.) + Gerundive (-tabbaṃ, always neut. sg.)\nRule — Nominal sentences omit 'hoti'; impersonal gerundives stay neuter singular.",
+        "vocabList": [
+          {
+            "paliMm": "သော အမှာကံ အာစရိယော။",
+            "paliRoman": "So amhākaṃ ācariyo.",
+            "translateMm": "သူက ငါတို့ရဲ့ ဆရာပါပဲ။ (နာမသတ်ဝါကျ)",
+            "translateEn": "He is our teacher. (Nominal sentence)"
+          },
+          {
+            "paliMm": "အယံ သာမဏေရော တိဿော နာမ။",
+            "paliRoman": "Ayaṃ sāmaṇero tisso nāma.",
+            "translateMm": "ဒီကိုရင်က တိဿဆိုတဲ့ ကိုရင်ပါ။ (နာမသတ်ဝါကျ)",
+            "translateEn": "This novice is named Tissa."
+          },
+          {
+            "paliMm": "သာ မမ ဘဂိနီ။",
+            "paliRoman": "Sā mama bhaginī.",
+            "translateMm": "သူမက ငါ့ညီမလေးပါ။ (နာမသတ်ဝါကျ)",
+            "translateEn": "She is my sister."
           },
           {
             "paliMm": "ဘိက္ခုနာ သန္တေ ဌာနေ ဝသိတဗ္ဗံ။",
             "paliRoman": "Bhikkhunā sante ṭhāne vasitabbaṃ.",
-            "translateMm": "ရဟန်းသည် ငြိမ်းချမ်းသောအရပ်၌ နေအပ်၏။ (ကိတ်ဘောဟော — နပုလ္လိင်ဧကဝုစ်အမြဲ)",
-            "translateEn": "A monk should dwell in a peaceful place. (Impersonal gerundive)"
+            "translateMm": "ရဟန်းက အေးချမ်းတဲ့နေရာမှာ နေသင့်တယ်။ (ကိတ်ဘောဟော)",
+            "translateEn": "A monk should live in a peaceful place. (Impersonal)"
           },
           {
-            "paliMm": "သော အမှာကံ သတ္ထာ။",
-            "paliRoman": "So amhākaṃ satthā.",
-            "translateMm": "ထိုမြတ်စွာဘုရားသည် ငါတို့၏ ဆရာတည်း။ (နာမသတ်ဝါကျ — ကြိယာမပါ)",
-            "translateEn": "He is our Teacher. (Nominal sentence)"
+            "paliMm": "သိဿေဟိ အာသနေ နိသီဒိတဗ္ဗံ။",
+            "paliRoman": "Sissehi āsane nisīditabbaṃ.",
+            "translateMm": "တပည့်တွေက နေရာမှာ ထိုင်သင့်တယ်။ (ကိတ်ဘောဟော)",
+            "translateEn": "The students should sit on their seats."
+          },
+          {
+            "paliMm": "ဂိလာနေန ရတ္တိံ သုခံ သယိတဗ္ဗံ။",
+            "paliRoman": "Gilānena rattiṃ sukhaṃ sayitabbaṃ.",
+            "translateMm": "လူနာက ညဘက်မှာ ကောင်းကောင်းအိပ်သင့်တယ်။ (ကိတ်ဘောဟော)",
+            "translateEn": "The sick person should sleep well at night."
           }
         ]
       },
       {
-        "titleMm": "ဒုတိယအဆင့် (၂) — တွာပစ္စည်း (-တွာ) နှင့် တုံပစ္စည်း (-တုံ)",
-        "titleEn": "Level 2 (2) — Absolutives (-tvā) & Infinitives (-tuṃ)",
-        "descriptionMm": "ပုံစံ — (၁) တွာပစ္စည်း: ကတ္တား + ရှေ့ကြိယာ (-တွာ/-ယ ပြီး၍) + ပင်မကြိယာ  |  (၂) တုံပစ္စည်း: ကတ္တား + ရည်ရွယ်ချက် (-တုံ ခြင်းငှာ) + ဣစ္ဆတိ / သက္ကောတိ / ဝဋ္ဋတိ / အရဟတိ\nလိုရင်းစည်းမျဉ်း — တွာပစ္စည်းသည် ရှေ့ကျသောအလုပ် (ပုဗ္ဗကာလ) ကိုသာမက ပြိုင်တူဖြစ်သောအလုပ် (သမာနကာလ) ကိုလည်း ဟောနိုင်သည်။",
-        "descriptionEn": "Pattern — (1) Absolutive: Subject + prior/simultaneous action (-tvā/-ya) + Main Verb  |  (2) Infinitive: Subject + purpose (-tuṃ) + icchati / sakkoti / vaṭṭati / arahati\nKey Rule — Both -tvā and -tuṃ are indeclinable and connect smoothly with a main verb sharing the same subject.",
+        "titleMm": "၄။ တွာဒိပစ္စယန္တနှင့် တုမာဒိပစ္စယန္တပုဒ်ရေးနည်း",
+        "titleEn": "4. Absolutives (-tvā) & Infinitives (-tuṃ)",
+        "level": "intermediate",
+        "descriptionMm": "ပုံစံ — (၁) တွာဒိ: ကတ္တား + ရှေ့ကြိယာ (-တွာ/-ယ '...ပြီးတော့') + နောက်ကြိယာ  |  (၂) တုမာဒိ: ကတ္တား + ရည်ရွယ်ချက် (-တုံ '...ဖို့') + ဣစ္ဆတိ / သက္ကောတိ / ဝဋ္ဋတိ\nမှတ်ရန် — တွာပစ္စည်းနဲ့ တုံပစ္စည်းတွေက လိင်၊ ဝုစ်၊ ဝိဘတ် မပြောင်းဘဲ အသုံးပြုရတာ အရမ်းလွယ်ကူတယ်။",
+        "descriptionEn": "Pattern — (1) Absolutive (-tvā/-ya: 'having done') + Main Verb  |  (2) Infinitive (-tuṃ: 'to / in order to') + icchati / sakkoti / vaṭṭati\nRule — Both -tvā and -tuṃ are indeclinable.",
         "vocabList": [
           {
-            "paliMm": "ဥပါသကော ဝိဟာရံ ဂန္တွာ ဗုဒ္ဓံ ဝန္ဒတိ။",
-            "paliRoman": "Upāsako vihāraṃ gantvā buddhaṃ vandati.",
-            "translateMm": "ဥပါသကာသည် ကျောင်းသို့ သွားပြီး၍ ဘုရားရှိခိုး၏။ (ပုဗ္ဗကာလ — ရှေ့ကျ)",
-            "translateEn": "Having gone to the monastery, the devotee pays homage to the Buddha."
+            "paliMm": "သော ဘတ္တံ ဘုဉ္ဇိတွာ ပါဌသာလံ ဂစ္ဆတိ။",
+            "paliRoman": "So bhattaṃ bhuñjitvā pāṭhasālaṃ gacchati.",
+            "translateMm": "သူ ထမင်းစားပြီးတော့ ကျောင်းကို သွားတယ်။",
+            "translateEn": "After eating rice, he goes to school."
           },
           {
             "paliMm": "ဒါရကော ရောဒိတွာ ဓာဝတိ။",
             "paliRoman": "Dārako roditvā dhāvati.",
-            "translateMm": "ကလေးသည် ငိုလျက် ပြေး၏။ (သမာနကာလ — ပြိုင်တူ)",
-            "translateEn": "The child runs while crying. (Simultaneous action)"
+            "translateMm": "ကလေးက ငိုရင်းနဲ့ ပြေးနေတယ်။",
+            "translateEn": "The child runs while crying."
           },
           {
             "paliMm": "ဘိက္ခု ပတ္တံ အာဒါယ ဂါမံ ပဝိသတိ။",
             "paliRoman": "Bhikkhu pattaṃ ādāya gāmaṃ pavisati.",
-            "translateMm": "ရဟန်းသည် သပိတ်ကို ယူ၍ ရွာသို့ ဝင်တော်မူ၏။ (ဥပသာရတွဲ -ယ ပစ္စည်း)",
-            "translateEn": "Having taken his bowl, the monk enters the village."
+            "translateMm": "ဘုန်းကြီးက သပိတ်ယူပြီး ရွာထဲ ဝင်သွားတယ်။",
+            "translateEn": "Taking his bowl, the monk enters the village."
           },
           {
-            "paliMm": "သိဿော ပါဠိဘာသံ သိက္ခိတုံ ဣစ္ဆတိ။",
-            "paliRoman": "Sisso pāḷibhāsaṃ sikkhituṃ icchati.",
-            "translateMm": "တပည့်သည် ပါဠိဘာသာကို သင်ယူခြင်းငှာ အလိုရှိ၏။ (ဣစ္ဆတိ တွဲ)",
-            "translateEn": "The student wishes to study the Pāḷi language."
+            "paliMm": "အဟံ ပါဠိဘာသံ သိက္ခိတုံ ဣစ္ဆာမိ။",
+            "paliRoman": "Ahaṃ pāḷibhāsaṃ sikkhituṃ icchāmi.",
+            "translateMm": "ငါ ပါဠိစကား သင်ချင်တယ်။",
+            "translateEn": "I want to learn the Pāḷi language."
           },
           {
-            "paliMm": "သပ္ပုရိသော ပုညာနိ ကာတုံ သက္ကောတိ။",
-            "paliRoman": "Sappuriso puññāni kātuṃ sakkoti.",
-            "translateMm": "သူတော်ကောင်းသည် ကုသိုလ်တို့ကို ပြုခြင်းငှာ စွမ်းနိုင်၏။ (သက္ကောတိ တွဲ)",
-            "translateEn": "A virtuous person is able to perform wholesome deeds."
+            "paliMm": "မယံ ဓမ္မံ သောတုံ ဝိဟာရံ အာဂစ္ဆာမ။",
+            "paliRoman": "Mayaṃ dhammaṃ sotuṃ vihāraṃ āgacchāma.",
+            "translateMm": "ငါတို့ တရားနာဖို့ ကျောင်းကို လာကြတယ်။",
+            "translateEn": "We come to the monastery to listen to the Dhamma."
           },
           {
             "paliMm": "န မုသာ ဘာသိတုံ ဝဋ္ဋတိ။",
             "paliRoman": "Na musā bhāsituṃ vaṭṭati.",
-            "translateMm": "မုသားစကားကို ပြောဆိုခြင်းငှာ မသင့်လျော်။ (ဝဋ္ဋတိ — သင့်လျော်၏)",
+            "translateMm": "လိမ်ညာပြီး မပြောသင့်ဘူး။",
             "translateEn": "It is not proper to tell lies."
-          },
-          {
-            "paliMm": "အယံ ကာလော ဓမ္မံ သောတုံ။",
-            "paliRoman": "Ayaṃ kālo dhammaṃ sotuṃ.",
-            "translateMm": "ဤအချိန်သည် တရားနာခြင်းငှာ အချိန်အခါတည်း။ (ကာလ + တုံ)",
-            "translateEn": "This is the time to listen to the Dhamma."
           }
         ]
       },
       {
-        "titleMm": "ဒုတိယအဆင့် (၃) — သဗ္ဗနာမ်နှင့် နာမဝိသေသန တွဲရေးနည်း",
-        "titleEn": "Level 2 (3) — Pronouns & Adjective Agreement",
-        "descriptionMm": "ပုံစံ — (၁) နိဒဿနနာမ်စား (အယံ ဤ / ဧသော ဤ / သော ထို / အသု ဟို) + နာမ်  |  (၂) အနွယီနာမ်စား (ယော... သော... အကြင်သူ... ထိုသူ...)  |  (၃) နာမဝိသေသန (လိင်၊ ဝုစ်၊ ဝိဘတ်ညှိ) + နာမ်\nလိုရင်းစည်းမျဉ်း — နာမ်စားနှင့် နာမဝိသေသနများသည် မိမိအထူးပြုသော နာမ်ပုဒ်နှင့် လိင်၊ ဝုစ်၊ ဝိဘတ် တူညီရမည်။",
-        "descriptionEn": "Pattern — (1) Demonstratives (ayaṃ / eso / so / asu) + Noun  |  (2) Relative–Correlative (yo... so...)  |  (3) Adjective + Noun (matching gender, number & case)\nKey Rule — Demonstrative pronouns and adjectives always match the gender, number, and case of their noun.",
+        "titleMm": "၅။ သဗ္ဗနာမ်၊ ပုစ္ဆာနှင့် နိပါတ်ဝါကျရေးနည်း",
+        "titleEn": "5. Pronouns, Questions & Particle Clauses",
+        "level": "intermediate",
+        "descriptionMm": "ပုံစံ — နာမ်စား (အယံ/သော/ယော...သော) • ပုစ္ဆာ (ကိံ/ကထံ/ကုဟိံ/ကသ္မာ/နနု) • နိပါတ် (န/မာ/သစေ/ကိဉ္စာပိ...ပန/တိ) • လက္ခဏဝါကျ\nမှတ်ရန် — ဟုတ်/မဟုတ် မေးရင် 'ကိံ'၊ မဟုတ်လား မေးရင် 'နနု'၊ တိုက်ရိုက်စကားဆုံးရင် 'တိ' ထည့်ပေးရမယ်။",
+        "descriptionEn": "Pattern — Pronouns (ayaṃ/yo...so) • Questions (kiṃ/kathaṃ/kasmā/nanu) • Particles (na/mā/sace/kiñcāpi...pana/ti) • Locative Absolute\nRule — Use kiṃ for yes/no questions, nanu for 'isn't it?', and ti to close direct quotes.",
         "vocabList": [
           {
-            "paliMm": "အယံ ပဏ္ဍိတော ပုရိသော သစ္စံ ဘာသတိ။",
-            "paliRoman": "Ayaṃ paṇḍito puriso saccaṃ bhāsati.",
-            "translateMm": "ဤပညာရှိသော ယောက်ျားသည် အမှန်တရားကို ပြောဆို၏။ (ပုလ္လိင်ညှိ)",
-            "translateEn": "This wise man speaks the truth. (Masc. agreement)"
+            "paliMm": "ယော သီလံ ရက္ခတိ၊ သော သုခံ လဘတိ။",
+            "paliRoman": "Yo sīlaṃ rakkhati, so sukhaṃ labhati.",
+            "translateMm": "သီလစောင့်တဲ့သူက ချမ်းသာရတယ်။ (ယ-တ အနွယီနာမ်စား)",
+            "translateEn": "Whoever guards virtue gains happiness."
           },
-          {
-            "paliMm": "အယံ သုန္ဒရာ ကညာ ပုပ္ဖံ ပူဇေတိ။",
-            "paliRoman": "Ayaṃ sundarā kaññā pupphaṃ pūjeti.",
-            "translateMm": "ဤလှပသော မိန်းကလေးသည် ပန်းကို ပူဇော်၏။ (ဣတ္ထိလိင်ညှိ)",
-            "translateEn": "This beautiful girl offers a flower. (Fem. agreement)"
-          },
-          {
-            "paliMm": "ဣဒံ နဝံ ပေါတ္ထကံ ဗဟူပကာရံ ဟောတိ။",
-            "paliRoman": "Idaṃ navaṃ potthakaṃ bahūpakāraṃ hoti.",
-            "translateMm": "ဤစာအုပ်အသစ်သည် များစွာကျေးဇူးပြု၏။ (နပုလ္လိင်ညှိ)",
-            "translateEn": "This new book is very helpful. (Neut. agreement)"
-          },
-          {
-            "paliMm": "ဧသော ဘိက္ခု မဟန္တေ ဝိဟာရေ ဝသတိ။",
-            "paliRoman": "Eso bhikkhu mahante vihāre vasati.",
-            "translateMm": "ဤရဟန်းသည် ကြီးမြတ်သော ကျောင်း၌ နေတော်မူ၏။ (သတ္တမီဝိဘတ်ညှိ)",
-            "translateEn": "This monk lives in a large monastery. (Locative agreement)"
-          },
-          {
-            "paliMm": "ယော ပုရိသော သီလံ ရက္ခတိ၊ သော သုခံ လဘတိ။",
-            "paliRoman": "Yo puriso sīlaṃ rakkhati, so sukhaṃ labhati.",
-            "translateMm": "အကြင်ယောက်ျားသည် သီလကို စောင့်ထိန်း၏၊ ထိုယောက်ျားသည် ချမ်းသာကို ရ၏။ (ယ-တ)",
-            "translateEn": "The man who guards virtue gains happiness. (Relative–correlative)"
-          },
-          {
-            "paliMm": "ယေ သိဿာ ဝီရိယံ ကရောန္တိ၊ တေ ပညံ လဘန္တိ။",
-            "paliRoman": "Ye sissā vīriyaṃ karonti, te paññaṃ labhanti.",
-            "translateMm": "အကြင်တပည့်တို့သည် ဝီရိယပြုကြကုန်၏၊ ထိုတပည့်တို့သည် ပညာကို ရကြကုန်၏။",
-            "translateEn": "The students who make effort attain wisdom."
-          },
-          {
-            "paliMm": "အက္ခိနာ ကာဏော နရော သနိကံ စရတိ။",
-            "paliRoman": "Akkhinā kāṇo naro sanikaṃ carati.",
-            "translateMm": "မျက်စိဖြင့် ကန်းသော လူသည် ဖြည်းညင်းစွာ လျှောက်၏။ (အင်္ဂဝိကာရ ဝိသေသန — တတိယာ)",
-            "translateEn": "The man blind in one eye walks slowly. (Instrumental of defect)"
-          }
-        ]
-      },
-      {
-        "titleMm": "ဒုတိယအဆင့် (၄) — ပုစ္ဆာဝါကျ အမျိုးမျိုးနှင့် အငြင်း/တားမြစ်",
-        "titleEn": "Level 2 (4) — Question Patterns & Negation (na / mā)",
-        "descriptionMm": "ပုံစံ — (၁) မေးခွန်း: ကော (ဘယ်သူ) • ကိံ (သလား/ဘာ) • ကထံ (ဘယ်လို) • ကုတော/ကတ္ထ/ကဒါ • နုခေါ (လော) • နနု (မဟုတ်လော) • ကသ္မာ (ဘာကြောင့်) • သစ္စံ ကိရ (မှန်သလော)  |  (၂) အငြင်း: န + ကြိယာ  |  တားမြစ်: မာ + အမိန့်/အဇ္ဇတနီ\nလိုရင်းစည်းမျဉ်း — ဟုတ်/မဟုတ် မေးလျှင် 'ကိံ / နုခေါ'၊ အတည်ပြုမေးလျှင် 'နနု / သစ္စံ ကိရ' သုံးရသည်။",
-        "descriptionEn": "Pattern — (1) Questions: ko, kiṃ, kathaṃ, kuto/kattha/kadā, nu kho, nanu, kasmā, saccaṃ kira  |  (2) Negation: na + verb; Prohibition: mā + imperative/aorist\nKey Rule — Use kiṃ/nu kho for yes-no questions, nanu for 'is it not?', and saccaṃ kira for 'is it true that?'.",
-        "vocabList": [
           {
             "paliMm": "ကိံ တွံ အဇ္ဇ ဝိဟာရံ ဂစ္ဆသိ?",
             "paliRoman": "Kiṃ tvaṃ ajja vihāraṃ gacchasi?",
-            "translateMm": "သင် ယနေ့ ကျောင်းသို့ သွားမလား။ (နိပါတ် ကိံ — သလား)",
+            "translateMm": "မင်း ဒီနေ့ ကျောင်းသွားမှာလား။ (ကိံ — ပုစ္ဆာ)",
             "translateEn": "Are you going to the monastery today?"
-          },
-          {
-            "paliMm": "ကထံ တွံ ပါဠိဘာသံ သိက္ခသိ?",
-            "paliRoman": "Kathaṃ tvaṃ pāḷibhāsaṃ sikkhasi?",
-            "translateMm": "သင် ပါဠိဘာသာကို ဘယ်လို လေ့လာသလဲ။ (ကထံ — ဘယ်လို)",
-            "translateEn": "How do you study the Pāḷi language?"
-          },
-          {
-            "paliMm": "ကုတော တုမှေ အာဂစ္ဆထ၊ ကတ္ထ စ ဝသထ?",
-            "paliRoman": "Kuto tumhe āgacchatha, kattha ca vasatha?",
-            "translateMm": "သင်တို့ ဘယ်အရပ်မှ လာကြသနည်း၊ ဘယ်မှာ နေကြသနည်း။ (ကုတော / ကတ္ထ)",
-            "translateEn": "Where do you come from, and where do you live?"
           },
           {
             "paliMm": "ကသ္မာ သော ဣဒါနိ ရောဒတိ?",
             "paliRoman": "Kasmā so idāni rodati?",
-            "translateMm": "သူ ယခု ဘာကြောင့် ငိုနေသနည်း။ (ကသ္မာ — အဘယ်ကြောင့်)",
+            "translateMm": "သူ အခု ဘာလို့ ငိုနေတာလဲ။ (ကသ္မာ — ဘာလို့)",
             "translateEn": "Why is he crying right now?"
           },
           {
-            "paliMm": "နနု ပဏ္ဍိတော သဒါ သီလံ ရက္ခတိ?",
-            "paliRoman": "Nanu paṇḍito sadā sīlaṃ rakkhati?",
-            "translateMm": "ပညာရှိသည် အခါခပ်သိမ်း သီလကို စောင့်ထိန်းသည် မဟုတ်လော။ (နနု — မဟုတ်လော)",
-            "translateEn": "Does not a wise person always guard virtue?"
-          },
-          {
-            "paliMm": "သစ္စံ ကိရ တွံ ဧဝံ ဝဒသိ?",
-            "paliRoman": "Saccaṃ kira tvaṃ evaṃ vadasi?",
-            "translateMm": "သင် ဤသို့ ပြောသည်မှာ မှန်သလော။ (သစ္စံ ကိရ — ကြားရသည်မှာ မှန်သလော)",
-            "translateEn": "Is it true that you spoke thus?"
-          },
-          {
-            "paliMm": "အဟံ ပါပံ န ကရောမိ၊ တွမ္ပိ မာ ကရောဟိ။",
-            "paliRoman": "Ahaṃ pāpaṃ na karomi, tvampi mā karohi.",
-            "translateMm": "ငါသည် မကောင်းမှုကို မပြု၊ သင်လည်း မပြုလင့်။ (န — အငြင်း / မာ — တားမြစ်)",
-            "translateEn": "I do not commit evil; do not commit it either."
-          }
-        ]
-      },
-      {
-        "titleMm": "ဒုတိယအဆင့် (၅) — ဆက်စပ်နိပါတ်၊ အာကာရ (... တိ) နှင့် ကာရကအထူးသုံး",
-        "titleEn": "Level 2 (5) — Conjunctions, Direct Quotes & Special Cases",
-        "descriptionMm": "ပုံစံ — (၁) ဆက်စပ်: သစေ (အကယ်၍) • ကိဉ္စာပိ... ပန (သော်လည်း) • ဥဒါဟု (သို့မဟုတ်) • ယဒါ... တဒါ (အခါ)  |  (၂) အာကာရ: \"...\" တိ အာဟ  |  (၃) ကာရကအထူးသုံး: အစ္စန္တသံယောဂ (မာသံ တစ်လပတ်လုံး) • နိဒ္ဓါရဏ (မနုဿာနံ တို့တွင်) • လက္ခဏ/အနာဒရ (သတ္တမီ/ဆဋ္ဌီတွဲ)\nလိုရင်းစည်းမျဉ်း — ဤပုံစံများသည် ပိဋကတ်နှင့် အဋ္ဌကထာဝါကျရှည်များ ဖွဲ့စည်းရာတွင် အသုံးအများဆုံး အခြေခံတံတားများ ဖြစ်သည်။",
-        "descriptionEn": "Pattern — (1) Conjunctions: sace, kiñcāpi... pana, udāhu, yadā... tadā  |  (2) Direct quote: \"...\" ti āha  |  (3) Special cases: duration (Acc.), selection (Gen./Loc. pl.), Locative/Genitive Absolute\nKey Rule — Mastering these connectors and special case constructions bridges basic sentences to real sutta prose.",
-        "vocabList": [
-          {
-            "paliMm": "သစေ တွံ ဓမ္မံ ရက္ခသိ၊ ဓမ္မော တံ ရက္ခိဿတိ။",
-            "paliRoman": "Sace tvaṃ dhammaṃ rakkhasi, dhammo taṃ rakkhissati.",
-            "translateMm": "အကယ်၍ သင်သည် တရားကို စောင့်ရှောက်အံ့၊ တရားသည် သင့်ကို စောင့်ရှောက်လတ္တံ့။ (သစေ)",
-            "translateEn": "If you protect the Dhamma, the Dhamma will protect you."
+            "paliMm": "နနု ပဏ္ဍိတော သစ္စံ ဘာသတိ?",
+            "paliRoman": "Nanu paṇḍito saccaṃ bhāsati?",
+            "translateMm": "ပညာရှိဆိုတာ အမှန်ပဲ ပြောတယ် မဟုတ်လား။ (နနု)",
+            "translateEn": "Doesn't a wise person speak the truth?"
           },
           {
             "paliMm": "ကိဉ္စာပိ သော ဒလိဒ္ဒေါ ဟောတိ၊ သီလဝါ ပန ဟောတိ။",
             "paliRoman": "Kiñcāpi so daliddo hoti, sīlavā pana hoti.",
-            "translateMm": "သူသည် ဆင်းရဲသော်လည်း သီလရှိသူ ဖြစ်၏။ (ကိဉ္စာပိ... ပန)",
-            "translateEn": "Although he is poor, yet he is virtuous."
+            "translateMm": "သူက ဆင်းရဲပေမယ့် သီလတော့ ရှိတယ်။ (ကိဉ္စာပိ... ပန)",
+            "translateEn": "Although he is poor, he is virtuous."
           },
           {
             "paliMm": "အာစရိယော \"သက္ကစ္စံ ဥဂ္ဂဏှထ\" တိ အာဟ။",
             "paliRoman": "Ācariyo \"sakkaccaṃ uggaṇhatha\" ti āha.",
-            "translateMm": "ဆရာသည် \"ရိုသေဂရုတစိုက် သင်ယူကြလော့\" ဟု မိန့်ဆို၏။ (အာကာရဝါကျ — တိ)",
-            "translateEn": "The teacher said, \"Study diligently.\""
-          },
-          {
-            "paliMm": "ရုက္ခဿ ဥပရိ သကုဏော နိသီဒတိ၊ ဟေဋ္ဌာ ဒါရကာ ကီဠန္တိ။",
-            "paliRoman": "Rukkhassa upari sakuṇo nisīdati, heṭṭhā dārakā kīḷanti.",
-            "translateMm": "သစ်ပင်၏ အပေါ်၌ ငှက်နားနေ၏၊ အောက်၌ ကလေးတို့ ကစားနေကြ၏။ (သာမိတွဲနိပါတ်)",
-            "translateEn": "A bird sits above the tree, and children play beneath it."
-          },
-          {
-            "paliMm": "ဘိက္ခဝေါ တေမာသံ ဝိဟာရေ ဝသန္တိ။",
-            "paliRoman": "Bhikkhavo temāsaṃ vihāre vasanti.",
-            "translateMm": "ရဟန်းတို့သည် သုံးလပတ်လုံး ကျောင်း၌ ဝါဆိုသီတင်းသုံးကြကုန်၏။ (အစ္စန္တသံယောဂ — ဒုတိယာ)",
-            "translateEn": "The monks reside in the monastery for three whole months. (Acc. of duration)"
-          },
-          {
-            "paliMm": "မနုဿာနံ ပဏ္ဍိတော သေဋ္ဌော ဟောတိ။",
-            "paliRoman": "Manussānaṃ paṇḍito seṭṭho hoti.",
-            "translateMm": "လူတို့တွင် ပညာရှိသည် အမြတ်ဆုံး ဖြစ်၏။ (နိဒ္ဓါရဏ — ဆဋ္ဌီဗဟုဝုစ်)",
-            "translateEn": "Among human beings, the wise person is foremost. (Partitive genitive)"
+            "translateMm": "ဆရာက \"ဂရုတစိုက် သင်ကြပါ\" လို့ ပြောတယ်။ (အာကာရ — တိ)",
+            "translateEn": "The teacher said, \"Study carefully.\""
           },
           {
             "paliMm": "သူရိယေ ဥဂ္ဂတေ ပက္ခိနော ဥဍ္ဍေန္တိ။",
             "paliRoman": "Sūriye uggate pakkhino uḍḍenti.",
-            "translateMm": "နေထွက်သည်ရှိသော် ငှက်တို့ ပျံသန်းကြကုန်၏။ (လက္ခဏဝါကျ — သတ္တမီတွဲ)",
-            "translateEn": "When the sun has risen, the birds fly. (Locative absolute)"
-          },
-          {
-            "paliMm": "မာတာပိတူနံ ရုဒန္တာနံ ဗောဓိသတ္တော ပဗ္ဗဇိ။",
-            "paliRoman": "Mātāpitūnaṃ rudantānaṃ bodhisatto pabbaji.",
-            "translateMm": "မိဘနှစ်ပါးတို့ ငိုကြွေးနေကြစဉ် ဘုရားလောင်းသည် တောထွက်ရဟန်းပြုတော်မူခဲ့၏။ (အနာဒရ — ဆဋ္ဌီတွဲ)",
-            "translateEn": "While his parents were weeping, the Bodhisatta went forth. (Genitive absolute)"
+            "translateMm": "နေထွက်လာတဲ့အခါ ငှက်တွေ ပျံသွားကြတယ်။ (လက္ခဏဝါကျ)",
+            "translateEn": "When the sun rises, the birds fly away."
           }
         ]
       },
       {
-        "titleMm": "တတိယအဆင့် (၁) — ပကတိ-ဝိကတိပုဒ်နှင့် ကြိယာဝိသေသန",
-        "titleEn": "Level 3 (1) — Predicate Complements & Adverbs",
-        "descriptionMm": "ပုံစံ — (၁) ပကတိ-ဝိကတိ: မူလပုဒ် (ပကတိ) + ပြောင်းလဲဖြစ်လာသောပုဒ် (ဝိကတိ — ဝိဘတ်တူ) + ဟောတိ/ကရောတိ  |  (၂) ကြိယာဝိသေသန: နပုလ္လိင်ဧကဝုစ် (-ံ) ဖြင့် ကြိယာကို အထူးပြုခြင်း\nလိုရင်းစည်းမျဉ်း — 'ပညာရှိ ဖြစ်လာ၏'၊ 'သားကို ပညာရှိဖြစ်အောင် ပြု၏' စသော ဝါကျများတွင် ပကတိနှင့် ဝိကတိပုဒ်တို့ ဝိဘတ်တူညီရသည်။",
-        "descriptionEn": "Pattern — (1) Predicate Complement (Pakati–Vikati): Base noun + Resulting state (matching case) + hoti/karoti  |  (2) Manner Adverbs (neuter acc. -ṃ) modifying verbs\nKey Rule — In 'X becomes Y' or 'makes X into Y', the complement (vikati) matches the case of the base noun (pakati).",
+        "titleMm": "၁။ ပကတိ-ဝိကတိပုဒ်ရေးနည်း",
+        "titleEn": "1. Predicate Complements (Pakati–Vikati)",
+        "level": "advanced",
+        "descriptionMm": "ပုံစံ — မူလပုဒ် (ပကတိ) + ပြောင်းလဲဖြစ်လာတဲ့ပုဒ် (ဝိကတိ — ဝိဘတ်တူ) + ဟောတိ / ကရောတိ\nမှတ်ရန် — 'ပညာရှိ ဖြစ်လာတယ်'၊ 'သားကို ပညာရှိဖြစ်အောင် လုပ်ပေးတယ်' လို ဝါကျတွေမှာ ပကတိပုဒ်နဲ့ ဝိကတိပုဒ် ဝိဘတ်တူအောင် ထားရမယ်။",
+        "descriptionEn": "Pattern — Base Noun (Pakati) + Resulting State (Vikati, same case) + hoti / karoti\nRule — The predicate complement matches the case of the noun it describes (nominative with hoti, accusative with karoti).",
         "vocabList": [
           {
             "paliMm": "သိဿော ဝီရိယေန ပဏ္ဍိတော ဟောတိ။",
             "paliRoman": "Sisso vīriyena paṇḍito hoti.",
-            "translateMm": "တပည့်သည် ဝီရိယကြောင့် ပညာရှိ ဖြစ်လာ၏။ (ကတ္တားပကတိ-ဝိကတိ — ပထမာ)",
-            "translateEn": "Through diligence, the student becomes wise. (Nom. complement)"
+            "translateMm": "တပည့်က ကြိုးစားအားထုတ်လို့ ပညာရှိ ဖြစ်လာတယ်။",
+            "translateEn": "Through diligence, the student becomes wise."
           },
           {
             "paliMm": "အာစရိယော ဗာလံ သိဿံ ပဏ္ဍိတံ ကရောတိ။",
             "paliRoman": "Ācariyo bālaṃ sissaṃ paṇḍitaṃ karoti.",
-            "translateMm": "ဆရာသည် မသိနားမလည်သော တပည့်ကို ပညာရှိဖြစ်အောင် ပြု၏။ (ကံပကတိ-ဝိကတိ — ဒုတိယာ)",
-            "translateEn": "The teacher makes an ignorant student wise. (Acc. complement)"
+            "translateMm": "ဆရာက မသိနားမလည်တဲ့ တပည့်ကို ပညာရှိဖြစ်အောင် သင်ပေးတယ်။",
+            "translateEn": "The teacher makes an ignorant student wise."
           },
           {
             "paliMm": "ရာဇာ တံ အမစ္စံ သေနာပတိံ အကာသိ။",
             "paliRoman": "Rājā taṃ amaccaṃ senāpatiṃ akāsi.",
-            "translateMm": "မင်းကြီးသည် ထိုအမတ်ကို စစ်သူကြီးအဖြစ် ခန့်အပ်ခဲ့၏။",
-            "translateEn": "The king appointed that minister as commander-in-chief."
+            "translateMm": "ဘုရင်က အဲဒီအမတ်ကို စစ်သူကြီးအဖြစ် ခန့်လိုက်တယ်။",
+            "translateEn": "The king appointed that minister as commander."
           },
           {
             "paliMm": "မနုဿာ တံ ဘိက္ခုံ မဟာထေရံ မညန္တိ။",
             "paliRoman": "Manussā taṃ bhikkhuṃ mahātheraṃ maññanti.",
-            "translateMm": "လူတို့သည် ထိုရဟန်းကို မထေရ်ကြီးဟု မှတ်ထင်ကြကုန်၏။",
+            "translateMm": "လူတွေက အဲဒီဘုန်းကြီးကို မထေရ်ကြီးလို့ သတ်မှတ်ကြတယ်။",
             "translateEn": "People regard that monk as a great elder."
           },
           {
-            "paliMm": "သော သုဋ္ဌု ပါဠိဘာသံ ဘာသတိ။",
-            "paliRoman": "So suṭṭhu pāḷibhāsaṃ bhāsati.",
-            "translateMm": "သူသည် ပါဠိဘာသာကို ကောင်းမွန်စွာ ပြောဆို၏။ (ကြိယာဝိသေသန)",
-            "translateEn": "He speaks the Pāḷi language very well. (Adverb)"
+            "paliMm": "ခီရံ ဒဓိ ဟောတိ။",
+            "paliRoman": "Khīraṃ dadhi hoti.",
+            "translateMm": "နွားနို့က ဒိန်ချဉ် ဖြစ်သွားတယ်။",
+            "translateEn": "Milk turns into curd."
           },
           {
-            "paliMm": "ဘိက္ခု မုဒုကံ သနိကံ ဓမ္မံ ဒေသေတိ။",
-            "paliRoman": "Bhikkhu mudukaṃ sanikaṃ dhammaṃ deseti.",
-            "translateMm": "ရဟန်းသည် နူးညံ့ဖြည်းညင်းစွာ တရားဟောတော်မူ၏။ (နပုလ္လိင် -ံ ကြိယာဝိသေသန)",
-            "translateEn": "The monk teaches the Dhamma gently and calmly."
-          },
-          {
-            "paliMm": "သပ္ပုရိသော ခိပ္ပမေဝ ပုညံ ကရောတိ။",
-            "paliRoman": "Sappuriso khippameva puññaṃ karoti.",
-            "translateMm": "သူတော်ကောင်းသည် လျင်မြန်စွာပင် ကုသိုလ်ကို ပြု၏။",
-            "translateEn": "A virtuous person promptly performs wholesome deeds."
+            "paliMm": "သုဝဏ္ဏကာရော သုဝဏ္ဏံ အာဘရဏံ ကရောတိ။",
+            "paliRoman": "Suvaṇṇakāro suvaṇṇaṃ ābharaṇaṃ karoti.",
+            "translateMm": "ပန်းထိမ်ဆရာက ရွှေကို လက်ဝတ်ရတနာဖြစ်အောင် လုပ်တယ်။",
+            "translateEn": "The goldsmith turns gold into ornaments."
           }
         ]
       },
       {
-        "titleMm": "တတိယအဆင့် (၂) — အာမေဍိတ်နှင့် ခန့်မှန်းဝါကျ",
-        "titleEn": "Level 3 (2) — Exclamations & Conjecture Particles",
-        "descriptionMm": "ပုံစံ — အဟော / ဝတ / သာဓု (အံ့ဩချီးမွမ်း) • ကိရ (ကြားရသည်မှာ) • နူန (ဧကန်ဖြစ်ရာ၏) • အပ္ပေဝ နာမ (ဖြစ်ကောင်းဖြစ်ရာ၏) • မညေ (ထင်မိ၏)\nလိုရင်းစည်းမျဉ်း — အာမေဍိတ်ပုဒ် (အဟော/သာဓု) ကို ဝါကျအစ၌ ထားလေ့ရှိပြီး၊ 'ကိရ / နူန' တို့ကို ပထမပုဒ်နောက်၌ ထားလေ့ရှိသည်။",
-        "descriptionEn": "Pattern — aho / vata / sādhu (exclamation) • kira (it is said) • nūna (surely) • appeva nāma (perhaps / hopefully) • maññe (I suppose)\nKey Rule — Exclamations open the sentence, while particles like kira and nūna usually sit in the second position.",
+        "titleMm": "၂။ ကြိယာဝိသေသနပုဒ်ရေးနည်း",
+        "titleEn": "2. Adverbial Sentences",
+        "level": "advanced",
+        "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာဝိသေသန (နပုလ္လိင် -ံ / နိပါတ်) + ကံ + ကြိယာ\nမှတ်ရန် — 'မြန်မြန်၊ ဖြည်းဖြည်း၊ ကောင်းကောင်း၊ ရိုရိုသေသေ' စတဲ့ ကြိယာဝိသေသနတွေက လိင်၊ ဝုစ် မပြောင်းဘဲ ကြိယာရှေ့မှာ ထည့်ရေးရုံပဲ။",
+        "descriptionEn": "Pattern — Subject + Adverb (neuter acc. -ṃ or indeclinable) + Object + Verb\nRule — Manner adverbs usually take the invariable neuter singular -ṃ form.",
         "vocabList": [
+          {
+            "paliMm": "သော သုဋ္ဌု ပါဠိဘာသံ ဘာသတိ။",
+            "paliRoman": "So suṭṭhu pāḷibhāsaṃ bhāsati.",
+            "translateMm": "သူ ပါဠိစကားကို ကောင်းကောင်း ပြောတတ်တယ်။",
+            "translateEn": "He speaks Pāḷi very well."
+          },
+          {
+            "paliMm": "ဘိက္ခု မုဒုကံ သနိကံ ဓမ္မံ ဒေသေတိ။",
+            "paliRoman": "Bhikkhu mudukaṃ sanikaṃ dhammaṃ deseti.",
+            "translateMm": "ဘုန်းကြီးက နူးနူးညံ့ညံ့ ဖြည်းဖြည်းလေး တရားဟောနေတယ်။",
+            "translateEn": "The monk teaches the Dhamma gently and calmly."
+          },
+          {
+            "paliMm": "သိဿာ သက္ကစ္စံ ဂါထာယော ပဌန္တိ။",
+            "paliRoman": "Sissā sakkaccaṃ gāthāyo paṭhanti.",
+            "translateMm": "တပည့်တွေက ရိုရိုသေသေ ဂါထာတွေ ရွတ်နေကြတယ်။",
+            "translateEn": "The students recite the verses respectfully."
+          },
+          {
+            "paliMm": "ပထိကော ခိပ္ပမေဝ ဂါမံ ဂစ္ဆတိ။",
+            "paliRoman": "Pathiko khippameva gāmaṃ gacchati.",
+            "translateMm": "ခရီးသည်က မြန်မြန်ပဲ ရွာကို သွားနေတယ်။",
+            "translateEn": "The traveler goes quickly to the village."
+          },
+          {
+            "paliMm": "ယောဂီ တုဏှီ နိသီဒိတွာ ဘာဝနံ ဘာဝေတိ။",
+            "paliRoman": "Yogī tuṇhī nisīditvā bhāvanaṃ bhāveti.",
+            "translateMm": "ယောဂီက တိတ်တိတ်လေး ထိုင်ပြီး တရားမှတ်နေတယ်။",
+            "translateEn": "Sitting silently, the meditator practices meditation."
+          },
+          {
+            "paliMm": "မယံ သုခံ ဝိဟာရေ ဝသာမ။",
+            "paliRoman": "Mayaṃ sukhaṃ vihāre vasāma.",
+            "translateMm": "ငါတို့ ကျောင်းမှာ အေးအေးချမ်းချမ်း နေကြတယ်။",
+            "translateEn": "We live happily in the monastery."
+          }
+        ]
+      },
+      {
+        "titleMm": "၃။ ကိရ၊ အပ္ပေဝ နာမနှင့် အဟော-သာဓု-ဝတ ဝါကျ",
+        "titleEn": "3. Kira, Appeva Nāma & Exclamation Clauses",
+        "level": "advanced",
+        "descriptionMm": "ပုံစံ — ကိရ (ကြားရတာက) • အပ္ပေဝ နာမ (ဖြစ်ကောင်းဖြစ်နိုင်တယ်) • အဟော / သာဓု / ဝတ (အံ့ဩချီးမွမ်း) • နူန (သေချာပေါက်) • မညေ (ထင်တယ်)\nမှတ်ရန် — 'အဟော/သာဓု' ကို ဝါကျအစမှာထားပြီး၊ 'ကိရ/နူန' ကို ပထမပုဒ်နောက်မှာ ထားလေ့ရှိတယ်။",
+        "descriptionEn": "Pattern — kira (it is said) • appeva nāma (hopefully/perhaps) • aho/sādhu/vata (exclamations) • nūna (surely) • maññe (I suppose)\nRule — Exclamations open the clause; kira and nūna generally take second position.",
+        "vocabList": [
+          {
+            "paliMm": "ပုရာ ကိရ ဗာရာဏသိယံ ဓမ္မိကော ရာဇာ အဟောသိ။",
+            "paliRoman": "Purā kira bārāṇasiyaṃ dhammiko rājā ahosi.",
+            "translateMm": "ဟိုးအရင်တုန်းက ဗာရာဏသီမှာ တရားစောင့်တဲ့ ဘုရင်တစ်ပါး ရှိခဲ့ဖူးတယ်တဲ့။ (ကိရ)",
+            "translateEn": "Long ago, it is said, there was a righteous king in Benares."
+          },
+          {
+            "paliMm": "အပ္ပေဝ နာမ မယံ သန္တိံ လဘေယျာမ။",
+            "paliRoman": "Appeva nāma mayaṃ santiṃ labheyyāma.",
+            "translateMm": "ငါတို့ ငြိမ်းချမ်းမှု ရကောင်းရနိုင်ပါတယ်။ (အပ္ပေဝ နာမ)",
+            "translateEn": "Perhaps we may attain peace."
+          },
           {
             "paliMm": "အဟော ဗုဒ္ဓဿ ဓမ္မော အတိဝိယ ဂမ္ဘီရော။",
             "paliRoman": "Aho buddhassa dhammo ativiya gambhīro.",
-            "translateMm": "ဩော် မြတ်စွာဘုရား၏ တရားတော်သည် အလွန်နက်နဲပေစွ။ (အဟော — အံ့ဩချီးမွမ်း)",
-            "translateEn": "Oh, how exceedingly profound is the Buddha's Dhamma!"
+            "translateMm": "အို မြတ်စွာဘုရားရဲ့ တရားတော်က အရမ်းကို နက်နဲတာပဲ။ (အဟော)",
+            "translateEn": "Oh, how profoundly deep is the Buddha's Dhamma!"
           },
           {
             "paliMm": "သာဓု ဝတ ဘော သုဘာသိတံ ဝစနံ။",
             "paliRoman": "Sādhu vata bho subhāsitaṃ vacanaṃ.",
-            "translateMm": "ကောင်းလေစွတကား၊ ကောင်းစွာဆိုအပ်သော စကားပေတည်း။ (သာဓု ဝတ)",
+            "translateMm": "ကောင်းလိုက်တာဗျာ၊ တကယ်ကောင်းတဲ့ စကားပဲ။ (သာဓု ဝတ)",
             "translateEn": "Well spoken indeed, good friend!"
-          },
-          {
-            "paliMm": "ပုရာ ကိရ ဗာရာဏသိယံ ဓမ္မိကော ရာဇာ အဟောသိ။",
-            "paliRoman": "Purā kira bārāṇasiyaṃ dhammiko rājā ahosi.",
-            "translateMm": "ရှေးအခါက ဗာရာဏသီပြည်၌ တရားစောင့်သော မင်းတစ်ပါး ရှိခဲ့ဖူးသတတ်။ (ကိရ — တစ်ဆင့်ကြား)",
-            "translateEn": "In times past, it is said, there was a righteous king in Benares."
-          },
-          {
-            "paliMm": "အပ္ပေဝ နာမ မယံ ဓမ္မံ အဓိဂစ္ဆေယျာမ။",
-            "paliRoman": "Appeva nāma mayaṃ dhammaṃ adhigaccheyyāma.",
-            "translateMm": "ငါတို့သည် တရားထူးကို ရကောင်းရရာ၏။ (အပ္ပေဝ နာမ + သတ္တမီ — မျှော်လင့်)",
-            "translateEn": "Perhaps we may realize the Dhamma."
           },
           {
             "paliMm": "သော နူန အဇ္ဇ ဝိဟာရံ အာဂမိဿတိ။",
             "paliRoman": "So nūna ajja vihāraṃ āgamissati.",
-            "translateMm": "သူသည် ယနေ့ ကျောင်းသို့ ဧကန် လာပေလိမ့်မည်။ (နူန — ခန့်မှန်းသေချာ)",
+            "translateMm": "သူ ဒီနေ့ ကျောင်းကို သေချာပေါက် လာလိမ့်မယ်။ (နူန)",
             "translateEn": "Surely he will come to the monastery today."
-          },
-          {
-            "paliMm": "ယံ နူနာဟံ ဘာဝနံ ဘာဝေယျံ။",
-            "paliRoman": "Yaṃ nūnāhaṃ bhāvanaṃ bhāveyyaṃ.",
-            "translateMm": "ငါသည် ဘာဝနာပွားများရမူ ကောင်းလေစွ။ (ယံ နူန — မိမိကိုယ်ကို ဆုံးဖြတ်)",
-            "translateEn": "What if I were to practice meditation! (idiomatic resolve)"
           },
           {
             "paliMm": "သော မညေ ဣဒါနိ ဂေဟေ နတ္ထိ။",
             "paliRoman": "So maññe idāni gehe natthi.",
-            "translateMm": "သူသည် ယခုအခါ အိမ်၌ မရှိဟု ငါထင်မိ၏။ (မညေ — ထင်မိ၏)",
+            "translateMm": "သူ အခု အိမ်မှာ မရှိလောက်ဘူး ထင်တယ်။ (မညေ)",
             "translateEn": "I suppose he is not at home right now."
           }
         ]
       },
       {
-        "titleMm": "တတိယအဆင့် (၃) — အတိုင်းအရှည်နှင့် ဥပမာဝါကျ",
-        "titleEn": "Level 3 (3) — Extent Clauses & Similes",
-        "descriptionMm": "ပုံစံ — (၁) အတိုင်းအရှည်: ယာဝ... တာဝ... (အကြင်မျှ... ထိုမျှ...) • ယာဝ... (တိုင်အောင်)  |  (၂) ဥပမာ: ... ဝိယ / ဣဝ (ကဲ့သို့) • ယထာ... တထာ... (အကြင်သို့... ထိုသို့...)\nလိုရင်းစည်းမျဉ်း — 'ဝိယ / ဣဝ' သည် မိမိနှိုင်းယှဉ်သော ဥပမာပုဒ်၏ နောက်တွင် ကပ်၍လိုက်ရသည်။",
-        "descriptionEn": "Pattern — (1) Extent: yāva... tāva... (as long/far as... so long/far...)  |  (2) Similes: X viya / iva (like X) • yathā... tathā... (just as... so...)\nKey Rule — Place viya/iva directly after the object of comparison; pair yāva with tāva and yathā with tathā.",
+        "titleMm": "၄။ ယာဝ-တာဝနှင့် ဥပမာ (ဝိယ၊ ယထာ-တထာ) ဝါကျ",
+        "titleEn": "4. Extent (Yāva–Tāva) & Simile Clauses",
+        "level": "advanced",
+        "descriptionMm": "ပုံစံ — (၁) ယာဝ... တာဝ... (...သလောက် / ...တဲ့အထိ)  |  (၂) ... ဝိယ / ဣဝ (...လိုပဲ)  |  (၃) ယထာ... တထာ... (...သလိုပဲ ...)\nမှတ်ရန် — 'ဝိယ / ဣဝ' ကို နှိုင်းယှဉ်တဲ့ပုဒ်ရဲ့ နောက်မှာ ကပ်ထားရမယ်။",
+        "descriptionEn": "Pattern — (1) yāva... tāva... (as long as / until)  |  (2) X viya / iva (like X)  |  (3) yathā... tathā... (just as... so...)\nRule — Place viya/iva directly after the word being compared.",
         "vocabList": [
           {
             "paliMm": "ယာဝ ဇီဝါမိ၊ တာဝ သီလံ ရက္ခိဿာမိ။",
             "paliRoman": "Yāva jīvāmi, tāva sīlaṃ rakkhissāmi.",
-            "translateMm": "ငါ အသက်ရှင်သမျှ ကာလပတ်လုံး သီလကို စောင့်ထိန်းမည်။ (ယာဝ... တာဝ)",
-            "translateEn": "As long as I live, so long will I guard virtue."
+            "translateMm": "ငါ အသက်ရှင်နေသမျှ ကာလပတ်လုံး သီလစောင့်သွားမယ်။ (ယာဝ... တာဝ)",
+            "translateEn": "As long as I live, I will guard virtue."
           },
           {
             "paliMm": "တွံ ဣဓ တာဝ တိဋ္ဌ၊ ယာဝ အဟံ ပစ္စာဂစ္ဆာမိ။",
             "paliRoman": "Tvaṃ idha tāva tiṭṭha, yāva ahaṃ paccāgacchāmi.",
-            "translateMm": "ငါ ပြန်လာသည့်တိုင်အောင် သင် ဤနေရာ၌ ခေတ္တနေဦးလော့။ (တာဝ... ယာဝ)",
+            "translateMm": "ငါ ပြန်လာတဲ့အထိ မင်း ဒီမှာ ခဏစောင့်နေဦးနော်။ (တာဝ... ယာဝ)",
             "translateEn": "Wait here for a moment until I return."
           },
           {
             "paliMm": "ပုဏ္ဏစန္ဒော ဝိယ ဗုဒ္ဓဿ မုခံ သောဘတိ။",
             "paliRoman": "Puṇṇacando viya buddhassa mukhaṃ sobhati.",
-            "translateMm": "ပြည့်ဝန်းသော လမင်းကဲ့သို့ မြတ်စွာဘုရား၏ မျက်နှာတော်သည် တင့်တယ်တော်မူ၏။ (ဝိယ)",
+            "translateMm": "လပြည့်ဝန်းကြီးလိုပဲ မြတ်စွာဘုရားရဲ့ မျက်နှာတော်က ကြည်လင်တင့်တယ်နေတယ်။ (ဝိယ)",
             "translateEn": "Like the full moon, the Buddha's face shines radiantly."
           },
           {
             "paliMm": "ပဒုမံ ဥဒကေန ဣဝ ပဏ္ဍိတော ပါပေန န လိပ္ပတိ။",
             "paliRoman": "Padumaṃ udakena iva paṇḍito pāpena na lippati.",
-            "translateMm": "ကြာပန်းသည် ရေဖြင့် မလိမ်းကျံသကဲ့သို့ ပညာရှိသည် မကောင်းမှုဖြင့် မလိမ်းကျံ။ (ဣဝ)",
-            "translateEn": "Just as a lotus is unstained by water, the wise are unstained by evil."
-          },
-          {
-            "paliMm": "ယထာ မာတာ ပုတ္တံ ရက္ခတိ၊ တထာ သဗ္ဗသတ္တေသု မေတ္တံ ဘာဝေယျ။",
-            "paliRoman": "Yathā mātā puttaṃ rakkhati, tathā sabbasattesu mettaṃ bhāveyya.",
-            "translateMm": "မိခင်သည် သားကို စောင့်ရှောက်သကဲ့သို့ သတ္တဝါအားလုံးအပေါ် မေတ္တာပွားများရာ၏။ (ယထာ... တထာ)",
-            "translateEn": "Just as a mother protects her child, so should one cultivate loving-kindness toward all beings."
+            "translateMm": "ကြာပန်းမှာ ရေမတင်သလိုပဲ ပညာရှိမှာ မကောင်းမှု မကပ်ငြိဘူး။ (ဣဝ)",
+            "translateEn": "Just as water does not cling to a lotus, evil does not stain the wise."
           },
           {
             "paliMm": "ယထာ ဗီဇံ ရောပေတိ၊ တထာ ဖလံ လဘတိ။",
             "paliRoman": "Yathā bījaṃ ropeti, tathā phalaṃ labhati.",
-            "translateMm": "အကြင်သို့ မျိုးစေ့ကို စိုက်ပျိုး၏၊ ထိုသို့ပင် အသီးအနှံကို ရ၏။",
-            "translateEn": "As one sows the seed, so does one reap the fruit."
+            "translateMm": "ဘယ်လိုမျိုးစေ့ စိုက်သလဲဆိုတဲ့အတိုင်း အဲဒီလိုအသီးပဲ ပြန်ရတယ်။ (ယထာ... တထာ)",
+            "translateEn": "As you sow the seed, so you reap the fruit."
           },
           {
-            "paliMm": "န ဟိ ဓမ္မေန သမော အညော မိတ္တော အတ္ထိ။",
-            "paliRoman": "Na hi dhammena samo añño mitto atthi.",
-            "translateMm": "တရားတော်နှင့် တူသော အခြားမိတ်ဆွေမည်သည် မရှိပေ။ (သမော — တူသော)",
-            "translateEn": "Indeed, there is no other friend equal to the Dhamma."
+            "paliMm": "ယထာ အာစရိယော ဝဒတိ၊ တထာ သိဿာ ကရောန္တိ။",
+            "paliRoman": "Yathā ācariyo vadati, tathā sissā karonti.",
+            "translateMm": "ဆရာပြောတဲ့အတိုင်း တပည့်တွေက လိုက်လုပ်ကြတယ်။",
+            "translateEn": "The students do just as the teacher says."
           }
         ]
       },
       {
-        "titleMm": "တတိယအဆင့် (၄) — အကြောင်းပြ၊ သက်သေပြနှင့် ပိဋကတ်အထူးအသုံး",
-        "titleEn": "Level 3 (4) — Reasoning Clauses & Tipiṭaka Idioms",
-        "descriptionMm": "ပုံစံ — (၁) အကြောင်းပြ: ယသ္မာ... တသ္မာ... • တေန (ထို့ကြောင့်) • ဟိ / တထာ ဟိ (မှန်၏)  |  (၂) ပိဋကတ်အသုံး: အဋ္ဌာနမေတံ (မဖြစ်နိုင်) • ဌာနံ ခေါ ဧတံ (ဖြစ်နိုင်၏) • န ပတိရူပံ (မသင့်လျော်) • အလံ (တော်ပြီ/အကျိုးမရှိ) • ဟန္ဒ (တိုက်တွန်း — ကဲ...)\nလိုရင်းစည်းမျဉ်း — ဤဝါကျပုံစံများကို သိထားလျှင် သုတ္တန်နှင့် အဋ္ဌကထာ စာပိုဒ်များကို ဖတ်ရှုနားလည်ရန် များစွာလွယ်ကူလာသည်။",
-        "descriptionEn": "Pattern — (1) Reasoning: yasmā... tasmā, tena, tathā hi  |  (2) Tipiṭaka idioms: aṭṭhānametaṃ (impossible), ṭhānaṃ kho etaṃ (possible), na patirūpaṃ (improper), alaṃ (enough), handa (come now!)\nKey Rule — These idiomatic discourse frames appear throughout the Nikāyas and commentaries.",
+        "titleMm": "၅။ အဋ္ဌာနမေတံ၊ ဟေတု၊ အလံနှင့် သမာသ်/တဒ္ဓိတ်ဝါကျ",
+        "titleEn": "5. Idiomatic Clauses, Compounds & Derivatives",
+        "level": "advanced",
+        "descriptionMm": "ပုံစံ — အဋ္ဌာနမေတံ (မဖြစ်နိုင်ဘူး) • န ပတိရူပံ (မသင့်တော်ဘူး) • တေန / တထာ ဟိ (ဒါကြောင့် / မှန်တယ်) • အလံ (တော်ပြီ) • ဟန္ဒ (ကဲ...) • သမာသ်/တဒ္ဓိတ်ပုဒ်တွဲဝါကျ\nမှတ်ရန် — ပိဋကတ်စာပေမှာ အတွေ့ရများတဲ့ အထူးဝါကျပုံစံတွေနဲ့ သမာသ်/တဒ္ဓိတ်ပုဒ်တွေကို ကျစ်ကျစ်လျစ်လျစ် တွဲရေးနည်းဖြစ်တယ်။",
+        "descriptionEn": "Pattern — aṭṭhānametaṃ (impossible) • na patirūpaṃ (improper) • tena / tathā hi (therefore / indeed) • alaṃ (enough) • handa (come now!) • Samāsa & Taddhita in prose\nRule — Use these Tipiṭaka idioms together with compounds and derivatives for natural advanced Pāḷi.",
         "vocabList": [
-          {
-            "paliMm": "ယသ္မာ သော အပ္ပမတ္တော ဝိဟရတိ၊ တသ္မာ သန္တိံ ပါပုဏာတိ။",
-            "paliRoman": "Yasmā so appamatto viharati, tasmā santiṃ pāpuṇāti.",
-            "translateMm": "သူသည် မမေ့မလျော့ နေထိုင်သောကြောင့် ငြိမ်းအေးမှုသို့ ရောက်၏။ (ယသ္မာ... တသ္မာ)",
-            "translateEn": "Because he dwells diligently, therefore he attains peace."
-          },
-          {
-            "paliMm": "ဓမ္မော ရက္ခိတဗ္ဗော၊ တထာ ဟိ ဓမ္မော ရက္ခိတော သုခမာဝဟတိ။",
-            "paliRoman": "Dhammo rakkhitabbo, tathā hi dhammo rakkhito sukhamāvahati.",
-            "translateMm": "တရားကို စောင့်ရှောက်အပ်၏၊ မှန်၏ — စောင့်ရှောက်အပ်သောတရားသည် ချမ်းသာကို ဆောင်၏။ (တထာ ဟိ)",
-            "translateEn": "The Dhamma should be guarded; indeed, the Dhamma well-guarded brings happiness."
-          },
           {
             "paliMm": "အဋ္ဌာနမေတံ ယံ ကုသလံ ကမ္မံ ဒုက္ခံ ဖလံ ဒဒေယျ။",
             "paliRoman": "Aṭṭhānametaṃ yaṃ kusalaṃ kammaṃ dukkhaṃ phalaṃ dadeyya.",
-            "translateMm": "ကုသိုလ်ကံသည် ဆင်းရဲအကျိုးကို ပေးရာ၏ဟူသော ဤအကြောင်းသည် မဖြစ်နိုင်။ (အဋ္ဌာနမေတံ)",
+            "translateMm": "ကုသိုလ်ကံက ဆင်းရဲတဲ့အကျိုး ပေးမယ်ဆိုတာ ဘယ်လိုမှ မဖြစ်နိုင်ဘူး။ (အဋ္ဌာနမေတံ)",
             "translateEn": "It is impossible that a wholesome deed should yield a painful result."
-          },
-          {
-            "paliMm": "ဌာနံ ခေါ ဧတံ ဝိဇ္ဇတိ ယံ သိဿော ဝီရိယေန ပဏ္ဍိတော ဘဝေယျ။",
-            "paliRoman": "Ṭhānaṃ kho etaṃ vijjati yaṃ sisso vīriyena paṇḍito bhaveyya.",
-            "translateMm": "တပည့်သည် ဝီရိယဖြင့် ပညာရှိဖြစ်နိုင်၏ဟူသော အကြောင်းသည် ဖြစ်နိုင်၏။ (ဌာနံ ခေါ ဧတံ)",
-            "translateEn": "It is indeed possible that a student becomes wise through effort."
           },
           {
             "paliMm": "န ခေါ ပနေတံ ပတိရူပံ ယံ တွံ ပမတ္တော ဝိဟရေယျာသိ။",
             "paliRoman": "Na kho panetaṃ patirūpaṃ yaṃ tvaṃ pamatto vihareyyāsi.",
-            "translateMm": "သင် မေ့လျော့စွာ နေထိုင်ခြင်းသည် မသင့်လျော်ပေ။ (န ခေါ ပနေတံ ပတိရူပံ)",
-            "translateEn": "It is truly not fitting that you should live heedlessly."
+            "translateMm": "မင်း ပေါ့ပေါ့ဆဆ နေနေတာက တကယ် မသင့်တော်ဘူး။ (န ပတိရူပံ)",
+            "translateEn": "It is really not fitting for you to live heedlessly."
           },
           {
             "paliMm": "အလံ တေ သောကေန၊ အပ္ပမာဒေန ဓမ္မံ စရ။",
             "paliRoman": "Alaṃ te sokena, appamādena dhammaṃ cara.",
-            "translateMm": "သင့်အဖို့ စိုးရိမ်ပူဆွေးနေခြင်းဖြင့် အကျိုးမရှိ (တော်ပြီ)၊ မမေ့မလျော့ တရားကျင့်လော့။ (အလံ)",
-            "translateEn": "Enough of your sorrow; practice the Dhamma with diligence."
+            "translateMm": "မင်း စိတ်ပူနေတာ တော်ပါတော့၊ မမေ့မလျော့ တရားသာ ကျင့်ပါ။ (အလံ)",
+            "translateEn": "Enough of your sorrow; practice the Dhamma diligently."
           },
           {
             "paliMm": "ဟန္ဒ ဒါနိ မယံ ဂစ္ဆာမ၊ ဗဟုကိစ္စာ မယံ။",
             "paliRoman": "Handa dāni mayaṃ gacchāma, bahukiccā mayaṃ.",
-            "translateMm": "ကဲ ယခုအခါ ငါတို့ သွားကြစို့၊ ငါတို့သည် ကိစ္စများကြကုန်၏။ (ဟန္ဒ — တိုက်တွန်း)",
-            "translateEn": "Come now, let us go; we have many duties."
-          }
-        ]
-      },
-      {
-        "titleMm": "တတိယအဆင့် (၅) — သမာသ်/တဒ္ဓိတ်ဖြင့် စာပိုဒ်တို ရေးကျင့်နည်း",
-        "titleEn": "Level 3 (5) — Short Compositions with Compounds & Derivatives",
-        "descriptionMm": "ပုံစံ — သမာသ်ပုဒ် (ကလျာဏမိတ္တော၊ ဗုဒ္ဓဝစနံ၊ ယထာဘူတံ) နှင့် တဒ္ဓိတ်ပုဒ် (မနုဿတ္တံ၊ ပညဝါ၊ သီလဝါ) တို့ကို ဝါကျ ၃–၄ ကြောင်းတွဲ စာပိုဒ်တိုအဖြစ် ရေးဖွဲ့ခြင်း\nလိုရင်းစည်းမျဉ်း — ဝါကျရှည်မဖြစ်အောင် ပုဒ်နှစ်ခုကို သမာသ်စပ်၍လည်းကောင်း၊ တဒ္ဓိတ်ပုဒ်ဖြင့်လည်းကောင်း ကျစ်ကျစ်လျစ်လျစ် ရေးသားနိုင်သည်။",
-        "descriptionEn": "Pattern — Weaving Samāsa compounds and Taddhita derivatives into cohesive 3–4 sentence compositions\nKey Rule — Compounds and secondary derivatives make Pāḷi prose concise, natural, and idiomatic.",
-        "vocabList": [
-          {
-            "paliMm": "မနုဿတ္တံ ဒုလ္လဘံ ဟောတိ။ တသ္မာ ပညဝါ ပုရိသော အပ္ပမာဒေန ပဉ္စသီလံ ရက္ခတိ။ ယော သီလဝါ ဟောတိ၊ သော ဣဓ စ ပရတ္ထ စ သုခပ္ပတ္တော ဟောတိ။",
-            "paliRoman": "Manussattaṃ dullabhaṃ hoti. Tasmā paññavā puriso appamādena pañcasīlaṃ rakkhati. Yo sīlavā hoti, so idha ca parattha ca sukhappatto hoti.",
-            "translateMm": "【လူ့ဘဝနှင့် သီလ】 လူ့အဖြစ်သည် ရခဲ၏။ ထို့ကြောင့် ပညာရှိသောသူသည် မမေ့မလျော့ ငါးပါးသီလကို စောင့်ထိန်း၏။ သီလရှိသူသည် ဤဘဝ၌ရော တမလွန်၌ပါ ချမ်းသာသို့ ရောက်၏။",
-            "translateEn": "[Human Life & Virtue] Human birth is rare. Therefore, a wise person diligently guards the Five Precepts. Whoever is virtuous attains happiness both here and hereafter."
+            "translateMm": "ကဲ အခု ငါတို့ သွားကြစို့၊ ငါတို့မှာ အလုပ်တွေ အများကြီး ရှိသေးတယ်။ (ဟန္ဒ)",
+            "translateEn": "Come now, let us go; we have many things to do."
           },
           {
-            "paliMm": "ကလျာဏမိတ္တော သဒါ ဟိတဝစနံ ဘာသတိ။ သော သုခဒုက္ခေသု မိတ္တံ န ဇဟတိ။ တသ္မာ သပ္ပုရိသာ ကလျာဏမိတ္တံ ဘဇန္တိ၊ ပါပမိတ္တံ ပန ပရိဝဇ္ဇေန္တိ။",
-            "paliRoman": "Kalyāṇamitto sadā hitavacanaṃ bhāsati. So sukhadukkhesu mittaṃ na jahati. Tasmā sappurisā kalyāṇamittaṃ bhajanti, pāpamittaṃ pana parivajjenti.",
-            "translateMm": "【မိတ်ဆွေကောင်း】 မိတ်ဆွေကောင်းသည် အခါခပ်သိမ်း အကျိုးရှိသောစကားကို ပြော၏။ ချမ်းသာဆင်းရဲတို့၌ မိတ်ဆွေကို မစွန့်ပစ်။ ထို့ကြောင့် သူတော်ကောင်းတို့သည် မိတ်ဆွေကောင်းကို ပေါင်းဖော်၍ မိတ်ဆွေယုတ်ကိုမူ ရှောင်ကြဉ်ကြကုန်၏။",
-            "translateEn": "[A Noble Friend] A good friend always speaks beneficial words and never abandons a friend in joy or sorrow. Therefore, virtuous people associate with good friends and avoid bad ones."
+            "paliMm": "မနုဿတ္တံ ဒုလ္လဘံ ဟောတိ၊ တသ္မာ ပညဝါ ပုရိသော ပဉ္စသီလံ ရက္ခတိ။",
+            "paliRoman": "Manussattaṃ dullabhaṃ hoti, tasmā paññavā puriso pañcasīlaṃ rakkhati.",
+            "translateMm": "လူ့ဘဝဆိုတာ ရခဲတယ်၊ ဒါကြောင့် ပညာရှိတဲ့သူက ငါးပါးသီလ စောင့်ထိန်းတယ်။ (တဒ္ဓိတ် + သမာသ်)",
+            "translateEn": "Human birth is rare; therefore, a wise person guards the Five Precepts."
           },
           {
-            "paliMm": "တိပိဋကံ ဗုဒ္ဓဝစနဿ နိဓိ ဟောတိ။ ယော ပါဠိဘာသံ သက္ကစ္စံ သိက္ခတိ၊ သော ဓမ္မဒေသနံ ယထာဘူတံ ဗုဇ္ဈတိ။ တသ္မာ မယံ ယထာဗလံ ပါဠိဘာသံ ဥဂ္ဂဏှာမ။",
-            "paliRoman": "Tipiṭakaṃ buddhavacanassa nidhi hoti. Yo pāḷibhāsaṃ sakkaccaṃ sikkhati, so dhammadesanaṃ yathābhūtaṃ bujjhati. Tasmā mayaṃ yathābalaṃ pāḷibhāsaṃ uggaṇhāma.",
-            "translateMm": "【ပိဋကတ်နှင့် ပါဠိဘာသာ】 ပိဋကတ်သုံးပုံသည် ဘုရားဟောတရားတော်၏ ရတနာသိုက် ဖြစ်၏။ ပါဠိဘာသာကို ရိုသေစွာ လေ့လာသူသည် တရားဒေသနာကို ဟုတ်တိုင်းမှန်စွာ သိမြင်၏။ ထို့ကြောင့် ငါတို့သည် အစွမ်းရှိသမျှ ပါဠိဘာသာကို သင်ယူကြကုန်၏။",
-            "translateEn": "[The Tipiṭaka & Pāḷi] The Tipiṭaka is the treasury of the Buddha's word. Whoever studies Pāḷi carefully understands the Dhamma teaching as it truly is. Therefore, we study Pāḷi to the best of our ability."
-          },
-          {
-            "paliMm": "အမှာကံ ဝိဟာရော ဥပနဂရံ တိဋ္ဌတိ။ တတ္ထ သီလသမ္ပန္နာ ဘိက္ခဝေါ ရတ္တိန္ဒိဝံ ဘာဝနံ ဘာဝေန္တိ။ ဥပါသကာ ပစ္ဆာဘတ္တံ ဝိဟာရံ အာဂန္တွာ သဒ္ဓမ္မံ သုဏန္တိ။",
-            "paliRoman": "Amhākaṃ vihāro upanagaraṃ tiṭṭhati. Tattha sīlasampannā bhikkhavo rattindivaṃ bhāvanaṃ bhāventi. Upāsakā pacchābhattaṃ vihāraṃ āgantvā saddhammaṃ suṇanti.",
-            "translateMm": "【ငါတို့ကျောင်းတိုက်】 ငါတို့၏ ကျောင်းတိုက်သည် မြို့အနီး၌ တည်ရှိ၏။ ထိုကျောင်း၌ သီလနှင့်ပြည့်စုံသော ရဟန်းတို့သည် နေ့ညမပြတ် ဘာဝနာပွားများကြကုန်၏။ ဥပါသကာတို့သည် မွန်းလွဲအခါ ကျောင်းသို့လာ၍ သူတော်ကောင်းတရားကို နာကြားကြကုန်၏။",
-            "translateEn": "[Our Monastery] Our monastery stands near the city. There, virtuous monks cultivate meditation night and day. In the afternoon, lay devotees come to listen to the true Dhamma."
-          },
-          {
-            "paliMm": "မာတာပိတရော ပုတ္တဓီတာနံ ပူဇနီယာ ဟောန္တိ။ ကတညူ ပုတ္တော ယာဝဇီဝံ မာတာပိတရော ဥပဋ္ဌဟတိ။ တေန ကုသလကမ္မေန သော ဒေဝမနုဿာနံ ပိယော ဟောတိ။",
-            "paliRoman": "Mātāpitaro puttadhītānaṃ pūjanīyā honti. Kataññū putto yāvajīvaṃ mātāpitaro upaṭṭhahati. Tena kusalakammena so devamanussānaṃ piyo hoti.",
-            "translateMm": "【မိဘကျေးဇူး】 မိဘနှစ်ပါးတို့သည် သားသမီးတို့၏ ပူဇော်ထိုက်သူများ ဖြစ်ကုန်၏။ ကျေးဇူးသိတတ်သော သားသည် အသက်ထက်ဆုံး မိဘနှစ်ပါးကို လုပ်ကျွေးပြုစု၏။ ထိုကုသိုလ်ကံကြောင့် သူသည် နတ်လူတို့၏ ချစ်ခင်မြတ်နိုးခြင်းကို ခံရ၏။",
-            "translateEn": "[Gratitude to Parents] Parents are worthy of honor by their children. A grateful child cares for his parents for as long as life lasts. Through that wholesome deed, he becomes dear to gods and humans."
+            "paliMm": "ကလျာဏမိတ္တော သဒါ ဟိတဝစနံ ဘာသတိ၊ တထာ ဟိ သော သုခဒုက္ခေသု မိတ္တံ န ဇဟတိ။",
+            "paliRoman": "Kalyāṇamitto sadā hitavacanaṃ bhāsati, tathā hi so sukhadukkhesu mittaṃ na jahati.",
+            "translateMm": "မိတ်ဆွေကောင်းက အမြဲ အကျိုးရှိတဲ့စကားပဲ ပြောတယ်၊ မှန်တယ် — သူက ချမ်းသာဆင်းရဲ ဘယ်အချိန်မဆို သူငယ်ချင်းကို မထားခဲ့ဘူး။ (တထာ ဟိ + သမာသ်)",
+            "translateEn": "A noble friend always speaks beneficial words; indeed, he never abandons a friend in joy or hardship."
           }
         ]
       }

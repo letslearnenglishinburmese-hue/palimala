@@ -1,0 +1,45 @@
+{
+  "titleMm": "၄။ ယာဝ-တာဝနှင့် ဥပမာ (ဝိယ၊ ယထာ-တထာ) ဝါကျ",
+  "titleEn": "4. Extent (Yāva–Tāva) & Simile Clauses",
+  "level": "advanced",
+  "descriptionMm": "ပုံစံ — (၁) ယာဝ... တာဝ... (...သလောက် / ...တဲ့အထိ)  |  (၂) ... ဝိယ / ဣဝ (...လိုပဲ)  |  (၃) ယထာ... တထာ... (...သလိုပဲ ...)\nမှတ်ရန် — 'ဝိယ / ဣဝ' ကို နှိုင်းယှဉ်တဲ့ပုဒ်ရဲ့ နောက်မှာ ကပ်ထားရမယ်။",
+  "descriptionEn": "Pattern — (1) yāva... tāva... (as long as / until)  |  (2) X viya / iva (like X)  |  (3) yathā... tathā... (just as... so...)\nRule — Place viya/iva directly after the word being compared.",
+  "vocabList": [
+    {
+      "paliMm": "ယာဝ ဇီဝါမိ၊ တာဝ သီလံ ရက္ခိဿာမိ။",
+      "paliRoman": "Yāva jīvāmi, tāva sīlaṃ rakkhissāmi.",
+      "translateMm": "ငါ အသက်ရှင်နေသမျှ ကာလပတ်လုံး သီလစောင့်သွားမယ်။ (ယာဝ... တာဝ)",
+      "translateEn": "As long as I live, I will guard virtue."
+    },
+    {
+      "paliMm": "တွံ ဣဓ တာဝ တိဋ္ဌ၊ ယာဝ အဟံ ပစ္စာဂစ္ဆာမိ။",
+      "paliRoman": "Tvaṃ idha tāva tiṭṭha, yāva ahaṃ paccāgacchāmi.",
+      "translateMm": "ငါ ပြန်လာတဲ့အထိ မင်း ဒီမှာ ခဏစောင့်နေဦးနော်။ (တာဝ... ယာဝ)",
+      "translateEn": "Wait here for a moment until I return."
+    },
+    {
+      "paliMm": "ပုဏ္ဏစန္ဒော ဝိယ ဗုဒ္ဓဿ မုခံ သောဘတိ။",
+      "paliRoman": "Puṇṇacando viya buddhassa mukhaṃ sobhati.",
+      "translateMm": "လပြည့်ဝန်းကြီးလိုပဲ မြတ်စွာဘုရားရဲ့ မျက်နှာတော်က ကြည်လင်တင့်တယ်နေတယ်။ (ဝိယ)",
+      "translateEn": "Like the full moon, the Buddha's face shines radiantly."
+    },
+    {
+      "paliMm": "ပဒုမံ ဥဒကေန ဣဝ ပဏ္ဍိတော ပါပေန န လိပ္ပတိ။",
+      "paliRoman": "Padumaṃ udakena iva paṇḍito pāpena na lippati.",
+      "translateMm": "ကြာပန်းမှာ ရေမတင်သလိုပဲ ပညာရှိမှာ မကောင်းမှု မကပ်ငြိဘူး။ (ဣဝ)",
+      "translateEn": "Just as water does not cling to a lotus, evil does not stain the wise."
+    },
+    {
+      "paliMm": "ယထာ ဗီဇံ ရောပေတိ၊ တထာ ဖလံ လဘတိ။",
+      "paliRoman": "Yathā bījaṃ ropeti, tathā phalaṃ labhati.",
+      "translateMm": "ဘယ်လိုမျိုးစေ့ စိုက်သလဲဆိုတဲ့အတိုင်း အဲဒီလိုအသီးပဲ ပြန်ရတယ်။ (ယထာ... တထာ)",
+      "translateEn": "As you sow the seed, so you reap the fruit."
+    },
+    {
+      "paliMm": "ယထာ အာစရိယော ဝဒတိ၊ တထာ သိဿာ ကရောန္တိ။",
+      "paliRoman": "Yathā ācariyo vadati, tathā sissā karonti.",
+      "translateMm": "ဆရာပြောတဲ့အတိုင်း တပည့်တွေက လိုက်လုပ်ကြတယ်။",
+      "translateEn": "The students do just as the teacher says."
+    }
+  ]
+}

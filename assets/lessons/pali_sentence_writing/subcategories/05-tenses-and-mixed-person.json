@@ -1,0 +1,45 @@
+{
+  "titleMm": "၅။ အာချာတ်ဝိဘတ် ၅ မျိုးနှင့် ပုရိသ်ယှက်ဝါကျ",
+  "titleEn": "5. Five Verb Tenses & Mixed Subjects",
+  "level": "beginner",
+  "descriptionMm": "ပုံစံ — ပစ္စုပ္ပန် (-တိ) • အတိတ် (-ဣ) • အနာဂတ် (-ဣဿတိ) • အမိန့် (-ဟိ/-တု) • အကြံပြု (-ေယျ)  |  ပုရိသ်ယှက်: အဟံ ပါရင် '-မ'၊ တွံ ပါရင် '-ထ'\nမှတ်ရန် — ကတ္တားနှစ်ယောက်တွဲရေးတဲ့အခါ 'ငါ' ပါရင် အမြဲ '-မ' နဲ့ဆုံးပြီး၊ 'မင်းနဲ့သူ' တွဲရင် '-ထ' နဲ့ ဆုံးရမယ်။",
+  "descriptionEn": "Pattern — Present (-ti) • Past (-i) • Future (-issati) • Imperative (-hi/-tu) • Optative (-eyya)  |  Mixed: any + ahaṃ → -ma; 3rd + tvaṃ → -tha\nRule — In compound subjects, 1st person overrides 2nd, and 2nd overrides 3rd.",
+  "vocabList": [
+    {
+      "paliMm": "အဟံ ဟိယျော ဝိဟာရံ အဂစ္ဆိံ။",
+      "paliRoman": "Ahaṃ hiyyo vihāraṃ agacchiṃ.",
+      "translateMm": "ငါ မနေ့က ကျောင်းကို သွားခဲ့တယ်။ (အတိတ်)",
+      "translateEn": "I went to the monastery yesterday. (Past)"
+    },
+    {
+      "paliMm": "အဟံ သွေ အာစရိယံ ဝန္ဒိဿာမိ။",
+      "paliRoman": "Ahaṃ sve ācariyaṃ vandissāmi.",
+      "translateMm": "ငါ မနက်ဖြန် ဆရာ့ကို သွားကန်တော့မယ်။ (အနာဂတ်)",
+      "translateEn": "I will pay respects to the teacher tomorrow. (Future)"
+    },
+    {
+      "paliMm": "တွံ သဒါ သစ္စံ ဘာသာဟိ။",
+      "paliRoman": "Tvaṃ sadā saccaṃ bhāsāhi.",
+      "translateMm": "မင်း အမြဲတမ်း အမှန်အတိုင်းပဲ ပြောပါ။ (အမိန့်/တိုက်တွန်း)",
+      "translateEn": "Always speak the truth. (Imperative)"
+    },
+    {
+      "paliMm": "ပဏ္ဍိတော ကလျာဏမိတ္တံ ဘဇေယျ။",
+      "paliRoman": "Paṇḍito kalyāṇamittaṃ bhajeyya.",
+      "translateMm": "ပညာရှိဆိုတာ မိတ်ဆွေကောင်းနဲ့ပဲ ပေါင်းသင့်တယ်။ (အကြံပြု)",
+      "translateEn": "A wise person should associate with good friends. (Optative)"
+    },
+    {
+      "paliMm": "တွံ စ အဟံ စ ဝိဟာရံ ဂစ္ဆာမ။",
+      "paliRoman": "Tvaṃ ca ahaṃ ca vihāraṃ gacchāma.",
+      "translateMm": "မင်းရော ငါပါ ကျောင်းကို သွားကြမယ်။ (ပုရိသ်ယှက် — -မ)",
+      "translateEn": "Both you and I go to the monastery. (Mixed → 1st pl.)"
+    },
+    {
+      "paliMm": "သော စ တွံ စ ပုညံ ကရောထ။",
+      "paliRoman": "So ca tvaṃ ca puññaṃ karotha.",
+      "translateMm": "သူရော မင်းပါ ကုသိုလ်လုပ်ကြတယ်။ (ပုရိသ်ယှက် — -ထ)",
+      "translateEn": "Both he and you do good deeds. (Mixed → 2nd pl.)"
+    }
+  ]
+}

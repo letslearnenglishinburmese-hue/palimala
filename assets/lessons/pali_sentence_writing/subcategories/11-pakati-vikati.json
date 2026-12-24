@@ -1,0 +1,45 @@
+{
+  "titleMm": "၁။ ပကတိ-ဝိကတိပုဒ်ရေးနည်း",
+  "titleEn": "1. Predicate Complements (Pakati–Vikati)",
+  "level": "advanced",
+  "descriptionMm": "ပုံစံ — မူလပုဒ် (ပကတိ) + ပြောင်းလဲဖြစ်လာတဲ့ပုဒ် (ဝိကတိ — ဝိဘတ်တူ) + ဟောတိ / ကရောတိ\nမှတ်ရန် — 'ပညာရှိ ဖြစ်လာတယ်'၊ 'သားကို ပညာရှိဖြစ်အောင် လုပ်ပေးတယ်' လို ဝါကျတွေမှာ ပကတိပုဒ်နဲ့ ဝိကတိပုဒ် ဝိဘတ်တူအောင် ထားရမယ်။",
+  "descriptionEn": "Pattern — Base Noun (Pakati) + Resulting State (Vikati, same case) + hoti / karoti\nRule — The predicate complement matches the case of the noun it describes (nominative with hoti, accusative with karoti).",
+  "vocabList": [
+    {
+      "paliMm": "သိဿော ဝီရိယေန ပဏ္ဍိတော ဟောတိ။",
+      "paliRoman": "Sisso vīriyena paṇḍito hoti.",
+      "translateMm": "တပည့်က ကြိုးစားအားထုတ်လို့ ပညာရှိ ဖြစ်လာတယ်။",
+      "translateEn": "Through diligence, the student becomes wise."
+    },
+    {
+      "paliMm": "အာစရိယော ဗာလံ သိဿံ ပဏ္ဍိတံ ကရောတိ။",
+      "paliRoman": "Ācariyo bālaṃ sissaṃ paṇḍitaṃ karoti.",
+      "translateMm": "ဆရာက မသိနားမလည်တဲ့ တပည့်ကို ပညာရှိဖြစ်အောင် သင်ပေးတယ်။",
+      "translateEn": "The teacher makes an ignorant student wise."
+    },
+    {
+      "paliMm": "ရာဇာ တံ အမစ္စံ သေနာပတိံ အကာသိ။",
+      "paliRoman": "Rājā taṃ amaccaṃ senāpatiṃ akāsi.",
+      "translateMm": "ဘုရင်က အဲဒီအမတ်ကို စစ်သူကြီးအဖြစ် ခန့်လိုက်တယ်။",
+      "translateEn": "The king appointed that minister as commander."
+    },
+    {
+      "paliMm": "မနုဿာ တံ ဘိက္ခုံ မဟာထေရံ မညန္တိ။",
+      "paliRoman": "Manussā taṃ bhikkhuṃ mahātheraṃ maññanti.",
+      "translateMm": "လူတွေက အဲဒီဘုန်းကြီးကို မထေရ်ကြီးလို့ သတ်မှတ်ကြတယ်။",
+      "translateEn": "People regard that monk as a great elder."
+    },
+    {
+      "paliMm": "ခီရံ ဒဓိ ဟောတိ။",
+      "paliRoman": "Khīraṃ dadhi hoti.",
+      "translateMm": "နွားနို့က ဒိန်ချဉ် ဖြစ်သွားတယ်။",
+      "translateEn": "Milk turns into curd."
+    },
+    {
+      "paliMm": "သုဝဏ္ဏကာရော သုဝဏ္ဏံ အာဘရဏံ ကရောတိ။",
+      "paliRoman": "Suvaṇṇakāro suvaṇṇaṃ ābharaṇaṃ karoti.",
+      "translateMm": "ပန်းထိမ်ဆရာက ရွှေကို လက်ဝတ်ရတနာဖြစ်အောင် လုပ်တယ်။",
+      "translateEn": "The goldsmith turns gold into ornaments."
+    }
+  ]
+}

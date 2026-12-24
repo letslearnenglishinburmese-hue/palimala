@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T16:54:38.934615Z",
+  "version": "2026-12-24T01:58:58.395930Z",
   "datasets": [
     {
       "id": "nouns",
@@ -68,8 +68,8 @@
       "icon": "school_rounded",
       "asset": "assets/pali_data/pali_sentence_writing.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_sentence_writing.json",
-      "sha256": "c80b83dcfb5a77a9f228c8adb35af97492525ce81eb0e327248dff77c9c5585e",
-      "bytes": 74488
+      "sha256": "74b73efc39be8d61da0d6931fbd014dbd4c333d9ff423f71fcde989f53385e0a",
+      "bytes": 54038
     },
     {
       "id": "prefixes",

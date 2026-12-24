@@ -1,0 +1,45 @@
+{
+  "titleMm": "၂။ ကြိယာဝိသေသနပုဒ်ရေးနည်း",
+  "titleEn": "2. Adverbial Sentences",
+  "level": "advanced",
+  "descriptionMm": "ပုံစံ — ကတ္တား + ကြိယာဝိသေသန (နပုလ္လိင် -ံ / နိပါတ်) + ကံ + ကြိယာ\nမှတ်ရန် — 'မြန်မြန်၊ ဖြည်းဖြည်း၊ ကောင်းကောင်း၊ ရိုရိုသေသေ' စတဲ့ ကြိယာဝိသေသနတွေက လိင်၊ ဝုစ် မပြောင်းဘဲ ကြိယာရှေ့မှာ ထည့်ရေးရုံပဲ။",
+  "descriptionEn": "Pattern — Subject + Adverb (neuter acc. -ṃ or indeclinable) + Object + Verb\nRule — Manner adverbs usually take the invariable neuter singular -ṃ form.",
+  "vocabList": [
+    {
+      "paliMm": "သော သုဋ္ဌု ပါဠိဘာသံ ဘာသတိ။",
+      "paliRoman": "So suṭṭhu pāḷibhāsaṃ bhāsati.",
+      "translateMm": "သူ ပါဠိစကားကို ကောင်းကောင်း ပြောတတ်တယ်။",
+      "translateEn": "He speaks Pāḷi very well."
+    },
+    {
+      "paliMm": "ဘိက္ခု မုဒုကံ သနိကံ ဓမ္မံ ဒေသေတိ။",
+      "paliRoman": "Bhikkhu mudukaṃ sanikaṃ dhammaṃ deseti.",
+      "translateMm": "ဘုန်းကြီးက နူးနူးညံ့ညံ့ ဖြည်းဖြည်းလေး တရားဟောနေတယ်။",
+      "translateEn": "The monk teaches the Dhamma gently and calmly."
+    },
+    {
+      "paliMm": "သိဿာ သက္ကစ္စံ ဂါထာယော ပဌန္တိ။",
+      "paliRoman": "Sissā sakkaccaṃ gāthāyo paṭhanti.",
+      "translateMm": "တပည့်တွေက ရိုရိုသေသေ ဂါထာတွေ ရွတ်နေကြတယ်။",
+      "translateEn": "The students recite the verses respectfully."
+    },
+    {
+      "paliMm": "ပထိကော ခိပ္ပမေဝ ဂါမံ ဂစ္ဆတိ။",
+      "paliRoman": "Pathiko khippameva gāmaṃ gacchati.",
+      "translateMm": "ခရီးသည်က မြန်မြန်ပဲ ရွာကို သွားနေတယ်။",
+      "translateEn": "The traveler goes quickly to the village."
+    },
+    {
+      "paliMm": "ယောဂီ တုဏှီ နိသီဒိတွာ ဘာဝနံ ဘာဝေတိ။",
+      "paliRoman": "Yogī tuṇhī nisīditvā bhāvanaṃ bhāveti.",
+      "translateMm": "ယောဂီက တိတ်တိတ်လေး ထိုင်ပြီး တရားမှတ်နေတယ်။",
+      "translateEn": "Sitting silently, the meditator practices meditation."
+    },
+    {
+      "paliMm": "မယံ သုခံ ဝိဟာရေ ဝသာမ။",
+      "paliRoman": "Mayaṃ sukhaṃ vihāre vasāma.",
+      "translateMm": "ငါတို့ ကျောင်းမှာ အေးအေးချမ်းချမ်း နေကြတယ်။",
+      "translateEn": "We live happily in the monastery."
+    }
+  ]
+}
