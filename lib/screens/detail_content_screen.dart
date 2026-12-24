@@ -41,6 +41,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
   // Study Mode (hide/reveal meanings)
   bool _hideMeanings = false;
   final Set<int> _revealedIndices = {};
+  bool _isDescriptionExpanded = false;
 
   // Auto-Play Playlist state
   final ScrollController _scrollController = ScrollController();
@@ -468,6 +469,18 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
   }
 
   Widget _buildChapterContent(BuildContext context, bool isMm) {
+    final header = _buildChapterHeader(context, isMm);
+
+    if (widget.subCategory.story != null) {
+      return _buildStory(context, isMm, header);
+    }
+    if (widget.subCategory.dialogueList != null) {
+      return _buildDialogueList(context, isMm, header);
+    }
+    return _buildVocabList(context, isMm, header);
+  }
+
+  Widget _buildChapterHeader(BuildContext context, bool isMm) {
     final practiceWords =
         widget.subCategory.vocabList ??
         widget.subCategory.dialogueList
@@ -487,10 +500,11 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     );
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (practiceWords.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -600,7 +614,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
           )
         else if (sentenceBuilderItems.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
             child: FilledButton.tonalIcon(
               onPressed: () => Navigator.push(
                 context,
@@ -628,18 +642,12 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       widget.subCategory.descriptionMm!,
             isMm,
           ),
-        Expanded(
-          child: widget.subCategory.story != null
-              ? _buildStory(context, isMm)
-              : widget.subCategory.dialogueList != null
-              ? _buildDialogueList(context, isMm)
-              : _buildVocabList(context, isMm),
-        ),
+        const SizedBox(height: 4),
       ],
     );
   }
 
-  Widget _buildStory(BuildContext context, bool isMm) {
+  Widget _buildStory(BuildContext context, bool isMm, Widget header) {
     final story = widget.subCategory.story!;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -647,8 +655,11 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
         story.sentences.map(field).join(' ');
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+      controller: _scrollController,
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 28),
       children: [
+        header,
+        const SizedBox(height: 8),
         Card(
           color: colors.surfaceContainerLow,
           child: Padding(
@@ -809,6 +820,19 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
         .join();
   }
 
+  bool _isShortLabelPrefix(String text) {
+    if (text.isEmpty || text.length > 20) return false;
+    if (RegExp(r'^[0-9၀-၉]').hasMatch(text)) return false;
+    if (text.contains('(') ||
+        text.contains(')') ||
+        text.contains('။') ||
+        text.contains('၊') ||
+        text.contains('.')) {
+      return false;
+    }
+    return true;
+  }
+
   Widget _buildDescriptionBanner(
     BuildContext context,
     String text,
@@ -821,9 +845,13 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
         .map((l) => l.trim())
         .where((l) => l.isNotEmpty)
         .toList();
+    final isCollapsible = lines.length > 2;
+    final visibleLines = isCollapsible && !_isDescriptionExpanded
+        ? lines.take(1).toList()
+        : lines;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+      padding: const EdgeInsets.fromLTRB(4, 10, 4, 4),
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -843,39 +871,44 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (var i = 0; i < lines.length; i++) ...[
+            for (var i = 0; i < visibleLines.length; i++) ...[
               if (i > 0) const SizedBox(height: 8),
               Builder(
                 builder: (context) {
-                  final line = lines[i];
+                  final line = visibleLines[i];
                   final sepIdx = line.indexOf('—');
-                  if (sepIdx > 0) {
-                    final label = line.substring(0, sepIdx).trim();
+                  final candidateLabel =
+                      sepIdx > 0 ? line.substring(0, sepIdx).trim() : '';
+                  if (sepIdx > 0 && _isShortLabelPrefix(candidateLabel)) {
                     final body = line.substring(sepIdx + 1).trim();
+                    final badge = Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: i == 0
+                            ? colors.primary
+                            : colors.secondaryContainer,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        candidateLabel,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: i == 0
+                              ? colors.onPrimary
+                              : colors.onSecondaryContainer,
+                        ),
+                      ),
+                    );
+                    if (body.isEmpty) {
+                      return badge;
+                    }
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: i == 0
-                                ? colors.primary
-                                : colors.secondaryContainer,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            label,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: i == 0
-                                  ? colors.onPrimary
-                                  : colors.onSecondaryContainer,
-                            ),
-                          ),
-                        ),
+                        badge,
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -892,11 +925,54 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       ],
                     );
                   }
-                  return Text(
-                    line,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.55),
+                  return SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      line,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurface,
+                        height: 1.55,
+                      ),
+                    ),
                   );
                 },
+              ),
+            ],
+            if (isCollapsible) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _isDescriptionExpanded = !_isDescriptionExpanded;
+                    });
+                  },
+                  icon: Icon(
+                    _isDescriptionExpanded
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                    size: 18,
+                  ),
+                  label: Text(
+                    _isDescriptionExpanded
+                        ? (isMm ? 'ညွှန်ကြားချက် ချုံ့ထားရန်' : 'Show less')
+                        : (isMm
+                              ? 'ညွှန်ကြားချက် အပြည့်အစုံဖတ်ရန်'
+                              : 'Read full guidelines'),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               ),
             ],
           ],
@@ -958,7 +1034,7 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     );
   }
 
-  Widget _buildVocabList(BuildContext context, bool isMm) {
+  Widget _buildVocabList(BuildContext context, bool isMm, Widget header) {
     final list = widget.subCategory.vocabList ?? [];
     final colors = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
@@ -969,9 +1045,13 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
 
     return ListView.builder(
       controller: _scrollController,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-      itemCount: list.length,
-      itemBuilder: (context, index) {
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+      itemCount: list.length + 1,
+      itemBuilder: (context, listIndex) {
+        if (listIndex == 0) {
+          return header;
+        }
+        final index = listIndex - 1;
         final item = list[index];
         final isActive = _activePlayIndex == index;
         final isHidden = _hideMeanings && !_revealedIndices.contains(index);
@@ -1235,14 +1315,18 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
     );
   }
 
-  Widget _buildDialogueList(BuildContext context, bool isMm) {
+  Widget _buildDialogueList(BuildContext context, bool isMm, Widget header) {
     final list = widget.subCategory.dialogueList ?? [];
     final colors = Theme.of(context).colorScheme;
     return ListView.builder(
       controller: _scrollController,
-      padding: const EdgeInsets.all(12),
-      itemCount: list.length,
-      itemBuilder: (context, index) {
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+      itemCount: list.length + 1,
+      itemBuilder: (context, listIndex) {
+        if (listIndex == 0) {
+          return header;
+        }
+        final index = listIndex - 1;
         final dialogue = list[index];
         final isActive = _activePlayIndex == index;
         final isHidden = _hideMeanings && !_revealedIndices.contains(index);
