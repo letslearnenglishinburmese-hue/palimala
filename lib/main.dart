@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'app_data.dart';
 import 'remote_app_config.dart';
@@ -12,6 +13,7 @@ import 'screens/pali_chat_screen.dart';
 import 'screens/pali_game_arena_screen.dart';
 import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
+import 'services/tts_service.dart';
 import 'shorebird_update_service.dart';
 
 export 'screens/data_download_sheet.dart';
@@ -122,6 +124,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
       AppDataRepository.categories,
     );
     appDataRevision.addListener(_handleDataChanged);
+    TtsService.missingVoiceSignal.addListener(_showMissingTtsVoiceDialog);
     _loadSavedWords();
     _loadSettings().then((_) {
       if (!mounted) return;
@@ -573,9 +576,77 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     });
   }
 
+  void _showMissingTtsVoiceDialog() {
+    final hostContext = _dialogHostContext;
+    if (hostContext == null || !mounted) return;
+    final isMm = currentLang == AppLanguage.myanmar;
+    unawaited(
+      showDialog<void>(
+        context: hostContext,
+        builder: (ctx) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: Row(
+            children: [
+              Icon(
+                Icons.volume_up_rounded,
+                color: Theme.of(ctx).colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isMm
+                      ? 'ပါဠိအသံဖိုင် ဒေါင်းရန် လမ်းညွှန်'
+                      : 'Install Pāḷi Voice Data',
+                  style: const TextStyle(fontSize: 17),
+                ),
+              ),
+            ],
+          ),
+          content: Text(
+            isMm
+                ? 'ဤဖုန်းတွင် ပါဠိအသံထွက်အတွက် လိုအပ်သော Kannada (kn-IN) အသံဖိုင် မရှိသေးပါ။\n\n'
+                      '၁။ Play Store မှ "Speech Recognition and Synthesis" (Google LLC) ကို Install / Update လုပ်ပါ။\n'
+                      '၂။ Settings → Text-to-speech output → Google ကို ရွေးပါ။\n'
+                      '၃။ ⚙️ Settings → Install voice data → Kannada (India) ကို ဒေါင်းလုဒ်ဆွဲပါ။\n'
+                      '၄။ Media Volume ဖွင့်ပြီး App ကို ပိတ်၍ ပြန်ဖွင့်ပါ။'
+                : 'Your device does not have the Kannada (kn-IN) voice pack used for clear Pāḷi pronunciation.\n\n'
+                      '1. Install/update "Speech Recognition and Synthesis" (Google LLC) from Play Store.\n'
+                      '2. Go to Settings → Text-to-speech output → select Google.\n'
+                      '3. Tap ⚙️ → Install voice data → download Kannada (India).\n'
+                      '4. Turn up Media Volume and reopen Pali Bank.',
+            style: const TextStyle(height: 1.45, fontSize: 13.5),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(isMm ? 'နားလည်ပါပြီ' : 'Got it'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                Navigator.pop(ctx);
+                try {
+                  await launchUrl(
+                    Uri.parse(
+                      'https://play.google.com/store/apps/details?id=com.google.android.tts',
+                    ),
+                    mode: LaunchMode.externalApplication,
+                  );
+                } catch (_) {}
+              },
+              child: Text(isMm ? 'Play Store ဖွင့်မည်' : 'Open Play Store'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     appDataRevision.removeListener(_handleDataChanged);
+    TtsService.missingVoiceSignal.removeListener(_showMissingTtsVoiceDialog);
     _selectedTab.dispose();
     _isAtRootRoute.dispose();
     _isDrawerOpen.dispose();

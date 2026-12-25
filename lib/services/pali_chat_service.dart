@@ -618,11 +618,15 @@ class PaliMomentComment {
 /// Lightweight snapshot of a user's avatar photo, online status, and last seen.
 class UserPresenceInfo {
   final String? avatarPhotoUrl;
+  final String? avatarIcon;
+  final int? avatarColor;
   final bool isOnline;
   final DateTime? lastSeen;
 
   const UserPresenceInfo({
     this.avatarPhotoUrl,
+    this.avatarIcon,
+    this.avatarColor,
     this.isOnline = false,
     this.lastSeen,
   });
@@ -2360,6 +2364,10 @@ class PaliChatService {
       final lastSeenRaw = data['lastSeen'];
       final info = UserPresenceInfo(
         avatarPhotoUrl: photoUrl,
+        avatarIcon: (data['avatarIcon'] as String?)?.trim().isNotEmpty == true
+            ? (data['avatarIcon'] as String).trim()
+            : null,
+        avatarColor: data['avatarColor'] as int?,
         isOnline: (data['isOnline'] as bool?) ?? false,
         lastSeen: lastSeenRaw is Timestamp ? lastSeenRaw.toDate() : null,
       );

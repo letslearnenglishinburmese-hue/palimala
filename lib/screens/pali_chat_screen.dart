@@ -1059,6 +1059,21 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 for (final d in dms) (at: d.lastMessageAt, dm: d, pr: null),
                 for (final p in privates) (at: p.lastMessageAt, dm: null, pr: p),
               ]..sort((a, b) => b.at.compareTo(a.at));
+              for (final d in dms) {
+                _trackUnreadRoom(
+                  ChatScope.directMessage,
+                  d.id,
+                  d.lastMessageAt,
+                );
+              }
+              for (final p in privates) {
+                _trackUnreadRoom(
+                  ChatScope.privateRoom,
+                  p.code,
+                  p.lastMessageAt,
+                );
+              }
+              _syncUnreadChatBadge();
 
               if (entries.isEmpty) {
                 return Padding(
@@ -1088,15 +1103,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             dm.lastMessageAt,
                           );
                           return ListTile(
-                            leading: CircleAvatar(
+                            leading: PaliLiveAvatar(
+                              uid: dm.otherUid(myUid),
+                              name: _formatUserName(dm.otherName(myUid)),
                               radius: 21,
-                              backgroundColor: colors.secondaryContainer,
-                              child: Icon(
-                                dm.status == 'pending'
-                                    ? Icons.mark_chat_unread_outlined
-                                    : Icons.person_rounded,
-                                color: colors.onSecondaryContainer,
-                              ),
                             ),
                             title: Text(
                               _formatUserName(dm.otherName(myUid)),

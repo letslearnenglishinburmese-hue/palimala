@@ -18,6 +18,8 @@ class TtsService {
   static const _ratePrefKey = 'pali_pref_tts_rate';
 
   static final ValueNotifier<bool> isSpeaking = ValueNotifier<bool>(false);
+  static final ValueNotifier<int> missingVoiceSignal = ValueNotifier<int>(0);
+  static bool _missingVoicePromptedThisSession = false;
   static bool? _cachedVoiceAvailable;
 
   static double get currentRate => _speechRate;
@@ -113,6 +115,11 @@ class TtsService {
       if (romanText.isEmpty) return;
       final kannadaText = paliRomanToKannada(romanText);
       if (kannadaText.isNotEmpty) {
+        final available = await isVoiceAvailable();
+        if (!available && !_missingVoicePromptedThisSession) {
+          _missingVoicePromptedThisSession = true;
+          missingVoiceSignal.value++;
+        }
         await _flutterTts.stop();
         await _flutterTts.setLanguage("kn-IN");
         await _flutterTts.setSpeechRate(rate ?? _speechRate);

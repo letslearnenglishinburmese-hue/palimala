@@ -40,12 +40,16 @@ class PaliLiveAvatar extends StatefulWidget {
 
 class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
   String? _photoUrl;
+  String? _avatarIcon;
+  int? _avatarColor;
   bool _isOnline = false;
 
   @override
   void initState() {
     super.initState();
     _photoUrl = widget.initialPhotoUrl;
+    _avatarIcon = widget.avatarIcon;
+    _avatarColor = widget.avatarColor;
     _isOnline = widget.isOnline;
     _loadPresence();
   }
@@ -55,8 +59,12 @@ class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.uid != widget.uid ||
         oldWidget.initialPhotoUrl != widget.initialPhotoUrl ||
+        oldWidget.avatarIcon != widget.avatarIcon ||
+        oldWidget.avatarColor != widget.avatarColor ||
         oldWidget.isOnline != widget.isOnline) {
       _photoUrl = widget.initialPhotoUrl;
+      _avatarIcon = widget.avatarIcon;
+      _avatarColor = widget.avatarColor;
       _isOnline = widget.isOnline;
       _loadPresence();
     }
@@ -66,12 +74,19 @@ class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
     if (widget.uid.trim().isEmpty) return;
     final info = await PaliChatService.getUserPresence(widget.uid);
     if (!mounted) return;
-    final nextOnline = widget.showOnlineRing || _isOnline
-        ? info.isActivelyOnline
-        : info.isActivelyOnline;
-    if (info.avatarPhotoUrl == _photoUrl && nextOnline == _isOnline) return;
+    final nextIcon = info.avatarIcon ?? widget.avatarIcon;
+    final nextColor = info.avatarColor ?? widget.avatarColor;
+    final nextOnline = info.isActivelyOnline;
+    if (info.avatarPhotoUrl == _photoUrl &&
+        nextIcon == _avatarIcon &&
+        nextColor == _avatarColor &&
+        nextOnline == _isOnline) {
+      return;
+    }
     setState(() {
       _photoUrl = info.avatarPhotoUrl;
+      _avatarIcon = nextIcon;
+      _avatarColor = nextColor;
       _isOnline = nextOnline;
     });
   }
@@ -81,8 +96,8 @@ class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
     return buildPaliAvatar(
       context: context,
       name: widget.name,
-      avatarIcon: widget.avatarIcon,
-      avatarColor: widget.avatarColor,
+      avatarIcon: _avatarIcon,
+      avatarColor: _avatarColor,
       avatarPhotoUrl: _photoUrl,
       radius: widget.radius,
       isOnline: _isOnline,
