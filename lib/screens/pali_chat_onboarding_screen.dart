@@ -2262,11 +2262,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         kPaliCoverThemes[_coverTheme] ?? kPaliCoverThemes['saffron']!;
     final displayName = _nameController.text.trim().isEmpty
         ? (_isMm ? 'ပါဠိသင်ယူသူ' : 'Pāḷi Learner')
-        : PaliTransliteration.convertScript(
-            _nameController.text.trim(),
-            toMyanmar: _isMm,
-            capitalizeWords: true,
-          );
+        : _nameController.text.trim();
     final age = int.tryParse(_ageController.text.trim());
     final vassa = isMonasticRole(_userRole)
         ? int.tryParse(_vassaController.text.trim())

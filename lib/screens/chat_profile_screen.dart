@@ -59,11 +59,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   int _streakDays = 0;
   int _xp = 0;
 
-  String _formatProfileName(String text) => PaliTransliteration.convertScript(
-    text,
-    toMyanmar: widget.isMyanmar,
-    capitalizeWords: true,
-  );
+  String _formatProfileName(String text) => text.trim();
 
   String _formatProfileBio(String text) => PaliTransliteration.convertScript(
     text,
@@ -732,6 +728,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         _uploadingAvatar = true;
         _avatarPhotoUrl = null;
       });
+      final uid = PaliChatService.currentUid;
+      if (uid != null) PaliChatService.updateCachedAvatarPhotoUrl(uid, null);
       await PaliChatService.setSavedAvatarPhotoUrl(null);
       await PaliChatService.syncPublicProfile(clearAvatarPhoto: true);
       if (!mounted) return;
@@ -756,6 +754,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         picked,
         folder: 'profile_avatars',
       );
+      final uid = PaliChatService.currentUid;
+      if (uid != null) PaliChatService.updateCachedAvatarPhotoUrl(uid, url);
       await PaliChatService.setSavedAvatarPhotoUrl(url);
       await PaliChatService.syncPublicProfile(avatarPhotoUrl: url);
       if (!mounted) return;

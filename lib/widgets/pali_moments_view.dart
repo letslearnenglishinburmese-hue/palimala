@@ -10,6 +10,76 @@ import '../services/tts_service.dart';
 import 'pali_diacritic_bar.dart';
 import 'pali_image_attachment.dart';
 
+/// Renders a Pāḷi avatar that automatically resolves and displays the user's
+/// live `avatarPhotoUrl` from `user_profiles/{uid}` (cached 10 minutes).
+class PaliLiveAvatar extends StatefulWidget {
+  final String uid;
+  final String name;
+  final String? avatarIcon;
+  final int? avatarColor;
+  final String? initialPhotoUrl;
+  final double radius;
+  final bool isOnline;
+  final bool showOnlineRing;
+
+  const PaliLiveAvatar({
+    super.key,
+    required this.uid,
+    required this.name,
+    this.avatarIcon,
+    this.avatarColor,
+    this.initialPhotoUrl,
+    this.radius = 22,
+    this.isOnline = false,
+    this.showOnlineRing = false,
+  });
+
+  @override
+  State<PaliLiveAvatar> createState() => _PaliLiveAvatarState();
+}
+
+class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
+  String? _photoUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _photoUrl = widget.initialPhotoUrl;
+    _loadPhoto();
+  }
+
+  @override
+  void didUpdateWidget(covariant PaliLiveAvatar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.uid != widget.uid ||
+        oldWidget.initialPhotoUrl != widget.initialPhotoUrl) {
+      _photoUrl = widget.initialPhotoUrl;
+      _loadPhoto();
+    }
+  }
+
+  Future<void> _loadPhoto() async {
+    if (widget.uid.trim().isEmpty) return;
+    final url = await PaliChatService.getUserAvatarPhotoUrl(widget.uid);
+    if (!mounted || url == _photoUrl) return;
+    setState(() => _photoUrl = url);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return buildPaliAvatar(
+      context: context,
+      name: widget.name,
+      avatarIcon: widget.avatarIcon,
+      avatarColor: widget.avatarColor,
+      avatarPhotoUrl: _photoUrl,
+      radius: widget.radius,
+      isOnline: widget.isOnline,
+      showOnlineRing: widget.showOnlineRing,
+    );
+  }
+}
+
 /// Renders a polished Pāḷi avatar using either a curated Pāḷi theme icon or
 /// the user's initial, with an optional glowing online ring.
 Widget buildPaliAvatar({
@@ -1744,8 +1814,8 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                             m.authorId,
                                             m.authorName,
                                           ),
-                                    child: buildPaliAvatar(
-                                      context: context,
+                                    child: PaliLiveAvatar(
+                                      uid: m.authorId,
                                       name: widget.formatName(m.authorName),
                                       avatarIcon: m.authorAvatarIcon,
                                       avatarColor: m.authorAvatarColor,
@@ -2490,6 +2560,7 @@ Future<void> showPaliLeaderboardSheet(
                                   name: formatName(u.displayName),
                                   avatarIcon: u.avatarIcon,
                                   avatarColor: u.avatarColor,
+                                  avatarPhotoUrl: u.avatarPhotoUrl,
                                   radius: 19,
                                   isOnline: u.isOnline,
                                 ),

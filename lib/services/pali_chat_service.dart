@@ -2306,6 +2306,45 @@ class PaliChatService {
     }
   }
 
+  static final Map<String, ({String? url, DateTime fetchedAt})>
+  _avatarPhotoCache = {};
+
+  /// Returns a user's live `avatarPhotoUrl` from `user_profiles/{uid}` with a
+  /// 10-minute in-memory cache so feeds and chat bubbles stay fresh without
+  /// burning Firestore reads.
+  static Future<String?> getUserAvatarPhotoUrl(String uid) async {
+    if (!isFirebaseReady || uid.trim().isEmpty) return null;
+    final key = uid.trim();
+    final cached = _avatarPhotoCache[key];
+    if (cached != null &&
+        DateTime.now().difference(cached.fetchedAt) <
+            const Duration(minutes: 10)) {
+      return cached.url;
+    }
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .doc(key)
+          .get();
+      final raw = (snap.data()?['avatarPhotoUrl'] as String?)?.trim();
+      final url = (raw != null && raw.startsWith('https://')) ? raw : null;
+      _avatarPhotoCache[key] = (url: url, fetchedAt: DateTime.now());
+      return url;
+    } catch (_) {
+      return cached?.url;
+    }
+  }
+
+  static void updateCachedAvatarPhotoUrl(String uid, String? url) {
+    final key = uid.trim();
+    if (key.isEmpty) return;
+    final clean = url?.trim();
+    _avatarPhotoCache[key] = (
+      url: (clean != null && clean.startsWith('https://')) ? clean : null,
+      fetchedAt: DateTime.now(),
+    );
+  }
+
   static Future<String?> getSavedAvatarPhotoUrl() async {
     final prefs = await SharedPreferences.getInstance();
     final url = prefs.getString('pali_chat_avatar_photo_url')?.trim();

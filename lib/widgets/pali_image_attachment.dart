@@ -1,7 +1,13 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Displays an attached HTTPS photo inside a Chat bubble or Pāḷi Post card
-/// with smooth loading state and tap-to-zoom full-screen viewer.
+/// with smooth loading state and tap-to-zoom full-screen viewer + Save/Share.
 class PaliImageAttachment extends StatelessWidget {
   final String imageUrl;
   final double maxHeight;
@@ -13,6 +19,37 @@ class PaliImageAttachment extends StatelessWidget {
     this.maxHeight = 240,
     this.borderRadius = 14,
   });
+
+  Future<void> _saveOrShareImage(BuildContext context) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    try {
+      final uri = Uri.parse(imageUrl);
+      if (uri.scheme != 'https') return;
+      final res = await http.get(uri).timeout(const Duration(seconds: 20));
+      if (res.statusCode != 200 || res.bodyBytes.isEmpty) {
+        throw Exception('HTTP ${res.statusCode}');
+      }
+      final bytes = Uint8List.fromList(res.bodyBytes);
+      final dir = await getTemporaryDirectory();
+      final ext = imageUrl.toLowerCase().contains('.png') ? 'png' : 'jpg';
+      final file = File(
+        '${dir.path}/pali_bank_${DateTime.now().millisecondsSinceEpoch}.$ext',
+      );
+      await file.writeAsBytes(bytes, flush: true);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          text: 'Pali Bank',
+        ),
+      );
+    } on Object catch (_) {
+      messenger?.showSnackBar(
+        const SnackBar(
+          content: Text('Could not save/share image. Please check connection.'),
+        ),
+      );
+    }
+  }
 
   void _openFullScreen(BuildContext context) {
     showDialog<void>(
@@ -41,13 +78,28 @@ class PaliImageAttachment extends StatelessWidget {
               top: 12,
               right: 12,
               child: SafeArea(
-                child: IconButton.filled(
-                  style: IconButton.styleFrom(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.white,
-                  ),
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: () => Navigator.pop(dialogCtx),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton.filled(
+                      tooltip: 'Save / Share',
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black54,
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.download_rounded),
+                      onPressed: () => _saveOrShareImage(dialogCtx),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton.filled(
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black54,
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => Navigator.pop(dialogCtx),
+                    ),
+                  ],
                 ),
               ),
             ),

@@ -43,7 +43,8 @@ class PaliChatScreen extends StatefulWidget {
   State<PaliChatScreen> createState() => _PaliChatScreenState();
 }
 
-class _PaliChatScreenState extends State<PaliChatScreen> {
+class _PaliChatScreenState extends State<PaliChatScreen>
+    with WidgetsBindingObserver {
   static const int _pageSize = 60;
 
   ChatScope _scope = ChatScope.publicRoom;
@@ -190,6 +191,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _selectedRoomId = widget.initialRoomId;
     _preferredScript = widget.isMyanmar
         ? PaliChatScript.myanmar
@@ -470,7 +472,21 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      NotificationService.setActiveChatRoom(_inChatRoom ? _activeRoomId : null);
+      unawaited(NotificationService.syncFcmToken());
+    } else if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached ||
+        state == AppLifecycleState.hidden) {
+      NotificationService.setActiveChatRoom(null);
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     PaliChatScreen.requestedHubTab.removeListener(_consumeRequestedHubTab);
     NotificationService.pendingChatTarget.removeListener(
       _consumePendingChatNotification,
@@ -916,14 +932,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     );
   }
 
-  String _formatUserName(String rawName) {
-    if (rawName.trim().isEmpty) return rawName;
-    return PaliTransliteration.convertScript(
-      rawName,
-      toMyanmar: _preferredScript == PaliChatScript.myanmar,
-      capitalizeWords: true,
-    );
-  }
+  String _formatUserName(String rawName) => rawName.trim();
 
   String _getDisplayText(ChatMessage message) {
     final text = message.text;
@@ -4963,8 +4972,8 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                           fallbackName: message.senderName,
                           isMm: isMm,
                         ),
-                        child: buildPaliAvatar(
-                          context: context,
+                        child: PaliLiveAvatar(
+                          uid: message.senderId,
                           name: message.senderName,
                           radius: 14,
                         ),
