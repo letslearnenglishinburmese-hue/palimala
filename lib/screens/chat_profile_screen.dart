@@ -1,8 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../pali_transliteration.dart';
+import '../services/media_upload_service.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -44,6 +46,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   DateTime? _rankAwardedAt;
   int? _avatarColor;
   String? _avatarIcon;
+  String? _avatarPhotoUrl;
+  bool _uploadingAvatar = false;
   String _coverTheme = 'saffron';
   Set<String> _interests = {};
   Set<String> _blockedUids = {};
@@ -98,6 +102,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final level = await PaliChatService.getSavedPaliLevel();
     final avatarColor = await PaliChatService.getSavedAvatarColor();
     final avatarIcon = await PaliChatService.getSavedAvatarIcon();
+    final avatarPhotoUrl = await PaliChatService.getSavedAvatarPhotoUrl();
     final coverTheme = await PaliChatService.getSavedCoverTheme();
     final interests = await PaliChatService.getSavedInterests();
     final userRole = await PaliChatService.getSavedUserRole();
@@ -129,6 +134,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       _paliLevel = level;
       _avatarColor = avatarColor;
       _avatarIcon = avatarIcon;
+      _avatarPhotoUrl = avatarPhotoUrl;
       _coverTheme = coverTheme;
       _interests = interests.toSet();
       _blockedUids = blocked;
@@ -163,6 +169,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     await PaliChatService.setSavedPaliLevel(_paliLevel);
     await PaliChatService.setSavedAvatarColor(_avatarColor);
     await PaliChatService.setSavedAvatarIcon(_avatarIcon);
+    await PaliChatService.setSavedAvatarPhotoUrl(_avatarPhotoUrl);
     await PaliChatService.setSavedCoverTheme(_coverTheme);
     await PaliChatService.setSavedInterests(_interests.toList());
     await PaliChatService.setShowPersonalInfo(_showPersonalInfo);
@@ -173,6 +180,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       bio: _bioController.text,
       avatarColor: _avatarColor,
       avatarIcon: _avatarIcon,
+      avatarPhotoUrl: _avatarPhotoUrl,
+      clearAvatarPhoto: _avatarPhotoUrl == null,
       coverTheme: _coverTheme,
       interests: _interests.toList(),
       showPersonalInfo: _showPersonalInfo,
@@ -635,6 +644,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                                     name: _formatProfileName(u.displayName),
                                     avatarIcon: u.avatarIcon,
                                     avatarColor: u.avatarColor,
+                                    avatarPhotoUrl: u.avatarPhotoUrl,
                                     radius: 19,
                                   ),
                                   title: Text(
@@ -677,6 +687,108 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         },
       ),
     );
+  }
+
+  Future<void> _showAvatarPhotoOptions() async {
+    if (_uploadingAvatar || !MediaUploadService.isImageUploadEnabled) return;
+    final isMm = widget.isMyanmar;
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(isMm ? 'Gallery မှ ပုံရွေးမည်' : 'Choose from gallery'),
+              onTap: () => Navigator.pop(ctx, 'gallery'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(isMm ? 'ကင်မရာဖြင့် ရိုက်မည်' : 'Take a photo'),
+              onTap: () => Navigator.pop(ctx, 'camera'),
+            ),
+            if (_avatarPhotoUrl != null && _avatarPhotoUrl!.isNotEmpty)
+              ListTile(
+                leading: Icon(
+                  Icons.delete_outline_rounded,
+                  color: Theme.of(ctx).colorScheme.error,
+                ),
+                title: Text(
+                  isMm ? 'ပရိုဖိုင်ပုံ ဖယ်ရှားမည်' : 'Remove profile photo',
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+                ),
+                onTap: () => Navigator.pop(ctx, 'remove'),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    if (action == 'remove') {
+      setState(() {
+        _uploadingAvatar = true;
+        _avatarPhotoUrl = null;
+      });
+      await PaliChatService.setSavedAvatarPhotoUrl(null);
+      await PaliChatService.syncPublicProfile(clearAvatarPhoto: true);
+      if (!mounted) return;
+      setState(() => _uploadingAvatar = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm ? 'ပရိုဖိုင်ပုံ ဖယ်ရှားပြီးပါပြီ။' : 'Profile photo removed.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    try {
+      final picked = await MediaUploadService.pickImage(
+        source: action == 'camera' ? ImageSource.camera : ImageSource.gallery,
+      );
+      if (picked == null || !mounted) return;
+      setState(() => _uploadingAvatar = true);
+      final url = await MediaUploadService.uploadImage(
+        picked,
+        folder: 'profile_avatars',
+      );
+      await PaliChatService.setSavedAvatarPhotoUrl(url);
+      await PaliChatService.syncPublicProfile(avatarPhotoUrl: url);
+      if (!mounted) return;
+      setState(() {
+        _avatarPhotoUrl = url;
+        _uploadingAvatar = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm ? 'ပရိုဖိုင်ပုံ တင်ပြီးပါပြီ။' : 'Profile photo updated.',
+          ),
+        ),
+      );
+    } on MediaUploadException catch (e) {
+      if (!mounted) return;
+      setState(() => _uploadingAvatar = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(isMm ? e.messageMm : e.messageEn)),
+      );
+    } on Object catch (_) {
+      if (!mounted) return;
+      setState(() => _uploadingAvatar = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'ဓာတ်ပုံတင်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                : 'Could not upload photo. Please retry.',
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _showChangePasswordDialog() async {
@@ -900,15 +1012,68 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                             ),
                             child: Row(
                               children: [
-                                buildPaliAvatar(
-                                  context: context,
-                                  name: previewName.isNotEmpty
-                                      ? previewName
-                                      : initialChar,
-                                  avatarIcon: _avatarIcon,
-                                  avatarColor: _avatarColor,
-                                  radius: 34,
-                                  isOnline: true,
+                                GestureDetector(
+                                  onTap: MediaUploadService.isImageUploadEnabled
+                                      ? _showAvatarPhotoOptions
+                                      : null,
+                                  child: Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      buildPaliAvatar(
+                                        context: context,
+                                        name: previewName.isNotEmpty
+                                            ? previewName
+                                            : initialChar,
+                                        avatarIcon: _avatarIcon,
+                                        avatarColor: _avatarColor,
+                                        avatarPhotoUrl: _avatarPhotoUrl,
+                                        radius: 34,
+                                        isOnline: true,
+                                      ),
+                                      if (_uploadingAvatar)
+                                        Positioned.fill(
+                                          child: Container(
+                                            decoration: const BoxDecoration(
+                                              color: Colors.black45,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: const Center(
+                                              child: SizedBox(
+                                                width: 22,
+                                                height: 22,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      strokeWidth: 2.5,
+                                                      color: Colors.white,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                      else if (MediaUploadService
+                                          .isImageUploadEnabled)
+                                        Positioned(
+                                          right: -2,
+                                          bottom: -2,
+                                          child: Container(
+                                            padding: const EdgeInsets.all(5),
+                                            decoration: BoxDecoration(
+                                              color: colors.primary,
+                                              shape: BoxShape.circle,
+                                              border: Border.all(
+                                                color: Colors.white,
+                                                width: 2,
+                                              ),
+                                            ),
+                                            child: const Icon(
+                                              Icons.photo_camera_rounded,
+                                              size: 14,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                                 ),
                                 const SizedBox(width: 14),
                                 Expanded(
@@ -1088,6 +1253,26 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                 ),
                 const SizedBox(height: 14),
                 if (_profileTab == 0) ...[
+                  if (MediaUploadService.isImageUploadEnabled) ...[
+                    Center(
+                      child: OutlinedButton.icon(
+                        onPressed: _uploadingAvatar
+                            ? null
+                            : _showAvatarPhotoOptions,
+                        icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                        label: Text(
+                          isMm
+                              ? (_avatarPhotoUrl != null
+                                    ? 'ပရိုဖိုင်ပုံ ပြောင်းလဲရန်'
+                                    : 'ပရိုဖိုင်ပုံ တင်ရန်')
+                              : (_avatarPhotoUrl != null
+                                    ? 'Change Profile Photo'
+                                    : 'Upload Profile Photo'),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   Center(
                     child: Wrap(
                       spacing: 10,

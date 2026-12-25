@@ -101,6 +101,12 @@ class _HomeScreenState extends State<HomeScreen> {
   int _cachedSearchRevision = -1;
   List<({_SearchWordResult result, String haystack})>? _cachedSearchIndex;
 
+  void _onChatNotificationTarget() {
+    if (NotificationService.pendingChatTarget.value == null) return;
+    if (!mounted) return;
+    widget.selectedTab.value = 2;
+  }
+
   void _syncAnnouncementsStream() {
     if (_announcementsSubscribed) return;
     if (!NotificationService.firebaseReadyNotifier.value) return;
@@ -141,7 +147,15 @@ class _HomeScreenState extends State<HomeScreen> {
     NotificationService.firebaseReadyNotifier.addListener(
       _syncAnnouncementsStream,
     );
+    NotificationService.pendingChatTarget.addListener(
+      _onChatNotificationTarget,
+    );
     _syncAnnouncementsStream();
+    if (NotificationService.pendingChatTarget.value != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _onChatNotificationTarget();
+      });
+    }
     unawaited(_loadDailyLearningCategories());
     unawaited(_loadNotificationState());
     unawaited(_loadDailyGoalSummary());
@@ -479,6 +493,9 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     NotificationService.firebaseReadyNotifier.removeListener(
       _syncAnnouncementsStream,
+    );
+    NotificationService.pendingChatTarget.removeListener(
+      _onChatNotificationTarget,
     );
     unawaited(_announcementsSub?.cancel());
     _announcementsState.dispose();

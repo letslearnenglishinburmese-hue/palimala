@@ -17,6 +17,7 @@ Widget buildPaliAvatar({
   required String name,
   String? avatarIcon,
   int? avatarColor,
+  String? avatarPhotoUrl,
   double radius = 22,
   bool isOnline = false,
   bool showOnlineRing = false,
@@ -28,20 +29,37 @@ Widget buildPaliAvatar({
   final initial = name.trim().isNotEmpty
       ? name.trim().characters.first.toUpperCase()
       : 'P';
+  final cleanPhoto = avatarPhotoUrl?.trim();
+  final hasPhoto =
+      cleanPhoto != null &&
+      cleanPhoto.isNotEmpty &&
+      cleanPhoto.startsWith('https://');
+
+  final Widget fallbackChild = iconData != null
+      ? Icon(iconData, color: fg, size: radius * 0.95)
+      : Text(
+          initial,
+          style: TextStyle(
+            color: fg,
+            fontWeight: FontWeight.bold,
+            fontSize: radius * 0.72,
+          ),
+        );
 
   Widget avatar = CircleAvatar(
     radius: radius,
     backgroundColor: bg,
-    child: iconData != null
-        ? Icon(iconData, color: fg, size: radius * 0.95)
-        : Text(
-            initial,
-            style: TextStyle(
-              color: fg,
-              fontWeight: FontWeight.bold,
-              fontSize: radius * 0.72,
+    child: hasPhoto
+        ? ClipOval(
+            child: Image.network(
+              cleanPhoto,
+              width: radius * 2,
+              height: radius * 2,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Center(child: fallbackChild),
             ),
-          ),
+          )
+        : fallbackChild,
   );
 
   if (showOnlineRing && isOnline) {

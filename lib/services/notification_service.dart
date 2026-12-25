@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -87,6 +88,42 @@ class AdminAnnouncement {
   }
 }
 
+class ChatNotificationTarget {
+  final String type; // 'dm' | 'reply' | 'private_reply'
+  final String roomId;
+  final String senderUid;
+  final String senderName;
+
+  const ChatNotificationTarget({
+    required this.type,
+    required this.roomId,
+    required this.senderUid,
+    required this.senderName,
+  });
+
+  static ChatNotificationTarget? fromData(Map<String, dynamic> data) {
+    final type = (data['type'] as String?)?.trim() ?? '';
+    final roomId = (data['roomId'] as String?)?.trim() ?? '';
+    if (roomId.isEmpty ||
+        (type != 'dm' && type != 'reply' && type != 'private_reply')) {
+      return null;
+    }
+    return ChatNotificationTarget(
+      type: type,
+      roomId: roomId,
+      senderUid: (data['senderUid'] as String?)?.trim() ?? '',
+      senderName: (data['senderName'] as String?)?.trim() ?? '',
+    );
+  }
+
+  String toPayloadJson() => jsonEncode({
+    'type': type,
+    'roomId': roomId,
+    'senderUid': senderUid,
+    'senderName': senderName,
+  });
+}
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Background FCM messages are displayed automatically by Android when
@@ -104,6 +141,7 @@ class NotificationService {
 
   static const _vocabChannelId = 'palimala_vocab';
   static const _adminChannelId = 'palimala_admin';
+  static const _chatChannelId = 'palimala_chat';
   static const _adminTopic = 'palimala_announcements';
   static const int _vocabIdBase = 1000;
   static const int _maxScheduledVocabIds = 60;
@@ -114,8 +152,26 @@ class NotificationService {
   static bool _fcmInitialized = false;
   static bool _fcmListenersAttached = false;
   static bool _tzInitialized = false;
+  static String? _activeChatRoomId;
   static final ValueNotifier<bool> firebaseReadyNotifier =
       ValueNotifier<bool>(false);
+  static final ValueNotifier<ChatNotificationTarget?> pendingChatTarget =
+      ValueNotifier<ChatNotificationTarget?>(null);
+
+  static void setActiveChatRoom(String? roomId) {
+    _activeChatRoomId = roomId;
+  }
+
+  static void _handleNotificationPayload(String? rawPayload) {
+    if (rawPayload == null || rawPayload.trim().isEmpty) return;
+    try {
+      final decoded = jsonDecode(rawPayload);
+      if (decoded is Map<String, dynamic>) {
+        final target = ChatNotificationTarget.fromData(decoded);
+        if (target != null) pendingChatTarget.value = target;
+      }
+    } catch (_) {}
+  }
 
   static void _configureLocalTimezone() {
     if (_tzInitialized) return;
@@ -168,6 +224,9 @@ class NotificationService {
             iOS: darwinInit,
             macOS: darwinInit,
           ),
+          onDidReceiveNotificationResponse: (response) {
+            _handleNotificationPayload(response.payload);
+          },
         );
         final androidImpl = _plugin
             .resolvePlatformSpecificImplementation<
@@ -186,6 +245,14 @@ class NotificationService {
             _adminChannelId,
             'Pali Bank Announcements',
             description: 'Official announcements and updates from Pali Bank',
+            importance: Importance.high,
+          ),
+        );
+        await androidImpl?.createNotificationChannel(
+          const AndroidNotificationChannel(
+            _chatChannelId,
+            'Pāḷi Chat Messages',
+            description: 'Direct messages and replies in Pāḷi Chat',
             importance: Importance.high,
           ),
         );
@@ -217,17 +284,41 @@ class NotificationService {
           _saveFcmToken(token);
         });
         FirebaseMessaging.onMessage.listen((message) {
+          final target = ChatNotificationTarget.fromData(message.data);
+          // Skip foreground popup if the user is already viewing this exact room.
+          if (target != null && target.roomId == _activeChatRoomId) {
+            return;
+          }
           final n = message.notification;
           if (n != null) {
+            final isChat = target != null;
             showImmediateNotification(
-              id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+              id: isChat
+                  ? target.roomId.hashCode & 0x7fffffff
+                  : DateTime.now().millisecondsSinceEpoch ~/ 1000,
               title: n.title ?? 'Pali Bank',
               body: n.body ?? '',
-              channelId: _adminChannelId,
-              channelName: 'Pali Bank Announcements',
+              channelId: isChat ? _chatChannelId : _adminChannelId,
+              channelName: isChat
+                  ? 'Pāḷi Chat Messages'
+                  : 'Pali Bank Announcements',
+              payload: target?.toPayloadJson(),
             );
           }
         });
+        FirebaseMessaging.onMessageOpenedApp.listen((message) {
+          final target = ChatNotificationTarget.fromData(message.data);
+          if (target != null) {
+            pendingChatTarget.value = target;
+          }
+        });
+      }
+      final initialMsg = await messaging.getInitialMessage();
+      if (initialMsg != null) {
+        final target = ChatNotificationTarget.fromData(initialMsg.data);
+        if (target != null) {
+          pendingChatTarget.value = target;
+        }
       }
       await messaging.requestPermission().timeout(const Duration(seconds: 6));
       await messaging
@@ -508,6 +599,7 @@ class NotificationService {
     required String body,
     String channelId = _vocabChannelId,
     String channelName = 'Pāḷi Vocabulary Reminders',
+    String? payload,
   }) async {
     await initialize();
     try {
@@ -525,6 +617,7 @@ class NotificationService {
           ),
           iOS: const DarwinNotificationDetails(),
         ),
+        payload: payload,
       );
     } on Object catch (e) {
       debugPrint('Show notification skipped: $e');

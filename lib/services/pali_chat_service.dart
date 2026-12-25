@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../firebase_options.dart';
+import 'push_notification_client.dart';
 
 enum ChatScope { publicRoom, directMessage, privateRoom }
 
@@ -621,6 +622,7 @@ class PublicUserProfile {
   final String bio;
   final int? avatarColor;
   final String? avatarIcon;
+  final String? avatarPhotoUrl;
   final String coverTheme;
   final List<String> interests;
   final String userRole;
@@ -649,6 +651,7 @@ class PublicUserProfile {
     this.bio = '',
     this.avatarColor,
     this.avatarIcon,
+    this.avatarPhotoUrl,
     this.coverTheme = 'saffron',
     this.interests = const [],
     this.userRole = 'unspecified',
@@ -688,6 +691,9 @@ class PublicUserProfile {
       bio: (data['bio'] as String?) ?? '',
       avatarColor: data['avatarColor'] as int?,
       avatarIcon: data['avatarIcon'] as String?,
+      avatarPhotoUrl: (data['avatarPhotoUrl'] as String?)?.trim().isNotEmpty == true
+          ? (data['avatarPhotoUrl'] as String).trim()
+          : null,
       coverTheme: (data['coverTheme'] as String?) ?? 'saffron',
       interests: [for (final i in rawInterests) i.toString()],
       userRole: (data['userRole'] as String?) ?? 'unspecified',
@@ -1539,6 +1545,43 @@ class PaliChatService {
         }),
       );
     } catch (_) {}
+    // Best-effort free FCM push via Cloudflare Worker (never blocks send).
+    final pushPreview = effectiveText.characters.length > 120
+        ? '${effectiveText.characters.take(120)}…'
+        : effectiveText;
+    if (scope == ChatScope.directMessage) {
+      String? targetUid = dmTargetUid;
+      if ((targetUid == null || targetUid.isEmpty) && roomId.contains('_')) {
+        final parts = roomId.split('_');
+        targetUid = parts.firstWhere(
+          (p) => p != user.uid && p.isNotEmpty,
+          orElse: () => '',
+        );
+      }
+      if (targetUid != null && targetUid.isNotEmpty && targetUid != user.uid) {
+        unawaited(
+          PushNotificationClient.notifyChatMessage(
+            type: 'dm',
+            roomId: roomId,
+            targetUid: targetUid,
+            senderName: senderName,
+            preview: pushPreview,
+          ),
+        );
+      }
+    } else if (replyTo != null &&
+        replyTo.senderId.isNotEmpty &&
+        replyTo.senderId != user.uid) {
+      unawaited(
+        PushNotificationClient.notifyChatMessage(
+          type: scope == ChatScope.privateRoom ? 'private_reply' : 'reply',
+          roomId: roomId,
+          targetUid: replyTo.senderId,
+          senderName: senderName,
+          preview: pushPreview,
+        ),
+      );
+    }
   }
 
   static Future<void> editMessage({
@@ -1653,6 +1696,7 @@ class PaliChatService {
       _avatarColorKey,
       _allowDmKey,
       'pali_chat_avatar_icon',
+      'pali_chat_avatar_photo_url',
       'pali_chat_cover_theme',
       'pali_chat_interests',
       'pali_chat_user_role',
@@ -1985,6 +2029,13 @@ class PaliChatService {
       if (icon != null && icon.isNotEmpty) {
         await prefs.setString('pali_chat_avatar_icon', icon);
       }
+      final photoUrl = (data['avatarPhotoUrl'] as String?)?.trim();
+      if (photoUrl != null && photoUrl.startsWith('https://')) {
+        await prefs.setString('pali_chat_avatar_photo_url', photoUrl);
+      } else if (data.containsKey('avatarPhotoUrl') &&
+          (photoUrl == null || photoUrl.isEmpty)) {
+        await prefs.remove('pali_chat_avatar_photo_url');
+      }
       final cover = data['coverTheme'] as String?;
       if (cover != null && cover.isNotEmpty) {
         await prefs.setString('pali_chat_cover_theme', cover);
@@ -2255,6 +2306,22 @@ class PaliChatService {
     }
   }
 
+  static Future<String?> getSavedAvatarPhotoUrl() async {
+    final prefs = await SharedPreferences.getInstance();
+    final url = prefs.getString('pali_chat_avatar_photo_url')?.trim();
+    return (url != null && url.startsWith('https://')) ? url : null;
+  }
+
+  static Future<void> setSavedAvatarPhotoUrl(String? url) async {
+    final prefs = await SharedPreferences.getInstance();
+    final clean = url?.trim();
+    if (clean == null || clean.isEmpty || !clean.startsWith('https://')) {
+      await prefs.remove('pali_chat_avatar_photo_url');
+    } else {
+      await prefs.setString('pali_chat_avatar_photo_url', clean);
+    }
+  }
+
   static Future<String> getSavedCoverTheme() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString('pali_chat_cover_theme') ?? 'saffron';
@@ -2317,6 +2384,8 @@ class PaliChatService {
     String? bio,
     int? avatarColor,
     String? avatarIcon,
+    String? avatarPhotoUrl,
+    bool clearAvatarPhoto = false,
     String? coverTheme,
     List<String>? interests,
     String? userRole,
@@ -2351,6 +2420,9 @@ class PaliChatService {
     final resolvedBio = (bio ?? await getSavedBio() ?? '').trim();
     final resolvedColor = avatarColor ?? await getSavedAvatarColor();
     final resolvedIcon = avatarIcon ?? await getSavedAvatarIcon();
+    final resolvedPhotoUrl = clearAvatarPhoto
+        ? ''
+        : (avatarPhotoUrl ?? await getSavedAvatarPhotoUrl());
     final resolvedCover = coverTheme ?? await getSavedCoverTheme();
     final resolvedInterests = interests ?? await getSavedInterests();
     final resolvedRole = userRole ?? await getSavedUserRole();
@@ -2399,6 +2471,8 @@ class PaliChatService {
             : resolvedBio,
         'avatarColor': ?resolvedColor,
         'avatarIcon': ?resolvedIcon,
+        if (resolvedPhotoUrl != null && resolvedPhotoUrl.length <= 512)
+          'avatarPhotoUrl': resolvedPhotoUrl,
         'coverTheme': resolvedCover,
         'interests': resolvedInterests.take(6).toList(),
         'userRole': resolvedRole,

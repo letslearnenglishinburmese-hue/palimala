@@ -1,0 +1,11 @@
+name = "pali-bank-push-notifier"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "palimala-18c4c"
+
+# Upload your Firebase Service Account JSON securely (NEVER commit it to Git):
+#   cd cloudflare_worker/pali-push-notifier
+#   npx wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON
+#   npx wrangler deploy

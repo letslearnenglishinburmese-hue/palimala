@@ -60,6 +60,7 @@ app.*.map.json
 /.codex-backups/
 /tool/generate_data_manifest.dart.save
 cloudflare_worker/pali-ai-checker/.wrangler/
+cloudflare_worker/pali-push-notifier/.wrangler/
 
 # Private Play Store tester email list; never commit personal emails.
 play_store_assets/testers.csv

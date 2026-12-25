@@ -78,6 +78,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   String _paliLevel = 'beginner';
   int? _avatarColor;
   String? _avatarIcon;
+  String? _avatarPhotoUrl;
   String _chatWallpaperTheme = 'cream';
   int _hubTab = 0; // 0 = Chats, 1 = Pāḷi Posts
   int _postsRefreshTick = 0;
@@ -196,10 +197,48 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     _scrollController.addListener(_handleScroll);
     PaliChatScreen.activeBackHandler = _handleSystemBack;
     PaliChatScreen.requestedHubTab.addListener(_consumeRequestedHubTab);
+    NotificationService.pendingChatTarget.addListener(
+      _consumePendingChatNotification,
+    );
     _consumeRequestedHubTab();
     unawaited(PaliChatService.loadHiddenDmRooms());
     unawaited(PaliChatService.loadChatUserSettings());
     unawaited(_initChatState());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _consumePendingChatNotification();
+    });
+  }
+
+  void _consumePendingChatNotification() {
+    final target = NotificationService.pendingChatTarget.value;
+    if (target == null) return;
+    NotificationService.pendingChatTarget.value = null;
+    if (!mounted) return;
+    setState(() {
+      _hubTab = 0;
+      _clearCachedRoomStreams();
+      _replyTo = null;
+      _editingMessage = null;
+      _isCorrectionMode = false;
+      if (target.type == 'dm') {
+        _scope = ChatScope.directMessage;
+        _selectedDmId = target.roomId;
+        _pendingDmTargetUid = target.senderUid.isNotEmpty
+            ? target.senderUid
+            : null;
+        _pendingDmTargetName = target.senderName.isNotEmpty
+            ? target.senderName
+            : null;
+      } else if (target.type == 'private_reply') {
+        _scope = ChatScope.privateRoom;
+        _selectedPrivateCode = target.roomId;
+      } else {
+        _scope = ChatScope.publicRoom;
+        _selectedRoomId = target.roomId;
+      }
+      _inChatRoom = true;
+    });
+    NotificationService.setActiveChatRoom(_activeRoomId);
   }
 
   @override
@@ -220,6 +259,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       _hubTab = target;
       _inChatRoom = false;
       _clearCachedRoomStreams();
+      NotificationService.setActiveChatRoom(null);
       return;
     }
     setState(() {
@@ -227,6 +267,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       _inChatRoom = false;
       _clearCachedRoomStreams();
     });
+    NotificationService.setActiveChatRoom(null);
   }
 
   bool _handleSystemBack() {
@@ -238,6 +279,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
         _searchController.clear();
         _searchQuery = '';
       });
+      NotificationService.setActiveChatRoom(null);
       return true;
     }
     return false;
@@ -336,6 +378,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
     String level = 'beginner';
     int? avatarColor;
     String? avatarIcon;
+    String? avatarPhotoUrl;
     String wallpaperTheme = 'cream';
     String? authErr;
     Map<String, DateTime> roomLastRead = {};
@@ -350,6 +393,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       level = await PaliChatService.getSavedPaliLevel();
       avatarColor = await PaliChatService.getSavedAvatarColor();
       avatarIcon = await PaliChatService.getSavedAvatarIcon();
+      avatarPhotoUrl = await PaliChatService.getSavedAvatarPhotoUrl();
       wallpaperTheme = await PaliChatService.getChatWallpaperTheme();
       roomLastRead = await PaliChatService.getAllRoomLastRead();
     } on Object catch (error) {
@@ -383,6 +427,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
       _paliLevel = level;
       _avatarColor = avatarColor;
       _avatarIcon = avatarIcon;
+      _avatarPhotoUrl = avatarPhotoUrl;
       _chatWallpaperTheme = wallpaperTheme;
       _roomLastRead = roomLastRead;
       _authError = authErr;
@@ -427,6 +472,10 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   @override
   void dispose() {
     PaliChatScreen.requestedHubTab.removeListener(_consumeRequestedHubTab);
+    NotificationService.pendingChatTarget.removeListener(
+      _consumePendingChatNotification,
+    );
+    NotificationService.setActiveChatRoom(null);
     if (identical(PaliChatScreen.activeBackHandler, _handleSystemBack)) {
       PaliChatScreen.activeBackHandler = null;
     }
@@ -461,6 +510,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
   }
 
   void _markActiveRoomRead(ChatScope scope, String roomId) {
+    NotificationService.setActiveChatRoom(roomId);
     final key = PaliChatService.roomReadKey(scope, roomId);
     final latestId = _visibleLatestMessageId;
     if (latestId == null || _lastMarkedReadMessageByRoom[key] == latestId) {
@@ -2824,6 +2874,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                       name: hasProfile ? profileName : initialChar,
                       avatarIcon: _avatarIcon,
                       avatarColor: _avatarColor,
+                      avatarPhotoUrl: _avatarPhotoUrl,
                       radius: 12,
                     ),
                     const SizedBox(width: 10),
@@ -3003,6 +3054,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                               name: name,
                               avatarIcon: u.avatarIcon,
                               avatarColor: u.avatarColor,
+                              avatarPhotoUrl: u.avatarPhotoUrl,
                               radius: 23,
                               isOnline: u.isOnline,
                               showOnlineRing: true,
@@ -5874,6 +5926,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                         name: displayName,
                         avatarIcon: profile?.avatarIcon,
                         avatarColor: profile?.avatarColor,
+                        avatarPhotoUrl: profile?.avatarPhotoUrl,
                         radius: 34,
                       ),
                       const SizedBox(height: 10),
@@ -5949,6 +6002,7 @@ class _PaliChatScreenState extends State<PaliChatScreen> {
                           name: initial,
                           avatarIcon: profile?.avatarIcon,
                           avatarColor: profile?.avatarColor,
+                          avatarPhotoUrl: profile?.avatarPhotoUrl,
                           radius: 36,
                         ),
                         if (isOnline)

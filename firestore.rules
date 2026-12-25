@@ -22,6 +22,7 @@ rules_version = '2';
 //   - bio: string (optional, <= 160 chars)
 //   - avatarColor: int (optional)
 //   - avatarIcon: string (optional, <= 40 chars)
+//   - avatarPhotoUrl: string or null (optional, <= 512 chars; '' or matches ^https://.*)
 //   - coverTheme: string (optional, <= 30 chars)
 //   - interests: list (optional, <= 6 items)
 //   - streakDays: int (optional, 0..7 on create, 0..old+1 and <= 36500 on update)
@@ -365,8 +366,8 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'displayName', 'searchName', 'paliLevel', 'bio', 'avatarColor',
-          'avatarIcon', 'coverTheme', 'interests', 'streakDays', 'xp',
-          'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
+          'avatarIcon', 'avatarPhotoUrl', 'coverTheme', 'interests', 'streakDays',
+          'xp', 'allowDm', 'isOnline', 'lastSeen', 'updatedAt', 'isTeacher',
           'userRole', 'age', 'vassa', 'profileCreatedYear', 'showPersonalInfo',
           'profilePublic', 'learningGoals', 'dailyGoalMinutes',
           'onboardingCompleted', 'lastExamAt', 'rankAwardedAt', 'followingUids'
@@ -382,6 +383,7 @@ service cloud.firestore {
         && (!('bio' in data) || (data.bio is string && data.bio.size() <= 160))
         && (!('avatarColor' in data) || data.avatarColor is int)
         && (!('avatarIcon' in data) || (data.avatarIcon is string && data.avatarIcon.size() <= 40))
+        && (!('avatarPhotoUrl' in data) || data.avatarPhotoUrl == null || (data.avatarPhotoUrl is string && data.avatarPhotoUrl.size() <= 512 && (data.avatarPhotoUrl == '' || data.avatarPhotoUrl.matches('^https://.*'))))
         && (!('coverTheme' in data) || (data.coverTheme is string && data.coverTheme.size() <= 30))
         && (!('interests' in data) || (data.interests is list && data.interests.size() <= 6))
         && (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0))
