@@ -718,8 +718,34 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                                     : 'Search Word',
                               ),
                               NavigationDestination(
-                                icon: const Icon(Icons.forum_outlined),
-                                selectedIcon: const Icon(Icons.forum_rounded),
+                                icon: ValueListenableBuilder<int>(
+                                  valueListenable:
+                                      PaliChatService.unreadChatCountNotifier,
+                                  builder: (context, count, child) =>
+                                      count > 0
+                                      ? Badge(
+                                          label: Text(
+                                            count > 99 ? '99+' : '$count',
+                                          ),
+                                          child: child,
+                                        )
+                                      : child!,
+                                  child: const Icon(Icons.forum_outlined),
+                                ),
+                                selectedIcon: ValueListenableBuilder<int>(
+                                  valueListenable:
+                                      PaliChatService.unreadChatCountNotifier,
+                                  builder: (context, count, child) =>
+                                      count > 0
+                                      ? Badge(
+                                          label: Text(
+                                            count > 99 ? '99+' : '$count',
+                                          ),
+                                          child: child,
+                                        )
+                                      : child!,
+                                  child: const Icon(Icons.forum_rounded),
+                                ),
                                 label: currentLang == AppLanguage.myanmar
                                     ? 'စကားပြောခန်း'
                                     : 'Chat',

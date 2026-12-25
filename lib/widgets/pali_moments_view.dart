@@ -40,29 +40,40 @@ class PaliLiveAvatar extends StatefulWidget {
 
 class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
   String? _photoUrl;
+  bool _isOnline = false;
 
   @override
   void initState() {
     super.initState();
     _photoUrl = widget.initialPhotoUrl;
-    _loadPhoto();
+    _isOnline = widget.isOnline;
+    _loadPresence();
   }
 
   @override
   void didUpdateWidget(covariant PaliLiveAvatar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.uid != widget.uid ||
-        oldWidget.initialPhotoUrl != widget.initialPhotoUrl) {
+        oldWidget.initialPhotoUrl != widget.initialPhotoUrl ||
+        oldWidget.isOnline != widget.isOnline) {
       _photoUrl = widget.initialPhotoUrl;
-      _loadPhoto();
+      _isOnline = widget.isOnline;
+      _loadPresence();
     }
   }
 
-  Future<void> _loadPhoto() async {
+  Future<void> _loadPresence() async {
     if (widget.uid.trim().isEmpty) return;
-    final url = await PaliChatService.getUserAvatarPhotoUrl(widget.uid);
-    if (!mounted || url == _photoUrl) return;
-    setState(() => _photoUrl = url);
+    final info = await PaliChatService.getUserPresence(widget.uid);
+    if (!mounted) return;
+    final nextOnline = widget.showOnlineRing || _isOnline
+        ? info.isActivelyOnline
+        : info.isActivelyOnline;
+    if (info.avatarPhotoUrl == _photoUrl && nextOnline == _isOnline) return;
+    setState(() {
+      _photoUrl = info.avatarPhotoUrl;
+      _isOnline = nextOnline;
+    });
   }
 
   @override
@@ -74,7 +85,7 @@ class _PaliLiveAvatarState extends State<PaliLiveAvatar> {
       avatarColor: widget.avatarColor,
       avatarPhotoUrl: _photoUrl,
       radius: widget.radius,
-      isOnline: widget.isOnline,
+      isOnline: _isOnline,
       showOnlineRing: widget.showOnlineRing,
     );
   }

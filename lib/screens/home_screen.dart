@@ -72,7 +72,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
   static const _dailyLearningExcludedIds = {
@@ -98,6 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
   StreamSubscription<List<AdminAnnouncement>>? _announcementsSub;
   bool _announcementsSubscribed = false;
   Timer? _searchDebounce;
+  Timer? _presenceHeartbeatTimer;
   int _cachedSearchRevision = -1;
   List<({_SearchWordResult result, String haystack})>? _cachedSearchIndex;
 
@@ -107,10 +108,21 @@ class _HomeScreenState extends State<HomeScreen> {
     widget.selectedTab.value = 2;
   }
 
+  void _startPresenceHeartbeat() {
+    _presenceHeartbeatTimer?.cancel();
+    unawaited(PaliChatService.setOnlineStatus(true));
+    _presenceHeartbeatTimer = Timer.periodic(
+      const Duration(minutes: 3),
+      (_) => unawaited(PaliChatService.setOnlineStatus(true)),
+    );
+  }
+
   void _syncAnnouncementsStream() {
     if (_announcementsSubscribed) return;
     if (!NotificationService.firebaseReadyNotifier.value) return;
     _announcementsSubscribed = true;
+    unawaited(PaliChatService.refreshUnreadPostsCount());
+    _startPresenceHeartbeat();
     _announcementsState.value = (
       items: _announcementsState.value.items,
       loading: true,
@@ -144,6 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     NotificationService.firebaseReadyNotifier.addListener(
       _syncAnnouncementsStream,
     );
@@ -490,7 +503,24 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _startPresenceHeartbeat();
+      unawaited(PaliChatService.refreshUnreadPostsCount());
+    } else if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached ||
+        state == AppLifecycleState.hidden) {
+      _presenceHeartbeatTimer?.cancel();
+      unawaited(PaliChatService.setOnlineStatus(false));
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _presenceHeartbeatTimer?.cancel();
+    unawaited(PaliChatService.setOnlineStatus(false));
     NotificationService.firebaseReadyNotifier.removeListener(
       _syncAnnouncementsStream,
     );
@@ -1051,6 +1081,7 @@ class _HomeScreenState extends State<HomeScreen> {
         key: const Key('home_pali_posts_card'),
         borderRadius: BorderRadius.circular(18),
         onTap: () {
+          unawaited(PaliChatService.markPostsSeen());
           PaliChatScreen.requestedHubTab.value = 1;
           widget.selectedTab.value = 2;
         },
@@ -1085,15 +1116,47 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      isMm ? 'ပါဠိပို့စ်များ' : 'Pāḷi Posts',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13.5,
-                        color: colors.onTertiaryContainer,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            isMm ? 'ပါဠိပို့စ်များ' : 'Pāḷi Posts',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13.5,
+                              color: colors.onTertiaryContainer,
+                            ),
+                          ),
+                        ),
+                        ValueListenableBuilder<int>(
+                          valueListenable:
+                              PaliChatService.unreadPostsCountNotifier,
+                          builder: (context, count, _) {
+                            if (count <= 0) return const SizedBox.shrink();
+                            return Container(
+                              margin: const EdgeInsets.only(left: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.error,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                count >= 20 ? '20+' : '$count',
+                                style: TextStyle(
+                                  color: colors.onError,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 1),
                     Text(

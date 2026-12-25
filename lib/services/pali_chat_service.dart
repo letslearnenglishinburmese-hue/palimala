@@ -615,6 +615,24 @@ class PaliMomentComment {
   }
 }
 
+/// Lightweight snapshot of a user's avatar photo, online status, and last seen.
+class UserPresenceInfo {
+  final String? avatarPhotoUrl;
+  final bool isOnline;
+  final DateTime? lastSeen;
+
+  const UserPresenceInfo({
+    this.avatarPhotoUrl,
+    this.isOnline = false,
+    this.lastSeen,
+  });
+
+  bool get isActivelyOnline =>
+      isOnline &&
+      lastSeen != null &&
+      DateTime.now().difference(lastSeen!) < const Duration(minutes: 5);
+}
+
 class PublicUserProfile {
   final String uid;
   final String displayName;
@@ -643,6 +661,11 @@ class PublicUserProfile {
   final DateTime? lastExamAt;
   final DateTime? rankAwardedAt;
   final List<String> followingUids;
+
+  bool get isActivelyOnline =>
+      isOnline &&
+      lastSeen != null &&
+      DateTime.now().difference(lastSeen!) < const Duration(minutes: 5);
 
   const PublicUserProfile({
     required this.uid,
@@ -2306,6 +2329,141 @@ class PaliChatService {
     }
   }
 
+  static final Map<String, ({UserPresenceInfo info, DateTime fetchedAt})>
+  _presenceCache = {};
+
+  /// Returns a user's live avatar photo, online status, and last-seen timestamp
+  /// from `user_profiles/{uid}` with a 2-minute in-memory cache to minimize
+  /// Firestore reads.
+  static Future<UserPresenceInfo> getUserPresence(String uid) async {
+    if (!isFirebaseReady || uid.trim().isEmpty) {
+      return const UserPresenceInfo();
+    }
+    final key = uid.trim();
+    final cached = _presenceCache[key];
+    if (cached != null &&
+        DateTime.now().difference(cached.fetchedAt) <
+            const Duration(minutes: 2)) {
+      return cached.info;
+    }
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .doc(key)
+          .get();
+      final data = snap.data() ?? const <String, dynamic>{};
+      final rawPhoto = (data['avatarPhotoUrl'] as String?)?.trim();
+      final photoUrl =
+          (rawPhoto != null && rawPhoto.startsWith('https://'))
+          ? rawPhoto
+          : null;
+      final lastSeenRaw = data['lastSeen'];
+      final info = UserPresenceInfo(
+        avatarPhotoUrl: photoUrl,
+        isOnline: (data['isOnline'] as bool?) ?? false,
+        lastSeen: lastSeenRaw is Timestamp ? lastSeenRaw.toDate() : null,
+      );
+      _presenceCache[key] = (info: info, fetchedAt: DateTime.now());
+      _avatarPhotoCache[key] = (url: photoUrl, fetchedAt: DateTime.now());
+      return info;
+    } catch (_) {
+      return cached?.info ?? const UserPresenceInfo();
+    }
+  }
+
+  /// Formats Facebook-style active/last-seen text in Myanmar or English.
+  static String formatLastSeen(
+    DateTime? lastSeen,
+    bool isOnline,
+    bool isMm,
+  ) {
+    final now = DateTime.now();
+    if (isOnline &&
+        lastSeen != null &&
+        now.difference(lastSeen) < const Duration(minutes: 5)) {
+      return isMm ? 'အခု လိုင်းတက်နေသည်' : 'Active now';
+    }
+    if (lastSeen == null) {
+      return isMm ? 'လိုင်းမတက်သေးပါ' : 'Offline';
+    }
+    final diff = now.difference(lastSeen);
+    if (diff.inMinutes < 1) {
+      return isMm ? 'မကြာသေးမီက လိုင်းတက်ခဲ့သည်' : 'Active just now';
+    }
+    if (diff.inMinutes < 60) {
+      final m = diff.inMinutes;
+      return isMm ? 'လွန်ခဲ့သော $m မိနစ်က' : 'Active ${m}m ago';
+    }
+    if (diff.inHours < 24) {
+      final h = diff.inHours;
+      return isMm ? 'လွန်ခဲ့သော $h နာရီက' : 'Active ${h}h ago';
+    }
+    if (diff.inDays == 1) {
+      return isMm ? 'မနေ့က လိုင်းတက်ခဲ့သည်' : 'Active yesterday';
+    }
+    if (diff.inDays < 7) {
+      final d = diff.inDays;
+      return isMm ? 'လွန်ခဲ့သော $d ရက်က' : 'Active ${d}d ago';
+    }
+    final day = lastSeen.day.toString().padLeft(2, '0');
+    final mon = lastSeen.month.toString().padLeft(2, '0');
+    return isMm ? '$day/$mon က လိုင်းတက်ခဲ့သည်' : 'Last seen $day/$mon';
+  }
+
+  static final ValueNotifier<int> unreadPostsCountNotifier = ValueNotifier<int>(0);
+  static final ValueNotifier<int> unreadChatCountNotifier = ValueNotifier<int>(0);
+  static const _lastSeenPostsKey = 'pali_posts_last_seen_ms';
+
+  static Future<void> markPostsSeen() async {
+    unreadPostsCountNotifier.value = 0;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      _lastSeenPostsKey,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+  }
+
+  /// Quota-light single query (limit 20, no live listener) to count posts
+  /// created after the user's last visit to the Pāḷi Posts tab.
+  static Future<void> refreshUnreadPostsCount() async {
+    if (!isFirebaseReady) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final lastMs = prefs.getInt(_lastSeenPostsKey) ?? 0;
+      if (lastMs == 0) {
+        // First time checking: initialize baseline so old history isn't flooded.
+        await prefs.setInt(
+          _lastSeenPostsKey,
+          DateTime.now().millisecondsSinceEpoch,
+        );
+        unreadPostsCountNotifier.value = 0;
+        return;
+      }
+      final since = Timestamp.fromMillisecondsSinceEpoch(lastMs);
+      final snap = await FirebaseFirestore.instance
+          .collection('pali_moments')
+          .where('createdAt', isGreaterThan: since)
+          .orderBy('createdAt', descending: true)
+          .limit(20)
+          .get();
+      final unread = snap.docs
+          .where((d) => (d.data()['authorId'] as String?) != user.uid)
+          .length;
+      unreadPostsCountNotifier.value = unread;
+    } catch (_) {}
+  }
+
+  static Future<void> markAllRoomsReadLocal(Iterable<String> keys) async {
+    final prefs = await SharedPreferences.getInstance();
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    for (final k in keys) {
+      await prefs.setInt('pali_room_last_read_$k', nowMs);
+    }
+    unreadChatCountNotifier.value = 0;
+  }
+
   static final Map<String, ({String? url, DateTime fetchedAt})>
   _avatarPhotoCache = {};
 
@@ -3197,6 +3355,8 @@ class PaliChatService {
     return dmId;
   }
 
+  static DateTime? _lastOnlineHeartbeatAt;
+
   static Future<void> setOnlineStatus(bool isOnline) async {
     if (!isFirebaseReady) return;
     final user = FirebaseAuth.instance.currentUser;
@@ -3206,6 +3366,13 @@ class PaliChatService {
         !user.emailVerified) {
       return;
     }
+    if (isOnline && _lastOnlineHeartbeatAt != null) {
+      if (DateTime.now().difference(_lastOnlineHeartbeatAt!) <
+          const Duration(minutes: 3)) {
+        return;
+      }
+    }
+    _lastOnlineHeartbeatAt = isOnline ? DateTime.now() : null;
     await syncPublicProfile(isOnline: isOnline);
   }
 

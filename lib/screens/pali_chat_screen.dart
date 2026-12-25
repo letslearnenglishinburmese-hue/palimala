@@ -269,6 +269,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       _inChatRoom = false;
       _clearCachedRoomStreams();
     });
+    if (target == 1) {
+      unawaited(PaliChatService.markPostsSeen());
+    }
     NotificationService.setActiveChatRoom(null);
   }
 
@@ -515,6 +518,58 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       ..removeListener(_handleScroll)
       ..dispose();
     super.dispose();
+  }
+
+  final Map<String, DateTime> _unreadTrackedKeys = {};
+  final Set<String> _knownUnreadKeys = {};
+  int _lastSyncedUnreadCount = -1;
+
+  void _syncUnreadChatBadge() {
+    final nextCount = _knownUnreadKeys.length;
+    if (nextCount == _lastSyncedUnreadCount) return;
+    _lastSyncedUnreadCount = nextCount;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        PaliChatService.unreadChatCountNotifier.value = nextCount;
+      }
+    });
+  }
+
+  void _trackUnreadRoom(
+    ChatScope scope,
+    String roomId,
+    DateTime lastMessageAt,
+  ) {
+    final key = PaliChatService.roomReadKey(scope, roomId);
+    _unreadTrackedKeys[key] = lastMessageAt;
+    if (_isRoomUnread(scope, roomId, lastMessageAt)) {
+      _knownUnreadKeys.add(key);
+    } else {
+      _knownUnreadKeys.remove(key);
+    }
+  }
+
+  Future<void> _markAllChatsRead(bool isMm) async {
+    final keys = _unreadTrackedKeys.keys.toList();
+    final now = DateTime.now();
+    await PaliChatService.markAllRoomsReadLocal(keys);
+    if (!mounted) return;
+    setState(() {
+      for (final k in keys) {
+        _roomLastRead[k] = now;
+      }
+      _knownUnreadKeys.clear();
+      _lastSyncedUnreadCount = 0;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          isMm
+              ? 'စကားပြောခန်းအားလုံးကို ဖတ်ပြီးသား မှတ်သားပြီးပါပြီ။'
+              : 'All chats marked as read.',
+        ),
+      ),
+    );
   }
 
   bool _isRoomUnread(ChatScope scope, String roomId, DateTime lastMessageAt) {
@@ -776,44 +831,15 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                                   return const SizedBox.shrink();
                                 }
                                 final name = _formatUserName(u.displayName);
-                                final initial = name.isNotEmpty
-                                    ? name.characters.first.toUpperCase()
-                                    : 'P';
                                 return ListTile(
-                                  leading: Stack(
-                                    children: [
-                                      CircleAvatar(
-                                        backgroundColor: u.avatarColor != null
-                                            ? Color(u.avatarColor!)
-                                            : colors.primaryContainer,
-                                        child: Text(
-                                          initial,
-                                          style: TextStyle(
-                                            color: u.avatarColor != null
-                                                ? Colors.white
-                                                : colors.onPrimaryContainer,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                      if (u.isOnline)
-                                        Positioned(
-                                          right: 0,
-                                          bottom: 0,
-                                          child: Container(
-                                            width: 11,
-                                            height: 11,
-                                            decoration: BoxDecoration(
-                                              color: Colors.green,
-                                              shape: BoxShape.circle,
-                                              border: Border.all(
-                                                color: colors.surface,
-                                                width: 1.5,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
+                                  leading: buildPaliAvatar(
+                                    context: ctx,
+                                    name: name,
+                                    avatarIcon: u.avatarIcon,
+                                    avatarColor: u.avatarColor,
+                                    avatarPhotoUrl: u.avatarPhotoUrl,
+                                    radius: 20,
+                                    isOnline: u.isActivelyOnline,
                                   ),
                                   title: Row(
                                     children: [
@@ -2841,6 +2867,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 case 'profile':
                   _openChatProfile();
                   break;
+                case 'mark_all_read':
+                  unawaited(_markAllChatsRead(isMm));
+                  break;
                 case 'settings':
                   _openChatSettings(isMm);
                   break;
@@ -2891,6 +2920,26 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       child: Text(
                         formattedProfileName ??
                             (isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'mark_all_read',
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.done_all_rounded,
+                      size: 20,
+                      color: colors.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Text(
+                        isMm ? 'အားလုံး ဖတ်ပြီးသားလုပ်ရန်' : 'Mark all as read',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -2999,7 +3048,12 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 ),
               ],
               selected: {_hubTab},
-              onSelectionChanged: (v) => setState(() => _hubTab = v.first),
+              onSelectionChanged: (v) {
+                setState(() => _hubTab = v.first);
+                if (v.first == 1) {
+                  unawaited(PaliChatService.markPostsSeen());
+                }
+              },
             ),
           ),
           Expanded(
@@ -3065,7 +3119,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                               avatarColor: u.avatarColor,
                               avatarPhotoUrl: u.avatarPhotoUrl,
                               radius: 23,
-                              isOnline: u.isOnline,
+                              isOnline: u.isActivelyOnline,
                               showOnlineRing: true,
                             ),
                             const SizedBox(height: 4),
@@ -3142,6 +3196,14 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                     stream: PaliChatService.watchLatestPublicMessage(ch.id),
                     builder: (context, msgSnap) {
                       final latest = msgSnap.data;
+                      if (latest != null && !chatSettings.mutePublicRoom) {
+                        _trackUnreadRoom(
+                          ChatScope.publicRoom,
+                          ch.id,
+                          latest.createdAt,
+                        );
+                        _syncUnreadChatBadge();
+                      }
                       final unread =
                           !chatSettings.mutePublicRoom &&
                           latest != null &&
@@ -3310,6 +3372,14 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                           return true;
                         })
                         .toList();
+                    for (final dm in dmRooms) {
+                      _trackUnreadRoom(
+                        ChatScope.directMessage,
+                        dm.id,
+                        dm.lastMessageAt,
+                      );
+                    }
+                    _syncUnreadChatBadge();
                     final pageKey = 'dm:$myUid';
                     final canLoadOlder = _hasMoreDmRoomsByUser[pageKey] ??
                         liveDmRooms.length >= 50;
@@ -3343,15 +3413,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       for (var i = 0; i < dmRooms.length; i++) ...[
                         if (i > 0) const Divider(height: 1, indent: 68),
                         ListTile(
-                          leading: CircleAvatar(
+                          leading: PaliLiveAvatar(
+                            uid: dmRooms[i].otherUid(myUid),
+                            name: _formatUserName(dmRooms[i].otherName(myUid)),
                             radius: 21,
-                            backgroundColor: colors.secondaryContainer,
-                            child: Icon(
-                              dmRooms[i].status == 'pending'
-                                  ? Icons.mark_chat_unread_outlined
-                                  : Icons.person_rounded,
-                              color: colors.onSecondaryContainer,
-                            ),
                           ),
                           title: Text(
                             _formatUserName(dmRooms[i].otherName(myUid)),
@@ -4537,19 +4602,27 @@ class _PaliChatScreenState extends State<PaliChatScreen>
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 17,
-                    backgroundColor: colors.primaryContainer,
-                    child: Icon(
-                      _scope == ChatScope.publicRoom
-                          ? Icons.public_rounded
-                          : (_scope == ChatScope.directMessage
-                                ? Icons.person_rounded
-                                : Icons.lock_rounded),
-                      size: 18,
-                      color: colors.onPrimaryContainer,
+                  if (_scope == ChatScope.directMessage &&
+                      (_pendingDmTargetUid?.isNotEmpty ?? false))
+                    PaliLiveAvatar(
+                      uid: _pendingDmTargetUid!,
+                      name: _roomDisplayTitle(isMm),
+                      radius: 17,
+                    )
+                  else
+                    CircleAvatar(
+                      radius: 17,
+                      backgroundColor: colors.primaryContainer,
+                      child: Icon(
+                        _scope == ChatScope.publicRoom
+                            ? Icons.public_rounded
+                            : (_scope == ChatScope.directMessage
+                                  ? Icons.person_rounded
+                                  : Icons.lock_rounded),
+                        size: 18,
+                        color: colors.onPrimaryContainer,
+                      ),
                     ),
-                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -4564,14 +4637,55 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Text(
-                          _roomDisplaySubtitle(isMm),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: colors.onSurfaceVariant,
+                        if (_scope == ChatScope.directMessage &&
+                            (_pendingDmTargetUid?.isNotEmpty ?? false))
+                          FutureBuilder<UserPresenceInfo>(
+                            future: PaliChatService.getUserPresence(
+                              _pendingDmTargetUid!,
+                            ),
+                            builder: (ctx, snap) {
+                              final info = snap.data;
+                              if (info == null) {
+                                return Text(
+                                  _roomDisplaySubtitle(isMm),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                );
+                              }
+                              final statusText = PaliChatService.formatLastSeen(
+                                info.lastSeen,
+                                info.isOnline,
+                                isMm,
+                              );
+                              return Text(
+                                info.isActivelyOnline
+                                    ? '● $statusText'
+                                    : statusText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: info.isActivelyOnline
+                                      ? Colors.green.shade700
+                                      : colors.onSurfaceVariant,
+                                  fontWeight: info.isActivelyOnline
+                                      ? FontWeight.w600
+                                      : null,
+                                ),
+                              );
+                            },
+                          )
+                        else
+                          Text(
+                            _roomDisplaySubtitle(isMm),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -5781,7 +5895,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
             final level = rankMeta.label(isMm);
             final bio = _formatTextForScript(profile?.bio ?? '');
             final allowDm = profile?.allowDm ?? true;
-            final isOnline = profile?.isOnline ?? false;
+            final isOnline = profile?.isActivelyOnline ?? false;
             final isTeacher = profile?.isTeacher ?? false;
             final isSelf = uid == PaliChatService.currentUid;
             final isProfilePublic = (profile?.profilePublic ?? true) || isSelf;
@@ -6057,13 +6171,23 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                     ),
                     const SizedBox(height: 8),
                     buildRankAndAuthorityBadges(),
-                    if (isOnline) ...[
+                    if (profile != null) ...[
                       const SizedBox(height: 6),
                       Text(
-                        isMm ? '● အွန်လိုင်းရှိနေသည်' : '● Online now',
+                        isOnline
+                            ? '● ${PaliChatService.formatLastSeen(profile.lastSeen, profile.isOnline, isMm)}'
+                            : PaliChatService.formatLastSeen(
+                                profile.lastSeen,
+                                profile.isOnline,
+                                isMm,
+                              ),
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.green.shade700,
-                          fontWeight: FontWeight.w600,
+                          color: isOnline
+                              ? Colors.green.shade700
+                              : colors.onSurfaceVariant,
+                          fontWeight: isOnline
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                         ),
                       ),
                     ],
@@ -6190,14 +6314,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                 child: Row(
                   children: [
-                    CircleAvatar(
+                    PaliLiveAvatar(
+                      uid: otherUid,
+                      name: otherName,
                       radius: 18,
-                      backgroundColor: colors.secondaryContainer,
-                      child: Icon(
-                        Icons.person_rounded,
-                        size: 20,
-                        color: colors.onSecondaryContainer,
-                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
