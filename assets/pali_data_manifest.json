@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26T05:30:38.308443Z",
+  "version": "2026-12-26T10:32:19.251051Z",
   "datasets": [
     {
       "id": "nouns",
@@ -28,7 +28,7 @@
       "icon": "auto_awesome_rounded",
       "asset": "assets/pali_data/adjectives.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/adjectives.json",
-      "sha256": "48b1a53f38f12656e61fbe0117e0fa6e283f2d10edb3cbbae5146910dbd943f4",
+      "sha256": "3277d05518f3383a7c7720d6d35271b8cbbe2175c1d99e16735f9254534699c8",
       "bytes": 89651
     },
     {
