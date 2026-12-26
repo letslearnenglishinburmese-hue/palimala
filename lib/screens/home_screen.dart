@@ -105,7 +105,73 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void _onChatNotificationTarget() {
     if (NotificationService.pendingChatTarget.value == null) return;
     if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
     widget.selectedTab.value = 2;
+  }
+
+  void _onVocabNotificationTarget() {
+    final target = NotificationService.pendingVocabTarget.value;
+    if (target == null || !mounted) return;
+    NotificationService.pendingVocabTarget.value = null;
+
+    SubCategory? matchedSub;
+    final cats = AppDataRepository.categories;
+    // 1. Exact category + subcategory match.
+    for (final cat in cats) {
+      if (target.catId.isNotEmpty && cat.id != target.catId) continue;
+      for (final sub in cat.subCategories) {
+        if (target.subTitleEn.isNotEmpty && sub.titleEn == target.subTitleEn) {
+          matchedSub = sub;
+          break;
+        }
+      }
+      if (matchedSub != null) break;
+    }
+    // 2. Fallback: find whichever subcategory contains the notified word.
+    if (matchedSub == null) {
+      final lowerWord = target.wordRoman.toLowerCase();
+      for (final cat in cats) {
+        for (final sub in cat.subCategories) {
+          final list = sub.vocabList;
+          if (list != null &&
+              list.any((v) => v.paliRoman.toLowerCase() == lowerWord)) {
+            matchedSub = sub;
+            break;
+          }
+        }
+        if (matchedSub != null) break;
+      }
+    }
+
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    if (matchedSub == null) {
+      widget.selectedTab.value = 0;
+      return;
+    }
+    widget.selectedTab.value = 0;
+    final subToOpen = matchedSub;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => DetailContentScreen(
+          subCategory: subToOpen,
+          currentLang: widget.currentLang,
+          onLanguageToggle: widget.onLanguageToggle,
+          savedWords: widget.savedWords,
+          onSavedWordToggle: widget.onSavedWordToggle,
+        ),
+      ),
+    );
+  }
+
+  int _lastHandledAnnouncementSignal = 0;
+  void _onAnnouncementNotification() {
+    final current = NotificationService.pendingAnnouncementSignal.value;
+    if (current == _lastHandledAnnouncementSignal || !mounted) return;
+    _lastHandledAnnouncementSignal = current;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    widget.selectedTab.value = 0;
+    final isMm = widget.currentLang == AppLanguage.myanmar;
+    unawaited(_showAdminAnnouncementsSheet(isMm));
   }
 
   void _startPresenceHeartbeat() {
@@ -163,10 +229,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     NotificationService.pendingChatTarget.addListener(
       _onChatNotificationTarget,
     );
+    NotificationService.pendingVocabTarget.addListener(
+      _onVocabNotificationTarget,
+    );
+    NotificationService.pendingAnnouncementSignal.addListener(
+      _onAnnouncementNotification,
+    );
     _syncAnnouncementsStream();
-    if (NotificationService.pendingChatTarget.value != null) {
+    if (NotificationService.pendingChatTarget.value != null ||
+        NotificationService.pendingVocabTarget.value != null ||
+        NotificationService.pendingAnnouncementSignal.value >
+            _lastHandledAnnouncementSignal) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _onChatNotificationTarget();
+        _onVocabNotificationTarget();
+        _onAnnouncementNotification();
       });
     }
     unawaited(_loadDailyLearningCategories());
@@ -526,6 +603,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
     NotificationService.pendingChatTarget.removeListener(
       _onChatNotificationTarget,
+    );
+    NotificationService.pendingVocabTarget.removeListener(
+      _onVocabNotificationTarget,
+    );
+    NotificationService.pendingAnnouncementSignal.removeListener(
+      _onAnnouncementNotification,
     );
     unawaited(_announcementsSub?.cancel());
     _announcementsState.dispose();

@@ -124,6 +124,48 @@ class ChatNotificationTarget {
   });
 }
 
+class VocabNotificationTarget {
+  final String catId;
+  final String subTitleEn;
+  final String wordRoman;
+
+  const VocabNotificationTarget({
+    required this.catId,
+    required this.subTitleEn,
+    required this.wordRoman,
+  });
+
+  static VocabNotificationTarget? fromData(Map<String, dynamic> data) {
+    if (data['type'] != 'vocab') return null;
+    final word = (data['word'] as String?)?.trim() ?? '';
+    if (word.isEmpty) return null;
+    return VocabNotificationTarget(
+      catId: (data['catId'] as String?)?.trim() ?? '',
+      subTitleEn: (data['subTitleEn'] as String?)?.trim() ?? '',
+      wordRoman: word,
+    );
+  }
+
+  String toPayloadJson() => jsonEncode({
+    'type': 'vocab',
+    'catId': catId,
+    'subTitleEn': subTitleEn,
+    'word': wordRoman,
+  });
+}
+
+class _VocabCandidate {
+  final String catId;
+  final String subTitleEn;
+  final VocabItem item;
+
+  const _VocabCandidate({
+    required this.catId,
+    required this.subTitleEn,
+    required this.item,
+  });
+}
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Background FCM messages are displayed automatically by Android when
@@ -157,9 +199,29 @@ class NotificationService {
       ValueNotifier<bool>(false);
   static final ValueNotifier<ChatNotificationTarget?> pendingChatTarget =
       ValueNotifier<ChatNotificationTarget?>(null);
+  static final ValueNotifier<VocabNotificationTarget?> pendingVocabTarget =
+      ValueNotifier<VocabNotificationTarget?>(null);
+  static final ValueNotifier<int> pendingAnnouncementSignal =
+      ValueNotifier<int>(0);
 
   static void setActiveChatRoom(String? roomId) {
     _activeChatRoomId = roomId;
+  }
+
+  static void _handleNotificationData(Map<String, dynamic> data) {
+    final chatTarget = ChatNotificationTarget.fromData(data);
+    if (chatTarget != null) {
+      pendingChatTarget.value = chatTarget;
+      return;
+    }
+    final vocabTarget = VocabNotificationTarget.fromData(data);
+    if (vocabTarget != null) {
+      pendingVocabTarget.value = vocabTarget;
+      return;
+    }
+    if (data['type'] == 'announcement') {
+      pendingAnnouncementSignal.value++;
+    }
   }
 
   static void _handleNotificationPayload(String? rawPayload) {
@@ -167,8 +229,7 @@ class NotificationService {
     try {
       final decoded = jsonDecode(rawPayload);
       if (decoded is Map<String, dynamic>) {
-        final target = ChatNotificationTarget.fromData(decoded);
-        if (target != null) pendingChatTarget.value = target;
+        _handleNotificationData(decoded);
       }
     } catch (_) {}
   }
@@ -256,6 +317,15 @@ class NotificationService {
             importance: Importance.high,
           ),
         );
+        // Handle cold-start tap on a scheduled/local notification.
+        try {
+          final launchDetails = await _plugin.getNotificationAppLaunchDetails();
+          if (launchDetails?.didNotificationLaunchApp == true) {
+            _handleNotificationPayload(
+              launchDetails?.notificationResponse?.payload,
+            );
+          }
+        } catch (_) {}
         _localInitialized = true;
       } on Object catch (e) {
         debugPrint('Local notifications init skipped: $e');
@@ -292,6 +362,9 @@ class NotificationService {
           final n = message.notification;
           if (n != null) {
             final isChat = target != null;
+            final payload = isChat
+                ? target.toPayloadJson()
+                : jsonEncode({'type': 'announcement'});
             showImmediateNotification(
               id: isChat
                   ? target.roomId.hashCode & 0x7fffffff
@@ -302,22 +375,38 @@ class NotificationService {
               channelName: isChat
                   ? 'Pāḷi Chat Messages'
                   : 'Pali Bank Announcements',
-              payload: target?.toPayloadJson(),
+              payload: payload,
             );
           }
         });
         FirebaseMessaging.onMessageOpenedApp.listen((message) {
-          final target = ChatNotificationTarget.fromData(message.data);
-          if (target != null) {
-            pendingChatTarget.value = target;
+          if (message.data.isEmpty) {
+            pendingAnnouncementSignal.value++;
+            return;
+          }
+          final beforeChat = pendingChatTarget.value;
+          final beforeVocab = pendingVocabTarget.value;
+          _handleNotificationData(message.data);
+          if (pendingChatTarget.value == beforeChat &&
+              pendingVocabTarget.value == beforeVocab &&
+              message.data['type'] != 'announcement') {
+            pendingAnnouncementSignal.value++;
           }
         });
       }
       final initialMsg = await messaging.getInitialMessage();
       if (initialMsg != null) {
-        final target = ChatNotificationTarget.fromData(initialMsg.data);
-        if (target != null) {
-          pendingChatTarget.value = target;
+        if (initialMsg.data.isEmpty) {
+          pendingAnnouncementSignal.value++;
+        } else {
+          final beforeChat = pendingChatTarget.value;
+          final beforeVocab = pendingVocabTarget.value;
+          _handleNotificationData(initialMsg.data);
+          if (pendingChatTarget.value == beforeChat &&
+              pendingVocabTarget.value == beforeVocab &&
+              initialMsg.data['type'] != 'announcement') {
+            pendingAnnouncementSignal.value++;
+          }
         }
       }
       await messaging.requestPermission().timeout(const Duration(seconds: 6));
@@ -483,6 +572,29 @@ class NotificationService {
     });
   }
 
+  static List<_VocabCandidate> _collectCandidateVocabWithMeta({
+    required List<MainCategory> categories,
+    required List<String> selectedCategoryIds,
+  }) {
+    final items = <_VocabCandidate>[];
+    for (final cat in categories) {
+      if (selectedCategoryIds.isNotEmpty &&
+          !selectedCategoryIds.contains(cat.id)) {
+        continue;
+      }
+      for (final sub in cat.subCategories) {
+        final list = sub.vocabList;
+        if (list == null) continue;
+        for (final v in list) {
+          items.add(
+            _VocabCandidate(catId: cat.id, subTitleEn: sub.titleEn, item: v),
+          );
+        }
+      }
+    }
+    return items;
+  }
+
   static Future<void> rescheduleVocabNotifications({
     required List<MainCategory> categories,
     required bool isMyanmar,
@@ -499,14 +611,14 @@ class NotificationService {
     final prefs = await loadPrefs();
     if (!prefs.enabled) return;
 
-    var pool = collectCandidateVocab(
+    var pool = _collectCandidateVocabWithMeta(
       categories: categories,
       selectedCategoryIds: prefs.categoryIds,
     );
     if (pool.isEmpty) return;
 
     if (prefs.contentMode == VocabNotiContentMode.wordWithExample) {
-      final withEx = pool.where((v) => v.example != null).toList();
+      final withEx = pool.where((c) => c.item.example != null).toList();
       if (withEx.isNotEmpty) pool = withEx;
     }
 
@@ -526,12 +638,17 @@ class NotificationService {
         if (nextId >= _vocabIdBase + _maxScheduledVocabIds) break;
         final scheduled = day.add(Duration(minutes: slotMin));
         if (!scheduled.isAfter(now)) continue;
-        final item = pool[rng.nextInt(pool.length)];
+        final candidate = pool[rng.nextInt(pool.length)];
         final msg = formatVocabMessage(
-          item: item,
+          item: candidate.item,
           mode: prefs.contentMode,
           isMyanmar: isMyanmar,
         );
+        final payload = VocabNotificationTarget(
+          catId: candidate.catId,
+          subTitleEn: candidate.subTitleEn,
+          wordRoman: candidate.item.paliRoman,
+        ).toPayloadJson();
         try {
           await _plugin.zonedSchedule(
             nextId++,
@@ -549,6 +666,7 @@ class NotificationService {
               iOS: const DarwinNotificationDetails(),
             ),
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+            payload: payload,
           );
         } on Object catch (e) {
           debugPrint('Schedule vocab noti error: $e');
@@ -563,33 +681,39 @@ class NotificationService {
   }) async {
     await requestPermissions();
     final prefs = await loadPrefs();
-    var pool = collectCandidateVocab(
+    var pool = _collectCandidateVocabWithMeta(
       categories: categories,
       selectedCategoryIds: prefs.categoryIds,
     );
     if (pool.isEmpty) {
-      pool = collectCandidateVocab(
+      pool = _collectCandidateVocabWithMeta(
         categories: categories,
         selectedCategoryIds: const [],
       );
     }
     if (pool.isEmpty) return;
     if (prefs.contentMode == VocabNotiContentMode.wordWithExample) {
-      final withEx = pool.where((v) => v.example != null).toList();
+      final withEx = pool.where((c) => c.item.example != null).toList();
       if (withEx.isNotEmpty) pool = withEx;
     }
-    final item = pool[Random().nextInt(pool.length)];
+    final candidate = pool[Random().nextInt(pool.length)];
     final msg = formatVocabMessage(
-      item: item,
+      item: candidate.item,
       mode: prefs.contentMode,
       isMyanmar: isMyanmar,
     );
+    final payload = VocabNotificationTarget(
+      catId: candidate.catId,
+      subTitleEn: candidate.subTitleEn,
+      wordRoman: candidate.item.paliRoman,
+    ).toPayloadJson();
     await showImmediateNotification(
       id: 999,
       title: msg.title,
       body: msg.body,
       channelId: _vocabChannelId,
       channelName: 'Pāḷi Vocabulary Reminders',
+      payload: payload,
     );
   }
 
