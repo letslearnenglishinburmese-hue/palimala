@@ -28,7 +28,7 @@ class ChatUserSettings {
     this.sendReadReceipts = true,
     this.chatFontScale = 1.0,
     this.chatWallpaper = 'default',
-    this.liveScriptPreview = true,
+    this.liveScriptPreview = false,
     this.mutePublicRoom = false,
   });
 
@@ -4069,7 +4069,7 @@ class PaliChatService {
           1.25,
         ),
         chatWallpaper: prefs.getString('pali_chat_wallpaper') ?? 'default',
-        liveScriptPreview: prefs.getBool('pali_chat_live_preview') ?? true,
+        liveScriptPreview: prefs.getBool('pali_chat_live_preview') ?? false,
         mutePublicRoom: prefs.getBool('pali_chat_mute_public') ?? false,
       );
       chatSettingsNotifier.value = loaded;

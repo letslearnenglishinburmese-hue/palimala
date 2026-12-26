@@ -2016,15 +2016,15 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                     counterText: '',
                                     hintText: editingComment != null
                                         ? (isMm
-                                              ? 'ပြင်ဆင်လိုသော စာသား...'
-                                              : 'Edit your comment...')
+                                              ? 'ပါဠိဘာသာဖြင့် ပြင်ဆင်ပါ...'
+                                              : 'Edit comment in Pāḷi only...')
                                         : replyingTo != null
                                         ? (isMm
-                                              ? '@${replyingTo!.authorName} ထံ ပြန်ဖြေရန်...'
-                                              : 'Reply to @${replyingTo!.authorName}...')
+                                              ? '@${replyingTo!.authorName} ထံ ပါဠိဖြင့် ပြန်ဖြေပါ...'
+                                              : 'Reply in Pāḷi to @${replyingTo!.authorName}...')
                                         : (isMm
-                                              ? 'မှတ်ချက် / မေးခွန်း ရေးပါ...'
-                                              : 'Write a comment or question...'),
+                                              ? 'ပါဠိဘာသာဖြင့် မှတ်ချက်ရေးပါ...'
+                                              : 'Write a comment in Pāḷi only...'),
                                     isDense: true,
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(22),
@@ -2039,6 +2039,23 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                     : () async {
                                         final text = commentCtrl.text.trim();
                                         if (text.isEmpty) return;
+                                        final check =
+                                            PaliLanguageValidator.validate(
+                                              text,
+                                            );
+                                        if (!check.isValid) {
+                                          ScaffoldMessenger.of(ctx)
+                                              .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    isMm
+                                                        ? check.reasonMm
+                                                        : check.reasonEn,
+                                                  ),
+                                                ),
+                                              );
+                                          return;
+                                        }
                                         setSheetState(() => sending = true);
                                         try {
                                           final editing = editingComment;
