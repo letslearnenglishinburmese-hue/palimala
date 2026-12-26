@@ -205,6 +205,8 @@ class NotificationService {
       ValueNotifier<int>(0);
   static final ValueNotifier<int> pendingFeedbackSignal =
       ValueNotifier<int>(0);
+  static final ValueNotifier<String?> pendingMomentId =
+      ValueNotifier<String?>(null);
 
   static void setActiveChatRoom(String? roomId) {
     _activeChatRoomId = roomId;
@@ -220,6 +222,13 @@ class NotificationService {
     if (vocabTarget != null) {
       pendingVocabTarget.value = vocabTarget;
       return;
+    }
+    if (data['type'] == 'moment_comment') {
+      final momentId = (data['momentId'] as String?)?.trim() ?? '';
+      if (momentId.isNotEmpty) {
+        pendingMomentId.value = momentId;
+        return;
+      }
     }
     if (data['type'] == 'feedback') {
       pendingFeedbackSignal.value++;
@@ -368,9 +377,15 @@ class NotificationService {
           final n = message.notification;
           if (n != null) {
             final isChat = target != null;
+            final isMoment = message.data['type'] == 'moment_comment';
             final isFeedback = message.data['type'] == 'feedback';
             final payload = isChat
                 ? target.toPayloadJson()
+                : isMoment
+                ? jsonEncode({
+                    'type': 'moment_comment',
+                    'momentId': message.data['momentId'] ?? '',
+                  })
                 : isFeedback
                 ? jsonEncode({
                     'type': 'feedback',
@@ -383,8 +398,8 @@ class NotificationService {
                   : DateTime.now().millisecondsSinceEpoch ~/ 1000,
               title: n.title ?? 'Pali Bank',
               body: n.body ?? '',
-              channelId: isChat ? _chatChannelId : _adminChannelId,
-              channelName: isChat
+              channelId: (isChat || isMoment) ? _chatChannelId : _adminChannelId,
+              channelName: (isChat || isMoment)
                   ? 'Pāḷi Chat Messages'
                   : 'Pali Bank Announcements',
               payload: payload,
@@ -398,10 +413,12 @@ class NotificationService {
           }
           final beforeChat = pendingChatTarget.value;
           final beforeVocab = pendingVocabTarget.value;
+          final beforeMoment = pendingMomentId.value;
           final beforeFeedback = pendingFeedbackSignal.value;
           _handleNotificationData(message.data);
           if (pendingChatTarget.value == beforeChat &&
               pendingVocabTarget.value == beforeVocab &&
+              pendingMomentId.value == beforeMoment &&
               pendingFeedbackSignal.value == beforeFeedback &&
               message.data['type'] != 'announcement') {
             pendingAnnouncementSignal.value++;
@@ -415,10 +432,12 @@ class NotificationService {
         } else {
           final beforeChat = pendingChatTarget.value;
           final beforeVocab = pendingVocabTarget.value;
+          final beforeMoment = pendingMomentId.value;
           final beforeFeedback = pendingFeedbackSignal.value;
           _handleNotificationData(initialMsg.data);
           if (pendingChatTarget.value == beforeChat &&
               pendingVocabTarget.value == beforeVocab &&
+              pendingMomentId.value == beforeMoment &&
               pendingFeedbackSignal.value == beforeFeedback &&
               initialMsg.data['type'] != 'announcement') {
             pendingAnnouncementSignal.value++;

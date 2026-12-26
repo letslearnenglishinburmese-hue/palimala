@@ -195,6 +195,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  void _onMomentNotification() {
+    final momentId = NotificationService.pendingMomentId.value;
+    if (momentId == null || momentId.isEmpty || !mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    PaliChatScreen.requestedHubTab.value = 1;
+    widget.selectedTab.value = 2;
+  }
+
   void _startPresenceHeartbeat() {
     _presenceHeartbeatTimer?.cancel();
     unawaited(PaliChatService.setOnlineStatus(true));
@@ -259,9 +267,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     NotificationService.pendingFeedbackSignal.addListener(
       _onFeedbackNotification,
     );
+    NotificationService.pendingMomentId.addListener(
+      _onMomentNotification,
+    );
     _syncAnnouncementsStream();
     if (NotificationService.pendingChatTarget.value != null ||
         NotificationService.pendingVocabTarget.value != null ||
+        NotificationService.pendingMomentId.value != null ||
         NotificationService.pendingAnnouncementSignal.value >
             _lastHandledAnnouncementSignal ||
         NotificationService.pendingFeedbackSignal.value >
@@ -269,6 +281,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _onChatNotificationTarget();
         _onVocabNotificationTarget();
+        _onMomentNotification();
         _onAnnouncementNotification();
         _onFeedbackNotification();
       });
@@ -639,6 +652,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
     NotificationService.pendingFeedbackSignal.removeListener(
       _onFeedbackNotification,
+    );
+    NotificationService.pendingMomentId.removeListener(
+      _onMomentNotification,
     );
     unawaited(_announcementsSub?.cancel());
     _announcementsState.dispose();

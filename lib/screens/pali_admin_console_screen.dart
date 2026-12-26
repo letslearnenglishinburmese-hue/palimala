@@ -240,6 +240,14 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                                   await PaliChatService.deleteMoment(
                                     r.messageId,
                                   );
+                                } else if (r.roomId == 'pali_moment_comment') {
+                                  final parts = r.messageId.split('/');
+                                  if (parts.length == 2) {
+                                    await PaliChatService.deleteMomentComment(
+                                      momentId: parts[0],
+                                      commentId: parts[1],
+                                    );
+                                  }
                                 } else {
                                   await PaliChatService.deleteMessage(
                                     roomId: r.roomId,
@@ -250,6 +258,8 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                                 await PaliChatService.logAdminAction(
                                   action: r.roomId == 'pali_posts'
                                       ? 'delete_reported_post'
+                                      : r.roomId == 'pali_moment_comment'
+                                      ? 'delete_reported_comment'
                                       : 'delete_reported_message',
                                   targetUid: r.reportedUid,
                                   targetName: r.reportedUid,

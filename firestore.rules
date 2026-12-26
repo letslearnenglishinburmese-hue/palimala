@@ -128,7 +128,7 @@ rules_version = '2';
 //   - imageUrl: string (optional, author-editable, 1..1000 chars, must match ^https://.+)
 //   - visibility: string (optional, author-editable, in ['public', 'friends'])
 //   - likes: list (required, empty on create, <= 500 on update)
-//   - commentCount: int (required, 0 on create, +1 only on update)
+//   - commentCount: int (required, 0 on create, +1 or -1 when > 0 on update; decrement may atomically clear acceptedCommentId)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - editedAt: timestamp (optional on author update only, disallowed on create, must equal request.time)
 //   - expireAt: timestamp (optional, 60-day Firestore TTL bounded to <= 65 days; updatable/removable by Admin when toggling isFeatured)
@@ -142,9 +142,14 @@ rules_version = '2';
 //   - authorId: string (required, immutable, must equal request.auth.uid)
 //   - authorName: string (required, immutable, 1..80 chars)
 //   - authorRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin(), 'teacher' requires isTeacher == true)
-//   - text: string (required, immutable, 1..500 chars)
-//   - isCorrection: bool (required, immutable)
+//   - text: string (required, author-editable, 1..500 chars)
+//   - isCorrection: bool (required, author-editable)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
+//   - editedAt: timestamp (optional on author update only, disallowed on create, must equal request.time)
+//   - replyToCommentId: string (optional, immutable, 1..150 chars)
+//   - replyToAuthorId: string (optional, immutable, 1..128 chars)
+//   - replyToName: string (optional, immutable, 1..80 chars)
+//   - likes: list (optional, empty on create, <= 500 on update; self-toggle only)
 //
 // Collection: app_admins
 // Document ID: {adminUid} (Firebase Auth UID)
@@ -721,6 +726,18 @@ service cloud.firestore {
         && request.resource.data.commentCount is int
         && resource.data.commentCount is int
         && request.resource.data.commentCount == resource.data.commentCount + 1;
+      let isCommentDecrement = affected.hasOnly(['commentCount'])
+        && request.resource.data.commentCount is int
+        && resource.data.commentCount is int
+        && resource.data.commentCount > 0
+        && request.resource.data.commentCount == resource.data.commentCount - 1;
+      let isCommentDecrementClearAccepted = affected.hasOnly(['commentCount', 'acceptedCommentId'])
+        && request.resource.data.commentCount is int
+        && resource.data.commentCount is int
+        && resource.data.commentCount > 0
+        && request.resource.data.commentCount == resource.data.commentCount - 1
+        && ('acceptedCommentId' in resource.data)
+        && !('acceptedCommentId' in request.resource.data);
       let isAdminFeatureToggle = isAdmin()
         && affected.hasOnly(['isFeatured', 'expireAt'])
         && 'isFeatured' in request.resource.data
@@ -756,7 +773,7 @@ service cloud.firestore {
           || (request.resource.data.acceptedCommentId is string
             && request.resource.data.acceptedCommentId.size() <= 150));
       return signedIn()
-        && (isLikeToggle || isCommentIncrement || isAdminFeatureToggle || isAuthorMomentEdit || isAcceptedCorrectionUpdate);
+        && (isLikeToggle || isCommentIncrement || isCommentDecrement || isCommentDecrementClearAccepted || isAdminFeatureToggle || isAuthorMomentEdit || isAcceptedCorrectionUpdate);
     }
 
     function isValidMomentCommentCreate() {
@@ -766,7 +783,9 @@ service cloud.firestore {
           'authorId', 'authorName', 'text', 'isCorrection', 'createdAt'
         ])
         && data.keys().hasOnly([
-          'authorId', 'authorName', 'authorRole', 'text', 'isCorrection', 'createdAt'
+          'authorId', 'authorName', 'authorRole', 'text', 'isCorrection',
+          'createdAt', 'replyToCommentId', 'replyToAuthorId', 'replyToName',
+          'likes'
         ])
         && data.authorId == request.auth.uid
         && data.authorName is string
@@ -777,7 +796,41 @@ service cloud.firestore {
         && data.text.size() > 0
         && data.text.size() <= 500
         && data.isCorrection is bool
-        && data.createdAt == request.time;
+        && data.createdAt == request.time
+        && (!('replyToCommentId' in data)
+          || (data.replyToCommentId is string
+            && data.replyToCommentId.size() > 0
+            && data.replyToCommentId.size() <= 150))
+        && (!('replyToAuthorId' in data)
+          || (data.replyToAuthorId is string
+            && data.replyToAuthorId.size() > 0
+            && data.replyToAuthorId.size() <= 128))
+        && (!('replyToName' in data)
+          || (data.replyToName is string
+            && data.replyToName.size() > 0
+            && data.replyToName.size() <= 80))
+        && (!('likes' in data)
+          || (data.likes is list && data.likes.size() == 0));
+    }
+
+    function isValidMomentCommentUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let isAuthorCommentEdit = resource.data.authorId == request.auth.uid
+        && affected.hasOnly(['text', 'isCorrection', 'editedAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.isCorrection is bool
+        && request.resource.data.editedAt == request.time;
+      let isCommentLikeToggle = affected.hasOnly(['likes'])
+        && request.resource.data.likes is list
+        && request.resource.data.likes.size() <= 500
+        && (
+          (('likes' in resource.data) && isSelfListToggle(resource.data.likes, request.resource.data.likes))
+          || (!('likes' in resource.data) && request.resource.data.likes == [request.auth.uid])
+        );
+      return signedIn()
+        && (isAuthorCommentEdit || isCommentLikeToggle);
     }
 
     function isValidAppAdmin(data) {
@@ -1210,7 +1263,7 @@ service cloud.firestore {
           'roomId', 'messageId', 'reportedUid', 'messageText', 'reason',
           'reporterUid', 'createdAt'
         ])
-        && (validRoom(request.resource.data.roomId) || request.resource.data.roomId in ['pali_posts', 'direct_message', 'private_room', 'ai_checker'])
+        && (validRoom(request.resource.data.roomId) || request.resource.data.roomId in ['pali_posts', 'pali_moment_comment', 'direct_message', 'private_room', 'ai_checker'])
         && request.resource.data.messageId is string
         && request.resource.data.messageId.size() > 0
         && request.resource.data.messageId.size() <= 150
@@ -1260,7 +1313,7 @@ service cloud.firestore {
       match /comments/{commentId} {
         allow read: if signedIn();
         allow create: if signedIn() && isNotSanctioned() && isValidMomentCommentCreate();
-        allow update: if false;
+        allow update: if signedIn() && isNotSanctioned() && isValidMomentCommentUpdate();
         allow delete: if signedIn()
           && (resource.data.authorId == request.auth.uid || isAdmin());
       }

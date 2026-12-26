@@ -1,10 +1,10 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../pali_validator.dart';
 import '../services/media_upload_service.dart';
+import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import 'pali_diacritic_bar.dart';
@@ -849,12 +849,30 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
     super.initState();
     _ensureStreams();
     _loadLocalState();
+    NotificationService.pendingMomentId.addListener(
+      _consumePendingMomentNotification,
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _consumePendingMomentNotification();
+    });
   }
 
   @override
   void dispose() {
+    NotificationService.pendingMomentId.removeListener(
+      _consumePendingMomentNotification,
+    );
     _searchController.dispose();
     super.dispose();
+  }
+
+  Future<void> _consumePendingMomentNotification() async {
+    final momentId = NotificationService.pendingMomentId.value;
+    if (momentId == null || momentId.isEmpty || !mounted) return;
+    NotificationService.pendingMomentId.value = null;
+    final moment = await PaliChatService.fetchMomentById(momentId);
+    if (moment == null || !mounted) return;
+    await _showCommentsSheet(moment, widget.isMyanmar);
   }
 
   @override
@@ -1144,16 +1162,168 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
     );
   }
 
+  Future<bool> _confirmAndDeleteComment({
+    required BuildContext ctx,
+    required String momentId,
+    required PaliMomentComment comment,
+    required bool isMm,
+  }) async {
+    final ok = await showDialog<bool>(
+      context: ctx,
+      builder: (dlgCtx) => AlertDialog(
+        title: Text(isMm ? 'မှတ်ချက်ဖျက်မည်လား?' : 'Delete this comment?'),
+        content: Text(
+          isMm
+              ? 'ဖျက်ပြီးပါက ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။'
+              : 'This comment will be permanently deleted.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dlgCtx, false),
+            child: Text(isMm ? 'မဖျက်ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dlgCtx).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(dlgCtx, true),
+            child: Text(isMm ? 'ဖျက်မည်' : 'Delete'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return false;
+    try {
+      await PaliChatService.deleteMomentComment(
+        momentId: momentId,
+        commentId: comment.id,
+      );
+      if (ctx.mounted) {
+        ScaffoldMessenger.of(ctx).showSnackBar(
+          SnackBar(
+            content: Text(isMm ? 'မှတ်ချက်ဖျက်ပြီးပါပြီ။' : 'Comment deleted.'),
+          ),
+        );
+      }
+      return true;
+    } catch (_) {
+      if (ctx.mounted) {
+        ScaffoldMessenger.of(ctx).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? 'ဖျက်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                  : 'Could not delete comment. Please retry.',
+            ),
+          ),
+        );
+      }
+      return false;
+    }
+  }
+
+  Future<void> _reportComment({
+    required BuildContext ctx,
+    required String momentId,
+    required PaliMomentComment comment,
+    required bool isMm,
+  }) async {
+    var selectedReason = isMm ? 'မသင့်လျော်သော စာသား' : 'Inappropriate content';
+    final reasons = isMm
+        ? const [
+            'မသင့်လျော်သော စာသား',
+            'Spam / ကြော်ငြာ',
+            'ပါဠိဘာသာနှင့် မသက်ဆိုင်ပါ',
+            'ရိုင်းစိုင်း/စော်ကားသော အသုံးအနှုန်း',
+          ]
+        : const [
+            'Inappropriate content',
+            'Spam / Advertising',
+            'Off-topic / Not Pāḷi related',
+            'Harassment or disrespectful',
+          ];
+    final submitted = await showDialog<String>(
+      context: ctx,
+      builder: (dlgCtx) => StatefulBuilder(
+        builder: (dCtx, setDlgState) => AlertDialog(
+          title: Text(isMm ? 'မှတ်ချက် တိုင်ကြားရန်' : 'Report Comment'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final r in reasons)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    selectedReason == r
+                        ? Icons.radio_button_checked_rounded
+                        : Icons.radio_button_off_rounded,
+                    color: selectedReason == r
+                        ? Theme.of(dCtx).colorScheme.primary
+                        : null,
+                  ),
+                  title: Text(r, style: const TextStyle(fontSize: 13.5)),
+                  onTap: () => setDlgState(() => selectedReason = r),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dlgCtx),
+              child: Text(isMm ? 'မလုပ်တော့ပါ' : 'Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dlgCtx, selectedReason),
+              child: Text(isMm ? 'တိုင်ကြားမည်' : 'Report'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (submitted == null) return;
+    try {
+      await PaliChatService.reportMomentComment(
+        momentId: momentId,
+        comment: comment,
+        reason: submitted,
+      );
+      if (ctx.mounted) {
+        ScaffoldMessenger.of(ctx).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? 'တိုင်ကြားချက်ကို Admin ထံ ပေးပို့ပြီးပါပြီ။'
+                  : 'Report submitted to Admins.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (ctx.mounted) {
+        ScaffoldMessenger.of(ctx).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? 'တိုင်ကြား၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                  : 'Could not submit report. Please retry.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
   Future<void> _showCommentsSheet(PaliMoment moment, bool isMm) async {
     final commentCtrl = TextEditingController();
     var isCorrection = false;
     var sending = false;
     var acceptedId = moment.acceptedCommentId;
+    PaliMomentComment? replyingTo;
+    PaliMomentComment? editingComment;
     final myUid = PaliChatService.currentUid;
+    final isModAdmin = widget.isAdmin || PaliChatService.isSuperAdmin;
     final canAcceptCorrection =
-        (myUid != null && moment.authorId == myUid) ||
-        widget.isAdmin ||
-        PaliChatService.isSuperAdmin;
+        (myUid != null && moment.authorId == myUid) || isModAdmin;
 
     await showModalBottomSheet<void>(
       context: context,
@@ -1169,7 +1339,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
             ),
             child: SafeArea(
               child: SizedBox(
-                height: MediaQuery.sizeOf(ctx).height * 0.68,
+                height: MediaQuery.sizeOf(ctx).height * 0.74,
                 child: Column(
                   children: [
                     Padding(
@@ -1225,6 +1395,12 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                               final c = comments[i];
                               final isAccepted =
                                   acceptedId != null && c.id == acceptedId;
+                              final isMine = myUid != null && c.authorId == myUid;
+                              // Delete strictly limited to comment author or Admin (NOT post owner).
+                              final canDelete = isMine || isModAdmin;
+                              final isLikedByMe =
+                                  myUid != null && c.likes.contains(myUid);
+
                               return Container(
                                 padding: const EdgeInsets.all(11),
                                 decoration: BoxDecoration(
@@ -1259,8 +1435,8 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                           const SizedBox(width: 4),
                                           Text(
                                             isMm
-                                                ? '✅ အတည်ပြုပြင်ဆင်ချက် (Accepted Correction)'
-                                                : '✅ Accepted Correction',
+                                                ? 'အတည်ပြုပြင်ဆင်ချက် (Accepted Correction)'
+                                                : 'Accepted Correction',
                                             style: TextStyle(
                                               color: Colors.green.shade800,
                                               fontSize: 11,
@@ -1269,100 +1445,465 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                           ),
                                         ],
                                       ),
-                                      const SizedBox(height: 4),
+                                      const SizedBox(height: 6),
                                     ],
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        GestureDetector(
+                                          onTap: c.authorId.isEmpty
+                                              ? null
+                                              : () => widget.onAuthorTap(
+                                                  c.authorId,
+                                                  c.authorName,
+                                                ),
+                                          child: PaliLiveAvatar(
+                                            uid: c.authorId,
+                                            name: c.authorName,
+                                            radius: 16,
+                                            showOnlineRing: true,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Wrap(
+                                                spacing: 6,
+                                                runSpacing: 2,
+                                                crossAxisAlignment:
+                                                    WrapCrossAlignment.center,
+                                                children: [
+                                                  // Raw author name (no auto transliteration).
+                                                  Text(
+                                                    c.authorName,
+                                                    style: theme
+                                                        .textTheme
+                                                        .labelMedium
+                                                        ?.copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: colors.primary,
+                                                        ),
+                                                  ),
+                                                  if (c.authorRole != null)
+                                                    _buildAuthorBadge(
+                                                      authorRole: c.authorRole,
+                                                      authorLevel: '',
+                                                      isMm: isMm,
+                                                    ),
+                                                  if (c.isCorrection &&
+                                                      !isAccepted)
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.symmetric(
+                                                            horizontal: 6,
+                                                            vertical: 1,
+                                                          ),
+                                                      decoration: BoxDecoration(
+                                                        color: Colors
+                                                            .green
+                                                            .shade700,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              6,
+                                                            ),
+                                                      ),
+                                                      child: Text(
+                                                        isMm
+                                                            ? 'ပြင်ဆင်ချက်'
+                                                            : 'Correction',
+                                                        style: const TextStyle(
+                                                          color: Colors.white,
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                              Text(
+                                                c.editedAt != null
+                                                    ? '${_formatRelativeTime(c.createdAt, isMm)} · ${isMm ? 'ပြင်ဆင်ပြီး' : 'Edited'}'
+                                                    : _formatRelativeTime(
+                                                        c.createdAt,
+                                                        isMm,
+                                                      ),
+                                                style: theme
+                                                    .textTheme
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      color: colors
+                                                          .onSurfaceVariant,
+                                                      fontSize: 10.5,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        PopupMenuButton<String>(
+                                          icon: Icon(
+                                            Icons.more_vert_rounded,
+                                            size: 18,
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                          padding: EdgeInsets.zero,
+                                          constraints: const BoxConstraints(
+                                            minWidth: 132,
+                                          ),
+                                          onSelected: (action) async {
+                                            if (action == 'copy') {
+                                              await Clipboard.setData(
+                                                ClipboardData(text: c.text),
+                                              );
+                                              if (ctx.mounted) {
+                                                ScaffoldMessenger.of(
+                                                  ctx,
+                                                ).showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      isMm
+                                                          ? 'ကူးယူပြီးပါပြီ။'
+                                                          : 'Copied to clipboard.',
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                            } else if (action == 'edit') {
+                                              setSheetState(() {
+                                                replyingTo = null;
+                                                editingComment = c;
+                                                isCorrection = c.isCorrection;
+                                                commentCtrl.text = c.text;
+                                                commentCtrl.selection =
+                                                    TextSelection.fromPosition(
+                                                      TextPosition(
+                                                        offset: c.text.length,
+                                                      ),
+                                                    );
+                                              });
+                                            } else if (action == 'delete') {
+                                              final deleted =
+                                                  await _confirmAndDeleteComment(
+                                                    ctx: ctx,
+                                                    momentId: moment.id,
+                                                    comment: c,
+                                                    isMm: isMm,
+                                                  );
+                                              if (deleted &&
+                                                  isAccepted &&
+                                                  ctx.mounted) {
+                                                setSheetState(
+                                                  () => acceptedId = null,
+                                                );
+                                              }
+                                            } else if (action == 'report') {
+                                              await _reportComment(
+                                                ctx: ctx,
+                                                momentId: moment.id,
+                                                comment: c,
+                                                isMm: isMm,
+                                              );
+                                            }
+                                          },
+                                          itemBuilder: (_) => [
+                                            PopupMenuItem<String>(
+                                              value: 'copy',
+                                              child: Row(
+                                                children: [
+                                                  const Icon(
+                                                    Icons.copy_rounded,
+                                                    size: 18,
+                                                  ),
+                                                  const SizedBox(width: 8),
+                                                  Text(isMm ? 'ကူးယူရန်' : 'Copy'),
+                                                ],
+                                              ),
+                                            ),
+                                            if (isMine)
+                                              PopupMenuItem<String>(
+                                                value: 'edit',
+                                                child: Row(
+                                                  children: [
+                                                    const Icon(
+                                                      Icons.edit_outlined,
+                                                      size: 18,
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(isMm ? 'ပြင်ဆင်ရန်' : 'Edit'),
+                                                  ],
+                                                ),
+                                              ),
+                                            if (canDelete)
+                                              PopupMenuItem<String>(
+                                                value: 'delete',
+                                                child: Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons
+                                                          .delete_outline_rounded,
+                                                      size: 18,
+                                                      color: colors.error,
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      isMm ? 'ဖျက်ရန်' : 'Delete',
+                                                      style: TextStyle(
+                                                        color: colors.error,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            if (!isMine)
+                                              PopupMenuItem<String>(
+                                                value: 'report',
+                                                child: Row(
+                                                  children: [
+                                                    const Icon(
+                                                      Icons.flag_outlined,
+                                                      size: 18,
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      isMm
+                                                          ? 'တိုင်ကြားရန်'
+                                                          : 'Report',
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    if (c.replyToName != null &&
+                                        c.replyToName!.isNotEmpty) ...[
+                                      const SizedBox(height: 5),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: colors.primary.withValues(
+                                            alpha: 0.1,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          '@${c.replyToName}',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: colors.primary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                    const SizedBox(height: 6),
+                                    InkWell(
+                                      borderRadius: BorderRadius.circular(8),
+                                      onTap: widget.onLookupText == null
+                                          ? null
+                                          : () => widget.onLookupText!(
+                                              widget.formatPali(c.text),
+                                            ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 2,
+                                        ),
+                                        child: Text(widget.formatPali(c.text)),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
                                     Wrap(
-                                      spacing: 6,
-                                      runSpacing: 4,
+                                      spacing: 4,
+                                      runSpacing: 2,
                                       crossAxisAlignment:
                                           WrapCrossAlignment.center,
                                       children: [
-                                        Text(
-                                          widget.formatName(c.authorName),
-                                          style: theme.textTheme.labelMedium
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.bold,
-                                                color: colors.primary,
-                                              ),
-                                        ),
-                                        if (c.authorRole != null)
-                                          _buildAuthorBadge(
-                                            authorRole: c.authorRole,
-                                            authorLevel: '',
-                                            isMm: isMm,
+                                        InkWell(
+                                          borderRadius: BorderRadius.circular(
+                                            16,
                                           ),
-                                        if (c.isCorrection && !isAccepted)
-                                          Container(
+                                          onTap: () async {
+                                            try {
+                                              await PaliChatService
+                                                  .toggleMomentCommentLike(
+                                                    momentId: moment.id,
+                                                    commentId: c.id,
+                                                  );
+                                            } catch (_) {}
+                                          },
+                                          child: Padding(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 6,
-                                              vertical: 1,
+                                              vertical: 3,
                                             ),
-                                            decoration: BoxDecoration(
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  isLikedByMe
+                                                      ? Icons.favorite_rounded
+                                                      : Icons
+                                                            .favorite_border_rounded,
+                                                  size: 15,
+                                                  color: isLikedByMe
+                                                      ? Colors.red.shade600
+                                                      : colors.onSurfaceVariant,
+                                                ),
+                                                const SizedBox(width: 4),
+                                                Text(
+                                                  c.likes.isEmpty
+                                                      ? (isMm ? 'သာဓု' : 'Sādhu')
+                                                      : '${c.likes.length}',
+                                                  style: TextStyle(
+                                                    fontSize: 11.5,
+                                                    fontWeight: isLikedByMe
+                                                        ? FontWeight.w700
+                                                        : FontWeight.w500,
+                                                    color: isLikedByMe
+                                                        ? Colors.red.shade700
+                                                        : colors
+                                                              .onSurfaceVariant,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        InkWell(
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          onTap: () {
+                                            setSheetState(() {
+                                              editingComment = null;
+                                              replyingTo = c;
+                                            });
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 3,
+                                            ),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  Icons.reply_rounded,
+                                                  size: 15,
+                                                  color:
+                                                      colors.onSurfaceVariant,
+                                                ),
+                                                const SizedBox(width: 3),
+                                                Text(
+                                                  isMm ? 'ပြန်ဖြေရန်' : 'Reply',
+                                                  style: TextStyle(
+                                                    fontSize: 11.5,
+                                                    color:
+                                                        colors.onSurfaceVariant,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        if (widget.onLookupText != null)
+                                          InkWell(
+                                            borderRadius: BorderRadius.circular(
+                                              16,
+                                            ),
+                                            onTap: () => widget.onLookupText!(
+                                              widget.formatPali(c.text),
+                                            ),
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 6,
+                                                    vertical: 3,
+                                                  ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    Icons.menu_book_outlined,
+                                                    size: 14,
+                                                    color:
+                                                        colors.onSurfaceVariant,
+                                                  ),
+                                                  const SizedBox(width: 3),
+                                                  Text(
+                                                    isMm ? 'အဓိပ္ပာယ်' : 'Lookup',
+                                                    style: TextStyle(
+                                                      fontSize: 11.5,
+                                                      color: colors
+                                                          .onSurfaceVariant,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        if (canAcceptCorrection &&
+                                            c.isCorrection)
+                                          TextButton.icon(
+                                            style: TextButton.styleFrom(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 6,
+                                                  ),
+                                            ),
+                                            onPressed: () async {
+                                              final nextId = isAccepted
+                                                  ? null
+                                                  : c.id;
+                                              await PaliChatService
+                                                  .setAcceptedCorrection(
+                                                    momentId: moment.id,
+                                                    commentId: nextId,
+                                                    commentAuthorId: c.authorId,
+                                                    commentText: c.text,
+                                                  );
+                                              setSheetState(
+                                                () => acceptedId = nextId,
+                                              );
+                                            },
+                                            icon: Icon(
+                                              isAccepted
+                                                  ? Icons.check_circle_rounded
+                                                  : Icons
+                                                        .check_circle_outline_rounded,
+                                              size: 15,
                                               color: Colors.green.shade700,
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
                                             ),
-                                            child: Text(
-                                              isMm ? 'ပြင်ဆင်ချက်' : 'Correction',
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.bold,
+                                            label: Text(
+                                              isAccepted
+                                                  ? (isMm
+                                                        ? 'အတည်ပြုချက် ဖြုတ်မည်'
+                                                        : 'Unmark')
+                                                  : (isMm
+                                                        ? 'အတည်ပြုမည်'
+                                                        : 'Accept'),
+                                              style: TextStyle(
+                                                fontSize: 11.5,
+                                                color: Colors.green.shade800,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                             ),
                                           ),
                                       ],
                                     ),
-                                    const SizedBox(height: 4),
-                                    Text(widget.formatPali(c.text)),
-                                    if (canAcceptCorrection && c.isCorrection) ...[
-                                      const SizedBox(height: 6),
-                                      Align(
-                                        alignment: Alignment.centerRight,
-                                        child: TextButton.icon(
-                                          style: TextButton.styleFrom(
-                                            visualDensity:
-                                                VisualDensity.compact,
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                            ),
-                                          ),
-                                          onPressed: () async {
-                                            final nextId =
-                                                isAccepted ? null : c.id;
-                                            await PaliChatService
-                                                .setAcceptedCorrection(
-                                              momentId: moment.id,
-                                              commentId: nextId,
-                                            );
-                                            setSheetState(
-                                              () => acceptedId = nextId,
-                                            );
-                                          },
-                                          icon: Icon(
-                                            isAccepted
-                                                ? Icons.check_circle_rounded
-                                                : Icons.check_circle_outline_rounded,
-                                            size: 15,
-                                            color: Colors.green.shade700,
-                                          ),
-                                          label: Text(
-                                            isAccepted
-                                                ? (isMm
-                                                      ? 'အတည်ပြုချက် ဖြုတ်မည်'
-                                                      : 'Unmark accepted')
-                                                : (isMm
-                                                      ? 'အတည်ပြုပြင်ဆင်ချက် ရွေးမည်'
-                                                      : 'Mark as accepted'),
-                                            style: TextStyle(
-                                              fontSize: 11.5,
-                                              color: Colors.green.shade800,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
                                   ],
                                 ),
                               );
@@ -1376,6 +1917,68 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          if (editingComment != null || replyingTo != null)
+                            Container(
+                              width: double.infinity,
+                              margin: const EdgeInsets.only(bottom: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.primary.withValues(alpha: 0.09),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    editingComment != null
+                                        ? Icons.edit_outlined
+                                        : Icons.reply_rounded,
+                                    size: 15,
+                                    color: colors.primary,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      editingComment != null
+                                          ? (isMm
+                                                ? 'မှတ်ချက်ကို ပြင်ဆင်နေပါသည်'
+                                                : 'Editing comment')
+                                          : (isMm
+                                                ? '@${replyingTo!.authorName} ထံ ပြန်ဖြေနေပါသည်'
+                                                : 'Replying to @${replyingTo!.authorName}'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: colors.primary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: EdgeInsets.zero,
+                                    constraints: const BoxConstraints(),
+                                    icon: const Icon(
+                                      Icons.close_rounded,
+                                      size: 16,
+                                    ),
+                                    onPressed: () {
+                                      setSheetState(() {
+                                        if (editingComment != null) {
+                                          commentCtrl.clear();
+                                          isCorrection = false;
+                                        }
+                                        editingComment = null;
+                                        replyingTo = null;
+                                      });
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
                           Row(
                             children: [
                               FilterChip(
@@ -1385,9 +1988,13 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                   size: 16,
                                 ),
                                 label: Text(
-                                  isMm
-                                      ? '✏️ ပြင်ဆင်အကြံပြုချက် (+20 XP)'
-                                      : '✏️ Mark as correction (+20 XP)',
+                                  editingComment != null
+                                      ? (isMm
+                                            ? 'ပြင်ဆင်အကြံပြုချက်'
+                                            : 'Mark as correction')
+                                      : (isMm
+                                            ? 'ပြင်ဆင်အကြံပြုချက် (+20 XP)'
+                                            : 'Mark as correction (+20 XP)'),
                                   style: const TextStyle(fontSize: 12),
                                 ),
                                 selected: isCorrection,
@@ -1402,10 +2009,22 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                               Expanded(
                                 child: TextField(
                                   controller: commentCtrl,
+                                  maxLength: 500,
+                                  minLines: 1,
+                                  maxLines: 3,
                                   decoration: InputDecoration(
-                                    hintText: isMm
-                                        ? 'မှတ်ချက် / မေးခွန်း ရေးပါ...'
-                                        : 'Write a comment or question...',
+                                    counterText: '',
+                                    hintText: editingComment != null
+                                        ? (isMm
+                                              ? 'ပြင်ဆင်လိုသော စာသား...'
+                                              : 'Edit your comment...')
+                                        : replyingTo != null
+                                        ? (isMm
+                                              ? '@${replyingTo!.authorName} ထံ ပြန်ဖြေရန်...'
+                                              : 'Reply to @${replyingTo!.authorName}...')
+                                        : (isMm
+                                              ? 'မှတ်ချက် / မေးခွန်း ရေးပါ...'
+                                              : 'Write a comment or question...'),
                                     isDense: true,
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(22),
@@ -1418,37 +2037,64 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                 onPressed: sending
                                     ? null
                                     : () async {
-                                        if (commentCtrl.text.trim().isEmpty) {
-                                          return;
-                                        }
+                                        final text = commentCtrl.text.trim();
+                                        if (text.isEmpty) return;
                                         setSheetState(() => sending = true);
                                         try {
-                                          await PaliChatService.addMomentComment(
-                                            momentId: moment.id,
-                                            text: commentCtrl.text,
-                                            isCorrection: isCorrection,
-                                          );
+                                          final editing = editingComment;
+                                          if (editing != null) {
+                                            await PaliChatService
+                                                .updateMomentComment(
+                                                  momentId: moment.id,
+                                                  commentId: editing.id,
+                                                  text: text,
+                                                  isCorrection: isCorrection,
+                                                );
+                                          } else {
+                                            await PaliChatService
+                                                .addMomentComment(
+                                                  momentId: moment.id,
+                                                  text: text,
+                                                  isCorrection: isCorrection,
+                                                  postAuthorId: moment.authorId,
+                                                  replyTo: replyingTo,
+                                                );
+                                          }
                                           commentCtrl.clear();
                                           if (!ctx.mounted) return;
                                           setSheetState(() {
                                             sending = false;
                                             isCorrection = false;
+                                            editingComment = null;
+                                            replyingTo = null;
                                           });
                                         } catch (e) {
                                           if (!ctx.mounted) return;
                                           setSheetState(() => sending = false);
+                                          final isCooldown = e
+                                              .toString()
+                                              .contains('COMMENT_COOLDOWN');
                                           ScaffoldMessenger.of(ctx).showSnackBar(
                                             SnackBar(
                                               content: Text(
-                                                isMm
-                                                    ? 'မှတ်ချက်ပို့၍ မရပါ။ ပြန်ကြိုးစားပါ။'
-                                                    : 'Could not post comment. Please retry.',
+                                                isCooldown
+                                                    ? (isMm
+                                                          ? '၃ စက္ကန့် စောင့်ပြီးမှ ထပ်ပို့ပါ။'
+                                                          : 'Please wait 3 seconds before commenting again.')
+                                                    : (isMm
+                                                          ? 'မှတ်ချက်ပို့၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                                          : 'Could not save comment. Please retry.'),
                                               ),
                                             ),
                                           );
                                         }
                                       },
-                                icon: const Icon(Icons.send_rounded, size: 18),
+                                icon: Icon(
+                                  editingComment != null
+                                      ? Icons.check_circle_outline_rounded
+                                      : Icons.send_rounded,
+                                  size: 18,
+                                ),
                               ),
                             ],
                           ),

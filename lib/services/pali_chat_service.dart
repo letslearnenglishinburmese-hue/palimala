@@ -586,7 +586,12 @@ class PaliMomentComment {
   final String? authorRole;
   final String text;
   final bool isCorrection;
+  final String? replyToCommentId;
+  final String? replyToAuthorId;
+  final String? replyToName;
+  final List<String> likes;
   final DateTime createdAt;
+  final DateTime? editedAt;
 
   const PaliMomentComment({
     required this.id,
@@ -595,7 +600,12 @@ class PaliMomentComment {
     this.authorRole,
     required this.text,
     this.isCorrection = false,
+    this.replyToCommentId,
+    this.replyToAuthorId,
+    this.replyToName,
+    this.likes = const <String>[],
     required this.createdAt,
+    this.editedAt,
   });
 
   factory PaliMomentComment.fromFirestore(
@@ -603,6 +613,8 @@ class PaliMomentComment {
   ) {
     final data = doc.data() ?? const <String, dynamic>{};
     final ts = data['createdAt'];
+    final editTs = data['editedAt'];
+    final rawLikes = data['likes'];
     return PaliMomentComment(
       id: doc.id,
       authorId: (data['authorId'] as String?) ?? '',
@@ -610,7 +622,14 @@ class PaliMomentComment {
       authorRole: data['authorRole'] as String?,
       text: (data['text'] as String?) ?? '',
       isCorrection: (data['isCorrection'] as bool?) ?? false,
+      replyToCommentId: data['replyToCommentId'] as String?,
+      replyToAuthorId: data['replyToAuthorId'] as String?,
+      replyToName: data['replyToName'] as String?,
+      likes: rawLikes is List
+          ? [for (final item in rawLikes) item.toString()]
+          : const <String>[],
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      editedAt: editTs is Timestamp ? editTs.toDate() : null,
     );
   }
 }
@@ -3186,6 +3205,8 @@ class PaliChatService {
   static Future<void> setAcceptedCorrection({
     required String momentId,
     String? commentId,
+    String? commentAuthorId,
+    String? commentText,
   }) async {
     if (!isFirebaseReady || momentId.isEmpty) return;
     final ref = FirebaseFirestore.instance
@@ -3195,6 +3216,23 @@ class PaliChatService {
       await ref.update({'acceptedCommentId': FieldValue.delete()});
     } else {
       await ref.update({'acceptedCommentId': commentId});
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null &&
+          commentAuthorId != null &&
+          commentAuthorId.isNotEmpty &&
+          commentAuthorId != user.uid) {
+        final name =
+            await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+        unawaited(
+          PushNotificationClient.notifyMomentEvent(
+            type: 'moment_accepted',
+            momentId: momentId,
+            commentId: commentId,
+            senderName: name,
+            preview: commentText ?? '',
+          ),
+        );
+      }
     }
   }
 
@@ -3307,10 +3345,26 @@ class PaliChatService {
         );
   }
 
+  static Future<PaliMoment?> fetchMomentById(String momentId) async {
+    if (!isFirebaseReady || momentId.isEmpty) return null;
+    try {
+      final doc = await FirebaseFirestore.instance
+          .collection('pali_moments')
+          .doc(momentId)
+          .get();
+      if (!doc.exists) return null;
+      return PaliMoment.fromFirestore(doc);
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<void> addMomentComment({
     required String momentId,
     required String text,
     bool isCorrection = false,
+    String? postAuthorId,
+    PaliMomentComment? replyTo,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || trimmed.length > 500) return;
@@ -3328,22 +3382,186 @@ class PaliChatService {
         .collection('pali_moments')
         .doc(momentId);
     final commentRef = momentRef.collection('comments').doc();
+    final safeReplyName = replyTo?.authorName.trim();
+    final trimmedReplyName =
+        (safeReplyName != null && safeReplyName.isNotEmpty)
+        ? (safeReplyName.length > 80
+              ? safeReplyName.substring(0, 80)
+              : safeReplyName)
+        : null;
+    String resolvedPostAuthor = postAuthorId ?? '';
     await FirebaseFirestore.instance.runTransaction((tx) async {
       final snap = await tx.get(momentRef);
       if (!snap.exists) return;
       final currentCount = (snap.data()?['commentCount'] as int?) ?? 0;
+      if (resolvedPostAuthor.isEmpty) {
+        resolvedPostAuthor = (snap.data()?['authorId'] as String?) ?? '';
+      }
       tx.set(commentRef, {
         'authorId': user.uid,
         'authorName': name,
         'authorRole': ?authorRole,
         'text': trimmed,
         'isCorrection': isCorrection,
+        if (replyTo != null) 'replyToCommentId': replyTo.id,
+        if (replyTo != null && replyTo.authorId.isNotEmpty)
+          'replyToAuthorId': replyTo.authorId,
+        'replyToName': ?trimmedReplyName,
+        'likes': const <String>[],
         'createdAt': FieldValue.serverTimestamp(),
       });
       tx.update(momentRef, {'commentCount': currentCount + 1});
     });
     _lastCommentSentAt = DateTime.now();
     await recordActivity(xpGain: isCorrection ? 20 : 10);
+
+    // Best-effort push notifications via free Cloudflare Worker relay.
+    final repliedAuthorId = replyTo?.authorId ?? '';
+    if (replyTo != null &&
+        repliedAuthorId.isNotEmpty &&
+        repliedAuthorId != user.uid) {
+      unawaited(
+        PushNotificationClient.notifyMomentEvent(
+          type: 'moment_reply',
+          momentId: momentId,
+          commentId: replyTo.id,
+          senderName: name,
+          preview: trimmed,
+        ),
+      );
+    }
+    if (resolvedPostAuthor.isNotEmpty &&
+        resolvedPostAuthor != user.uid &&
+        resolvedPostAuthor != repliedAuthorId) {
+      unawaited(
+        PushNotificationClient.notifyMomentEvent(
+          type: 'moment_comment',
+          momentId: momentId,
+          commentId: commentRef.id,
+          senderName: name,
+          preview: trimmed,
+        ),
+      );
+    }
+  }
+
+  static Future<void> updateMomentComment({
+    required String momentId,
+    required String commentId,
+    required String text,
+    required bool isCorrection,
+  }) async {
+    final trimmed = text.trim();
+    if (!isFirebaseReady ||
+        momentId.isEmpty ||
+        commentId.isEmpty ||
+        trimmed.isEmpty ||
+        trimmed.length > 500) {
+      return;
+    }
+    await FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId)
+        .collection('comments')
+        .doc(commentId)
+        .update({
+          'text': trimmed,
+          'isCorrection': isCorrection,
+          'editedAt': FieldValue.serverTimestamp(),
+        });
+  }
+
+  static Future<void> deleteMomentComment({
+    required String momentId,
+    required String commentId,
+  }) async {
+    if (!isFirebaseReady || momentId.isEmpty || commentId.isEmpty) return;
+    final firestore = FirebaseFirestore.instance;
+    final momentRef = firestore.collection('pali_moments').doc(momentId);
+    final commentRef = momentRef.collection('comments').doc(commentId);
+    await firestore.runTransaction((tx) async {
+      final momentSnap = await tx.get(momentRef);
+      tx.delete(commentRef);
+      if (momentSnap.exists) {
+        final data = momentSnap.data() ?? const <String, dynamic>{};
+        final currentCount = (data['commentCount'] as int?) ?? 0;
+        final acceptedId = data['acceptedCommentId'] as String?;
+        final updates = <String, dynamic>{};
+        if (currentCount > 0) {
+          updates['commentCount'] = currentCount - 1;
+        }
+        if (acceptedId == commentId) {
+          updates['acceptedCommentId'] = FieldValue.delete();
+        }
+        if (updates.isNotEmpty) {
+          tx.update(momentRef, updates);
+        }
+      }
+    });
+  }
+
+  static Future<void> toggleMomentCommentLike({
+    required String momentId,
+    required String commentId,
+  }) async {
+    if (!isFirebaseReady || momentId.isEmpty || commentId.isEmpty) return;
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final ref = FirebaseFirestore.instance
+        .collection('pali_moments')
+        .doc(momentId)
+        .collection('comments')
+        .doc(commentId);
+    await FirebaseFirestore.instance.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (!snap.exists) return;
+      final likes = [
+        for (final l in (snap.data()?['likes'] as List<dynamic>? ?? const []))
+          l.toString(),
+      ];
+      if (likes.contains(user.uid)) {
+        likes.remove(user.uid);
+      } else {
+        likes.add(user.uid);
+      }
+      tx.update(ref, {'likes': likes});
+    });
+  }
+
+  static Future<void> reportMomentComment({
+    required String momentId,
+    required PaliMomentComment comment,
+    required String reason,
+  }) async {
+    if (!isFirebaseReady) return;
+    final now = DateTime.now();
+    if (_lastReportSentAt != null &&
+        now.difference(_lastReportSentAt!).inSeconds < 3) {
+      return;
+    }
+    final user = await ensureSignedIn();
+    if (user == null) return;
+    final safeReason = reason.trim().isEmpty
+        ? 'Inappropriate comment'
+        : reason.trim();
+    final preview = comment.text.length > 900
+        ? comment.text.substring(0, 900)
+        : comment.text;
+    final combinedId = '$momentId/${comment.id}';
+    await FirebaseFirestore.instance.collection('chat_reports').add({
+      'roomId': 'pali_moment_comment',
+      'messageId': combinedId.length > 150
+          ? combinedId.substring(0, 150)
+          : combinedId,
+      'reportedUid': comment.authorId,
+      'messageText': preview,
+      'reason': safeReason.length > 120
+          ? safeReason.substring(0, 120)
+          : safeReason,
+      'reporterUid': user.uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    _lastReportSentAt = DateTime.now();
   }
 
   static Future<String?> sendWaveDm({

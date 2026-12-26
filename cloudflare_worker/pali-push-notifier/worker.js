@@ -506,10 +506,183 @@ export default {
     if (
       type !== 'dm' &&
       type !== 'reply' &&
-      type !== 'private_reply'
+      type !== 'private_reply' &&
+      type !== 'moment_comment' &&
+      type !== 'moment_reply' &&
+      type !== 'moment_accepted'
     ) {
       return jsonResponse({ error: 'Invalid notification type.' }, 400);
     }
+
+    // Moment comment / reply / accepted correction alerts.
+    if (
+      type === 'moment_comment' ||
+      type === 'moment_reply' ||
+      type === 'moment_accepted'
+    ) {
+      const momentId =
+        typeof body?.momentId === 'string' ? body.momentId.trim() : '';
+      const commentId =
+        typeof body?.commentId === 'string' ? body.commentId.trim() : '';
+      if (!SAFE_ID_RE.test(momentId)) {
+        return jsonResponse({ error: 'Invalid momentId.' }, 400);
+      }
+      if (
+        (type === 'moment_reply' || type === 'moment_accepted') &&
+        !SAFE_ID_RE.test(commentId)
+      ) {
+        return jsonResponse({ error: 'Invalid commentId.' }, 400);
+      }
+
+      try {
+        const accessToken = await getGoogleAccessToken(saJson);
+        const sanctionDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `chat_sanctions/${encodeURIComponent(senderUid)}`,
+        );
+        if (isSanctionActive(sanctionDoc)) {
+          return jsonResponse({ ok: true, skipped: 'sanctioned' }, 200);
+        }
+
+        const momentDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `pali_moments/${encodeURIComponent(momentId)}`,
+        );
+        if (!momentDoc) {
+          return jsonResponse({ error: 'Moment not found.' }, 404);
+        }
+        const postAuthorUid = getStringField(momentDoc, 'authorId');
+
+        let recipientUid = '';
+        let title = senderName;
+        let notifBody = preview || 'New comment on your Pāḷi post';
+
+        if (type === 'moment_comment') {
+          recipientUid = postAuthorUid;
+          title = `${senderName} commented on your post`;
+        } else if (type === 'moment_reply') {
+          const commentDoc = await firestoreGet(
+            projectId,
+            accessToken,
+            `pali_moments/${encodeURIComponent(momentId)}/comments/${encodeURIComponent(commentId)}`,
+          );
+          if (!commentDoc) {
+            return jsonResponse({ error: 'Comment not found.' }, 404);
+          }
+          recipientUid = getStringField(commentDoc, 'authorId');
+          title = `${senderName} replied to your comment`;
+        } else {
+          const acceptedId = getStringField(momentDoc, 'acceptedCommentId');
+          if (acceptedId !== commentId) {
+            return jsonResponse({ ok: true, skipped: 'not_accepted' }, 200);
+          }
+          const commentDoc = await firestoreGet(
+            projectId,
+            accessToken,
+            `pali_moments/${encodeURIComponent(momentId)}/comments/${encodeURIComponent(commentId)}`,
+          );
+          if (!commentDoc) {
+            return jsonResponse({ error: 'Comment not found.' }, 404);
+          }
+          recipientUid = getStringField(commentDoc, 'authorId');
+          title = `${senderName} accepted your correction`;
+          notifBody = sanitizeText(getStringField(commentDoc, 'text'), 140) || notifBody;
+        }
+
+        if (!SAFE_ID_RE.test(recipientUid) || recipientUid === senderUid) {
+          return jsonResponse({ ok: true, skipped: 'self_or_invalid' }, 200);
+        }
+
+        const tokenDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `user_push_tokens/${encodeURIComponent(recipientUid)}`,
+        );
+        const targetToken = getStringField(tokenDoc, 'token').trim();
+        if (!targetToken) {
+          return jsonResponse({ ok: true, skipped: 'no_token' }, 200);
+        }
+
+        senderLastPushMs.set(senderUid, nowMs);
+        if (senderLastPushMs.size > 500) {
+          const cutoff = nowMs - 60_000;
+          for (const [k, ts] of senderLastPushMs) {
+            if (ts < cutoff) senderLastPushMs.delete(k);
+          }
+        }
+
+        const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
+          projectId,
+        )}/messages:send`;
+        const fcmRes = await fetch(fcmUrl, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: {
+              token: targetToken,
+              notification: {
+                title,
+                body: notifBody,
+              },
+              data: {
+                type: 'moment_comment',
+                momentId,
+                commentId,
+                click_action: 'FLUTTER_NOTIFICATION_CLICK',
+              },
+              android: {
+                priority: 'HIGH',
+                notification: {
+                  channel_id: 'palimala_chat',
+                  sound: 'default',
+                  tag: `pali_moment_${momentId}`,
+                },
+              },
+              apns: {
+                payload: {
+                  aps: {
+                    sound: 'default',
+                  },
+                },
+              },
+            },
+          }),
+        });
+
+        if (!fcmRes.ok) {
+          const errBody = await fcmRes.text();
+          if (
+            fcmRes.status === 404 ||
+            errBody.includes('UNREGISTERED') ||
+            errBody.includes('registration-token-not-registered')
+          ) {
+            await firestoreDelete(
+              projectId,
+              accessToken,
+              `user_push_tokens/${encodeURIComponent(recipientUid)}`,
+            );
+            return jsonResponse({ ok: true, skipped: 'stale_token_removed' }, 200);
+          }
+          return jsonResponse(
+            { error: 'FCM delivery failed', detail: errBody.slice(0, 200) },
+            502,
+          );
+        }
+
+        return jsonResponse({ ok: true, sent: true });
+      } catch (err) {
+        return jsonResponse(
+          { error: 'Internal moment push error', detail: String(err.message || err).slice(0, 200) },
+          500,
+        );
+      }
+    }
+
     if (!SAFE_ID_RE.test(roomId) || !SAFE_ID_RE.test(targetUid)) {
       return jsonResponse({ error: 'Invalid roomId or targetUid.' }, 400);
     }

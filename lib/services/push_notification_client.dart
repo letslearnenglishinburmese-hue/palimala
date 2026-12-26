@@ -102,4 +102,54 @@ class PushNotificationClient {
       if (ownsClient) httpClient.close();
     }
   }
+
+  /// Sends a best-effort push notification for Pāḷi Post comment activity:
+  /// `'moment_comment'`, `'moment_reply'`, or `'moment_accepted'`.
+  static Future<void> notifyMomentEvent({
+    required String type,
+    required String momentId,
+    String commentId = '',
+    required String senderName,
+    String preview = '',
+    String endpoint = defaultEndpoint,
+    http.Client? client,
+  }) async {
+    if (Firebase.apps.isEmpty) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) return;
+    if (momentId.trim().isEmpty) return;
+
+    final httpClient = client ?? http.Client();
+    final ownsClient = client == null;
+    try {
+      final idToken = await user.getIdToken();
+      if (idToken == null || idToken.isEmpty) return;
+      final cleanPreview = preview.trim();
+      final res = await httpClient
+          .post(
+            Uri.parse(endpoint),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $idToken',
+            },
+            body: jsonEncode({
+              'type': type,
+              'momentId': momentId.trim(),
+              if (commentId.trim().isNotEmpty) 'commentId': commentId.trim(),
+              'senderName': senderName.trim(),
+              'preview': cleanPreview.length > 140
+                  ? cleanPreview.substring(0, 140)
+                  : cleanPreview,
+            }),
+          )
+          .timeout(const Duration(seconds: 6));
+      if (res.statusCode >= 400 && kDebugMode) {
+        debugPrint('Moment push HTTP ${res.statusCode}: ${res.body}');
+      }
+    } on Object catch (e) {
+      if (kDebugMode) debugPrint('Moment push skipped: $e');
+    } finally {
+      if (ownsClient) httpClient.close();
+    }
+  }
 }
