@@ -61,4 +61,45 @@ class PushNotificationClient {
       if (ownsClient) httpClient.close();
     }
   }
+
+  /// Sends a best-effort push alert to the Super Admin when any user (signed in
+  /// or not) submits feedback. The Cloudflare Worker verifies the Firestore
+  /// `user_feedback/{feedbackId}` document exists before delivering the push.
+  static Future<void> notifyFeedbackSubmitted({
+    required String feedbackId,
+    required String category,
+    required String preview,
+    String senderName = 'Pali Bank User',
+    String endpoint = defaultEndpoint,
+    http.Client? client,
+  }) async {
+    if (feedbackId.trim().isEmpty) return;
+    final httpClient = client ?? http.Client();
+    final ownsClient = client == null;
+    try {
+      final cleanPreview = preview.trim();
+      final res = await httpClient
+          .post(
+            Uri.parse(endpoint),
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'type': 'feedback',
+              'feedbackId': feedbackId.trim(),
+              'category': category,
+              'senderName': senderName.trim(),
+              'preview': cleanPreview.length > 140
+                  ? cleanPreview.substring(0, 140)
+                  : cleanPreview,
+            }),
+          )
+          .timeout(const Duration(seconds: 6));
+      if (res.statusCode >= 400 && kDebugMode) {
+        debugPrint('Feedback push HTTP ${res.statusCode}: ${res.body}');
+      }
+    } on Object catch (e) {
+      if (kDebugMode) debugPrint('Feedback push skipped: $e');
+    } finally {
+      if (ownsClient) httpClient.close();
+    }
+  }
 }

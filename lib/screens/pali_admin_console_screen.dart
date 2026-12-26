@@ -2,17 +2,21 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../services/feedback_service.dart';
 import '../services/pali_chat_service.dart';
+import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
 
 class PaliAdminConsoleScreen extends StatefulWidget {
   final bool isMyanmar;
   final bool isSuperAdmin;
+  final int initialTabIndex;
 
   const PaliAdminConsoleScreen({
     super.key,
     required this.isMyanmar,
     required this.isSuperAdmin,
+    this.initialTabIndex = 0,
   });
 
   @override
@@ -22,6 +26,7 @@ class PaliAdminConsoleScreen extends StatefulWidget {
 class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
+  String _feedbackFilter = 'all'; // 'all' | 'new' | 'reviewed' | 'resolved'
 
   // Users search state
   final TextEditingController _userSearchCtrl = TextEditingController();
@@ -38,8 +43,10 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
   @override
   void initState() {
     super.initState();
+    final tabCount = widget.isSuperAdmin ? 5 : 3;
     _tabController = TabController(
-      length: widget.isSuperAdmin ? 4 : 3,
+      length: tabCount,
+      initialIndex: widget.initialTabIndex.clamp(0, tabCount - 1),
       vsync: this,
     );
     unawaited(_searchUsers(''));
@@ -111,6 +118,11 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                 icon: const Icon(Icons.shield_outlined, size: 18),
                 text: isMm ? 'Admin & မှတ်တမ်း' : 'Admins & Logs',
               ),
+            if (widget.isSuperAdmin)
+              Tab(
+                icon: const Icon(Icons.bug_report_rounded, size: 18),
+                text: isMm ? 'အကြံပြုချက်များ' : 'Feedback',
+              ),
           ],
         ),
       ),
@@ -121,6 +133,7 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
           _buildUsersTab(isMm),
           _buildRoomControlTab(isMm),
           if (widget.isSuperAdmin) _buildSuperAdminTab(isMm),
+          if (widget.isSuperAdmin) _buildFeedbackTab(isMm),
         ],
       ),
     );
@@ -1348,6 +1361,449 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
           ),
         ),
       ],
+    );
+  }
+
+  // ── TAB 5: User Feedback Inbox (Super Admin only) ─────────────────────────
+  IconData _feedbackCategoryIcon(String category) => switch (category) {
+    'bug' => Icons.bug_report_rounded,
+    'pali_correction' => Icons.edit_note_rounded,
+    'feature' => Icons.lightbulb_outline_rounded,
+    _ => Icons.help_outline_rounded,
+  };
+
+  Color _feedbackCategoryColor(ColorScheme cs, String category) =>
+      switch (category) {
+        'bug' => cs.error,
+        'pali_correction' => cs.tertiary,
+        'feature' => cs.primary,
+        _ => cs.secondary,
+      };
+
+  Color _feedbackStatusColor(ColorScheme cs, String status) => switch (status) {
+    'resolved' => Colors.green,
+    'reviewed' => cs.primary,
+    _ => cs.error,
+  };
+
+  String _formatFeedbackTime(DateTime dt) {
+    final l = dt.toLocal();
+    final mo = l.month.toString().padLeft(2, '0');
+    final d = l.day.toString().padLeft(2, '0');
+    final h = l.hour.toString().padLeft(2, '0');
+    final m = l.minute.toString().padLeft(2, '0');
+    return '${l.year}-$mo-$d $h:$m';
+  }
+
+  Widget _buildFeedbackTab(bool isMm) {
+    final cs = Theme.of(context).colorScheme;
+    return StreamBuilder<List<UserFeedbackItem>>(
+      stream: FeedbackService.watchFeedback(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                isMm
+                    ? 'အကြံပြုချက်များကို ရယူ၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                    : 'Could not load feedback. Please retry.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: cs.error),
+              ),
+            ),
+          );
+        }
+        if (snap.connectionState == ConnectionState.waiting && !snap.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final allItems = snap.data ?? const <UserFeedbackItem>[];
+        final resolvedCount = allItems
+            .where((f) => f.status == 'resolved')
+            .length;
+        final filtered = _feedbackFilter == 'all'
+            ? allItems
+            : allItems.where((f) => f.status == _feedbackFilter).toList();
+
+        return Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+              child: Row(
+                children: [
+                  for (final status in const [
+                    'all',
+                    'new',
+                    'reviewed',
+                    'resolved',
+                  ]) ...[
+                    ChoiceChip(
+                      label: Text(
+                        status == 'all'
+                            ? '${isMm ? 'အားလုံး' : 'All'} (${allItems.length})'
+                            : '${FeedbackService.statusLabel(status, isMm)} (${allItems.where((f) => f.status == status).length})',
+                      ),
+                      selected: _feedbackFilter == status,
+                      onSelected: (_) =>
+                          setState(() => _feedbackFilter = status),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  if (resolvedCount > 0)
+                    TextButton.icon(
+                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                      label: Text(
+                        isMm ? 'ပြင်ဆင်ပြီး ရှင်းရန်' : 'Clear Resolved',
+                      ),
+                      style: TextButton.styleFrom(foregroundColor: cs.error),
+                      onPressed: () async {
+                        final ok = await showDialog<bool>(
+                          context: context,
+                          builder: (dlgCtx) => AlertDialog(
+                            title: Text(
+                              isMm
+                                  ? 'ပြင်ဆင်ပြီးများကို ရှင်းမလား?'
+                                  : 'Clear resolved feedback?',
+                            ),
+                            content: Text(
+                              isMm
+                                  ? 'ပြင်ဆင်ပြီး ($resolvedCount) ခုကို အပြီးဖျက်ပါမည်။'
+                                  : 'Delete all $resolvedCount resolved items?',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(dlgCtx, false),
+                                child: Text(isMm ? 'မလုပ်ပါ' : 'Cancel'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(dlgCtx, true),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: cs.error,
+                                ),
+                                child: Text(isMm ? 'ရှင်းမည်' : 'Clear'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (ok != true) return;
+                        try {
+                          final n =
+                              await FeedbackService.clearResolvedFeedback();
+                          _snack(
+                            isMm
+                                ? 'ပြင်ဆင်ပြီး $n ခု ရှင်းလင်းပြီးပါပြီ။'
+                                : 'Cleared $n resolved items.',
+                          );
+                        } catch (e) {
+                          _snack(
+                            isMm
+                                ? 'ရှင်းလင်း၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                : 'Failed to clear resolved feedback.',
+                          );
+                        }
+                      },
+                    ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: filtered.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.verified_rounded,
+                            size: 48,
+                            color: cs.primary.withValues(alpha: 0.6),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            isMm
+                                ? 'အကြံပြုချက် မရှိသေးပါ။'
+                                : 'No feedback items yet.',
+                            style: TextStyle(color: cs.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                    )
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
+                      itemCount: filtered.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (context, i) {
+                        final item = filtered[i];
+                        final catColor = _feedbackCategoryColor(
+                          cs,
+                          item.category,
+                        );
+                        final statusColor = _feedbackStatusColor(
+                          cs,
+                          item.status,
+                        );
+                        final metaParts = <String>[
+                          if (item.appVersion.isNotEmpty) 'v${item.appVersion}',
+                          if (item.platform.isNotEmpty) item.platform,
+                          if (item.language.isNotEmpty) item.language,
+                          _formatFeedbackTime(item.createdAt),
+                        ];
+
+                        return Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: catColor.withValues(alpha: 0.12),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            _feedbackCategoryIcon(
+                                              item.category,
+                                            ),
+                                            size: 14,
+                                            color: catColor,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            FeedbackService.categoryLabel(
+                                              item.category,
+                                              isMm,
+                                            ),
+                                            style: TextStyle(
+                                              fontSize: 11.5,
+                                              fontWeight: FontWeight.w700,
+                                              color: catColor,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: statusColor.withValues(
+                                          alpha: 0.12,
+                                        ),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Text(
+                                        FeedbackService.statusLabel(
+                                          item.status,
+                                          isMm,
+                                        ),
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          color: statusColor,
+                                        ),
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    IconButton(
+                                      tooltip: isMm ? 'ဖျက်ရန်' : 'Delete',
+                                      icon: Icon(
+                                        Icons.delete_outline_rounded,
+                                        size: 20,
+                                        color: cs.error,
+                                      ),
+                                      onPressed: () async {
+                                        try {
+                                          await FeedbackService.deleteFeedback(
+                                            item.id,
+                                          );
+                                          _snack(
+                                            isMm
+                                                ? 'ဖျက်ပြီးပါပြီ။'
+                                                : 'Deleted.',
+                                          );
+                                        } catch (_) {
+                                          _snack(
+                                            isMm
+                                                ? 'ဖျက်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                                : 'Failed to delete feedback.',
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                if (item.senderName != null &&
+                                    item.senderName!.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 4),
+                                    child: Text(
+                                      item.senderName!,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                if (item.contextLabel != null &&
+                                    item.contextLabel!.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 6),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: cs.surfaceContainerHighest,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Text(
+                                        item.contextLabel!,
+                                        style: TextStyle(
+                                          fontSize: 11.5,
+                                          color: cs.onSurfaceVariant,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: cs.surfaceContainerHighest
+                                        .withValues(alpha: 0.45),
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: SelectableText(item.message),
+                                ),
+                                if (item.screenshotUrl != null &&
+                                    item.screenshotUrl!.isNotEmpty) ...[
+                                  const SizedBox(height: 10),
+                                  PaliImageAttachment(
+                                    imageUrl: item.screenshotUrl!,
+                                    maxHeight: 200,
+                                    borderRadius: 14,
+                                  ),
+                                ],
+                                if (item.contactEmail != null &&
+                                    item.contactEmail!.isNotEmpty) ...[
+                                  const SizedBox(height: 8),
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.person_outline_rounded,
+                                        size: 15,
+                                        color: cs.onSurfaceVariant,
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Expanded(
+                                        child: SelectableText(
+                                          item.contactEmail!,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: cs.onSurfaceVariant,
+                                            fontFamily: 'Inter',
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                                const SizedBox(height: 6),
+                                Text(
+                                  metaParts.join(' · '),
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: cs.onSurfaceVariant,
+                                    fontFamily: 'Inter',
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 6,
+                                  children: [
+                                    if (item.status != 'reviewed')
+                                      OutlinedButton.icon(
+                                        icon: const Icon(
+                                          Icons.visibility_outlined,
+                                          size: 16,
+                                        ),
+                                        label: Text(
+                                          isMm
+                                              ? 'စစ်ဆေးပြီး'
+                                              : 'Mark Reviewed',
+                                        ),
+                                        onPressed: () async {
+                                          try {
+                                            await FeedbackService.updateStatus(
+                                              id: item.id,
+                                              status: 'reviewed',
+                                            );
+                                          } catch (_) {
+                                            _snack(
+                                              isMm
+                                                  ? 'ပြင်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                                  : 'Failed to update status.',
+                                            );
+                                          }
+                                        },
+                                      ),
+                                    if (item.status != 'resolved')
+                                      FilledButton.tonalIcon(
+                                        icon: const Icon(
+                                          Icons.check_circle_outline_rounded,
+                                          size: 16,
+                                        ),
+                                        label: Text(
+                                          isMm
+                                              ? 'ပြင်ဆင်ပြီး'
+                                              : 'Mark Resolved',
+                                        ),
+                                        onPressed: () async {
+                                          try {
+                                            await FeedbackService.updateStatus(
+                                              id: item.id,
+                                              status: 'resolved',
+                                            );
+                                          } catch (_) {
+                                            _snack(
+                                              isMm
+                                                  ? 'ပြင်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                                  : 'Failed to update status.',
+                                            );
+                                          }
+                                        },
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

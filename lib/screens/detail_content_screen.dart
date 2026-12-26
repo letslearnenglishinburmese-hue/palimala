@@ -10,6 +10,7 @@ import '../widgets/tap_to_lookup_text.dart';
 import '../widgets/tts_setup_guide_dialog.dart';
 import '../widgets/word_share_dialog.dart';
 import 'flashcard_screen.dart';
+import 'feedback_sheet.dart';
 import 'sentence_builder_screen.dart';
 import 'vocabulary_quiz_screen.dart';
 
@@ -325,6 +326,23 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                 tooltip: isMm ? 'အသံရပ်ရန်' : 'Stop audio',
                 icon: const Icon(Icons.stop_circle_outlined),
                 onPressed: _isAutoPlaying ? _stopAutoPlay : TtsService.stop,
+              );
+            },
+          ),
+          IconButton(
+            tooltip: isMm
+                ? 'ပါဠိ / သဒ္ဒါ ပြင်ဆင်ချက် ပို့ရန်'
+                : 'Report Pāḷi correction',
+            icon: const Icon(Icons.flag_outlined),
+            onPressed: () {
+              final label = isMm
+                  ? widget.subCategory.titleMm
+                  : widget.subCategory.titleEn;
+              UserFeedbackSheet.show(
+                context,
+                isMyanmar: isMm,
+                initialCategory: 'pali_correction',
+                contextLabel: label,
               );
             },
           ),

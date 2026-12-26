@@ -4,6 +4,7 @@ compatibility_date = "2025-12-01"
 
 [vars]
 FIREBASE_PROJECT_ID = "palimala-18c4c"
+SUPER_ADMIN_UID = "9aYiWMySEwhb29fzyyXLYetzmMs2"
 
 # Upload your Firebase Service Account JSON securely (NEVER commit it to Git):
 #   cd cloudflare_worker/pali-push-notifier

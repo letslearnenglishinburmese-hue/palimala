@@ -185,6 +185,24 @@ rules_version = '2';
 //   - byName: string (required, 1..80 chars)
 //   - createdAt: timestamp (required, must equal request.time)
 //
+// Collection: user_feedback
+// Document ID: {feedbackId}
+// Fields:
+//   - category: string (required, immutable, in ['bug', 'pali_correction', 'feature', 'other'])
+//   - message: string (required, immutable, 3..1000 chars)
+//   - screenshotUrl: string or null (optional, immutable, <= 1000 chars; '' or matches ^https://.*)
+//   - contactEmail: string or null (optional, immutable, <= 120 chars; private PII, readable only by Super Admin)
+//   - senderUid: string or null (optional, immutable; if non-null must equal request.auth.uid)
+//   - senderName: string or null (optional, immutable, <= 80 chars)
+//   - appVersion: string (required, immutable, <= 32 chars)
+//   - language: string (required, immutable, in ['my', 'en'])
+//   - platform: string (required, immutable, <= 24 chars)
+//   - contextLabel: string or null (optional, immutable, <= 160 chars)
+//   - status: string (required; 'new' on create, in ['new', 'reviewed', 'resolved'] on Super Admin update)
+//   - createdAt: timestamp (required, immutable, must equal request.time)
+//   - updatedAt: timestamp (optional on create disallowed, required on Super Admin update, must equal request.time)
+//   - adminNote: string or null (optional on Super Admin update only, <= 500 chars)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -842,6 +860,58 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function isValidUserFeedbackCreate(data) {
+      return data.keys().hasAll([
+          'category', 'message', 'appVersion', 'language', 'platform',
+          'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'category', 'message', 'screenshotUrl', 'contactEmail', 'senderUid',
+          'senderName', 'appVersion', 'language', 'platform', 'contextLabel',
+          'status', 'createdAt'
+        ])
+        && data.category in ['bug', 'pali_correction', 'feature', 'other']
+        && data.message is string
+        && data.message.size() >= 3
+        && data.message.size() <= 1000
+        && (!('screenshotUrl' in data)
+          || data.screenshotUrl == null
+          || (data.screenshotUrl is string
+            && data.screenshotUrl.size() <= 1000
+            && (data.screenshotUrl == '' || data.screenshotUrl.matches('^https://.*'))))
+        && (!('contactEmail' in data)
+          || data.contactEmail == null
+          || (data.contactEmail is string && data.contactEmail.size() <= 120))
+        && (!('senderUid' in data)
+          || data.senderUid == null
+          || (request.auth != null && data.senderUid == request.auth.uid))
+        && (!('senderName' in data)
+          || data.senderName == null
+          || (data.senderName is string && data.senderName.size() <= 80))
+        && data.appVersion is string
+        && data.appVersion.size() <= 32
+        && data.language in ['my', 'en']
+        && data.platform is string
+        && data.platform.size() <= 24
+        && (!('contextLabel' in data)
+          || data.contextLabel == null
+          || (data.contextLabel is string && data.contextLabel.size() <= 160))
+        && data.status == 'new'
+        && data.createdAt == request.time;
+    }
+
+    function isValidUserFeedbackUpdate(data) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'updatedAt', 'adminNote'
+        ])
+        && data.keys().hasAll(['status', 'updatedAt'])
+        && data.status in ['new', 'reviewed', 'resolved']
+        && (!('adminNote' in data)
+          || data.adminNote == null
+          || (data.adminNote is string && data.adminNote.size() <= 500))
+        && data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -1238,6 +1308,15 @@ service cloud.firestore {
     match /admin_notifications/{noticeId} {
       allow read: if true;
       allow write: if false;
+    }
+
+    // User-submitted bug reports, Pāḷi corrections, and feature suggestions.
+    // Intentionally allows unauthenticated creates per requirement; reads,
+    // updates, and deletes are restricted strictly to the Super Admin.
+    match /user_feedback/{feedbackId} {
+      allow create: if isValidUserFeedbackCreate(request.resource.data);
+      allow read, delete: if isSuperAdmin();
+      allow update: if isSuperAdmin() && isValidUserFeedbackUpdate(request.resource.data);
     }
   }
 }

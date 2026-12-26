@@ -18,8 +18,10 @@ import '../widgets/privacy_policy_dialog.dart';
 import '../widgets/word_share_dialog.dart';
 import 'data_download_sheet.dart';
 import 'detail_content_screen.dart';
+import 'feedback_sheet.dart';
 import 'flashcard_screen.dart';
 import 'grammar_reference_screen.dart';
+import 'pali_admin_console_screen.dart';
 import 'pali_ai_checker_screen.dart';
 import 'pali_chat_screen.dart';
 import 'pali_game_arena_screen.dart';
@@ -174,6 +176,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     unawaited(_showAdminAnnouncementsSheet(isMm));
   }
 
+  int _lastHandledFeedbackSignal = 0;
+  void _onFeedbackNotification() {
+    final current = NotificationService.pendingFeedbackSignal.value;
+    if (current == _lastHandledFeedbackSignal || !mounted) return;
+    _lastHandledFeedbackSignal = current;
+    if (!PaliChatService.isSuperAdmin) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    final isMm = widget.currentLang == AppLanguage.myanmar;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PaliAdminConsoleScreen(
+          isMyanmar: isMm,
+          isSuperAdmin: true,
+          initialTabIndex: 4,
+        ),
+      ),
+    );
+  }
+
   void _startPresenceHeartbeat() {
     _presenceHeartbeatTimer?.cancel();
     unawaited(PaliChatService.setOnlineStatus(true));
@@ -235,15 +256,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     NotificationService.pendingAnnouncementSignal.addListener(
       _onAnnouncementNotification,
     );
+    NotificationService.pendingFeedbackSignal.addListener(
+      _onFeedbackNotification,
+    );
     _syncAnnouncementsStream();
     if (NotificationService.pendingChatTarget.value != null ||
         NotificationService.pendingVocabTarget.value != null ||
         NotificationService.pendingAnnouncementSignal.value >
-            _lastHandledAnnouncementSignal) {
+            _lastHandledAnnouncementSignal ||
+        NotificationService.pendingFeedbackSignal.value >
+            _lastHandledFeedbackSignal) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _onChatNotificationTarget();
         _onVocabNotificationTarget();
         _onAnnouncementNotification();
+        _onFeedbackNotification();
       });
     }
     unawaited(_loadDailyLearningCategories());
@@ -609,6 +636,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
     NotificationService.pendingAnnouncementSignal.removeListener(
       _onAnnouncementNotification,
+    );
+    NotificationService.pendingFeedbackSignal.removeListener(
+      _onFeedbackNotification,
     );
     unawaited(_announcementsSub?.cancel());
     _announcementsState.dispose();
@@ -2624,6 +2654,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         _buildSettingsCard([
           ListTile(
+            leading: const Icon(Icons.bug_report_rounded),
+            title: Text(
+              isMm
+                  ? 'အကြံပြုရန် / အမှားသတင်းပို့ရန်'
+                  : 'Send Feedback / Report Bug',
+            ),
+            subtitle: Text(
+              isMm
+                  ? 'အမှား၊ ပါဠိပြင်ဆင်ချက်နှင့် အကြံပြုချက်များကို Super Admin ထံ ပို့ပါ'
+                  : 'Report bugs, Pāḷi corrections, or ideas to Super Admin',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => UserFeedbackSheet.show(context, isMyanmar: isMm),
+          ),
+          ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
             title: Text(
               isMm ? 'ကိုယ်ရေးလုံခြုံမှု မူဝါဒ' : 'Privacy Policy & Safety',
@@ -3538,6 +3583,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onTap: () {
                     Navigator.pop(context);
                     _showDonorDialog(isMm);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.bug_report_rounded),
+                  title: Text(
+                    isMm
+                        ? 'အကြံပြုရန် / အမှားသတင်းပို့ရန်'
+                        : 'Send Feedback / Report Bug',
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    UserFeedbackSheet.show(context, isMyanmar: isMm);
                   },
                 ),
                 ListTile(

@@ -203,6 +203,8 @@ class NotificationService {
       ValueNotifier<VocabNotificationTarget?>(null);
   static final ValueNotifier<int> pendingAnnouncementSignal =
       ValueNotifier<int>(0);
+  static final ValueNotifier<int> pendingFeedbackSignal =
+      ValueNotifier<int>(0);
 
   static void setActiveChatRoom(String? roomId) {
     _activeChatRoomId = roomId;
@@ -217,6 +219,10 @@ class NotificationService {
     final vocabTarget = VocabNotificationTarget.fromData(data);
     if (vocabTarget != null) {
       pendingVocabTarget.value = vocabTarget;
+      return;
+    }
+    if (data['type'] == 'feedback') {
+      pendingFeedbackSignal.value++;
       return;
     }
     if (data['type'] == 'announcement') {
@@ -362,8 +368,14 @@ class NotificationService {
           final n = message.notification;
           if (n != null) {
             final isChat = target != null;
+            final isFeedback = message.data['type'] == 'feedback';
             final payload = isChat
                 ? target.toPayloadJson()
+                : isFeedback
+                ? jsonEncode({
+                    'type': 'feedback',
+                    'feedbackId': message.data['feedbackId'] ?? '',
+                  })
                 : jsonEncode({'type': 'announcement'});
             showImmediateNotification(
               id: isChat
@@ -386,9 +398,11 @@ class NotificationService {
           }
           final beforeChat = pendingChatTarget.value;
           final beforeVocab = pendingVocabTarget.value;
+          final beforeFeedback = pendingFeedbackSignal.value;
           _handleNotificationData(message.data);
           if (pendingChatTarget.value == beforeChat &&
               pendingVocabTarget.value == beforeVocab &&
+              pendingFeedbackSignal.value == beforeFeedback &&
               message.data['type'] != 'announcement') {
             pendingAnnouncementSignal.value++;
           }
@@ -401,9 +415,11 @@ class NotificationService {
         } else {
           final beforeChat = pendingChatTarget.value;
           final beforeVocab = pendingVocabTarget.value;
+          final beforeFeedback = pendingFeedbackSignal.value;
           _handleNotificationData(initialMsg.data);
           if (pendingChatTarget.value == beforeChat &&
               pendingVocabTarget.value == beforeVocab &&
+              pendingFeedbackSignal.value == beforeFeedback &&
               initialMsg.data['type'] != 'announcement') {
             pendingAnnouncementSignal.value++;
           }

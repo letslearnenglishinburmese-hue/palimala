@@ -33,6 +33,25 @@ let cachedAccessTokenExpiry = 0;
 const senderLastPushMs = new Map();
 const MIN_PUSH_INTERVAL_MS = 1200;
 
+// Best-effort in-isolate rate limiting & dedup for anonymous feedback alerts.
+const feedbackIpLastPushMs = new Map();
+const sentFeedbackIds = new Map();
+const MIN_FEEDBACK_INTERVAL_MS = 30_000;
+const FEEDBACK_DEDUP_TTL_MS = 10 * 60_000;
+
+function feedbackCategoryLabel(category) {
+  switch (category) {
+    case 'bug':
+      return 'Bug Report';
+    case 'pali_correction':
+      return 'Pāḷi Correction';
+    case 'feature':
+      return 'Suggestion';
+    default:
+      return 'Feedback';
+  }
+}
+
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -298,6 +317,168 @@ export default {
 
     const authHeader = request.headers.get('Authorization') || '';
     const match = authHeader.match(/^Bearer\s+(.+)$/i);
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+    }
+
+    const type = body?.type;
+
+    // Feedback alert route: intentionally allowed for signed-out users too.
+    // To prevent spoofing/spam, we rate-limit by IP, deduplicate by feedbackId,
+    // verify the Firestore document exists with status === 'new', and build the
+    // notification content solely from the verified Firestore document fields.
+    if (type === 'feedback') {
+      const feedbackId =
+        typeof body?.feedbackId === 'string' ? body.feedbackId.trim() : '';
+      if (!SAFE_ID_RE.test(feedbackId)) {
+        return jsonResponse({ error: 'Invalid feedbackId.' }, 400);
+      }
+
+      const nowMs = Date.now();
+      const clientIp =
+        (request.headers.get('CF-Connecting-IP') || '').trim() || 'unknown';
+      const lastIpMs = feedbackIpLastPushMs.get(clientIp) || 0;
+      if (clientIp !== 'unknown' && nowMs - lastIpMs < MIN_FEEDBACK_INTERVAL_MS) {
+        return jsonResponse({ ok: true, skipped: 'rate_limited' }, 200);
+      }
+      const prevSentMs = sentFeedbackIds.get(feedbackId) || 0;
+      if (prevSentMs > 0 && nowMs - prevSentMs < FEEDBACK_DEDUP_TTL_MS) {
+        return jsonResponse({ ok: true, skipped: 'duplicate' }, 200);
+      }
+
+      const superAdminUid = (env.SUPER_ADMIN_UID || '').trim();
+      if (!SAFE_ID_RE.test(superAdminUid)) {
+        return jsonResponse({ error: 'SUPER_ADMIN_UID not configured.' }, 503);
+      }
+
+      try {
+        const accessToken = await getGoogleAccessToken(saJson);
+        const fbDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `user_feedback/${encodeURIComponent(feedbackId)}`,
+        );
+        if (!fbDoc) {
+          return jsonResponse({ error: 'Feedback document not found.' }, 404);
+        }
+        if (getStringField(fbDoc, 'status') !== 'new') {
+          return jsonResponse({ ok: true, skipped: 'not_new' }, 200);
+        }
+
+        const fbCategory = getStringField(fbDoc, 'category');
+        const fbMessage = sanitizeText(getStringField(fbDoc, 'message'), 140);
+        const fbSenderName = sanitizeText(getStringField(fbDoc, 'senderName'), 60);
+        const fbContext = sanitizeText(getStringField(fbDoc, 'contextLabel'), 60);
+
+        const tokenDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `user_push_tokens/${encodeURIComponent(superAdminUid)}`,
+        );
+        const adminToken = getStringField(tokenDoc, 'token').trim();
+        if (!adminToken) {
+          return jsonResponse({ ok: true, skipped: 'no_admin_token' }, 200);
+        }
+
+        if (clientIp !== 'unknown') {
+          feedbackIpLastPushMs.set(clientIp, nowMs);
+          if (feedbackIpLastPushMs.size > 500) {
+            const cutoff = nowMs - 5 * 60_000;
+            for (const [k, ts] of feedbackIpLastPushMs) {
+              if (ts < cutoff) feedbackIpLastPushMs.delete(k);
+            }
+          }
+        }
+        sentFeedbackIds.set(feedbackId, nowMs);
+        if (sentFeedbackIds.size > 500) {
+          const cutoff = nowMs - FEEDBACK_DEDUP_TTL_MS;
+          for (const [k, ts] of sentFeedbackIds) {
+            if (ts < cutoff) sentFeedbackIds.delete(k);
+          }
+        }
+
+        const label = feedbackCategoryLabel(fbCategory);
+        const title = fbSenderName
+          ? `New ${label} • ${fbSenderName}`
+          : `New ${label}`;
+        const bodyText = fbContext
+          ? `[${fbContext}] ${fbMessage || 'Tap to review in Super Admin Console'}`
+          : fbMessage || 'Tap to review in Super Admin Console';
+
+        const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
+          projectId,
+        )}/messages:send`;
+        const fcmRes = await fetch(fcmUrl, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: {
+              token: adminToken,
+              notification: {
+                title,
+                body: bodyText,
+              },
+              data: {
+                type: 'feedback',
+                feedbackId,
+                category: fbCategory || 'other',
+                click_action: 'FLUTTER_NOTIFICATION_CLICK',
+              },
+              android: {
+                priority: 'HIGH',
+                notification: {
+                  channel_id: 'palimala_admin',
+                  sound: 'default',
+                  tag: `pali_feedback_${feedbackId}`,
+                },
+              },
+              apns: {
+                payload: {
+                  aps: {
+                    sound: 'default',
+                  },
+                },
+              },
+            },
+          }),
+        });
+
+        if (!fcmRes.ok) {
+          const errBody = await fcmRes.text();
+          if (
+            fcmRes.status === 404 ||
+            errBody.includes('UNREGISTERED') ||
+            errBody.includes('registration-token-not-registered')
+          ) {
+            await firestoreDelete(
+              projectId,
+              accessToken,
+              `user_push_tokens/${encodeURIComponent(superAdminUid)}`,
+            );
+            return jsonResponse({ ok: true, skipped: 'stale_token_removed' }, 200);
+          }
+          return jsonResponse(
+            { error: 'FCM delivery failed', detail: errBody.slice(0, 200) },
+            502,
+          );
+        }
+
+        return jsonResponse({ ok: true, sent: true });
+      } catch (err) {
+        return jsonResponse(
+          { error: 'Internal feedback relay error', detail: String(err.message || err).slice(0, 200) },
+          500,
+        );
+      }
+    }
+
     if (!match) {
       return jsonResponse({ error: 'Missing Authorization bearer token.' }, 401);
     }
@@ -316,14 +497,6 @@ export default {
       return jsonResponse({ ok: true, skipped: 'rate_limited' }, 200);
     }
 
-    let body;
-    try {
-      body = await request.json();
-    } catch {
-      return jsonResponse({ error: 'Invalid JSON body.' }, 400);
-    }
-
-    const type = body?.type;
     const roomId = typeof body?.roomId === 'string' ? body.roomId.trim() : '';
     const targetUid =
       typeof body?.targetUid === 'string' ? body.targetUid.trim() : '';
