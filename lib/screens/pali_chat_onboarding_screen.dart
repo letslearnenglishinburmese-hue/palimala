@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../pali_transliteration.dart';
+import '../services/media_upload_service.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/privacy_policy_dialog.dart';
@@ -425,6 +427,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
   late PaliChatScript _preferredScript;
   String _avatarIcon = 'lotus';
   String _coverTheme = 'saffron';
+  String? _avatarPhotoUrl;
+  bool _uploadingAvatar = false;
 
   // Step 2: Fun Ice-Breakers
   final Set<String> _learningGoals = {'conversation'};
@@ -456,6 +460,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     final savedRole = await PaliChatService.getSavedUserRole();
     final savedBio = await PaliChatService.getSavedBio();
     final savedPublic = await PaliChatService.getProfilePublic();
+    final savedPhoto = await PaliChatService.getSavedAvatarPhotoUrl();
     if (!mounted) return;
     setState(() {
       if (savedName != null && savedName.isNotEmpty) {
@@ -467,8 +472,121 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
       if (savedBio != null && savedBio.isNotEmpty) {
         _bioController.text = savedBio;
       }
+      if (savedPhoto != null && savedPhoto.isNotEmpty) {
+        _avatarPhotoUrl = savedPhoto;
+      }
       _profilePublic = savedPublic;
     });
+  }
+
+  Future<void> _showAvatarPhotoOptions() async {
+    if (_uploadingAvatar || !MediaUploadService.isImageUploadEnabled) return;
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(_t('Gallery မှ ပုံရွေးမည်', 'Choose from gallery')),
+              onTap: () => Navigator.pop(ctx, 'gallery'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(_t('ကင်မရာဖြင့် ရိုက်မည်', 'Take a photo')),
+              onTap: () => Navigator.pop(ctx, 'camera'),
+            ),
+            if (_avatarPhotoUrl != null && _avatarPhotoUrl!.isNotEmpty)
+              ListTile(
+                leading: Icon(
+                  Icons.delete_outline_rounded,
+                  color: Theme.of(ctx).colorScheme.error,
+                ),
+                title: Text(
+                  _t('ပရိုဖိုင်ပုံ ဖယ်ရှားမည်', 'Remove profile photo'),
+                  style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+                ),
+                onTap: () => Navigator.pop(ctx, 'remove'),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    if (action == 'remove') {
+      setState(() {
+        _uploadingAvatar = true;
+        _avatarPhotoUrl = null;
+      });
+      final uid = PaliChatService.currentUid;
+      if (uid != null) PaliChatService.updateCachedAvatarPhotoUrl(uid, null);
+      await PaliChatService.setSavedAvatarPhotoUrl(null);
+      if (uid != null) {
+        unawaited(PaliChatService.syncPublicProfile(clearAvatarPhoto: true));
+      }
+      if (!mounted) return;
+      setState(() => _uploadingAvatar = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _t('ပရိုဖိုင်ပုံ ဖယ်ရှားပြီးပါပြီ။', 'Profile photo removed.'),
+          ),
+        ),
+      );
+      return;
+    }
+
+    try {
+      final picked = await MediaUploadService.pickImage(
+        source: action == 'camera' ? ImageSource.camera : ImageSource.gallery,
+      );
+      if (picked == null || !mounted) return;
+      setState(() => _uploadingAvatar = true);
+      final url = await MediaUploadService.uploadImage(
+        picked,
+        folder: 'profile_avatars',
+      );
+      final uid = PaliChatService.currentUid;
+      if (uid != null) PaliChatService.updateCachedAvatarPhotoUrl(uid, url);
+      await PaliChatService.setSavedAvatarPhotoUrl(url);
+      if (uid != null) {
+        unawaited(PaliChatService.syncPublicProfile(avatarPhotoUrl: url));
+      }
+      if (!mounted) return;
+      setState(() {
+        _avatarPhotoUrl = url;
+        _uploadingAvatar = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _t('ပရိုဖိုင်ပုံ တင်ပြီးပါပြီ။', 'Profile photo uploaded.'),
+          ),
+        ),
+      );
+    } on MediaUploadException catch (e) {
+      if (!mounted) return;
+      setState(() => _uploadingAvatar = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_isMm ? e.messageMm : e.messageEn)),
+      );
+    } on Object catch (_) {
+      if (!mounted) return;
+      setState(() => _uploadingAvatar = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            _t(
+              'ပုံတင်၍ မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။',
+              'Could not upload photo. Please check your connection.',
+            ),
+          ),
+        ),
+      );
+    }
   }
 
   @override
@@ -944,6 +1062,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
       await PaliChatService.setProfilePublic(_profilePublic);
       await PaliChatService.setPreferredScript(_preferredScript);
       await PaliChatService.setSavedAvatarIcon(_avatarIcon);
+      await PaliChatService.setSavedAvatarPhotoUrl(_avatarPhotoUrl);
       await PaliChatService.setSavedCoverTheme(_coverTheme);
       await PaliChatService.setSavedLearningGoals(goals);
       await PaliChatService.setSavedInterests(goals);
@@ -959,6 +1078,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
           paliLevel: _assignedLevel,
           bio: bio,
           avatarIcon: _avatarIcon,
+          avatarPhotoUrl: _avatarPhotoUrl,
+          clearAvatarPhoto: _avatarPhotoUrl == null,
           coverTheme: _coverTheme,
           interests: goals,
           userRole: _userRole,
@@ -1631,6 +1752,99 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (MediaUploadService.isImageUploadEnabled) ...[
+                  Center(
+                    child: Column(
+                      children: [
+                        GestureDetector(
+                          onTap: _uploadingAvatar
+                              ? null
+                              : _showAvatarPhotoOptions,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              buildPaliAvatar(
+                                context: context,
+                                name: _nameController.text.trim().isEmpty
+                                    ? 'P'
+                                    : _nameController.text.trim(),
+                                avatarIcon: _avatarIcon,
+                                avatarColor: (kPaliCoverThemes[_coverTheme] ??
+                                        kPaliCoverThemes.values.first)
+                                    .last
+                                    .toARGB32(),
+                                avatarPhotoUrl: _avatarPhotoUrl,
+                                radius: 40,
+                              ),
+                              if (_uploadingAvatar)
+                                Container(
+                                  width: 80,
+                                  height: 80,
+                                  decoration: const BoxDecoration(
+                                    color: Colors.black45,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Center(
+                                    child: SizedBox(
+                                      width: 24,
+                                      height: 24,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.5,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              else
+                                Positioned(
+                                  right: 0,
+                                  bottom: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: cs.primary,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: cs.surface,
+                                        width: 2,
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      Icons.photo_camera_outlined,
+                                      size: 15,
+                                      color: cs.onPrimary,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        TextButton.icon(
+                          onPressed: _uploadingAvatar
+                              ? null
+                              : _showAvatarPhotoOptions,
+                          icon: Icon(
+                            _avatarPhotoUrl != null
+                                ? Icons.photo_library_outlined
+                                : Icons.photo_camera_outlined,
+                            size: 17,
+                          ),
+                          label: Text(
+                            _avatarPhotoUrl != null
+                                ? _t('ပရိုဖိုင်ပုံ ပြောင်းရန်', 'Change Photo')
+                                : _t(
+                                    'ပရိုဖိုင်ဓာတ်ပုံ ထည့်ရန် (Optional)',
+                                    'Add Profile Photo (Optional)',
+                                  ),
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 TextField(
                   key: const Key('onboarding_name_field'),
                   controller: _nameController,
@@ -2314,6 +2528,7 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                 name: displayName,
                 avatarIcon: _avatarIcon,
                 avatarColor: coverColors.last.toARGB32(),
+                avatarPhotoUrl: _avatarPhotoUrl,
                 radius: 36,
               ),
               const SizedBox(height: 12),
