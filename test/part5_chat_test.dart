@@ -222,11 +222,11 @@ void main() {
       await tester.tap(find.text('အလယ်အလတ်'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('game_level_int_lvl_1')), findsOneWidget);
-      expect(find.text('Level 1'), findsOneWidget);
+      expect(find.text('အဆင့် 1'), findsOneWidget);
       await tester.tap(find.byKey(const Key('game_level_int_lvl_1')));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Level 1'), findsOneWidget);
+      expect(find.textContaining('အဆင့် 1'), findsOneWidget);
       expect(find.text('1 / 6'), findsOneWidget);
     });
 

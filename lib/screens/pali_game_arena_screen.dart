@@ -361,7 +361,7 @@ class _PaliGameArenaScreenState extends State<PaliGameArenaScreen> {
                     Expanded(
                       child: Text(
                         isMm
-                            ? '${activeTier.label} — စုစုပေါင်း Level ${currentStages.length} ဆင့်'
+                            ? '${activeTier.label} — စုစုပေါင်း အဆင့် ${currentStages.length} ဆင့်'
                             : '${activeTier.label} — ${currentStages.length} Progressive Levels',
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
@@ -489,7 +489,7 @@ class _PaliGameArenaScreenState extends State<PaliGameArenaScreen> {
                 SnackBar(
                   content: Text(
                     isMm
-                        ? 'Level ${stage.levelNumber - 1} ကို အနည်းဆုံး ⭐ ၁ ပွင့်ရအောင် အရင်အောင်မြင်ပါ။'
+                        ? 'အဆင့် ${stage.levelNumber - 1} ကို အနည်းဆုံး ⭐ ၁ ပွင့်ရအောင် အရင်အောင်မြင်ပါ။'
                         : 'Earn at least 1 star in Level ${stage.levelNumber - 1} to unlock.',
                   ),
                 ),
@@ -564,7 +564,9 @@ class _PaliGameArenaScreenState extends State<PaliGameArenaScreen> {
                     Row(
                       children: [
                         Text(
-                          'Level ${stage.levelNumber}',
+                          isMm
+                              ? 'အဆင့် ${stage.levelNumber}'
+                              : 'Level ${stage.levelNumber}',
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 15,
@@ -720,7 +722,7 @@ Widget _buildGameResultView({
               stars == 3
                   ? (isMyanmar ? 'အထူးကောင်းမွန်ပါသည်!' : 'Outstanding!')
                   : passed
-                  ? (isMyanmar ? 'Level အောင်မြင်ပါပြီ!' : 'Level Cleared!')
+                  ? (isMyanmar ? 'အဆင့် အောင်မြင်ပါပြီ!' : 'Level Cleared!')
                   : (isMyanmar ? 'ထပ်မံကြိုးစားကြည့်ပါ' : 'Keep Practicing!'),
               style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
             ),
@@ -739,7 +741,7 @@ Widget _buildGameResultView({
               const SizedBox(height: 6),
               Text(
                 isMyanmar
-                    ? '🔓 Level $nextLevelNumber သော့ပွင့်သွားပါပြီ!'
+                    ? '🔓 အဆင့် $nextLevelNumber သော့ပွင့်သွားပါပြီ!'
                     : '🔓 Level $nextLevelNumber unlocked!',
                 style: TextStyle(
                   fontSize: 13,
@@ -757,7 +759,7 @@ Widget _buildGameResultView({
                   icon: const Icon(Icons.arrow_forward_rounded),
                   label: Text(
                     isMyanmar
-                        ? 'Level $nextLevelNumber ဆက်ကစားမည်'
+                        ? 'အဆင့် $nextLevelNumber ဆက်ကစားမည်'
                         : 'Play Level $nextLevelNumber',
                   ),
                 ),
@@ -778,7 +780,7 @@ Widget _buildGameResultView({
                   child: FilledButton.tonalIcon(
                     onPressed: onDone,
                     icon: const Icon(Icons.map_rounded, size: 18),
-                    label: Text(isMyanmar ? 'Level များ' : 'Levels'),
+                    label: Text(isMyanmar ? 'အဆင့်များ' : 'Levels'),
                   ),
                 ),
               ],
@@ -904,7 +906,9 @@ class _WordMatchGameScreenState extends State<_WordMatchGameScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Level ${widget.stage.levelNumber} • ${isMm ? widget.stage.modeTitleMm : widget.stage.modeTitleEn}',
+          isMm
+              ? 'အဆင့် ${widget.stage.levelNumber} • ${widget.stage.modeTitleMm}'
+              : 'Level ${widget.stage.levelNumber} • ${widget.stage.modeTitleEn}',
         ),
         actions: [
           Padding(
@@ -1205,7 +1209,9 @@ class _McqGameScreenState extends State<_McqGameScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Level ${widget.stage.levelNumber} • ${isMm ? widget.stage.modeTitleMm : widget.stage.modeTitleEn}',
+          isMm
+              ? 'အဆင့် ${widget.stage.levelNumber} • ${widget.stage.modeTitleMm}'
+              : 'Level ${widget.stage.levelNumber} • ${widget.stage.modeTitleEn}',
         ),
         actions: [
           Padding(
@@ -1549,7 +1555,9 @@ class _OrderPuzzleGameScreenState extends State<_OrderPuzzleGameScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Level ${widget.stage.levelNumber} • ${isMm ? widget.stage.modeTitleMm : widget.stage.modeTitleEn}',
+          isMm
+              ? 'အဆင့် ${widget.stage.levelNumber} • ${widget.stage.modeTitleMm}'
+              : 'Level ${widget.stage.levelNumber} • ${widget.stage.modeTitleEn}',
         ),
         actions: [
           Padding(

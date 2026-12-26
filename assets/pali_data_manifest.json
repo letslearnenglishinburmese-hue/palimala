@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-24T02:35:37.162215Z",
+  "version": "2026-12-26T05:26:05.158038Z",
   "datasets": [
     {
       "id": "nouns",
@@ -18,8 +18,8 @@
       "icon": "directions_run_rounded",
       "asset": "assets/pali_data/verbs.json",
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/verbs.json",
-      "sha256": "f4be71f9debba8868c8fd983b288774e02550f55cb2109b274fde0354f376f7f",
-      "bytes": 231640
+      "sha256": "ad631a75f0ca8b8bfffde8128d1b0ded9abd8a86eef8c5becc9a49ca765f5233",
+      "bytes": 231652
     },
     {
       "id": "adjectives",

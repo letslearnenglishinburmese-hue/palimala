@@ -978,9 +978,14 @@ class PaliGameLevelEngine {
     required List<NounParadigm> paradigms,
     required Random rng,
   }) {
+    Set<String> splitForms(String raw) => raw
+        .split('/')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toSet();
+
     final items = <GameMcqItem>[];
     for (final p in paradigms) {
-      // Pick 3 distinct cases per paradigm (skipping duplicate sg forms)
       final usable = [
         p.rows[0], // Nom
         p.rows[2], // Inst
@@ -990,12 +995,40 @@ class PaliGameLevelEngine {
       for (final row in usable) {
         final formMm = row.sgMm.split('/').first.trim();
         final formRoman = row.sgRoman.split('/').first.trim();
-        final others = p.rows
-            .where((r) => r.nameEn != row.nameEn)
-            .toList()
-          ..shuffle(rng);
-        final choices = [row, ...others.take(3)]..shuffle(rng);
-        final correctIdx = choices.indexOf(row);
+
+        final target = (
+          labelMm: '${row.nameMm} ဧကဝုစ်',
+          labelEn: '${row.nameEn} sg.',
+        );
+
+        // Exclude EVERY case+number whose declension form matches the asked
+        // word (e.g., kaññāya matches Inst/Dat/Abl/Gen/Loc sg., phalaṃ matches
+        // Nom/Acc sg., phalassa matches Dat/Gen sg.) so exactly ONE option is
+        // grammatically correct.
+        final candidates = <({String labelMm, String labelEn})>[];
+        for (final other in p.rows) {
+          final sgMmForms = splitForms(other.sgMm);
+          final sgRoForms = splitForms(other.sgRoman);
+          if (other.nameEn != row.nameEn &&
+              !sgMmForms.contains(formMm) &&
+              !sgRoForms.contains(formRoman)) {
+            candidates.add((
+              labelMm: '${other.nameMm} ဧကဝုစ်',
+              labelEn: '${other.nameEn} sg.',
+            ));
+          }
+          final plMmForms = splitForms(other.plMm);
+          final plRoForms = splitForms(other.plRoman);
+          if (!plMmForms.contains(formMm) && !plRoForms.contains(formRoman)) {
+            candidates.add((
+              labelMm: '${other.nameMm} ဗဟုဝုစ်',
+              labelEn: '${other.nameEn} pl.',
+            ));
+          }
+        }
+        candidates.shuffle(rng);
+        final choices = [target, ...candidates.take(3)]..shuffle(rng);
+        final correctIdx = choices.indexOf(target);
         items.add(
           GameMcqItem(
             promptMm: '${p.chipLabelMm} (${p.karantaMm}) ၏ အောက်ပါရုပ်သည် မည်သည့်ဝိဘတ်နည်း?',
@@ -1003,11 +1036,11 @@ class PaliGameLevelEngine {
             highlightMm: formMm,
             highlightEn: formRoman,
             speakRoman: formRoman,
-            optionsMm: choices.map((c) => c.nameMm).toList(),
-            optionsEn: choices.map((c) => c.nameEn).toList(),
+            optionsMm: choices.map((c) => c.labelMm).toList(),
+            optionsEn: choices.map((c) => c.labelEn).toList(),
             correctIndex: correctIdx,
-            explainMm: '$formMm = ${row.nameMm} (${row.meaningMm})',
-            explainEn: '$formRoman = ${row.nameEn} (${row.meaningEn})',
+            explainMm: '$formMm = ${target.labelMm} (${row.meaningMm})',
+            explainEn: '$formRoman = ${target.labelEn} (${row.meaningEn})',
           ),
         );
       }
