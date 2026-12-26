@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../pali_name_helper.dart';
 import '../pali_transliteration.dart';
 import '../services/media_upload_service.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
+import '../widgets/pali_name_picker_sheet.dart';
 import 'pali_chat_onboarding_screen.dart';
 
 /// Dedicated Telegram-style profile & chat settings screen for Pāḷi Chat.
@@ -31,6 +33,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
 
   final _nameController = TextEditingController();
   final _bioController = TextEditingController();
+  String _loadedRawName = '';
   bool _loading = true;
   bool _saving = false;
   bool _allowDm = true;
@@ -59,7 +62,8 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
   int _streakDays = 0;
   int _xp = 0;
 
-  String _formatProfileName(String text) => text.trim();
+  String _formatProfileName(String text) =>
+      PaliNameHelper.formatForScript(text, toMyanmar: widget.isMyanmar);
 
   String _formatProfileBio(String text) => PaliTransliteration.convertScript(
     text,
@@ -114,6 +118,7 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final stats = await PaliChatService.getChatStats();
     final progress = await PaliChatService.getStreakAndXp();
     if (!mounted) return;
+    _loadedRawName = (name ?? '').trim();
     _nameController.text = _formatProfileName(name ?? '');
     _bioController.text = _formatProfileBio(bio ?? '');
     setState(() {
@@ -156,6 +161,21 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
         ),
       );
       return;
+    }
+    // Enforce pure Pāḷi name rules for newly entered or changed names,
+    // while grandfathering existing legacy tester names when unchanged.
+    final unchangedLegacy =
+        _loadedRawName.isNotEmpty &&
+        !PaliNameHelper.isPurePaliName(_loadedRawName) &&
+        name == _formatProfileName(_loadedRawName);
+    if (!unchangedLegacy) {
+      final check = PaliNameHelper.validatePaliName(name);
+      if (!check.isValid) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(isMm ? check.reasonMm : check.reasonEn)),
+        );
+        return;
+      }
     }
     setState(() => _saving = true);
     await PaliChatService.setSavedDisplayName(name);
@@ -948,7 +968,11 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final uid = PaliChatService.currentUid;
-    final previewName = _formatProfileName(_nameController.text.trim());
+    final previewName = PaliNameHelper.formatDisplayNameWithRole(
+      rawName: _nameController.text.trim(),
+      userRole: _userRole,
+      isMyanmar: isMm,
+    );
     final initialChar = previewName.isNotEmpty
         ? previewName.characters.first.toUpperCase()
         : 'P';
@@ -1354,16 +1378,137 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                 TextField(
                   key: const Key('chat_profile_name_field'),
                   controller: _nameController,
-                  maxLength: 40,
+                  maxLength: 50,
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    labelText: isMm ? 'ပြသမည့် အမည်' : 'Display Name',
+                    labelText: isMm
+                        ? 'ပါဠိအမည် / ဘွဲ့အမည်'
+                        : 'Pāḷi Display Name',
                     hintText: isMm
-                        ? 'ဥပမာ - မောင်မောင် / ဓမ္မပါလ'
-                        : 'e.g. Dhammapāla',
+                        ? 'ဥပမာ - ဣန္ဒက, မေတ္တာ သို့မဟုတ် Indaka'
+                        : 'e.g. Indaka, Mettā, Dhammapāla',
                     prefixIcon: const Icon(Icons.person_outline_rounded),
                     border: const OutlineInputBorder(),
                   ),
+                ),
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: ActionChip(
+                    avatar: const Icon(Icons.auto_awesome_rounded, size: 16),
+                    label: Text(
+                      isMm ? 'ပါဠိနာမည် ရွေးချယ်ရန်' : 'Choose a Pāḷi Name',
+                      style: const TextStyle(fontSize: 12.5),
+                    ),
+                    onPressed: () async {
+                      final picked = await PaliNamePickerSheet.show(
+                        context,
+                        isMyanmar: isMm,
+                        userRole: _userRole,
+                      );
+                      if (picked == null || !mounted) return;
+                      setState(() {
+                        _nameController.text = picked;
+                        _nameController.selection = TextSelection.fromPosition(
+                          TextPosition(offset: picked.length),
+                        );
+                      });
+                    },
+                  ),
+                ),
+                Builder(
+                  builder: (_) {
+                    final raw = _nameController.text.trim();
+                    if (raw.isEmpty) return const SizedBox.shrink();
+                    final isLegacyUnchanged =
+                        _loadedRawName.isNotEmpty &&
+                        !PaliNameHelper.isPurePaliName(_loadedRawName) &&
+                        raw == _formatProfileName(_loadedRawName);
+                    final check = PaliNameHelper.validatePaliName(raw);
+                    if (!check.isValid) {
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isLegacyUnchanged
+                                  ? (isMm
+                                        ? 'နိုင်ငံတကာအသုံးပြုသူများ ဖတ်နိုင်စေရန် ပါဠိနာမည်သို့ ပြောင်းလဲနိုင်ပါသည်။'
+                                        : 'Tip: Update to a pure Pāḷi name so learners worldwide can read it in both scripts.')
+                                  : (isMm ? check.reasonMm : check.reasonEn),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: isLegacyUnchanged
+                                    ? colors.onSurfaceVariant
+                                    : colors.error,
+                                fontWeight: isLegacyUnchanged
+                                    ? FontWeight.w500
+                                    : FontWeight.w600,
+                              ),
+                            ),
+                            if (check.suggestedClean != null) ...[
+                              const SizedBox(height: 6),
+                              ActionChip(
+                                avatar: const Icon(
+                                  Icons.check_circle_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(
+                                  isMm
+                                      ? '“${check.suggestedClean}” ဟု ပြောင်းသုံးမည်'
+                                      : 'Use “${check.suggestedClean}”',
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                                onPressed: () {
+                                  final clean = check.suggestedClean!;
+                                  setState(() {
+                                    _nameController.text = clean;
+                                    _nameController.selection =
+                                        TextSelection.fromPosition(
+                                          TextPosition(offset: clean.length),
+                                        );
+                                  });
+                                },
+                              ),
+                            ],
+                          ],
+                        ),
+                      );
+                    }
+                    final mmPreview = PaliNameHelper.formatDisplayNameWithRole(
+                      rawName: raw,
+                      userRole: _userRole,
+                      isMyanmar: true,
+                    );
+                    final enPreview = PaliNameHelper.formatDisplayNameWithRole(
+                      rawName: raw,
+                      userRole: _userRole,
+                      isMyanmar: false,
+                    );
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.primary.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '${isMm ? 'ပြသမည့်ပုံစံ' : 'Preview'}:  $mmPreview  ·  $enPreview',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: colors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 12),
                 TextField(

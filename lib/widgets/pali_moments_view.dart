@@ -1477,9 +1477,11 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                                 crossAxisAlignment:
                                                     WrapCrossAlignment.center,
                                                 children: [
-                                                  // Raw author name (no auto transliteration).
+                                                  // Safe MM↔Roman auto-convert for pure Pāḷi names only.
                                                   Text(
-                                                    c.authorName,
+                                                    widget.formatName(
+                                                      c.authorName,
+                                                    ),
                                                     style: theme
                                                         .textTheme
                                                         .labelMedium

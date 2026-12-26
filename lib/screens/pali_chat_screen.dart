@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../app_data.dart';
+import '../pali_name_helper.dart';
 import '../pali_transliteration.dart';
 import '../pali_validator.dart';
 import '../remote_app_config.dart';
@@ -958,7 +959,8 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     );
   }
 
-  String _formatUserName(String rawName) => rawName.trim();
+  String _formatUserName(String rawName) =>
+      PaliNameHelper.formatForScript(rawName, toMyanmar: widget.isMyanmar);
 
   String _getDisplayText(ChatMessage message) {
     final text = message.text;
@@ -5894,8 +5896,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
             final adminRole = roleSnap.data;
             final theme = Theme.of(ctx);
             final colors = theme.colorScheme;
-            final displayName = _formatUserName(
-              profile?.displayName ?? fallbackName,
+            final displayName = PaliNameHelper.formatDisplayNameWithRole(
+              rawName: profile?.displayName ?? fallbackName,
+              userRole: profile?.userRole,
+              isMyanmar: isMm,
             );
             final initial = displayName.isNotEmpty
                 ? displayName.characters.first.toUpperCase()

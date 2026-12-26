@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../pali_name_helper.dart';
 import '../pali_transliteration.dart';
 import '../services/media_upload_service.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_moments_view.dart';
+import '../widgets/pali_name_picker_sheet.dart';
 import '../widgets/privacy_policy_dialog.dart';
 
 class _MyanmarToWesternDigitsFormatter extends TextInputFormatter {
@@ -1849,14 +1851,142 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
                   key: const Key('onboarding_name_field'),
                   controller: _nameController,
                   maxLength: 50,
+                  onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    labelText: _t('အမည် / ဘွဲ့အမည် *', 'Display Name *'),
+                    labelText: _t('ပါဠိအမည် / ဘွဲ့အမည် *', 'Pāḷi Display Name *'),
                     hintText: _t(
-                      'ဥပမာ — အရှင်အာနန္ဒာ / ဓမ္မပါလ',
-                      'e.g. Dhammapāla',
+                      'ဥပမာ — ဣန္ဒက, မေတ္တာ သို့မဟုတ် Indaka',
+                      'e.g. Indaka, Mettā, Dhammapāla',
                     ),
                     prefixIcon: const Icon(Icons.badge_outlined),
                   ),
+                ),
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    ActionChip(
+                      avatar: const Icon(Icons.auto_awesome_rounded, size: 16),
+                      label: Text(
+                        _t('ပါဠိနာမည် ရွေးချယ်ရန်', 'Choose a Pāḷi Name'),
+                        style: const TextStyle(fontSize: 12.5),
+                      ),
+                      onPressed: () async {
+                        final picked = await PaliNamePickerSheet.show(
+                          context,
+                          isMyanmar: _isMm,
+                          userRole: _userRole,
+                        );
+                        if (picked == null || !mounted) return;
+                        setState(() {
+                          _nameController.text = picked;
+                          _nameController.selection =
+                              TextSelection.fromPosition(
+                                TextPosition(offset: picked.length),
+                              );
+                        });
+                      },
+                    ),
+                  ],
+                ),
+                Builder(
+                  builder: (_) {
+                    final raw = _nameController.text.trim();
+                    if (raw.isEmpty) {
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          _t(
+                            'ဂုဏ်ပုဒ် (အရှင် / Ven.) မပါဘဲ ပါဠိနာမည် သက်သက်သာ ရေးပါ။ Role မှ အလိုအလျောက် ရှေ့က ပြပေးပါမည်။',
+                            'Enter a pure Pāḷi name without titles (Ven./Ashin). Your title is displayed automatically from your role.',
+                          ),
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      );
+                    }
+                    final check = PaliNameHelper.validatePaliName(raw);
+                    if (!check.isValid) {
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _isMm ? check.reasonMm : check.reasonEn,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: cs.error,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (check.suggestedClean != null) ...[
+                              const SizedBox(height: 6),
+                              ActionChip(
+                                avatar: const Icon(
+                                  Icons.check_circle_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(
+                                  _t(
+                                    '“${check.suggestedClean}” ဟု ပြောင်းသုံးမည်',
+                                    'Use “${check.suggestedClean}”',
+                                  ),
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                                onPressed: () {
+                                  final clean = check.suggestedClean!;
+                                  setState(() {
+                                    _nameController.text = clean;
+                                    _nameController.selection =
+                                        TextSelection.fromPosition(
+                                          TextPosition(offset: clean.length),
+                                        );
+                                  });
+                                },
+                              ),
+                            ],
+                          ],
+                        ),
+                      );
+                    }
+                    final mmPreview = PaliNameHelper.formatDisplayNameWithRole(
+                      rawName: raw,
+                      userRole: _userRole,
+                      isMyanmar: true,
+                    );
+                    final enPreview = PaliNameHelper.formatDisplayNameWithRole(
+                      rawName: raw,
+                      userRole: _userRole,
+                      isMyanmar: false,
+                    );
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: cs.primary.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '${_t('ပြသမည့်ပုံစံ', 'Preview')}:  $mmPreview  ·  $enPreview',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: cs.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -2063,12 +2193,11 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
         FilledButton.icon(
           key: const Key('onboarding_step1_next_btn'),
           onPressed: () {
-            if (_nameController.text.trim().isEmpty) {
+            final check = PaliNameHelper.validatePaliName(_nameController.text);
+            if (!check.isValid) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(
-                    _t('အမည်ကို ထည့်သွင်းပေးပါ။', 'Please enter your display name.'),
-                  ),
+                  content: Text(_isMm ? check.reasonMm : check.reasonEn),
                 ),
               );
               return;
@@ -2533,7 +2662,11 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                displayName,
+                PaliNameHelper.formatDisplayNameWithRole(
+                  rawName: displayName,
+                  userRole: _userRole,
+                  isMyanmar: _isMm,
+                ),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 21,
