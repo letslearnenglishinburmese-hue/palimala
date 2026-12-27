@@ -1035,6 +1035,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const PaliLearningApp());
 
+    await _tapNavigationIcon(tester, Icons.settings_outlined);
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
     await _tapNavigationIcon(tester, Icons.search_rounded);
@@ -1245,9 +1246,9 @@ void main() {
     SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
 
+    await _tapNavigationIcon(tester, Icons.settings_outlined);
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
-    await _tapNavigationIcon(tester, Icons.settings_outlined);
     await tester.scrollUntilVisible(find.text('Data downloads'), 200);
     await tester.pumpAndSettle();
 
@@ -1274,9 +1275,9 @@ void main() {
     SharedPreferences.setMockInitialValues({'app_welcome_completed': true});
     await tester.pumpWidget(const PaliLearningApp());
 
+    await _tapNavigationIcon(tester, Icons.settings_outlined);
     await tester.tap(find.byType(LanguageModeSwitcher));
     await tester.pumpAndSettle();
-    await _tapNavigationIcon(tester, Icons.settings_outlined);
     await tester.scrollUntilVisible(find.text('Auto update'), 200);
     await tester.pumpAndSettle();
 
@@ -1541,6 +1542,16 @@ void main() {
     expect(find.text('လေ့လာရေး'), findsOneWidget);
     expect(find.text('အကူအညီနှင့် အထွေထွေ'), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.text('အက်ပ်အသုံးပြုပုံ'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(Drawer),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.ensureVisible(find.text('အက်ပ်အသုံးပြုပုံ'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('အက်ပ်အသုံးပြုပုံ'));
     await tester.pumpAndSettle();
     expect(find.text('၁။ သင်ခန်းစာနှင့် အသံထွက် လေ့လာခြင်း'), findsOneWidget);

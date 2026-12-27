@@ -338,7 +338,7 @@ void main() {
       expect(await PaliChatService.getSavedDisplayName(), 'Sīlānanda');
     });
 
-    testWidgets('Bottom Navigation includes Chat tab and opens Telegram inbox', (
+    testWidgets('Home 3-card row opens Chat and Posts tabs accurately', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({
@@ -348,10 +348,18 @@ void main() {
       await tester.pumpWidget(const PaliLearningApp());
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.forum_outlined), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.forum_outlined));
-      await tester.pumpAndSettle();
+      // Bottom bar now has 4 destination tabs (no Chat icon in bottom bar).
+      expect(find.byKey(const Key('home_game_arena_card')), findsOneWidget);
+      expect(find.byKey(const Key('home_pali_posts_card')), findsOneWidget);
+      expect(find.byKey(const Key('home_pali_chat_card')), findsOneWidget);
+      expect(find.byKey(const Key('home_appbar_profile_button')), findsOneWidget);
+      expect(find.text('ပါဠိဂိမ်း'), findsOneWidget);
+      expect(find.text('ပါဠိပို့စ်'), findsOneWidget);
+      expect(find.text('ပါဠိပြော'), findsOneWidget);
 
+      // Tapping ပါဠိပြော always opens Chatting inbox.
+      await tester.tap(find.byKey(const Key('home_pali_chat_card')));
+      await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsNothing);
       expect(find.text('ပါဠိစကားပြောခန်း'), findsWidgets);
       expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
@@ -359,6 +367,18 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_back_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsOneWidget);
+
+      // Tapping ပါဠိပို့စ် always opens Pāḷi Posts tab (not Chatting).
+      await tester.tap(find.byKey(const Key('home_pali_posts_card')));
+      await tester.pumpAndSettle();
+      expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsNothing);
+
+      // Back to Home and tap ပါဠိပြော again — must switch back to Chatting.
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('home_pali_chat_card')));
+      await tester.pumpAndSettle();
+      expect(find.text('အများသုံး ပါဠိစကားပြောခန်း'), findsOneWidget);
     });
 
     testWidgets('First launch shows 3-step AppWelcomeScreen before Home', (

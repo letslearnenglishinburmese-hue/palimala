@@ -755,7 +755,12 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(26),
                           child: NavigationBar(
-                            selectedIndex: selectedIndex,
+                            selectedIndex: switch (selectedIndex) {
+                              1 => 1,
+                              3 => 2,
+                              4 => 3,
+                              _ => 0,
+                            },
                             height: 62,
                             elevation: 0,
                             surfaceTintColor: Colors.transparent,
@@ -769,10 +774,11 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                                         : light['primary'])!
                                     .withValues(alpha: 0.14),
                             onDestinationSelected: (index) {
+                              const navToTab = <int>[0, 1, 3, 4];
                               _navigatorKey.currentState?.popUntil(
                                 (route) => route.isFirst,
                               );
-                              _selectedTab.value = index;
+                              _selectedTab.value = navToTab[index];
                             },
                             destinations: [
                               NavigationDestination(
@@ -787,39 +793,6 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                                 label: currentLang == AppLanguage.myanmar
                                     ? 'ရှာရန်'
                                     : 'Search Word',
-                              ),
-                              NavigationDestination(
-                                icon: ValueListenableBuilder<int>(
-                                  valueListenable:
-                                      PaliChatService.unreadChatCountNotifier,
-                                  builder: (context, count, child) =>
-                                      count > 0
-                                      ? Badge(
-                                          label: Text(
-                                            count > 99 ? '99+' : '$count',
-                                          ),
-                                          child: child,
-                                        )
-                                      : child!,
-                                  child: const Icon(Icons.forum_outlined),
-                                ),
-                                selectedIcon: ValueListenableBuilder<int>(
-                                  valueListenable:
-                                      PaliChatService.unreadChatCountNotifier,
-                                  builder: (context, count, child) =>
-                                      count > 0
-                                      ? Badge(
-                                          label: Text(
-                                            count > 99 ? '99+' : '$count',
-                                          ),
-                                          child: child,
-                                        )
-                                      : child!,
-                                  child: const Icon(Icons.forum_rounded),
-                                ),
-                                label: currentLang == AppLanguage.myanmar
-                                    ? 'စကားပြောခန်း'
-                                    : 'Chat',
                               ),
                               NavigationDestination(
                                 icon: const Icon(Icons.bookmark_border_rounded),

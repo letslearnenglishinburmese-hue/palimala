@@ -14,8 +14,10 @@ import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/language_mode_switcher.dart';
+import '../widgets/pali_moments_view.dart';
 import '../widgets/privacy_policy_dialog.dart';
 import '../widgets/word_share_dialog.dart';
+import 'chat_profile_screen.dart';
 import 'data_download_sheet.dart';
 import 'detail_content_screen.dart';
 import 'feedback_sheet.dart';
@@ -92,6 +94,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _streakDays = 0;
   int _scholarXp = 0;
   String _scholarLevel = 'vidu';
+  String? _profileName;
+  String? _avatarIcon;
+  int? _avatarColor;
+  String? _avatarPhotoUrl;
   bool _chatTabVisited = false;
   final ValueNotifier<({List<AdminAnnouncement> items, bool loading, Object? error})>
   _announcementsState = ValueNotifier(
@@ -292,16 +298,53 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     unawaited(LearningStatsService.recordDailyActive());
   }
 
+  void _openPaliChat() {
+    // Always explicitly request hubTab 0 (Chatting) so we never stay stuck on Posts.
+    if (PaliChatScreen.requestedHubTab.value == 0) {
+      PaliChatScreen.requestedHubTab.value = null;
+    }
+    PaliChatScreen.requestedHubTab.value = 0;
+    widget.selectedTab.value = 2;
+  }
+
+  void _openPaliPosts() {
+    // Always explicitly request hubTab 1 (Pāḷi Posts) so we never land on Chatting.
+    unawaited(PaliChatService.markPostsSeen());
+    if (PaliChatScreen.requestedHubTab.value == 1) {
+      PaliChatScreen.requestedHubTab.value = null;
+    }
+    PaliChatScreen.requestedHubTab.value = 1;
+    widget.selectedTab.value = 2;
+  }
+
+  Future<void> _openProfileFromAppBar(bool isMm) async {
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => ChatProfileScreen(isMyanmar: isMm),
+      ),
+    );
+    if (!mounted) return;
+    await _loadDailyGoalSummary();
+  }
+
   Future<void> _loadDailyGoalSummary() async {
     final goal = await PaliChatService.getSavedDailyGoalMinutes();
     final stats = await PaliChatService.getStreakAndXp();
     final level = await PaliChatService.getSavedPaliLevel();
+    final name = await PaliChatService.getSavedDisplayName();
+    final icon = await PaliChatService.getSavedAvatarIcon();
+    final color = await PaliChatService.getSavedAvatarColor();
+    final photo = await PaliChatService.getSavedAvatarPhotoUrl();
     if (!mounted) return;
     setState(() {
       _dailyGoalMinutes = goal;
       _streakDays = stats.streakDays;
       _scholarXp = stats.xp;
       _scholarLevel = level;
+      _profileName = name;
+      _avatarIcon = icon;
+      _avatarColor = color;
+      _avatarPhotoUrl = photo;
     });
   }
 
@@ -796,45 +839,60 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Widget _buildHome(bool isMm) {
     if (appData.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: [
+          Row(
             children: [
-              Icon(
-                appDataLoadFailed
-                    ? Icons.cloud_off_rounded
-                    : Icons.menu_book_outlined,
-                size: 48,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                _lessonRetryError ??
-                    (isMm
-                        ? 'သင်ခန်းစာဒေတာကို ဖွင့်၍မရပါ။ အင်တာနက်မလိုဘဲ ပြန်ဖွင့်ကြည့်နိုင်ပါသည်။'
-                        : 'Lesson data could not be opened. You can retry with the bundled offline data.'),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: _isRetryingLessonData ? null : _retryLessonData,
-                icon: _isRetryingLessonData
-                    ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.refresh_rounded),
-                label: Text(
-                  _isRetryingLessonData
-                      ? (isMm ? 'ပြန်ဖွင့်နေသည်' : 'Retrying')
-                      : (isMm ? 'ပြန်ကြိုးစားရန်' : 'Try again'),
-                ),
-              ),
+              Expanded(child: _buildGameArenaCard(isMm)),
+              const SizedBox(width: 8),
+              Expanded(child: _buildPaliPostsCard(isMm)),
+              const SizedBox(width: 8),
+              Expanded(child: _buildPaliChatCard(isMm)),
             ],
           ),
-        ),
+          const SizedBox(height: 48),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    appDataLoadFailed
+                        ? Icons.cloud_off_rounded
+                        : Icons.menu_book_outlined,
+                    size: 48,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _lessonRetryError ??
+                        (isMm
+                            ? 'သင်ခန်းစာဒေတာကို ဖွင့်၍မရပါ။ အင်တာနက်မလိုဘဲ ပြန်ဖွင့်ကြည့်နိုင်ပါသည်။'
+                            : 'Lesson data could not be opened. You can retry with the bundled offline data.'),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    onPressed: _isRetryingLessonData ? null : _retryLessonData,
+                    icon: _isRetryingLessonData
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.refresh_rounded),
+                    label: Text(
+                      _isRetryingLessonData
+                          ? (isMm ? 'ပြန်ဖွင့်နေသည်' : 'Retrying')
+                          : (isMm ? 'ပြန်ကြိုးစားရန်' : 'Try again'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       );
     }
     final config = RemoteAppConfigRepository.current;
@@ -977,8 +1035,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         Row(
           children: [
             Expanded(child: _buildGameArenaCard(isMm)),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             Expanded(child: _buildPaliPostsCard(isMm)),
+            const SizedBox(width: 8),
+            Expanded(child: _buildPaliChatCard(isMm)),
           ],
         ),
         const SizedBox(height: 12),
@@ -1194,114 +1254,98 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _buildPaliPostsCard(bool isMm) {
+  Widget _buildQuickPillarCard({
+    required Key cardKey,
+    required IconData icon,
+    required String title,
+    required Color accent,
+    required List<Color> gradient,
+    required Color textColor,
+    required Color iconBg,
+    required Color iconFg,
+    required VoidCallback onTap,
+    ValueNotifier<int>? badgeNotifier,
+  }) {
     final colors = Theme.of(context).colorScheme;
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(
-          color: colors.tertiary.withValues(alpha: 0.38),
-          width: 1.2,
-        ),
+        side: BorderSide(color: accent.withValues(alpha: 0.36), width: 1.15),
       ),
       child: InkWell(
-        key: const Key('home_pali_posts_card'),
+        key: cardKey,
         borderRadius: BorderRadius.circular(18),
-        onTap: () {
-          unawaited(PaliChatService.markPostsSeen());
-          PaliChatScreen.requestedHubTab.value = 1;
-          widget.selectedTab.value = 2;
-        },
+        onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                colors.tertiaryContainer.withValues(alpha: 0.78),
-                colors.primaryContainer.withValues(alpha: 0.45),
-              ],
+              colors: gradient,
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
           ),
-          child: Row(
+          child: Stack(
+            clipBehavior: Clip.none,
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: colors.tertiary,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.edit_note_rounded,
-                  color: colors.onTertiary,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
+              Center(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            isMm ? 'ပါဠိပို့စ်များ' : 'Pāḷi Posts',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              fontSize: 13.5,
-                              color: colors.onTertiaryContainer,
-                            ),
-                          ),
-                        ),
-                        ValueListenableBuilder<int>(
-                          valueListenable:
-                              PaliChatService.unreadPostsCountNotifier,
-                          builder: (context, count, _) {
-                            if (count <= 0) return const SizedBox.shrink();
-                            return Container(
-                              margin: const EdgeInsets.only(left: 4),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colors.error,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text(
-                                count >= 20 ? '20+' : '$count',
-                                style: TextStyle(
-                                  color: colors.onError,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ],
+                    Container(
+                      padding: const EdgeInsets.all(9),
+                      decoration: BoxDecoration(
+                        color: iconBg,
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: Icon(icon, color: iconFg, size: 22),
                     ),
-                    const SizedBox(height: 1),
+                    const SizedBox(height: 7),
                     Text(
-                      isMm ? 'ဖတ်ရှု・မျှဝေ' : 'Read & Share',
+                      title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 11,
-                        color: colors.onTertiaryContainer.withValues(
-                          alpha: 0.82,
-                        ),
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: textColor,
                       ),
                     ),
                   ],
                 ),
               ),
+              if (badgeNotifier != null)
+                Positioned(
+                  right: -2,
+                  top: -4,
+                  child: ValueListenableBuilder<int>(
+                    valueListenable: badgeNotifier,
+                    builder: (context, count, _) {
+                      if (count <= 0) return const SizedBox.shrink();
+                      return Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.error,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          count >= 20 ? '20+' : '$count',
+                          style: TextStyle(
+                            color: colors.onError,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
             ],
           ),
         ),
@@ -1309,85 +1353,62 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  Widget _buildPaliPostsCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    return _buildQuickPillarCard(
+      cardKey: const Key('home_pali_posts_card'),
+      icon: Icons.edit_note_rounded,
+      title: isMm ? 'ပါဠိပို့စ်' : 'Pāḷi Posts',
+      accent: colors.tertiary,
+      gradient: [
+        colors.tertiaryContainer.withValues(alpha: 0.78),
+        colors.primaryContainer.withValues(alpha: 0.45),
+      ],
+      textColor: colors.onTertiaryContainer,
+      iconBg: colors.tertiary,
+      iconFg: colors.onTertiary,
+      badgeNotifier: PaliChatService.unreadPostsCountNotifier,
+      onTap: _openPaliPosts,
+    );
+  }
+
+  Widget _buildPaliChatCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    return _buildQuickPillarCard(
+      cardKey: const Key('home_pali_chat_card'),
+      icon: Icons.forum_rounded,
+      title: isMm ? 'ပါဠိပြော' : 'Pāḷi Chat',
+      accent: colors.secondary,
+      gradient: [
+        colors.secondaryContainer.withValues(alpha: 0.85),
+        colors.primaryContainer.withValues(alpha: 0.45),
+      ],
+      textColor: colors.onSecondaryContainer,
+      iconBg: colors.secondary,
+      iconFg: colors.onSecondary,
+      badgeNotifier: PaliChatService.unreadChatCountNotifier,
+      onTap: _openPaliChat,
+    );
+  }
+
   Widget _buildGameArenaCard(bool isMm) {
     final colors = Theme.of(context).colorScheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(
-          color: colors.primary.withValues(alpha: 0.35),
-          width: 1.2,
-        ),
-      ),
-      child: InkWell(
-        key: const Key('home_game_arena_card'),
-        borderRadius: BorderRadius.circular(18),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
-          ),
-        ),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                colors.primaryContainer.withValues(alpha: 0.85),
-                colors.secondaryContainer.withValues(alpha: 0.65),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.sports_esports_rounded,
-                  color: colors.onPrimary,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isMm ? 'ပါဠိဂိမ်းကွင်း' : 'Game Arena',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13.5,
-                        color: colors.onPrimaryContainer,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      isMm ? 'ဂိမ်း ၇ မျိုး' : '7 Pāḷi Games',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: colors.onPrimaryContainer.withValues(
-                          alpha: 0.82,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+    return _buildQuickPillarCard(
+      cardKey: const Key('home_game_arena_card'),
+      icon: Icons.sports_esports_rounded,
+      title: isMm ? 'ပါဠိဂိမ်း' : 'Pāḷi Games',
+      accent: colors.primary,
+      gradient: [
+        colors.primaryContainer.withValues(alpha: 0.85),
+        colors.secondaryContainer.withValues(alpha: 0.65),
+      ],
+      textColor: colors.onPrimaryContainer,
+      iconBg: colors.primary,
+      iconFg: colors.onPrimary,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
         ),
       ),
     );
@@ -2295,6 +2316,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           isMm ? 'ပုံပန်းသွင်ပြင်' : 'Appearance',
         ),
         _buildSettingsCard([
+          ListTile(
+            leading: const Icon(Icons.language_rounded),
+            title: Text(isMm ? 'ဘာသာစကား' : 'Language'),
+            subtitle: Text(
+              isMm ? 'မြန်မာ (Myanmar)' : 'English',
+            ),
+            trailing: LanguageModeSwitcher(
+              currentLang: widget.currentLang,
+              onLanguageToggle: widget.onLanguageToggle,
+            ),
+            onTap: widget.onLanguageToggle,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: Column(
@@ -3496,7 +3529,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.language_rounded, size: 20),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          isMm ? 'ဘာသာစကား' : 'Language',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      LanguageModeSwitcher(
+                        currentLang: widget.currentLang,
+                        onLanguageToggle: widget.onLanguageToggle,
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(indent: 16, endIndent: 16),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: Text(
                     isMm ? 'လေ့လာရေး' : 'Learning',
                     style: theme.textTheme.labelMedium?.copyWith(
@@ -3746,9 +3801,44 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               );
                             },
                           ),
-                          LanguageModeSwitcher(
-                            currentLang: widget.currentLang,
-                            onLanguageToggle: widget.onLanguageToggle,
+                          Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Tooltip(
+                              message: isMm ? 'ပရိုဖိုင်' : 'Profile',
+                              child: InkWell(
+                                key: const Key('home_appbar_profile_button'),
+                                customBorder: const CircleBorder(),
+                                onTap: () => _openProfileFromAppBar(isMm),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(2),
+                                  child: (_profileName != null &&
+                                          _profileName!.trim().isNotEmpty) ||
+                                      (_avatarPhotoUrl != null &&
+                                          _avatarPhotoUrl!.isNotEmpty)
+                                      ? buildPaliAvatar(
+                                          context: context,
+                                          name: _profileName ?? 'P',
+                                          avatarIcon: _avatarIcon,
+                                          avatarColor: _avatarColor,
+                                          avatarPhotoUrl: _avatarPhotoUrl,
+                                          radius: 16,
+                                        )
+                                      : CircleAvatar(
+                                          radius: 16,
+                                          backgroundColor: Theme.of(context)
+                                              .colorScheme
+                                              .primaryContainer,
+                                          child: Icon(
+                                            Icons.person_outline_rounded,
+                                            size: 19,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimaryContainer,
+                                          ),
+                                        ),
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
