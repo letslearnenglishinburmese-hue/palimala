@@ -18,8 +18,13 @@ import 'vocabulary_quiz_screen.dart';
 /// 4. 🗂️ Smart SRS Flashcard Review (due words)
 class PaliPracticeLabScreen extends StatefulWidget {
   final bool isMyanmar;
+  final bool embedded;
 
-  const PaliPracticeLabScreen({super.key, required this.isMyanmar});
+  const PaliPracticeLabScreen({
+    super.key,
+    required this.isMyanmar,
+    this.embedded = false,
+  });
 
   @override
   State<PaliPracticeLabScreen> createState() => _PaliPracticeLabScreenState();
@@ -154,11 +159,7 @@ class _PaliPracticeLabScreenState extends State<PaliPracticeLabScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(isMm ? 'ပါဠိ လေ့ကျင့်ခန်းစင်တာ' : 'Pāḷi Practice Lab'),
-      ),
-      body: ValueListenableBuilder<int>(
+    final content = ValueListenableBuilder<int>(
         valueListenable: LearningStatsService.statsRevision,
         builder: (context, _, _) {
           return FutureBuilder<LearningStats>(
@@ -329,7 +330,13 @@ class _PaliPracticeLabScreenState extends State<PaliPracticeLabScreen> {
             },
           );
         },
+      );
+    if (widget.embedded) return content;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(isMm ? 'ပါဠိ လေ့ကျင့်ခန်းစင်တာ' : 'Pāḷi Practice Lab'),
       ),
+      body: content,
     );
   }
 }

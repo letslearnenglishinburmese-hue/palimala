@@ -3724,6 +3724,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 isMm ? 'ပါဠိစကားပြောခန်း' : 'Pāḷi Chat',
                 isMm ? 'မှတ်ထားသည်များ' : 'Saved Words',
                 isMm ? 'ဆက်တင်များ' : 'Settings',
+                isMm ? 'လေ့ကျင့်ခန်း' : 'Practice Lab',
               ];
 
               return Scaffold(
@@ -3868,6 +3869,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               ? _buildSearch(isMm)
                               : selectedIndex == 3
                               ? _buildSavedWords(isMm)
+                              : selectedIndex == 5
+                              ? PaliPracticeLabScreen(
+                                  isMyanmar: isMm,
+                                  embedded: true,
+                                )
                               : _buildSettings(isMm),
                       ],
                     );

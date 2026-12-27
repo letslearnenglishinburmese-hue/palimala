@@ -757,24 +757,24 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                           child: NavigationBar(
                             selectedIndex: switch (selectedIndex) {
                               1 => 1,
-                              3 => 2,
-                              4 => 3,
+                              5 => 2,
+                              3 => 3,
+                              4 => 4,
                               _ => 0,
                             },
-                            height: 62,
+                            height: 68,
                             elevation: 0,
                             surfaceTintColor: Colors.transparent,
                             backgroundColor: Colors.transparent,
                             labelBehavior:
-                                NavigationDestinationLabelBehavior
-                                    .onlyShowSelected,
+                                NavigationDestinationLabelBehavior.alwaysShow,
                             indicatorColor:
                                 (_isDarkMode
                                         ? dark['primary']
                                         : light['primary'])!
                                     .withValues(alpha: 0.14),
                             onDestinationSelected: (index) {
-                              const navToTab = <int>[0, 1, 3, 4];
+                              const navToTab = <int>[0, 1, 5, 3, 4];
                               _navigatorKey.currentState?.popUntil(
                                 (route) => route.isFirst,
                               );
@@ -792,14 +792,21 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
                                 icon: const Icon(Icons.search_rounded),
                                 label: currentLang == AppLanguage.myanmar
                                     ? 'ရှာရန်'
-                                    : 'Search Word',
+                                    : 'Search',
+                              ),
+                              NavigationDestination(
+                                icon: const Icon(Icons.school_rounded),
+                                selectedIcon: const Icon(Icons.school_rounded),
+                                label: currentLang == AppLanguage.myanmar
+                                    ? 'လေ့ကျင့်'
+                                    : 'Practice',
                               ),
                               NavigationDestination(
                                 icon: const Icon(Icons.bookmark_border_rounded),
                                 selectedIcon:
                                     const Icon(Icons.bookmark_rounded),
                                 label: currentLang == AppLanguage.myanmar
-                                    ? 'မှတ်ထားသည်များ'
+                                    ? 'မှတ်ထား'
                                     : 'Saved',
                               ),
                               NavigationDestination(
