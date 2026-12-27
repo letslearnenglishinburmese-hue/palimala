@@ -1004,15 +1004,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   children: [
                     const Icon(Icons.wb_sunny_outlined, color: Colors.white),
                     const SizedBox(width: 8),
-                    Text(
-                      isMm ? 'ယနေ့လေ့လာရန်' : 'WORD OF THE DAY',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
+                    Expanded(
+                      child: Text(
+                        isMm ? 'ယနေ့လေ့လာရန်' : 'WORD OF THE DAY',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     IconButton(
+                      visualDensity: VisualDensity.compact,
                       tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
                       onPressed: () =>
                           TtsService.speakPali(dailyWord.paliRoman),
@@ -1020,6 +1024,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       icon: const Icon(Icons.volume_up_rounded),
                     ),
                     IconButton(
+                      visualDensity: VisualDensity.compact,
                       tooltip: isMm ? 'စကားလုံး မျှဝေရန်' : 'Share card',
                       onPressed: () => showDialog<void>(
                         context: context,
@@ -1030,6 +1035,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       icon: const Icon(Icons.share_rounded),
                     ),
                     IconButton(
+                      visualDensity: VisualDensity.compact,
                       tooltip: widget.savedWords.contains(dailyWord.paliRoman)
                           ? (isMm
                                 ? 'သိမ်းထားမှုမှ ဖယ်ရန်'
@@ -1669,11 +1675,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildStatItem(
-                          icon: Icons.local_fire_department_rounded,
-                          iconColor: Colors.deepOrange,
-                          value: '${stats.streakDays} ${isMm ? 'ရက်' : 'd'}',
-                          label: isMm ? 'ရက်ဆက်' : 'Streak',
+                        Expanded(
+                          child: _buildStatItem(
+                            icon: Icons.local_fire_department_rounded,
+                            iconColor: Colors.deepOrange,
+                            value: '${stats.streakDays} ${isMm ? 'ရက်' : 'd'}',
+                            label: isMm ? 'ရက်ဆက်' : 'Streak',
+                          ),
                         ),
                         Container(
                           height: 36,
@@ -1681,11 +1689,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           color: Theme.of(context).dividerColor
                               .withValues(alpha: 0.5),
                         ),
-                        _buildStatItem(
-                          icon: Icons.menu_book_rounded,
-                          iconColor: Theme.of(context).colorScheme.primary,
-                          value: '${stats.masteredWordsCount}/$totalWords',
-                          label: isMm ? 'လေ့လာပြီး' : 'Learned',
+                        Expanded(
+                          child: _buildStatItem(
+                            icon: Icons.menu_book_rounded,
+                            iconColor: Theme.of(context).colorScheme.primary,
+                            value: '${stats.masteredWordsCount}/$totalWords',
+                            label: isMm ? 'လေ့လာပြီး' : 'Learned',
+                          ),
                         ),
                         Container(
                           height: 36,
@@ -1693,13 +1703,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           color: Theme.of(context).dividerColor
                               .withValues(alpha: 0.5),
                         ),
-                        _buildStatItem(
-                          icon: Icons.track_changes_rounded,
-                          iconColor: Colors.green.shade700,
-                          value: stats.quizTotalAnswered == 0
-                              ? '—'
-                              : '${stats.quizAccuracyPercent}%',
-                          label: isMm ? 'တိကျမှု' : 'Accuracy',
+                        Expanded(
+                          child: _buildStatItem(
+                            icon: Icons.track_changes_rounded,
+                            iconColor: Colors.green.shade700,
+                            value: stats.quizTotalAnswered == 0
+                                ? '—'
+                                : '${stats.quizAccuracyPercent}%',
+                            label: isMm ? 'တိကျမှု' : 'Accuracy',
+                          ),
                         ),
                       ],
                     ),
@@ -1716,13 +1728,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  isMm
-                                      ? 'နေ့စဉ်လေ့ကျင့်မှု: ${stats.todayWordsCount} / ${stats.dailyGoal}'
-                                      : 'Daily practice: ${stats.todayWordsCount} / ${stats.dailyGoal}',
-                                  style: Theme.of(context).textTheme.labelMedium
-                                      ?.copyWith(fontWeight: FontWeight.w600),
+                                Expanded(
+                                  child: Text(
+                                    isMm
+                                        ? 'နေ့စဉ်လေ့ကျင့်မှု: ${stats.todayWordsCount} / ${stats.dailyGoal}'
+                                        : 'Daily practice: ${stats.todayWordsCount} / ${stats.dailyGoal}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(fontWeight: FontWeight.w600),
+                                  ),
                                 ),
+                                const SizedBox(width: 8),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -1973,16 +1992,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 20, color: iconColor),
-            const SizedBox(width: 4),
-            Text(
-              value,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-          ],
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 19, color: iconColor),
+              const SizedBox(width: 4),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15.5,
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 4),
         Text(

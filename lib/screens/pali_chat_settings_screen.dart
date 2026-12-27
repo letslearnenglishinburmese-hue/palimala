@@ -936,8 +936,8 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
                     ),
                     title: Text(
                       _t(
-                        'စည်းကမ်းချက်နှင့် ၁၅-ရက် Auto-Delete',
-                        'Chat rules & 15-day auto-delete',
+                        'စည်းကမ်းချက်နှင့် ၁၅-ရက် သိမ်းဆည်းမှု မူဝါဒ',
+                        'Chat rules & 15-day retention policy',
                       ),
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),

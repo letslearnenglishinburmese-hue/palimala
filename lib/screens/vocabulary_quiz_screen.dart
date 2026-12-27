@@ -157,9 +157,31 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
               : (isMm ? 'အခန်းလေ့ကျင့်ခန်း' : 'Chapter Practice'),
         ),
       ),
-      body: completed
+      body: totalQuestions == 0
           ? Center(
               child: Padding(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      isMm
+                          ? 'လေ့ကျင့်ရန် ဝေါဟာရ မရှိသေးပါ။'
+                          : 'No vocabulary items available for this quiz.',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(isMm ? 'ပြန်ထွက်ရန်' : 'Go back'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : completed
+          ? Center(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(28),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -172,6 +194,7 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
                     const SizedBox(height: 16),
                     Text(
                       isMm ? 'လေ့ကျင့်မှု ပြီးဆုံးပါပြီ' : 'Practice complete',
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 8),
@@ -201,6 +224,7 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
                           isMm
                               ? 'မှားသွားသော စကားလုံးများ ပြန်လေ့ကျင့်ရန် (${_wrongWords.length})'
                               : 'Review missed words (${_wrongWords.length})',
+                          textAlign: TextAlign.center,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -265,12 +289,26 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
                     ),
                   ],
                 ] else
-                  Text(
-                    isMm ? question!.paliMm : question!.paliRoman,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isMm ? question!.paliMm : question!.paliRoman,
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                        ),
+                      ),
+                      IconButton.filledTonal(
+                        tooltip: isMm ? 'အသံနားထောင်ရန်' : 'Listen',
+                        onPressed: () =>
+                            TtsService.speakPali(question.paliRoman),
+                        icon: const Icon(Icons.volume_up_rounded),
+                      ),
+                    ],
                   ),
                 const SizedBox(height: 8),
                 Text(

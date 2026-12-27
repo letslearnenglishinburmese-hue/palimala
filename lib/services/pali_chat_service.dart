@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../firebase_options.dart';
+import 'learning_stats_service.dart';
 import 'notification_service.dart';
 import 'push_notification_client.dart';
 
@@ -2624,25 +2625,14 @@ class PaliChatService {
   static Future<({int streakDays, int xp})> getStreakAndXp() async {
     final prefs = await SharedPreferences.getInstance();
     return (
-      streakDays: prefs.getInt('pali_chat_streak_days') ?? 0,
+      streakDays: LearningStatsService.computeActiveUnifiedStreak(prefs),
       xp: prefs.getInt('pali_chat_xp') ?? 0,
     );
   }
 
   static Future<void> recordActivity({int xpGain = 10}) async {
     final prefs = await SharedPreferences.getInstance();
-    final today = DateTime.now();
-    final todayKey = '${today.year}-${today.month}-${today.day}';
-    final lastKey = prefs.getString('pali_chat_last_active_day');
-    var streak = prefs.getInt('pali_chat_streak_days') ?? 0;
-    if (lastKey != todayKey) {
-      final yesterday = today.subtract(const Duration(days: 1));
-      final yesterdayKey =
-          '${yesterday.year}-${yesterday.month}-${yesterday.day}';
-      streak = (lastKey == yesterdayKey) ? streak + 1 : 1;
-      await prefs.setString('pali_chat_last_active_day', todayKey);
-      await prefs.setInt('pali_chat_streak_days', streak);
-    }
+    await LearningStatsService.recordDailyActive();
     final xp = (prefs.getInt('pali_chat_xp') ?? 0) + xpGain;
     await prefs.setInt('pali_chat_xp', xp);
   }

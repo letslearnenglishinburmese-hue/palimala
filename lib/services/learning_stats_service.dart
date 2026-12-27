@@ -267,34 +267,82 @@ class LearningStatsService {
         '${date.day.toString().padLeft(2, '0')}';
   }
 
-  /// Records learning activity today and calculates streak
-  static Future<void> recordDailyActive({DateTime? now}) async {
+  static bool _isSameOrYesterday(String? savedKey, DateTime today) {
+    if (savedKey == null || savedKey.isEmpty) return false;
+    final todayStr = formatDate(today);
+    final yesterdayStr = formatDate(today.subtract(const Duration(days: 1)));
+    // Normalize unpadded legacy chat keys like `2026-12-5` to `2026-12-05`.
+    final parts = savedKey.split('-');
+    final normalized = parts.length == 3
+        ? '${parts[0]}-${parts[1].padLeft(2, '0')}-${parts[2].padLeft(2, '0')}'
+        : savedKey;
+    return normalized == todayStr || normalized == yesterdayStr;
+  }
+
+  /// Normalizes a stored date key (e.g. `2026-12-5`) into `YYYY-MM-DD`.
+  static String? _normalizeDateKey(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    final parts = raw.split('-');
+    if (parts.length != 3) return raw;
+    return '${parts[0]}-${parts[1].padLeft(2, '0')}-${parts[2].padLeft(2, '0')}';
+  }
+
+  /// Computes the active unified streak across both local learning and chat.
+  static int computeActiveUnifiedStreak(
+    SharedPreferences prefs, {
+    DateTime? now,
+  }) {
+    final today = now ?? DateTime.now();
+    final learnDate = _normalizeDateKey(prefs.getString(_lastActiveDateKey));
+    final learnStreak = _isSameOrYesterday(learnDate, today)
+        ? (prefs.getInt(_streakKey) ?? 0)
+        : 0;
+    final chatDate = _normalizeDateKey(
+      prefs.getString('pali_chat_last_active_day'),
+    );
+    final chatStreak = _isSameOrYesterday(chatDate, today)
+        ? (prefs.getInt('pali_chat_streak_days') ?? 0)
+        : 0;
+    return learnStreak >= chatStreak ? learnStreak : chatStreak;
+  }
+
+  /// Records learning or chat activity today and keeps both streak stores synced.
+  static Future<int> recordDailyActive({DateTime? now}) async {
     final prefs = await SharedPreferences.getInstance();
     final today = now ?? DateTime.now();
     final todayStr = formatDate(today);
-    final lastActiveStr = prefs.getString(_lastActiveDateKey);
+    final yesterdayStr = formatDate(today.subtract(const Duration(days: 1)));
 
-    if (lastActiveStr == todayStr) {
-      return;
-    }
+    final learnDate = _normalizeDateKey(prefs.getString(_lastActiveDateKey));
+    final chatDate = _normalizeDateKey(
+      prefs.getString('pali_chat_last_active_day'),
+    );
+    final alreadyToday = learnDate == todayStr || chatDate == todayStr;
+    final baseStreak = computeActiveUnifiedStreak(prefs, now: today);
 
-    int currentStreak = prefs.getInt(_streakKey) ?? 0;
-
-    if (lastActiveStr != null) {
-      final yesterday = today.subtract(const Duration(days: 1));
-      final yesterdayStr = formatDate(yesterday);
-      if (lastActiveStr == yesterdayStr) {
-        currentStreak += 1;
-      } else {
-        currentStreak = 1;
-      }
+    int nextStreak;
+    if (alreadyToday) {
+      nextStreak = baseStreak > 0 ? baseStreak : 1;
+    } else if (learnDate == yesterdayStr || chatDate == yesterdayStr) {
+      nextStreak = baseStreak + 1;
     } else {
-      currentStreak = 1;
+      nextStreak = 1;
     }
 
-    await prefs.setInt(_streakKey, currentStreak);
+    final changed =
+        prefs.getInt(_streakKey) != nextStreak ||
+        learnDate != todayStr ||
+        prefs.getInt('pali_chat_streak_days') != nextStreak ||
+        chatDate != todayStr;
+
+    await prefs.setInt(_streakKey, nextStreak);
     await prefs.setString(_lastActiveDateKey, todayStr);
-    statsRevision.value++;
+    await prefs.setInt('pali_chat_streak_days', nextStreak);
+    await prefs.setString('pali_chat_last_active_day', todayStr);
+    if (changed) {
+      statsRevision.value++;
+    }
+    return nextStreak;
   }
 
   static Future<void> _incrementTodayWords(
@@ -495,16 +543,7 @@ class LearningStatsService {
     final prefs = await SharedPreferences.getInstance();
     final today = now ?? DateTime.now();
     final todayStr = formatDate(today);
-    final lastActiveStr = prefs.getString(_lastActiveDateKey);
-    var streak = prefs.getInt(_streakKey) ?? 0;
-
-    if (lastActiveStr != null && lastActiveStr != todayStr) {
-      final yesterday = today.subtract(const Duration(days: 1));
-      final yesterdayStr = formatDate(yesterday);
-      if (lastActiveStr != yesterdayStr) {
-        streak = 0;
-      }
-    }
+    final streak = computeActiveUnifiedStreak(prefs, now: today);
 
     final masteredList = prefs.getStringList(_masteredWordsKey) ?? [];
     final answered = prefs.getInt(_quizAnsweredKey) ?? 0;

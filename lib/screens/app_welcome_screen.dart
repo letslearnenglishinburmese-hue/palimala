@@ -266,14 +266,18 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
                 children: [
                   Icon(Icons.volume_up_rounded, size: 18, color: cs.primary),
                   const SizedBox(width: 8),
-                  Text(
-                    isMm
-                        ? 'သုဝတ္ထိ ဟောတု! (နှိပ်၍ အသံစမ်းနားထောင်ပါ)'
-                        : 'Suvatthi hotu! (Tap to hear Pāḷi)',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                      color: cs.onSecondaryContainer,
+                  Flexible(
+                    child: Text(
+                      isMm
+                          ? 'သုဝတ္ထိ ဟောတု! (နှိပ်၍ အသံစမ်းနားထောင်ပါ)'
+                          : 'Suvatthi hotu! (Tap to hear Pāḷi)',
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: cs.onSecondaryContainer,
+                      ),
                     ),
                   ),
                 ],
@@ -624,8 +628,8 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
               Expanded(
                 child: Text(
                   isMm
-                      ? 'အသိပေးချက်: ပါဠိစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန်အတွက်သာ ရည်ရွယ်ပြီး စာများကို ၁၅ ရက်ပြည့်လျှင် အလိုအလျောက် ဖျက်ပေးပါမည်။ အရေးကြီးမှတ်စုများကို သီးသန့်သိမ်းဆည်းထားပါ။'
-                      : 'Notice: Pāḷi Chat is dedicated strictly to Pāḷi practice. Messages auto-delete after 15 days — please save important notes separately.',
+                      ? 'အသိပေးချက်: ပါဠိစကားပြောခန်းသည် ပါဠိဘာသာ လေ့ကျင့်ရန်အတွက်သာ ရည်ရွယ်ပြီး စာများကို ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပါသည်။ အရေးကြီးမှတ်စုများကို သီးသန့်သိမ်းဆည်းထားပါ။'
+                      : 'Notice: Pāḷi Chat is dedicated strictly to Pāḷi practice. Messages follow a 15-day retention policy — please save important notes separately.',
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.35,
@@ -656,7 +660,11 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
                     ? null
                     : () => _finish(WelcomeStartDestination.gameArena),
                 icon: const Icon(Icons.sports_esports_rounded, size: 18),
-                label: Text(isMm ? 'ဂိမ်းကွင်း' : 'Game Arena'),
+                label: Text(
+                  isMm ? 'ဂိမ်းကွင်း' : 'Game Arena',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
             const SizedBox(width: 8),
@@ -666,7 +674,11 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
                     ? null
                     : () => _finish(WelcomeStartDestination.chat),
                 icon: const Icon(Icons.forum_rounded, size: 18),
-                label: Text(isMm ? 'စကားပြောခန်း' : 'Pāḷi Chat'),
+                label: Text(
+                  isMm ? 'စကားပြောခန်း' : 'Pāḷi Chat',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
           ],

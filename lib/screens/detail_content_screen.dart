@@ -539,20 +539,26 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                   children: [
                     Expanded(
                       child: FilledButton.icon(
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (context) => VocabularyQuizScreen(
-                              words: practiceWords,
-                              isMyanmar: isMm,
+                        onPressed: () {
+                          final shuffled = List<VocabItem>.from(practiceWords)
+                            ..shuffle();
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (context) => VocabularyQuizScreen(
+                                words: shuffled,
+                                isMyanmar: isMm,
+                              ),
                             ),
-                          ),
-                        ),
+                          );
+                        },
                         icon: const Icon(Icons.quiz_rounded),
                         label: Text(
                           isMm
                               ? 'ဤအခန်းကို လေ့ကျင့်မည်'
                               : 'Practice this chapter',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -571,7 +577,11 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                         ),
                       ),
                       icon: const Icon(Icons.flip_to_back_rounded),
-                      label: Text(isMm ? 'ကတ်ဖြင့်ကျက်' : 'Flashcard'),
+                      label: Text(
+                        isMm ? 'ကတ်ဖြင့်ကျက်' : 'Flashcard',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
                           vertical: 14,
@@ -584,16 +594,20 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       tooltip: isMm
                           ? 'အသံနားထောင် လေ့ကျင့်ခန်း'
                           : 'Listening quiz',
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (context) => VocabularyQuizScreen(
-                            words: practiceWords,
-                            isMyanmar: isMm,
-                            isListeningMode: true,
+                      onPressed: () {
+                        final shuffled = List<VocabItem>.from(practiceWords)
+                          ..shuffle();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (context) => VocabularyQuizScreen(
+                              words: shuffled,
+                              isMyanmar: isMm,
+                              isListeningMode: true,
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                       icon: const Icon(Icons.hearing_rounded),
                     ),
                   ],

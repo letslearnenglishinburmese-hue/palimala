@@ -906,7 +906,9 @@ void main() {
 
     final familyWords = appData.first.subCategories.first.vocabList!;
     for (var questionIndex = 0; questionIndex < 10; questionIndex++) {
-      final currentWord = familyWords[questionIndex];
+      final currentWord = familyWords.firstWhere(
+        (word) => find.text(word.paliMm).evaluate().isNotEmpty,
+      );
       final correctButton = find.widgetWithText(
         OutlinedButton,
         currentWord.translateMm,
@@ -952,7 +954,9 @@ void main() {
           (sub) =>
               sub.titleMm == 'ကျောင်းနှင့် စာသင်ခန်းဆိုင်ရာ ပါဠိစကားပြောခန်း',
         );
-    final firstDialogueWord = classroomDialogueSub.dialogueList!.first;
+    final firstDialogueWord = classroomDialogueSub.dialogueList!.firstWhere(
+      (line) => find.text(line.paliMm).evaluate().isNotEmpty,
+    );
     final firstAnswer = find.widgetWithText(
       OutlinedButton,
       firstDialogueWord.translateMm,

@@ -751,8 +751,8 @@ class _PaliChatOnboardingScreenState extends State<PaliChatOnboardingScreen> {
     if (!_isSignInMode && !_agreedToGuidelines) {
       setState(() {
         _authError = _t(
-          'အကောင့်ဖွင့်ရန် စကားပြောခန်း စည်းကမ်းချက်နှင့် ၁၅ ရက် Auto-Delete မူဝါဒကို သဘောတူပေးပါ။',
-          'Please agree to the Community Guidelines & 15-day auto-delete policy before registering.',
+          'အကောင့်ဖွင့်ရန် စကားပြောခန်း စည်းကမ်းချက်နှင့် ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒကို သဘောတူပေးပါ။',
+          'Please agree to the Community Guidelines & 15-day retention policy before registering.',
         );
       });
       return;
