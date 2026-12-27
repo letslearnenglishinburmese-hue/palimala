@@ -850,7 +850,7 @@ class PrivateRoomSummary {
     required this.memberUids,
     required this.lastMessage,
     required this.lastMessageAt,
-    this.paliOnly = true,
+    this.paliOnly = false,
   });
 
   factory PrivateRoomSummary.fromFirestore(
@@ -866,7 +866,7 @@ class PrivateRoomSummary {
       memberUids: [for (final m in rawMembers) m.toString()],
       lastMessage: (data['lastMessage'] as String?) ?? '',
       lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
-      paliOnly: (data['paliOnly'] as bool?) ?? true,
+      paliOnly: (data['paliOnly'] as bool?) ?? false,
     );
   }
 }
@@ -1307,7 +1307,7 @@ class PaliChatService {
 
   static Future<PrivateRoomSummary> createPrivateRoom(
     String name, {
-    bool paliOnly = true,
+    bool paliOnly = false,
   }) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.length > 60) {

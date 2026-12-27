@@ -964,6 +964,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
 
   String _getDisplayText(ChatMessage message) {
     final text = message.text;
+    // Private rooms preserve the exact language/script typed by the sender
+    // (Myanmar, English, Sinhala, Pāḷi, etc.) with zero auto-transliteration.
+    if (_scope == ChatScope.privateRoom) {
+      return text;
+    }
     final isToggled = _toggledScriptMessageIds.contains(message.id);
     final targetScript = isToggled
         ? (_preferredScript == PaliChatScript.myanmar
@@ -1231,7 +1236,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             ),
                             subtitle: Text(
                               pr.lastMessage.isNotEmpty
-                                  ? _formatTextForScript(pr.lastMessage)
+                                  ? pr.lastMessage
                                   : (isMm
                                         ? 'အဖွဲ့ဝင် ${pr.memberUids.length} ဦး'
                                         : '${pr.memberUids.length} member(s)'),
@@ -1329,7 +1334,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   Future<void> _showCreatePrivateRoomDialog() async {
     final isMm = widget.isMyanmar;
     final controller = TextEditingController();
-    var paliOnly = true;
+    var paliOnly = false;
     final result = await showDialog<({String name, bool paliOnly})>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
@@ -1552,11 +1557,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     }
     final isMm = widget.isMyanmar;
 
-    // Enforce 100% Pāḷi-only in Public Rooms, Direct Messages, and Pāḷi-only Private Rooms
+    // Enforce 100% Pāḷi-only in Public Rooms & Direct Messages.
+    // Private Rooms allow any language (Myanmar, English, Sinhala, Pāḷi, etc.)
+    // without auto-transliteration.
     final enforcePaliOnly =
-        _scope == ChatScope.publicRoom ||
-        _scope == ChatScope.directMessage ||
-        (_scope == ChatScope.privateRoom && _selectedPrivatePaliOnly);
+        _scope == ChatScope.publicRoom || _scope == ChatScope.directMessage;
     if (enforcePaliOnly && text.isNotEmpty) {
       final check = PaliLanguageValidator.validate(text);
       if (!check.isValid) {
@@ -1658,7 +1663,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       if (_messageController.text.isEmpty) {
         _messageController.text = text;
       }
-      _composerPreview.value = _formatTextForScript(text);
+      _composerPreview.value = _scope == ChatScope.privateRoom
+          ? ''
+          : _formatTextForScript(text);
       final errStr = error is MediaUploadException
           ? (isMm ? error.messageMm : error.messageEn)
           : _friendlyChatError(error, isMm);
@@ -3621,9 +3628,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                           ),
                           subtitle: Text(
                             privateRooms[i].lastMessage.isNotEmpty
-                                ? _formatTextForScript(
-                                    privateRooms[i].lastMessage,
-                                  )
+                                ? privateRooms[i].lastMessage
                                 : (isMm
                                       ? 'အဖွဲ့ဝင် ${privateRooms[i].memberUids.length} ဦး'
                                       : '${privateRooms[i].memberUids.length} member(s)'),
@@ -5334,7 +5339,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             ),
                           ),
                           Text(
-                            _formatTextForScript(message.replyToText!),
+                            _scope == ChatScope.privateRoom
+                                ? message.replyToText!
+                                : _formatTextForScript(message.replyToText!),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall,
@@ -6874,7 +6881,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             ? (isMm
                                   ? 'ပြင်ဆင်အကြံပြုနေသည်: ${_replyTo!.text}'
                                   : 'Correcting: ${_replyTo!.text}')
-                            : '${_formatUserName(_replyTo!.senderName)}: ${_formatTextForScript(_replyTo!.text)}',
+                            : '${_formatUserName(_replyTo!.senderName)}: ${_scope == ChatScope.privateRoom ? _replyTo!.text : _formatTextForScript(_replyTo!.text)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall,
@@ -6896,7 +6903,8 @@ class _PaliChatScreenState extends State<PaliChatScreen>
             ValueListenableBuilder<ChatUserSettings>(
               valueListenable: PaliChatService.chatSettingsNotifier,
               builder: (context, chatSettings, _) {
-                if (!chatSettings.liveScriptPreview) {
+                if (_scope == ChatScope.privateRoom ||
+                    !chatSettings.liveScriptPreview) {
                   return const SizedBox.shrink();
                 }
                 return ValueListenableBuilder<String>(
