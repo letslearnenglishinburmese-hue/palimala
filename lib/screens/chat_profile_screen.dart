@@ -973,8 +973,9 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       userRole: _userRole,
       isMyanmar: isMm,
     );
-    final initialChar = previewName.isNotEmpty
-        ? previewName.characters.first.toUpperCase()
+    final initialBase = PaliNameHelper.cleanNameForInitial(previewName);
+    final initialChar = initialBase.isNotEmpty
+        ? initialBase.characters.first.toUpperCase()
         : 'P';
 
     return Scaffold(

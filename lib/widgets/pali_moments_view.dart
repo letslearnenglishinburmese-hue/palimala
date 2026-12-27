@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../pali_name_helper.dart';
 import '../pali_validator.dart';
 import '../services/media_upload_service.dart';
 import '../services/notification_service.dart';
@@ -122,8 +123,9 @@ Widget buildPaliAvatar({
   final bg = avatarColor != null ? Color(avatarColor) : colors.primaryContainer;
   final fg = avatarColor != null ? Colors.white : colors.onPrimaryContainer;
   final iconData = avatarIcon != null ? kPaliAvatarIcons[avatarIcon] : null;
-  final initial = name.trim().isNotEmpty
-      ? name.trim().characters.first.toUpperCase()
+  final initialBase = PaliNameHelper.cleanNameForInitial(name);
+  final initial = initialBase.isNotEmpty
+      ? initialBase.characters.first.toUpperCase()
       : 'P';
   final cleanPhoto = avatarPhotoUrl?.trim();
   final hasPhoto =
@@ -1320,6 +1322,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
     var acceptedId = moment.acceptedCommentId;
     PaliMomentComment? replyingTo;
     PaliMomentComment? editingComment;
+    final sessionBlockedUids = Set<String>.from(widget.blockedUids);
     final myUid = PaliChatService.currentUid;
     final isModAdmin = widget.isAdmin || PaliChatService.isSuperAdmin;
     final canAcceptCorrection =
@@ -1367,7 +1370,14 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                         builder: (context, snap) {
                           final rawComments =
                               snap.data ?? const <PaliMomentComment>[];
-                          final comments = [...rawComments]..sort((a, b) {
+                          final comments = rawComments
+                              .where(
+                                (c) =>
+                                    !sessionBlockedUids.contains(c.authorId) &&
+                                    !widget.blockedUids.contains(c.authorId),
+                              )
+                              .toList()
+                            ..sort((a, b) {
                             final aAcc = acceptedId != null && a.id == acceptedId;
                             final bAcc = acceptedId != null && b.id == acceptedId;
                             if (aAcc != bAcc) return aAcc ? -1 : 1;
@@ -1610,6 +1620,31 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                                 comment: c,
                                                 isMm: isMm,
                                               );
+                                            } else if (action == 'block') {
+                                              final messenger =
+                                                  ScaffoldMessenger.of(ctx);
+                                              await PaliChatService.blockUser(
+                                                c.authorId,
+                                                displayName: c.authorName,
+                                              );
+                                              widget.onUserBlocked?.call(
+                                                c.authorId,
+                                              );
+                                              if (!ctx.mounted) return;
+                                              setSheetState(() {
+                                                sessionBlockedUids.add(
+                                                  c.authorId,
+                                                );
+                                              });
+                                              messenger.showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    isMm
+                                                        ? '${c.authorName} ကို ပိတ်ပင်ပြီးပါပြီ။'
+                                                        : 'Blocked ${c.authorName}.',
+                                                  ),
+                                                ),
+                                              );
                                             }
                                           },
                                           itemBuilder: (_) => [
@@ -1675,6 +1710,29 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                                       isMm
                                                           ? 'တိုင်ကြားရန်'
                                                           : 'Report',
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            if (!isMine &&
+                                                c.authorId.isNotEmpty)
+                                              PopupMenuItem<String>(
+                                                value: 'block',
+                                                child: Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons.block_rounded,
+                                                      size: 18,
+                                                      color: colors.error,
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      isMm
+                                                          ? 'ပိတ်ဆို့ရန်'
+                                                          : 'Block',
+                                                      style: TextStyle(
+                                                        color: colors.error,
+                                                      ),
                                                     ),
                                                   ],
                                                 ),

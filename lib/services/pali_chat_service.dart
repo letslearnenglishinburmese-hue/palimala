@@ -1905,25 +1905,29 @@ class PaliChatService {
     final firestore = FirebaseFirestore.instance;
     var deletedCount = 0;
 
-    // 1. Delete all public room messages by this user
+    // 1. Delete all public room messages by this user (up to 5 pages of 300).
     for (final roomId in _allowedRoomIds) {
-      try {
-        final snap = await firestore
-            .collection('chat_rooms')
-            .doc(roomId)
-            .collection('messages')
-            .where('senderId', isEqualTo: uid)
-            .limit(300)
-            .get();
-        if (snap.docs.isNotEmpty) {
+      for (var page = 0; page < 5; page++) {
+        try {
+          final snap = await firestore
+              .collection('chat_rooms')
+              .doc(roomId)
+              .collection('messages')
+              .where('senderId', isEqualTo: uid)
+              .limit(300)
+              .get();
+          if (snap.docs.isEmpty) break;
           final batch = firestore.batch();
           for (final doc in snap.docs) {
             batch.delete(doc.reference);
             deletedCount++;
           }
           await batch.commit();
+          if (snap.docs.length < 300) break;
+        } catch (_) {
+          break;
         }
-      } catch (_) {}
+      }
     }
 
     // 2. Delete all Moments (including nested comments) & daily post rate limit doc
@@ -1934,20 +1938,24 @@ class PaliChatService {
           .limit(100)
           .get();
       for (final doc in momentSnap.docs) {
-        try {
-          final comments = await doc.reference
-              .collection('comments')
-              .limit(200)
-              .get();
-          if (comments.docs.isNotEmpty) {
+        for (var page = 0; page < 5; page++) {
+          try {
+            final comments = await doc.reference
+                .collection('comments')
+                .limit(200)
+                .get();
+            if (comments.docs.isEmpty) break;
             final cBatch = firestore.batch();
             for (final c in comments.docs) {
               cBatch.delete(c.reference);
               deletedCount++;
             }
             await cBatch.commit();
+            if (comments.docs.length < 200) break;
+          } catch (_) {
+            break;
           }
-        } catch (_) {}
+        }
         try {
           await doc.reference.delete();
           deletedCount++;
@@ -1967,20 +1975,24 @@ class PaliChatService {
           .limit(100)
           .get();
       for (final dmDoc in dmSnap.docs) {
-        try {
-          final msgs = await dmDoc.reference
-              .collection('messages')
-              .limit(300)
-              .get();
-          if (msgs.docs.isNotEmpty) {
+        for (var page = 0; page < 5; page++) {
+          try {
+            final msgs = await dmDoc.reference
+                .collection('messages')
+                .limit(300)
+                .get();
+            if (msgs.docs.isEmpty) break;
             final msgBatch = firestore.batch();
             for (final m in msgs.docs) {
               msgBatch.delete(m.reference);
               deletedCount++;
             }
             await msgBatch.commit();
+            if (msgs.docs.length < 300) break;
+          } catch (_) {
+            break;
           }
-        } catch (_) {}
+        }
         try {
           await dmDoc.reference.delete();
           deletedCount++;
@@ -1988,7 +2000,8 @@ class PaliChatService {
       }
     } catch (_) {}
 
-    // 4. Delete owned private rooms or remove user from joined private rooms
+    // 4. Delete user's messages inside joined/owned private rooms, then delete
+    //    owned private rooms or remove user from joined private rooms.
     try {
       final privSnap = await firestore
           .collection('private_rooms')
@@ -1996,6 +2009,27 @@ class PaliChatService {
           .limit(50)
           .get();
       for (final pDoc in privSnap.docs) {
+        // Always delete own messages before leaving or deleting the room so
+        // `isPrivateMember(roomCode)` remains true during cleanup.
+        for (var page = 0; page < 5; page++) {
+          try {
+            final ownMsgs = await pDoc.reference
+                .collection('messages')
+                .where('senderId', isEqualTo: uid)
+                .limit(300)
+                .get();
+            if (ownMsgs.docs.isEmpty) break;
+            final pBatch = firestore.batch();
+            for (final m in ownMsgs.docs) {
+              pBatch.delete(m.reference);
+              deletedCount++;
+            }
+            await pBatch.commit();
+            if (ownMsgs.docs.length < 300) break;
+          } catch (_) {
+            break;
+          }
+        }
         try {
           final ownerUid = pDoc.data()['ownerUid'] as String?;
           if (ownerUid == uid || isSuperAdmin) {
@@ -2043,6 +2077,7 @@ class PaliChatService {
         }
         final firestore = FirebaseFirestore.instance;
         await _purgeAllDataForUid(user.uid);
+        await NotificationService.clearPushTokenOnSignOut();
         try {
           await firestore.collection('user_push_tokens').doc(user.uid).delete();
         } catch (_) {}

@@ -54,7 +54,19 @@ void main() {
       expect(PaliNameHelper.validatePaliName('yee mon').isValid, isFalse);
       expect(PaliNameHelper.validatePaliName('မောင်မောင်').isValid, isFalse);
       expect(PaliNameHelper.validatePaliName('Indaka123').isValid, isFalse);
+      expect(PaliNameHelper.validatePaliName('ဣန္ဒက၁၂').isValid, isFalse);
+      expect(PaliNameHelper.validatePaliName('Dhamma-pāla').isValid, isFalse);
+      expect(PaliNameHelper.validatePaliName('Indaka.').isValid, isFalse);
+      expect(PaliNameHelper.validatePaliName('Indaka\u200B').isValid, isFalse);
       expect(PaliNameHelper.validatePaliName('Hello').isValid, isFalse);
+    });
+
+    test('cleanNameForInitial strips honorifics and leading symbols', () {
+      expect(PaliNameHelper.cleanNameForInitial('Ven. Indaka'), 'Indaka');
+      expect(PaliNameHelper.cleanNameForInitial('အရှင် ဣန္ဒက'), 'ဣန္ဒက');
+      expect(PaliNameHelper.cleanNameForInitial('Sāmaṇera Sobhita'), 'Sobhita');
+      expect(PaliNameHelper.cleanNameForInitial('  123 Mettā'), 'Mettā');
+      expect(PaliNameHelper.cleanNameForInitial(''), '');
     });
 
     test('auto-converts pure Pāḷi names and leaves legacy names untouched', () {

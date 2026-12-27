@@ -28,7 +28,7 @@
   <div class="wrap">
     <div class="card">
       <h1>Privacy Policy — Pali Bank</h1>
-      <p class="meta">Package: <code>com.palimala.app</code> &bull; Effective Date: December 19, 2026 &bull; Developer: Ven. Indakālaṅkāra (Shan State Buddhist University)</p>
+      <p class="meta">Package: <code>com.palimala.app</code> &bull; Effective Date: December 27, 2026 &bull; Developer: Ven. Indakālaṅkāra (Shan State Buddhist University)</p>
       <p>Pali Bank is an educational Pāḷi language learning application with vocabulary, grammar tables, interactive games, an optional AI Pāḷi grammar checker, and a moderated community chat &amp; posts space. We do not sell user data and we do not include advertising trackers.</p>
       <div class="links">
         <a class="pill" href="./delete-account.html">Account Deletion</a>
@@ -40,18 +40,20 @@
       <h2>1. Data We Collect / ကောက်ယူသော အချက်အလက်များ</h2>
       <ul>
         <li><strong>Account &amp; Profile (Optional — only if you use Pāḷi Chat &amp; Posts):</strong> Email address, display name, role (optional), age/vassa (optional, visibility toggleable), bio, avatar customization, Pāḷi proficiency rank, XP/streak, and friend/following list.</li>
-        <li><strong>User-Generated Content:</strong> Messages you send in public chat rooms, 1-on-1 direct messages, private rooms, Pāḷi posts, comments, reactions, and moderation reports you submit.</li>
-        <li><strong>Push Notification Token:</strong> Firebase Cloud Messaging (FCM) device token stored securely in an owner-only collection solely to deliver app notifications.</li>
+        <li><strong>User-Generated Content &amp; Photos:</strong> Messages you send in public chat rooms, 1-on-1 direct messages, private rooms, Pāḷi posts, comments, reactions, moderation reports, and any optional profile, chat, or post photos you choose to upload.</li>
+        <li><strong>Feedback Submissions (Optional):</strong> Category, message, screen context, and optional sender name, contact email, and screenshot when you submit feedback or a bug report. Signed-out users may also send feedback without creating an account.</li>
+        <li><strong>Push Notification Token:</strong> Firebase Cloud Messaging (FCM) device token stored securely in an owner-only collection (along with your muted room IDs) solely to deliver app notifications.</li>
         <li><strong>Local Preferences:</strong> Language, theme, font size, bookmarks, TTS speed, game progress, and daily AI check quota are stored locally on your device.</li>
       </ul>
       <p>Learning lessons, vocabulary lists, grammar tables, flashcards, and games work without creating an account.</p>
     </div>
 
     <div class="card">
-      <h2>2. AI Pāḷi Grammar Checker &amp; Third-Party Services</h2>
+      <h2>2. Media Hosting, AI Pāḷi Grammar Checker &amp; Third-Party Services</h2>
       <ul>
-        <li><strong>Google Firebase (Authentication, Cloud Firestore, FCM):</strong> Powers verified-email sign-in, chat/post sync, moderation, and notifications.</li>
-        <li><strong>Cloudflare Workers &amp; Google Gemini API:</strong> Only when you explicitly tap <em>Check with AI</em>, the Pāḷi sentence you enter (up to 600 characters) is sent over HTTPS through our Cloudflare Worker proxy to Google's Gemini API to return grammar feedback. We do not send your email or profile details to the AI service.</li>
+        <li><strong>Google Firebase (Authentication, Cloud Firestore, FCM, Storage fallback):</strong> Powers verified-email sign-in, chat/post sync, moderation, and notifications.</li>
+        <li><strong>Cloudinary (Image Hosting):</strong> Optional photos you upload (profile avatars, chat photos, Pāḷi post photos, and feedback screenshots) are resized on your device and uploaded over HTTPS to Cloudinary so they can be displayed in the app.</li>
+        <li><strong>Cloudflare Workers &amp; Google Gemini API:</strong> Our Cloudflare Worker relay delivers push notifications via FCM HTTP v1 (without requiring Firebase Blaze Plan). Only when you explicitly tap <em>Check with AI</em>, the Pāḷi sentence you enter (up to 600 characters) is sent over HTTPS through our Cloudflare Worker proxy to Google's Gemini API to return grammar feedback. We do not send your email or profile details to the AI service.</li>
         <li><strong>Shorebird Code Push:</strong> Delivers safe Dart/UI updates and bug fixes over HTTPS.</li>
       </ul>
     </div>
@@ -63,7 +65,7 @@
 
     <div class="card">
       <h2>4. Account &amp; Data Deletion / အကောင့်နှင့် ဒေတာ ဖျက်သိမ်းခြင်း</h2>
-      <p>You can permanently delete your account and associated chat messages, posts, comments, DMs, profile, and push token at any time directly inside the app via <strong>Pāḷi Chat &rarr; Settings &rarr; Delete account permanently</strong> (or <strong>Chat Profile &rarr; Account &rarr; Delete Account</strong>).</p>
+      <p>You can permanently delete your account and associated chat messages, posts, DMs, private-room messages you authored, profile, and push token at any time directly inside the app via <strong>Pāḷi Chat &rarr; Settings &rarr; Delete account permanently</strong> (or <strong>Chat Profile &rarr; Account &rarr; Delete Account</strong>). To also request removal of any previously uploaded image URLs hosted on Cloudinary, email <a href="mailto:palimalafamily@gmail.com">palimalafamily@gmail.com</a>.</p>
       <p>If you no longer have the app installed, see our <a href="./delete-account.html">Account Deletion Request page</a>.</p>
     </div>
 

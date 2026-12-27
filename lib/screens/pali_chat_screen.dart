@@ -18,6 +18,7 @@ import '../services/tts_service.dart';
 import '../widgets/pali_diacritic_bar.dart';
 import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
+import '../widgets/pali_name_picker_sheet.dart';
 import 'chat_profile_screen.dart';
 import 'pali_admin_console_screen.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -2834,8 +2835,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     final formattedProfileName = hasProfile
         ? _formatUserName(profileName)
         : null;
-    final initialChar = hasProfile
-        ? profileName.characters.first.toUpperCase()
+    final initialBase = hasProfile
+        ? PaliNameHelper.cleanNameForInitial(profileName)
+        : '';
+    final initialChar = initialBase.isNotEmpty
+        ? initialBase.characters.first.toUpperCase()
         : 'P';
 
     return Scaffold(
@@ -5853,8 +5857,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
               userRole: profile?.userRole,
               isMyanmar: isMm,
             );
-            final initial = displayName.isNotEmpty
-                ? displayName.characters.first.toUpperCase()
+            final initialBase = PaliNameHelper.cleanNameForInitial(displayName);
+            final initial = initialBase.isNotEmpty
+                ? initialBase.characters.first.toUpperCase()
                 : 'P';
             final rankMeta = paliRankMeta(profile?.paliLevel ?? 'vidu');
             final rankColor = Color(rankMeta.colorValue);
@@ -7125,6 +7130,8 @@ class _DisplayNameDialogState extends State<_DisplayNameDialog> {
   late PaliChatScript _preferredScript;
   late String _paliLevel;
   int? _avatarColor;
+  String? _nameError;
+  String? _suggestedCleanName;
 
   @override
   void initState() {
@@ -7142,13 +7149,31 @@ class _DisplayNameDialogState extends State<_DisplayNameDialog> {
     super.dispose();
   }
 
+  void _validateLive(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) {
+      setState(() {
+        _nameError = null;
+        _suggestedCleanName = null;
+      });
+      return;
+    }
+    final check = PaliNameHelper.validatePaliName(trimmed);
+    setState(() {
+      _nameError = check.isValid
+          ? null
+          : (widget.isMyanmar ? check.reasonMm : check.reasonEn);
+      _suggestedCleanName = check.suggestedClean;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isMm = widget.isMyanmar;
     final uid = widget.uid;
     final theme = Theme.of(context);
     return AlertDialog(
-      title: Text(isMm ? 'သင့်အမည် ထည့်သွင်းပါ' : 'Set your display name'),
+      title: Text(isMm ? 'ပါဠိနာမည် ထည့်သွင်းပါ' : 'Set your Pāḷi display name'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -7157,12 +7182,57 @@ class _DisplayNameDialogState extends State<_DisplayNameDialog> {
             TextField(
               controller: _controller,
               autofocus: true,
-              maxLength: 40,
+              maxLength: 50,
+              onChanged: _validateLive,
               decoration: InputDecoration(
                 hintText: isMm
-                    ? 'ဥပမာ - မောင်မောင် / ဓမ္မသိင်္ဂီ'
-                    : 'e.g. Dhammapāla',
+                    ? 'ဥပမာ - ဣန္ဒက / မေတ္တာ'
+                    : 'e.g. Indaka / Mettā',
+                errorText: _nameError,
+                errorMaxLines: 3,
                 border: const OutlineInputBorder(),
+              ),
+            ),
+            if (_suggestedCleanName != null && _suggestedCleanName!.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: ActionChip(
+                  visualDensity: VisualDensity.compact,
+                  avatar: const Icon(Icons.check_rounded, size: 16),
+                  label: Text(
+                    isMm
+                        ? '“$_suggestedCleanName” ကိုသာ သုံးမည်'
+                        : 'Use “$_suggestedCleanName”',
+                  ),
+                  onPressed: () {
+                    final clean = _suggestedCleanName!;
+                    _controller.text = clean;
+                    _controller.selection = TextSelection.fromPosition(
+                      TextPosition(offset: clean.length),
+                    );
+                    _validateLive(clean);
+                  },
+                ),
+              ),
+            TextButton.icon(
+              onPressed: () async {
+                final picked = await PaliNamePickerSheet.show(
+                  context,
+                  isMyanmar: isMm,
+                );
+                if (picked != null && mounted) {
+                  _controller.text = picked;
+                  _controller.selection = TextSelection.fromPosition(
+                    TextPosition(offset: picked.length),
+                  );
+                  _validateLive(picked);
+                }
+              },
+              icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+              label: Text(
+                isMm
+                    ? 'ပါဠိနာမည် ရွေးချယ်ရန်'
+                    : 'Pick a Pāḷi name',
               ),
             ),
             const SizedBox(height: 8),
@@ -7280,19 +7350,25 @@ class _DisplayNameDialogState extends State<_DisplayNameDialog> {
         ),
         FilledButton(
           onPressed: () {
-            final val = _controller.text.trim();
-            if (val.isNotEmpty) {
-              Navigator.pop(
-                context,
-                _ProfileSettingsResult(
-                  name: val,
-                  allowDm: _allowDm,
-                  preferredScript: _preferredScript,
-                  paliLevel: _paliLevel,
-                  avatarColor: _avatarColor,
-                ),
-              );
+            final val = _controller.text.trim().replaceAll(RegExp(r'\s+'), ' ');
+            final check = PaliNameHelper.validatePaliName(val);
+            if (!check.isValid) {
+              setState(() {
+                _nameError = isMm ? check.reasonMm : check.reasonEn;
+                _suggestedCleanName = check.suggestedClean;
+              });
+              return;
             }
+            Navigator.pop(
+              context,
+              _ProfileSettingsResult(
+                name: val,
+                allowDm: _allowDm,
+                preferredScript: _preferredScript,
+                paliLevel: _paliLevel,
+                avatarColor: _avatarColor,
+              ),
+            );
           },
           child: Text(isMm ? 'သိမ်းဆည်းမည်' : 'Save'),
         ),

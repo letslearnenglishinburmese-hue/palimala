@@ -43,17 +43,17 @@ Future<void> showPaliPrivacyPolicyDialog(
                 theme,
                 isMm ? '၁။ ကောက်ယူသော အချက်အလက်များ' : '1. Data We Collect',
                 isMm
-                    ? 'Pali Bank သည် ပါဠိစကားပြောခန်းနှင့် ပါဠိပို့စ်များ အသုံးပြုရန်အတွက်သာ သင်ကိုယ်တိုင် ဖြည့်သွင်းသော အီးမေးလ်၊ အမည်၊ ပါဠိအဆင့်နှင့် ပရိုဖိုင်အချက်အလက်များကို Firebase တွင် လုံခြုံစွာ သိမ်းဆည်းပါသည်။ ကြော်ငြာခြေရာခံစနစ် (Ad Tracking) လုံးဝ မပါဝင်ပါ။'
-                    : 'Pali Bank stores only the email, display name, Pāḷi rank, and profile details you provide to use Pāḷi Chat and Pāḷi Posts on Firebase. We do not sell data or use ad trackers.',
+                    ? 'Pali Bank သည် ပါဠိစကားပြောခန်းနှင့် ပါဠိပို့စ်များ အသုံးပြုရန်အတွက်သာ သင်ကိုယ်တိုင် ဖြည့်သွင်းသော အီးမေးလ်၊ အမည်၊ ပါဠိအဆင့်၊ ပရိုဖိုင်အချက်အလက်နှင့် သင်ရွေးချယ်တင်သော ဓာတ်ပုံများကို သိမ်းဆည်းပါသည်။ Feedback ပေးပို့ရာတွင်လည်း ထည့်သွင်းထားသော စာသား/ပုံများကိုသာ လက်ခံပါသည်။ ကြော်ငြာခြေရာခံစနစ် (Ad Tracking) လုံးဝ မပါဝင်ပါ။'
+                    : 'Pali Bank stores only the email, display name, Pāḷi rank, profile details, and optional photos you provide for Pāḷi Chat and Pāḷi Posts, plus any feedback you choose to submit. We do not sell data or use ad trackers.',
               ),
               _policySection(
                 theme,
                 isMm
-                    ? '၂။ AI ပါဠိသဒ္ဒါ စစ်ဆေးခန်းနှင့် ပြင်ပဝန်ဆောင်မှုများ'
-                    : '2. AI Checker & Third-Party Services',
+                    ? '၂။ ဓာတ်ပုံသိမ်းဆည်းမှု၊ AI စစ်ဆေးခန်းနှင့် ပြင်ပဝန်ဆောင်မှုများ'
+                    : '2. Photos, AI Checker & Third-Party Services',
                 isMm
-                    ? 'သင်ကိုယ်တိုင် AI ဖြင့် စစ်ဆေးရန် ပေးပို့သော ပါဠိဝါကျကိုသာ Cloudflare Worker မှတစ်ဆင့် Google Gemini API သို့ ပို့၍ အဖြေပြန်ပေးပါသည်။ အက်ပ်မွမ်းမံမှုများအတွက် Shorebird Code Push ကို အသုံးပြုပါသည်။'
-                    : 'Only the Pāḷi sentence you explicitly submit to the AI Grammar Checker is sent via Cloudflare Worker to the Google Gemini API. App updates may use Shorebird Code Push.',
+                    ? 'သင်တင်သော ပရိုဖိုင်/စကားပြောခန်း/ပို့စ်/Feedback ဓာတ်ပုံများကို HTTPS ဖြင့် Cloudinary တွင် သိမ်းဆည်းပြသပါသည်။ Push notification များနှင့် AI ပါဠိသဒ္ဒါ စစ်ဆေးခြင်းအတွက် Cloudflare Worker ကို အသုံးပြုပြီး သင်ကိုယ်တိုင် AI ဖြင့် စစ်ဆေးရန် ပေးပို့သော ပါဠိဝါကျကိုသာ Google Gemini API သို့ ပို့ပါသည်။ အက်ပ်မွမ်းမံမှုများအတွက် Shorebird Code Push ကို အသုံးပြုပါသည်။'
+                    : 'Optional photos you upload (profile, chat, posts, feedback) are sent over HTTPS to Cloudinary for hosting. Cloudflare Workers relay push notifications and proxy sentences you explicitly submit to the Google Gemini API. App updates may use Shorebird Code Push.',
               ),
               _policySection(
                 theme,

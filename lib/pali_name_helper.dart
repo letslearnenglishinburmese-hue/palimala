@@ -512,9 +512,10 @@ class PaliNameHelper {
     caseSensitive: false,
   );
 
-  // Digits, @, URLs, or symbols disallowed in Pāḷi names.
+  // Digits, @, URLs, hyphens, dashes, dots, bullets, zero-width chars, or
+  // symbols disallowed in Pāḷi names.
   static final RegExp _disallowedSymbolsRe = RegExp(
-    r'[0-9\u1040-\u1049@#\$%\^&\*\(\)_\+=\[\]\{\};:"<>,\?/\\|`~!]',
+    r'[0-9\u1040-\u1049@#\$%\^&\*\(\)_\+=\[\]\{\};:"<>,\.\?/\\|`~!\-\u2013\u2014\u00B7\u2022\u200B-\u200D\uFEFF]',
   );
 
   /// Strips a leading Myanmar or English honorific prefix if present.
@@ -651,6 +652,26 @@ class PaliNameHelper {
       }
     }
     return true;
+  }
+
+  /// Strips leading honorifics, symbols, digits, and whitespace so callers can
+  /// safely pick `.characters.first` for avatar initials (e.g. `Ven. Indaka` ->
+  /// `Indaka`, `အရှင် ဣန္ဒက` -> `ဣန္ဒက`).
+  static String cleanNameForInitial(String rawName) {
+    final trimmed = rawName.trim();
+    if (trimmed.isEmpty) return '';
+    final stripped = stripHonorificPrefix(trimmed);
+    final candidate =
+        stripped.removedPrefix != null && stripped.cleaned.isNotEmpty
+            ? stripped.cleaned
+            : trimmed;
+    final cleaned = candidate.replaceFirst(
+      RegExp(
+        r'^[\s0-9\u1040-\u1049@#\$%\^&\*\(\)_\+=\[\]\{\};:"<>,\.\?/\\|`~!\-\u2013\u2014\u00B7\u2022\u200B-\u200D\uFEFF]+',
+      ),
+      '',
+    );
+    return cleaned.isNotEmpty ? cleaned : trimmed;
   }
 
   /// Returns `true` when [rawName] is already a clean Pāḷi name suitable for
