@@ -152,4 +152,48 @@ class PushNotificationClient {
       if (ownsClient) httpClient.close();
     }
   }
+
+  /// Broadcasts a verified Super Admin announcement to the FCM topic
+  /// `palimala_announcements` via the free Cloudflare Worker relay.
+  static Future<bool> notifyAnnouncementPublished({
+    required String noticeId,
+    String endpoint = defaultEndpoint,
+    http.Client? client,
+  }) async {
+    if (Firebase.apps.isEmpty || noticeId.trim().isEmpty) return false;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) return false;
+
+    final httpClient = client ?? http.Client();
+    final ownsClient = client == null;
+    try {
+      final idToken = await user.getIdToken();
+      if (idToken == null || idToken.isEmpty) return false;
+      final res = await httpClient
+          .post(
+            Uri.parse(endpoint),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $idToken',
+            },
+            body: jsonEncode({
+              'type': 'announcement',
+              'noticeId': noticeId.trim(),
+            }),
+          )
+          .timeout(const Duration(seconds: 8));
+      if (res.statusCode >= 400) {
+        if (kDebugMode) {
+          debugPrint('Announcement push HTTP ${res.statusCode}: ${res.body}');
+        }
+        return false;
+      }
+      return true;
+    } on Object catch (e) {
+      if (kDebugMode) debugPrint('Announcement push skipped: $e');
+      return false;
+    } finally {
+      if (ownsClient) httpClient.close();
+    }
+  }
 }

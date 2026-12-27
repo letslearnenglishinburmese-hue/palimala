@@ -12,6 +12,7 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../app_data.dart';
+import 'push_notification_client.dart';
 
 enum VocabNotiContentMode {
   wordOnly,
@@ -61,6 +62,7 @@ class AdminAnnouncement {
   final String titleEn;
   final String bodyMm;
   final String bodyEn;
+  final bool active;
   final DateTime createdAt;
 
   const AdminAnnouncement({
@@ -69,6 +71,7 @@ class AdminAnnouncement {
     required this.titleEn,
     required this.bodyMm,
     required this.bodyEn,
+    this.active = true,
     required this.createdAt,
   });
 
@@ -83,6 +86,7 @@ class AdminAnnouncement {
       titleEn: (data['titleEn'] as String?) ?? (data['title'] as String?) ?? '',
       bodyMm: (data['bodyMm'] as String?) ?? (data['body'] as String?) ?? '',
       bodyEn: (data['bodyEn'] as String?) ?? (data['body'] as String?) ?? '',
+      active: (data['active'] as bool?) ?? true,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
     );
   }
@@ -799,6 +803,84 @@ class NotificationService {
               .where((a) => a.titleMm.isNotEmpty || a.titleEn.isNotEmpty)
               .toList(),
         );
+  }
+
+  static Stream<List<AdminAnnouncement>> watchAllAdminAnnouncements() {
+    if (Firebase.apps.isEmpty) {
+      return Stream.value(const []);
+    }
+    return FirebaseFirestore.instance
+        .collection('admin_notifications')
+        .orderBy('createdAt', descending: true)
+        .limit(50)
+        .snapshots()
+        .map(
+          (snap) => snap.docs
+              .map(AdminAnnouncement.fromFirestore)
+              .toList(),
+        );
+  }
+
+  static Future<({String id, bool pushSent})> createAdminAnnouncement({
+    required String titleMm,
+    required String titleEn,
+    required String bodyMm,
+    required String bodyEn,
+    bool sendPush = true,
+  }) async {
+    if (Firebase.apps.isEmpty) {
+      throw StateError('Firebase is not initialized yet.');
+    }
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final cleanTitleMm = titleMm.trim();
+    final cleanTitleEn = titleEn.trim();
+    final cleanBodyMm = bodyMm.trim();
+    final cleanBodyEn = bodyEn.trim();
+    if (cleanTitleMm.isEmpty && cleanTitleEn.isEmpty) {
+      throw ArgumentError('At least one title (MM or EN) is required.');
+    }
+    String clip(String s, int max) => s.length > max ? s.substring(0, max) : s;
+    final docRef = FirebaseFirestore.instance
+        .collection('admin_notifications')
+        .doc();
+    await docRef.set({
+      'titleMm': clip(cleanTitleMm, 120),
+      'titleEn': clip(cleanTitleEn, 120),
+      'bodyMm': clip(cleanBodyMm, 2000),
+      'bodyEn': clip(cleanBodyEn, 2000),
+      'active': true,
+      'createdBy': ?uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    var pushSent = false;
+    if (sendPush) {
+      pushSent = await PushNotificationClient.notifyAnnouncementPublished(
+        noticeId: docRef.id,
+      );
+    }
+    return (id: docRef.id, pushSent: pushSent);
+  }
+
+  static Future<void> setAdminAnnouncementActive({
+    required String id,
+    required bool active,
+  }) async {
+    if (Firebase.apps.isEmpty || id.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('admin_notifications')
+        .doc(id)
+        .update({
+          'active': active,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+  }
+
+  static Future<void> deleteAdminAnnouncement(String id) async {
+    if (Firebase.apps.isEmpty || id.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('admin_notifications')
+        .doc(id)
+        .delete();
   }
 
   static Future<Set<String>> getSeenAdminNoticeIds() async {

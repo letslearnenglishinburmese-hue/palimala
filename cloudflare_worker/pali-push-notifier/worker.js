@@ -509,9 +509,96 @@ export default {
       type !== 'private_reply' &&
       type !== 'moment_comment' &&
       type !== 'moment_reply' &&
-      type !== 'moment_accepted'
+      type !== 'moment_accepted' &&
+      type !== 'announcement'
     ) {
       return jsonResponse({ error: 'Invalid notification type.' }, 400);
+    }
+
+    // Super Admin announcement broadcast to FCM topic `palimala_announcements`.
+    if (type === 'announcement') {
+      const superAdminUid = (env.SUPER_ADMIN_UID || '').trim();
+      if (!SAFE_ID_RE.test(superAdminUid) || senderUid !== superAdminUid) {
+        return jsonResponse({ error: 'Forbidden: Super Admin only.' }, 403);
+      }
+      const noticeId =
+        typeof body?.noticeId === 'string' ? body.noticeId.trim() : '';
+      if (!SAFE_ID_RE.test(noticeId)) {
+        return jsonResponse({ error: 'Invalid noticeId.' }, 400);
+      }
+      try {
+        const accessToken = await getGoogleAccessToken(saJson);
+        const noticeDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `admin_notifications/${encodeURIComponent(noticeId)}`,
+        );
+        if (!noticeDoc) {
+          return jsonResponse({ error: 'Announcement not found.' }, 404);
+        }
+        if (noticeDoc?.fields?.active?.booleanValue !== true) {
+          return jsonResponse({ ok: true, skipped: 'inactive' }, 200);
+        }
+        const titleMm = sanitizeText(getStringField(noticeDoc, 'titleMm'), 100);
+        const titleEn = sanitizeText(getStringField(noticeDoc, 'titleEn'), 100);
+        const bodyMm = sanitizeText(getStringField(noticeDoc, 'bodyMm'), 180);
+        const bodyEn = sanitizeText(getStringField(noticeDoc, 'bodyEn'), 180);
+        const title = titleMm || titleEn || 'Pali Bank Announcement';
+        const notifBody = bodyMm || bodyEn || titleEn || 'Tap to view announcement.';
+
+        const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
+          projectId,
+        )}/messages:send`;
+        const fcmRes = await fetch(fcmUrl, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: {
+              topic: 'palimala_announcements',
+              notification: {
+                title,
+                body: notifBody,
+              },
+              data: {
+                type: 'announcement',
+                noticeId,
+                click_action: 'FLUTTER_NOTIFICATION_CLICK',
+              },
+              android: {
+                priority: 'HIGH',
+                notification: {
+                  channel_id: 'palimala_admin',
+                  sound: 'default',
+                  tag: `pali_notice_${noticeId}`,
+                },
+              },
+              apns: {
+                payload: {
+                  aps: {
+                    sound: 'default',
+                  },
+                },
+              },
+            },
+          }),
+        });
+        if (!fcmRes.ok) {
+          const errBody = await fcmRes.text();
+          return jsonResponse(
+            { error: 'FCM topic delivery failed', detail: errBody.slice(0, 200) },
+            502,
+          );
+        }
+        return jsonResponse({ ok: true, sent: true });
+      } catch (err) {
+        return jsonResponse(
+          { error: 'Internal announcement relay error', detail: String(err.message || err).slice(0, 200) },
+          500,
+        );
+      }
     }
 
     // Moment comment / reply / accepted correction alerts.

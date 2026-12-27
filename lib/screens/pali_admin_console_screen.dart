@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../services/feedback_service.dart';
+import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
 import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
@@ -40,10 +41,18 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
   bool _roomSettingsLoaded = false;
   bool _savingRoomSettings = false;
 
+  // Super Admin announcement composer state
+  final TextEditingController _annTitleMmCtrl = TextEditingController();
+  final TextEditingController _annTitleEnCtrl = TextEditingController();
+  final TextEditingController _annBodyMmCtrl = TextEditingController();
+  final TextEditingController _annBodyEnCtrl = TextEditingController();
+  bool _annSendPush = true;
+  bool _annPublishing = false;
+
   @override
   void initState() {
     super.initState();
-    final tabCount = widget.isSuperAdmin ? 5 : 3;
+    final tabCount = widget.isSuperAdmin ? 6 : 3;
     _tabController = TabController(
       length: tabCount,
       initialIndex: widget.initialTabIndex.clamp(0, tabCount - 1),
@@ -57,6 +66,10 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
     _tabController.dispose();
     _userSearchCtrl.dispose();
     _noticeCtrl.dispose();
+    _annTitleMmCtrl.dispose();
+    _annTitleEnCtrl.dispose();
+    _annBodyMmCtrl.dispose();
+    _annBodyEnCtrl.dispose();
     super.dispose();
   }
 
@@ -123,6 +136,11 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                 icon: const Icon(Icons.bug_report_rounded, size: 18),
                 text: isMm ? 'အကြံပြုချက်များ' : 'Feedback',
               ),
+            if (widget.isSuperAdmin)
+              Tab(
+                icon: const Icon(Icons.notifications_active_outlined, size: 18),
+                text: isMm ? 'အသိပေးစာ' : 'Notices',
+              ),
           ],
         ),
       ),
@@ -134,6 +152,7 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
           _buildRoomControlTab(isMm),
           if (widget.isSuperAdmin) _buildSuperAdminTab(isMm),
           if (widget.isSuperAdmin) _buildFeedbackTab(isMm),
+          if (widget.isSuperAdmin) _buildAnnouncementsTab(isMm),
         ],
       ),
     );
@@ -1814,6 +1833,392 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
           ],
         );
       },
+    );
+  }
+
+  // ── TAB 6: Super Admin Announcements (Notices) ────────────────────────────
+  Widget _buildAnnouncementsTab(bool isMm) {
+    final cs = Theme.of(context).colorScheme;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 28),
+      children: [
+        Card(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.notifications_active_outlined, color: cs.primary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        isMm
+                            ? 'အသိပေးစာ အသစ်ပို့ရန်'
+                            : 'Publish New Announcement',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _annTitleMmCtrl,
+                  maxLength: 120,
+                  decoration: InputDecoration(
+                    counterText: '',
+                    labelText: isMm ? 'မြန်မာ ခေါင်းစဉ်' : 'Myanmar Title',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _annBodyMmCtrl,
+                  maxLength: 2000,
+                  minLines: 2,
+                  maxLines: 5,
+                  decoration: InputDecoration(
+                    counterText: '',
+                    labelText: isMm ? 'မြန်မာ စာသား' : 'Myanmar Body',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _annTitleEnCtrl,
+                  maxLength: 120,
+                  decoration: InputDecoration(
+                    counterText: '',
+                    labelText: isMm ? 'အင်္ဂလိပ် ခေါင်းစဉ်' : 'English Title',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _annBodyEnCtrl,
+                  maxLength: 2000,
+                  minLines: 2,
+                  maxLines: 5,
+                  decoration: InputDecoration(
+                    counterText: '',
+                    labelText: isMm ? 'အင်္ဂလိပ် စာသား' : 'English Body',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  value: _annSendPush,
+                  onChanged: _annPublishing
+                      ? null
+                      : (v) => setState(() => _annSendPush = v),
+                  title: Text(
+                    isMm
+                        ? 'အသုံးပြုသူအားလုံးဆီ Push Notification ပို့မည်'
+                        : 'Send Push Notification to all users',
+                    style: const TextStyle(fontSize: 13.5),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _annPublishing
+                        ? null
+                        : () async {
+                            final tMm = _annTitleMmCtrl.text.trim();
+                            final tEn = _annTitleEnCtrl.text.trim();
+                            if (tMm.isEmpty && tEn.isEmpty) {
+                              _snack(
+                                isMm
+                                    ? 'အနည်းဆုံး ခေါင်းစဉ်တစ်ခု (မြန်မာ သို့ အင်္ဂလိပ်) ထည့်ပေးပါ။'
+                                    : 'Please enter at least one title (MM or EN).',
+                              );
+                              return;
+                            }
+                            setState(() => _annPublishing = true);
+                            try {
+                              final res = await NotificationService
+                                  .createAdminAnnouncement(
+                                    titleMm: tMm,
+                                    titleEn: tEn,
+                                    bodyMm: _annBodyMmCtrl.text.trim(),
+                                    bodyEn: _annBodyEnCtrl.text.trim(),
+                                    sendPush: _annSendPush,
+                                  );
+                              _annTitleMmCtrl.clear();
+                              _annTitleEnCtrl.clear();
+                              _annBodyMmCtrl.clear();
+                              _annBodyEnCtrl.clear();
+                              if (!mounted) return;
+                              setState(() => _annPublishing = false);
+                              _snack(
+                                !_annSendPush
+                                    ? (isMm
+                                          ? 'အသိပေးစာ တင်ပြီးပါပြီ။'
+                                          : 'Announcement published.')
+                                    : res.pushSent
+                                    ? (isMm
+                                          ? 'အသိပေးစာနှင့် Push Notification ပို့ပြီးပါပြီ။'
+                                          : 'Announcement published & push sent.')
+                                    : (isMm
+                                          ? 'အသိပေးစာ တင်ပြီးပါပြီ (Push relay မအောင်မြင်ပါ)။'
+                                          : 'Announcement saved (push alert failed).'),
+                              );
+                            } catch (e) {
+                              if (!mounted) return;
+                              setState(() => _annPublishing = false);
+                              _snack(
+                                isMm
+                                    ? 'အသိပေးစာ တင်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                    : 'Failed to publish announcement.',
+                              );
+                            }
+                          },
+                    icon: _annPublishing
+                        ? const SizedBox.square(
+                            dimension: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.send_rounded, size: 18),
+                    label: Text(
+                      _annPublishing
+                          ? (isMm ? 'ပို့နေသည်...' : 'Publishing...')
+                          : (isMm ? 'အသိပေးစာ တင်မည်' : 'Publish Announcement'),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          isMm ? 'တင်ပြီးသား အသိပေးစာများ' : 'Published Announcements',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: cs.primary,
+            fontSize: 14,
+          ),
+        ),
+        const SizedBox(height: 8),
+        StreamBuilder<List<AdminAnnouncement>>(
+          stream: NotificationService.watchAllAdminAnnouncements(),
+          builder: (context, snap) {
+            if (snap.hasError) {
+              return Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  isMm
+                      ? 'အသိပေးစာများ ရယူ၍ မရပါ။'
+                      : 'Could not load announcements.',
+                  style: TextStyle(color: cs.error),
+                ),
+              );
+            }
+            if (snap.connectionState == ConnectionState.waiting &&
+                !snap.hasData) {
+              return const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(24),
+                  child: CircularProgressIndicator(),
+                ),
+              );
+            }
+            final items = snap.data ?? const <AdminAnnouncement>[];
+            if (items.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  isMm
+                      ? 'အသိပေးစာ မရှိသေးပါ။'
+                      : 'No announcements yet.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: cs.onSurfaceVariant),
+                ),
+              );
+            }
+            return Column(
+              children: [
+                for (final a in items)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: (a.active ? Colors.green : cs.outline)
+                                      .withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  a.active
+                                      ? (isMm ? 'ပြသနေဆဲ' : 'Active')
+                                      : (isMm ? 'ဖွက်ထား' : 'Hidden'),
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: a.active
+                                        ? Colors.green.shade800
+                                        : cs.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                _formatFeedbackTime(a.createdAt),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: cs.onSurfaceVariant,
+                                  fontFamily: 'Inter',
+                                ),
+                              ),
+                              const Spacer(),
+                              Switch.adaptive(
+                                value: a.active,
+                                onChanged: (v) async {
+                                  try {
+                                    await NotificationService
+                                        .setAdminAnnouncementActive(
+                                          id: a.id,
+                                          active: v,
+                                        );
+                                  } catch (_) {
+                                    _snack(
+                                      isMm
+                                          ? 'ပြင်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                          : 'Failed to update visibility.',
+                                    );
+                                  }
+                                },
+                              ),
+                              IconButton(
+                                tooltip: isMm ? 'ဖျက်ရန်' : 'Delete',
+                                icon: Icon(
+                                  Icons.delete_outline_rounded,
+                                  color: cs.error,
+                                  size: 20,
+                                ),
+                                onPressed: () async {
+                                  final ok = await showDialog<bool>(
+                                    context: context,
+                                    builder: (dlgCtx) => AlertDialog(
+                                      title: Text(
+                                        isMm
+                                            ? 'အသိပေးစာ ဖျက်မလား?'
+                                            : 'Delete announcement?',
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(dlgCtx, false),
+                                          child: Text(isMm ? 'မလုပ်ပါ' : 'Cancel'),
+                                        ),
+                                        FilledButton(
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: cs.error,
+                                          ),
+                                          onPressed: () =>
+                                              Navigator.pop(dlgCtx, true),
+                                          child: Text(isMm ? 'ဖျက်မည်' : 'Delete'),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                  if (ok != true) return;
+                                  try {
+                                    await NotificationService
+                                        .deleteAdminAnnouncement(a.id);
+                                    _snack(
+                                      isMm
+                                          ? 'အသိပေးစာ ဖျက်ပြီးပါပြီ။'
+                                          : 'Announcement deleted.',
+                                    );
+                                  } catch (_) {
+                                    _snack(
+                                      isMm
+                                          ? 'ဖျက်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                          : 'Failed to delete announcement.',
+                                    );
+                                  }
+                                },
+                              ),
+                            ],
+                          ),
+                          if (a.titleMm.isNotEmpty) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              a.titleMm,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                          if (a.bodyMm.isNotEmpty) ...[
+                            const SizedBox(height: 3),
+                            Text(a.bodyMm, style: const TextStyle(fontSize: 13)),
+                          ],
+                          if (a.titleEn.isNotEmpty) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              a.titleEn,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: cs.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                          if (a.bodyEn.isNotEmpty) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              a.bodyEn,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: cs.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }

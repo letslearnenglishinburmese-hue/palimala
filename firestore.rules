@@ -190,6 +190,18 @@ rules_version = '2';
 //   - byName: string (required, 1..80 chars)
 //   - createdAt: timestamp (required, must equal request.time)
 //
+// Collection: admin_notifications
+// Document ID: {noticeId}
+// Fields:
+//   - titleMm: string (required, 0..120 chars; at least one of titleMm or titleEn must be non-empty)
+//   - titleEn: string (required, 0..120 chars; at least one of titleMm or titleEn must be non-empty)
+//   - bodyMm: string (required, 0..2000 chars)
+//   - bodyEn: string (required, 0..2000 chars)
+//   - active: bool (required)
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//   - updatedAt: timestamp (optional on update only, must equal request.time when present)
+//   - createdBy: string (optional, immutable, if present on create must equal request.auth.uid)
+//
 // Collection: user_feedback
 // Document ID: {feedbackId}
 // Fields:
@@ -913,6 +925,53 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    function isValidAdminNotificationCreate(data) {
+      return data.keys().hasAll([
+          'titleMm', 'titleEn', 'bodyMm', 'bodyEn', 'active', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'titleMm', 'titleEn', 'bodyMm', 'bodyEn', 'active', 'createdAt',
+          'createdBy'
+        ])
+        && data.titleMm is string
+        && data.titleMm.size() <= 120
+        && data.titleEn is string
+        && data.titleEn.size() <= 120
+        && (data.titleMm.size() > 0 || data.titleEn.size() > 0)
+        && data.bodyMm is string
+        && data.bodyMm.size() <= 2000
+        && data.bodyEn is string
+        && data.bodyEn.size() <= 2000
+        && data.active is bool
+        && data.createdAt == request.time
+        && (!('createdBy' in data)
+          || (data.createdBy is string && data.createdBy == request.auth.uid));
+    }
+
+    function isValidAdminNotificationUpdate(data) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'titleMm', 'titleEn', 'bodyMm', 'bodyEn', 'active', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'titleMm', 'titleEn', 'bodyMm', 'bodyEn', 'active', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'titleMm', 'titleEn', 'bodyMm', 'bodyEn', 'active', 'createdAt',
+          'createdBy', 'updatedAt'
+        ])
+        && data.titleMm is string
+        && data.titleMm.size() <= 120
+        && data.titleEn is string
+        && data.titleEn.size() <= 120
+        && (data.titleMm.size() > 0 || data.titleEn.size() > 0)
+        && data.bodyMm is string
+        && data.bodyMm.size() <= 2000
+        && data.bodyEn is string
+        && data.bodyEn.size() <= 2000
+        && data.active is bool
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
     function isValidUserFeedbackCreate(data) {
       return data.keys().hasAll([
           'category', 'message', 'appVersion', 'language', 'platform',
@@ -1357,10 +1416,13 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
-    // Admin announcements are publicly readable; client writes are denied.
+    // Admin announcements are publicly readable; only Super Admin can create,
+    // update, or delete them.
     match /admin_notifications/{noticeId} {
       allow read: if true;
-      allow write: if false;
+      allow create: if isSuperAdmin() && isValidAdminNotificationCreate(request.resource.data);
+      allow update: if isSuperAdmin() && isValidAdminNotificationUpdate(request.resource.data);
+      allow delete: if isSuperAdmin();
     }
 
     // User-submitted bug reports, Pāḷi corrections, and feature suggestions.
