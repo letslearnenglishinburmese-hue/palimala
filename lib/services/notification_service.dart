@@ -197,6 +197,8 @@ class NotificationService {
   static bool _localInitialized = false;
   static bool _fcmInitialized = false;
   static bool _fcmListenersAttached = false;
+  static bool _initialMessageHandled = false;
+  static String? _cleanedLegacyProfileTokenUid;
   static bool _tzInitialized = false;
   static String? _activeChatRoomId;
   static final ValueNotifier<bool> firebaseReadyNotifier =
@@ -227,7 +229,10 @@ class NotificationService {
       pendingVocabTarget.value = vocabTarget;
       return;
     }
-    if (data['type'] == 'moment_comment') {
+    final type = data['type'];
+    if (type == 'moment_comment' ||
+        type == 'moment_reply' ||
+        type == 'moment_accepted') {
       final momentId = (data['momentId'] as String?)?.trim() ?? '';
       if (momentId.isNotEmpty) {
         pendingMomentId.value = momentId;
@@ -381,13 +386,16 @@ class NotificationService {
           final n = message.notification;
           if (n != null) {
             final isChat = target != null;
-            final isMoment = message.data['type'] == 'moment_comment';
-            final isFeedback = message.data['type'] == 'feedback';
+            final msgType = message.data['type'];
+            final isMoment = msgType == 'moment_comment' ||
+                msgType == 'moment_reply' ||
+                msgType == 'moment_accepted';
+            final isFeedback = msgType == 'feedback';
             final payload = isChat
                 ? target.toPayloadJson()
                 : isMoment
                 ? jsonEncode({
-                    'type': 'moment_comment',
+                    'type': msgType,
                     'momentId': message.data['momentId'] ?? '',
                   })
                 : isFeedback
@@ -395,7 +403,7 @@ class NotificationService {
                     'type': 'feedback',
                     'feedbackId': message.data['feedbackId'] ?? '',
                   })
-                : jsonEncode({'type': 'announcement'});
+                : jsonEncode({'type': msgType ?? 'announcement'});
             showImmediateNotification(
               id: isChat
                   ? target.roomId.hashCode & 0x7fffffff
@@ -415,36 +423,17 @@ class NotificationService {
             pendingAnnouncementSignal.value++;
             return;
           }
-          final beforeChat = pendingChatTarget.value;
-          final beforeVocab = pendingVocabTarget.value;
-          final beforeMoment = pendingMomentId.value;
-          final beforeFeedback = pendingFeedbackSignal.value;
           _handleNotificationData(message.data);
-          if (pendingChatTarget.value == beforeChat &&
-              pendingVocabTarget.value == beforeVocab &&
-              pendingMomentId.value == beforeMoment &&
-              pendingFeedbackSignal.value == beforeFeedback &&
-              message.data['type'] != 'announcement') {
-            pendingAnnouncementSignal.value++;
-          }
         });
       }
-      final initialMsg = await messaging.getInitialMessage();
-      if (initialMsg != null) {
-        if (initialMsg.data.isEmpty) {
-          pendingAnnouncementSignal.value++;
-        } else {
-          final beforeChat = pendingChatTarget.value;
-          final beforeVocab = pendingVocabTarget.value;
-          final beforeMoment = pendingMomentId.value;
-          final beforeFeedback = pendingFeedbackSignal.value;
-          _handleNotificationData(initialMsg.data);
-          if (pendingChatTarget.value == beforeChat &&
-              pendingVocabTarget.value == beforeVocab &&
-              pendingMomentId.value == beforeMoment &&
-              pendingFeedbackSignal.value == beforeFeedback &&
-              initialMsg.data['type'] != 'announcement') {
+      if (!_initialMessageHandled) {
+        final initialMsg = await messaging.getInitialMessage();
+        _initialMessageHandled = true;
+        if (initialMsg != null) {
+          if (initialMsg.data.isEmpty) {
             pendingAnnouncementSignal.value++;
+          } else {
+            _handleNotificationData(initialMsg.data);
           }
         }
       }
@@ -478,23 +467,66 @@ class NotificationService {
 
   static Future<void> _saveFcmToken(String token) async {
     if (Firebase.apps.isEmpty || token.isEmpty || token.length > 512) return;
-    final uid = FirebaseAuth.instance.currentUser?.uid;
-    if (uid == null) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) return;
+    final uid = user.uid;
     try {
       final firestore = FirebaseFirestore.instance;
       await firestore.collection('user_push_tokens').doc(uid).set({
         'token': token,
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
-      // Remove tokens written by older app versions from the signed-in-user
-      // readable public profile collection.
-      await firestore.collection('user_profiles').doc(uid).update({
-        'fcmToken': FieldValue.delete(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
+      // Remove legacy tokens written by older app versions from the public
+      // profile collection at most once per app session per UID.
+      if (_cleanedLegacyProfileTokenUid != uid) {
+        _cleanedLegacyProfileTokenUid = uid;
+        try {
+          await firestore.collection('user_profiles').doc(uid).update({
+            'fcmToken': FieldValue.delete(),
+          });
+        } on Object {
+          // Profile may not exist yet or fcmToken already removed.
+        }
+      }
     } on Object catch (e) {
       debugPrint('FCM token save skipped: $e');
     }
+  }
+
+  /// Clears this device's push token and topic subscription on sign-out so a
+  /// signed-out device never receives the previous account's messages.
+  static Future<void> clearPushTokenOnSignOut() async {
+    if (Firebase.apps.isEmpty) return;
+    final user = FirebaseAuth.instance.currentUser;
+    final uid = user?.uid;
+    if (uid != null && user != null && !user.isAnonymous) {
+      try {
+        await FirebaseFirestore.instance
+            .collection('user_push_tokens')
+            .doc(uid)
+            .set({
+              'token': '',
+              'updatedAt': FieldValue.serverTimestamp(),
+            }, SetOptions(merge: true));
+      } on Object catch (e) {
+        debugPrint('Push token clear skipped: $e');
+      }
+    }
+    try {
+      await FirebaseMessaging.instance
+          .unsubscribeFromTopic(_adminTopic)
+          .timeout(const Duration(seconds: 4));
+    } on Object catch (e) {
+      debugPrint('Topic unsubscribe skipped: $e');
+    }
+    try {
+      await FirebaseMessaging.instance
+          .deleteToken()
+          .timeout(const Duration(seconds: 4));
+    } on Object catch (e) {
+      debugPrint('FCM deleteToken skipped: $e');
+    }
+    _cleanedLegacyProfileTokenUid = null;
   }
 
   static Future<bool> requestPermissions() async {

@@ -12,8 +12,40 @@
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
+
+const MAX_REQUEST_BYTES = 4096;
+const MINUTE_WINDOW_MS = 60_000;
+const MAX_REQUESTS_PER_MINUTE = 12;
+
+// Best-effort in-isolate per-IP sliding window rate limiter.
+// Unauthenticated learners are still allowed, while automated bursts get 429.
+const ipWindows = new Map();
+
+function logError(event, extra = {}) {
+  console.error(JSON.stringify({ level: 'error', event, ...extra }));
+}
+
+function checkRateLimit(clientIp, nowMs) {
+  let bucket = ipWindows.get(clientIp);
+  if (!bucket || nowMs - bucket.windowStart >= MINUTE_WINDOW_MS) {
+    bucket = { windowStart: nowMs, count: 1 };
+    ipWindows.set(clientIp, bucket);
+  } else {
+    if (bucket.count >= MAX_REQUESTS_PER_MINUTE) {
+      return false;
+    }
+    bucket.count += 1;
+  }
+  if (ipWindows.size > 1000) {
+    const cutoff = nowMs - MINUTE_WINDOW_MS;
+    for (const [k, v] of ipWindows) {
+      if (v.windowStart < cutoff) ipWindows.delete(k);
+    }
+  }
+  return true;
+}
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -30,21 +62,49 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
+    const url = new URL(request.url);
+    if (request.method === 'GET' && url.pathname === '/health') {
+      return jsonResponse({
+        ok: true,
+        configured: Boolean(env.GEMINI_API_KEY),
+      });
+    }
     if (request.method !== 'POST') {
       return jsonResponse({ error: 'Method not allowed' }, 405);
     }
 
     const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) {
+      return jsonResponse({ error: 'AI service is not configured.' }, 503);
+    }
+
+    const clientIp =
+      (request.headers.get('CF-Connecting-IP') || '').trim() || '__no_ip__';
+    if (!checkRateLimit(clientIp, Date.now())) {
       return jsonResponse(
-        { error: 'GEMINI_API_KEY is not configured on this worker.' },
-        500,
+        { error: 'Too many requests. Please try again shortly.' },
+        429,
       );
+    }
+
+    const contentLength = Number(request.headers.get('Content-Length') || '0');
+    if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+      return jsonResponse({ error: 'Request payload too large.' }, 413);
+    }
+
+    let rawBody;
+    try {
+      rawBody = await request.text();
+    } catch {
+      return jsonResponse({ error: 'Could not read request body.' }, 400);
+    }
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
+      return jsonResponse({ error: 'Request payload too large.' }, 413);
     }
 
     let payload;
     try {
-      payload = await request.json();
+      payload = JSON.parse(rawBody);
     } catch {
       return jsonResponse({ error: 'Invalid JSON body.' }, 400);
     }
@@ -103,8 +163,9 @@ Return ONLY valid JSON matching this exact schema (no markdown fences, no extra 
 
       if (!geminiRes.ok) {
         const errText = await geminiRes.text();
+        logError('gemini_http_error', { status: geminiRes.status, detail: errText.slice(0, 300) });
         return jsonResponse(
-          { error: 'AI service temporarily unavailable', detail: errText.slice(0, 200) },
+          { error: 'AI service temporarily unavailable.' },
           502,
         );
       }
@@ -138,10 +199,8 @@ Return ONLY valid JSON matching this exact schema (no markdown fences, no extra 
           : [],
       });
     } catch (err) {
-      return jsonResponse(
-        { error: 'Failed to check Pāḷi sentence.', detail: String(err) },
-        500,
-      );
+      logError('ai_checker_error', { message: String(err?.message || err) });
+      return jsonResponse({ error: 'Failed to check Pāḷi sentence.' }, 500);
     }
   },
 };

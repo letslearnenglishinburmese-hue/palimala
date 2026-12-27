@@ -85,7 +85,6 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   int _hubTab = 0; // 0 = Chats, 1 = Pāḷi Posts
   int _postsRefreshTick = 0;
   bool _autoDeleteNoticeDismissed = false;
-  bool _selectedPrivatePaliOnly = true;
   final ValueNotifier<String> _composerPreview = ValueNotifier<String>('');
   int _activeRoomSlowModeSeconds = 0;
   String? _cachedMessagesKey;
@@ -215,6 +214,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   void _consumePendingChatNotification() {
     final target = NotificationService.pendingChatTarget.value;
     if (target == null) return;
+    if (!_onboardingChecked || _needsOnboarding) return;
     NotificationService.pendingChatTarget.value = null;
     if (!mounted) return;
     setState(() {
@@ -438,6 +438,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       _roomLastRead = roomLastRead;
       _authError = authErr;
     });
+    if (!_needsOnboarding) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _consumePendingChatNotification();
+      });
+    }
   }
 
   String _friendlyChatError(Object error, bool isMm) {
@@ -1275,7 +1280,6 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                               setState(() {
                                 _scope = ChatScope.privateRoom;
                                 _selectedPrivateCode = pr.code;
-                                _selectedPrivatePaliOnly = pr.paliOnly;
                                 _inChatRoom = true;
                                 _replyTo = null;
                                 _editingMessage = null;
@@ -1334,75 +1338,62 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   Future<void> _showCreatePrivateRoomDialog() async {
     final isMm = widget.isMyanmar;
     final controller = TextEditingController();
-    var paliOnly = false;
-    final result = await showDialog<({String name, bool paliOnly})>(
+    final roomName = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (ctx, setDlgState) => AlertDialog(
-          title: Text(isMm ? 'ကိုယ်ပိုင်အခန်း ဖန်တီးရန်' : 'Create private room'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: controller,
-                autofocus: true,
-                maxLength: 60,
-                decoration: InputDecoration(
-                  hintText: isMm
-                      ? 'ဥပမာ - ပါဠိသဒ္ဒါ လေ့ကျင့်ခန်း'
-                      : 'e.g. Pāḷi Grammar Practice',
-                  border: const OutlineInputBorder(),
-                ),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isMm ? 'ကိုယ်ပိုင်အခန်း ဖန်တီးရန်' : 'Create private room'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: controller,
+              autofocus: true,
+              maxLength: 60,
+              decoration: InputDecoration(
+                hintText: isMm
+                    ? 'ဥပမာ - ပါဠိသဒ္ဒါ လေ့ကျင့်ခန်း'
+                    : 'e.g. Pāḷi Grammar Practice',
+                border: const OutlineInputBorder(),
               ),
-              const SizedBox(height: 4),
-              SwitchListTile.adaptive(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  isMm ? 'ပါဠိသီးသန့် အခန်း' : 'Pāḷi-only room',
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                subtitle: Text(
-                  isMm
-                      ? 'ဖွင့်ထားပါက ပါဠိဘာသာဖြင့်သာ စာပို့နိုင်မည်'
-                      : 'When enabled, only Pāḷi messages are allowed',
-                  style: const TextStyle(fontSize: 12),
-                ),
-                value: paliOnly,
-                onChanged: (v) => setDlgState(() => paliOnly = v),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
             ),
-            FilledButton(
-              onPressed: () {
-                final val = controller.text.trim();
-                if (val.isNotEmpty) {
-                  Navigator.pop(dialogContext, (name: val, paliOnly: paliOnly));
-                }
-              },
-              child: Text(isMm ? 'ဖန်တီးမည်' : 'Create'),
+            const SizedBox(height: 4),
+            Text(
+              isMm
+                  ? 'ကိုယ်ပိုင်အခန်းများတွင် မိမိနှစ်သက်ရာ ဘာသာစကားဖြင့် လွတ်လပ်စွာ ရေးသားနိုင်ပါသည်။'
+                  : 'Private rooms allow free discussion in any language.',
+              style: Theme.of(dialogContext).textTheme.bodySmall,
             ),
           ],
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(isMm ? 'ပယ်ဖျက်မည်' : 'Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              final val = controller.text.trim();
+              if (val.isNotEmpty) {
+                Navigator.pop(dialogContext, val);
+              }
+            },
+            child: Text(isMm ? 'ဖန်တီးမည်' : 'Create'),
+          ),
+        ],
       ),
     );
     controller.dispose();
-    if (result == null || result.name.isEmpty || !mounted) return;
+    if (roomName == null || roomName.isEmpty || !mounted) return;
     try {
       final created = await PaliChatService.createPrivateRoom(
-        result.name,
-        paliOnly: result.paliOnly,
+        roomName,
+        paliOnly: false,
       );
       if (!mounted) return;
       setState(() {
         _scope = ChatScope.privateRoom;
         _selectedPrivateCode = created.code;
-        _selectedPrivatePaliOnly = created.paliOnly;
         _inChatRoom = true;
         _replyTo = null;
         _editingMessage = null;
@@ -1471,7 +1462,6 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       setState(() {
         _scope = ChatScope.privateRoom;
         _selectedPrivateCode = joined.code;
-        _selectedPrivatePaliOnly = joined.paliOnly;
         _inChatRoom = true;
         _replyTo = null;
         _editingMessage = null;
@@ -2777,8 +2767,6 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                                           setState(() {
                                             _scope = ChatScope.privateRoom;
                                             _selectedPrivateCode = pr.code;
-                                            _selectedPrivatePaliOnly =
-                                                pr.paliOnly;
                                             _replyTo = null;
                                             _editingMessage = null;
                                             _isCorrectionMode = false;
@@ -2833,7 +2821,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       ChatScope.directMessage =>
         isMm ? 'တစ်ဦးချင်း • $scriptLabel' : 'Direct • $scriptLabel',
       ChatScope.privateRoom =>
-        isMm ? 'ကိုယ်ပိုင်အခန်း • $scriptLabel' : 'Private • $scriptLabel',
+        isMm ? 'ကိုယ်ပိုင်အခန်း • လွတ်လပ်သောဘာသာ' : 'Private • Any language',
     };
   }
 
@@ -3744,7 +3732,6 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             setState(() {
                               _scope = ChatScope.privateRoom;
                               _selectedPrivateCode = pr.code;
-                              _selectedPrivatePaliOnly = pr.paliOnly;
                               _inChatRoom = true;
                               _replyTo = null;
                               _editingMessage = null;
@@ -4130,9 +4117,13 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    isMm
-                        ? 'ပါဠိလေ့ကျင့်ရန်သာဖြစ်ပြီး ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပါသည်။ အရေးကြီးစာများကို သိမ်းဆည်းထားပါ။'
-                        : 'For Pāḷi practice only — messages follow a 15-day retention policy. Please save important notes separately.',
+                    _scope == ChatScope.privateRoom
+                        ? (isMm
+                              ? 'ကိုယ်ပိုင်အခန်းတွင် မည်သည့်ဘာသာဖြင့်မဆို စာပို့နိုင်ပြီး ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပါသည်။'
+                              : 'Any language is welcome here. Messages follow a 15-day retention policy — save important notes separately.')
+                        : (isMm
+                              ? 'ပါဠိလေ့ကျင့်ရန်သာဖြစ်ပြီး ၁၅ ရက် သိမ်းဆည်းမှု မူဝါဒ (retention policy) သတ်မှတ်ထားပါသည်။ အရေးကြီးစာများကို သိမ်းဆည်းထားပါ။'
+                              : 'For Pāḷi practice only — messages follow a 15-day retention policy. Please save important notes separately.'),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: colors.onSecondaryContainer,
                       height: 1.3,
@@ -4248,10 +4239,13 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             .where((m) => !_blockedUids.contains(m.senderId))
                             .where((m) {
                               if (_searchQuery.isEmpty) return true;
-                              return m.text.toLowerCase().contains(_searchQuery) ||
+                              final matchesFormatted =
+                                  _scope != ChatScope.privateRoom &&
                                   _formatTextForScript(m.text)
                                       .toLowerCase()
-                                      .contains(_searchQuery) ||
+                                      .contains(_searchQuery);
+                              return m.text.toLowerCase().contains(_searchQuery) ||
+                                  matchesFormatted ||
                                   m.senderName.toLowerCase().contains(_searchQuery);
                             })
                             .toList();
@@ -4363,17 +4357,25 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    isMm
-                                        ? 'ပါဠိဘာသာဖြင့် ပထမဆုံး စတင်နှုတ်ဆက်လိုက်ပါ!'
-                                        : 'Start the conversation in Pāḷi!',
+                                    _scope == ChatScope.privateRoom
+                                        ? (isMm
+                                              ? 'ပထမဆုံး စတင်နှုတ်ဆက်လိုက်ပါ!'
+                                              : 'Start the conversation!')
+                                        : (isMm
+                                              ? 'ပါဠိဘာသာဖြင့် ပထမဆုံး စတင်နှုတ်ဆက်လိုက်ပါ!'
+                                              : 'Start the conversation in Pāḷi!'),
                                     textAlign: TextAlign.center,
                                     style: theme.textTheme.titleMedium,
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    isMm
-                                        ? 'အောက်ပါ စာရိုက်ကွက်မှ ပါဠိဘာသာဖြင့် စတင်နှုတ်ဆက်နိုင်ပါသည်။'
-                                        : 'Write a greeting in Pāḷi below to start chatting.',
+                                    _scope == ChatScope.privateRoom
+                                        ? (isMm
+                                              ? 'မိမိနှစ်သက်ရာ ဘာသာစကားဖြင့် အောက်ပါ စာရိုက်ကွက်မှ စတင်ရေးသားနိုင်ပါသည်။'
+                                              : 'Write a message in any language below to start chatting.')
+                                        : (isMm
+                                              ? 'အောက်ပါ စာရိုက်ကွက်မှ ပါဠိဘာသာဖြင့် စတင်နှုတ်ဆက်နိုင်ပါသည်။'
+                                              : 'Write a greeting in Pāḷi below to start chatting.'),
                                     textAlign: TextAlign.center,
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: colors.onSurfaceVariant,
@@ -4754,89 +4756,24 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                   );
                 },
               ),
-            if (_scope == ChatScope.privateRoom &&
-                _selectedPrivateCode != null)
-              StreamBuilder<PrivateRoomSummary?>(
-                stream: PaliChatService.watchPrivateRoom(_selectedPrivateCode!),
-                builder: (context, prSnap) {
-                  final pr = prSnap.data;
-                  if (pr == null) return const SizedBox.shrink();
-                  if (_selectedPrivatePaliOnly != pr.paliOnly) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted && _selectedPrivatePaliOnly != pr.paliOnly) {
-                        setState(() => _selectedPrivatePaliOnly = pr.paliOnly);
-                      }
-                    });
-                  }
-                  final isOwner =
-                      PaliChatService.currentUid != null &&
-                      pr.ownerUid == PaliChatService.currentUid;
-                  return Tooltip(
-                    message: isOwner
-                        ? (pr.paliOnly
-                              ? (isMm
-                                    ? 'ပါဠိသီးသန့် ဖွင့်ထားသည် (နှိပ်၍ ပိတ်နိုင်)'
-                                    : 'Pāḷi-only ON (tap to disable)')
-                              : (isMm
-                                    ? 'ပါဠိသီးသန့် ပိတ်ထားသည် (နှိပ်၍ ဖွင့်နိုင်)'
-                                    : 'Pāḷi-only OFF (tap to enable)'))
-                        : (pr.paliOnly
-                              ? (isMm ? 'ပါဠိသီးသန့် အခန်း' : 'Pāḷi-only room')
-                              : (isMm ? 'လွတ်လပ်သော အခန်း' : 'Open language room')),
-                    child: IconButton(
-                      icon: Icon(
-                        pr.paliOnly
-                            ? Icons.translate_rounded
-                            : Icons.public_rounded,
-                        size: 20,
-                        color: pr.paliOnly
-                            ? colors.primary
-                            : colors.onSurfaceVariant,
-                      ),
-                      onPressed: isOwner
-                          ? () async {
-                              final next = !pr.paliOnly;
-                              await PaliChatService.setPrivateRoomPaliOnly(
-                                roomCode: pr.code,
-                                paliOnly: next,
-                              );
-                              if (!context.mounted) return;
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    next
-                                        ? (isMm
-                                              ? 'ပါဠိသီးသန့် စနစ် ဖွင့်လိုက်ပါပြီ။'
-                                              : 'Pāḷi-only mode enabled.')
-                                        : (isMm
-                                              ? 'ပါဠိသီးသန့် စနစ် ပိတ်လိုက်ပါပြီ။'
-                                              : 'Pāḷi-only mode disabled.'),
-                                  ),
-                                ),
-                              );
-                            }
-                          : null,
-                    ),
-                  );
-                },
-              ),
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: ActionChip(
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                label: Text(
-                  _preferredScript == PaliChatScript.myanmar
-                      ? (isMm ? 'မြန်မာ' : 'Myanmar')
-                      : (isMm ? 'ရိုမာန်' : 'Roman'),
-                  style: const TextStyle(fontSize: 11.5),
+            if (_scope != ChatScope.privateRoom)
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: ActionChip(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  label: Text(
+                    _preferredScript == PaliChatScript.myanmar
+                        ? (isMm ? 'မြန်မာ' : 'Myanmar')
+                        : (isMm ? 'ရိုမာန်' : 'Roman'),
+                    style: const TextStyle(fontSize: 11.5),
+                  ),
+                  tooltip: isMm
+                      ? 'ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ ပြောင်းရန်'
+                      : 'Switch reading script',
+                  onPressed: _togglePreferredScript,
                 ),
-                tooltip: isMm
-                    ? 'ဖတ်ရှုမည့် ပါဠိစာလုံးပုံစံ ပြောင်းရန်'
-                    : 'Switch reading script',
-                onPressed: _togglePreferredScript,
               ),
-            ),
           ],
         ),
         body: ValueListenableBuilder<ChatUserSettings>(
@@ -5355,8 +5292,12 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                   const SizedBox(height: 6),
                   _buildCorrectionDiff(
                     context,
-                    message.replyToText!,
-                    _getDisplayText(message),
+                    _scope == ChatScope.privateRoom
+                        ? message.replyToText!
+                        : _formatTextForScript(message.replyToText!),
+                    _scope == ChatScope.privateRoom
+                        ? message.text
+                        : _getDisplayText(message),
                     isMm,
                   ),
                 ],
@@ -5440,22 +5381,23 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                                   message.text,
                                 ),
                               ),
-                              IconButton(
-                                visualDensity: VisualDensity.compact,
-                                tooltip: isMm
-                                    ? 'AI ဖြင့် သဒ္ဒါစစ်ဆေးရန်'
-                                    : 'Check grammar with AI',
-                                icon: Icon(
-                                  Icons.auto_awesome_rounded,
-                                  size: 18,
-                                  color: colors.primary,
+                              if (_scope != ChatScope.privateRoom)
+                                IconButton(
+                                  visualDensity: VisualDensity.compact,
+                                  tooltip: isMm
+                                      ? 'AI ဖြင့် သဒ္ဒါစစ်ဆေးရန်'
+                                      : 'Check grammar with AI',
+                                  icon: Icon(
+                                    Icons.auto_awesome_rounded,
+                                    size: 18,
+                                    color: colors.primary,
+                                  ),
+                                  onPressed: () => _showAiCheckBottomSheet(
+                                    initialText: message.text,
+                                    isMm: isMm,
+                                    allowApplyToComposer: false,
+                                  ),
                                 ),
-                                onPressed: () => _showAiCheckBottomSheet(
-                                  initialText: message.text,
-                                  isMm: isMm,
-                                  allowApplyToComposer: false,
-                                ),
-                              ),
                               IconButton(
                                 visualDensity: VisualDensity.compact,
                                 tooltip: isMm
@@ -5647,10 +5589,13 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   }
 
   Future<void> _saveMessageSentence(String rawText, bool isMm) async {
-    final roman = PaliTransliteration.isRomanPali(rawText)
-        ? rawText.trim()
-        : PaliTransliteration.myanmarToRoman(rawText).trim();
-    final added = await PaliChatService.saveSentenceToSavedWords(roman);
+    final trimmed = rawText.trim();
+    final savedText = _scope == ChatScope.privateRoom
+        ? trimmed
+        : (PaliTransliteration.isRomanPali(trimmed)
+              ? trimmed
+              : PaliTransliteration.myanmarToRoman(trimmed).trim());
+    final added = await PaliChatService.saveSentenceToSavedWords(savedText);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -6931,50 +6876,56 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 );
               },
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
-              child: PaliDiacriticBar(
-                controller: _messageController,
-                isMyanmar: isMm,
-                onTextChanged: (value) {
-                  final trimmed = value.trim();
-                  final nextPreview = trimmed.isEmpty
-                      ? ''
-                      : (PaliTransliteration.isRomanPali(trimmed)
-                            ? PaliTransliteration.romanToMyanmar(trimmed)
-                            : PaliTransliteration.myanmarToRoman(trimmed));
-                  if (nextPreview != _composerPreview.value) {
-                    _composerPreview.value = nextPreview;
-                  }
-                },
+            if (_scope != ChatScope.privateRoom)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
+                child: PaliDiacriticBar(
+                  controller: _messageController,
+                  isMyanmar: isMm,
+                  onTextChanged: (value) {
+                    final trimmed = value.trim();
+                    final nextPreview = trimmed.isEmpty
+                        ? ''
+                        : (PaliTransliteration.isRomanPali(trimmed)
+                              ? PaliTransliteration.romanToMyanmar(trimmed)
+                              : PaliTransliteration.myanmarToRoman(trimmed));
+                    if (nextPreview != _composerPreview.value) {
+                      _composerPreview.value = nextPreview;
+                    }
+                  },
+                ),
               ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
               child: Row(
                 children: [
-                  IconButton(
-                    tooltip: isMm
-                        ? 'အသင့်သုံး ပါဠိဝါကျတိုများ'
-                        : 'Quick Pāḷi phrases',
-                    icon: const Icon(Icons.lightbulb_outline_rounded, size: 20),
-                    onPressed: () => _showQuickPhrasesSheet(isMm),
-                  ),
-                  IconButton(
-                    tooltip: isMm
-                        ? 'AI ဖြင့် ပါဠိသဒ္ဒါ စစ်ဆေးရန်'
-                        : 'Check Pāḷi grammar with AI',
-                    icon: Icon(
-                      Icons.auto_awesome_rounded,
-                      size: 20,
-                      color: colors.primary,
+                  if (_scope != ChatScope.privateRoom) ...[
+                    IconButton(
+                      tooltip: isMm
+                          ? 'အသင့်သုံး ပါဠိဝါကျတိုများ'
+                          : 'Quick Pāḷi phrases',
+                      icon: const Icon(
+                        Icons.lightbulb_outline_rounded,
+                        size: 20,
+                      ),
+                      onPressed: () => _showQuickPhrasesSheet(isMm),
                     ),
-                    onPressed: () => _showAiCheckBottomSheet(
-                      initialText: _messageController.text,
-                      isMm: isMm,
-                      allowApplyToComposer: true,
+                    IconButton(
+                      tooltip: isMm
+                          ? 'AI ဖြင့် ပါဠိသဒ္ဒါ စစ်ဆေးရန်'
+                          : 'Check Pāḷi grammar with AI',
+                      icon: Icon(
+                        Icons.auto_awesome_rounded,
+                        size: 20,
+                        color: colors.primary,
+                      ),
+                      onPressed: () => _showAiCheckBottomSheet(
+                        initialText: _messageController.text,
+                        isMm: isMm,
+                        allowApplyToComposer: true,
+                      ),
                     ),
-                  ),
+                  ],
                   Expanded(
                     child: TextField(
                       controller: _messageController,
@@ -6989,14 +6940,18 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                           }) => null,
                       textInputAction: TextInputAction.send,
                       onChanged: (value) {
-                        final trimmed = value.trim();
-                        final nextPreview = trimmed.isEmpty
-                            ? ''
-                            : (PaliTransliteration.isRomanPali(trimmed)
-                                  ? PaliTransliteration.romanToMyanmar(trimmed)
-                                  : PaliTransliteration.myanmarToRoman(trimmed));
-                        if (nextPreview != _composerPreview.value) {
-                          _composerPreview.value = nextPreview;
+                        if (_scope != ChatScope.privateRoom) {
+                          final trimmed = value.trim();
+                          final nextPreview = trimmed.isEmpty
+                              ? ''
+                              : (PaliTransliteration.isRomanPali(trimmed)
+                                    ? PaliTransliteration.romanToMyanmar(trimmed)
+                                    : PaliTransliteration.myanmarToRoman(trimmed));
+                          if (nextPreview != _composerPreview.value) {
+                            _composerPreview.value = nextPreview;
+                          }
+                        } else if (_composerPreview.value.isNotEmpty) {
+                          _composerPreview.value = '';
                         }
                         final roomId = _activeRoomId;
                         if (roomId == null) return;
@@ -7036,9 +6991,13 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       },
                       onSubmitted: (_) => _handleSend(),
                       decoration: InputDecoration(
-                        hintText: isMm
-                            ? 'ပါဠိဘာသာဖြင့် ရေးသားပါ...'
-                            : 'Write a message in Pāḷi...',
+                        hintText: _scope == ChatScope.privateRoom
+                            ? (isMm
+                                  ? 'မည်သည့်ဘာသာဖြင့်မဆို ရေးသားပါ...'
+                                  : 'Write a message in any language...')
+                            : (isMm
+                                  ? 'ပါဠိဘာသာဖြင့် ရေးသားပါ...'
+                                  : 'Write a message in Pāḷi...'),
                         isDense: true,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,

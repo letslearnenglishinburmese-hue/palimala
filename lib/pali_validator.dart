@@ -1,9 +1,10 @@
 /// Fast, offline Pāḷi language validator for Pāḷi-only Posts and Chat rooms.
 ///
 /// Accepts both Myanmar-script Pāḷi and Roman-script Pāḷi while rejecting
-/// everyday Burmese (which uses visarga `း`, aukmyit `့`, ai `ဲ`, ha-hto `ှ`,
+/// everyday Burmese (which uses visarga `း`, aukmyit `့`, ai `ဲ`,
 /// standalone asat `်`, and Burmese abbreviations `၌ ၍ ၎ ၏`), English prose,
-/// and unrelated scripts.
+/// and unrelated scripts. Medial `ှ` (ha-hto) is allowed because valid
+/// Myanmar-script Pāḷi words such as `တဏှာ`, `တုမှေ`, and `ဗြဟ္မာ` use it.
 class PaliValidationResult {
   final bool isValid;
   final String reasonMm;
@@ -24,9 +25,10 @@ class PaliLanguageValidator {
   PaliLanguageValidator._();
 
   // Burmese-only characters that never appear in pure Myanmar-script Pāḷi:
-  // ဲ (U+1032), ့ (U+1037), း (U+1038), ှ (U+103E), ၌ ၍ ၎ ၏ (U+104C-U+104F).
+  // ဲ (U+1032), ့ (U+1037), း (U+1038), ၌ ၍ ၎ ၏ (U+104C-U+104F).
+  // Note: ှ (U+103E) is valid in Myanmar-script Pāḷi (e.g. တဏှာ, တုမှေ, ဗြဟ္မာ).
   static final RegExp _burmeseOnlyMarks = RegExp(
-    r'[\u1032\u1037\u1038\u103E\u104C-\u104F]',
+    r'[\u1032\u1037\u1038\u104C-\u104F]',
   );
 
   // Myanmar Pāḷi letter range (consonants, independent vowels, vowel signs,

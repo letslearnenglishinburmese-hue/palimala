@@ -94,32 +94,41 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
   }
 
   Future<void> _speakWithCheck(String paliRoman, bool isMm) async {
-    if (!mounted || _warnedMissingVoice) return;
+    if (!mounted) return;
     final available = await TtsService.isVoiceAvailable();
     if (!available && mounted) {
-      _warnedMissingVoice = true;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            isMm
-                ? 'ဖုန်းတွင် ပါဠိအသံထွက် (Kannada kn-IN TTS) ထည့်သွင်းထားခြင်း မရှိသေးပါ။'
-                : 'Kannada (kn-IN) TTS voice is not installed on this device for Pāḷi audio.',
+      if (!_warnedMissingVoice) {
+        _warnedMissingVoice = true;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? 'ဖုန်းတွင် ပါဠိအသံထွက် (Kannada kn-IN TTS) ထည့်သွင်းထားခြင်း မရှိသေးပါ။'
+                  : 'Kannada (kn-IN) TTS voice is not installed on this device for Pāḷi audio.',
+            ),
+            action: SnackBarAction(
+              label: isMm ? 'လမ်းညွှန်' : 'Guide',
+              onPressed: () {
+                if (!mounted) return;
+                TtsSetupGuideDialog.show(
+                  context,
+                  isMyanmar: isMm,
+                  samplePaliRoman: paliRoman,
+                );
+              },
+            ),
           ),
-          action: SnackBarAction(
-            label: isMm ? 'လမ်းညွှန်' : 'Guide',
-            onPressed: () {
-              if (!mounted) return;
-              TtsSetupGuideDialog.show(
-                context,
-                isMyanmar: isMm,
-                samplePaliRoman: paliRoman,
-              );
-            },
-          ),
-        ),
-      );
+        );
+      } else {
+        await TtsSetupGuideDialog.show(
+          context,
+          isMyanmar: isMm,
+          samplePaliRoman: paliRoman,
+        );
+      }
       return;
     }
+    _warnedMissingVoice = false;
     await TtsService.speakPali(paliRoman);
   }
 

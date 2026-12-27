@@ -22,6 +22,12 @@ const FIREBASE_JWKS_URL =
   'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
+const PUBLIC_ROOM_IDS = new Set(['general', 'grammar', 'dhamma']);
+const MAX_FCM_PAYLOAD_BYTES = 4096;
+const FEEDBACK_MAX_AGE_MS = 10 * 60_000;
+const REPLY_MESSAGE_MAX_AGE_MS = 5 * 60_000;
+
+const utf8Encoder = new TextEncoder();
 
 let cachedJwks = null;
 let cachedJwksExpiry = 0;
@@ -32,12 +38,25 @@ let cachedAccessTokenExpiry = 0;
 // Best-effort in-isolate rate limiting (per sender -> last timestamp ms).
 const senderLastPushMs = new Map();
 const MIN_PUSH_INTERVAL_MS = 1200;
+const MIN_ANNOUNCEMENT_INTERVAL_MS = 10_000;
 
 // Best-effort in-isolate rate limiting & dedup for anonymous feedback alerts.
 const feedbackIpLastPushMs = new Map();
 const sentFeedbackIds = new Map();
 const MIN_FEEDBACK_INTERVAL_MS = 30_000;
 const FEEDBACK_DEDUP_TTL_MS = 10 * 60_000;
+
+function logError(event, extra = {}) {
+  console.error(JSON.stringify({ level: 'error', event, ...extra }));
+}
+
+function pruneMap(map, maxSize, maxAgeMs, nowMs) {
+  if (map.size <= maxSize) return;
+  const cutoff = nowMs - maxAgeMs;
+  for (const [k, ts] of map) {
+    if (ts < cutoff) map.delete(k);
+  }
+}
 
 function feedbackCategoryLabel(category) {
   switch (category) {
@@ -80,7 +99,7 @@ function bytesToBase64Url(bytes) {
 }
 
 function textToBase64Url(text) {
-  return bytesToBase64Url(new TextEncoder().encode(text));
+  return bytesToBase64Url(utf8Encoder.encode(text));
 }
 
 function pemToArrayBuffer(pem) {
@@ -94,9 +113,64 @@ function pemToArrayBuffer(pem) {
   return bytes.buffer;
 }
 
-async function getFirebaseJwks() {
+function truncateUtf8(raw, maxBytes) {
+  if (typeof raw !== 'string' || maxBytes <= 0) return '';
+  if (utf8Encoder.encode(raw).byteLength <= maxBytes) return raw;
+  let out = '';
+  let used = 0;
+  for (const ch of raw) {
+    const chBytes = utf8Encoder.encode(ch).byteLength;
+    if (used + chBytes > maxBytes) break;
+    out += ch;
+    used += chBytes;
+  }
+  return out;
+}
+
+function sanitizeText(raw, maxChars, maxBytes = maxChars * 3) {
+  if (typeof raw !== 'string') return '';
+  const cleaned = raw.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const sliced = Array.from(cleaned).slice(0, maxChars).join('');
+  return truncateUtf8(sliced, maxBytes);
+}
+
+function serializeFcmPayload(message) {
+  const cloned = {
+    ...message,
+    notification: message.notification ? { ...message.notification } : undefined,
+    data: message.data ? { ...message.data } : undefined,
+  };
+  let json = JSON.stringify({ message: cloned });
+  if (utf8Encoder.encode(json).byteLength <= MAX_FCM_PAYLOAD_BYTES) {
+    return json;
+  }
+  // Shrink notification body & title safely on UTF-8 code-point boundaries.
+  if (cloned.notification?.body) {
+    cloned.notification.body = truncateUtf8(cloned.notification.body, 220);
+  }
+  if (cloned.notification?.title) {
+    cloned.notification.title = truncateUtf8(cloned.notification.title, 96);
+  }
+  if (cloned.data?.senderName) {
+    cloned.data.senderName = truncateUtf8(cloned.data.senderName, 64);
+  }
+  json = JSON.stringify({ message: cloned });
+  if (utf8Encoder.encode(json).byteLength <= MAX_FCM_PAYLOAD_BYTES) {
+    return json;
+  }
+  if (cloned.notification?.body) {
+    cloned.notification.body = truncateUtf8(cloned.notification.body, 96);
+  }
+  json = JSON.stringify({ message: cloned });
+  if (utf8Encoder.encode(json).byteLength > MAX_FCM_PAYLOAD_BYTES) {
+    return null;
+  }
+  return json;
+}
+
+async function getFirebaseJwks(forceRefresh = false) {
   const now = Date.now();
-  if (cachedJwks && now < cachedJwksExpiry) {
+  if (!forceRefresh && cachedJwks && now < cachedJwksExpiry) {
     return cachedJwks;
   }
   const res = await fetch(FIREBASE_JWKS_URL);
@@ -148,10 +222,14 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     throw new Error('Email not verified');
   }
 
-  const jwks = await getFirebaseJwks();
-  const jwk = jwks.find((k) => k.kid === header.kid);
+  let jwks = await getFirebaseJwks(false);
+  let jwk = jwks.find((k) => k.kid === header.kid);
   if (!jwk) {
-    cachedJwks = null;
+    // Firebase rotates signing keys periodically — retry once with fresh JWKS.
+    jwks = await getFirebaseJwks(true);
+    jwk = jwks.find((k) => k.kid === header.kid);
+  }
+  if (!jwk) {
     throw new Error('Unknown signing key');
   }
 
@@ -162,7 +240,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     false,
     ['verify'],
   );
-  const signedData = new TextEncoder().encode(`${headerB64}.${payloadB64}`);
+  const signedData = utf8Encoder.encode(`${headerB64}.${payloadB64}`);
   const signature = base64UrlToBytes(sigB64);
   const valid = await crypto.subtle.verify(
     'RSASSA-PKCS1-v1_5',
@@ -210,7 +288,7 @@ async function getGoogleAccessToken(serviceAccountJson) {
     await crypto.subtle.sign(
       'RSASSA-PKCS1-v1_5',
       key,
-      new TextEncoder().encode(unsigned),
+      utf8Encoder.encode(unsigned),
     ),
   );
   const assertion = `${unsigned}.${bytesToBase64Url(sig)}`;
@@ -244,19 +322,40 @@ async function firestoreGet(projectId, accessToken, docPath) {
   });
   if (res.status === 404) return null;
   if (!res.ok) {
-    throw new Error(`Firestore GET failed (${res.status}) for ${docPath}`);
+    throw new Error(`Firestore GET failed (${res.status})`);
   }
   return res.json();
 }
 
-async function firestoreDelete(projectId, accessToken, docPath) {
+/**
+ * Clears ONLY the `token` field via PATCH + updateMask so user preferences
+ * stored on `user_push_tokens/{uid}` (such as `mutedRoomIds`) are preserved.
+ */
+async function firestoreClearPushToken(projectId, accessToken, uid) {
   const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
     projectId,
-  )}/databases/(default)/documents/${docPath}`;
-  await fetch(url, {
-    method: 'DELETE',
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
+  )}/databases/(default)/documents/user_push_tokens/${encodeURIComponent(
+    uid,
+  )}?updateMask.fieldPaths=token`;
+  try {
+    const res = await fetch(url, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        fields: {
+          token: { stringValue: '' },
+        },
+      }),
+    });
+    if (!res.ok && res.status !== 404) {
+      logError('clear_stale_token_failed', { status: res.status });
+    }
+  } catch (err) {
+    logError('clear_stale_token_exception', { message: String(err?.message || err) });
+  }
 }
 
 function getStringField(doc, field) {
@@ -272,22 +371,32 @@ function getStringArrayField(doc, field) {
     .filter((v) => typeof v === 'string');
 }
 
+function getTimestampMs(doc, field) {
+  const ts = doc?.fields?.[field]?.timestampValue;
+  if (typeof ts !== 'string') return null;
+  const parsed = Date.parse(ts);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 function isSanctionActive(doc) {
   if (!doc) return false;
   const status = getStringField(doc, 'status');
   if (!status || status === 'active') return false;
   if (status === 'banned' || status === 'deleted_permanent') return true;
   if (status === 'muted') {
-    const until = doc?.fields?.until?.timestampValue;
-    if (!until) return true;
-    return Date.parse(until) > Date.now();
+    const untilMs = getTimestampMs(doc, 'until');
+    if (untilMs === null) return true;
+    return untilMs > Date.now();
   }
   return false;
 }
 
-function sanitizeText(raw, maxLen) {
-  if (typeof raw !== 'string') return '';
-  return raw.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+function isStaleTokenError(status, errBody) {
+  return (
+    status === 404 ||
+    errBody.includes('UNREGISTERED') ||
+    errBody.includes('registration-token-not-registered')
+  );
 }
 
 export default {
@@ -328,9 +437,10 @@ export default {
     const type = body?.type;
 
     // Feedback alert route: intentionally allowed for signed-out users too.
-    // To prevent spoofing/spam, we rate-limit by IP, deduplicate by feedbackId,
-    // verify the Firestore document exists with status === 'new', and build the
-    // notification content solely from the verified Firestore document fields.
+    // To prevent spoofing/spam, we rate-limit by IP (with strict fallback
+    // bucket when IP header is missing), deduplicate by feedbackId, verify
+    // the Firestore document exists with status === 'new' and fresh createdAt,
+    // and build the notification solely from verified Firestore fields.
     if (type === 'feedback') {
       const feedbackId =
         typeof body?.feedbackId === 'string' ? body.feedbackId.trim() : '';
@@ -340,9 +450,9 @@ export default {
 
       const nowMs = Date.now();
       const clientIp =
-        (request.headers.get('CF-Connecting-IP') || '').trim() || 'unknown';
+        (request.headers.get('CF-Connecting-IP') || '').trim() || '__no_ip__';
       const lastIpMs = feedbackIpLastPushMs.get(clientIp) || 0;
-      if (clientIp !== 'unknown' && nowMs - lastIpMs < MIN_FEEDBACK_INTERVAL_MS) {
+      if (nowMs - lastIpMs < MIN_FEEDBACK_INTERVAL_MS) {
         return jsonResponse({ ok: true, skipped: 'rate_limited' }, 200);
       }
       const prevSentMs = sentFeedbackIds.get(feedbackId) || 0;
@@ -350,9 +460,13 @@ export default {
         return jsonResponse({ ok: true, skipped: 'duplicate' }, 200);
       }
 
+      // Stamp early so repeated probes for invalid IDs still trip the limiter.
+      feedbackIpLastPushMs.set(clientIp, nowMs);
+      pruneMap(feedbackIpLastPushMs, 500, 5 * 60_000, nowMs);
+
       const superAdminUid = (env.SUPER_ADMIN_UID || '').trim();
       if (!SAFE_ID_RE.test(superAdminUid)) {
-        return jsonResponse({ error: 'SUPER_ADMIN_UID not configured.' }, 503);
+        return jsonResponse({ error: 'Service not configured.' }, 503);
       }
 
       try {
@@ -368,11 +482,15 @@ export default {
         if (getStringField(fbDoc, 'status') !== 'new') {
           return jsonResponse({ ok: true, skipped: 'not_new' }, 200);
         }
+        const createdAtMs = getTimestampMs(fbDoc, 'createdAt');
+        if (createdAtMs === null || nowMs - createdAtMs > FEEDBACK_MAX_AGE_MS) {
+          return jsonResponse({ ok: true, skipped: 'stale_feedback' }, 200);
+        }
 
         const fbCategory = getStringField(fbDoc, 'category');
-        const fbMessage = sanitizeText(getStringField(fbDoc, 'message'), 140);
-        const fbSenderName = sanitizeText(getStringField(fbDoc, 'senderName'), 60);
-        const fbContext = sanitizeText(getStringField(fbDoc, 'contextLabel'), 60);
+        const fbMessage = sanitizeText(getStringField(fbDoc, 'message'), 140, 360);
+        const fbSenderName = sanitizeText(getStringField(fbDoc, 'senderName'), 60, 120);
+        const fbContext = sanitizeText(getStringField(fbDoc, 'contextLabel'), 60, 120);
 
         const tokenDoc = await firestoreGet(
           projectId,
@@ -384,22 +502,8 @@ export default {
           return jsonResponse({ ok: true, skipped: 'no_admin_token' }, 200);
         }
 
-        if (clientIp !== 'unknown') {
-          feedbackIpLastPushMs.set(clientIp, nowMs);
-          if (feedbackIpLastPushMs.size > 500) {
-            const cutoff = nowMs - 5 * 60_000;
-            for (const [k, ts] of feedbackIpLastPushMs) {
-              if (ts < cutoff) feedbackIpLastPushMs.delete(k);
-            }
-          }
-        }
         sentFeedbackIds.set(feedbackId, nowMs);
-        if (sentFeedbackIds.size > 500) {
-          const cutoff = nowMs - FEEDBACK_DEDUP_TTL_MS;
-          for (const [k, ts] of sentFeedbackIds) {
-            if (ts < cutoff) sentFeedbackIds.delete(k);
-          }
-        }
+        pruneMap(sentFeedbackIds, 500, FEEDBACK_DEDUP_TTL_MS, nowMs);
 
         const label = feedbackCategoryLabel(fbCategory);
         const title = fbSenderName
@@ -408,6 +512,29 @@ export default {
         const bodyText = fbContext
           ? `[${fbContext}] ${fbMessage || 'Tap to review in Super Admin Console'}`
           : fbMessage || 'Tap to review in Super Admin Console';
+
+        const payloadJson = serializeFcmPayload({
+          token: adminToken,
+          notification: { title, body: bodyText },
+          data: {
+            type: 'feedback',
+            feedbackId,
+            category: fbCategory || 'other',
+            click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          },
+          android: {
+            priority: 'HIGH',
+            notification: {
+              channel_id: 'palimala_admin',
+              sound: 'default',
+              tag: `pali_feedback_${feedbackId}`,
+            },
+          },
+          apns: { payload: { aps: { sound: 'default' } } },
+        });
+        if (!payloadJson) {
+          return jsonResponse({ error: 'Payload too large.' }, 400);
+        }
 
         const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
           projectId,
@@ -418,64 +545,23 @@ export default {
             Authorization: `Bearer ${accessToken}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            message: {
-              token: adminToken,
-              notification: {
-                title,
-                body: bodyText,
-              },
-              data: {
-                type: 'feedback',
-                feedbackId,
-                category: fbCategory || 'other',
-                click_action: 'FLUTTER_NOTIFICATION_CLICK',
-              },
-              android: {
-                priority: 'HIGH',
-                notification: {
-                  channel_id: 'palimala_admin',
-                  sound: 'default',
-                  tag: `pali_feedback_${feedbackId}`,
-                },
-              },
-              apns: {
-                payload: {
-                  aps: {
-                    sound: 'default',
-                  },
-                },
-              },
-            },
-          }),
+          body: payloadJson,
         });
 
         if (!fcmRes.ok) {
           const errBody = await fcmRes.text();
-          if (
-            fcmRes.status === 404 ||
-            errBody.includes('UNREGISTERED') ||
-            errBody.includes('registration-token-not-registered')
-          ) {
-            await firestoreDelete(
-              projectId,
-              accessToken,
-              `user_push_tokens/${encodeURIComponent(superAdminUid)}`,
-            );
+          if (isStaleTokenError(fcmRes.status, errBody)) {
+            await firestoreClearPushToken(projectId, accessToken, superAdminUid);
             return jsonResponse({ ok: true, skipped: 'stale_token_removed' }, 200);
           }
-          return jsonResponse(
-            { error: 'FCM delivery failed', detail: errBody.slice(0, 200) },
-            502,
-          );
+          logError('fcm_feedback_failed', { status: fcmRes.status, detail: errBody.slice(0, 300) });
+          return jsonResponse({ error: 'FCM delivery failed.' }, 502);
         }
 
         return jsonResponse({ ok: true, sent: true });
       } catch (err) {
-        return jsonResponse(
-          { error: 'Internal feedback relay error', detail: String(err.message || err).slice(0, 200) },
-          500,
-        );
+        logError('feedback_relay_error', { message: String(err?.message || err) });
+        return jsonResponse({ error: 'Internal relay error.' }, 500);
       }
     }
 
@@ -487,21 +573,29 @@ export default {
     try {
       decoded = await verifyFirebaseIdToken(match[1].trim(), projectId);
     } catch (err) {
-      return jsonResponse({ error: 'Unauthorized', detail: String(err.message || err) }, 401);
+      logError('jwt_verify_failed', { message: String(err?.message || err) });
+      return jsonResponse({ error: 'Unauthorized' }, 401);
     }
     const senderUid = decoded.sub;
 
     const nowMs = Date.now();
+    const minInterval =
+      type === 'announcement' ? MIN_ANNOUNCEMENT_INTERVAL_MS : MIN_PUSH_INTERVAL_MS;
     const lastMs = senderLastPushMs.get(senderUid) || 0;
-    if (nowMs - lastMs < MIN_PUSH_INTERVAL_MS) {
+    if (nowMs - lastMs < minInterval) {
       return jsonResponse({ ok: true, skipped: 'rate_limited' }, 200);
     }
+    // Stamp early before Firestore reads so burst requests are throttled.
+    senderLastPushMs.set(senderUid, nowMs);
+    pruneMap(senderLastPushMs, 500, 60_000, nowMs);
 
     const roomId = typeof body?.roomId === 'string' ? body.roomId.trim() : '';
+    const messageId =
+      typeof body?.messageId === 'string' ? body.messageId.trim() : '';
     const targetUid =
       typeof body?.targetUid === 'string' ? body.targetUid.trim() : '';
-    const senderName = sanitizeText(body?.senderName, 60) || 'Pāḷi Learner';
-    const preview = sanitizeText(body?.preview, 140);
+    const senderName = sanitizeText(body?.senderName, 60, 120) || 'Pāḷi Learner';
+    const preview = sanitizeText(body?.preview, 140, 360);
 
     if (
       type !== 'dm' &&
@@ -539,12 +633,34 @@ export default {
         if (noticeDoc?.fields?.active?.booleanValue !== true) {
           return jsonResponse({ ok: true, skipped: 'inactive' }, 200);
         }
-        const titleMm = sanitizeText(getStringField(noticeDoc, 'titleMm'), 100);
-        const titleEn = sanitizeText(getStringField(noticeDoc, 'titleEn'), 100);
-        const bodyMm = sanitizeText(getStringField(noticeDoc, 'bodyMm'), 180);
-        const bodyEn = sanitizeText(getStringField(noticeDoc, 'bodyEn'), 180);
+        const titleMm = sanitizeText(getStringField(noticeDoc, 'titleMm'), 100, 240);
+        const titleEn = sanitizeText(getStringField(noticeDoc, 'titleEn'), 100, 240);
+        const bodyMm = sanitizeText(getStringField(noticeDoc, 'bodyMm'), 180, 480);
+        const bodyEn = sanitizeText(getStringField(noticeDoc, 'bodyEn'), 180, 480);
         const title = titleMm || titleEn || 'Pali Bank Announcement';
         const notifBody = bodyMm || bodyEn || titleEn || 'Tap to view announcement.';
+
+        const payloadJson = serializeFcmPayload({
+          topic: 'palimala_announcements',
+          notification: { title, body: notifBody },
+          data: {
+            type: 'announcement',
+            noticeId,
+            click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          },
+          android: {
+            priority: 'HIGH',
+            notification: {
+              channel_id: 'palimala_admin',
+              sound: 'default',
+              tag: `pali_notice_${noticeId}`,
+            },
+          },
+          apns: { payload: { aps: { sound: 'default' } } },
+        });
+        if (!payloadJson) {
+          return jsonResponse({ error: 'Payload too large.' }, 400);
+        }
 
         const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
           projectId,
@@ -555,49 +671,17 @@ export default {
             Authorization: `Bearer ${accessToken}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            message: {
-              topic: 'palimala_announcements',
-              notification: {
-                title,
-                body: notifBody,
-              },
-              data: {
-                type: 'announcement',
-                noticeId,
-                click_action: 'FLUTTER_NOTIFICATION_CLICK',
-              },
-              android: {
-                priority: 'HIGH',
-                notification: {
-                  channel_id: 'palimala_admin',
-                  sound: 'default',
-                  tag: `pali_notice_${noticeId}`,
-                },
-              },
-              apns: {
-                payload: {
-                  aps: {
-                    sound: 'default',
-                  },
-                },
-              },
-            },
-          }),
+          body: payloadJson,
         });
         if (!fcmRes.ok) {
           const errBody = await fcmRes.text();
-          return jsonResponse(
-            { error: 'FCM topic delivery failed', detail: errBody.slice(0, 200) },
-            502,
-          );
+          logError('fcm_announcement_failed', { status: fcmRes.status, detail: errBody.slice(0, 300) });
+          return jsonResponse({ error: 'FCM delivery failed.' }, 502);
         }
         return jsonResponse({ ok: true, sent: true });
       } catch (err) {
-        return jsonResponse(
-          { error: 'Internal announcement relay error', detail: String(err.message || err).slice(0, 200) },
-          500,
-        );
+        logError('announcement_relay_error', { message: String(err?.message || err) });
+        return jsonResponse({ error: 'Internal relay error.' }, 500);
       }
     }
 
@@ -675,7 +759,8 @@ export default {
           }
           recipientUid = getStringField(commentDoc, 'authorId');
           title = `${senderName} accepted your correction`;
-          notifBody = sanitizeText(getStringField(commentDoc, 'text'), 140) || notifBody;
+          notifBody =
+            sanitizeText(getStringField(commentDoc, 'text'), 140, 360) || notifBody;
         }
 
         if (!SAFE_ID_RE.test(recipientUid) || recipientUid === senderUid) {
@@ -692,12 +777,30 @@ export default {
           return jsonResponse({ ok: true, skipped: 'no_token' }, 200);
         }
 
-        senderLastPushMs.set(senderUid, nowMs);
-        if (senderLastPushMs.size > 500) {
-          const cutoff = nowMs - 60_000;
-          for (const [k, ts] of senderLastPushMs) {
-            if (ts < cutoff) senderLastPushMs.delete(k);
-          }
+        const payloadJson = serializeFcmPayload({
+          token: targetToken,
+          notification: { title, body: notifBody },
+          data: {
+            // Keep 'moment_comment' for backward compatibility with Patches 1-5;
+            // newer clients also handle moment_reply/moment_accepted directly.
+            type: 'moment_comment',
+            eventType: type,
+            momentId,
+            commentId,
+            click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          },
+          android: {
+            priority: 'HIGH',
+            notification: {
+              channel_id: 'palimala_chat',
+              sound: 'default',
+              tag: `pali_moment_${momentId}`,
+            },
+          },
+          apns: { payload: { aps: { sound: 'default' } } },
+        });
+        if (!payloadJson) {
+          return jsonResponse({ error: 'Payload too large.' }, 400);
         }
 
         const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
@@ -709,64 +812,23 @@ export default {
             Authorization: `Bearer ${accessToken}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            message: {
-              token: targetToken,
-              notification: {
-                title,
-                body: notifBody,
-              },
-              data: {
-                type: 'moment_comment',
-                momentId,
-                commentId,
-                click_action: 'FLUTTER_NOTIFICATION_CLICK',
-              },
-              android: {
-                priority: 'HIGH',
-                notification: {
-                  channel_id: 'palimala_chat',
-                  sound: 'default',
-                  tag: `pali_moment_${momentId}`,
-                },
-              },
-              apns: {
-                payload: {
-                  aps: {
-                    sound: 'default',
-                  },
-                },
-              },
-            },
-          }),
+          body: payloadJson,
         });
 
         if (!fcmRes.ok) {
           const errBody = await fcmRes.text();
-          if (
-            fcmRes.status === 404 ||
-            errBody.includes('UNREGISTERED') ||
-            errBody.includes('registration-token-not-registered')
-          ) {
-            await firestoreDelete(
-              projectId,
-              accessToken,
-              `user_push_tokens/${encodeURIComponent(recipientUid)}`,
-            );
+          if (isStaleTokenError(fcmRes.status, errBody)) {
+            await firestoreClearPushToken(projectId, accessToken, recipientUid);
             return jsonResponse({ ok: true, skipped: 'stale_token_removed' }, 200);
           }
-          return jsonResponse(
-            { error: 'FCM delivery failed', detail: errBody.slice(0, 200) },
-            502,
-          );
+          logError('fcm_moment_failed', { status: fcmRes.status, detail: errBody.slice(0, 300) });
+          return jsonResponse({ error: 'FCM delivery failed.' }, 502);
         }
 
         return jsonResponse({ ok: true, sent: true });
       } catch (err) {
-        return jsonResponse(
-          { error: 'Internal moment push error', detail: String(err.message || err).slice(0, 200) },
-          500,
-        );
+        logError('moment_relay_error', { message: String(err?.message || err) });
+        return jsonResponse({ error: 'Internal relay error.' }, 500);
       }
     }
 
@@ -790,7 +852,7 @@ export default {
         return jsonResponse({ ok: true, skipped: 'sanctioned' }, 200);
       }
 
-      // Authorize membership strictly against Firestore before pushing.
+      // Authorize room & membership strictly against Firestore before pushing.
       let title = senderName;
       if (type === 'dm') {
         const dmDoc = await firestoreGet(
@@ -824,9 +886,47 @@ export default {
         if (!members.includes(senderUid) || !members.includes(targetUid)) {
           return jsonResponse({ error: 'Forbidden for this private room.' }, 403);
         }
-        const roomName = getStringField(prDoc, 'name');
+        if (messageId) {
+          if (!SAFE_ID_RE.test(messageId)) {
+            return jsonResponse({ error: 'Invalid messageId.' }, 400);
+          }
+          const msgDoc = await firestoreGet(
+            projectId,
+            accessToken,
+            `private_rooms/${encodeURIComponent(roomId)}/messages/${encodeURIComponent(messageId)}`,
+          );
+          if (!msgDoc || getStringField(msgDoc, 'senderId') !== senderUid) {
+            return jsonResponse({ error: 'Message verification failed.' }, 403);
+          }
+          const msgCreatedMs = getTimestampMs(msgDoc, 'createdAt');
+          if (msgCreatedMs !== null && nowMs - msgCreatedMs > REPLY_MESSAGE_MAX_AGE_MS) {
+            return jsonResponse({ ok: true, skipped: 'stale_message' }, 200);
+          }
+        }
+        const roomName = sanitizeText(getStringField(prDoc, 'name'), 50, 120);
         title = roomName ? `${senderName} • ${roomName}` : `${senderName} (Reply)`;
       } else {
+        // type === 'reply' (public room)
+        if (!PUBLIC_ROOM_IDS.has(roomId)) {
+          return jsonResponse({ error: 'Invalid public roomId.' }, 400);
+        }
+        if (messageId) {
+          if (!SAFE_ID_RE.test(messageId)) {
+            return jsonResponse({ error: 'Invalid messageId.' }, 400);
+          }
+          const msgDoc = await firestoreGet(
+            projectId,
+            accessToken,
+            `chat_rooms/${encodeURIComponent(roomId)}/messages/${encodeURIComponent(messageId)}`,
+          );
+          if (!msgDoc || getStringField(msgDoc, 'senderId') !== senderUid) {
+            return jsonResponse({ error: 'Message verification failed.' }, 403);
+          }
+          const msgCreatedMs = getTimestampMs(msgDoc, 'createdAt');
+          if (msgCreatedMs !== null && nowMs - msgCreatedMs > REPLY_MESSAGE_MAX_AGE_MS) {
+            return jsonResponse({ ok: true, skipped: 'stale_message' }, 200);
+          }
+        }
         title = `${senderName} replied to you`;
       }
 
@@ -835,17 +935,40 @@ export default {
         accessToken,
         `user_push_tokens/${encodeURIComponent(targetUid)}`,
       );
+      const mutedRoomIds = getStringArrayField(tokenDoc, 'mutedRoomIds');
+      if (mutedRoomIds.includes(roomId)) {
+        return jsonResponse({ ok: true, skipped: 'room_muted' }, 200);
+      }
       const targetToken = getStringField(tokenDoc, 'token').trim();
       if (!targetToken) {
         return jsonResponse({ ok: true, skipped: 'no_token' }, 200);
       }
 
-      senderLastPushMs.set(senderUid, nowMs);
-      if (senderLastPushMs.size > 500) {
-        const cutoff = nowMs - 60_000;
-        for (const [k, ts] of senderLastPushMs) {
-          if (ts < cutoff) senderLastPushMs.delete(k);
-        }
+      const payloadJson = serializeFcmPayload({
+        token: targetToken,
+        notification: {
+          title,
+          body: preview || 'New Pāḷi message',
+        },
+        data: {
+          type,
+          roomId,
+          senderUid,
+          senderName,
+          click_action: 'FLUTTER_NOTIFICATION_CLICK',
+        },
+        android: {
+          priority: 'HIGH',
+          notification: {
+            channel_id: 'palimala_chat',
+            sound: 'default',
+            tag: `pali_chat_${roomId}`,
+          },
+        },
+        apns: { payload: { aps: { sound: 'default' } } },
+      });
+      if (!payloadJson) {
+        return jsonResponse({ error: 'Payload too large.' }, 400);
       }
 
       const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
@@ -857,65 +980,23 @@ export default {
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          message: {
-            token: targetToken,
-            notification: {
-              title,
-              body: preview || 'New Pāḷi message',
-            },
-            data: {
-              type,
-              roomId,
-              senderUid,
-              senderName,
-              click_action: 'FLUTTER_NOTIFICATION_CLICK',
-            },
-            android: {
-              priority: 'HIGH',
-              notification: {
-                channel_id: 'palimala_chat',
-                sound: 'default',
-                tag: `pali_chat_${roomId}`,
-              },
-            },
-            apns: {
-              payload: {
-                aps: {
-                  sound: 'default',
-                },
-              },
-            },
-          },
-        }),
+        body: payloadJson,
       });
 
       if (!fcmRes.ok) {
         const errBody = await fcmRes.text();
-        if (
-          fcmRes.status === 404 ||
-          errBody.includes('UNREGISTERED') ||
-          errBody.includes('registration-token-not-registered')
-        ) {
-          await firestoreDelete(
-            projectId,
-            accessToken,
-            `user_push_tokens/${encodeURIComponent(targetUid)}`,
-          );
+        if (isStaleTokenError(fcmRes.status, errBody)) {
+          await firestoreClearPushToken(projectId, accessToken, targetUid);
           return jsonResponse({ ok: true, skipped: 'stale_token_removed' }, 200);
         }
-        return jsonResponse(
-          { error: 'FCM delivery failed', detail: errBody.slice(0, 200) },
-          502,
-        );
+        logError('fcm_chat_failed', { status: fcmRes.status, detail: errBody.slice(0, 300) });
+        return jsonResponse({ error: 'FCM delivery failed.' }, 502);
       }
 
       return jsonResponse({ ok: true, sent: true });
     } catch (err) {
-      return jsonResponse(
-        { error: 'Internal push relay error', detail: String(err.message || err).slice(0, 200) },
-        500,
-      );
+      logError('chat_relay_error', { message: String(err?.message || err) });
+      return jsonResponse({ error: 'Internal relay error.' }, 500);
     }
   },
 };

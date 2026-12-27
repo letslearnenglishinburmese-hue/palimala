@@ -186,6 +186,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void _onFeedbackNotification() {
     final current = NotificationService.pendingFeedbackSignal.value;
     if (current == _lastHandledFeedbackSignal || !mounted) return;
+    // Wait until Firebase auth is ready before deciding whether the current
+    // account is Super Admin (avoids dropping cold-start alerts).
+    if (!PaliChatService.isFirebaseReady || PaliChatService.currentUid == null) {
+      return;
+    }
     _lastHandledFeedbackSignal = current;
     if (!PaliChatService.isSuperAdmin) return;
     Navigator.of(context).popUntil((route) => route.isFirst);
@@ -902,19 +907,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final words = _allWords()
         .where((result) => selectedIds.contains(result.category.id))
         .toList(growable: false);
-    if (words.isEmpty) {
-      return Center(
-        child: Text(
-          isMm
-              ? 'ရွေးချယ်ထားသော အမျိုးအစားတွင် သင်ခန်းစာ မရှိပါ။'
-              : 'No lessons are available in the selected categories.',
-        ),
-      );
-    }
     final today = DateTime.now();
-    final dayIndex =
-        today.difference(DateTime(today.year)).inDays % words.length;
-    final dailyWord = words[dayIndex].item;
+    final dailyWord = words.isEmpty
+        ? null
+        : words[today.difference(DateTime(today.year)).inDays % words.length]
+              .item;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -925,7 +922,68 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ),
       children: [
         if (config.home.showDailyWord)
-          Container(
+          dailyWord == null
+              ? Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    gradient: const LinearGradient(
+                      colors: [
+                        Color(0xFF762319),
+                        Color(0xFF9A4329),
+                        Color(0xFFB96A36),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.wb_sunny_outlined,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            isMm ? 'ယနေ့လေ့လာရန်' : 'WORD OF THE DAY',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        isMm
+                            ? 'ယနေ့လေ့လာရန် အမျိုးအစား မရွေးချယ်ရသေးပါ။'
+                            : 'No learning categories selected for today.',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      FilledButton.tonalIcon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Colors.white.withValues(alpha: 0.2),
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () => _showDailyCategoriesSheet(isMm),
+                        icon: const Icon(Icons.tune_rounded, size: 18),
+                        label: Text(
+                          isMm
+                              ? 'အမျိုးအစားများ ပြန်ရွေးရန်'
+                              : 'Choose categories',
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
@@ -3567,10 +3625,34 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                   onTap: () {
                     Navigator.pop(context);
+                    _openPaliChat();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.edit_note_rounded),
+                  title: Text(isMm ? 'ပါဠိပို့စ်များ' : 'Pāḷi Posts'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _openPaliPosts();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.school_rounded),
+                  title: Text(isMm ? 'လေ့ကျင့်ခန်းများ' : 'Practice Lab'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    widget.selectedTab.value = 5;
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.sports_esports_rounded),
+                  title: Text(isMm ? 'ပါဠိဂိမ်းကွင်း' : 'Pāḷi Game Arena'),
+                  onTap: () {
+                    Navigator.pop(context);
                     Navigator.push(
                       context,
                       MaterialPageRoute<void>(
-                        builder: (context) => PaliChatScreen(isMyanmar: isMm),
+                        builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
                       ),
                     );
                   },

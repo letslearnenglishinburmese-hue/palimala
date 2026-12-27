@@ -173,7 +173,14 @@ class _PaliPracticeLabScreenState extends State<PaliPracticeLabScreen> {
                     quizTotalCorrect: 0,
                   );
               return ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  12,
+                  16,
+                  widget.embedded
+                      ? 100 + MediaQuery.paddingOf(context).bottom
+                      : 28 + MediaQuery.paddingOf(context).bottom,
+                ),
                 children: [
                   _PracticeLabCard(
                     icon: Icons.bolt_rounded,

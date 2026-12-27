@@ -20,6 +20,7 @@ class PushNotificationClient {
     required String targetUid,
     required String senderName,
     required String preview,
+    String messageId = '',
     String endpoint = defaultEndpoint,
     http.Client? client,
   }) async {
@@ -44,6 +45,7 @@ class PushNotificationClient {
             body: jsonEncode({
               'type': type,
               'roomId': roomId,
+              if (messageId.trim().isNotEmpty) 'messageId': messageId.trim(),
               'targetUid': targetUid,
               'senderName': senderName.trim(),
               'preview': cleanPreview.length > 140

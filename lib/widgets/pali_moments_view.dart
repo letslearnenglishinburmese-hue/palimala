@@ -1870,16 +1870,33 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                               final nextId = isAccepted
                                                   ? null
                                                   : c.id;
-                                              await PaliChatService
-                                                  .setAcceptedCorrection(
-                                                    momentId: moment.id,
-                                                    commentId: nextId,
-                                                    commentAuthorId: c.authorId,
-                                                    commentText: c.text,
-                                                  );
-                                              setSheetState(
-                                                () => acceptedId = nextId,
-                                              );
+                                              try {
+                                                await PaliChatService
+                                                    .setAcceptedCorrection(
+                                                      momentId: moment.id,
+                                                      commentId: nextId,
+                                                      commentAuthorId:
+                                                          c.authorId,
+                                                      commentText: c.text,
+                                                    );
+                                                if (!ctx.mounted) return;
+                                                setSheetState(
+                                                  () => acceptedId = nextId,
+                                                );
+                                              } on Object {
+                                                if (!ctx.mounted) return;
+                                                ScaffoldMessenger.of(
+                                                  ctx,
+                                                ).showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      isMm
+                                                          ? 'ပြင်ဆင်ချက် အတည်ပြု၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                                                          : 'Could not update accepted correction.',
+                                                    ),
+                                                  ),
+                                                );
+                                              }
                                             },
                                             icon: Icon(
                                               isAccepted

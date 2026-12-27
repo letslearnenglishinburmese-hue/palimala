@@ -105,7 +105,7 @@ rules_version = '2';
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - lastMessage: string (required, <= 200 chars)
 //   - lastMessageAt: timestamp (required, must equal request.time on create)
-//   - paliOnly: bool (optional; owner-only toggle on update)
+//   - paliOnly: bool (optional; defaults to false/free-language; owner-only toggle on update)
 //
 // Collection: chat_reports
 // Document ID: {reportId}
@@ -128,13 +128,13 @@ rules_version = '2';
 //   - imageUrl: string (optional, author-editable, 1..1000 chars, must match ^https://.+)
 //   - visibility: string (optional, author-editable, in ['public', 'friends'])
 //   - likes: list (required, empty on create, <= 500 on update)
-//   - commentCount: int (required, 0 on create, +1 or -1 when > 0 on update; decrement may atomically clear acceptedCommentId)
+//   - commentCount: int (required, 0 on create, +1 up to 10000 or -1 when > 0 on update; decrement may atomically clear acceptedCommentId only when that accepted comment is deleted in the same transaction by its author or an Admin)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - editedAt: timestamp (optional on author update only, disallowed on create, must equal request.time)
 //   - expireAt: timestamp (optional, 60-day Firestore TTL bounded to <= 65 days; updatable/removable by Admin when toggling isFeatured)
 //   - isFeatured: bool (optional; true on create or update requires isAdmin())
 //   - needsCorrection: bool (optional, author-editable)
-//   - acceptedCommentId: string (optional on update only, <= 150 chars; set/cleared by author or Admin)
+//   - acceptedCommentId: string (optional on update only, 1..150 chars pointing to an existing comment; set/cleared by author or Admin, or cleared atomically by that comment's author when flipping isCorrection true -> false)
 //
 // Collection: pali_moments/{momentId}/comments
 // Document ID: {commentId}
@@ -142,7 +142,7 @@ rules_version = '2';
 //   - authorId: string (required, immutable, must equal request.auth.uid)
 //   - authorName: string (required, immutable, 1..80 chars)
 //   - authorRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin(), 'teacher' requires isTeacher == true)
-//   - text: string (required, author-editable, 1..500 chars)
+//   - text: string (required, author-editable, 1..500 chars, must satisfy isPaliChatText)
 //   - isCorrection: bool (required, author-editable)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - editedAt: timestamp (optional on author update only, disallowed on create, must equal request.time)
@@ -160,7 +160,7 @@ rules_version = '2';
 //   - createdAt: timestamp (required, must equal request.time)
 //
 // Collection: chat_sanctions
-// Document ID: {targetUid} (Firebase Auth UID)
+// Document ID: {targetUid} (Firebase Auth UID; Super Admin UID 9aYiWMySEwhb29fzyyXLYetzmMs2 protected from delegated app_admins)
 // Fields:
 //   - status: string (required, in ['muted', 'banned', 'deleted_permanent']; 'deleted_permanent' is Super Admin-only)
 //   - reason: string (required, 1..200 chars)
@@ -191,7 +191,7 @@ rules_version = '2';
 //   - createdAt: timestamp (required, must equal request.time)
 //
 // Collection: admin_notifications
-// Document ID: {noticeId}
+// Document ID: {noticeId} (only active == true readable publicly; Super Admin reads all)
 // Fields:
 //   - titleMm: string (required, 0..120 chars; at least one of titleMm or titleEn must be non-empty)
 //   - titleEn: string (required, 0..120 chars; at least one of titleMm or titleEn must be non-empty)
@@ -207,8 +207,8 @@ rules_version = '2';
 // Fields:
 //   - category: string (required, immutable, in ['bug', 'pali_correction', 'feature', 'other'])
 //   - message: string (required, immutable, 3..1000 chars)
-//   - screenshotUrl: string or null (optional, immutable, <= 1000 chars; '' or matches ^https://.*)
-//   - contactEmail: string or null (optional, immutable, <= 120 chars; private PII, readable only by Super Admin)
+//   - screenshotUrl: string or null (optional, immutable, <= 1000 chars; '' or https://res.cloudinary.com/... or https://firebasestorage.googleapis.com/...)
+//   - contactEmail: string or null (optional, immutable, <= 120 chars; '' or valid email format; private PII, readable only by Super Admin)
 //   - senderUid: string or null (optional, immutable; if non-null must equal request.auth.uid)
 //   - senderName: string or null (optional, immutable, <= 80 chars)
 //   - appVersion: string (required, immutable, <= 32 chars)
@@ -249,6 +249,22 @@ service cloud.firestore {
         && val.size() >= 1
         && val.size() <= 1000
         && val.matches('^https://.+');
+    }
+
+    function isValidFeedbackScreenshotUrl(val) {
+      return val is string
+        && val.size() <= 1000
+        && (
+          val == ''
+          || val.matches('^https://res\\.cloudinary\\.com/.+')
+          || val.matches('^https://firebasestorage\\.googleapis\\.com/.+')
+        );
+    }
+
+    function isValidEmail(val) {
+      return val is string
+        && val.size() <= 120
+        && val.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
     }
 
     function isValidPaliLevel(val) {
@@ -316,6 +332,10 @@ service cloud.firestore {
             && oldList.hasAll(newList)
           )
         );
+    }
+
+    function isSuperAdminUid(uid) {
+      return uid == '9aYiWMySEwhb29fzyyXLYetzmMs2';
     }
 
     function isSuperAdmin() {
@@ -528,7 +548,9 @@ service cloud.firestore {
 
     // Server-side companion to PaliLanguageValidator. This mirrors its script,
     // Burmese-mark, non-Pāḷi Latin-letter, and common English-word checks so a
-    // modified client cannot bypass the public/DM language policy.
+    // modified client cannot bypass the Pāḷi-only language policy. Note: medial
+    // ha (ှ, U+103E) is intentionally allowed here because valid Myanmar Pāḷi
+    // words such as တုမှေ, တဏှာ, and ဥဂ္ဂဏှသိ require it.
     function isPaliChatText(text) {
       return text is string
         && text.size() > 0
@@ -537,7 +559,7 @@ service cloud.firestore {
           || text.matches('(?s).*[A-Za-zĀāĪīŪūṀṁṂṃṄṅÑñṬṭḌḍṆṇḶḷ].*')
         )
         && !text.matches('(?s).*[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-೿฀-๿ក-៿぀-ヿ一-鿿가-힣].*')
-        && !text.matches('(?s).*[ဲ့းှ၌၍၎၏].*')
+        && !text.matches('(?s).*[ဲ့း၌၍၎၏].*')
         && !text.matches('(?s).*[fqwxzFQWXZ].*')
         && !text.matches('(?is).*(^|[^a-zA-ZĀāĪīŪūṀṁṂṃṄṅÑñṬṭḌḍṆṇḶḷ])(hello|hey|thanks|thank|please|sorry|good|morning|evening|night|how|are|you|your|yours|what|where|when|why|who|which|the|is|am|was|were|be|been|being|have|has|had|will|would|shall|should|can|could|may|might|must|this|that|these|those|with|from|about|into|not|but|and|for|yes|ok|okay|my|we|our|they|them|their|him|his|she|her|it|its|do|does|did|done|like|love|very|much|here|there|today|tomorrow|yesterday|friend|friends|message|post|group|room|chat|english|myanmar|burmese|welcome|everyone|help|question|answer|study|learn|learning|speak|read|write)([^a-zA-ZĀāĪīŪūṀṁṂṃṄṅÑñṬṭḌḍṆṇḶḷ]|$).*');
     }
@@ -728,7 +750,7 @@ service cloud.firestore {
         && (!('needsCorrection' in data) || data.needsCorrection is bool);
     }
 
-    function isValidMomentUpdate() {
+    function isValidMomentUpdate(momentId) {
       let affected = request.resource.data.diff(resource.data).affectedKeys();
       let isLikeToggle = affected.hasOnly(['likes'])
         && request.resource.data.likes is list
@@ -737,7 +759,9 @@ service cloud.firestore {
       let isCommentIncrement = affected.hasOnly(['commentCount'])
         && request.resource.data.commentCount is int
         && resource.data.commentCount is int
-        && request.resource.data.commentCount == resource.data.commentCount + 1;
+        && resource.data.commentCount >= 0
+        && request.resource.data.commentCount == resource.data.commentCount + 1
+        && request.resource.data.commentCount <= 10000;
       let isCommentDecrement = affected.hasOnly(['commentCount'])
         && request.resource.data.commentCount is int
         && resource.data.commentCount is int
@@ -749,7 +773,16 @@ service cloud.firestore {
         && resource.data.commentCount > 0
         && request.resource.data.commentCount == resource.data.commentCount - 1
         && ('acceptedCommentId' in resource.data)
-        && !('acceptedCommentId' in request.resource.data);
+        && resource.data.acceptedCommentId is string
+        && resource.data.acceptedCommentId.size() > 0
+        && resource.data.acceptedCommentId.size() <= 150
+        && !('acceptedCommentId' in request.resource.data)
+        && exists(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId))
+        && !existsAfter(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId))
+        && (
+          isAdmin()
+          || get(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId)).data.authorId == request.auth.uid
+        );
       let isAdminFeatureToggle = isAdmin()
         && affected.hasOnly(['isFeatured', 'expireAt'])
         && 'isFeatured' in request.resource.data
@@ -783,14 +816,30 @@ service cloud.firestore {
         && affected.hasOnly(['acceptedCommentId'])
         && (!('acceptedCommentId' in request.resource.data)
           || (request.resource.data.acceptedCommentId is string
-            && request.resource.data.acceptedCommentId.size() <= 150));
+            && request.resource.data.acceptedCommentId.size() > 0
+            && request.resource.data.acceptedCommentId.size() <= 150
+            && exists(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(request.resource.data.acceptedCommentId))));
+      let isAcceptedCorrectionClearByCommentAuthor = affected.hasOnly(['acceptedCommentId'])
+        && !('acceptedCommentId' in request.resource.data)
+        && ('acceptedCommentId' in resource.data)
+        && resource.data.acceptedCommentId is string
+        && resource.data.acceptedCommentId.size() > 0
+        && resource.data.acceptedCommentId.size() <= 150
+        && exists(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId))
+        && get(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId)).data.authorId == request.auth.uid
+        && get(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId)).data.isCorrection == true
+        && existsAfter(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId))
+        && getAfter(/databases/$(database)/documents/pali_moments/$(momentId)/comments/$(resource.data.acceptedCommentId)).data.isCorrection == false;
       return signedIn()
-        && (isLikeToggle || isCommentIncrement || isCommentDecrement || isCommentDecrementClearAccepted || isAdminFeatureToggle || isAuthorMomentEdit || isAcceptedCorrectionUpdate);
+        && (isLikeToggle || isCommentIncrement || isCommentDecrement || isCommentDecrementClearAccepted || isAdminFeatureToggle || isAuthorMomentEdit || isAcceptedCorrectionUpdate || isAcceptedCorrectionClearByCommentAuthor);
     }
 
-    function isValidMomentCommentCreate() {
+    function isValidMomentCommentCreate(momentId) {
       let data = request.resource.data;
+      let momentPath = /databases/$(database)/documents/pali_moments/$(momentId);
       return signedIn()
+        && exists(momentPath)
+        && getAfter(momentPath).data.commentCount == get(momentPath).data.get('commentCount', 0) + 1
         && data.keys().hasAll([
           'authorId', 'authorName', 'text', 'isCorrection', 'createdAt'
         ])
@@ -988,12 +1037,11 @@ service cloud.firestore {
         && data.message.size() <= 1000
         && (!('screenshotUrl' in data)
           || data.screenshotUrl == null
-          || (data.screenshotUrl is string
-            && data.screenshotUrl.size() <= 1000
-            && (data.screenshotUrl == '' || data.screenshotUrl.matches('^https://.*'))))
+          || isValidFeedbackScreenshotUrl(data.screenshotUrl))
         && (!('contactEmail' in data)
           || data.contactEmail == null
-          || (data.contactEmail is string && data.contactEmail.size() <= 120))
+          || data.contactEmail == ''
+          || isValidEmail(data.contactEmail))
         && (!('senderUid' in data)
           || data.senderUid == null
           || (request.auth != null && data.senderUid == request.auth.uid))
@@ -1207,7 +1255,8 @@ service cloud.firestore {
 
     // Invite-code private study rooms and messages.
     match /private_rooms/{roomCode} {
-      allow get: if signedIn();
+      allow get: if isSignedIn()
+        && (roomCode.matches('^[A-Z0-9]{6}$') || isSuperAdmin());
       allow list: if isSignedIn()
         && (request.auth.uid in resource.data.memberUids || isSuperAdmin());
       allow create: if signedIn()
@@ -1293,7 +1342,7 @@ service cloud.firestore {
         allow create: if isNotSanctioned()
           && isPrivateMember(roomCode)
           && (
-            get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', true) != true
+            get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', false) != true
             || isPaliChatText(request.resource.data.text)
           )
           && isValidMessageCreate();
@@ -1301,7 +1350,7 @@ service cloud.firestore {
           && isPrivateMember(roomCode)
           && (
             !request.resource.data.diff(resource.data).affectedKeys().hasAny(['text'])
-            || get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', true) != true
+            || get(/databases/$(database)/documents/private_rooms/$(roomCode)).data.get('paliOnly', false) != true
             || isPaliChatText(request.resource.data.text)
           )
           && isValidMessageUpdate();
@@ -1365,14 +1414,23 @@ service cloud.firestore {
         && isNotSanctioned()
         && canPublishPaliPost()
         && isValidMomentCreate();
-      allow update: if signedIn() && isNotSanctioned() && isValidMomentUpdate();
+      allow update: if signedIn() && isNotSanctioned() && isValidMomentUpdate(momentId);
       allow delete: if signedIn()
         && (resource.data.authorId == request.auth.uid || isAdmin());
 
       match /comments/{commentId} {
         allow read: if signedIn();
-        allow create: if signedIn() && isNotSanctioned() && isValidMomentCommentCreate();
-        allow update: if signedIn() && isNotSanctioned() && isValidMomentCommentUpdate();
+        allow create: if signedIn()
+          && isNotSanctioned()
+          && isPaliChatText(request.resource.data.text)
+          && isValidMomentCommentCreate(momentId);
+        allow update: if signedIn()
+          && isNotSanctioned()
+          && (
+            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['text'])
+            || isPaliChatText(request.resource.data.text)
+          )
+          && isValidMomentCommentUpdate();
         allow delete: if signedIn()
           && (resource.data.authorId == request.auth.uid || isAdmin());
       }
@@ -1390,12 +1448,15 @@ service cloud.firestore {
       allow read: if isAdmin() || isOwner(targetUid);
       allow create: if isAdmin()
         && targetUid != request.auth.uid
+        && (isSuperAdmin() || !isSuperAdminUid(targetUid))
         && isValidChatSanction(request.resource.data);
       allow update: if isAdmin()
         && targetUid != request.auth.uid
+        && (isSuperAdmin() || !isSuperAdminUid(targetUid))
         && ((!('status' in resource.data) || resource.data.status != 'deleted_permanent') || isSuperAdmin())
         && isValidChatSanction(request.resource.data);
       allow delete: if isAdmin()
+        && (isSuperAdmin() || !isSuperAdminUid(targetUid))
         && ((!('status' in resource.data) || resource.data.status != 'deleted_permanent') || isSuperAdmin());
     }
 
@@ -1416,10 +1477,10 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
-    // Admin announcements are publicly readable; only Super Admin can create,
-    // update, or delete them.
+    // Only active announcements are publicly readable; Super Admin can read
+    // all announcements (including inactive drafts) and manage them.
     match /admin_notifications/{noticeId} {
-      allow read: if true;
+      allow read: if resource.data.active == true || isSuperAdmin();
       allow create: if isSuperAdmin() && isValidAdminNotificationCreate(request.resource.data);
       allow update: if isSuperAdmin() && isValidAdminNotificationUpdate(request.resource.data);
       allow delete: if isSuperAdmin();

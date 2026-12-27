@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../firebase_options.dart';
+import 'notification_service.dart';
 import 'push_notification_client.dart';
 
 enum ChatScope { publicRoom, directMessage, privateRoom }
@@ -1622,6 +1623,7 @@ class PaliChatService {
         PushNotificationClient.notifyChatMessage(
           type: scope == ChatScope.privateRoom ? 'private_reply' : 'reply',
           roomId: roomId,
+          messageId: messageRef.id,
           targetUid: replyTo.senderId,
           senderName: senderName,
           preview: pushPreview,
@@ -1783,6 +1785,9 @@ class PaliChatService {
     _lastMessageSentAt = null;
     _lastCommentSentAt = null;
     _lastReportSentAt = null;
+    _presenceCache.clear();
+    _avatarPhotoCache.clear();
+    _lastOnlineHeartbeatAt = null;
   }
 
   static Future<void> sendEmailVerification() async {
@@ -1884,7 +1889,12 @@ class PaliChatService {
 
   static Future<void> signOutAccount() async {
     if (isFirebaseReady) {
-      await setOnlineStatus(false);
+      try {
+        await setOnlineStatus(false);
+      } on Object catch (e) {
+        debugPrint('setOnlineStatus(false) on signOut skipped: $e');
+      }
+      await NotificationService.clearPushTokenOnSignOut();
       await FirebaseAuth.instance.signOut();
     }
     await clearLocalAccountSession();
@@ -3367,14 +3377,19 @@ class PaliChatService {
     PaliMomentComment? replyTo,
   }) async {
     final trimmed = text.trim();
-    if (trimmed.isEmpty || trimmed.length > 500) return;
+    if (trimmed.isEmpty) return;
+    if (trimmed.length > 500) {
+      throw StateError('COMMENT_TOO_LONG');
+    }
     final now = DateTime.now();
     if (_lastCommentSentAt != null &&
         now.difference(_lastCommentSentAt!).inSeconds < 3) {
       throw StateError('COMMENT_COOLDOWN');
     }
     final user = await ensureSignedIn();
-    if (user == null) return;
+    if (user == null) {
+      throw StateError('AUTH_REQUIRED');
+    }
     final name =
         await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
     final authorRole = await _resolveCurrentAuthorRole(uid: user.uid);
@@ -3392,7 +3407,9 @@ class PaliChatService {
     String resolvedPostAuthor = postAuthorId ?? '';
     await FirebaseFirestore.instance.runTransaction((tx) async {
       final snap = await tx.get(momentRef);
-      if (!snap.exists) return;
+      if (!snap.exists) {
+        throw StateError('MOMENT_NOT_FOUND');
+      }
       final currentCount = (snap.data()?['commentCount'] as int?) ?? 0;
       if (resolvedPostAuthor.isEmpty) {
         resolvedPostAuthor = (snap.data()?['authorId'] as String?) ?? '';
@@ -3413,7 +3430,11 @@ class PaliChatService {
       tx.update(momentRef, {'commentCount': currentCount + 1});
     });
     _lastCommentSentAt = DateTime.now();
-    await recordActivity(xpGain: isCorrection ? 20 : 10);
+    try {
+      await recordActivity(xpGain: isCorrection ? 20 : 10);
+    } on Object catch (e) {
+      debugPrint('Could not record comment XP activity: $e');
+    }
 
     // Best-effort push notifications via free Cloudflare Worker relay.
     final repliedAuthorId = replyTo?.authorId ?? '';
@@ -3459,16 +3480,26 @@ class PaliChatService {
         trimmed.length > 500) {
       return;
     }
-    await FirebaseFirestore.instance
-        .collection('pali_moments')
-        .doc(momentId)
-        .collection('comments')
-        .doc(commentId)
-        .update({
-          'text': trimmed,
-          'isCorrection': isCorrection,
-          'editedAt': FieldValue.serverTimestamp(),
-        });
+    final firestore = FirebaseFirestore.instance;
+    final momentRef = firestore.collection('pali_moments').doc(momentId);
+    final commentRef = momentRef.collection('comments').doc(commentId);
+    await firestore.runTransaction((tx) async {
+      final momentSnap = await tx.get(momentRef);
+      final commentSnap = await tx.get(commentRef);
+      if (!commentSnap.exists) return;
+      final wasCorrection = (commentSnap.data()?['isCorrection'] as bool?) ?? false;
+      tx.update(commentRef, {
+        'text': trimmed,
+        'isCorrection': isCorrection,
+        'editedAt': FieldValue.serverTimestamp(),
+      });
+      if (wasCorrection && !isCorrection && momentSnap.exists) {
+        final acceptedId = momentSnap.data()?['acceptedCommentId'] as String?;
+        if (acceptedId == commentId) {
+          tx.update(momentRef, {'acceptedCommentId': FieldValue.delete()});
+        }
+      }
+    });
   }
 
   static Future<void> deleteMomentComment({
@@ -3480,6 +3511,8 @@ class PaliChatService {
     final momentRef = firestore.collection('pali_moments').doc(momentId);
     final commentRef = momentRef.collection('comments').doc(commentId);
     await firestore.runTransaction((tx) async {
+      final commentSnap = await tx.get(commentRef);
+      if (!commentSnap.exists) return;
       final momentSnap = await tx.get(momentRef);
       tx.delete(commentRef);
       if (momentSnap.exists) {

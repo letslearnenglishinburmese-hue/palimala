@@ -1540,6 +1540,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('လေ့လာရေး'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('အကူအညီနှင့် အထွေထွေ'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(Drawer),
+        matching: find.byType(Scrollable),
+      ),
+    );
     expect(find.text('အကူအညီနှင့် အထွေထွေ'), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -1560,13 +1568,15 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pumpAndSettle();
-    await tester.drag(
-      find.descendant(
+    await tester.scrollUntilVisible(
+      find.text('အက်ပ်အကြောင်း'),
+      200,
+      scrollable: find.descendant(
         of: find.byType(Drawer),
-        matching: find.byType(ListView),
+        matching: find.byType(Scrollable),
       ),
-      const Offset(0, -180),
     );
+    await tester.ensureVisible(find.text('အက်ပ်အကြောင်း'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('အက်ပ်အကြောင်း'));
     await tester.pumpAndSettle();
