@@ -347,6 +347,132 @@ class PaliGameLevelEngine {
       explainMm: '“သဟ” (နှင့်အတူ) နှင့် တွဲသောပုဒ်သည် တတိယာဝိဘတ် “မိတ္တေန” ဖြစ်ရမည်။',
       explainEn: 'Saha governs the Instrumental case: mittena.',
     ),
+    GameMcqItem(
+      promptMm: '“ဒဒါတိ” (ပေးသည်) ကြိယာနှင့် တွဲသော လက်ခံသူ ဝိဘတ်အမှားကို ပြင်ပါ။',
+      promptEn: 'Fix the recipient case error with dadāti (gives).',
+      highlightMm: 'ဥပါသကော ဘိက္ခုံ ဒါနံ ဒဒါတိ။',
+      highlightEn: 'Upāsako bhikkhuṃ dānaṃ dadāti.',
+      optionsMm: [
+        'ဘိက္ခုံ → ဘိက္ခုဿ (စတုတ္ထီဝိဘတ်)',
+        'ဒါနံ → ဒါနေန',
+        'ဥပါသကော → ဥပါသကာ',
+        'ဒဒါတိ → ဒေန္တိ',
+      ],
+      optionsEn: [
+        'bhikkhuṃ → bhikkhussa (Dative)',
+        'dānaṃ → dānena',
+        'Upāsako → Upāsakā',
+        'dadāti → denti',
+      ],
+      correctIndex: 0,
+      explainMm: 'အလှူလက်ခံသူ (သမ္ပဒါန်) သည် စတုတ္ထီဝိဘတ် “ဘိက္ခုဿ” ဖြစ်ရမည်။',
+      explainEn: 'The recipient of giving takes the Dative case: bhikkhussa.',
+    ),
+    GameMcqItem(
+      promptMm: '“နိက္ခမတိ” (ထွက်ခွာသည်) နှင့် တွဲသော ဝိဘတ်အမှားကို ပြင်ပါ။',
+      promptEn: 'Fix the case error with nikkhamati (leaves/departs from).',
+      highlightMm: 'သော ဃရေ နိက္ခမတိ။',
+      highlightEn: 'So ghare nikkhamati.',
+      optionsMm: [
+        'ဃရေ → ဃရသ္မာ / ဃရမှာ (ပဉ္စမီဝိဘတ်)',
+        'ဃရေ → ဃရဿ',
+        'သော → တံ',
+        'နိက္ခမတိ → နိက္ခမာမိ',
+      ],
+      optionsEn: [
+        'ghare → gharasmā / gharamhā (Ablative)',
+        'ghare → gharassa',
+        'So → Taṃ',
+        'nikkhamati → nikkhamāmi',
+      ],
+      correctIndex: 0,
+      explainMm: 'ထွက်ခွာရာဌာန (အပါဒါန်) သည် ပဉ္စမီဝိဘတ် “ဃရသ္မာ / ဃရမှာ” ဖြစ်ရမည်။',
+      explainEn: 'Source of departure takes the Ablative case: gharasmā / gharamhā.',
+    ),
+    GameMcqItem(
+      promptMm: '“မာ” (မ-နှင့်) တားမြစ်စကားလုံးနှင့် တွဲသော ကြိယာအမှားကို ပြင်ပါ။',
+      promptEn: 'Fix the verb form used with prohibitive mā (do not).',
+      highlightMm: 'မာ ပါပံ ကရောတိ။',
+      highlightEn: 'Mā pāpaṃ karoti.',
+      optionsMm: [
+        'ကရောတိ → ကရောဟိ / ကရိ (တားမြစ်/အဇ္ဇတနီ)',
+        'ပါပံ → ပါပေါ',
+        'မာ → နော',
+        'ပါပံ → ပါပေန',
+      ],
+      optionsEn: [
+        'karoti → karohi / kari (prohibitive)',
+        'pāpaṃ → pāpo',
+        'Mā → No',
+        'pāpaṃ → pāpena',
+      ],
+      correctIndex: 0,
+      explainMm: '“မာ” နှင့်တွဲလျှင် ပဉ္စမီ/အဇ္ဇတနီ (ဥပမာ - ကရိ / ကရောဟိ) ကို သုံးရသည်။',
+      explainEn: 'Mā pairs with imperative/aorist forms like kari / karohi (not indicative karoti).',
+    ),
+    GameMcqItem(
+      promptMm: 'နပုလ္လိင် ဗဟုဝုစ်ကတ္တားနှင့် ကြိယာညီညွတ်မှုအမှားကို ပြင်ပါ။',
+      promptEn: 'Fix the verb agreement with a neuter plural subject.',
+      highlightMm: 'ဖလာနိ ရုက္ခသ္မာ ပတတိ။',
+      highlightEn: 'Phalāni rukkhasmā patati.',
+      optionsMm: [
+        'ပတတိ → ပတန္တိ (ဗဟုဝုစ်ကြိယာ)',
+        'ဖလာနိ → ဖလေန',
+        'ရုက္ခသ္မာ → ရုက္ခံ',
+        'ပတတိ → ပတာမိ',
+      ],
+      optionsEn: [
+        'patati → patanti (plural verb)',
+        'Phalāni → Phalena',
+        'rukkhasmā → rukkhaṃ',
+        'patati → patāmi',
+      ],
+      correctIndex: 0,
+      explainMm: '“ဖလာနိ” သည် ဗဟုဝုစ်ဖြစ်၍ ကြိယာ “ပတန္တိ” ဖြစ်ရမည်။',
+      explainEn: 'Plural neuter subject Phalāni requires plural verb patanti.',
+    ),
+    GameMcqItem(
+      promptMm: 'တည်နေရာပြ ဩကာသဝိဘတ်အမှားကို ပြင်ဆင်ပါ။',
+      promptEn: 'Fix the Locative case error showing location.',
+      highlightMm: 'ဘိက္ခု ဝိဟာရဿ ဝသတိ။',
+      highlightEn: 'Bhikkhu vihārassa vasati.',
+      optionsMm: [
+        'ဝိဟာရဿ → ဝိဟာရေ (သတ္တမီဝိဘတ်)',
+        'ဝိဟာရဿ → ဝိဟာရော',
+        'ဘိက္ခု → ဘိက္ခုံ',
+        'ဝသတိ → ဝသန္တိ',
+      ],
+      optionsEn: [
+        'vihārassa → vihāre (Locative)',
+        'vihārassa → vihāro',
+        'Bhikkhu → Bhikkhuṃ',
+        'vasati → vasanti',
+      ],
+      correctIndex: 0,
+      explainMm: 'နေထိုင်ရာအရပ် (ဩကာသ) သည် သတ္တမီဝိဘတ် “ဝိဟာရေ” ဖြစ်ရမည်။',
+      explainEn: 'Location with vasati takes the Locative case: vihāre.',
+    ),
+    GameMcqItem(
+      promptMm: 'ဒုတိယပုရိသ (သင်တို့) နှင့် တွဲသော ကြိယာအမှားကို ပြင်ဆင်ပါ။',
+      promptEn: 'Fix the 2nd person plural verb error.',
+      highlightMm: 'တုမှေ ဓမ္မံ ပဌန္တိ။',
+      highlightEn: 'Tumhe dhammaṃ paṭhanti.',
+      optionsMm: [
+        'ပဌန္တိ → ပဌထ (မဇ္ဈိမပုရိသ ဗဟုဝုစ်)',
+        'ပဌန္တိ → ပဌာမ',
+        'တုမှေ → မယံ',
+        'ဓမ္မံ → ဓမ္မေ',
+      ],
+      optionsEn: [
+        'paṭhanti → paṭhatha (2nd pl.)',
+        'paṭhanti → paṭhāma',
+        'Tumhe → Mayaṃ',
+        'dhammaṃ → dhamme',
+      ],
+      correctIndex: 0,
+      explainMm: '“တုမှေ” (သင်တို့) နှင့် တွဲသောကြိယာမှာ “ပဌထ” ဖြစ်ရမည်။',
+      explainEn: '2nd person plural Tumhe requires the -tha ending: paṭhatha.',
+    ),
   ];
 
   /// Builds all progressive levels for a given [tier] (0 = Beginner, 1 = Intermediate, 2 = Advanced).
@@ -867,18 +993,71 @@ class PaliGameLevelEngine {
     required bool listenMode,
     required Random rng,
   }) {
+    bool isSentenceLike(VocabItem v) {
+      final mm = v.translateMm.trim();
+      final en = v.translateEn.trim();
+      return mm.endsWith('။') ||
+          mm.endsWith('?') ||
+          en.endsWith('?') ||
+          en.endsWith('!');
+    }
+
+    String posTag(VocabItem v) {
+      final p = v.paliMm.trim();
+      if (p.contains('(ပု') || p.contains('(ထီ') || p.contains('(န')) {
+        return 'noun';
+      }
+      if (v.translateMm.trim().endsWith('သည်။') ||
+          v.translateMm.trim().endsWith('သည်')) {
+        return 'verb';
+      }
+      if (isSentenceLike(v)) return 'sentence';
+      return 'other';
+    }
+
     final items = <GameMcqItem>[];
     for (final word in slice) {
-      final distractors = fullPool
+      final targetSent = isSentenceLike(word);
+      final targetPos = posTag(word);
+      final baseCandidates = fullPool
           .where(
             (w) =>
                 w.paliRoman != word.paliRoman &&
-                w.translateMm != word.translateMm &&
-                w.translateEn != word.translateEn,
+                w.translateMm.trim() != word.translateMm.trim() &&
+                w.translateEn.trim() != word.translateEn.trim(),
           )
+          .toList();
+
+      // Prefer distractors matching the same POS / word-vs-sentence shape so
+      // single nouns never get full-sentence distractors like "Have a safe trip!".
+      final samePos = baseCandidates
+          .where((w) => isSentenceLike(w) == targetSent && posTag(w) == targetPos)
           .toList()
         ..shuffle(rng);
-      final choices = [word, ...distractors.take(3)]..shuffle(rng);
+      final sameShape = baseCandidates
+          .where((w) => isSentenceLike(w) == targetSent && posTag(w) != targetPos)
+          .toList()
+        ..shuffle(rng);
+      final fallback = baseCandidates
+          .where((w) => isSentenceLike(w) != targetSent)
+          .toList()
+        ..shuffle(rng);
+
+      final distractors = <VocabItem>[];
+      final seenMm = <String>{word.translateMm.trim()};
+      final seenEn = <String>{word.translateEn.trim()};
+      for (final pool in [samePos, sameShape, fallback]) {
+        for (final cand in pool) {
+          if (distractors.length >= 3) break;
+          final mm = cand.translateMm.trim();
+          final en = cand.translateEn.trim();
+          if (seenMm.add(mm) && seenEn.add(en)) {
+            distractors.add(cand);
+          }
+        }
+      }
+
+      final choices = [word, ...distractors]..shuffle(rng);
       final correctIdx = choices.indexOf(word);
       items.add(
         GameMcqItem(
@@ -920,13 +1099,23 @@ class PaliGameLevelEngine {
       final answerMm = _stripPunctuation(tokensMm[blankIdx]);
       final answerRoman = _stripPunctuation(tokensRoman[blankIdx]);
 
+      String maskTokenPreservingPunct(String token) {
+        final match = RegExp(
+          r'^([“"\(]*)([^.,;!?“”"()။၊—–]+)([.,;!?“”"()။၊—–]*)$',
+        ).firstMatch(token);
+        if (match == null) return '______';
+        return '${match.group(1)}______${match.group(3)}';
+      }
+
       final maskedMm = [
         for (var i = 0; i < tokensMm.length; i++)
-          i == blankIdx ? '______' : tokensMm[i],
+          i == blankIdx ? maskTokenPreservingPunct(tokensMm[i]) : tokensMm[i],
       ].join(' ');
       final maskedRoman = [
         for (var i = 0; i < tokensRoman.length; i++)
-          i == blankIdx ? '______' : tokensRoman[i],
+          i == blankIdx
+              ? maskTokenPreservingPunct(tokensRoman[i])
+              : tokensRoman[i],
       ].join(' ');
 
       final pairs = <(String, String)>[(answerMm, answerRoman)];
@@ -986,63 +1175,71 @@ class PaliGameLevelEngine {
 
     final items = <GameMcqItem>[];
     for (final p in paradigms) {
-      final usable = [
-        p.rows[0], // Nom
-        p.rows[2], // Inst
-        p.rows[3], // Dat
-        p.rows[6], // Loc
-      ];
-      for (final row in usable) {
-        final formMm = row.sgMm.split('/').first.trim();
-        final formRoman = row.sgRoman.split('/').first.trim();
+      // Include ALL 8 cases and BOTH singular (ဧကဝုစ်) and plural (ဗဟုဝုစ်)
+      // so learners must genuinely recognize both case and number.
+      for (final row in p.rows) {
+        for (final isPlural in const [false, true]) {
+          final formMm = (isPlural ? row.plMm : row.sgMm)
+              .split('/')
+              .first
+              .trim();
+          final formRoman = (isPlural ? row.plRoman : row.sgRoman)
+              .split('/')
+              .first
+              .trim();
+          if (formMm.isEmpty || formRoman.isEmpty) continue;
 
-        final target = (
-          labelMm: '${row.nameMm} ဧကဝုစ်',
-          labelEn: '${row.nameEn} sg.',
-        );
+          final numLabelMm = isPlural ? 'ဗဟုဝုစ်' : 'ဧကဝုစ်';
+          final numLabelEn = isPlural ? 'pl.' : 'sg.';
+          final target = (
+            labelMm: '${row.nameMm} $numLabelMm',
+            labelEn: '${row.nameEn} $numLabelEn',
+          );
 
-        // Exclude EVERY case+number whose declension form matches the asked
-        // word (e.g., kaññāya matches Inst/Dat/Abl/Gen/Loc sg., phalaṃ matches
-        // Nom/Acc sg., phalassa matches Dat/Gen sg.) so exactly ONE option is
-        // grammatically correct.
-        final candidates = <({String labelMm, String labelEn})>[];
-        for (final other in p.rows) {
-          final sgMmForms = splitForms(other.sgMm);
-          final sgRoForms = splitForms(other.sgRoman);
-          if (other.nameEn != row.nameEn &&
-              !sgMmForms.contains(formMm) &&
-              !sgRoForms.contains(formRoman)) {
-            candidates.add((
-              labelMm: '${other.nameMm} ဧကဝုစ်',
-              labelEn: '${other.nameEn} sg.',
-            ));
+          // Exclude EVERY case+number whose declension form matches the asked
+          // word (e.g., kaññāya matches Inst/Dat/Abl/Gen/Loc sg., phalaṃ matches
+          // Nom/Acc sg., phalassa matches Dat/Gen sg., kaññā matches Nom/Acc/Voc pl.)
+          // so EXACTLY ONE option is grammatically correct.
+          final candidates = <({String labelMm, String labelEn})>[];
+          for (final other in p.rows) {
+            final sgMmForms = splitForms(other.sgMm);
+            final sgRoForms = splitForms(other.sgRoman);
+            if (!sgMmForms.contains(formMm) && !sgRoForms.contains(formRoman)) {
+              final cand = (
+                labelMm: '${other.nameMm} ဧကဝုစ်',
+                labelEn: '${other.nameEn} sg.',
+              );
+              if (cand.labelMm != target.labelMm) candidates.add(cand);
+            }
+            final plMmForms = splitForms(other.plMm);
+            final plRoForms = splitForms(other.plRoman);
+            if (!plMmForms.contains(formMm) && !plRoForms.contains(formRoman)) {
+              final cand = (
+                labelMm: '${other.nameMm} ဗဟုဝုစ်',
+                labelEn: '${other.nameEn} pl.',
+              );
+              if (cand.labelMm != target.labelMm) candidates.add(cand);
+            }
           }
-          final plMmForms = splitForms(other.plMm);
-          final plRoForms = splitForms(other.plRoman);
-          if (!plMmForms.contains(formMm) && !plRoForms.contains(formRoman)) {
-            candidates.add((
-              labelMm: '${other.nameMm} ဗဟုဝုစ်',
-              labelEn: '${other.nameEn} pl.',
-            ));
-          }
+          if (candidates.length < 3) continue;
+          candidates.shuffle(rng);
+          final choices = [target, ...candidates.take(3)]..shuffle(rng);
+          final correctIdx = choices.indexOf(target);
+          items.add(
+            GameMcqItem(
+              promptMm: '${p.chipLabelMm} (${p.karantaMm}) ၏ အောက်ပါရုပ်သည် မည်သည့်ဝိဘတ်နည်း?',
+              promptEn: 'Which case is this form of ${p.chipLabelEn}?',
+              highlightMm: formMm,
+              highlightEn: formRoman,
+              speakRoman: formRoman,
+              optionsMm: choices.map((c) => c.labelMm).toList(),
+              optionsEn: choices.map((c) => c.labelEn).toList(),
+              correctIndex: correctIdx,
+              explainMm: '$formMm = ${target.labelMm} (${row.meaningMm})',
+              explainEn: '$formRoman = ${target.labelEn} (${row.meaningEn})',
+            ),
+          );
         }
-        candidates.shuffle(rng);
-        final choices = [target, ...candidates.take(3)]..shuffle(rng);
-        final correctIdx = choices.indexOf(target);
-        items.add(
-          GameMcqItem(
-            promptMm: '${p.chipLabelMm} (${p.karantaMm}) ၏ အောက်ပါရုပ်သည် မည်သည့်ဝိဘတ်နည်း?',
-            promptEn: 'Which case is this form of ${p.chipLabelEn}?',
-            highlightMm: formMm,
-            highlightEn: formRoman,
-            speakRoman: formRoman,
-            optionsMm: choices.map((c) => c.labelMm).toList(),
-            optionsEn: choices.map((c) => c.labelEn).toList(),
-            correctIndex: correctIdx,
-            explainMm: '$formMm = ${target.labelMm} (${row.meaningMm})',
-            explainEn: '$formRoman = ${target.labelEn} (${row.meaningEn})',
-          ),
-        );
       }
     }
     items.shuffle(rng);
