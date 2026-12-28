@@ -98,6 +98,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   String? _cachedDmRoomId;
   Stream<DmRoomSummary?>? _cachedDmRoomStream;
   bool _forcedSignOutQueued = false;
+  bool _promptedLegacyPaliName = false;
 
   void _clearCachedRoomStreams() {
     _cachedMessagesKey = null;
@@ -441,9 +442,50 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     });
     if (!_needsOnboarding) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _consumePendingChatNotification();
+        if (!mounted) return;
+        _consumePendingChatNotification();
+        _maybePromptLegacyPaliName();
       });
     }
+  }
+
+  Future<void> _maybePromptLegacyPaliName() async {
+    if (_promptedLegacyPaliName || !mounted) return;
+    if (!PaliChatService.hasVerifiedEmailSession) return;
+    final current = (_displayName ?? '').trim();
+    if (current.isEmpty) return;
+    if (PaliNameHelper.validatePaliName(current).isValid) return;
+    _promptedLegacyPaliName = true;
+    final isMm = widget.isMyanmar;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dlgCtx) => AlertDialog(
+        title: Text(
+          isMm
+              ? 'ပါဠိနာမည် ပြောင်းလဲပေးပါ'
+              : 'Update to a Pāḷi display name',
+        ),
+        content: Text(
+          isMm
+              ? 'နိုင်ငံတကာအသုံးပြုသူများအားလုံး ဖတ်ရှုနိုင်စေရန် အကောင့်နာမည်ကို ပါဠိနာမည်စစ်စစ်ဖြင့်သာ ထားရှိရန် သတ်မှတ်လိုက်ပါသည်။ (“$current” ကို ပါဠိနာမည်သစ်သို့ ပြောင်းလဲပေးပါ။)'
+              : 'Pali Bank now requires pure Pāḷi display names so learners worldwide can read them in both scripts. Please update “$current” to a pure Pāḷi name.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dlgCtx),
+            child: Text(isMm ? 'နောက်မှ' : 'Later'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              Navigator.pop(dlgCtx);
+              await _openChatProfile();
+            },
+            child: Text(isMm ? 'အခု ပြောင်းမည်' : 'Update now'),
+          ),
+        ],
+      ),
+    );
   }
 
   String _friendlyChatError(Object error, bool isMm) {

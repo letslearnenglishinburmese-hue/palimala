@@ -14,7 +14,7 @@ rules_version = '2';
 // Collection: user_profiles
 // Document ID: {userId} (Firebase Auth UID)
 // Fields:
-//   - displayName: string (required, 1..80 chars)
+//   - displayName: string (required, 2..50 chars on create or when modified; pure Myanmar/Roman Pāḷi via isValidPaliDisplayName; legacy values up to 80 chars preserved when unchanged)
 //   - searchName: string (required, 1..80 chars)
 //   - paliLevel: string (required, in ['vidu', 'mahavidu', 'aggamahavidu', 'pandita', 'mahapandita', 'aggamahapandita', 'beginner', 'intermediate', 'advanced']; create restricted to ['vidu', 'mahavidu', 'aggamahavidu', 'pandita']; update allows same tier or +1 tier with >= 30d exam cooldown; Super Admin can set any valid level)
 //   - allowDm: bool (required)
@@ -413,6 +413,21 @@ service cloud.firestore {
         && data.displayName.size() <= 80
         && data.updatedAt == request.time
         && (!('allowDm' in data) || data.allowDm is bool);
+    }
+
+    // Validates a Pāḷi-only display name for user_profiles, mirroring
+    // PaliNameHelper: 2..50 chars, pure Myanmar or Roman Pāḷi script, no
+    // digits/symbols, and no leading honorific prefixes. Uses literal UTF-8
+    // ranges (e.g. ၀-၉) and full-string anchors for strict RE2 compatibility.
+    function isValidPaliDisplayName(name) {
+      return name is string
+        && name.size() >= 2
+        && name.size() <= 50
+        && isPaliChatText(name)
+        && !name.matches('(?s).*[0-9၀-၉@#\\$%\\^&\\*\\(\\)_\\+=\\[\\]\\{\\};:"<>,\\.\\?/\\\\|`~!\\-–—·•].*')
+        && !name.matches('(?s)^(အရှင်|ရှင်|ဆရာတော်ကြီး|ဆရာတော်|ဆရာလေး|သီလရှင်|သာမဏေ|ဦး|ဒေါ်|မောင်|ကို|မ\\s+).*')
+        && !name.matches('(?is)^(ven\\.?|venerable|ashin|sayadaw|sayalay|s[aā]ma[nṇ]era|bhikkhu|bhante|sister|nun|thilashin|s[iī]lashin|maung|daw|mr\\.?|mrs\\.?|ms\\.?|u|ko)\\s+.*')
+        && !name.matches('(?is)^(ven|mr|mrs|ms)\\..*');
     }
 
     function isValidUserProfile(data) {
@@ -1088,12 +1103,15 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if isOwner(userId)
         && isValidUserProfile(request.resource.data)
+        && isValidPaliDisplayName(request.resource.data.displayName)
         && isValidPaliLevelOnCreate(request.resource.data)
         && isValidXpAndStreakOnCreate(request.resource.data)
         && isExamTimestampValidOnCreate();
       allow update: if (
           isOwner(userId)
           && isValidUserProfile(request.resource.data)
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['displayName'])
+            || isValidPaliDisplayName(request.resource.data.displayName))
           && isValidPaliLevelOnUpdate()
           && isValidXpAndStreakOnUpdate(request.resource.data)
           && isUserRoleImmutableOnceSet()

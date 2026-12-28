@@ -14,8 +14,13 @@ import 'pali_chat_onboarding_screen.dart';
 /// Dedicated Telegram-style profile & chat settings screen for Pāḷi Chat.
 class ChatProfileScreen extends StatefulWidget {
   final bool isMyanmar;
+  final bool requireVerifiedEmail;
 
-  const ChatProfileScreen({super.key, required this.isMyanmar});
+  const ChatProfileScreen({
+    super.key,
+    required this.isMyanmar,
+    this.requireVerifiedEmail = false,
+  });
 
   @override
   State<ChatProfileScreen> createState() => _ChatProfileScreenState();
@@ -33,7 +38,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
 
   final _nameController = TextEditingController();
   final _bioController = TextEditingController();
-  String _loadedRawName = '';
   bool _loading = true;
   bool _saving = false;
   bool _allowDm = true;
@@ -118,7 +122,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     final stats = await PaliChatService.getChatStats();
     final progress = await PaliChatService.getStreakAndXp();
     if (!mounted) return;
-    _loadedRawName = (name ?? '').trim();
     _nameController.text = _formatProfileName(name ?? '');
     _bioController.text = _formatProfileBio(bio ?? '');
     setState(() {
@@ -149,9 +152,25 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
     });
   }
 
+  bool get _needsVerifiedSignIn =>
+      (widget.requireVerifiedEmail || PaliChatService.isFirebaseReady) &&
+      !PaliChatService.hasVerifiedEmailSession;
+
   Future<void> _saveProfile() async {
     final isMm = widget.isMyanmar;
-    final name = _nameController.text.trim();
+    if (_needsVerifiedSignIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'အီးမေးလ်အကောင့် အတည်ပြုဝင်ရောက်ပြီးမှ ပရိုဖိုင် သိမ်းဆည်းနိုင်ပါသည်။'
+                : 'Please sign in with a verified email account to save your profile.',
+          ),
+        ),
+      );
+      return;
+    }
+    final name = _nameController.text.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -162,20 +181,13 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       );
       return;
     }
-    // Enforce pure Pāḷi name rules for newly entered or changed names,
-    // while grandfathering existing legacy tester names when unchanged.
-    final unchangedLegacy =
-        _loadedRawName.isNotEmpty &&
-        !PaliNameHelper.isPurePaliName(_loadedRawName) &&
-        name == _formatProfileName(_loadedRawName);
-    if (!unchangedLegacy) {
-      final check = PaliNameHelper.validatePaliName(name);
-      if (!check.isValid) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(isMm ? check.reasonMm : check.reasonEn)),
-        );
-        return;
-      }
+    // Strictly enforce pure Pāḷi display names for everyone (no legacy bypass).
+    final check = PaliNameHelper.validatePaliName(name);
+    if (!check.isValid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(isMm ? check.reasonMm : check.reasonEn)),
+      );
+      return;
     }
     setState(() => _saving = true);
     await PaliChatService.setSavedDisplayName(name);
@@ -982,21 +994,81 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
       appBar: AppBar(
         title: Text(isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
         actions: [
-          FilledButton(
-            onPressed: _saving || _loading ? null : _saveProfile,
-            child: _saving
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(isMm ? 'သိမ်းမည်' : 'Save'),
-          ),
+          if (!_needsVerifiedSignIn)
+            FilledButton(
+              onPressed: _saving || _loading ? null : _saveProfile,
+              child: _saving
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(isMm ? 'သိမ်းမည်' : 'Save'),
+            ),
           const SizedBox(width: 12),
         ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
+          : _needsVerifiedSignIn
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.lock_outline_rounded,
+                      size: 52,
+                      color: colors.primary,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      isMm
+                          ? 'ပရိုဖိုင် ပြင်ဆင်ရန် အီးမေးလ်အကောင့် ဝင်ပါ'
+                          : 'Sign in with email to manage your profile',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      isMm
+                          ? 'ပါဠိစကားပြောခန်းနှင့် ပို့စ်များတွင် အသုံးပြုရန် အတည်ပြုပြီး အီးမေးလ်အကောင့်ဖြင့် ဝင်ရောက်ပေးပါ။'
+                          : 'Please register or sign in with a verified email account to create and edit your Pali Bank profile.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: () async {
+                        final ok = await Navigator.of(context).push<bool>(
+                          MaterialPageRoute<bool>(
+                            builder: (routeCtx) => PaliChatOnboardingScreen(
+                              initialMyanmar: isMm,
+                              onCompleted: () =>
+                                  Navigator.of(routeCtx).pop(true),
+                              onExit: () => Navigator.of(routeCtx).pop(false),
+                            ),
+                          ),
+                        );
+                        if (ok == true && mounted) {
+                          setState(() => _loading = true);
+                          await _loadProfile();
+                        }
+                      },
+                      icon: const Icon(Icons.login_rounded),
+                      label: Text(
+                        isMm ? 'အကောင့်ဝင်ရန် / ဖွင့်ရန်' : 'Sign in / Register',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -1296,6 +1368,22 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                         ),
                       ),
                     ),
+                    if (_avatarPhotoUrl == null || _avatarPhotoUrl!.isEmpty) ...[
+                      const SizedBox(height: 4),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          isMm
+                              ? 'ဓာတ်ပုံတင်ခြင်းမှာ မဖြစ်မနေမဟုတ်ပါ — မတင်လိုပါက အောက်မှ ပါဠိ Icon Avatar များ ရွေးနိုင်ပါသည်။ (ပုံထည့်ထားလျှင် မိတ်ဆွေများ ပိုမှတ်မိလွယ်ပါမည်။)'
+                              : 'Photo is optional — add one so friends recognize you, or pick a Pāḷi icon avatar below.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 10),
                   ],
                   Center(
@@ -1421,10 +1509,6 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                   builder: (_) {
                     final raw = _nameController.text.trim();
                     if (raw.isEmpty) return const SizedBox.shrink();
-                    final isLegacyUnchanged =
-                        _loadedRawName.isNotEmpty &&
-                        !PaliNameHelper.isPurePaliName(_loadedRawName) &&
-                        raw == _formatProfileName(_loadedRawName);
                     final check = PaliNameHelper.validatePaliName(raw);
                     if (!check.isValid) {
                       return Padding(
@@ -1433,19 +1517,11 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              isLegacyUnchanged
-                                  ? (isMm
-                                        ? 'နိုင်ငံတကာအသုံးပြုသူများ ဖတ်နိုင်စေရန် ပါဠိနာမည်သို့ ပြောင်းလဲနိုင်ပါသည်။'
-                                        : 'Tip: Update to a pure Pāḷi name so learners worldwide can read it in both scripts.')
-                                  : (isMm ? check.reasonMm : check.reasonEn),
+                              isMm ? check.reasonMm : check.reasonEn,
                               style: TextStyle(
                                 fontSize: 12,
-                                color: isLegacyUnchanged
-                                    ? colors.onSurfaceVariant
-                                    : colors.error,
-                                fontWeight: isLegacyUnchanged
-                                    ? FontWeight.w500
-                                    : FontWeight.w600,
+                                color: colors.error,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             if (check.suggestedClean != null) ...[

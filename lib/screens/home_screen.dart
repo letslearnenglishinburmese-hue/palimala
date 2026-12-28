@@ -25,6 +25,7 @@ import 'flashcard_screen.dart';
 import 'grammar_reference_screen.dart';
 import 'pali_admin_console_screen.dart';
 import 'pali_ai_checker_screen.dart';
+import 'pali_chat_onboarding_screen.dart';
 import 'pali_chat_screen.dart';
 import 'pali_game_arena_screen.dart';
 import 'pali_practice_lab_screen.dart';
@@ -323,9 +324,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _openProfileFromAppBar(bool isMm) async {
+    if (!PaliChatService.hasVerifiedEmailSession) {
+      await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (routeContext) => PaliChatOnboardingScreen(
+            initialMyanmar: isMm,
+            onCompleted: () => Navigator.of(routeContext).pop(true),
+            onExit: () => Navigator.of(routeContext).pop(false),
+          ),
+        ),
+      );
+      if (!mounted) return;
+      await _loadDailyGoalSummary();
+      return;
+    }
     await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => ChatProfileScreen(isMyanmar: isMm),
+        builder: (_) => ChatProfileScreen(
+          isMyanmar: isMm,
+          requireVerifiedEmail: true,
+        ),
       ),
     );
     if (!mounted) return;
@@ -3912,17 +3930,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           Padding(
                             padding: const EdgeInsets.only(right: 10),
                             child: Tooltip(
-                              message: isMm ? 'ပရိုဖိုင်' : 'Profile',
+                              message: PaliChatService.hasVerifiedEmailSession
+                                  ? (isMm ? 'ပရိုဖိုင်' : 'Profile')
+                                  : (isMm ? 'အကောင့်ဝင်ရန်' : 'Sign in'),
                               child: InkWell(
                                 key: const Key('home_appbar_profile_button'),
                                 customBorder: const CircleBorder(),
                                 onTap: () => _openProfileFromAppBar(isMm),
                                 child: Padding(
                                   padding: const EdgeInsets.all(2),
-                                  child: (_profileName != null &&
-                                          _profileName!.trim().isNotEmpty) ||
-                                      (_avatarPhotoUrl != null &&
-                                          _avatarPhotoUrl!.isNotEmpty)
+                                  child: PaliChatService
+                                              .hasVerifiedEmailSession &&
+                                          ((_profileName != null &&
+                                                  _profileName!
+                                                      .trim()
+                                                      .isNotEmpty) ||
+                                              (_avatarPhotoUrl != null &&
+                                                  _avatarPhotoUrl!.isNotEmpty))
                                       ? buildPaliAvatar(
                                           context: context,
                                           name: _profileName ?? 'P',
