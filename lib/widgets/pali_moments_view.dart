@@ -822,7 +822,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
   int _streamEpoch = 0;
   int _cachedMomentsLimit = -1;
   int _cachedStreamEpoch = -1;
-  Stream<Set<String>>? _followingStream;
+  Stream<List<FriendRelation>>? _friendRelStream;
   Stream<Set<String>>? _friendStream;
   Stream<List<PaliMoment>>? _momentsStream;
   final TextEditingController _searchController = TextEditingController();
@@ -834,7 +834,7 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
   void _ensureStreams() {
     if (_cachedStreamEpoch != _streamEpoch) {
       _cachedStreamEpoch = _streamEpoch;
-      _followingStream = PaliChatService.watchFollowingUids();
+      _friendRelStream = PaliChatService.watchMyFriendRelations();
       _friendStream = PaliChatService.watchFriendUids();
       _cachedMomentsLimit = -1;
     }
@@ -1068,21 +1068,78 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
     );
   }
 
-  Future<void> _handleToggleFriend({
+  Future<void> _handleFriendAction({
     required String targetUid,
     required String targetName,
-    required bool currentlyFriend,
+    required FriendRelation? relation,
+    required String myUid,
     required bool isMm,
   }) async {
-    if (currentlyFriend) {
+    if (!PaliChatService.hasVerifiedEmailSession) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'သူငယ်ချင်းထည့်ရန် အီးမေးလ်အကောင့်ဖြင့် ဦးစွာ ဝင်ရောက်ပါ။'
+                : 'Please sign in with your email account to add friends.',
+          ),
+        ),
+      );
+      return;
+    }
+    try {
+      final shownName = widget.formatName(targetName);
+      if (relation == null) {
+        await PaliChatService.sendFriendRequest(targetUid);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? '$shownName ထံ သူငယ်ချင်းတောင်းဆိုမှု ပို့ပြီးပါပြီ (သူငယ်ချင်းစာရင်း → တောင်းဆို တွင် ကြည့်နိုင်သည်)။'
+                  : 'Friend request sent to $shownName.',
+            ),
+          ),
+        );
+        return;
+      }
+      if (relation.isIncomingFor(myUid)) {
+        await PaliChatService.acceptFriendRequest(relation.pairId);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? '$shownName ကို သူငယ်ချင်းအဖြစ် လက်ခံပြီးပါပြီ။'
+                  : 'You are now friends with $shownName!',
+            ),
+          ),
+        );
+        return;
+      }
+      if (relation.isOutgoingFor(myUid)) {
+        await PaliChatService.removeFriendOrRequest(relation.pairId);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isMm
+                  ? '$shownName ထံ ပို့ထားသော တောင်းဆိုမှုကို ပယ်ဖျက်ပြီးပါပြီ။'
+                  : 'Cancelled friend request to $shownName.',
+            ),
+          ),
+        );
+        return;
+      }
+      // Accepted friend → confirm before unfriending
       final confirm = await showDialog<bool>(
         context: context,
         builder: (dlgCtx) => AlertDialog(
-          title: Text(isMm ? 'မိတ်ဆွေဖြုတ်မည်လား?' : 'Unfriend?'),
+          title: Text(isMm ? 'သူငယ်ချင်းဖြုတ်မည်လား?' : 'Unfriend?'),
           content: Text(
             isMm
-                ? '${widget.formatName(targetName)} ကို မိတ်ဆွေစာရင်းမှ ဖြုတ်မည်လား?'
-                : 'Remove ${widget.formatName(targetName)} from your friends list?',
+                ? '$shownName ကို သူငယ်ချင်းစာရင်းမှ ဖြုတ်မည်လား?'
+                : 'Remove $shownName from your friends list?',
           ),
           actions: [
             TextButton(
@@ -1097,22 +1154,29 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
         ),
       );
       if (confirm != true) return;
-    }
-    final added = await PaliChatService.toggleFollowUser(targetUid);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          added
-              ? (isMm
-                    ? '${widget.formatName(targetName)} ကို မိတ်ဆွေအဖြစ် ထည့်ပြီးပါပြီ (သူ၏ပို့စ်များကို ဦးစားပေးပြပါမည်)။'
-                    : 'Added ${widget.formatName(targetName)} as Friend (posts prioritized).')
-              : (isMm
-                    ? '${widget.formatName(targetName)} ကို မိတ်ဆွေစာရင်းမှ ဖြုတ်ပြီးပါပြီ။'
-                    : 'Unfriended ${widget.formatName(targetName)}.'),
+      await PaliChatService.removeFriendOrRequest(relation.pairId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? '$shownName ကို သူငယ်ချင်းစာရင်းမှ ဖြုတ်ပြီးပါပြီ။'
+                : 'Unfriended $shownName.',
+          ),
         ),
-      ),
-    );
+      );
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isMm
+                ? 'လုပ်ဆောင်၍ မရပါ။ ပြန်ကြိုးစားပါ။'
+                : 'Action failed. Please try again.',
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _shareMoment(PaliMoment m, bool isMm) async {
@@ -2333,18 +2397,26 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
           ),
         ),
         Expanded(
-          child: StreamBuilder<Set<String>>(
-            stream: _followingStream,
-                builder: (context, followSnap) {
-                  final followingUids = followSnap.data ?? const <String>{};
-                  return StreamBuilder<Set<String>>(
-                    stream: _friendStream,
-                    builder: (context, friendSnap) {
-                      final dmFriendUids = friendSnap.data ?? const <String>{};
-                      final friendUids = <String>{
-                        ...dmFriendUids,
-                        ...followingUids,
-                      };
+          child: StreamBuilder<List<FriendRelation>>(
+            stream: _friendRelStream,
+            builder: (context, relSnap) {
+              final relations = relSnap.data ?? const <FriendRelation>[];
+              final myUidVal = myUid ?? '';
+              final relByOther = <String, FriendRelation>{
+                for (final r in relations) r.otherUid(myUidVal): r,
+              };
+              final acceptedFriendUids = <String>{
+                for (final r in relations)
+                  if (r.isAccepted) r.otherUid(myUidVal),
+              };
+              return StreamBuilder<Set<String>>(
+                stream: _friendStream,
+                builder: (context, friendSnap) {
+                  final dmFriendUids = friendSnap.data ?? const <String>{};
+                  final friendUids = <String>{
+                    ...dmFriendUids,
+                    ...acceptedFriendUids,
+                  };
                       final canModerate =
                           widget.isAdmin || PaliChatService.isSuperAdmin;
                       return StreamBuilder<List<PaliMoment>>(
@@ -2407,13 +2479,13 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                         return friendUids.contains(m.authorId);
                       }).toList();
 
-                      // Priority feed: 1) Featured, 2) Added Friends/Following, 3) Others
+                      // Priority feed: 1) Featured, 2) Mutual Friends, 3) Others
                       visible.sort((a, b) {
                         if (a.isFeatured != b.isFeatured) {
                           return a.isFeatured ? -1 : 1;
                         }
-                        final aPrior = followingUids.contains(a.authorId);
-                        final bPrior = followingUids.contains(b.authorId);
+                        final aPrior = acceptedFriendUids.contains(a.authorId);
+                        final bPrior = acceptedFriendUids.contains(b.authorId);
                         if (aPrior != bPrior) {
                           return aPrior ? -1 : 1;
                         }
@@ -2638,34 +2710,57 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                       ],
                                     ),
                                   ),
-                                  if (!isMine &&
-                                      m.authorId.isNotEmpty &&
-                                      !followingUids.contains(m.authorId))
-                                    TextButton(
-                                      style: TextButton.styleFrom(
-                                        visualDensity: VisualDensity.compact,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 2,
-                                        ),
-                                        minimumSize: Size.zero,
-                                        tapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
-                                      ),
-                                      onPressed: () => _handleToggleFriend(
-                                        targetUid: m.authorId,
-                                        targetName: m.authorName,
-                                        currentlyFriend: false,
-                                        isMm: isMm,
-                                      ),
-                                      child: Text(
-                                        isMm ? '+ မိတ်ဆွေ' : '+ Add',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w700,
-                                          color: colors.primary,
-                                        ),
-                                      ),
+                                  if (!isMine && m.authorId.isNotEmpty)
+                                    Builder(
+                                      builder: (_) {
+                                        final rel = relByOther[m.authorId];
+                                        if (rel != null && rel.isAccepted) {
+                                          return const SizedBox.shrink();
+                                        }
+                                        final isIncoming =
+                                            rel != null &&
+                                            rel.isIncomingFor(myUidVal);
+                                        final isOutgoing =
+                                            rel != null &&
+                                            rel.isOutgoingFor(myUidVal);
+                                        final label = isIncoming
+                                            ? (isMm ? 'လက်ခံရန်' : 'Accept')
+                                            : isOutgoing
+                                            ? (isMm
+                                                  ? 'တောင်းဆိုပြီး'
+                                                  : 'Requested')
+                                            : (isMm ? '+ မိတ်ဆွေ' : '+ Add');
+                                        return TextButton(
+                                          style: TextButton.styleFrom(
+                                            visualDensity:
+                                                VisualDensity.compact,
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                              vertical: 2,
+                                            ),
+                                            minimumSize: Size.zero,
+                                            tapTargetSize: MaterialTapTargetSize
+                                                .shrinkWrap,
+                                          ),
+                                          onPressed: () => _handleFriendAction(
+                                            targetUid: m.authorId,
+                                            targetName: m.authorName,
+                                            relation: rel,
+                                            myUid: myUidVal,
+                                            isMm: isMm,
+                                          ),
+                                          child: Text(
+                                            label,
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w700,
+                                              color: isOutgoing
+                                                  ? colors.onSurfaceVariant
+                                                  : colors.primary,
+                                            ),
+                                          ),
+                                        );
+                                      },
                                     ),
                                   PopupMenuButton<String>(
                                     padding: EdgeInsets.zero,
@@ -2688,10 +2783,11 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                           );
                                           break;
                                         case 'unfriend':
-                                          await _handleToggleFriend(
+                                          await _handleFriendAction(
                                             targetUid: m.authorId,
                                             targetName: m.authorName,
-                                            currentlyFriend: true,
+                                            relation: relByOther[m.authorId],
+                                            myUid: myUidVal,
                                             isMm: isMm,
                                           );
                                           break;
@@ -2731,7 +2827,9 @@ class _PaliMomentsViewState extends State<PaliMomentsView> {
                                     },
                                     itemBuilder: (menuCtx) => [
                                       if (!isMine &&
-                                          followingUids.contains(m.authorId))
+                                          acceptedFriendUids.contains(
+                                            m.authorId,
+                                          ))
                                         PopupMenuItem(
                                           value: 'unfriend',
                                           child: Row(

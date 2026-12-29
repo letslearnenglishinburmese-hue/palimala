@@ -627,11 +627,19 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   void _trackUnreadRoom(
     ChatScope scope,
     String roomId,
-    DateTime lastMessageAt,
-  ) {
+    DateTime lastMessageAt, {
+    String? lastSenderId,
+    bool emptyOwnInitiated = false,
+  }) {
     final key = PaliChatService.roomReadKey(scope, roomId);
     _unreadTrackedKeys[key] = lastMessageAt;
-    if (_isRoomUnread(scope, roomId, lastMessageAt)) {
+    if (_isRoomUnread(
+      scope,
+      roomId,
+      lastMessageAt,
+      lastSenderId: lastSenderId,
+      emptyOwnInitiated: emptyOwnInitiated,
+    )) {
       _knownUnreadKeys.add(key);
     } else {
       _knownUnreadKeys.remove(key);
@@ -661,7 +669,23 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     );
   }
 
-  bool _isRoomUnread(ChatScope scope, String roomId, DateTime lastMessageAt) {
+  bool _isRoomUnread(
+    ChatScope scope,
+    String roomId,
+    DateTime lastMessageAt, {
+    String? lastSenderId,
+    bool emptyOwnInitiated = false,
+  }) {
+    final myUid = PaliChatService.currentUid ?? '';
+    if (lastSenderId != null &&
+        lastSenderId.isNotEmpty &&
+        myUid.isNotEmpty &&
+        lastSenderId == myUid) {
+      return false;
+    }
+    if (emptyOwnInitiated) {
+      return false;
+    }
     final lastRead = _roomLastRead[PaliChatService.roomReadKey(scope, roomId)];
     if (lastRead == null) {
       return scope == ChatScope.directMessage;
@@ -669,7 +693,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     return lastMessageAt.isAfter(lastRead);
   }
 
-  void _markActiveRoomRead(ChatScope scope, String roomId) {
+  void _markActiveRoomRead(
+    ChatScope scope,
+    String roomId, {
+    DateTime? messageTime,
+  }) {
     NotificationService.setActiveChatRoom(roomId);
     final key = PaliChatService.roomReadKey(scope, roomId);
     final latestId = _visibleLatestMessageId;
@@ -677,8 +705,14 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       return;
     }
     _lastMarkedReadMessageByRoom[key] = latestId;
-    _roomLastRead[key] = DateTime.now();
-    unawaited(PaliChatService.markRoomRead(scope, roomId));
+    final now = DateTime.now();
+    _roomLastRead[key] =
+        (messageTime != null && messageTime.isAfter(now)) ? messageTime : now;
+    _knownUnreadKeys.remove(key);
+    _syncUnreadChatBadge();
+    unawaited(
+      PaliChatService.markRoomRead(scope, roomId, messageTime: messageTime),
+    );
   }
 
   String _historyKey(ChatScope scope, String roomId) => '${scope.name}:$roomId';
@@ -1159,6 +1193,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                   ChatScope.directMessage,
                   d.id,
                   d.lastMessageAt,
+                  lastSenderId: d.lastSenderId,
+                  emptyOwnInitiated:
+                      d.lastMessage.isEmpty && d.initiatorUid == myUid,
                 );
               }
               for (final p in privates) {
@@ -1166,6 +1203,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                   ChatScope.privateRoom,
                   p.code,
                   p.lastMessageAt,
+                  lastSenderId: p.lastSenderId,
+                  emptyOwnInitiated:
+                      p.lastMessage.isEmpty && p.ownerUid == myUid,
                 );
               }
               _syncUnreadChatBadge();
@@ -1196,6 +1236,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             ChatScope.directMessage,
                             dm.id,
                             dm.lastMessageAt,
+                            lastSenderId: dm.lastSenderId,
+                            emptyOwnInitiated:
+                                dm.lastMessage.isEmpty &&
+                                dm.initiatorUid == myUid,
                           );
                           return ListTile(
                             leading: PaliLiveAvatar(
@@ -1277,6 +1321,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             ChatScope.privateRoom,
                             pr.code,
                             pr.lastMessageAt,
+                            lastSenderId: pr.lastSenderId,
+                            emptyOwnInitiated:
+                                pr.lastMessage.isEmpty && pr.ownerUid == myUid,
                           );
                           return ListTile(
                             leading: CircleAvatar(
@@ -3086,6 +3133,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
           ),
         ),
         actions: [
+          IconButton(
+            tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
+            icon: const Icon(Icons.person_search_rounded),
+            onPressed: () => _showFindPeopleSheet(context, isMm),
+          ),
           StreamBuilder<List<FriendRelation>>(
             stream: PaliChatService.watchMyFriendRelations(),
             builder: (context, fSnap) {
@@ -3094,217 +3146,250 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                   .where((r) => r.isIncomingFor(myUid))
                   .length;
               final friendsCount = rels.where((r) => r.isAccepted).length;
-              return IconButton(
-                tooltip: isMm
-                    ? 'သူငယ်ချင်းများ ($friendsCount)'
-                    : 'Friends ($friendsCount)',
-                onPressed: () => PaliFriendsSheet.show(
-                  context,
-                  isMyanmar: isMm,
-                  formatName: _formatUserName,
-                  initialTabIndex: pendingIn > 0 ? 1 : 0,
-                  onOpenProfile: (uid, name, profile) => _showUserProfileSheet(
-                    context,
-                    uid: uid,
-                    fallbackName: name,
-                    prefetched: profile,
-                    isMm: isMm,
-                  ),
-                  onStartDm: (uid, name) {
-                    _openDirectMessage(uid, name);
-                    setState(() => _inChatRoom = true);
-                  },
-                ),
+              return PopupMenuButton<String>(
+                key: const Key('chat_hub_more_menu_btn'),
+                tooltip: isMm ? 'မီနူး' : 'Menu',
                 icon: Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    const Icon(Icons.group_rounded),
+                    const Icon(Icons.more_vert_rounded),
                     if (pendingIn > 0)
                       Positioned(
-                        right: -5,
-                        top: -5,
+                        right: -3,
+                        top: -3,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4.5,
-                            vertical: 1,
-                          ),
+                          width: 9,
+                          height: 9,
                           decoration: BoxDecoration(
                             color: colors.error,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            pendingIn > 9 ? '9+' : '$pendingIn',
-                            style: TextStyle(
-                              color: colors.onError,
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.bold,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: colors.surface,
+                              width: 1.2,
                             ),
                           ),
                         ),
                       ),
                   ],
                 ),
+                onSelected: (value) {
+                  switch (value) {
+                    case 'profile':
+                      _openChatProfile();
+                      break;
+                    case 'friends':
+                      PaliFriendsSheet.show(
+                        context,
+                        isMyanmar: isMm,
+                        formatName: _formatUserName,
+                        initialTabIndex: pendingIn > 0 ? 1 : 0,
+                        onOpenProfile: (uid, name, profile) =>
+                            _showUserProfileSheet(
+                              context,
+                              uid: uid,
+                              fallbackName: name,
+                              prefetched: profile,
+                              isMm: isMm,
+                            ),
+                        onStartDm: (uid, name) {
+                          _openDirectMessage(uid, name);
+                          setState(() => _inChatRoom = true);
+                        },
+                      );
+                      break;
+                    case 'mark_all_read':
+                      unawaited(_markAllChatsRead(isMm));
+                      break;
+                    case 'settings':
+                      _openChatSettings(isMm);
+                      break;
+                    case 'leaderboard':
+                      showPaliLeaderboardSheet(
+                        context,
+                        isMyanmar: isMm,
+                        formatName: _formatUserName,
+                        onUserTap: (uid, name, profile) =>
+                            _showUserProfileSheet(
+                              context,
+                              uid: uid,
+                              fallbackName: name,
+                              prefetched: profile,
+                              isMm: isMm,
+                            ),
+                      );
+                      break;
+                    case 'admin':
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PaliAdminConsoleScreen(
+                            isMyanmar: isMm,
+                            isSuperAdmin:
+                                _myAdminRole == 'super_admin' ||
+                                PaliChatService.isSuperAdmin,
+                          ),
+                        ),
+                      );
+                      break;
+                  }
+                },
+                itemBuilder: (menuCtx) => [
+                  PopupMenuItem<String>(
+                    key: const Key('chat_inbox_profile_button'),
+                    value: 'profile',
+                    child: Row(
+                      children: [
+                        buildPaliAvatar(
+                          context: menuCtx,
+                          name: hasProfile ? profileName : initialChar,
+                          avatarIcon: _avatarIcon,
+                          avatarColor: _avatarColor,
+                          avatarPhotoUrl: _avatarPhotoUrl,
+                          radius: 12,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            formattedProfileName ??
+                                (isMm
+                                    ? 'စကားပြောခန်း ပရိုဖိုင်'
+                                    : 'Chat Profile'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<String>(
+                    key: const Key('chat_hub_friends_menu_item'),
+                    value: 'friends',
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.group_rounded,
+                          size: 20,
+                          color: colors.primary,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            isMm
+                                ? 'သူငယ်ချင်းများ ($friendsCount)'
+                                : 'Friends ($friendsCount)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (pendingIn > 0)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 1.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.error,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              pendingIn > 99 ? '99+' : '$pendingIn',
+                              style: TextStyle(
+                                color: colors.onError,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<String>(
+                    value: 'mark_all_read',
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.done_all_rounded,
+                          size: 20,
+                          color: colors.primary,
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            isMm
+                                ? 'အားလုံး ဖတ်ပြီးသားလုပ်ရန်'
+                                : 'Mark all as read',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<String>(
+                    key: const Key('chat_settings_btn'),
+                    value: 'settings',
+                    child: Row(
+                      children: [
+                        const Icon(Icons.settings_outlined, size: 20),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            isMm ? 'စကားပြောခန်း ဆက်တင်' : 'Chat Settings',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<String>(
+                    value: 'leaderboard',
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.emoji_events_rounded,
+                          size: 20,
+                          color: Colors.amber.shade700,
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            isMm
+                                ? 'ပါဠိပညာရှင် ဂုဏ်ပြုဇယား'
+                                : 'Scholars Leaderboard',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_myAdminRole != null || PaliChatService.isSuperAdmin) ...[
+                    const PopupMenuDivider(),
+                    PopupMenuItem<String>(
+                      key: const Key('chat_admin_console_btn'),
+                      value: 'admin',
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.admin_panel_settings_rounded,
+                            size: 20,
+                            color: colors.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Text(
+                              isMm ? 'Admin ထိန်းချုပ်ခန်း' : 'Admin Console',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
               );
             },
-          ),
-          IconButton(
-            tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
-            icon: const Icon(Icons.person_search_rounded),
-            onPressed: () => _showFindPeopleSheet(context, isMm),
-          ),
-          PopupMenuButton<String>(
-            key: const Key('chat_hub_more_menu_btn'),
-            tooltip: isMm ? 'မီနူး' : 'Menu',
-            icon: const Icon(Icons.more_vert_rounded),
-            onSelected: (value) {
-              switch (value) {
-                case 'profile':
-                  _openChatProfile();
-                  break;
-                case 'mark_all_read':
-                  unawaited(_markAllChatsRead(isMm));
-                  break;
-                case 'settings':
-                  _openChatSettings(isMm);
-                  break;
-                case 'leaderboard':
-                  showPaliLeaderboardSheet(
-                    context,
-                    isMyanmar: isMm,
-                    formatName: _formatUserName,
-                    onUserTap: (uid, name, profile) => _showUserProfileSheet(
-                      context,
-                      uid: uid,
-                      fallbackName: name,
-                      prefetched: profile,
-                      isMm: isMm,
-                    ),
-                  );
-                  break;
-                case 'admin':
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => PaliAdminConsoleScreen(
-                        isMyanmar: isMm,
-                        isSuperAdmin:
-                            _myAdminRole == 'super_admin' ||
-                            PaliChatService.isSuperAdmin,
-                      ),
-                    ),
-                  );
-                  break;
-              }
-            },
-            itemBuilder: (menuCtx) => [
-              PopupMenuItem<String>(
-                key: const Key('chat_inbox_profile_button'),
-                value: 'profile',
-                child: Row(
-                  children: [
-                    buildPaliAvatar(
-                      context: menuCtx,
-                      name: hasProfile ? profileName : initialChar,
-                      avatarIcon: _avatarIcon,
-                      avatarColor: _avatarColor,
-                      avatarPhotoUrl: _avatarPhotoUrl,
-                      radius: 12,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        formattedProfileName ??
-                            (isMm ? 'စကားပြောခန်း ပရိုဖိုင်' : 'Chat Profile'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              PopupMenuItem<String>(
-                value: 'mark_all_read',
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.done_all_rounded,
-                      size: 20,
-                      color: colors.primary,
-                    ),
-                    const SizedBox(width: 12),
-                    Flexible(
-                      child: Text(
-                        isMm ? 'အားလုံး ဖတ်ပြီးသားလုပ်ရန်' : 'Mark all as read',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              PopupMenuItem<String>(
-                key: const Key('chat_settings_btn'),
-                value: 'settings',
-                child: Row(
-                  children: [
-                    const Icon(Icons.settings_outlined, size: 20),
-                    const SizedBox(width: 12),
-                    Flexible(
-                      child: Text(
-                        isMm ? 'စကားပြောခန်း ဆက်တင်' : 'Chat Settings',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              PopupMenuItem<String>(
-                value: 'leaderboard',
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.emoji_events_rounded,
-                      size: 20,
-                      color: Colors.amber.shade700,
-                    ),
-                    const SizedBox(width: 12),
-                    Flexible(
-                      child: Text(
-                        isMm
-                            ? 'ပါဠိပညာရှင် ဂုဏ်ပြုဇယား'
-                            : 'Scholars Leaderboard',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (_myAdminRole != null || PaliChatService.isSuperAdmin) ...[
-                const PopupMenuDivider(),
-                PopupMenuItem<String>(
-                  key: const Key('chat_admin_console_btn'),
-                  value: 'admin',
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.admin_panel_settings_rounded,
-                        size: 20,
-                        color: colors.primary,
-                      ),
-                      const SizedBox(width: 12),
-                      Flexible(
-                        child: Text(
-                          isMm ? 'Admin ထိန်းချုပ်ခန်း' : 'Admin Console',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
           ),
         ],
       ),
@@ -3495,6 +3580,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                           ChatScope.publicRoom,
                           ch.id,
                           latest.createdAt,
+                          lastSenderId: latest.senderId,
                         );
                         _syncUnreadChatBadge();
                       }
@@ -3505,6 +3591,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             ChatScope.publicRoom,
                             ch.id,
                             latest.createdAt,
+                            lastSenderId: latest.senderId,
                           );
                       final title = isMm
                           ? 'ပါဠိစကားပြောခန်း (Public)'
@@ -4556,7 +4643,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             : null;
                         _visibleLatestMessageId = latestId;
                         if (latestId != null) {
-                          _markActiveRoomRead(_scope, activeRoomId);
+                          _markActiveRoomRead(
+                            _scope,
+                            activeRoomId,
+                            messageTime: allLoadedMessages.last.createdAt,
+                          );
                         }
                         final streamRoomKey = _historyKey(_scope, activeRoomId);
                         final changedRoom = _lastKnownStreamRoomKey != streamRoomKey;
@@ -5367,6 +5458,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     final isActionsExpanded = _expandedActionMessageIds.contains(message.id);
 
     final showPeerAvatar = !isMine && _scope != ChatScope.directMessage;
+    final isFloatingSticker =
+        message.stickerId != null &&
+        message.stickerId!.isNotEmpty &&
+        message.replyToText == null;
     return Dismissible(
       key: ValueKey('swipe_${message.id}'),
       direction: isMine
@@ -5426,43 +5521,54 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                     left: isMine ? 44 : 0,
                     right: isMine ? 2 : 36,
                   ),
-                  decoration: BoxDecoration(
-                    color: isHighlighted
-                        ? colors.tertiaryContainer
-                        : (isMine ? null : otherBubbleColor),
-                    gradient: (!isHighlighted && isMine)
-                        ? LinearGradient(
-                            colors: myGradient,
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                        : null,
-                    borderRadius: bubbleRadius,
-                    border: Border.all(
-                      color: isHighlighted
-                          ? colors.tertiary
-                          : (isMine
-                                ? colors.primary.withValues(
-                                    alpha: isDark ? 0.45 : 0.30,
-                                  )
-                                : colors.outlineVariant.withValues(
-                                    alpha: 0.55,
-                                  )),
-                      width: isHighlighted ? 1.5 : 0.85,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.06),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
+                  decoration: isFloatingSticker
+                      ? BoxDecoration(
+                          color: isHighlighted
+                              ? colors.tertiaryContainer.withValues(alpha: 0.45)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(20),
+                        )
+                      : BoxDecoration(
+                          color: isHighlighted
+                              ? colors.tertiaryContainer
+                              : (isMine ? null : otherBubbleColor),
+                          gradient: (!isHighlighted && isMine)
+                              ? LinearGradient(
+                                  colors: myGradient,
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                )
+                              : null,
+                          borderRadius: bubbleRadius,
+                          border: Border.all(
+                            color: isHighlighted
+                                ? colors.tertiary
+                                : (isMine
+                                      ? colors.primary.withValues(
+                                          alpha: isDark ? 0.45 : 0.30,
+                                        )
+                                      : colors.outlineVariant.withValues(
+                                          alpha: 0.55,
+                                        )),
+                            width: isHighlighted ? 1.5 : 0.85,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.06),
+                              blurRadius: 8,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(13, 9, 10, 6),
+            padding: isFloatingSticker
+                ? const EdgeInsets.fromLTRB(4, 2, 4, 2)
+                : const EdgeInsets.fromLTRB(13, 9, 10, 6),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: isFloatingSticker
+                  ? (isMine ? CrossAxisAlignment.end : CrossAxisAlignment.start)
+                  : CrossAxisAlignment.start,
               children: [
                 if (showSenderHeader)
                   Row(
@@ -5575,37 +5681,50 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                     ],
                   )
                 else
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        message.editedAt != null
-                            ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
-                            : timeStr,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          fontSize: 10.5,
-                          color: colors.onSurfaceVariant,
+                  Container(
+                    padding: isFloatingSticker
+                        ? const EdgeInsets.symmetric(horizontal: 7, vertical: 2)
+                        : EdgeInsets.zero,
+                    decoration: isFloatingSticker
+                        ? BoxDecoration(
+                            color: colors.surfaceContainerHighest.withValues(
+                              alpha: 0.72,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          )
+                        : null,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          message.editedAt != null
+                              ? '$timeStr • ${isMm ? 'ပြင်ထား' : 'edited'}'
+                              : timeStr,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontSize: 10.5,
+                            color: colors.onSurfaceVariant,
+                          ),
                         ),
-                      ),
-                      if (isMine && _scope == ChatScope.directMessage) ...[
-                        const SizedBox(width: 4),
-                        Icon(
-                          _activeDmOtherReadAt != null &&
-                                  !_activeDmOtherReadAt!.isBefore(
-                                    message.createdAt,
-                                  )
-                              ? Icons.done_all_rounded
-                              : Icons.done_rounded,
-                          size: 13,
-                          color: _activeDmOtherReadAt != null &&
-                                  !_activeDmOtherReadAt!.isBefore(
-                                    message.createdAt,
-                                  )
-                              ? colors.primary
-                              : colors.onSurfaceVariant,
-                        ),
+                        if (isMine && _scope == ChatScope.directMessage) ...[
+                          const SizedBox(width: 4),
+                          Icon(
+                            _activeDmOtherReadAt != null &&
+                                    !_activeDmOtherReadAt!.isBefore(
+                                      message.createdAt,
+                                    )
+                                ? Icons.done_all_rounded
+                                : Icons.done_rounded,
+                            size: 13,
+                            color: _activeDmOtherReadAt != null &&
+                                    !_activeDmOtherReadAt!.isBefore(
+                                      message.createdAt,
+                                    )
+                                ? colors.primary
+                                : colors.onSurfaceVariant,
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 if (message.replyToText != null) ...[
                   const SizedBox(height: 6),

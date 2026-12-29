@@ -254,22 +254,86 @@ class _PaliFriendsSheetState extends State<PaliFriendsSheet>
                 ),
                 TabBar(
                   controller: _tabController,
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                   labelStyle: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                   ),
                   tabs: [
                     Tab(
-                      text: isMm
-                          ? 'သူငယ်ချင်း (${friends.length})'
-                          : 'Friends (${friends.length})',
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(isMm ? 'သူငယ်ချင်း' : 'Friends'),
+                            const SizedBox(width: 5),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: friends.isNotEmpty
+                                    ? colors.primaryContainer
+                                    : colors.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                '${friends.length}',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: friends.isNotEmpty
+                                      ? colors.onPrimaryContainer
+                                      : colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     Tab(
-                      text: isMm
-                          ? 'တောင်းဆို (${incoming.length})'
-                          : 'Requests (${incoming.length})',
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(isMm ? 'တောင်းဆို' : 'Requests'),
+                            const SizedBox(width: 5),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: incoming.isNotEmpty
+                                    ? colors.error
+                                    : colors.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                '${incoming.length}',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: incoming.isNotEmpty
+                                      ? colors.onError
+                                      : colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    Tab(text: isMm ? 'ရှာဖွေရန်' : 'Find'),
+                    Tab(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(isMm ? 'ရှာဖွေရန်' : 'Find'),
+                      ),
+                    ),
                   ],
                 ),
                 Expanded(

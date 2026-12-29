@@ -785,6 +785,7 @@ class DmRoomSummary {
   final String status;
   final String lastMessage;
   final DateTime lastMessageAt;
+  final String lastSenderId;
   final Map<String, DateTime> lastReadAtBy;
 
   const DmRoomSummary({
@@ -795,6 +796,7 @@ class DmRoomSummary {
     required this.status,
     required this.lastMessage,
     required this.lastMessageAt,
+    this.lastSenderId = '',
     this.lastReadAtBy = const {},
   });
 
@@ -827,6 +829,7 @@ class DmRoomSummary {
       status: (data['status'] as String?) ?? 'pending',
       lastMessage: (data['lastMessage'] as String?) ?? '',
       lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      lastSenderId: (data['lastSenderId'] as String?) ?? '',
       lastReadAtBy: {
         for (final entry in rawRead.entries)
           if (entry.value is Timestamp)
@@ -843,6 +846,7 @@ class PrivateRoomSummary {
   final List<String> memberUids;
   final String lastMessage;
   final DateTime lastMessageAt;
+  final String lastSenderId;
   final bool paliOnly;
   final String? photoUrl;
 
@@ -853,6 +857,7 @@ class PrivateRoomSummary {
     required this.memberUids,
     required this.lastMessage,
     required this.lastMessageAt,
+    this.lastSenderId = '',
     this.paliOnly = false,
     this.photoUrl,
   });
@@ -871,6 +876,7 @@ class PrivateRoomSummary {
       memberUids: [for (final m in rawMembers) m.toString()],
       lastMessage: (data['lastMessage'] as String?) ?? '',
       lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+      lastSenderId: (data['lastSenderId'] as String?) ?? '',
       paliOnly: (data['paliOnly'] as bool?) ?? false,
       photoUrl:
           (rawPhoto != null && rawPhoto.startsWith('https://')) ? rawPhoto : null,
@@ -1394,6 +1400,7 @@ class PaliChatService {
         'createdAt': FieldValue.serverTimestamp(),
         'lastMessage': '',
         'lastMessageAt': FieldValue.serverTimestamp(),
+        'lastSenderId': user.uid,
       });
       return PrivateRoomSummary(
         code: code,
@@ -1402,6 +1409,7 @@ class PaliChatService {
         memberUids: [user.uid],
         lastMessage: '',
         lastMessageAt: DateTime.now(),
+        lastSenderId: user.uid,
         paliOnly: paliOnly,
       );
     }
@@ -1639,6 +1647,7 @@ class PaliChatService {
           'status': 'pending',
           'lastMessage': preview,
           'lastMessageAt': FieldValue.serverTimestamp(),
+          'lastSenderId': user.uid,
           'updatedAt': FieldValue.serverTimestamp(),
         });
       } else {
@@ -1649,6 +1658,7 @@ class PaliChatService {
         batch.update(dmRef, {
           'lastMessage': preview,
           'lastMessageAt': FieldValue.serverTimestamp(),
+          'lastSenderId': user.uid,
           'updatedAt': FieldValue.serverTimestamp(),
         });
       }
@@ -1661,12 +1671,14 @@ class PaliChatService {
       batch.update(privateRef, {
         'lastMessage': preview,
         'lastMessageAt': FieldValue.serverTimestamp(),
+        'lastSenderId': user.uid,
       });
     }
 
     _lastMessageSentAt = DateTime.now();
     batch.set(rateLimitRef, {'lastMessageAt': FieldValue.serverTimestamp()});
     batch.set(messageRef, messagePayload);
+    unawaited(markRoomRead(scope, roomId, messageTime: now));
     // Firestore persists writes locally in ~5ms. Wait briefly for immediate
     // server validation errors, but never block the send button forever on
     // slow mobile networks — Firestore's offline queue will complete the sync.
@@ -4006,12 +4018,19 @@ class PaliChatService {
   static String _roomKey(ChatScope scope, String roomId) =>
       '${scope.name}_$roomId';
 
-  static Future<void> markRoomRead(ChatScope scope, String roomId) async {
+  static Future<void> markRoomRead(
+    ChatScope scope,
+    String roomId, {
+    DateTime? messageTime,
+  }) async {
     if (roomId.isEmpty) return;
     final prefs = await SharedPreferences.getInstance();
+    final now = DateTime.now();
+    final effective =
+        (messageTime != null && messageTime.isAfter(now)) ? messageTime : now;
     await prefs.setInt(
       '$_roomLastReadPrefix${_roomKey(scope, roomId)}',
-      DateTime.now().millisecondsSinceEpoch,
+      effective.millisecondsSinceEpoch,
     );
     if (scope == ChatScope.directMessage && isFirebaseReady) {
       final settings = await loadChatUserSettings();

@@ -229,6 +229,7 @@ class PaliStickerService {
 
   static final Map<String, Future<File?>> _inFlight = {};
   static Directory? _cacheRoot;
+  static int _manifestVersion = 2;
 
   static PaliSticker? findById(String? stickerId) {
     final clean = stickerId?.trim() ?? '';
@@ -244,7 +245,9 @@ class PaliStickerService {
 
   static Future<Directory> _getPackDir(String packId) async {
     _cacheRoot ??= await getApplicationDocumentsDirectory();
-    final dir = Directory('${_cacheRoot!.path}/pali_stickers/$packId');
+    final dir = Directory(
+      '${_cacheRoot!.path}/pali_stickers/${packId}_v$_manifestVersion',
+    );
     if (!await dir.exists()) {
       await dir.create(recursive: true);
     }
@@ -252,7 +255,7 @@ class PaliStickerService {
   }
 
   static String remoteUrlFor(PaliSticker sticker) =>
-      '$baseUrl/${sticker.packId}/${sticker.file}';
+      '$baseUrl/${sticker.packId}/${sticker.file}?v=$_manifestVersion';
 
   /// Fetches the latest remote sticker manifest so future packs/stickers appear
   /// without any Play Store update or Shorebird patch.
@@ -266,12 +269,22 @@ class PaliStickerService {
       if (res.statusCode != 200) return stickersNotifier.value;
       final decoded = jsonDecode(utf8.decode(res.bodyBytes));
       if (decoded is! Map<String, dynamic>) return stickersNotifier.value;
+      final remoteVersion = (decoded['version'] as num?)?.toInt();
+      final versionChanged =
+          remoteVersion != null && remoteVersion > _manifestVersion;
+      if (remoteVersion != null && remoteVersion >= _manifestVersion) {
+        _manifestVersion = remoteVersion;
+      }
       final packs = decoded['packs'];
       if (packs is! List) return stickersNotifier.value;
       final loaded = <PaliSticker>[];
       for (final rawPack in packs) {
         if (rawPack is! Map<String, dynamic>) continue;
         final packId = (rawPack['id'] as String? ?? defaultPackId).trim();
+        final packImgVer = (rawPack['imageVersion'] as num?)?.toInt();
+        if (packImgVer != null && packImgVer > _manifestVersion) {
+          _manifestVersion = packImgVer;
+        }
         final rawStickers = rawPack['stickers'];
         if (rawStickers is! List) continue;
         for (final item in rawStickers) {
@@ -286,6 +299,9 @@ class PaliStickerService {
         // Persist manifest locally for offline metadata lookup.
         final dir = await _getPackDir(defaultPackId);
         await File('${dir.parent.path}/manifest.json').writeAsBytes(res.bodyBytes);
+        if (versionChanged) {
+          cacheRevision.value++;
+        }
       }
     } on Object catch (e) {
       if (kDebugMode) debugPrint('Sticker manifest refresh skipped: $e');

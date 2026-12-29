@@ -3,9 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../services/pali_sticker_service.dart';
+import 'pali_sticker_bubble.dart';
 
-/// Downloadable Pāḷi Sticker Picker sheet with 1-tap full pack download
-/// and instant tap-to-send grid.
+/// Downloadable Viber-style transparent Pāḷi Sticker Picker sheet with 1-tap
+/// full pack download and instant tap-to-send grid.
 class PaliStickerPickerSheet extends StatefulWidget {
   final bool isMyanmar;
   final ValueChanged<PaliSticker> onSelectSticker;
@@ -168,72 +169,65 @@ class _PaliStickerPickerSheetState extends State<PaliStickerPickerSheet> {
                 const Divider(height: 1),
                 Expanded(
                   child: GridView.builder(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 18),
                     itemCount: stickers.length,
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 4,
-                          mainAxisSpacing: 10,
-                          crossAxisSpacing: 10,
-                          childAspectRatio: 0.78,
+                          crossAxisCount: 3,
+                          mainAxisSpacing: 14,
+                          crossAxisSpacing: 8,
+                          childAspectRatio: 0.92,
                         ),
                     itemBuilder: (context, index) {
                       final s = stickers[index];
                       final file = _cached[s.id];
                       return InkWell(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(18),
                         onTap: () {
                           Navigator.pop(context);
                           widget.onSelectSticker(s);
                         },
-                        child: Container(
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: colors.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: colors.outlineVariant.withValues(
-                                alpha: 0.35,
-                              ),
-                            ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 2,
+                            vertical: 4,
                           ),
-                          child: Column(
+                          child: Stack(
+                            alignment: Alignment.bottomCenter,
+                            clipBehavior: Clip.none,
                             children: [
-                              Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
-                                  child: file != null
-                                      ? Image.file(
-                                          file,
-                                          fit: BoxFit.contain,
-                                          errorBuilder: (_, _, _) => Center(
-                                            child: Text(
-                                              s.emojiFallback,
-                                              style: const TextStyle(
-                                                fontSize: 28,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      : Center(
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: file != null
+                                    ? Image.file(
+                                        file,
+                                        fit: BoxFit.contain,
+                                        filterQuality: FilterQuality.medium,
+                                        errorBuilder: (_, _, _) => Center(
                                           child: Text(
                                             s.emojiFallback,
                                             style: const TextStyle(
-                                              fontSize: 28,
+                                              fontSize: 40,
                                             ),
                                           ),
                                         ),
-                                ),
+                                      )
+                                    : Center(
+                                        child: Text(
+                                          s.emojiFallback,
+                                          style: const TextStyle(fontSize: 40),
+                                        ),
+                                      ),
                               ),
-                              const SizedBox(height: 3),
-                              Text(
-                                s.label(isMm),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 9.8,
-                                  fontWeight: FontWeight.w700,
+                              Positioned(
+                                left: -2,
+                                right: -2,
+                                bottom: 0,
+                                child: ViberStickerCaption(
+                                  text: s.label(isMm),
+                                  stickerId: s.id,
+                                  fontSize: isMm ? 10.2 : 11,
+                                  strokeWidth: 3.4,
                                 ),
                               ),
                             ],

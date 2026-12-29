@@ -96,6 +96,7 @@ rules_version = '2';
 //   - lastMessageAt: timestamp (required, must equal request.time on create)
 //   - updatedAt: timestamp (required, must equal request.time)
 //   - lastReadAtBy: map (optional, <= 2 entries)
+//   - lastSenderId: string (optional, must equal request.auth.uid when set or changed)
 //
 // Collection: private_rooms
 // Document ID: {roomCode} (matches ^[A-Z0-9]{6}$)
@@ -108,6 +109,7 @@ rules_version = '2';
 //   - lastMessageAt: timestamp (required, must equal request.time on create)
 //   - paliOnly: bool (optional; defaults to false/free-language; owner-only toggle on update)
 //   - photoUrl: string or null (optional; omitted, null, '', or <= 512 chars matching https://res.cloudinary.com/... or https://firebasestorage.googleapis.com/...; owner or Super Admin only on update)
+//   - lastSenderId: string (optional, must equal request.auth.uid when set or changed)
 //
 // Collection: friend_requests
 // Document ID: {pairId} (deterministic sorted pair: participants[0] + '_' + participants[1], participants[0] < participants[1])
@@ -294,7 +296,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'name', 'ownerUid', 'memberUids', 'createdAt',
-          'lastMessage', 'lastMessageAt', 'paliOnly', 'photoUrl'
+          'lastMessage', 'lastMessageAt', 'lastSenderId', 'paliOnly', 'photoUrl'
         ])
         && data.name is string
         && data.name.size() >= 1
@@ -308,6 +310,10 @@ service cloud.firestore {
         && data.lastMessage is string
         && data.lastMessage.size() <= 200
         && data.lastMessageAt is timestamp
+        && (!('lastSenderId' in data)
+          || (data.lastSenderId is string
+            && data.lastSenderId.size() >= 1
+            && data.lastSenderId.size() <= 128))
         && (!('paliOnly' in data) || data.paliOnly is bool)
         && isValidPrivateRoomPhotoUrl(data);
     }
@@ -322,8 +328,17 @@ service cloud.firestore {
         && request.resource.data.ownerUid == resource.data.ownerUid
         && request.resource.data.createdAt == resource.data.createdAt
         && affected.hasOnly([
-          'lastMessage', 'lastMessageAt', 'memberUids', 'paliOnly', 'name', 'photoUrl'
+          'lastMessage', 'lastMessageAt', 'lastSenderId', 'memberUids', 'paliOnly', 'name', 'photoUrl'
         ])
+        && (
+          !affected.hasAny(['lastSenderId'])
+          || (
+            affected.hasAny(['lastMessage', 'lastMessageAt'])
+            && 'lastSenderId' in request.resource.data
+            && request.resource.data.lastSenderId is string
+            && request.resource.data.lastSenderId == request.auth.uid
+          )
+        )
         && (!affected.hasAny(['paliOnly']) || isRoomOwner)
         && (!affected.hasAny(['name']) || isRoomOwner)
         && (!affected.hasAny(['photoUrl']) || isRoomOwner || isSuperAdmin())
@@ -1312,9 +1327,13 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'participants', 'participantNames', 'initiatorUid', 'status',
-          'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy'
+          'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy',
+          'lastSenderId'
         ])
         && isValidDmLastReadAtByOnCreate(request.resource.data)
+        && (!('lastSenderId' in request.resource.data)
+          || (request.resource.data.lastSenderId is string
+            && request.resource.data.lastSenderId == request.auth.uid))
         && request.resource.data.participants is list
         && request.resource.data.participants.size() == 2
         && request.resource.data.participants[0] is string
@@ -1339,9 +1358,19 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'participants', 'participantNames', 'initiatorUid', 'status',
-          'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy'
+          'lastMessage', 'lastMessageAt', 'updatedAt', 'lastReadAtBy',
+          'lastSenderId'
         ])
         && isValidDmLastReadAtByOnUpdate(request.resource.data)
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSenderId'])
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastMessage', 'lastMessageAt'])
+            && 'lastSenderId' in request.resource.data
+            && request.resource.data.lastSenderId is string
+            && request.resource.data.lastSenderId == request.auth.uid
+          )
+        )
         && request.resource.data.participants == resource.data.participants
         && request.resource.data.initiatorUid == resource.data.initiatorUid
         && request.resource.data.status in ['pending', 'accepted', 'declined']
@@ -1403,6 +1432,9 @@ service cloud.firestore {
         && isNotSanctioned()
         && roomCode.matches('^[A-Z0-9]{6}$')
         && isValidPrivateRoomData(request.resource.data)
+        && (!('lastSenderId' in request.resource.data)
+          || (request.resource.data.lastSenderId is string
+            && request.resource.data.lastSenderId == request.auth.uid))
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.memberUids.size() == 1
         && request.auth.uid in request.resource.data.memberUids

@@ -1,8 +1,9 @@
 {
-  "version": 1,
+  "version": 2,
   "packs": [
     {
       "id": "pali_core_v1",
+      "imageVersion": 2,
       "titleMm": "ပါဠိ မင်္ဂလာ စတစ်ကာများ",
       "titleEn": "Pāḷi Greetings & Blessings",
       "stickers": [
