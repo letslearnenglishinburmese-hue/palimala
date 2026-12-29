@@ -604,9 +604,119 @@ export default {
       type !== 'moment_comment' &&
       type !== 'moment_reply' &&
       type !== 'moment_accepted' &&
+      type !== 'friend_request' &&
+      type !== 'friend_accepted' &&
       type !== 'announcement'
     ) {
       return jsonResponse({ error: 'Invalid notification type.' }, 400);
+    }
+
+    // Two-way friend request / acceptance alerts.
+    if (type === 'friend_request' || type === 'friend_accepted') {
+      const pairId =
+        typeof body?.pairId === 'string' ? body.pairId.trim() : '';
+      if (!SAFE_ID_RE.test(pairId) || !pairId.includes('_')) {
+        return jsonResponse({ error: 'Invalid pairId.' }, 400);
+      }
+      try {
+        const accessToken = await getGoogleAccessToken(saJson);
+        const sanctionDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `chat_sanctions/${encodeURIComponent(senderUid)}`,
+        );
+        if (isSanctionActive(sanctionDoc)) {
+          return jsonResponse({ ok: true, skipped: 'sanctioned' }, 200);
+        }
+        const frDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `friend_requests/${encodeURIComponent(pairId)}`,
+        );
+        if (!frDoc) {
+          return jsonResponse({ error: 'Friend request not found.' }, 404);
+        }
+        const fromUid = getStringField(frDoc, 'fromUid');
+        const toUid = getStringField(frDoc, 'toUid');
+        const status = getStringField(frDoc, 'status');
+        let recipientUid = '';
+        let title = 'Pali Bank';
+        let notifBody = '';
+        if (type === 'friend_request') {
+          if (status !== 'pending' || fromUid !== senderUid) {
+            return jsonResponse({ ok: true, skipped: 'invalid_state' }, 200);
+          }
+          recipientUid = toUid;
+          title = `${senderName} sent you a friend request`;
+          notifBody = 'Tap to accept or view in Pali Bank.';
+        } else {
+          if (status !== 'accepted' || toUid !== senderUid) {
+            return jsonResponse({ ok: true, skipped: 'invalid_state' }, 200);
+          }
+          recipientUid = fromUid;
+          title = `${senderName} accepted your friend request`;
+          notifBody = 'You are now friends! Say suvatthi hotu.';
+        }
+        if (!SAFE_ID_RE.test(recipientUid) || recipientUid === senderUid) {
+          return jsonResponse({ ok: true, skipped: 'self_or_invalid' }, 200);
+        }
+        const tokenDoc = await firestoreGet(
+          projectId,
+          accessToken,
+          `user_push_tokens/${encodeURIComponent(recipientUid)}`,
+        );
+        const targetToken = getStringField(tokenDoc, 'token').trim();
+        if (!targetToken) {
+          return jsonResponse({ ok: true, skipped: 'no_token' }, 200);
+        }
+        const payloadJson = serializeFcmPayload({
+          token: targetToken,
+          notification: { title, body: notifBody },
+          data: {
+            type,
+            pairId,
+            senderUid,
+            senderName,
+            click_action: 'FLUTTER_NOTIFICATION_CLICK',
+          },
+          android: {
+            priority: 'HIGH',
+            notification: {
+              channel_id: 'palimala_chat',
+              sound: 'default',
+              tag: `pali_friend_${pairId}`,
+            },
+          },
+          apns: { payload: { aps: { sound: 'default' } } },
+        });
+        if (!payloadJson) {
+          return jsonResponse({ error: 'Payload too large.' }, 400);
+        }
+        const fcmUrl = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(
+          projectId,
+        )}/messages:send`;
+        const fcmRes = await fetch(fcmUrl, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: payloadJson,
+        });
+        if (!fcmRes.ok) {
+          const errBody = await fcmRes.text();
+          if (isStaleTokenError(fcmRes.status, errBody)) {
+            await firestoreClearPushToken(projectId, accessToken, recipientUid);
+            return jsonResponse({ ok: true, skipped: 'stale_token_removed' }, 200);
+          }
+          logError('fcm_friend_failed', { status: fcmRes.status, detail: errBody.slice(0, 300) });
+          return jsonResponse({ error: 'FCM delivery failed.' }, 502);
+        }
+        return jsonResponse({ ok: true, sent: true });
+      } catch (err) {
+        logError('friend_relay_error', { message: String(err?.message || err) });
+        return jsonResponse({ error: 'Internal relay error.' }, 500);
+      }
     }
 
     // Super Admin announcement broadcast to FCM topic `palimala_announcements`.

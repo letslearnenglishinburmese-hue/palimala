@@ -9,12 +9,16 @@ class PaliDiacriticBar extends StatefulWidget {
   final TextEditingController controller;
   final bool isMyanmar;
   final ValueChanged<String>? onTextChanged;
+  final bool initiallyExpanded;
+  final bool showToggleButton;
 
   const PaliDiacriticBar({
     super.key,
     required this.controller,
     required this.isMyanmar,
     this.onTextChanged,
+    this.initiallyExpanded = false,
+    this.showToggleButton = true,
   });
 
   static const List<String> diacritics = [
@@ -48,7 +52,7 @@ class PaliDiacriticBar extends StatefulWidget {
 }
 
 class _PaliDiacriticBarState extends State<PaliDiacriticBar> {
-  bool _expanded = false;
+  late bool _expanded = widget.initiallyExpanded;
   bool _uppercase = false;
 
   void _insertChar(String ch) {
@@ -180,61 +184,62 @@ class _PaliDiacriticBarState extends State<PaliDiacriticBar> {
                   ),
                 ),
               ),
-            Tooltip(
-              message: _expanded
-                  ? (widget.isMyanmar
-                        ? 'ရိုမာန်ပါဠိ အက္ခရာဘား ပိတ်ရန်'
-                        : 'Hide Pāḷi diacritics')
-                  : (widget.isMyanmar
-                        ? 'ရိုမာန်ပါဠိ အက္ခရာများ (ā ī ū ṃ...)'
-                        : 'Show Pāḷi diacritics (ā ī ū ṃ...)'),
-              child: InkWell(
-                key: const Key('pali_diacritic_toggle_btn'),
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => setState(() => _expanded = !_expanded),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: _expanded
-                        ? colors.primary
-                        : colors.primaryContainer.withValues(alpha: 0.85),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: colors.primary.withValues(alpha: 0.4),
+            if (widget.showToggleButton)
+              Tooltip(
+                message: _expanded
+                    ? (widget.isMyanmar
+                          ? 'ရိုမာန်ပါဠိ အက္ခရာဘား ပိတ်ရန်'
+                          : 'Hide Pāḷi diacritics')
+                    : (widget.isMyanmar
+                          ? 'ရိုမာန်ပါဠိ အက္ခရာများ (ā ī ū ṃ...)'
+                          : 'Show Pāḷi diacritics (ā ī ū ṃ...)'),
+                child: InkWell(
+                  key: const Key('pali_diacritic_toggle_btn'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => setState(() => _expanded = !_expanded),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'ā',
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13.5,
+                    decoration: BoxDecoration(
+                      color: _expanded
+                          ? colors.primary
+                          : colors.primaryContainer.withValues(alpha: 0.85),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: colors.primary.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'ā',
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13.5,
+                            color: _expanded
+                                ? colors.onPrimary
+                                : colors.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        Icon(
+                          _expanded
+                              ? Icons.close_rounded
+                              : Icons.chevron_left_rounded,
+                          size: 14,
                           color: _expanded
                               ? colors.onPrimary
                               : colors.onPrimaryContainer,
                         ),
-                      ),
-                      const SizedBox(width: 2),
-                      Icon(
-                        _expanded
-                            ? Icons.close_rounded
-                            : Icons.chevron_left_rounded,
-                        size: 14,
-                        color: _expanded
-                            ? colors.onPrimary
-                            : colors.onPrimaryContainer,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         ),
       ),

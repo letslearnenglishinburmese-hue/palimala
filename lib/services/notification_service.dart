@@ -211,6 +211,8 @@ class NotificationService {
       ValueNotifier<int>(0);
   static final ValueNotifier<int> pendingFeedbackSignal =
       ValueNotifier<int>(0);
+  static final ValueNotifier<int> pendingFriendsSignal =
+      ValueNotifier<int>(0);
   static final ValueNotifier<String?> pendingMomentId =
       ValueNotifier<String?>(null);
 
@@ -238,6 +240,10 @@ class NotificationService {
         pendingMomentId.value = momentId;
         return;
       }
+    }
+    if (type == 'friend_request' || type == 'friend_accepted') {
+      pendingFriendsSignal.value++;
+      return;
     }
     if (data['type'] == 'feedback') {
       pendingFeedbackSignal.value++;
@@ -391,6 +397,8 @@ class NotificationService {
                 msgType == 'moment_reply' ||
                 msgType == 'moment_accepted';
             final isFeedback = msgType == 'feedback';
+            final isFriend =
+                msgType == 'friend_request' || msgType == 'friend_accepted';
             final payload = isChat
                 ? target.toPayloadJson()
                 : isMoment
@@ -398,6 +406,8 @@ class NotificationService {
                     'type': msgType,
                     'momentId': message.data['momentId'] ?? '',
                   })
+                : isFriend
+                ? jsonEncode({'type': msgType})
                 : isFeedback
                 ? jsonEncode({
                     'type': 'feedback',
@@ -410,8 +420,10 @@ class NotificationService {
                   : DateTime.now().millisecondsSinceEpoch ~/ 1000,
               title: n.title ?? 'Pali Bank',
               body: n.body ?? '',
-              channelId: (isChat || isMoment) ? _chatChannelId : _adminChannelId,
-              channelName: (isChat || isMoment)
+              channelId: (isChat || isMoment || isFriend)
+                  ? _chatChannelId
+                  : _adminChannelId,
+              channelName: (isChat || isMoment || isFriend)
                   ? 'Pāḷi Chat Messages'
                   : 'Pali Bank Announcements',
               payload: payload,

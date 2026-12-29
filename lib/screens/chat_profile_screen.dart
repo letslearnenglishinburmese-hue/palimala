@@ -7,6 +7,7 @@ import '../pali_name_helper.dart';
 import '../pali_transliteration.dart';
 import '../services/media_upload_service.dart';
 import '../services/pali_chat_service.dart';
+import '../widgets/pali_friends_sheet.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/pali_name_picker_sheet.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -1314,6 +1315,78 @@ class _ChatProfileScreenState extends State<ChatProfileScreen> {
                                     ),
                                   ],
                                 ),
+                                if (PaliChatService.hasVerifiedEmailSession) ...[
+                                  const SizedBox(height: 10),
+                                  StreamBuilder<List<FriendRelation>>(
+                                    stream:
+                                        PaliChatService.watchMyFriendRelations(),
+                                    builder: (ctx, fSnap) {
+                                      final rels =
+                                          fSnap.data ?? const <FriendRelation>[];
+                                      final myUid =
+                                          PaliChatService.currentUid ?? '';
+                                      final friendsCount = rels
+                                          .where((r) => r.isAccepted)
+                                          .length;
+                                      final incomingCount = rels
+                                          .where((r) => r.isIncomingFor(myUid))
+                                          .length;
+                                      return InkWell(
+                                        borderRadius: BorderRadius.circular(12),
+                                        onTap: () => PaliFriendsSheet.show(
+                                          context,
+                                          isMyanmar: isMm,
+                                          formatName: _formatProfileName,
+                                          initialTabIndex:
+                                              incomingCount > 0 ? 1 : 0,
+                                          onOpenProfile: (_, _, _) {},
+                                          onStartDm: (_, _) =>
+                                              Navigator.pop(context),
+                                        ),
+                                        child: Container(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 8,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: colors.primaryContainer
+                                                .withValues(alpha: 0.45),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                Icons.group_rounded,
+                                                size: 17,
+                                                color: colors.primary,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Text(
+                                                incomingCount > 0
+                                                    ? (isMm
+                                                          ? 'သူငယ်ချင်း $friendsCount ဦး · တောင်းဆိုမှု $incomingCount'
+                                                          : '$friendsCount Friends · $incomingCount Requests')
+                                                    : (isMm
+                                                          ? 'သူငယ်ချင်း $friendsCount ဦး'
+                                                          : '$friendsCount Friends'),
+                                                style: TextStyle(
+                                                  fontSize: 12.5,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: colors.primary,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
                               ],
                             ),
                           ),

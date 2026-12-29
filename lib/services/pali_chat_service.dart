@@ -844,6 +844,7 @@ class PrivateRoomSummary {
   final String lastMessage;
   final DateTime lastMessageAt;
   final bool paliOnly;
+  final String? photoUrl;
 
   const PrivateRoomSummary({
     required this.code,
@@ -853,6 +854,7 @@ class PrivateRoomSummary {
     required this.lastMessage,
     required this.lastMessageAt,
     this.paliOnly = false,
+    this.photoUrl,
   });
 
   factory PrivateRoomSummary.fromFirestore(
@@ -861,6 +863,7 @@ class PrivateRoomSummary {
     final data = doc.data() ?? const <String, dynamic>{};
     final rawMembers = data['memberUids'] as List<dynamic>? ?? const [];
     final ts = data['lastMessageAt'];
+    final rawPhoto = (data['photoUrl'] as String?)?.trim();
     return PrivateRoomSummary(
       code: doc.id,
       name: (data['name'] as String?) ?? 'Private Study Room',
@@ -869,6 +872,57 @@ class PrivateRoomSummary {
       lastMessage: (data['lastMessage'] as String?) ?? '',
       lastMessageAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
       paliOnly: (data['paliOnly'] as bool?) ?? false,
+      photoUrl:
+          (rawPhoto != null && rawPhoto.startsWith('https://')) ? rawPhoto : null,
+    );
+  }
+}
+
+class FriendRelation {
+  final String pairId;
+  final List<String> participants;
+  final String fromUid;
+  final String toUid;
+  final String status; // 'pending' | 'accepted'
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  const FriendRelation({
+    required this.pairId,
+    required this.participants,
+    required this.fromUid,
+    required this.toUid,
+    required this.status,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  bool get isAccepted => status == 'accepted';
+  bool get isPending => status == 'pending';
+
+  String otherUid(String myUid) => participants.firstWhere(
+    (id) => id != myUid,
+    orElse: () => '',
+  );
+
+  bool isIncomingFor(String myUid) => isPending && toUid == myUid;
+  bool isOutgoingFor(String myUid) => isPending && fromUid == myUid;
+
+  factory FriendRelation.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? const <String, dynamic>{};
+    final rawParts = data['participants'] as List<dynamic>? ?? const [];
+    final cTs = data['createdAt'];
+    final uTs = data['updatedAt'];
+    return FriendRelation(
+      pairId: doc.id,
+      participants: [for (final p in rawParts) p.toString()],
+      fromUid: (data['fromUid'] as String?) ?? '',
+      toUid: (data['toUid'] as String?) ?? '',
+      status: (data['status'] as String?) ?? 'pending',
+      createdAt: cTs is Timestamp ? cTs.toDate() : DateTime.now(),
+      updatedAt: uTs is Timestamp ? uTs.toDate() : DateTime.now(),
     );
   }
 }
@@ -1362,6 +1416,46 @@ class PaliChatService {
         .update({'paliOnly': paliOnly});
   }
 
+  static Future<void> updatePrivateRoomPhoto({
+    required String roomCode,
+    String? photoUrl,
+  }) async {
+    if (!isFirebaseReady || roomCode.isEmpty) return;
+    final clean = (photoUrl ?? '').trim();
+    await FirebaseFirestore.instance
+        .collection('private_rooms')
+        .doc(roomCode)
+        .update({'photoUrl': clean});
+  }
+
+  static Future<void> renamePrivateRoom({
+    required String roomCode,
+    required String name,
+  }) async {
+    if (!isFirebaseReady || roomCode.isEmpty) return;
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || trimmed.length > 60) {
+      throw ArgumentError.value(name, 'name');
+    }
+    await FirebaseFirestore.instance
+        .collection('private_rooms')
+        .doc(roomCode)
+        .update({'name': trimmed});
+  }
+
+  static Future<void> removePrivateRoomMember({
+    required String roomCode,
+    required String memberUid,
+  }) async {
+    if (!isFirebaseReady || roomCode.isEmpty || memberUid.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('private_rooms')
+        .doc(roomCode)
+        .update({
+          'memberUids': FieldValue.arrayRemove([memberUid]),
+        });
+  }
+
   static Stream<PrivateRoomSummary?> watchPrivateRoom(String roomCode) {
     if (!isFirebaseReady || roomCode.isEmpty) {
       return Stream.value(null);
@@ -1788,6 +1882,7 @@ class PaliChatService {
     _lastReportSentAt = null;
     _presenceCache.clear();
     _avatarPhotoCache.clear();
+    _displayNameCache.clear();
     _lastOnlineHeartbeatAt = null;
   }
 
@@ -2436,6 +2531,10 @@ class PaliChatService {
         isOnline: (data['isOnline'] as bool?) ?? false,
         lastSeen: lastSeenRaw is Timestamp ? lastSeenRaw.toDate() : null,
       );
+      final rawName = (data['displayName'] as String?)?.trim();
+      if (rawName != null && rawName.isNotEmpty) {
+        _displayNameCache[key] = (name: rawName, fetchedAt: DateTime.now());
+      }
       _presenceCache[key] = (info: info, fetchedAt: DateTime.now());
       _avatarPhotoCache[key] = (url: photoUrl, fetchedAt: DateTime.now());
       return info;
@@ -2539,6 +2638,52 @@ class PaliChatService {
 
   static final Map<String, ({String? url, DateTime fetchedAt})>
   _avatarPhotoCache = {};
+  static final Map<String, ({String? name, DateTime fetchedAt})>
+  _displayNameCache = {};
+
+  /// Returns a user's live `displayName` from `user_profiles/{uid}` with a
+  /// 10-minute in-memory cache so DM lists never stay stuck on stale
+  /// `participantNames` snapshots like `"Pāḷi Learner"`.
+  static Future<String> getUserDisplayName(
+    String uid, {
+    String fallback = 'Pāḷi Learner',
+  }) async {
+    final key = uid.trim();
+    if (!isFirebaseReady || key.isEmpty) return fallback;
+    final cached = _displayNameCache[key];
+    if (cached != null &&
+        DateTime.now().difference(cached.fetchedAt) <
+            const Duration(minutes: 10)) {
+      final n = cached.name;
+      return (n != null && n.isNotEmpty) ? n : fallback;
+    }
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('user_profiles')
+          .doc(key)
+          .get();
+      final data = snap.data();
+      final rawName = (data?['displayName'] as String?)?.trim();
+      final resolved =
+          (rawName != null && rawName.isNotEmpty) ? rawName : null;
+      _displayNameCache[key] = (name: resolved, fetchedAt: DateTime.now());
+      final rawPhoto = (data?['avatarPhotoUrl'] as String?)?.trim();
+      if (rawPhoto != null && rawPhoto.startsWith('https://')) {
+        _avatarPhotoCache[key] = (url: rawPhoto, fetchedAt: DateTime.now());
+      }
+      return resolved ?? fallback;
+    } catch (_) {
+      final n = cached?.name;
+      return (n != null && n.isNotEmpty) ? n : fallback;
+    }
+  }
+
+  static void updateCachedDisplayName(String uid, String name) {
+    final key = uid.trim();
+    final trimmed = name.trim();
+    if (key.isEmpty || trimmed.isEmpty) return;
+    _displayNameCache[key] = (name: trimmed, fetchedAt: DateTime.now());
+  }
 
   /// Returns a user's live `avatarPhotoUrl` from `user_profiles/{uid}` with a
   /// 10-minute in-memory cache so feeds and chat bubbles stay fresh without
@@ -2558,6 +2703,10 @@ class PaliChatService {
           .doc(key)
           .get();
       final raw = (snap.data()?['avatarPhotoUrl'] as String?)?.trim();
+      final rawName = (snap.data()?['displayName'] as String?)?.trim();
+      if (rawName != null && rawName.isNotEmpty) {
+        _displayNameCache[key] = (name: rawName, fetchedAt: DateTime.now());
+      }
       final url = (raw != null && raw.startsWith('https://')) ? raw : null;
       _avatarPhotoCache[key] = (url: url, fetchedAt: DateTime.now());
       return url;
@@ -2986,6 +3135,115 @@ class PaliChatService {
       } catch (_) {}
     }
     return nowFollowing;
+  }
+
+  // ── Two-Way Mutual Friend System (`friend_requests/{pairId}`) ───────────────
+
+  static String buildFriendPairId(String uidA, String uidB) {
+    final sorted = [uidA.trim(), uidB.trim()]..sort();
+    return '${sorted[0]}_${sorted[1]}';
+  }
+
+  static Stream<List<FriendRelation>> watchMyFriendRelations() {
+    final uid = currentUid;
+    if (!isFirebaseReady || uid == null || !hasVerifiedEmailSession) {
+      return Stream.value(const []);
+    }
+    return FirebaseFirestore.instance
+        .collection('friend_requests')
+        .where('participants', arrayContains: uid)
+        .snapshots()
+        .map((snap) {
+          final items = snap.docs
+              .map(FriendRelation.fromFirestore)
+              .toList(growable: false);
+          return items;
+        });
+  }
+
+  static Stream<FriendRelation?> watchFriendRelationWith(String otherUid) {
+    final myUid = currentUid;
+    final cleanOther = otherUid.trim();
+    if (!isFirebaseReady ||
+        myUid == null ||
+        cleanOther.isEmpty ||
+        myUid == cleanOther ||
+        !hasVerifiedEmailSession) {
+      return Stream.value(null);
+    }
+    final pairId = buildFriendPairId(myUid, cleanOther);
+    return FirebaseFirestore.instance
+        .collection('friend_requests')
+        .doc(pairId)
+        .snapshots()
+        .map((doc) => doc.exists ? FriendRelation.fromFirestore(doc) : null);
+  }
+
+  static Future<void> sendFriendRequest(String targetUid) async {
+    final user = await ensureSignedIn();
+    final cleanTarget = targetUid.trim();
+    if (user == null ||
+        !hasVerifiedEmailSession ||
+        cleanTarget.isEmpty ||
+        cleanTarget == user.uid) {
+      return;
+    }
+    final sorted = [user.uid, cleanTarget]..sort();
+    final pairId = '${sorted[0]}_${sorted[1]}';
+    final ref = FirebaseFirestore.instance
+        .collection('friend_requests')
+        .doc(pairId);
+    final existing = await ref.get();
+    if (existing.exists) return;
+    await ref.set({
+      'participants': sorted,
+      'fromUid': user.uid,
+      'toUid': cleanTarget,
+      'status': 'pending',
+      'createdAt': FieldValue.serverTimestamp(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    final senderName =
+        await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+    unawaited(
+      PushNotificationClient.notifyFriendEvent(
+        type: 'friend_request',
+        pairId: pairId,
+        senderName: senderName,
+      ),
+    );
+  }
+
+  static Future<void> acceptFriendRequest(String pairId) async {
+    final user = await ensureSignedIn();
+    final cleanId = pairId.trim();
+    if (user == null || !hasVerifiedEmailSession || cleanId.isEmpty) return;
+    await FirebaseFirestore.instance
+        .collection('friend_requests')
+        .doc(cleanId)
+        .update({
+          'status': 'accepted',
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+    final senderName =
+        await getSavedDisplayName() ?? user.displayName ?? 'Pāḷi Learner';
+    unawaited(
+      PushNotificationClient.notifyFriendEvent(
+        type: 'friend_accepted',
+        pairId: cleanId,
+        senderName: senderName,
+      ),
+    );
+  }
+
+  /// Cancels an outgoing request, declines an incoming request, or unfriends.
+  static Future<void> removeFriendOrRequest(String pairId) async {
+    final cleanId = pairId.trim();
+    if (!isFirebaseReady || cleanId.isEmpty || !hasVerifiedEmailSession) return;
+    await FirebaseFirestore.instance
+        .collection('friend_requests')
+        .doc(cleanId)
+        .delete();
   }
 
   static Future<List<PublicUserProfile>> getUsersByUids(

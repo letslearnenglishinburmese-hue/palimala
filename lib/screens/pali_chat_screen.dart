@@ -16,9 +16,11 @@ import '../services/pali_chat_service.dart';
 import '../services/notification_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/pali_diacritic_bar.dart';
+import '../widgets/pali_friends_sheet.dart';
 import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/pali_name_picker_sheet.dart';
+import '../widgets/pali_private_room_sheet.dart';
 import 'chat_profile_screen.dart';
 import 'pali_admin_console_screen.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -86,6 +88,8 @@ class _PaliChatScreenState extends State<PaliChatScreen>
   int _hubTab = 0; // 0 = Chats, 1 = Pāḷi Posts
   int _postsRefreshTick = 0;
   bool _autoDeleteNoticeDismissed = false;
+  bool _showDiacriticBar = false;
+  int _lastHandledFriendsSignal = 0;
   final ValueNotifier<String> _composerPreview = ValueNotifier<String>('');
   int _activeRoomSlowModeSeconds = 0;
   String? _cachedMessagesKey;
@@ -204,13 +208,41 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     NotificationService.pendingChatTarget.addListener(
       _consumePendingChatNotification,
     );
+    NotificationService.pendingFriendsSignal.addListener(
+      _consumePendingFriendsSignal,
+    );
     _consumeRequestedHubTab();
     unawaited(PaliChatService.loadHiddenDmRooms());
     unawaited(PaliChatService.loadChatUserSettings());
     unawaited(_initChatState());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _consumePendingChatNotification();
+      _consumePendingFriendsSignal();
     });
+  }
+
+  void _consumePendingFriendsSignal() {
+    final current = NotificationService.pendingFriendsSignal.value;
+    if (current == _lastHandledFriendsSignal || !mounted) return;
+    if (!_onboardingChecked || _needsOnboarding) return;
+    _lastHandledFriendsSignal = current;
+    PaliFriendsSheet.show(
+      context,
+      isMyanmar: widget.isMyanmar,
+      formatName: _formatUserName,
+      initialTabIndex: 1,
+      onOpenProfile: (uid, name, profile) => _showUserProfileSheet(
+        context,
+        uid: uid,
+        fallbackName: name,
+        prefetched: profile,
+        isMm: widget.isMyanmar,
+      ),
+      onStartDm: (uid, name) {
+        _openDirectMessage(uid, name);
+        setState(() => _inChatRoom = true);
+      },
+    );
   }
 
   void _consumePendingChatNotification() {
@@ -295,9 +327,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
 
   void _handleScroll() {
     if (!_scrollController.hasClients) return;
-    final maxExtent = _scrollController.position.maxScrollExtent;
+    // With `reverse: true`, pixels == 0.0 is the newest message at the bottom.
     final current = _scrollController.position.pixels;
-    final shouldShow = (maxExtent - current) > 220;
+    final shouldShow = current > 220;
     if ((shouldShow != _showScrollToBottom || (!shouldShow && _unseenNewCount > 0)) &&
         mounted) {
       setState(() {
@@ -309,7 +341,8 @@ class _PaliChatScreenState extends State<PaliChatScreen>
 
   void _scrollToBottom({bool animated = true}) {
     if (!_scrollController.hasClients) return;
-    final target = _scrollController.position.maxScrollExtent;
+    // With `reverse: true`, offset 0.0 is always the latest message.
+    const target = 0.0;
     if (animated) {
       _scrollController.animateTo(
         target,
@@ -444,6 +477,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _consumePendingChatNotification();
+        _consumePendingFriendsSignal();
         _maybePromptLegacyPaliName();
       });
     }
@@ -542,6 +576,9 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     PaliChatScreen.requestedHubTab.removeListener(_consumeRequestedHubTab);
     NotificationService.pendingChatTarget.removeListener(
       _consumePendingChatNotification,
+    );
+    NotificationService.pendingFriendsSignal.removeListener(
+      _consumePendingFriendsSignal,
     );
     NotificationService.setActiveChatRoom(null);
     if (identical(PaliChatScreen.activeBackHandler, _handleSystemBack)) {
@@ -1163,10 +1200,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                               name: _formatUserName(dm.otherName(myUid)),
                               radius: 21,
                             ),
-                            title: Text(
-                              _formatUserName(dm.otherName(myUid)),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            title: PaliLiveNameText(
+                              uid: dm.otherUid(myUid),
+                              fallback: dm.otherName(myUid),
+                              formatName: _formatUserName,
                               style: const TextStyle(fontWeight: FontWeight.w600),
                             ),
                             subtitle: Text(
@@ -1242,10 +1279,19 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             leading: CircleAvatar(
                               radius: 21,
                               backgroundColor: colors.tertiaryContainer,
-                              child: Icon(
-                                Icons.lock_outline_rounded,
-                                color: colors.onTertiaryContainer,
-                              ),
+                              backgroundImage:
+                                  pr.photoUrl != null &&
+                                      pr.photoUrl!.startsWith('https://')
+                                  ? NetworkImage(pr.photoUrl!)
+                                  : null,
+                              child:
+                                  pr.photoUrl != null &&
+                                      pr.photoUrl!.startsWith('https://')
+                                  ? null
+                                  : Icon(
+                                      Icons.lock_outline_rounded,
+                                      color: colors.onTertiaryContainer,
+                                    ),
                             ),
                             title: Row(
                               children: [
@@ -1567,8 +1613,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     return null;
   }
 
-  Future<void> _pickChatImage() async {
-    final picked = await MediaUploadService.pickImage();
+  Future<void> _pickChatImage({
+    ImageSource source = ImageSource.gallery,
+  }) async {
+    final picked = await MediaUploadService.pickImage(source: source);
     if (picked == null || !mounted) return;
     final bytes = await picked.readAsBytes();
     if (!mounted) return;
@@ -1576,6 +1624,75 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       _pendingImage = picked;
       _pendingImageBytes = bytes;
     });
+  }
+
+  Future<void> _showComposerAttachSheet(bool isMm) async {
+    final isPrivate = _scope == ChatScope.privateRoom;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (sheetCtx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (MediaUploadService.isImageUploadEnabled &&
+                  _editingMessage == null) ...[
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: Text(
+                    isMm ? 'ဓာတ်ပုံ ရွေးချယ်ရန်' : 'Photo from gallery',
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetCtx);
+                    unawaited(_pickChatImage(source: ImageSource.gallery));
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.photo_camera_outlined),
+                  title: Text(isMm ? 'ကင်မရာဖြင့် ရိုက်ရန်' : 'Take a photo'),
+                  onTap: () {
+                    Navigator.pop(sheetCtx);
+                    unawaited(_pickChatImage(source: ImageSource.camera));
+                  },
+                ),
+              ],
+              if (!isPrivate) ...[
+                ListTile(
+                  leading: const Icon(Icons.lightbulb_outline_rounded),
+                  title: Text(
+                    isMm
+                        ? 'အသင့်သုံး ပါဠိဝါကျတိုများ'
+                        : 'Quick Pāḷi phrases',
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetCtx);
+                    _showQuickPhrasesSheet(isMm);
+                  },
+                ),
+                SwitchListTile.adaptive(
+                  secondary: const Icon(Icons.keyboard_outlined),
+                  title: Text(
+                    isMm
+                        ? 'ပါဠိသင်္ကေတဘား (ā ī ū ṃ)'
+                        : 'Pāḷi diacritic bar (ā ī ū ṃ)',
+                  ),
+                  value: _showDiacriticBar,
+                  onChanged: (v) {
+                    Navigator.pop(sheetCtx);
+                    setState(() => _showDiacriticBar = v);
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _handleSend() async {
@@ -2593,7 +2710,11 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                                           ? Icons.mark_chat_unread_outlined
                                           : Icons.person_rounded,
                                     ),
-                                    title: Text(dm.otherName(myUid)),
+                                    title: PaliLiveNameText(
+                                      uid: dm.otherUid(myUid),
+                                      fallback: dm.otherName(myUid),
+                                      formatName: _formatUserName,
+                                    ),
                                     subtitle: dm.status == 'pending'
                                         ? Text(
                                             isMm ? 'တောင်းဆိုမှု' : 'Pending',
@@ -2906,6 +3027,67 @@ class _PaliChatScreenState extends State<PaliChatScreen>
           ),
         ),
         actions: [
+          StreamBuilder<List<FriendRelation>>(
+            stream: PaliChatService.watchMyFriendRelations(),
+            builder: (context, fSnap) {
+              final rels = fSnap.data ?? const <FriendRelation>[];
+              final pendingIn = rels
+                  .where((r) => r.isIncomingFor(myUid))
+                  .length;
+              final friendsCount = rels.where((r) => r.isAccepted).length;
+              return IconButton(
+                tooltip: isMm
+                    ? 'သူငယ်ချင်းများ ($friendsCount)'
+                    : 'Friends ($friendsCount)',
+                onPressed: () => PaliFriendsSheet.show(
+                  context,
+                  isMyanmar: isMm,
+                  formatName: _formatUserName,
+                  initialTabIndex: pendingIn > 0 ? 1 : 0,
+                  onOpenProfile: (uid, name, profile) => _showUserProfileSheet(
+                    context,
+                    uid: uid,
+                    fallbackName: name,
+                    prefetched: profile,
+                    isMm: isMm,
+                  ),
+                  onStartDm: (uid, name) {
+                    _openDirectMessage(uid, name);
+                    setState(() => _inChatRoom = true);
+                  },
+                ),
+                icon: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    const Icon(Icons.group_rounded),
+                    if (pendingIn > 0)
+                      Positioned(
+                        right: -5,
+                        top: -5,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4.5,
+                            vertical: 1,
+                          ),
+                          decoration: BoxDecoration(
+                            color: colors.error,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            pendingIn > 9 ? '9+' : '$pendingIn',
+                            style: TextStyle(
+                              color: colors.onError,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: isMm ? 'မိတ်ဆွေရှာဖွေရန်' : 'Find study partner',
             icon: const Icon(Icons.person_search_rounded),
@@ -3471,8 +3653,10 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                             name: _formatUserName(dmRooms[i].otherName(myUid)),
                             radius: 21,
                           ),
-                          title: Text(
-                            _formatUserName(dmRooms[i].otherName(myUid)),
+                          title: PaliLiveNameText(
+                            uid: dmRooms[i].otherUid(myUid),
+                            fallback: dmRooms[i].otherName(myUid),
+                            formatName: _formatUserName,
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                           subtitle: Text(
@@ -3651,10 +3835,23 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                           leading: CircleAvatar(
                             radius: 21,
                             backgroundColor: colors.tertiaryContainer,
-                            child: Icon(
-                              Icons.lock_rounded,
-                              color: colors.onTertiaryContainer,
-                            ),
+                            backgroundImage:
+                                privateRooms[i].photoUrl != null &&
+                                    privateRooms[i].photoUrl!.startsWith(
+                                      'https://',
+                                    )
+                                ? NetworkImage(privateRooms[i].photoUrl!)
+                                : null,
+                            child:
+                                privateRooms[i].photoUrl != null &&
+                                    privateRooms[i].photoUrl!.startsWith(
+                                      'https://',
+                                    )
+                                ? null
+                                : Icon(
+                                    Icons.lock_rounded,
+                                    color: colors.onTertiaryContainer,
+                                  ),
                           ),
                           title: Text(
                             privateRooms[i].name,
@@ -4436,12 +4633,15 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                         final hasMore = _hasMoreOlderByRoom[historyKey] ??
                             rawMessages.length >= _pageSize;
                         final offset = hasMore ? 1 : 0;
+                        // `reverse: true` anchors offset 0.0 to the latest message
+                        // so every room opens straight at the newest message.
                         return ListView.builder(
                           controller: _scrollController,
+                          reverse: true,
                           padding: const EdgeInsets.fromLTRB(6, 12, 6, 12),
                           itemCount: messages.length + offset,
                           itemBuilder: (context, index) {
-                            if (hasMore && index == 0) {
+                            if (hasMore && index == messages.length) {
                               return Center(
                                 child: TextButton.icon(
                                   onPressed: _loadingOlderRooms.contains(historyKey)
@@ -4466,7 +4666,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                                 ),
                               );
                             }
-                            final msgIndex = index - offset;
+                            final msgIndex = messages.length - 1 - index;
                             final msg = messages[msgIndex];
                             final prevMsg = msgIndex > 0
                                 ? messages[msgIndex - 1]
@@ -4662,7 +4862,30 @@ class _PaliChatScreenState extends State<PaliChatScreen>
           titleSpacing: 0,
           title: InkWell(
             borderRadius: BorderRadius.circular(12),
-            onTap: () => _showRoomSwitcherSheet(context, isMm),
+            onTap: () {
+              if (_scope == ChatScope.privateRoom &&
+                  _selectedPrivateCode != null) {
+                PaliPrivateRoomSheet.show(
+                  context,
+                  roomCode: _selectedPrivateCode!,
+                  isMyanmar: isMm,
+                  formatName: _formatUserName,
+                  onOpenProfile: (uid, name, profile) => _showUserProfileSheet(
+                    context,
+                    uid: uid,
+                    fallbackName: name,
+                    prefetched: profile,
+                    isMm: isMm,
+                  ),
+                  onStartDm: (uid, name) {
+                    _openDirectMessage(uid, name);
+                    setState(() => _inChatRoom = true);
+                  },
+                );
+              } else {
+                _showRoomSwitcherSheet(context, isMm);
+              }
+            },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: Row(
@@ -4673,6 +4896,31 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       uid: _pendingDmTargetUid!,
                       name: _roomDisplayTitle(isMm),
                       radius: 17,
+                    )
+                  else if (_scope == ChatScope.privateRoom &&
+                      _selectedPrivateCode != null)
+                    StreamBuilder<PrivateRoomSummary?>(
+                      stream: PaliChatService.watchPrivateRoom(
+                        _selectedPrivateCode!,
+                      ),
+                      builder: (ctx, prSnap) {
+                        final photo = prSnap.data?.photoUrl;
+                        final hasPhoto =
+                            photo != null && photo.startsWith('https://');
+                        return CircleAvatar(
+                          radius: 17,
+                          backgroundColor: colors.tertiaryContainer,
+                          backgroundImage:
+                              hasPhoto ? NetworkImage(photo) : null,
+                          child: hasPhoto
+                              ? null
+                              : Icon(
+                                  Icons.lock_rounded,
+                                  size: 17,
+                                  color: colors.onTertiaryContainer,
+                                ),
+                        );
+                      },
                     )
                   else
                     CircleAvatar(
@@ -4694,14 +4942,25 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          _roomDisplayTitle(isMm),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
+                        if (_scope == ChatScope.directMessage &&
+                            (_pendingDmTargetUid?.isNotEmpty ?? false))
+                          PaliLiveNameText(
+                            uid: _pendingDmTargetUid!,
+                            fallback: _pendingDmTargetName ?? 'Pāḷi Learner',
+                            formatName: _formatUserName,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                        else
+                          Text(
+                            _roomDisplayTitle(isMm),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
                         if (_scope == ChatScope.directMessage &&
                             (_pendingDmTargetUid?.isNotEmpty ?? false))
                           FutureBuilder<UserPresenceInfo>(
@@ -4785,22 +5044,25 @@ class _PaliChatScreenState extends State<PaliChatScreen>
               ),
             if (_scope == ChatScope.privateRoom && _selectedPrivateCode != null)
               IconButton(
-                tooltip: isMm ? 'ကုဒ် Copy ကူးရန်' : 'Copy room code',
-                icon: const Icon(Icons.copy_rounded, size: 19),
-                onPressed: () async {
-                  final code = _selectedPrivateCode!;
-                  await Clipboard.setData(ClipboardData(text: code));
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isMm
-                            ? 'ကုဒ် $code ကို Copy ကူးပြီးပါပြီ။'
-                            : 'Copied code $code.',
-                      ),
-                    ),
-                  );
-                },
+                tooltip: isMm ? 'အဖွဲ့ဝင်များနှင့် အခန်းအချက်အလက်' : 'Members & room info',
+                icon: const Icon(Icons.group_outlined, size: 20),
+                onPressed: () => PaliPrivateRoomSheet.show(
+                  context,
+                  roomCode: _selectedPrivateCode!,
+                  isMyanmar: isMm,
+                  formatName: _formatUserName,
+                  onOpenProfile: (uid, name, profile) => _showUserProfileSheet(
+                    context,
+                    uid: uid,
+                    fallbackName: name,
+                    prefetched: profile,
+                    isMm: isMm,
+                  ),
+                  onStartDm: (uid, name) {
+                    _openDirectMessage(uid, name);
+                    setState(() => _inChatRoom = true);
+                  },
+                ),
               ),
             if (_scope != ChatScope.privateRoom)
               Padding(
@@ -6250,7 +6512,99 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       style: theme.textTheme.bodyMedium,
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
+                  if (uid != PaliChatService.currentUid &&
+                      PaliChatService.hasVerifiedEmailSession)
+                    StreamBuilder<FriendRelation?>(
+                      stream: PaliChatService.watchFriendRelationWith(uid),
+                      builder: (ctx, frSnap) {
+                        final rel = frSnap.data;
+                        final myUid = PaliChatService.currentUid ?? '';
+                        if (rel == null) {
+                          return SizedBox(
+                            width: double.infinity,
+                            child: FilledButton.tonalIcon(
+                              onPressed: () =>
+                                  PaliChatService.sendFriendRequest(uid),
+                              icon: const Icon(
+                                Icons.person_add_outlined,
+                                size: 18,
+                              ),
+                              label: Text(
+                                isMm
+                                    ? 'သူငယ်ချင်း အပ်မည်'
+                                    : 'Add Friend',
+                              ),
+                            ),
+                          );
+                        }
+                        if (rel.isAccepted) {
+                          return SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              onPressed: () =>
+                                  PaliChatService.removeFriendOrRequest(
+                                    rel.pairId,
+                                  ),
+                              icon: const Icon(
+                                Icons.group_rounded,
+                                size: 18,
+                              ),
+                              label: Text(
+                                isMm
+                                    ? 'သူငယ်ချင်း (ဖြုတ်ရန်)'
+                                    : 'Friends · Unfriend',
+                              ),
+                            ),
+                          );
+                        }
+                        if (rel.isIncomingFor(myUid)) {
+                          return Row(
+                            children: [
+                              Expanded(
+                                child: FilledButton.icon(
+                                  onPressed: () =>
+                                      PaliChatService.acceptFriendRequest(
+                                        rel.pairId,
+                                      ),
+                                  icon: const Icon(
+                                    Icons.check_rounded,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    isMm ? 'လက်ခံမည်' : 'Accept Request',
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              OutlinedButton(
+                                onPressed: () =>
+                                    PaliChatService.removeFriendOrRequest(
+                                      rel.pairId,
+                                    ),
+                                child: Text(isMm ? 'ငြင်း' : 'Decline'),
+                              ),
+                            ],
+                          );
+                        }
+                        return SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: () =>
+                                PaliChatService.removeFriendOrRequest(
+                                  rel.pairId,
+                                ),
+                            icon: const Icon(Icons.close_rounded, size: 18),
+                            label: Text(
+                              isMm
+                                  ? 'တောင်းဆိုမှု ပို့ထားပြီး (ပယ်ဖျက်)'
+                                  : 'Request Sent · Cancel',
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  const SizedBox(height: 10),
                   Row(
                     children: [
                       if (allowDm && _scope != ChatScope.directMessage)
@@ -6923,12 +7277,51 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                 );
               },
             ),
+            // Compact Viber-style action strip above composer (Public/DM only).
             if (_scope != ChatScope.privateRoom)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
+                child: Row(
+                  children: [
+                    ActionChip(
+                      visualDensity: VisualDensity.compact,
+                      avatar: Icon(
+                        Icons.auto_awesome_rounded,
+                        size: 15,
+                        color: colors.primary,
+                      ),
+                      label: Text(
+                        isMm ? 'AI စစ်ဆေးရန်' : 'AI Check',
+                        style: const TextStyle(fontSize: 11.5),
+                      ),
+                      onPressed: () => _showAiCheckBottomSheet(
+                        initialText: _messageController.text,
+                        isMm: isMm,
+                        allowApplyToComposer: true,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    FilterChip(
+                      key: const Key('pali_diacritic_toggle_btn'),
+                      visualDensity: VisualDensity.compact,
+                      selected: _showDiacriticBar,
+                      label: const Text(
+                        'ā ī ū ṃ',
+                        style: TextStyle(fontSize: 11.5),
+                      ),
+                      onSelected: (v) => setState(() => _showDiacriticBar = v),
+                    ),
+                  ],
+                ),
+              ),
+            if (_scope != ChatScope.privateRoom && _showDiacriticBar)
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
                 child: PaliDiacriticBar(
                   controller: _messageController,
                   isMyanmar: isMm,
+                  initiallyExpanded: true,
+                  showToggleButton: false,
                   onTextChanged: (value) {
                     final trimmed = value.trim();
                     final nextPreview = trimmed.isEmpty
@@ -6946,33 +7339,19 @@ class _PaliChatScreenState extends State<PaliChatScreen>
               padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
               child: Row(
                 children: [
-                  if (_scope != ChatScope.privateRoom) ...[
+                  if (_editingMessage == null &&
+                      (MediaUploadService.isImageUploadEnabled ||
+                          _scope != ChatScope.privateRoom))
                     IconButton(
-                      tooltip: isMm
-                          ? 'အသင့်သုံး ပါဠိဝါကျတိုများ'
-                          : 'Quick Pāḷi phrases',
-                      icon: const Icon(
-                        Icons.lightbulb_outline_rounded,
-                        size: 20,
-                      ),
-                      onPressed: () => _showQuickPhrasesSheet(isMm),
-                    ),
-                    IconButton(
-                      tooltip: isMm
-                          ? 'AI ဖြင့် ပါဠိသဒ္ဒါ စစ်ဆေးရန်'
-                          : 'Check Pāḷi grammar with AI',
+                      tooltip: isMm ? 'ထပ်မံထည့်သွင်းရန်' : 'More',
                       icon: Icon(
-                        Icons.auto_awesome_rounded,
-                        size: 20,
+                        Icons.add_circle_outline_rounded,
                         color: colors.primary,
                       ),
-                      onPressed: () => _showAiCheckBottomSheet(
-                        initialText: _messageController.text,
-                        isMm: isMm,
-                        allowApplyToComposer: true,
-                      ),
+                      onPressed: _isSending
+                          ? null
+                          : () => _showComposerAttachSheet(isMm),
                     ),
-                  ],
                   Expanded(
                     child: TextField(
                       controller: _messageController,
@@ -7057,14 +7436,6 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                     ),
                   ),
                   const SizedBox(width: 6),
-                  if (MediaUploadService.isImageUploadEnabled &&
-                      _editingMessage == null) ...[
-                    IconButton(
-                      tooltip: isMm ? 'ဓာတ်ပုံထည့်ရန်' : 'Add photo',
-                      onPressed: _isSending ? null : _pickChatImage,
-                      icon: const Icon(Icons.add_photo_alternate_outlined),
-                    ),
-                  ],
                   IconButton.filled(
                     tooltip: isMm ? 'ပို့ရန်' : 'Send',
                     onPressed: _isSending ? null : _handleSend,

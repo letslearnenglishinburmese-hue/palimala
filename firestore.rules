@@ -99,13 +99,24 @@ rules_version = '2';
 // Collection: private_rooms
 // Document ID: {roomCode} (matches ^[A-Z0-9]{6}$)
 // Fields:
-//   - name: string (required, immutable, 1..60 chars)
+//   - name: string (required, 1..60 chars; owner-editable on update)
 //   - ownerUid: string (required, immutable, must equal request.auth.uid on create)
-//   - memberUids: list of strings (required, size 1 on create, max 20; join adds self, leave removes self)
+//   - memberUids: list of strings (required, size 1 on create, max 20; join adds self, non-owner leave removes self, owner can remove other member(s) while keeping ownerUid)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - lastMessage: string (required, <= 200 chars)
 //   - lastMessageAt: timestamp (required, must equal request.time on create)
 //   - paliOnly: bool (optional; defaults to false/free-language; owner-only toggle on update)
+//   - photoUrl: string or null (optional; omitted, null, '', or <= 512 chars matching https://res.cloudinary.com/... or https://firebasestorage.googleapis.com/...; owner or Super Admin only on update)
+//
+// Collection: friend_requests
+// Document ID: {pairId} (deterministic sorted pair: participants[0] + '_' + participants[1], participants[0] < participants[1])
+// Fields:
+//   - participants: list of 2 distinct strings (required, immutable, sorted lexicographically)
+//   - fromUid: string (required, immutable, must be in participants and equal request.auth.uid on create)
+//   - toUid: string (required, immutable, must be in participants and != fromUid)
+//   - status: string (required, 'pending' on create; recipient transitions pending -> accepted on update)
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//   - updatedAt: timestamp (required, must equal request.time on create and update)
 //
 // Collection: chat_reports
 // Document ID: {reportId}
@@ -259,6 +270,110 @@ service cloud.firestore {
           || val.matches('^https://res\\.cloudinary\\.com/.+')
           || val.matches('^https://firebasestorage\\.googleapis\\.com/.+')
         );
+    }
+
+    function isValidPrivateRoomPhotoUrl(data) {
+      return !('photoUrl' in data)
+        || data.photoUrl == null
+        || (
+          data.photoUrl is string
+          && data.photoUrl.size() <= 512
+          && (
+            data.photoUrl == ''
+            || data.photoUrl.matches('^https://res\\.cloudinary\\.com/.+')
+            || data.photoUrl.matches('^https://firebasestorage\\.googleapis\\.com/.+')
+          )
+        );
+    }
+
+    function isValidPrivateRoomData(data) {
+      return data.keys().hasAll([
+          'name', 'ownerUid', 'memberUids', 'createdAt',
+          'lastMessage', 'lastMessageAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'ownerUid', 'memberUids', 'createdAt',
+          'lastMessage', 'lastMessageAt', 'paliOnly', 'photoUrl'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.ownerUid is string
+        && data.memberUids is list
+        && data.memberUids.size() >= 1
+        && data.memberUids.size() <= 20
+        && data.ownerUid in data.memberUids
+        && data.createdAt is timestamp
+        && data.lastMessage is string
+        && data.lastMessage.size() <= 200
+        && data.lastMessageAt is timestamp
+        && (!('paliOnly' in data) || data.paliOnly is bool)
+        && isValidPrivateRoomPhotoUrl(data);
+    }
+
+    function isValidPrivateRoomMemberUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let isRoomOwner = resource.data.ownerUid == request.auth.uid;
+      let oldMembers = resource.data.memberUids;
+      let newMembers = request.resource.data.memberUids;
+      return request.auth.uid in oldMembers
+        && isValidPrivateRoomData(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && affected.hasOnly([
+          'lastMessage', 'lastMessageAt', 'memberUids', 'paliOnly', 'name', 'photoUrl'
+        ])
+        && (!affected.hasAny(['paliOnly']) || isRoomOwner)
+        && (!affected.hasAny(['name']) || isRoomOwner)
+        && (!affected.hasAny(['photoUrl']) || isRoomOwner || isSuperAdmin())
+        && (
+          request.resource.data.lastMessageAt == resource.data.lastMessageAt
+          || request.resource.data.lastMessageAt == request.time
+        )
+        && (
+          newMembers == oldMembers
+          || (
+            !isRoomOwner
+            && !(request.auth.uid in newMembers)
+            && oldMembers.hasAll(newMembers)
+            && newMembers.size() == oldMembers.size() - 1
+          )
+          || (
+            isRoomOwner
+            && newMembers.size() == newMembers.toSet().size()
+            && oldMembers.hasAll(newMembers)
+            && newMembers.size() >= 1
+            && newMembers.size() < oldMembers.size()
+            && resource.data.ownerUid in newMembers
+          )
+        );
+    }
+
+    function isValidFriendRequest(pairId, data) {
+      return data.keys().hasAll([
+          'participants', 'fromUid', 'toUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'participants', 'fromUid', 'toUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.participants is list
+        && data.participants.size() == 2
+        && data.participants[0] is string
+        && data.participants[1] is string
+        && data.participants[0].size() > 0
+        && data.participants[0].size() <= 128
+        && data.participants[1].size() > 0
+        && data.participants[1].size() <= 128
+        && data.participants[0] < data.participants[1]
+        && pairId == data.participants[0] + '_' + data.participants[1]
+        && data.fromUid is string
+        && data.fromUid in data.participants
+        && data.toUid is string
+        && data.toUid in data.participants
+        && data.toUid != data.fromUid
+        && data.status in ['pending', 'accepted']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
     }
 
     function isValidEmail(val) {
@@ -1280,76 +1395,33 @@ service cloud.firestore {
       allow create: if signedIn()
         && isNotSanctioned()
         && roomCode.matches('^[A-Z0-9]{6}$')
-        && request.resource.data.keys().hasAll([
-          'name', 'ownerUid', 'memberUids', 'createdAt',
-          'lastMessage', 'lastMessageAt'
-        ])
-        && request.resource.data.keys().hasOnly([
-          'name', 'ownerUid', 'memberUids', 'createdAt',
-          'lastMessage', 'lastMessageAt', 'paliOnly'
-        ])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 60
+        && isValidPrivateRoomData(request.resource.data)
         && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.memberUids is list
         && request.resource.data.memberUids.size() == 1
         && request.auth.uid in request.resource.data.memberUids
         && request.resource.data.createdAt == request.time
-        && request.resource.data.lastMessage is string
-        && request.resource.data.lastMessage.size() <= 200
-        && request.resource.data.lastMessageAt == request.time
-        && (!('paliOnly' in request.resource.data) || request.resource.data.paliOnly is bool);
+        && request.resource.data.lastMessageAt == request.time;
       allow update: if signedIn()
         && isNotSanctioned()
         && (
           // Joining an existing room via room code
           (
             !(request.auth.uid in resource.data.memberUids)
+            && isValidPrivateRoomData(request.resource.data)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids'])
-            && request.resource.data.memberUids is list
             && request.resource.data.memberUids.hasAll(resource.data.memberUids)
             && request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
             && request.auth.uid in request.resource.data.memberUids
             && request.resource.data.memberUids.size() <= 20
           )
-          // Existing member updating lastMessage/lastMessageAt, leaving (removing self), or owner updating paliOnly
+          // Existing member updating lastMessage/lastMessageAt, leaving (removing self),
+          // or owner updating name, photoUrl, paliOnly, or removing member(s)
+          || isValidPrivateRoomMemberUpdate()
+          // Super Admin updating or clearing photoUrl for moderation
           || (
-            request.auth.uid in resource.data.memberUids
-            && request.resource.data.keys().hasAll([
-              'name', 'ownerUid', 'memberUids', 'createdAt',
-              'lastMessage', 'lastMessageAt'
-            ])
-            && request.resource.data.keys().hasOnly([
-              'name', 'ownerUid', 'memberUids', 'createdAt',
-              'lastMessage', 'lastMessageAt', 'paliOnly'
-            ])
-            && request.resource.data.ownerUid == resource.data.ownerUid
-            && request.resource.data.createdAt == resource.data.createdAt
-            && request.resource.data.name == resource.data.name
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'lastMessage', 'lastMessageAt', 'memberUids', 'paliOnly'
-            ])
-            && (!('paliOnly' in request.resource.data.diff(resource.data).affectedKeys())
-              || resource.data.ownerUid == request.auth.uid)
-            && (!('paliOnly' in request.resource.data)
-              || request.resource.data.paliOnly is bool)
-            && request.resource.data.lastMessage is string
-            && request.resource.data.lastMessage.size() <= 200
-            && request.resource.data.lastMessageAt is timestamp
-            && (
-              request.resource.data.lastMessageAt == resource.data.lastMessageAt
-              || request.resource.data.lastMessageAt == request.time
-            )
-            && (
-              request.resource.data.memberUids == resource.data.memberUids
-              || (
-                request.resource.data.memberUids is list
-                && !(request.auth.uid in request.resource.data.memberUids)
-                && resource.data.memberUids.hasAll(request.resource.data.memberUids)
-                && request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
-              )
-            )
+            isSuperAdmin()
+            && isValidPrivateRoomData(request.resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photoUrl'])
           )
         );
       allow delete: if (signedIn() && resource.data.ownerUid == request.auth.uid)
@@ -1502,6 +1574,36 @@ service cloud.firestore {
       allow create: if isSuperAdmin() && isValidAdminNotificationCreate(request.resource.data);
       allow update: if isSuperAdmin() && isValidAdminNotificationUpdate(request.resource.data);
       allow delete: if isSuperAdmin();
+    }
+
+    // Two-way mutual friend requests and friendships.
+    // Document ID is the deterministic sorted pair: uidA + '_' + uidB (uidA < uidB).
+    match /friend_requests/{pairId} {
+      allow get: if signedIn()
+        && (resource == null
+          || request.auth.uid in resource.data.participants
+          || isSuperAdmin());
+      allow list: if signedIn()
+        && (request.auth.uid in resource.data.participants
+          || isSuperAdmin());
+      allow create: if signedIn()
+        && isNotSanctioned()
+        && isValidFriendRequest(pairId, request.resource.data)
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if signedIn()
+        && isNotSanctioned()
+        && isValidFriendRequest(pairId, request.resource.data)
+        && resource.data.toUid == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn()
+        && (request.auth.uid in resource.data.participants || isSuperAdmin());
     }
 
     // User-submitted bug reports, Pāḷi corrections, and feature suggestions.

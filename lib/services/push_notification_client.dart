@@ -155,6 +155,48 @@ class PushNotificationClient {
     }
   }
 
+  /// Sends a best-effort push notification for a two-way friend event:
+  /// `'friend_request'` or `'friend_accepted'`.
+  static Future<void> notifyFriendEvent({
+    required String type,
+    required String pairId,
+    required String senderName,
+    String endpoint = defaultEndpoint,
+    http.Client? client,
+  }) async {
+    if (Firebase.apps.isEmpty || pairId.trim().isEmpty) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous || !user.emailVerified) return;
+
+    final httpClient = client ?? http.Client();
+    final ownsClient = client == null;
+    try {
+      final idToken = await user.getIdToken();
+      if (idToken == null || idToken.isEmpty) return;
+      final res = await httpClient
+          .post(
+            Uri.parse(endpoint),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $idToken',
+            },
+            body: jsonEncode({
+              'type': type,
+              'pairId': pairId.trim(),
+              'senderName': senderName.trim(),
+            }),
+          )
+          .timeout(const Duration(seconds: 6));
+      if (res.statusCode >= 400 && kDebugMode) {
+        debugPrint('Friend push HTTP ${res.statusCode}: ${res.body}');
+      }
+    } on Object catch (e) {
+      if (kDebugMode) debugPrint('Friend push skipped: $e');
+    } finally {
+      if (ownsClient) httpClient.close();
+    }
+  }
+
   /// Broadcasts a verified Super Admin announcement to the FCM topic
   /// `palimala_announcements` via the free Cloudflare Worker relay.
   static Future<bool> notifyAnnouncementPublished({

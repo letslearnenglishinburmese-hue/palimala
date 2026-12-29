@@ -215,6 +215,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     widget.selectedTab.value = 2;
   }
 
+  void _onFriendsNotification() {
+    if (NotificationService.pendingFriendsSignal.value <= 0 || !mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    PaliChatScreen.requestedHubTab.value = 0;
+    widget.selectedTab.value = 2;
+  }
+
   void _startPresenceHeartbeat() {
     _presenceHeartbeatTimer?.cancel();
     unawaited(PaliChatService.setOnlineStatus(true));
@@ -282,6 +289,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     NotificationService.pendingMomentId.addListener(
       _onMomentNotification,
     );
+    NotificationService.pendingFriendsSignal.addListener(
+      _onFriendsNotification,
+    );
     _syncAnnouncementsStream();
     if (NotificationService.pendingChatTarget.value != null ||
         NotificationService.pendingVocabTarget.value != null ||
@@ -289,13 +299,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         NotificationService.pendingAnnouncementSignal.value >
             _lastHandledAnnouncementSignal ||
         NotificationService.pendingFeedbackSignal.value >
-            _lastHandledFeedbackSignal) {
+            _lastHandledFeedbackSignal ||
+        NotificationService.pendingFriendsSignal.value > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _onChatNotificationTarget();
         _onVocabNotificationTarget();
         _onMomentNotification();
         _onAnnouncementNotification();
         _onFeedbackNotification();
+        _onFriendsNotification();
       });
     }
     unawaited(_loadDailyLearningCategories());
@@ -721,6 +733,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
     NotificationService.pendingMomentId.removeListener(
       _onMomentNotification,
+    );
+    NotificationService.pendingFriendsSignal.removeListener(
+      _onFriendsNotification,
     );
     unawaited(_announcementsSub?.cancel());
     _announcementsState.dispose();
