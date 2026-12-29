@@ -42,6 +42,21 @@ class GameMcqItem {
   });
 }
 
+/// Additional grammatically valid word orders for sentence-ordering puzzles
+/// (keyed by the canonical single-spaced sentence).
+const Map<String, List<String>> kAlternateAcceptedSentenceOrders = {
+  'ဣဒံ မဟန္တံ ဂေဟံ ဟောတိ။': ['ဣဒံ ဂေဟံ မဟန္တံ ဟောတိ။'],
+  'Idaṃ mahantaṃ gehaṃ hoti.': ['Idaṃ gehaṃ mahantaṃ hoti.'],
+};
+
+bool isAcceptedSentenceOrder(String built, String expected) {
+  final cleanBuilt = built.trim();
+  final cleanExpected = expected.trim();
+  if (cleanBuilt == cleanExpected) return true;
+  final alts = kAlternateAcceptedSentenceOrders[cleanExpected];
+  return alts != null && alts.contains(cleanBuilt);
+}
+
 class GameOrderPuzzleItem {
   final String hintMm;
   final String hintEn;

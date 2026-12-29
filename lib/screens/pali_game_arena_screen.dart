@@ -1465,7 +1465,8 @@ class _OrderPuzzleGameScreenState extends State<_OrderPuzzleGameScreen> {
   void _preparePuzzle() {
     if (_puzzles.isEmpty) return;
     _bank = List<String>.from(_expectedTokens)..shuffle(Random());
-    if (_bank.length > 1 && _bank.join(' ') == _expectedTokens.join(' ')) {
+    if (_bank.length > 1 &&
+        isAcceptedSentenceOrder(_bank.join(' '), _expectedTokens.join(' '))) {
       final first = _bank.removeAt(0);
       _bank.add(first);
     }
@@ -1477,7 +1478,7 @@ class _OrderPuzzleGameScreenState extends State<_OrderPuzzleGameScreen> {
   void _check() {
     if (_checked || _picked.length != _expectedTokens.length) return;
     final built = _picked.map((i) => _bank[i]).join(' ');
-    final ok = built == _expectedTokens.join(' ');
+    final ok = isAcceptedSentenceOrder(built, _expectedTokens.join(' '));
     unawaited(TtsService.speakPali(_puzzles[_index].speakRoman));
     setState(() {
       _checked = true;

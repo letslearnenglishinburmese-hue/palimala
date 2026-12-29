@@ -3,8 +3,8 @@
   "titleEn": "Colors",
   "vocabList": [
     {
-      "paliMm": "ရတ္တော (ပု)",
-      "paliRoman": "Ratto (M)",
+      "paliMm": "ရတ္တော",
+      "paliRoman": "Ratto",
       "translateMm": "အနီရောင်",
       "translateEn": "Red",
       "example": {
@@ -15,8 +15,8 @@
       }
     },
     {
-      "paliMm": "နီလော (ပု)",
-      "paliRoman": "Nīlo (M)",
+      "paliMm": "နီလော",
+      "paliRoman": "Nīlo",
       "translateMm": "အပြာရောင်",
       "translateEn": "Blue",
       "example": {
@@ -27,8 +27,8 @@
       }
     },
     {
-      "paliMm": "ပီတော (ပု)",
-      "paliRoman": "Pīto (M)",
+      "paliMm": "ပီတော",
+      "paliRoman": "Pīto",
       "translateMm": "အဝါရောင်",
       "translateEn": "Yellow",
       "example": {
@@ -39,8 +39,8 @@
       }
     },
     {
-      "paliMm": "သေတော / သုက္ကော (ပု)",
-      "paliRoman": "Seto / Sukko (M)",
+      "paliMm": "သေတော / သုက္ကော",
+      "paliRoman": "Seto / Sukko",
       "translateMm": "အဖြူရောင်",
       "translateEn": "White",
       "example": {
@@ -51,8 +51,8 @@
       }
     },
     {
-      "paliMm": "ကဏှော (ပု)",
-      "paliRoman": "Kaṇho (M)",
+      "paliMm": "ကဏှော",
+      "paliRoman": "Kaṇho",
       "translateMm": "အနက်ရောင်",
       "translateEn": "Black",
       "example": {
@@ -63,8 +63,8 @@
       }
     },
     {
-      "paliMm": "ဟရိတော (ပု)",
-      "paliRoman": "Harito (M)",
+      "paliMm": "ဟရိတော",
+      "paliRoman": "Harito",
       "translateMm": "အစိမ်းရောင်",
       "translateEn": "Green",
       "example": {

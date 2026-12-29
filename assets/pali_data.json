@@ -387,8 +387,8 @@
         "titleEn": "Colors",
         "vocabList": [
           {
-            "paliMm": "ရတ္တော (ပု)",
-            "paliRoman": "Ratto (M)",
+            "paliMm": "ရတ္တော",
+            "paliRoman": "Ratto",
             "translateMm": "အနီရောင်",
             "translateEn": "Red",
             "example": {
@@ -399,8 +399,8 @@
             }
           },
           {
-            "paliMm": "နီလော (ပု)",
-            "paliRoman": "Nīlo (M)",
+            "paliMm": "နီလော",
+            "paliRoman": "Nīlo",
             "translateMm": "အပြာရောင်",
             "translateEn": "Blue",
             "example": {
@@ -411,8 +411,8 @@
             }
           },
           {
-            "paliMm": "ပီတော (ပု)",
-            "paliRoman": "Pīto (M)",
+            "paliMm": "ပီတော",
+            "paliRoman": "Pīto",
             "translateMm": "အဝါရောင်",
             "translateEn": "Yellow",
             "example": {
@@ -423,8 +423,8 @@
             }
           },
           {
-            "paliMm": "သေတော / သုက္ကော (ပု)",
-            "paliRoman": "Seto / Sukko (M)",
+            "paliMm": "သေတော / သုက္ကော",
+            "paliRoman": "Seto / Sukko",
             "translateMm": "အဖြူရောင်",
             "translateEn": "White",
             "example": {
@@ -435,8 +435,8 @@
             }
           },
           {
-            "paliMm": "ကဏှော (ပု)",
-            "paliRoman": "Kaṇho (M)",
+            "paliMm": "ကဏှော",
+            "paliRoman": "Kaṇho",
             "translateMm": "အနက်ရောင်",
             "translateEn": "Black",
             "example": {
@@ -447,8 +447,8 @@
             }
           },
           {
-            "paliMm": "ဟရိတော (ပု)",
-            "paliRoman": "Harito (M)",
+            "paliMm": "ဟရိတော",
+            "paliRoman": "Harito",
             "translateMm": "အစိမ်းရောင်",
             "translateEn": "Green",
             "example": {
@@ -2582,8 +2582,8 @@
             "translateMm": "ရာသီ၊ ဥတု",
             "translateEn": "Season",
             "example": {
-              "paliMm": "ဟေမန္တုတု သီတလော ဟောတိ။",
-              "paliRoman": "Hemantutu sītalo hoti.",
+              "paliMm": "ဟေမန္တုတု သီတလာ ဟောတိ။",
+              "paliRoman": "Hemantutu sītalā hoti.",
               "translateMm": "ဆောင်းရာသီက အေးမြတယ်။",
               "translateEn": "The winter season is cold."
             }
@@ -2768,8 +2768,8 @@
             "translateMm": "ကုန်သည်",
             "translateEn": "Merchant, Trader",
             "example": {
-              "paliMm": "ဝါဏိဇော အာပဏေ ဝတ္ထုံ ဝိက္ကိဏာတိ။",
-              "paliRoman": "Vāṇijo āpaṇe vatthuṃ vikkiṇāti.",
+              "paliMm": "ဝါဏိဇော အာပဏေ ဝတ္ထူနိ ဝိက္ကိဏာတိ။",
+              "paliRoman": "Vāṇijo āpaṇe vatthūni vikkiṇāti.",
               "translateMm": "ကုန်သည်က ဈေးထဲမှာ ပစ္စည်းတွေကို ရောင်းချနေတယ်။",
               "translateEn": "The merchant sells goods in the market."
             }

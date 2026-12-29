@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../app_data.dart';
 import '../services/learning_stats_service.dart';
+import '../services/pali_game_level_engine.dart';
 import '../services/tts_service.dart';
 
 class SentenceBuilderItem {
@@ -150,7 +151,10 @@ class _SentenceBuilderScreenState extends State<SentenceBuilderScreen> {
     _expectedTokens = _tokenize(item);
     _bankTokens = List<String>.from(_expectedTokens)..shuffle(_random);
     if (_bankTokens.length > 1 &&
-        _bankTokens.join(' ') == _expectedTokens.join(' ')) {
+        isAcceptedSentenceOrder(
+          _bankTokens.join(' '),
+          _expectedTokens.join(' '),
+        )) {
       final first = _bankTokens.removeAt(0);
       _bankTokens.add(first);
     }
@@ -207,7 +211,7 @@ class _SentenceBuilderScreenState extends State<SentenceBuilderScreen> {
     if (_checked) return;
     final built = _selectedBankIndices.map((i) => _bankTokens[i]).join(' ');
     final expected = _expectedTokens.join(' ');
-    final correct = built == expected;
+    final correct = isAcceptedSentenceOrder(built, expected);
     final current = _sessionItems[_index];
 
     setState(() {
