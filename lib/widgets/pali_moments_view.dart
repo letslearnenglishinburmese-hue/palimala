@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -149,12 +150,13 @@ Widget buildPaliAvatar({
     backgroundColor: bg,
     child: hasPhoto
         ? ClipOval(
-            child: Image.network(
-              cleanPhoto,
+            child: CachedNetworkImage(
+              imageUrl: cleanPhoto,
               width: radius * 2,
               height: radius * 2,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Center(child: fallbackChild),
+              placeholder: (_, _) => Center(child: fallbackChild),
+              errorWidget: (_, _, _) => Center(child: fallbackChild),
             ),
           )
         : fallbackChild,

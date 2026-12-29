@@ -16,6 +16,7 @@ import '../services/pali_chat_service.dart';
 import '../services/pali_sticker_service.dart';
 import '../services/notification_service.dart';
 import '../services/tts_service.dart';
+import '../widgets/offline_status_banner.dart';
 import '../widgets/pali_diacritic_bar.dart';
 import '../widgets/pali_friends_sheet.dart';
 import '../widgets/pali_image_attachment.dart';
@@ -3411,6 +3412,12 @@ class _PaliChatScreenState extends State<PaliChatScreen>
       ),
       body: Column(
         children: [
+          OfflineStatusBanner(
+            isMyanmar: isMm,
+            onRetry: () {
+              if (mounted) setState(() => _postsRefreshTick++);
+            },
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
             child: SegmentedButton<int>(

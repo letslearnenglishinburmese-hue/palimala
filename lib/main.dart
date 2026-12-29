@@ -11,6 +11,7 @@ import 'screens/app_welcome_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/pali_chat_screen.dart';
 import 'screens/pali_game_arena_screen.dart';
+import 'services/crash_reporting_service.dart';
 import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
 import 'services/tts_service.dart';
@@ -35,36 +36,45 @@ bool appDataLoadFailed = false;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  CrashReportingService.attachGlobalErrorHandlers();
   try {
     appData = await AppDataRepository.load();
-  } on Object catch (error) {
+  } on Object catch (error, stack) {
     // Keep the shell usable even if local preferences or bundled lessons fail.
     appData = const [];
     appDataLoadFailed = true;
-    debugPrint(
-      'Local lesson bootstrap failed; opening the offline app shell: $error',
+    CrashReportingService.recordNonFatal(
+      error,
+      stack,
+      reason: 'local_lesson_bootstrap',
     );
   }
   try {
     await RemoteAppConfigRepository.load();
     appData = RemoteAppConfigRepository.current.apply(appData);
-  } on Object catch (error) {
-    debugPrint('Using built-in app defaults: $error');
+  } on Object catch (error, stack) {
+    CrashReportingService.recordNonFatal(
+      error,
+      stack,
+      reason: 'remote_app_config',
+    );
   }
   runApp(const PaliLearningApp());
   unawaited(
     PaliChatService.ensureFirebaseInitialized()
-        .then((ready) {
+        .then((ready) async {
           if (ready) {
-            return NotificationService.ensureFcmInitialized();
+            await CrashReportingService.markFirebaseReady();
+            CrashReportingService.setUserId(PaliChatService.currentUid);
+            await NotificationService.ensureFcmInitialized();
           }
-          return null;
         })
-        .catchError((Object error) {
-          debugPrint(
-            'Firebase initialization failed; offline features remain available: $error',
+        .catchError((Object error, StackTrace stack) {
+          CrashReportingService.recordNonFatal(
+            error,
+            stack,
+            reason: 'firebase_init',
           );
-          return null;
         }),
   );
 }

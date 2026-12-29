@@ -1,0 +1,40 @@
+name: Pali Bank CI
+
+on:
+  push:
+    branches:
+      - main
+      - update-pali-data
+  pull_request:
+    branches:
+      - main
+      - update-pali-data
+
+jobs:
+  analyze_and_test:
+    name: Analyze, Test & Validate Data
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Validate lesson data & manifest
+        run: |
+          dart run tool/generate_data_manifest.dart
+          git diff --exit-code -- assets/pali_data assets/pali_data_manifest.json assets/pali_data.json assets/pali_data_version.json
+
+      - name: Analyze Dart code
+        run: flutter analyze --fatal-infos
+
+      - name: Run unit & widget tests
+        run: flutter test

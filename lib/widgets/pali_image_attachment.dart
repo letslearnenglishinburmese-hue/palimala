@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -63,10 +64,10 @@ class PaliImageAttachment extends StatelessWidget {
               child: InteractiveViewer(
                 minScale: 0.8,
                 maxScale: 4.0,
-                child: Image.network(
-                  imageUrl,
+                child: CachedNetworkImage(
+                  imageUrl: imageUrl,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, _, _) => const Icon(
+                  errorWidget: (_, _, _) => const Icon(
                     Icons.broken_image_outlined,
                     color: Colors.white70,
                     size: 48,
@@ -118,25 +119,22 @@ class PaliImageAttachment extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: maxHeight, minWidth: 120),
-          child: Image.network(
-            imageUrl,
+          child: CachedNetworkImage(
+            imageUrl: imageUrl,
             fit: BoxFit.cover,
             width: double.infinity,
-            loadingBuilder: (context, child, progress) {
-              if (progress == null) return child;
-              return Container(
-                height: 150,
-                color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
-                child: const Center(
-                  child: SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2.2),
-                  ),
+            placeholder: (context, _) => Container(
+              height: 150,
+              color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+              child: const Center(
+                child: SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2.2),
                 ),
-              );
-            },
-            errorBuilder: (_, _, _) => Container(
+              ),
+            ),
+            errorWidget: (_, _, _) => Container(
               height: 100,
               color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
               child: Center(

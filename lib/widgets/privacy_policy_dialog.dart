@@ -3,6 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 const String kPaliPrivacyPolicyUrl =
     'https://letslearnenglishinburmese-hue.github.io/palimala/privacy-policy.html';
+const String kPaliTermsOfServiceUrl =
+    'https://letslearnenglishinburmese-hue.github.io/palimala/terms-of-service.html';
 const String kPaliDeleteAccountUrl =
     'https://letslearnenglishinburmese-hue.github.io/palimala/delete-account.html';
 
@@ -84,6 +86,40 @@ Future<void> showPaliPrivacyPolicyDialog(
           ),
         ),
         actions: [
+          TextButton(
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final uri = Uri.parse(kPaliTermsOfServiceUrl);
+              try {
+                final opened = await launchUrl(
+                  uri,
+                  mode: LaunchMode.externalApplication,
+                );
+                if (!opened) {
+                  messenger.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        isMm
+                            ? 'ဝဘ်ဆိုဒ်ကို ဖွင့်၍ မရပါ။'
+                            : 'Could not open the terms of service link.',
+                      ),
+                    ),
+                  );
+                }
+              } catch (_) {
+                messenger.showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      isMm
+                          ? 'ဝဘ်ဆိုဒ်ကို ဖွင့်၍ မရပါ။'
+                          : 'Could not open the terms of service link.',
+                    ),
+                  ),
+                );
+              }
+            },
+            child: Text(isMm ? 'စည်းမျဉ်းများ' : 'Terms'),
+          ),
           TextButton(
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
