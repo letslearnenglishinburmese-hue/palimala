@@ -3,9 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_data.dart';
-import '../main.dart' show AppLanguage;
+import '../main.dart' show AppLanguage, appData;
+import '../services/chat_local_store.dart';
+import '../services/haptic_service.dart';
+import '../services/pali_word_family_service.dart';
+import '../services/study_vault_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/language_mode_switcher.dart';
+import '../widgets/reading_theme_bar.dart';
+import '../widgets/study_folders_sheet.dart';
 import '../widgets/tap_to_lookup_text.dart';
 import '../widgets/tts_setup_guide_dialog.dart';
 import '../widgets/word_share_dialog.dart';
@@ -339,6 +345,12 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
             },
           ),
           IconButton(
+            tooltip: isMm ? 'စာဖတ်မုဒ်နှင့် စာလုံးအရွယ်' : 'Reading theme & size',
+            icon: const Icon(Icons.text_fields_rounded),
+            onPressed: () =>
+                ReadingThemeBar.showSheet(context, isMyanmar: isMm),
+          ),
+          IconButton(
             tooltip: isMm
                 ? 'ပါဠိ / သဒ္ဒါ ပြင်ဆင်ချက် ပို့ရန်'
                 : 'Report Pāḷi correction',
@@ -361,7 +373,30 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
           ),
         ],
       ),
-      body: _buildChapterContent(context, isMm),
+      body: ValueListenableBuilder<String>(
+        valueListenable: ChatLocalStore.readingPaperNotifier,
+        builder: (context, paper, _) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          final paperBg = ReadingThemeBar.resolvePaperColor(paper, isDark);
+          return ValueListenableBuilder<double>(
+            valueListenable: ChatLocalStore.readingFontScaleNotifier,
+            builder: (context, fontScale, _) {
+              final media = MediaQuery.of(context);
+              return ColoredBox(
+                color: paperBg ?? Colors.transparent,
+                child: MediaQuery(
+                  data: media.copyWith(
+                    textScaler: TextScaler.linear(
+                      (media.textScaler.scale(1.0) * fontScale).clamp(0.8, 1.8),
+                    ),
+                  ),
+                  child: _buildChapterContent(context, isMm),
+                ),
+              );
+            },
+          );
+        },
+      ),
       bottomNavigationBar: _isAutoPlaying
           ? _buildMiniPlayerBar(context, isMm)
           : null,
@@ -1313,9 +1348,55 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       const Spacer(),
                       IconButton(
                         visualDensity: VisualDensity.compact,
-                        tooltip: isMm ? 'မျှဝေရန်' : 'Share word',
-                        icon: const Icon(Icons.share_outlined, size: 20),
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.all(6),
+                        tooltip: isMm ? 'မှတ်စုရေးရန်' : 'Word note',
+                        icon: const Icon(Icons.edit_note_rounded, size: 20),
+                        onPressed: () => _showWordNoteDialog(context, item, isMm),
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.all(6),
+                        tooltip: isMm ? 'ဖိုဒါထဲထည့်ရန်' : 'Save to folder',
+                        icon: const Icon(
+                          Icons.create_new_folder_outlined,
+                          size: 19,
+                        ),
                         onPressed: () {
+                          unawaited(
+                            StudyVaultService.recordRecentlyViewed(
+                              item.paliRoman,
+                            ),
+                          );
+                          StudyFoldersSheet.showAssignWordDialog(
+                            context,
+                            word: item,
+                            isMyanmar: isMm,
+                          );
+                        },
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.all(6),
+                        tooltip: isMm ? 'ဆက်စပ်ပုဒ်များ' : 'Word family',
+                        icon: const Icon(Icons.account_tree_outlined, size: 18),
+                        onPressed: () =>
+                            _showWordFamilySheet(context, item, isMm),
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.all(6),
+                        tooltip: isMm ? 'မျှဝေရန်' : 'Share word',
+                        icon: const Icon(Icons.share_outlined, size: 19),
+                        onPressed: () {
+                          unawaited(
+                            StudyVaultService.recordRecentlyViewed(
+                              item.paliRoman,
+                            ),
+                          );
                           showDialog<void>(
                             context: context,
                             builder: (dialogContext) => WordShareDialog(
@@ -1330,6 +1411,8 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                       ),
                       IconButton(
                         visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.all(6),
                         tooltip: widget.savedWords.contains(item.paliRoman)
                             ? (isMm
                                   ? 'မှတ်ထားမှုမှ ဖယ်ရန်'
@@ -1339,8 +1422,15 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
                           widget.savedWords.contains(item.paliRoman)
                               ? Icons.bookmark_rounded
                               : Icons.bookmark_border_rounded,
+                          size: 20,
                         ),
                         onPressed: () {
+                          HapticService.light();
+                          unawaited(
+                            StudyVaultService.recordRecentlyViewed(
+                              item.paliRoman,
+                            ),
+                          );
                           widget.onSavedWordToggle(item);
                           setState(() {});
                         },
@@ -1353,6 +1443,134 @@ class _DetailContentScreenState extends State<DetailContentScreen> {
           ),
         );
       },
+    );
+  }
+
+  Future<void> _showWordNoteDialog(
+    BuildContext context,
+    VocabItem item,
+    bool isMm,
+  ) async {
+    unawaited(StudyVaultService.recordRecentlyViewed(item.paliRoman));
+    final existing = await StudyVaultService.getNote(item.paliRoman);
+    if (!context.mounted) return;
+    final ctrl = TextEditingController(text: existing);
+    final saved = await showDialog<String>(
+      context: context,
+      builder: (dlgCtx) => AlertDialog(
+        title: Text(
+          isMm ? 'ကိုယ်ပိုင်မှတ်စု: ${item.paliMm}' : 'Note: ${item.paliRoman}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        content: TextField(
+          controller: ctrl,
+          maxLines: 4,
+          autofocus: true,
+          decoration: InputDecoration(
+            hintText: isMm
+                ? 'ဆရာတော်ရှင်းပြချက် သို့မဟုတ် ဓာတ်ပစ္စည်းမှတ်စု...'
+                : 'Write a personal reminder, root, or usage note...',
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          if (existing.isNotEmpty)
+            TextButton(
+              onPressed: () => Navigator.pop(dlgCtx, ''),
+              child: Text(isMm ? 'ဖျက်မည်' : 'Delete'),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(dlgCtx),
+            child: Text(isMm ? 'မလုပ်တော့ပါ' : 'Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dlgCtx, ctrl.text),
+            child: Text(isMm ? 'သိမ်းမည်' : 'Save'),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (saved == null) return;
+    await StudyVaultService.setNote(item.paliRoman, saved);
+    HapticService.success();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          saved.trim().isEmpty
+              ? (isMm ? 'မှတ်စုကို ဖျက်ပြီးပါပြီ။' : 'Note deleted.')
+              : (isMm ? 'မှတ်စု သိမ်းပြီးပါပြီ။' : 'Note saved.'),
+        ),
+      ),
+    );
+  }
+
+  void _showWordFamilySheet(
+    BuildContext context,
+    VocabItem item,
+    bool isMm,
+  ) {
+    unawaited(StudyVaultService.recordRecentlyViewed(item.paliRoman));
+    final related = PaliWordFamilyService.findRelatedWords(item, appData);
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 0, 18, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isMm
+                    ? 'ဆက်စပ်ပုဒ်များ: ${item.paliMm}'
+                    : 'Related Word Family: ${item.paliRoman}',
+                style: Theme.of(ctx).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              if (related.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: Text(
+                    isMm
+                        ? 'အခြားဆက်စပ်ပုဒ် မတွေ့သေးပါ။'
+                        : 'No closely related words found in loaded lessons.',
+                  ),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final w in related)
+                      ActionChip(
+                        avatar: const Icon(Icons.volume_up_rounded, size: 15),
+                        label: Text(
+                          isMm
+                              ? '${w.paliMm} — ${w.translateMm}'
+                              : '${w.paliRoman} — ${w.translateEn}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        onPressed: () {
+                          HapticService.light();
+                          TtsService.speakPali(w.paliRoman);
+                        },
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

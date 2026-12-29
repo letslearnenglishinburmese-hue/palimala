@@ -10,21 +10,27 @@ import '../pali_name_helper.dart';
 import '../pali_transliteration.dart';
 import '../pali_validator.dart';
 import '../remote_app_config.dart';
+import '../services/chat_local_store.dart';
+import '../services/haptic_service.dart';
 import '../services/media_upload_service.dart';
 import '../services/pali_ai_checker_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/pali_sticker_service.dart';
 import '../services/notification_service.dart';
 import '../services/tts_service.dart';
+import '../widgets/dhamma_chat_wallpaper.dart';
 import '../widgets/offline_status_banner.dart';
 import '../widgets/pali_diacritic_bar.dart';
 import '../widgets/pali_friends_sheet.dart';
 import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/pali_name_picker_sheet.dart';
+import '../widgets/pali_poll_sheet.dart';
 import '../widgets/pali_private_room_sheet.dart';
 import '../widgets/pali_sticker_bubble.dart';
 import '../widgets/pali_sticker_picker.dart';
+import '../widgets/starred_messages_sheet.dart';
+import '../widgets/tap_to_lookup_text.dart';
 import 'chat_profile_screen.dart';
 import 'pali_admin_console_screen.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -1681,6 +1687,8 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     final roomId = _activeRoomId;
     if (roomId == null || _isSending) return;
     final isMm = widget.isMyanmar;
+    HapticService.light();
+    unawaited(PaliStickerService.recordRecentSticker(sticker.id));
     setState(() => _isSending = true);
     try {
       await PaliChatService.sendMessage(
@@ -1882,6 +1890,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
         : 0;
     _messageController.clear();
     _composerPreview.value = '';
+    unawaited(ChatLocalStore.clearDraft(roomId));
     setState(() {
       _isSending = true;
       _pendingImage = null;
@@ -3198,6 +3207,19 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                         },
                       );
                       break;
+                    case 'starred':
+                      StarredMessagesSheet.show(context, isMyanmar: isMm);
+                      break;
+                    case 'polls':
+                      PaliPollSheet.show(
+                        context,
+                        isMyanmar: isMm,
+                        isAdmin:
+                            _myAdminRole != null ||
+                            PaliChatService.isSuperAdmin,
+                        senderName: _displayName ?? 'Admin',
+                      );
+                      break;
                     case 'mark_all_read':
                       unawaited(_markAllChatsRead(isMm));
                       break;
@@ -3300,6 +3322,50 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                               ),
                             ),
                           ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<String>(
+                    value: 'polls',
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.poll_rounded,
+                          size: 20,
+                          color: colors.primary,
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            isMm
+                                ? 'နေ့စဉ် ပါဠိမေးခွန်း (Polls)'
+                                : 'Community Polls',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<String>(
+                    value: 'starred',
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.star_rounded,
+                          size: 20,
+                          color: Colors.amber.shade700,
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            isMm
+                                ? 'သိမ်းထားသော စာများ'
+                                : 'Starred Messages',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -4663,6 +4729,19 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                           _lastKnownLatestId = latestId;
                           _lastKnownMessageCount = messages.length;
                           _unseenNewCount = 0;
+                          unawaited(
+                            ChatLocalStore.loadDraft(activeRoomId).then((draft) {
+                              if (!mounted ||
+                                  _lastKnownStreamRoomKey != streamRoomKey ||
+                                  draft.isEmpty ||
+                                  _messageController.text.isNotEmpty) {
+                                return;
+                              }
+                              _messageController.text = draft;
+                              _messageController.selection =
+                                  TextSelection.collapsed(offset: draft.length);
+                            }),
+                          );
                           WidgetsBinding.instance.addPostFrameCallback((_) {
                             if (!mounted ||
                                 _lastKnownStreamRoomKey != streamRoomKey) {
@@ -5244,13 +5323,15 @@ class _PaliChatScreenState extends State<PaliChatScreen>
         body: ValueListenableBuilder<ChatUserSettings>(
           valueListenable: PaliChatService.chatSettingsNotifier,
           builder: (context, chatSettings, _) {
-            final customBg = resolveChatWallpaperColor(
+            final customBg = resolveDhammaWallpaperBg(
               chatSettings.chatWallpaper,
-              colors,
               theme.brightness == Brightness.dark,
             );
             if (customBg != null) {
-              return ColoredBox(color: customBg, child: body);
+              return DhammaChatWallpaper(
+                themeId: chatSettings.chatWallpaper,
+                child: body,
+              );
             }
             return PaliChatWallpaper(
               themeId: _chatWallpaperTheme,
@@ -6184,6 +6265,66 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                       _isCorrectionMode = true;
                       _messageController.text = message.text;
                     });
+                  },
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.star_outline_rounded,
+                    color: Colors.amber.shade700,
+                  ),
+                  title: Text(
+                    isMm
+                        ? 'သိမ်းထားမည် (၁၅ ရက်ပြည့်လည်း မပျက်)'
+                        : 'Star / Keep permanently',
+                  ),
+                  onTap: () async {
+                    Navigator.pop(sheetCtx);
+                    final nowStarred = await ChatLocalStore.toggleStarMessage(
+                      StarredChatMessage(
+                        messageId: message.id,
+                        roomId: roomId ?? '',
+                        senderName: _formatUserName(message.senderName),
+                        text: _getDisplayText(message),
+                        createdAtMs: message.createdAt.millisecondsSinceEpoch,
+                        starredAtMs: DateTime.now().millisecondsSinceEpoch,
+                      ),
+                    );
+                    HapticService.success();
+                    if (!mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          nowStarred
+                              ? (isMm
+                                    ? 'သိမ်းထားသော စာများထဲ ထည့်ပြီးပါပြီ။'
+                                    : 'Saved to Starred Messages.')
+                              : (isMm
+                                    ? 'သိမ်းထားမှုမှ ဖယ်ရှားပြီးပါပြီ။'
+                                    : 'Removed from Starred Messages.'),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.menu_book_rounded),
+                  title: Text(
+                    isMm
+                        ? 'အဓိပ္ပာယ် / သဒ္ဒါ ခွဲကြည့်ရန်'
+                        : 'Look up words in message',
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetCtx);
+                    TapToLookupPaliText.showSentenceLookupSheet(
+                      context,
+                      sentence: _getDisplayText(message),
+                      isMyanmar: isMm,
+                      savedWords: const <String>{},
+                      onSavedWordToggle: (word) => _saveMessageSentence(
+                        isMm ? word.paliMm : word.paliRoman,
+                        isMm,
+                      ),
+                    );
                   },
                 ),
                 ListTile(
@@ -7524,6 +7665,42 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                   ],
                 ),
               ),
+            if (_editingMessage == null)
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _messageController,
+                builder: (context, val, _) {
+                  final suggestions = PaliStickerService.suggestForText(val.text);
+                  if (suggestions.isEmpty) return const SizedBox.shrink();
+                  return SizedBox(
+                    height: 36,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      itemCount: suggestions.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 6),
+                      itemBuilder: (_, idx) {
+                        final s = suggestions[idx];
+                        return ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          avatar: Text(s.emojiFallback),
+                          label: Text(
+                            s.label(isMm),
+                            style: const TextStyle(fontSize: 11.5),
+                          ),
+                          onPressed: () {
+                            _messageController.clear();
+                            final rid = _activeRoomId;
+                            if (rid != null) {
+                              unawaited(ChatLocalStore.clearDraft(rid));
+                            }
+                            unawaited(_sendSticker(s));
+                          },
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
             if (_scope != ChatScope.privateRoom && _showDiacriticBar)
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
@@ -7591,6 +7768,7 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                         }
                         final roomId = _activeRoomId;
                         if (roomId == null) return;
+                        unawaited(ChatLocalStore.saveDraft(roomId, value));
                         _typingTimer?.cancel();
                         if (value.trim().isEmpty) {
                           unawaited(

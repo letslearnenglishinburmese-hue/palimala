@@ -2,7 +2,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../app_data.dart';
+import '../services/haptic_service.dart';
 import '../services/learning_stats_service.dart';
+import '../services/study_vault_service.dart';
 import '../services/tts_service.dart';
 
 class FlashcardScreen extends StatefulWidget {
@@ -72,10 +74,16 @@ class _FlashcardScreenState extends State<FlashcardScreen>
 
     if (level == 'easy') {
       _masteredCount++;
+      HapticService.success();
+      StudyVaultService.clearWeakWord(currentWord.paliRoman);
     } else if (level == 'again') {
       _againCount++;
+      HapticService.warning();
+      StudyVaultService.recordWeakWord(currentWord.paliRoman);
       // Re-queue to study again in this session
       _queue.add(currentWord);
+    } else {
+      HapticService.light();
     }
     LearningStatsService.recordSrsReview(currentWord.paliRoman, level);
 

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../services/chat_local_store.dart';
+import '../services/haptic_service.dart';
 import '../services/pali_ai_checker_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
@@ -48,6 +50,8 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
   int _aiRemaining = PaliAiCheckerService.dailyLimit;
   List<String> _blockedUids = const [];
   int _hiddenDmCount = 0;
+  QuietHoursConfig _quietHours = const QuietHoursConfig();
+  bool _hapticsEnabled = true;
 
   bool get _isMm => widget.isMyanmar;
   String _t(String mm, String en) => _isMm ? mm : en;
@@ -70,6 +74,8 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
       PaliChatService.loadHiddenDmRooms(),
     ]);
     await TtsService.init();
+    await HapticService.ensureLoaded();
+    final quietHours = await ChatLocalStore.getQuietHours();
     if (!mounted) return;
     setState(() {
       _profilePublic = results[0] as bool;
@@ -81,6 +87,8 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
       _aiRemaining = results[6] as int;
       _hiddenDmCount = PaliChatService.hiddenDmTimestamps.value.length;
       _ttsRate = TtsService.currentRate;
+      _quietHours = quietHours;
+      _hapticsEnabled = HapticService.enabledNotifier.value;
       _loading = false;
     });
   }
@@ -450,6 +458,8 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
 
     final wallpapers = const [
       ('default', 'မူလ', 'Default', Color(0xFF9E9E9E)),
+      ('bodhi', 'ဗောဓိရွက်', 'Bodhi', Color(0xFFC09A52)),
+      ('lotus_art', 'ကြာပွင့်', 'Lotus Art', Color(0xFFCB6F8A)),
       ('gold', 'ရွှေဝါနု', 'Soft Gold', Color(0xFFD99B26)),
       ('lotus', 'ကြာပန်းနု', 'Lotus', Color(0xFFD86C8A)),
       ('forest', 'စိမ်းနု', 'Forest', Color(0xFF2E8B57)),
@@ -748,6 +758,114 @@ class _PaliChatSettingsScreenState extends State<PaliChatSettingsScreen> {
                         ),
                       ],
                     ),
+                  ),
+                  SwitchListTile.adaptive(
+                    secondary: _iconBadge(
+                      Icons.bedtime_outlined,
+                      const Color(0xFF3949AB),
+                    ),
+                    title: Text(
+                      _t(
+                        'ညအိပ်ချိန် Noti ပိတ်ချိန် (Quiet Hours)',
+                        'Quiet Hours (DND)',
+                      ),
+                    ),
+                    subtitle: Text(
+                      _quietHours.enabled
+                          ? _quietHours.formatWindow()
+                          : _t(
+                              'ပိတ်ထားသည် — ဥပမာ 22:00 – 05:00',
+                              'Off — e.g. 22:00 – 05:00',
+                            ),
+                    ),
+                    value: _quietHours.enabled,
+                    onChanged: (val) async {
+                      final next = QuietHoursConfig(
+                        enabled: val,
+                        startHour: _quietHours.startHour,
+                        startMinute: _quietHours.startMinute,
+                        endHour: _quietHours.endHour,
+                        endMinute: _quietHours.endMinute,
+                      );
+                      setState(() => _quietHours = next);
+                      await ChatLocalStore.setQuietHours(next);
+                    },
+                  ),
+                  if (_quietHours.enabled)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () async {
+                                final picked = await showTimePicker(
+                                  context: context,
+                                  initialTime: TimeOfDay(
+                                    hour: _quietHours.startHour,
+                                    minute: _quietHours.startMinute,
+                                  ),
+                                );
+                                if (picked == null) return;
+                                final next = QuietHoursConfig(
+                                  enabled: true,
+                                  startHour: picked.hour,
+                                  startMinute: picked.minute,
+                                  endHour: _quietHours.endHour,
+                                  endMinute: _quietHours.endMinute,
+                                );
+                                setState(() => _quietHours = next);
+                                await ChatLocalStore.setQuietHours(next);
+                              },
+                              child: Text(
+                                '${_t('စတင်', 'Start')}: ${_quietHours.startHour.toString().padLeft(2, '0')}:${_quietHours.startMinute.toString().padLeft(2, '0')}',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () async {
+                                final picked = await showTimePicker(
+                                  context: context,
+                                  initialTime: TimeOfDay(
+                                    hour: _quietHours.endHour,
+                                    minute: _quietHours.endMinute,
+                                  ),
+                                );
+                                if (picked == null) return;
+                                final next = QuietHoursConfig(
+                                  enabled: true,
+                                  startHour: _quietHours.startHour,
+                                  startMinute: _quietHours.startMinute,
+                                  endHour: picked.hour,
+                                  endMinute: picked.minute,
+                                );
+                                setState(() => _quietHours = next);
+                                await ChatLocalStore.setQuietHours(next);
+                              },
+                              child: Text(
+                                '${_t('ပြီးဆုံး', 'End')}: ${_quietHours.endHour.toString().padLeft(2, '0')}:${_quietHours.endMinute.toString().padLeft(2, '0')}',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  SwitchListTile.adaptive(
+                    secondary: _iconBadge(
+                      Icons.vibration_rounded,
+                      const Color(0xFF00897B),
+                    ),
+                    title: Text(
+                      _t('ညင်သာသော တုန်ခါမှု (Haptics)', 'Haptic feedback'),
+                    ),
+                    value: _hapticsEnabled,
+                    onChanged: (val) async {
+                      setState(() => _hapticsEnabled = val);
+                      await HapticService.setEnabled(val);
+                      if (val) HapticService.light();
+                    },
                   ),
                   SwitchListTile.adaptive(
                     secondary: _iconBadge(

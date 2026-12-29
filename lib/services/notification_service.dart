@@ -12,6 +12,7 @@ import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../app_data.dart';
+import 'chat_local_store.dart';
 import 'push_notification_client.dart';
 
 enum VocabNotiContentMode {
@@ -713,6 +714,7 @@ class NotificationService {
 
     final rng = Random();
     final now = DateTime.now();
+    final quietHours = await ChatLocalStore.getQuietHours();
     var nextId = _vocabIdBase;
 
     for (var dayOffset = 0; dayOffset < 5; dayOffset++) {
@@ -721,6 +723,7 @@ class NotificationService {
         if (nextId >= _vocabIdBase + _maxScheduledVocabIds) break;
         final scheduled = day.add(Duration(minutes: slotMin));
         if (!scheduled.isAfter(now)) continue;
+        if (quietHours.isQuietAt(scheduled)) continue;
         final candidate = pool[rng.nextInt(pool.length)];
         final msg = formatVocabMessage(
           item: candidate.item,

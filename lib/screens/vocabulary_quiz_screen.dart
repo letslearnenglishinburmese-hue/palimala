@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../app_data.dart';
+import '../services/haptic_service.dart';
 import '../services/learning_stats_service.dart';
+import '../services/study_vault_service.dart';
 import '../services/tts_service.dart';
 
 class _QuizQuestion {
@@ -106,12 +108,20 @@ class _VocabularyQuizScreenState extends State<VocabularyQuizScreen> {
       _selectedIndex = index;
       if (index == current.answerPosition) {
         _score++;
+        HapticService.success();
         unawaited(
           LearningStatsService.removeWrongWord(current.question.paliRoman),
         );
+        unawaited(
+          StudyVaultService.clearWeakWord(current.question.paliRoman),
+        );
       } else {
+        HapticService.warning();
         unawaited(
           LearningStatsService.recordWrongWord(current.question.paliRoman),
+        );
+        unawaited(
+          StudyVaultService.recordWeakWord(current.question.paliRoman),
         );
         if (!_wrongWords.any(
           (w) => w.paliRoman == current.question.paliRoman,

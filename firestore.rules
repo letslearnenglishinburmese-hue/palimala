@@ -234,6 +234,17 @@ rules_version = '2';
 //   - updatedAt: timestamp (optional on create disallowed, required on Super Admin update, must equal request.time)
 //   - adminNote: string or null (optional on Super Admin update only, <= 500 chars)
 //
+// Collection: chat_polls
+// Document ID: {pollId}
+// Fields:
+//   - question: string (required, immutable, 3..300 chars)
+//   - options: list of 2..4 strings (required, immutable, each 1..80 chars)
+//   - votes: map (optional, initialized {} on create, <= 10000 entries; uid -> int optionIndex in 0..options.size()-1)
+//   - createdByUid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create)
+//   - createdByName: string (required, immutable, 1..80 chars)
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//   - active: bool (required, true on create; Admin/Super Admin may toggle)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -1224,6 +1235,54 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
+    function isValidChatPoll(data) {
+      return data.keys().hasAll([
+          'question', 'options', 'createdByUid', 'createdByName',
+          'createdAt', 'active'
+        ])
+        && data.keys().hasOnly([
+          'question', 'options', 'votes', 'createdByUid', 'createdByName',
+          'createdAt', 'active'
+        ])
+        && isValidString(data.question, 3, 300)
+        && data.options is list
+        && data.options.size() >= 2
+        && data.options.size() <= 4
+        && isValidString(data.options[0], 1, 80)
+        && isValidString(data.options[1], 1, 80)
+        && (data.options.size() < 3 || isValidString(data.options[2], 1, 80))
+        && (data.options.size() < 4 || isValidString(data.options[3], 1, 80))
+        && (!('votes' in data) || (data.votes is map && data.votes.size() <= 10000))
+        && isValidString(data.createdByUid, 1, 128)
+        && isValidString(data.createdByName, 1, 80)
+        && data.createdAt is timestamp
+        && data.active is bool;
+    }
+
+    function isValidChatPollVoteUpdate() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let oldVotes = resource.data.get('votes', {});
+      let newVotes = request.resource.data.votes;
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && isNotSanctioned()
+        && resource.data.active == true
+        && affected.hasOnly(['votes'])
+        && 'votes' in request.resource.data
+        && newVotes is map
+        && newVotes.diff(oldVotes).affectedKeys().hasOnly([request.auth.uid])
+        && request.auth.uid in newVotes
+        && newVotes[request.auth.uid] is int
+        && newVotes[request.auth.uid] >= 0
+        && newVotes[request.auth.uid] < resource.data.options.size();
+    }
+
+    function isValidChatPollAdminUpdate() {
+      return isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active is bool;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -1596,6 +1655,21 @@ service cloud.firestore {
         && validRoom(roomId)
         && isValidChatRoomSettings(request.resource.data);
       allow delete: if false;
+    }
+
+    // Community Pāḷi Polls inside the public chat room.
+    match /chat_polls/{pollId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin()
+        && isValidChatPoll(request.resource.data)
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.active == true
+        && (!('votes' in request.resource.data)
+          || request.resource.data.votes.size() == 0);
+      allow update: if isValidChatPoll(request.resource.data)
+        && (isValidChatPollVoteUpdate() || isValidChatPollAdminUpdate());
+      allow delete: if isAdmin();
     }
 
     // Append-only moderation audit log; readable only by Super Admin.

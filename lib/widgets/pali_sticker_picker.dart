@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../services/haptic_service.dart';
 import '../services/pali_sticker_service.dart';
 import 'pali_sticker_bubble.dart';
 
@@ -42,6 +43,7 @@ class PaliStickerPickerSheet extends StatefulWidget {
 
 class _PaliStickerPickerSheetState extends State<PaliStickerPickerSheet> {
   final Map<String, File> _cached = {};
+  List<PaliSticker> _recent = const [];
   int _cachedCount = 0;
 
   @override
@@ -70,11 +72,13 @@ class _PaliStickerPickerSheetState extends State<PaliStickerPickerSheet> {
       final f = await PaliStickerService.getCachedFile(s);
       if (f != null) found[s.id] = f;
     }
+    final recent = await PaliStickerService.getRecentStickers();
     if (!mounted) return;
     setState(() {
       _cached
         ..clear()
         ..addAll(found);
+      _recent = recent;
       _cachedCount = found.length;
     });
   }
@@ -167,6 +171,54 @@ class _PaliStickerPickerSheetState extends State<PaliStickerPickerSheet> {
                   },
                 ),
                 const Divider(height: 1),
+                if (_recent.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        isMm ? 'မကြာသေးမီက သုံးထားသော' : 'Recent',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 68,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      itemCount: _recent.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, idx) {
+                        final r = _recent[idx];
+                        final rFile = _cached[r.id];
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () {
+                            HapticService.light();
+                            Navigator.pop(context);
+                            widget.onSelectSticker(r);
+                          },
+                          child: SizedBox(
+                            width: 58,
+                            child: rFile != null
+                                ? Image.file(rFile, fit: BoxFit.contain)
+                                : Center(
+                                    child: Text(
+                                      r.emojiFallback,
+                                      style: const TextStyle(fontSize: 30),
+                                    ),
+                                  ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const Divider(height: 1),
+                ],
                 Expanded(
                   child: GridView.builder(
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 18),
@@ -184,6 +236,7 @@ class _PaliStickerPickerSheetState extends State<PaliStickerPickerSheet> {
                       return InkWell(
                         borderRadius: BorderRadius.circular(18),
                         onTap: () {
+                          HapticService.light();
                           Navigator.pop(context);
                           widget.onSelectSticker(s);
                         },

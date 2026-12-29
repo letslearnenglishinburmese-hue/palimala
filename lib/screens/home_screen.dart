@@ -9,13 +9,16 @@ import '../app_version.dart';
 import '../main.dart' show AppLanguage, appData, appDataLoadFailed;
 import '../pali_transliteration.dart';
 import '../remote_app_config.dart';
+import '../services/haptic_service.dart';
 import '../services/learning_stats_service.dart';
 import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
+import '../utils/pali_search_helper.dart';
 import '../widgets/language_mode_switcher.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/privacy_policy_dialog.dart';
+import '../widgets/study_folders_sheet.dart';
 import '../widgets/word_share_dialog.dart';
 import 'chat_profile_screen.dart';
 import 'data_download_sheet.dart';
@@ -768,9 +771,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final normalizedQuery = normalizePaliSearch(query);
     if (normalizedQuery.isEmpty) return [];
 
-    return [
+    final directMatches = [
       for (final entry in _getSearchIndex())
         if (entry.haystack.contains(normalizedQuery)) entry.result,
+    ];
+    if (directMatches.isNotEmpty) return directMatches;
+
+    // Fallback: diacritic-insensitive / out-of-order fuzzy matching.
+    return [
+      for (final entry in _getSearchIndex())
+        if (PaliSearchHelper.matchesAny([
+          entry.result.item.paliMm,
+          entry.result.item.paliRoman,
+          entry.result.item.translateMm,
+          entry.result.item.translateEn,
+        ], query))
+          entry.result,
     ];
   }
 
@@ -2065,8 +2081,34 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         .toList();
     if (savedWords.isEmpty) {
       return Center(
-        child: Text(
-          isMm ? 'မှတ်ထားသော စကားလုံး မရှိသေးပါ' : 'No saved words yet',
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                isMm ? 'မှတ်ထားသော စကားလုံး မရှိသေးပါ' : 'No saved words yet',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 14),
+              FilledButton.tonalIcon(
+                onPressed: () {
+                  HapticService.light();
+                  StudyFoldersSheet.show(
+                    context,
+                    isMyanmar: isMm,
+                    categories: appData,
+                  );
+                },
+                icon: const Icon(Icons.folder_special_rounded, size: 19),
+                label: Text(
+                  isMm
+                      ? 'ဖိုဒါ / မှားများ / ကြည့်ပြီး စာရင်း'
+                      : 'Folders / Weak / Recent',
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -2084,7 +2126,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+          child: SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () {
+                HapticService.light();
+                StudyFoldersSheet.show(
+                  context,
+                  isMyanmar: isMm,
+                  categories: appData,
+                );
+              },
+              icon: const Icon(Icons.folder_special_rounded, size: 18),
+              label: Text(
+                isMm
+                    ? 'ဖိုဒါများ / မှားများသော / ကြည့်ခဲ့ပြီး'
+                    : 'Folders / Weak / Recent',
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: Row(
             children: [
               Expanded(

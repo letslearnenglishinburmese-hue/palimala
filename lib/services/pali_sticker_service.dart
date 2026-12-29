@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PaliSticker {
   final String id;
@@ -230,6 +231,101 @@ class PaliStickerService {
   static final Map<String, Future<File?>> _inFlight = {};
   static Directory? _cacheRoot;
   static int _manifestVersion = 2;
+  static const _recentPrefKey = 'pali_recent_sticker_ids_v1';
+
+  /// Records a sent sticker ID so the picker shows it in the top Recent row.
+  static Future<void> recordRecentSticker(String stickerId) async {
+    final clean = stickerId.trim();
+    if (clean.isEmpty) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final list = (prefs.getStringList(_recentPrefKey) ?? const []).toList();
+      list.remove(clean);
+      list.insert(0, clean);
+      if (list.length > 8) list.removeRange(8, list.length);
+      await prefs.setStringList(_recentPrefKey, list);
+    } on Object {
+      // Non-critical convenience cache.
+    }
+  }
+
+  /// Returns recently used [PaliSticker]s in most-recent-first order.
+  static Future<List<PaliSticker>> getRecentStickers() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final ids = prefs.getStringList(_recentPrefKey) ?? const [];
+      return [
+        for (final id in ids)
+          if (findById(id) != null) findById(id)!,
+      ];
+    } on Object {
+      return const [];
+    }
+  }
+
+  static const Map<String, List<String>> _keywordToStickerIds = {
+    'sadhu': ['sadhu'],
+    'သာဓု': ['sadhu'],
+    'anumod': ['anumodami'],
+    'အနုမော': ['anumodami'],
+    'suvatthi': ['suvatthi'],
+    'သုဝတ္ထိ': ['suvatthi'],
+    'hello': ['suvatthi'],
+    'hi': ['suvatthi'],
+    'မင်္ဂလာ': ['suvatthi', 'suppabhatam'],
+    'sukhi': ['sukhi'],
+    'သုခီ': ['sukhi'],
+    'happy': ['sukhi'],
+    'morning': ['suppabhatam'],
+    'suppabhat': ['suppabhatam'],
+    'နံနက်': ['suppabhatam'],
+    'afternoon': ['subhamajjhanham'],
+    'နေ့လယ်': ['subhamajjhanham'],
+    'evening': ['subhasayanham'],
+    'ညနေ': ['subhasayanham'],
+    'night': ['subharatti'],
+    'ည': ['subharatti'],
+    'good': ['sundaram', 'atisundaram'],
+    'ကောင်း': ['sundaram', 'atisundaram'],
+    'excellent': ['atisundaram'],
+    'thank': ['bahupakaro'],
+    'ကျေးဇူး': ['bahupakaro'],
+    'bahupakaro': ['bahupakaro'],
+    'yes': ['ama'],
+    'ok': ['ama'],
+    'အာမ': ['ama'],
+    'ဟုတ်': ['ama'],
+    'sorry': ['khamatha'],
+    'forgive': ['khamatha'],
+    'ခမထ': ['khamatha'],
+    'bye': ['puna_passama'],
+    'see you': ['puna_passama'],
+    'ပြန်ဆုံ': ['puna_passama'],
+    'metta': ['metta'],
+    'မေတ္တာ': ['metta'],
+    'namo': ['namo'],
+    'နမော': ['namo'],
+  };
+
+  /// Suggests up to 3 relevant stickers as the user types in chat.
+  static List<PaliSticker> suggestForText(String input) {
+    final q = input.trim().toLowerCase();
+    if (q.length < 2) return const [];
+    final seen = <String>{};
+    final out = <PaliSticker>[];
+    for (final entry in _keywordToStickerIds.entries) {
+      if (q.contains(entry.key)) {
+        for (final id in entry.value) {
+          if (seen.add(id)) {
+            final s = findById(id);
+            if (s != null) out.add(s);
+            if (out.length >= 3) return out;
+          }
+        }
+      }
+    }
+    return out;
+  }
 
   static PaliSticker? findById(String? stickerId) {
     final clean = stickerId?.trim() ?? '';

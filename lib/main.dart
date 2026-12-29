@@ -11,7 +11,9 @@ import 'screens/app_welcome_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/pali_chat_screen.dart';
 import 'screens/pali_game_arena_screen.dart';
+import 'services/chat_local_store.dart';
 import 'services/crash_reporting_service.dart';
+import 'services/haptic_service.dart';
 import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
 import 'services/tts_service.dart';
@@ -37,6 +39,8 @@ bool appDataLoadFailed = false;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   CrashReportingService.attachGlobalErrorHandlers();
+  unawaited(ChatLocalStore.loadReadingPreferences());
+  unawaited(HapticService.ensureLoaded());
   try {
     appData = await AppDataRepository.load();
   } on Object catch (error, stack) {
