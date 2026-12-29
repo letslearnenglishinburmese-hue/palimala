@@ -935,6 +935,7 @@ class ChatMessage {
   final String? senderRole;
   final String text;
   final String? imageUrl;
+  final String? stickerId;
   final DateTime createdAt;
   final DateTime? editedAt;
   final String? replyToId;
@@ -951,6 +952,7 @@ class ChatMessage {
     this.senderRole,
     required this.text,
     this.imageUrl,
+    this.stickerId,
     required this.createdAt,
     this.editedAt,
     this.replyToId,
@@ -986,6 +988,7 @@ class ChatMessage {
       senderRole: data['senderRole'] as String?,
       text: (data['text'] as String?) ?? '',
       imageUrl: data['imageUrl'] as String?,
+      stickerId: data['stickerId'] as String?,
       createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
       editedAt: editedTs is Timestamp ? editedTs.toDate() : null,
       replyToId: data['replyToId'] as String?,
@@ -1521,6 +1524,7 @@ class PaliChatService {
     required String roomId,
     required String text,
     String? imageUrl,
+    String? stickerId,
     ChatScope scope = ChatScope.publicRoom,
     String? senderNameOverride,
     String? senderRole,
@@ -1585,6 +1589,7 @@ class PaliChatService {
         ? firestore.collection('private_rooms').doc(roomId)
         : null;
 
+    final safeStickerId = stickerId?.trim();
     final messagePayload = <String, dynamic>{
       'senderId': user.uid,
       'senderName': senderName,
@@ -1592,6 +1597,8 @@ class PaliChatService {
       'text': effectiveText,
       if (safeImageUrl != null && safeImageUrl.isNotEmpty)
         'imageUrl': safeImageUrl,
+      if (safeStickerId != null && safeStickerId.isNotEmpty)
+        'stickerId': safeStickerId,
       'createdAt': FieldValue.serverTimestamp(),
       'expireAt': Timestamp.fromDate(now.add(const Duration(days: 15))),
       if (replyTo != null) 'replyToId': replyTo.id,

@@ -75,6 +75,7 @@ rules_version = '2';
 //   - senderRole: string (optional, immutable; 'super_admin' requires isSuperAdmin(), 'admin' requires isAdmin())
 //   - text: string (required, 1..1000 chars; editable by sender within 5m)
 //   - imageUrl: string (optional, immutable, 1..1000 chars, must match ^https://.+)
+//   - stickerId: string (optional, immutable, 1..40 chars, must match ^[a-z0-9_]+$)
 //   - createdAt: timestamp (required, immutable, must equal request.time)
 //   - isCorrection: bool (required, immutable)
 //   - replyToId: string (optional, immutable, <= 150 chars; all 3 replyTo* fields together)
@@ -739,8 +740,9 @@ service cloud.firestore {
           'senderId', 'senderName', 'text', 'createdAt', 'isCorrection'
         ])
         && data.keys().hasOnly([
-          'senderId', 'senderName', 'senderRole', 'text', 'imageUrl', 'createdAt',
-          'isCorrection', 'replyToId', 'replyToSender', 'replyToText', 'expireAt'
+          'senderId', 'senderName', 'senderRole', 'text', 'imageUrl',
+          'stickerId', 'createdAt', 'isCorrection', 'replyToId',
+          'replyToSender', 'replyToText', 'expireAt'
         ])
         && data.senderId == request.auth.uid
         && data.senderName is string
@@ -753,6 +755,11 @@ service cloud.firestore {
         && data.text.size() > 0
         && data.text.size() <= 1000
         && (!('imageUrl' in data) || isValidHttpsUrl(data.imageUrl))
+        && (!('stickerId' in data)
+          || (data.stickerId is string
+            && data.stickerId.size() >= 1
+            && data.stickerId.size() <= 40
+            && data.stickerId.matches('^[a-z0-9_]+$')))
         && data.createdAt == request.time
         && data.isCorrection is bool
         && (!('expireAt' in data)

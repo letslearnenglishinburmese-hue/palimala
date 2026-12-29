@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "pali_core_v1",
+      "titleMm": "ပါဠိ မင်္ဂလာ စတစ်ကာများ",
+      "titleEn": "Pāḷi Greetings & Blessings",
+      "stickers": [
+        {
+          "id": "sadhu",
+          "file": "sadhu.webp",
+          "paliMm": "သာဓု! သာဓု!",
+          "paliRoman": "Sādhu! Sādhu!",
+          "meaningMm": "ကောင်းလေစွ!",
+          "meaningEn": "Well said!",
+          "emoji": "🙏"
+        },
+        {
+          "id": "anumodami",
+          "file": "anumodami.webp",
+          "paliMm": "အနုမောဒါမိ!",
+          "paliRoman": "Anumodāmi!",
+          "meaningMm": "ဝမ်းမြောက်နုမော်ပါ၏",
+          "meaningEn": "I rejoice!",
+          "emoji": "🪷"
+        },
+        {
+          "id": "suvatthi",
+          "file": "suvatthi.webp",
+          "paliMm": "သုဝတ္ထိ ဟောတု!",
+          "paliRoman": "Suvatthi hotu!",
+          "meaningMm": "မင်္ဂလာပါ",
+          "meaningEn": "May you be well!",
+          "emoji": "👋"
+        },
+        {
+          "id": "sukhi",
+          "file": "sukhi.webp",
+          "paliMm": "သုခီ ဟောတု!",
+          "paliRoman": "Sukhī hotu!",
+          "meaningMm": "ကိုယ်စိတ်ချမ်းသာပါစေ",
+          "meaningEn": "May you be happy!",
+          "emoji": "💛"
+        },
+        {
+          "id": "suppabhatam",
+          "file": "suppabhatam.webp",
+          "paliMm": "သုပ္ပဘာတံ!",
+          "paliRoman": "Suppabhātaṃ!",
+          "meaningMm": "မင်္ဂလာနံနက်ခင်းပါ",
+          "meaningEn": "Good morning!",
+          "emoji": "🌅"
+        },
+        {
+          "id": "subhamajjhanham",
+          "file": "subhamajjhanham.webp",
+          "paliMm": "သုဘမဇ္ဈနှံ!",
+          "paliRoman": "Subhamajjhanhaṃ!",
+          "meaningMm": "မင်္ဂလာနေ့လယ်ခင်းပါ",
+          "meaningEn": "Good afternoon!",
+          "emoji": "☀️"
+        },
+        {
+          "id": "subhasayanham",
+          "file": "subhasayanham.webp",
+          "paliMm": "သုဘသာယနှံ!",
+          "paliRoman": "Subhasāyanhaṃ!",
+          "meaningMm": "မင်္ဂလာညနေခင်းပါ",
+          "meaningEn": "Good evening!",
+          "emoji": "🌆"
+        },
+        {
+          "id": "atisundaram",
+          "file": "atisundaram.webp",
+          "paliMm": "အတိသုန္ဒရံ!",
+          "paliRoman": "Atisundaraṃ!",
+          "meaningMm": "အထူးကောင်းမွန်ပါတယ်",
+          "meaningEn": "Excellent!",
+          "emoji": "🌟"
+        },
+        {
+          "id": "bahupakaro",
+          "file": "bahupakaro.webp",
+          "paliMm": "ဗဟုပကာရော!",
+          "paliRoman": "Bahupakāro!",
+          "meaningMm": "ကျေးဇူးအများကြီးတင်ပါ၏",
+          "meaningEn": "Thank you very much!",
+          "emoji": "🙇"
+        },
+        {
+          "id": "ama",
+          "file": "ama.webp",
+          "paliMm": "အာမ!",
+          "paliRoman": "Āma!",
+          "meaningMm": "ဟုတ်ကဲ့ / ကောင်းပါပြီ",
+          "meaningEn": "Yes / Okay!",
+          "emoji": "✅"
+        },
+        {
+          "id": "puna_passama",
+          "file": "puna_passama.webp",
+          "paliMm": "ပုန ပဿာမ!",
+          "paliRoman": "Puna passāma!",
+          "meaningMm": "ပြန်ဆုံကြမယ်",
+          "meaningEn": "See you again!",
+          "emoji": "✨"
+        },
+        {
+          "id": "metta",
+          "file": "metta.webp",
+          "paliMm": "မေတ္တာယ!",
+          "paliRoman": "Mettāya!",
+          "meaningMm": "မေတ္တာဖြင့်",
+          "meaningEn": "With loving-kindness!",
+          "emoji": "💗"
+        }
+      ]
+    }
+  ]
+}

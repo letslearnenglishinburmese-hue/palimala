@@ -13,6 +13,7 @@ import '../remote_app_config.dart';
 import '../services/media_upload_service.dart';
 import '../services/pali_ai_checker_service.dart';
 import '../services/pali_chat_service.dart';
+import '../services/pali_sticker_service.dart';
 import '../services/notification_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/pali_diacritic_bar.dart';
@@ -21,6 +22,8 @@ import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/pali_name_picker_sheet.dart';
 import '../widgets/pali_private_room_sheet.dart';
+import '../widgets/pali_sticker_bubble.dart';
+import '../widgets/pali_sticker_picker.dart';
 import 'chat_profile_screen.dart';
 import 'pali_admin_console_screen.dart';
 import 'pali_chat_onboarding_screen.dart';
@@ -1626,6 +1629,41 @@ class _PaliChatScreenState extends State<PaliChatScreen>
     });
   }
 
+  Future<void> _sendSticker(PaliSticker sticker) async {
+    final roomId = _activeRoomId;
+    if (roomId == null || _isSending) return;
+    final isMm = widget.isMyanmar;
+    setState(() => _isSending = true);
+    try {
+      await PaliChatService.sendMessage(
+        roomId: roomId,
+        text: isMm ? sticker.paliMm : sticker.paliRoman,
+        stickerId: sticker.id,
+        scope: _scope,
+        senderNameOverride: _displayName,
+        senderRole: _myAdminRole,
+        replyTo: _replyTo,
+        dmTargetUid: _pendingDmTargetUid,
+        dmTargetName: _pendingDmTargetName,
+        slowModeSeconds: _activeRoomSlowModeSeconds,
+      );
+      if (mounted) {
+        setState(() {
+          _replyTo = null;
+          _isCorrectionMode = false;
+        });
+        _scrollToBottom();
+      }
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_friendlyChatError(error, isMm))),
+      );
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+  }
+
   Future<void> _showComposerAttachSheet(bool isMm) async {
     final isPrivate = _scope == ChatScope.privateRoom;
     await showModalBottomSheet<void>(
@@ -1640,6 +1678,27 @@ class _PaliChatScreenState extends State<PaliChatScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (_editingMessage == null)
+                ListTile(
+                  leading: const Icon(Icons.mood_rounded),
+                  title: Text(
+                    isMm ? 'ပါဠိစတစ်ကာများ' : 'Pāḷi Stickers',
+                  ),
+                  subtitle: Text(
+                    isMm
+                        ? 'ဒေါင်းလုဒ်ဆွဲ၍ Offline သုံးနိုင်သည်'
+                        : 'Download once & use offline',
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetCtx);
+                    PaliStickerPickerSheet.show(
+                      context,
+                      isMyanmar: isMm,
+                      onSelectSticker: (s) => unawaited(_sendSticker(s)),
+                    );
+                  },
+                ),
               if (MediaUploadService.isImageUploadEnabled &&
                   _editingMessage == null) ...[
                 ListTile(
@@ -5609,16 +5668,27 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                     isMm,
                   ),
                 ],
-                if (message.imageUrl != null &&
-                    message.imageUrl!.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  PaliImageAttachment(
-                    imageUrl: message.imageUrl!,
-                    maxHeight: 220,
+                if (message.stickerId != null &&
+                    message.stickerId!.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  PaliStickerBubble(
+                    stickerId: message.stickerId!,
+                    fallbackText: _getDisplayText(message),
+                    isMyanmar:
+                        _preferredScript == PaliChatScript.myanmar,
                   ),
+                ] else ...[
+                  if (message.imageUrl != null &&
+                      message.imageUrl!.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    PaliImageAttachment(
+                      imageUrl: message.imageUrl!,
+                      maxHeight: 220,
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  _buildInteractiveMessageText(context, message, isMm),
                 ],
-                const SizedBox(height: 6),
-                _buildInteractiveMessageText(context, message, isMm),
                 if (message.reactions.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Wrap(
@@ -7310,6 +7380,20 @@ class _PaliChatScreenState extends State<PaliChatScreen>
                         style: TextStyle(fontSize: 11.5),
                       ),
                       onSelected: (v) => setState(() => _showDiacriticBar = v),
+                    ),
+                    const SizedBox(width: 8),
+                    ActionChip(
+                      visualDensity: VisualDensity.compact,
+                      avatar: const Icon(Icons.mood_rounded, size: 15),
+                      label: Text(
+                        isMm ? 'စတစ်ကာ' : 'Stickers',
+                        style: const TextStyle(fontSize: 11.5),
+                      ),
+                      onPressed: () => PaliStickerPickerSheet.show(
+                        context,
+                        isMyanmar: isMm,
+                        onSelectSticker: (s) => unawaited(_sendSticker(s)),
+                      ),
                     ),
                   ],
                 ),
