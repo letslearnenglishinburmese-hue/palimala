@@ -4,8 +4,18 @@ import 'package:palimala/pali_name_helper.dart';
 void main() {
   group('PaliNameHelper', () {
     test('all male and female suggestions are valid pure Pāḷi names', () {
-      expect(PaliNameHelper.maleNames.length, greaterThanOrEqualTo(25));
-      expect(PaliNameHelper.femaleNames.length, greaterThanOrEqualTo(25));
+      expect(PaliNameHelper.maleNames.length, 80);
+      expect(PaliNameHelper.femaleNames.length, 80);
+      expect(
+        PaliNameHelper.maleNames.map((n) => n.roman.toLowerCase()).toSet().length,
+        PaliNameHelper.maleNames.length,
+        reason: 'maleNames must not contain duplicate Roman names',
+      );
+      expect(
+        PaliNameHelper.femaleNames.map((n) => n.roman.toLowerCase()).toSet().length,
+        PaliNameHelper.femaleNames.length,
+        reason: 'femaleNames must not contain duplicate Roman names',
+      );
       for (final s in PaliNameHelper.allSuggestions) {
         expect(
           PaliNameHelper.validatePaliName(s.myanmar).isValid,
