@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026-12-31T08:30:00Z",
+  "version": "2026-12-31T09:10:00Z",
   "songs": [
     {
       "id": "suppabhatam_mitta",
@@ -1030,6 +1030,257 @@
           "paliRoman": "Sadā tuyhaṁ hotu sukhaṁ.",
           "meaningMm": "သင့်မှာ အမြဲတမ်း ချမ်းသာသုခ ပြည့်စုံပါစေ",
           "meaningEn": "May happiness always be yours.",
+          "linkedCategoryId": "everyday_phrases"
+        }
+      ]
+    },
+    {
+      "id": "utthaha_vayama",
+      "titleMm": "ဥဋ္ဌဟ ဝါယမ (ထရပ်လိုက်ပါ ကြိုးစားလိုက်ပါ)",
+      "titleRoman": "Uṭṭhaha, Vāyama",
+      "titleEn": "Rise Up, Strive On",
+      "level": 3,
+      "theme": "dhamma",
+      "genre": "Story Ballad",
+      "bpm": 76,
+      "durationMs": 176353,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/utthaha_vayama.m4a",
+      "audioSha256": "d7e569d68d2c7d1932fb0fa5f595a6c7f8995dc9cc40bc0a6e6cc6118e1f1078",
+      "audioBytes": 2149144,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 13500,
+          "endMs": 19800,
+          "paliMm": "ဒီဃော မဂ္ဂေါ ပုရတော တိဋ္ဌတိ၊",
+          "paliRoman": "Dīgho maggo purato tiṭṭhati,",
+          "meaningMm": "ရှည်လျားတဲ့ လမ်းခရီးဟာ ရှေ့မှာ ရှိနေတယ်",
+          "meaningEn": "A long road lies ahead,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 19800,
+          "endMs": 26500,
+          "paliMm": "ကဒါစိ စိတ္တံ ဒုဗ္ဗလံ ဘဝတိ။",
+          "paliRoman": "Kadāci cittaṁ dubbalaṁ bhavati.",
+          "meaningMm": "တစ်ခါတလေ စိတ်ဓာတ် အားနည်းသွားတတ်တယ်",
+          "meaningEn": "Sometimes the mind grows weak."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 26500,
+          "endMs": 33000,
+          "paliMm": "မာ နိဝတ္တ၊ မာ ဥဿာဟံ ပဇဟ၊",
+          "paliRoman": "Mā nivatta, mā ussāhaṁ pajaha,",
+          "meaningMm": "နောက်ပြန်မလှည့်ပါနဲ့၊ ဇွဲလုံ့လကို မစွန့်လွှတ်ပါနဲ့",
+          "meaningEn": "Do not turn back, do not give up your effort,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 33000,
+          "endMs": 40500,
+          "paliMm": "သနိကံ သနိကံ ပုရတော ဂစ္ဆ။",
+          "paliRoman": "Sanikaṁ sanikaṁ purato gaccha.",
+          "meaningMm": "ဖြည်းဖြည်းချင်း၊ ဖြည်းဖြည်းချင်း ရှေ့ကို ဆက်လျှောက်ပါ",
+          "meaningEn": "Slowly, step by step, move forward."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 40500,
+          "endMs": 47500,
+          "paliMm": "ဥဋ္ဌဟ၊ ဝါယမ၊ ဂစ္ဆ ပုရတော၊",
+          "paliRoman": "Uṭṭhaha, vāyama, gaccha purato,",
+          "meaningMm": "ထရပ်လိုက်ပါ၊ ကြိုးစားလိုက်ပါ၊ ရှေ့ကို ဆက်လျှောက်ပါ",
+          "meaningEn": "Rise up, strive on, move forward,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 47500,
+          "endMs": 53800,
+          "paliMm": "ဝီရိယေန သဗ္ဗံ သက္ကာ ကာတုံ။",
+          "paliRoman": "Vīriyena sabbaṁ sakkā kātuṁ.",
+          "meaningMm": "လုံ့လဝီရိယနဲ့ဆို အရာရာကို လုပ်ဆောင်နိုင်ပါတယ်",
+          "meaningEn": "Through effort, everything can be done."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 53800,
+          "endMs": 60500,
+          "paliMm": "မေဃာနံ ဥပရိ သူရိယော ဘာသတိ၊",
+          "paliRoman": "Meghānaṁ upari sūriyo bhāsati,",
+          "meaningMm": "တိမ်တိုက်တွေရဲ့ အထက်မှာ နေမင်းကြီး လင်းလက်နေတယ်",
+          "meaningEn": "Above the clouds, the sun shines,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 60500,
+          "endMs": 67000,
+          "paliMm": "တဝ အတ္ထော အဝဿံ သိဇ္ဈိဿတိ။",
+          "paliRoman": "Tava attho avassaṁ sijjhissati.",
+          "meaningMm": "သင့်ရဲ့ ရည်မှန်းချက်ဟာ မုချ အောင်မြင်ပါလိမ့်မယ်",
+          "meaningEn": "Your goal will surely succeed."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 67000,
+          "endMs": 73800,
+          "paliMm": "သစေ အဇ္ဇ တွံ ပတသိ ဘူမိယံ၊",
+          "paliRoman": "Sace ajja tvaṁ patasi bhūmiyaṁ,",
+          "meaningMm": "ဒီနေ့ မြေပေါ်ကို သင် လဲကျသွားရင်",
+          "meaningEn": "If you fall to the ground today,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 73800,
+          "endMs": 80000,
+          "paliMm": "ပုန ဥဋ္ဌာယ မဂ္ဂံ ဂဏှာဟိ။",
+          "paliRoman": "Puna uṭṭhāya maggaṁ gaṇhāhi.",
+          "meaningMm": "တစ်ဖန် ပြန်ထပြီး လမ်းခရီးကို ဆက်လျှောက်ပါ",
+          "meaningEn": "Rise up again and take the path."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 80000,
+          "endMs": 86500,
+          "paliMm": "ပရာဇယော န တဝ အန္တော ဟောတိ၊",
+          "paliRoman": "Parājayo na tava anto hoti,",
+          "meaningMm": "ရှုံးနိမ့်မှုဆိုတာ သင့်ရဲ့ အဆုံးသတ် မဟုတ်ပါဘူး",
+          "meaningEn": "Failure is not your end,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 86500,
+          "endMs": 93000,
+          "paliMm": "ဧသော ပန နဝေါ အာရမ္ဘော ဟောတိ။",
+          "paliRoman": "Eso pana navo ārambho hoti.",
+          "meaningMm": "အဲဒါဟာ အစပြုမှုအသစ်တစ်ခုသာ ဖြစ်ပါတယ်",
+          "meaningEn": "Rather, it is a new beginning."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 93000,
+          "endMs": 99500,
+          "paliMm": "အတ္တနိ သဒ္ဓံ သဒါ ဓာရေဟိ၊",
+          "paliRoman": "Attani saddhaṁ sadā dhārehi,",
+          "meaningMm": "မိမိကိုယ်ကိုယ် ယုံကြည်မှုကို အမြဲ ထားရှိပါ",
+          "meaningEn": "Always keep faith in yourself,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 99500,
+          "endMs": 106000,
+          "paliMm": "မာ ပရေသံ ဝစနေန ဘာယ။",
+          "paliRoman": "Mā paresaṁ vacanena bhāya.",
+          "meaningMm": "သူတစ်ပါးရဲ့ စကားတွေကြောင့် မကြောက်ရွံ့ပါနဲ့",
+          "meaningEn": "Do not fear the words of others."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 106000,
+          "endMs": 112800,
+          "paliMm": "ယံ တွံ အဇ္ဇ သက္ကစ္စံ ကရောသိ၊",
+          "paliRoman": "Yaṁ tvaṁ ajja sakkaccaṁ karosi,",
+          "meaningMm": "ဒီနေ့ သင် ကြိုးစားစေတနာထား လုပ်သမျှဟာ",
+          "meaningEn": "Whatever you do diligently today,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 112800,
+          "endMs": 120500,
+          "paliMm": "တံ သွေ တုယှံ ဖလံ ဒဿတိ။",
+          "paliRoman": "Taṁ sve tuyhaṁ phalaṁ dassati.",
+          "meaningMm": "မနက်ဖြန်မှာ သင့်အတွက် အသီးအပွင့် ရလဒ်ပေးပါလိမ့်မယ်",
+          "meaningEn": "Tomorrow that will give you fruit."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 120500,
+          "endMs": 127200,
+          "paliMm": "ဥဋ္ဌဟ၊ ဝါယမ၊ ဂစ္ဆ ပုရတော၊",
+          "paliRoman": "Uṭṭhaha, vāyama, gaccha purato,",
+          "meaningMm": "ထရပ်လိုက်ပါ၊ ကြိုးစားလိုက်ပါ၊ ရှေ့ကို ဆက်လျှောက်ပါ",
+          "meaningEn": "Rise up, strive on, move forward,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 127200,
+          "endMs": 133500,
+          "paliMm": "ဝီရိယေန သဗ္ဗံ သက္ကာ ကာတုံ။",
+          "paliRoman": "Vīriyena sabbaṁ sakkā kātuṁ.",
+          "meaningMm": "လုံ့လဝီရိယနဲ့ဆို အရာရာကို လုပ်ဆောင်နိုင်ပါတယ်",
+          "meaningEn": "Through effort, everything can be done."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 133500,
+          "endMs": 140200,
+          "paliMm": "မေဃာနံ ဥပရိ သူရိယော ဘာသတိ၊",
+          "paliRoman": "Meghānaṁ upari sūriyo bhāsati,",
+          "meaningMm": "တိမ်တိုက်တွေရဲ့ အထက်မှာ နေမင်းကြီး လင်းလက်နေတယ်",
+          "meaningEn": "Above the clouds, the sun shines,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 140200,
+          "endMs": 146800,
+          "paliMm": "တဝ အတ္ထော အဝဿံ သိဇ္ဈိဿတိ။",
+          "paliRoman": "Tava attho avassaṁ sijjhissati.",
+          "meaningMm": "သင့်ရဲ့ ရည်မှန်းချက်ဟာ မုချ အောင်မြင်ပါလိမ့်မယ်",
+          "meaningEn": "Your goal will surely succeed."
+        },
+        {
+          "section": "Outro",
+          "startMs": 146800,
+          "endMs": 153000,
+          "paliMm": "မာ နိဝတ္တ၊ မဂ္ဂေါ တဝ အတ္ထိ၊",
+          "paliRoman": "Mā nivatta, maggo tava atthi,",
+          "meaningMm": "နောက်ပြန်မလှည့်ပါနဲ့၊ သင့်လမ်းဟာ ရှိနေပါတယ်",
+          "meaningEn": "Do not turn back, your path is there,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 153000,
+          "endMs": 160500,
+          "paliMm": "ဇယော တုယှံ ဟောတု သဗ္ဗဒါ။",
+          "paliRoman": "Jayo tuyhaṁ hotu sabbadā.",
+          "meaningMm": "သင့်မှာ အောင်မြင်မှု အမြဲတမ်း ရရှိပါစေ",
+          "meaningEn": "May victory always be yours."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "ဝီရိယေန သဗ္ဗံ သက္ကာ ကာတုံ။",
+          "paliRoman": "Vīriyena sabbaṁ sakkā kātuṁ.",
+          "meaningMm": "လုံ့လဝီရိယနဲ့ဆို အရာရာကို လုပ်ဆောင်နိုင်ပါတယ်",
+          "meaningEn": "Through effort, everything can be done.",
+          "linkedCategoryId": "pali_proverbs"
+        },
+        {
+          "paliMm": "မာ နိဝတ္တ၊ သနိကံ ပုရတော ဂစ္ဆ။",
+          "paliRoman": "Mā nivatta, sanikaṁ purato gaccha.",
+          "meaningMm": "နောက်ပြန်မလှည့်ပါနဲ့၊ ဖြည်းဖြည်းချင်း ရှေ့ကို ဆက်လျှောက်ပါ",
+          "meaningEn": "Do not turn back, move forward step by step.",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "ပရာဇယော န တဝ အန္တော ဟောတိ။",
+          "paliRoman": "Parājayo na tava anto hoti.",
+          "meaningMm": "ရှုံးနိမ့်မှုဆိုတာ သင့်ရဲ့ အဆုံးသတ် မဟုတ်ပါဘူး",
+          "meaningEn": "Failure is not your end.",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "အတ္တနိ သဒ္ဓံ သဒါ ဓာရေဟိ။",
+          "paliRoman": "Attani saddhaṁ sadā dhārehi.",
+          "meaningMm": "မိမိကိုယ်ကိုယ် ယုံကြည်မှုကို အမြဲ ထားရှိပါ",
+          "meaningEn": "Always keep faith in yourself.",
+          "linkedCategoryId": "pali_proverbs"
+        },
+        {
+          "paliMm": "ဇယော တုယှံ ဟောတု သဗ္ဗဒါ။",
+          "paliRoman": "Jayo tuyhaṁ hotu sabbadā.",
+          "meaningMm": "သင့်မှာ အမြဲတမ်း အောင်မြင်မှု ရရှိပါစေ",
+          "meaningEn": "May victory always be yours.",
           "linkedCategoryId": "everyday_phrases"
         }
       ]
