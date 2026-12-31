@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-31T08:30:00Z",
+  "songs": [
+    {
+      "id": "suppabhatam_mitta",
+      "titleMm": "သုပ္ပဘာတံ မိတ္တ (မင်္ဂလာနံနက်ခင်းပါ မိတ်ဆွေ)",
+      "titleRoman": "Suppabhātaṁ, Mitta",
+      "titleEn": "Good Morning, Friend",
+      "level": 1,
+      "theme": "daily_life",
+      "genre": "Acoustic Pop",
+      "bpm": 78,
+      "durationMs": 181499,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/suppabhatam_mitta.m4a",
+      "audioSha256": "6e5669641a7c7990aeb22825119e7d2c90661620dd48cd65135e8a1befff562e",
+      "audioBytes": 2190388,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 13000,
+          "endMs": 16200,
+          "paliMm": "သုပ္ပဘာတံ၊ မိတ္တ၊ သုပ္ပဘာတံ",
+          "paliRoman": "Suppabhātaṁ, mitta, suppabhātaṁ",
+          "meaningMm": "မင်္ဂလာနံနက်ခင်းပါ မိတ်ဆွေ၊ မင်္ဂလာနံနက်ခင်းပါ",
+          "meaningEn": "Good morning, friend, good morning"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 16200,
+          "endMs": 19200,
+          "paliMm": "အဇ္ဇ သုန္ဒရံ ဒိနံ။",
+          "paliRoman": "Ajja sundaraṁ dinaṁ.",
+          "meaningMm": "ဒီနေ့ဟာ သာယာလှပတဲ့ နေ့တစ်နေ့ပါ",
+          "meaningEn": "Today is a beautiful day."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 19200,
+          "endMs": 22000,
+          "paliMm": "ကစ္စိ တွံ သုခီ အသိ?",
+          "paliRoman": "Kacci tvaṁ sukhī asi?",
+          "meaningMm": "သင် နေကောင်းချမ်းသာရဲ့လား",
+          "meaningEn": "Are you happy and well?"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 22000,
+          "endMs": 25000,
+          "paliMm": "အာမ၊ အဟံ သုခီ အသ္မိ။",
+          "paliRoman": "Āma, ahaṁ sukhī asmi.",
+          "meaningMm": "ဟုတ်ကဲ့၊ ကျွန်ုပ် နေကောင်းချမ်းသာပါတယ်",
+          "meaningEn": "Yes, I am happy and well."
+        },
+        {
+          "section": "Verse 1 (Repeat)",
+          "startMs": 25000,
+          "endMs": 28000,
+          "paliMm": "သုပ္ပဘာတံ၊ မိတ္တ၊ သုပ္ပဘာတံ",
+          "paliRoman": "Suppabhātaṁ, mitta, suppabhātaṁ",
+          "meaningMm": "မင်္ဂလာနံနက်ခင်းပါ မိတ်ဆွေ၊ မင်္ဂလာနံနက်ခင်းပါ",
+          "meaningEn": "Good morning, friend, good morning"
+        },
+        {
+          "section": "Verse 1 (Repeat)",
+          "startMs": 28000,
+          "endMs": 31000,
+          "paliMm": "အဇ္ဇ သုန္ဒရံ ဒိနံ။",
+          "paliRoman": "Ajja sundaraṁ dinaṁ.",
+          "meaningMm": "ဒီနေ့ဟာ သာယာလှပတဲ့ နေ့တစ်နေ့ပါ",
+          "meaningEn": "Today is a beautiful day."
+        },
+        {
+          "section": "Verse 1 (Repeat)",
+          "startMs": 31000,
+          "endMs": 34000,
+          "paliMm": "ကစ္စိ တွံ သုခီ အသိ?",
+          "paliRoman": "Kacci tvaṁ sukhī asi?",
+          "meaningMm": "သင် နေကောင်းချမ်းသာရဲ့လား",
+          "meaningEn": "Are you happy and well?"
+        },
+        {
+          "section": "Verse 1 (Repeat)",
+          "startMs": 34000,
+          "endMs": 37000,
+          "paliMm": "အာမ၊ အဟံ သုခီ အသ္မိ။",
+          "paliRoman": "Āma, ahaṁ sukhī asmi.",
+          "meaningMm": "ဟုတ်ကဲ့၊ ကျွန်ုပ် နေကောင်းချမ်းသာပါတယ်",
+          "meaningEn": "Yes, I am happy and well."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 37000,
+          "endMs": 40000,
+          "paliMm": "ဧဟိ၊ မိတ္တ၊ မယာ သဒ္ဓိံ၊",
+          "paliRoman": "Ehi, mitta, mayā saddhiṁ,",
+          "meaningMm": "မိတ်ဆွေ၊ ကျွန်ုပ်နဲ့အတူ လာခဲ့ပါ",
+          "meaningEn": "Come, friend, with me,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 40000,
+          "endMs": 43000,
+          "paliMm": "ဧကတော ဂစ္ဆာမ မယံ။",
+          "paliRoman": "Ekato gacchāma mayaṁ.",
+          "meaningMm": "ကျွန်ုပ်တို့ အတူတကွ သွားကြစို့",
+          "meaningEn": "Let us go together."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 43000,
+          "endMs": 46000,
+          "paliMm": "တွံ မမ မိတ္တော၊ အဟံ တဝ မိတ္တော၊",
+          "paliRoman": "Tvaṁ mama mitto, ahaṁ tava mitto,",
+          "meaningMm": "သင်ဟာ ကျွန်ုပ်ရဲ့ မိတ်ဆွေ၊ ကျွန်ုပ်ဟာ သင့်ရဲ့ မိတ်ဆွေပါ",
+          "meaningEn": "You are my friend, I am your friend,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 46000,
+          "endMs": 49000,
+          "paliMm": "ဧကတော ဂါယာမ၊ ဟသာမ။",
+          "paliRoman": "Ekato gāyāma, hasāma.",
+          "meaningMm": "အတူတူ သီဆိုကြမယ်၊ ရယ်မောကြမယ်",
+          "meaningEn": "Together let us sing and laugh."
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 49000,
+          "endMs": 52000,
+          "paliMm": "ဧဟိ၊ မိတ္တ၊ မယာ သဒ္ဓိံ၊",
+          "paliRoman": "Ehi, mitta, mayā saddhiṁ,",
+          "meaningMm": "မိတ်ဆွေ၊ ကျွန်ုပ်နဲ့အတူ လာခဲ့ပါ",
+          "meaningEn": "Come, friend, with me,"
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 52000,
+          "endMs": 55000,
+          "paliMm": "ဧကတော ဂစ္ဆာမ မယံ။",
+          "paliRoman": "Ekato gacchāma mayaṁ.",
+          "meaningMm": "ကျွန်ုပ်တို့ အတူတကွ သွားကြစို့",
+          "meaningEn": "Let us go together."
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 55000,
+          "endMs": 58000,
+          "paliMm": "တွံ မမ မိတ္တော၊ အဟံ တဝ မိတ္တော၊",
+          "paliRoman": "Tvaṁ mama mitto, ahaṁ tava mitto,",
+          "meaningMm": "သင်ဟာ ကျွန်ုပ်ရဲ့ မိတ်ဆွေ၊ ကျွန်ုပ်ဟာ သင့်ရဲ့ မိတ်ဆွေပါ",
+          "meaningEn": "You are my friend, I am your friend,"
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 58000,
+          "endMs": 61500,
+          "paliMm": "ဧကတော ဂါယာမ၊ ဟသာမ။",
+          "paliRoman": "Ekato gāyāma, hasāma.",
+          "meaningMm": "အတူတူ သီဆိုကြမယ်၊ ရယ်မောကြမယ်",
+          "meaningEn": "Together let us sing and laugh."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 83000,
+          "endMs": 86000,
+          "paliMm": "ဧဟိ၊ နိသီဒ ဣဓ၊ မိတ္တ၊",
+          "paliRoman": "Ehi, nisīda idha, mitta,",
+          "meaningMm": "မိတ်ဆွေ၊ ဒီမှာ လာထိုင်ပါ",
+          "meaningEn": "Come, sit down here, friend,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 86000,
+          "endMs": 89000,
+          "paliMm": "ပါနီယံ ပိဝါမ မယံ။",
+          "paliRoman": "Pānīyaṁ pivāma mayaṁ.",
+          "meaningMm": "ကျွန်ုပ်တို့ သောက်ရေ သောက်ကြစို့",
+          "meaningEn": "Let us drink some water."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 89000,
+          "endMs": 91800,
+          "paliMm": "သုဋ္ဌု၊ ကိံ ကရောသိ ဣဒါနိ?",
+          "paliRoman": "Suṭṭhu! Kiṁ karosi idāni?",
+          "meaningMm": "ကောင်းလိုက်တာ၊ အခု သင် ဘာလုပ်နေလဲ",
+          "meaningEn": "Great! What are you doing now?"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 91800,
+          "endMs": 94800,
+          "paliMm": "အဟံ ပါဠိံ သိက္ခာမိ။",
+          "paliRoman": "Ahaṁ Pāḷiṁ sikkhāmi.",
+          "meaningMm": "ကျွန်ုပ် ပါဠိဘာသာ သင်ယူနေပါတယ်",
+          "meaningEn": "I am learning Pāḷi."
+        },
+        {
+          "section": "Verse 2 (Repeat)",
+          "startMs": 94800,
+          "endMs": 97800,
+          "paliMm": "ဧဟိ၊ နိသီဒ ဣဓ၊ မိတ္တ၊",
+          "paliRoman": "Ehi, nisīda idha, mitta,",
+          "meaningMm": "မိတ်ဆွေ၊ ဒီမှာ လာထိုင်ပါ",
+          "meaningEn": "Come, sit down here, friend,"
+        },
+        {
+          "section": "Verse 2 (Repeat)",
+          "startMs": 97800,
+          "endMs": 100600,
+          "paliMm": "ပါနီယံ ပိဝါမ မယံ။",
+          "paliRoman": "Pānīyaṁ pivāma mayaṁ.",
+          "meaningMm": "ကျွန်ုပ်တို့ သောက်ရေ သောက်ကြစို့",
+          "meaningEn": "Let us drink some water."
+        },
+        {
+          "section": "Verse 2 (Repeat)",
+          "startMs": 100600,
+          "endMs": 103500,
+          "paliMm": "သုဋ္ဌု၊ ကိံ ကရောသိ ဣဒါနိ?",
+          "paliRoman": "Suṭṭhu! Kiṁ karosi idāni?",
+          "meaningMm": "ကောင်းလိုက်တာ၊ အခု သင် ဘာလုပ်နေလဲ",
+          "meaningEn": "Great! What are you doing now?"
+        },
+        {
+          "section": "Verse 2 (Repeat)",
+          "startMs": 103500,
+          "endMs": 106500,
+          "paliMm": "အဟံ ပါဠိံ သိက္ခာမိ။",
+          "paliRoman": "Ahaṁ Pāḷiṁ sikkhāmi.",
+          "meaningMm": "ကျွန်ုပ် ပါဠိဘာသာ သင်ယူနေပါတယ်",
+          "meaningEn": "I am learning Pāḷi."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 106500,
+          "endMs": 109500,
+          "paliMm": "ဧဟိ၊ မိတ္တ၊ မယာ သဒ္ဓိံ၊",
+          "paliRoman": "Ehi, mitta, mayā saddhiṁ,",
+          "meaningMm": "မိတ်ဆွေ၊ ကျွန်ုပ်နဲ့အတူ လာခဲ့ပါ",
+          "meaningEn": "Come, friend, with me,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 109500,
+          "endMs": 112500,
+          "paliMm": "ဧကတော ဂစ္ဆာမ မယံ။",
+          "paliRoman": "Ekato gacchāma mayaṁ.",
+          "meaningMm": "ကျွန်ုပ်တို့ အတူတကွ သွားကြစို့",
+          "meaningEn": "Let us go together."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 112500,
+          "endMs": 115500,
+          "paliMm": "တွံ မမ မိတ္တော၊ အဟံ တဝ မိတ္တော၊",
+          "paliRoman": "Tvaṁ mama mitto, ahaṁ tava mitto,",
+          "meaningMm": "သင်ဟာ ကျွန်ုပ်ရဲ့ မိတ်ဆွေ၊ ကျွန်ုပ်ဟာ သင့်ရဲ့ မိတ်ဆွေပါ",
+          "meaningEn": "You are my friend, I am your friend,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 115500,
+          "endMs": 118500,
+          "paliMm": "ဧကတော ဂါယာမ၊ ဟသာမ။",
+          "paliRoman": "Ekato gāyāma, hasāma.",
+          "meaningMm": "အတူတူ သီဆိုကြမယ်၊ ရယ်မောကြမယ်",
+          "meaningEn": "Together let us sing and laugh."
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 118500,
+          "endMs": 121500,
+          "paliMm": "ဧဟိ၊ မိတ္တ၊ မယာ သဒ္ဓိံ၊",
+          "paliRoman": "Ehi, mitta, mayā saddhiṁ,",
+          "meaningMm": "မိတ်ဆွေ၊ ကျွန်ုပ်နဲ့အတူ လာခဲ့ပါ",
+          "meaningEn": "Come, friend, with me,"
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 121500,
+          "endMs": 124500,
+          "paliMm": "ဧကတော ဂစ္ဆာမ မယံ။",
+          "paliRoman": "Ekato gacchāma mayaṁ.",
+          "meaningMm": "ကျွန်ုပ်တို့ အတူတကွ သွားကြစို့",
+          "meaningEn": "Let us go together."
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 124500,
+          "endMs": 127500,
+          "paliMm": "တွံ မမ မိတ္တော၊ အဟံ တဝ မိတ္တော၊",
+          "paliRoman": "Tvaṁ mama mitto, ahaṁ tava mitto,",
+          "meaningMm": "သင်ဟာ ကျွန်ုပ်ရဲ့ မိတ်ဆွေ၊ ကျွန်ုပ်ဟာ သင့်ရဲ့ မိတ်ဆွေပါ",
+          "meaningEn": "You are my friend, I am your friend,"
+        },
+        {
+          "section": "Chorus (Repeat)",
+          "startMs": 127500,
+          "endMs": 130000,
+          "paliMm": "ဧကတော ဂါယာမ၊ ဟသာမ။",
+          "paliRoman": "Ekato gāyāma, hasāma.",
+          "meaningMm": "အတူတူ သီဆိုကြမယ်၊ ရယ်မောကြမယ်",
+          "meaningEn": "Together let us sing and laugh."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 130000,
+          "endMs": 133200,
+          "paliMm": "သစ္စံ မိတ္တံ ဒုလ္လဘံ လောကေ၊",
+          "paliRoman": "Saccaṁ mittaṁ dullabhaṁ loke,",
+          "meaningMm": "လောကမှာ စစ်မှန်တဲ့ မိတ်ဆွေဟာ ရခဲလှပါတယ်",
+          "meaningEn": "A true friend is rare in this world,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 133200,
+          "endMs": 136200,
+          "paliMm": "တွံ မေ ကလျာဏမိတ္တော အသိ။",
+          "paliRoman": "Tvaṁ me kalyāṇamitto asi.",
+          "meaningMm": "သင်ဟာ ကျွန်ုပ်ရဲ့ ကလျာဏမိတ်ဆွေပါ",
+          "meaningEn": "You are my noble friend."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 136200,
+          "endMs": 139200,
+          "paliMm": "ဧကတော သိက္ခေမ မယံ သဒါ၊",
+          "paliRoman": "Ekato sikkhema mayaṁ sadā,",
+          "meaningMm": "ကျွန်ုပ်တို့ အမြဲတမ်း အတူတကွ သင်ယူကြပါစို့",
+          "meaningEn": "May we always learn together,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 139200,
+          "endMs": 142200,
+          "paliMm": "သောတ္ထိ တေ ဟောတု သဗ္ဗဒါ။",
+          "paliRoman": "Sotthi te hotu sabbadā.",
+          "meaningMm": "သင့်မှာ အမြဲတမ်း ကောင်းကျိုးချမ်းသာ ပြည့်စုံပါစေ",
+          "meaningEn": "May all be well with you always."
+        },
+        {
+          "section": "Bridge (Repeat)",
+          "startMs": 142200,
+          "endMs": 145200,
+          "paliMm": "သစ္စံ မိတ္တံ ဒုလ္လဘံ လောကေ၊",
+          "paliRoman": "Saccaṁ mittaṁ dullabhaṁ loke,",
+          "meaningMm": "လောကမှာ စစ်မှန်တဲ့ မိတ်ဆွေဟာ ရခဲလှပါတယ်",
+          "meaningEn": "A true friend is rare in this world,"
+        },
+        {
+          "section": "Bridge (Repeat)",
+          "startMs": 145200,
+          "endMs": 148200,
+          "paliMm": "တွံ မေ ကလျာဏမိတ္တော အသိ။",
+          "paliRoman": "Tvaṁ me kalyāṇamitto asi.",
+          "meaningMm": "သင်ဟာ ကျွန်ုပ်ရဲ့ ကလျာဏမိတ်ဆွေပါ",
+          "meaningEn": "You are my noble friend."
+        },
+        {
+          "section": "Bridge (Repeat)",
+          "startMs": 148200,
+          "endMs": 151200,
+          "paliMm": "ဧကတော သိက္ခေမ မယံ သဒါ၊",
+          "paliRoman": "Ekato sikkhema mayaṁ sadā,",
+          "meaningMm": "ကျွန်ုပ်တို့ အမြဲတမ်း အတူတကွ သင်ယူကြပါစို့",
+          "meaningEn": "May we always learn together,"
+        },
+        {
+          "section": "Bridge (Repeat)",
+          "startMs": 151200,
+          "endMs": 154200,
+          "paliMm": "သောတ္ထိ တေ ဟောတု သဗ္ဗဒါ။",
+          "paliRoman": "Sotthi te hotu sabbadā.",
+          "meaningMm": "သင့်မှာ အမြဲတမ်း ကောင်းကျိုးချမ်းသာ ပြည့်စုံပါစေ",
+          "meaningEn": "May all be well with you always."
+        },
+        {
+          "section": "Outro",
+          "startMs": 154200,
+          "endMs": 157200,
+          "paliMm": "ဂစ္ဆာမိ ဣဒါနိ၊ မိတ္တ၊",
+          "paliRoman": "Gacchāmi idāni, mitta,",
+          "meaningMm": "မိတ်ဆွေ၊ ကျွန်ုပ် အခု သွားတော့မယ်",
+          "meaningEn": "I am going now, friend,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 157200,
+          "endMs": 160200,
+          "paliMm": "သုခီ ဟောဟိ၊ သုခီ ဟောဟိ။",
+          "paliRoman": "Sukhī hohi, sukhī hohi.",
+          "meaningMm": "ကျန်းမာချမ်းသာပါစေ၊ ချမ်းသာပါစေ",
+          "meaningEn": "Be happy, be well."
+        },
+        {
+          "section": "Outro",
+          "startMs": 160200,
+          "endMs": 163200,
+          "paliMm": "ပုန တံ ပဿာမိ၊",
+          "paliRoman": "Puna taṁ passāmi,",
+          "meaningMm": "နောက်ထပ် ပြန်ဆုံတွေ့ကြပါမယ်",
+          "meaningEn": "I will see you again,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 163200,
+          "endMs": 166500,
+          "paliMm": "သောတ္ထိ တေ ဟောတု၊ ပိယ မိတ္တ။",
+          "paliRoman": "Sotthi te hotu, piya mitta.",
+          "meaningMm": "မိတ်ဆွေရေ၊ သင့်မှာ ကောင်းကျိုးချမ်းသာ ပြည့်စုံပါစေ",
+          "meaningEn": "May all be well with you, dear friend."
+        },
+        {
+          "section": "Outro (Fade)",
+          "startMs": 166500,
+          "endMs": 170500,
+          "paliMm": "ဂစ္ဆာမိ ဣဒါနိ၊ မိတ္တ၊",
+          "paliRoman": "Gacchāmi idāni, mitta,",
+          "meaningMm": "မိတ်ဆွေ၊ ကျွန်ုပ် အခု သွားတော့မယ်",
+          "meaningEn": "I am going now, friend,"
+        },
+        {
+          "section": "Outro (Fade)",
+          "startMs": 170500,
+          "endMs": 176500,
+          "paliMm": "သုခီ ဟောဟိ၊ သုခီ ဟောဟိ။",
+          "paliRoman": "Sukhī hohi, sukhī hohi.",
+          "meaningMm": "ကျန်းမာချမ်းသာပါစေ၊ ချမ်းသာပါစေ",
+          "meaningEn": "Be happy, be well."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "ကစ္စိ တွံ သုခီ အသိ?",
+          "paliRoman": "Kacci tvaṁ sukhī asi?",
+          "meaningMm": "သင် နေကောင်းချမ်းသာရဲ့လား",
+          "meaningEn": "Are you happy and well?",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "အာမ၊ အဟံ သုခီ အသ္မိ။",
+          "paliRoman": "Āma, ahaṁ sukhī asmi.",
+          "meaningMm": "ဟုတ်ကဲ့၊ ကျွန်ုပ် နေကောင်းချမ်းသာပါတယ်",
+          "meaningEn": "Yes, I am happy and well.",
+          "linkedCategoryId": "dialogues"
+        },
+        {
+          "paliMm": "ကိံ ကရောသိ ဣဒါနိ?",
+          "paliRoman": "Kiṁ karosi idāni?",
+          "meaningMm": "အခု သင် ဘာလုပ်နေလဲ",
+          "meaningEn": "What are you doing now?",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "အဟံ ပါဠိံ သိက္ခာမိ။",
+          "paliRoman": "Ahaṁ Pāḷiṁ sikkhāmi.",
+          "meaningMm": "ကျွန်ုပ် ပါဠိဘာသာ သင်ယူနေပါတယ်",
+          "meaningEn": "I am learning Pāḷi.",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "သောတ္ထိ တေ ဟောတု၊ ပိယ မိတ္တ။",
+          "paliRoman": "Sotthi te hotu, piya mitta.",
+          "meaningMm": "မိတ်ဆွေရေ၊ သင့်မှာ ကောင်းကျိုးချမ်းသာ ပြည့်စုံပါစေ",
+          "meaningEn": "May all be well with you, dear friend.",
+          "linkedCategoryId": "everyday_phrases"
+        }
+      ]
+    },
+    {
+      "id": "sayam_tam_sarami",
+      "titleMm": "သာယံ တံ သရာမိ (ညနေခင်းမှာ သင့်ကို သတိရမိတယ်)",
+      "titleRoman": "Sāyaṁ Taṁ Sarāmi",
+      "titleEn": "In the Evening, I Remember You",
+      "level": 2,
+      "theme": "love_longing",
+      "genre": "Acoustic Ballad",
+      "bpm": 72,
+      "durationMs": 182491,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/sayam_tam_sarami.m4a",
+      "audioSha256": "98e55bb4a741e074d1c7508f3bf33cb071bfda85c93ba2095df73fa532cf6c79",
+      "audioBytes": 2195207,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 12500,
+          "endMs": 19000,
+          "paliMm": "သာယံ ဝါတော ဝါယတိ သီတလော၊",
+          "paliRoman": "Sāyaṁ vāto vāyati sītalo,",
+          "meaningMm": "ညနေခင်းမှာ လေပြေအေးလေး တိုက်ခတ်နေတယ်",
+          "meaningEn": "In the evening, a cool breeze blows,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 19000,
+          "endMs": 25000,
+          "paliMm": "အာကာသေ စန္ဒော ဥဂ္ဂစ္ဆတိ။",
+          "paliRoman": "Ākāse cando uggacchati.",
+          "meaningMm": "ကောင်းကင်မှာ လမင်း ထွက်ပေါ်လာပြီ",
+          "meaningEn": "The moon rises in the sky."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 25000,
+          "endMs": 31000,
+          "paliMm": "အဟံ ဧကာ ဣဓ နိသီဒါမိ၊",
+          "paliRoman": "Ahaṁ ekā idha nisīdāmi,",
+          "meaningMm": "ကျွန်မ ဒီမှာ တစ်ယောက်တည်း ထိုင်နေတယ်",
+          "meaningEn": "I sit here alone,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 31000,
+          "endMs": 37200,
+          "paliMm": "တဝ ဝစနံ ပုန သရာမိ။",
+          "paliRoman": "Tava vacanaṁ puna sarāmi.",
+          "meaningMm": "သင့်စကားတွေကို ပြန်သတိရမိတယ်",
+          "meaningEn": "I remember your words again."
+        },
+        {
+          "section": "Pre-Chorus",
+          "startMs": 37200,
+          "endMs": 43500,
+          "paliMm": "ပုဗ္ဗေ မယံ ဧကတော အဟုမှ၊",
+          "paliRoman": "Pubbe mayaṁ ekato ahumha,",
+          "meaningMm": "အရင်က ကျွန်ုပ်တို့ အတူတူ ရှိခဲ့ကြတယ်",
+          "meaningEn": "Before, we were together,"
+        },
+        {
+          "section": "Pre-Chorus",
+          "startMs": 43500,
+          "endMs": 49500,
+          "paliMm": "ဣဒါနိ တွံ ဒူရေ ဝသသိ။",
+          "paliRoman": "Idāni tvaṁ dūre vasasi.",
+          "meaningMm": "အခုတော့ သင် အဝေးမှာ နေနေပြီ",
+          "meaningEn": "Now you live far away."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 49500,
+          "endMs": 55800,
+          "paliMm": "သာယံ တံ သရာမိ၊ ပိယ၊",
+          "paliRoman": "Sāyaṁ taṁ sarāmi, piya,",
+          "meaningMm": "ညနေခင်းမှာ သင့်ကို သတိရမိတယ် ချစ်ရသူရေ",
+          "meaningEn": "In the evening I remember you, dear one,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 55800,
+          "endMs": 62000,
+          "paliMm": "ကုဟိံ တွံ အသိ ဣဒါနိ?",
+          "paliRoman": "Kuhiṁ tvaṁ asi idāni?",
+          "meaningMm": "သင် အခု ဘယ်မှာလဲ",
+          "meaningEn": "Where are you now?"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 62000,
+          "endMs": 67800,
+          "paliMm": "ယဒါ စန္ဒံ ပဿာမိ၊",
+          "paliRoman": "Yadā candaṁ passāmi,",
+          "meaningMm": "လမင်းကို မြင်တဲ့အခါတိုင်း",
+          "meaningEn": "Whenever I see the moon,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 67800,
+          "endMs": 74200,
+          "paliMm": "တဒါ တဝ နာမံ ဝဒါမိ။",
+          "paliRoman": "Tadā tava nāmaṁ vadāmi.",
+          "meaningMm": "သင့်နာမည်ကို ရွတ်ဆိုမိတယ်",
+          "meaningEn": "Then I speak your name."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 74200,
+          "endMs": 80200,
+          "paliMm": "ယဒါ တွံ ဒူရေ အဂမိ၊",
+          "paliRoman": "Yadā tvaṁ dūre agami,",
+          "meaningMm": "သင် အဝေးကို ထွက်သွားတဲ့အခါ",
+          "meaningEn": "When you went far away,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 80200,
+          "endMs": 86500,
+          "paliMm": "မမ ဟဒယံ ဒုက္ခိတံ အဟောသိ။",
+          "paliRoman": "Mama hadayaṁ dukkhitaṁ ahosi.",
+          "meaningMm": "ကျွန်မရဲ့ နှလုံးသား ဝမ်းနည်းခဲ့ရတယ်",
+          "meaningEn": "My heart was sorrowful."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 86500,
+          "endMs": 92800,
+          "paliMm": "ကစ္စိ တွံ ပိ မံ သရသိ?",
+          "paliRoman": "Kacci tvaṁ pi maṁ sarasi?",
+          "meaningMm": "သင်လည်း ကျွန်မကို သတိရရဲ့လား",
+          "meaningEn": "Do you also remember me?"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 92800,
+          "endMs": 99000,
+          "paliMm": "ကဒါ ပုန အာဂမိဿသိ?",
+          "paliRoman": "Kadā puna āgamissasi?",
+          "meaningMm": "ဘယ်တော့ ပြန်လာမှာလဲ",
+          "meaningEn": "When will you come back again?"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 99000,
+          "endMs": 105000,
+          "paliMm": "သာယံ တံ သရာမိ၊ ပိယ၊",
+          "paliRoman": "Sāyaṁ taṁ sarāmi, piya,",
+          "meaningMm": "ညနေခင်းမှာ သင့်ကို သတိရမိတယ် ချစ်ရသူရေ",
+          "meaningEn": "In the evening I remember you, dear one,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 105000,
+          "endMs": 111000,
+          "paliMm": "ကုဟိံ တွံ အသိ ဣဒါနိ?",
+          "paliRoman": "Kuhiṁ tvaṁ asi idāni?",
+          "meaningMm": "သင် အခု ဘယ်မှာလဲ",
+          "meaningEn": "Where are you now?"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 111000,
+          "endMs": 117000,
+          "paliMm": "ယဒါ စန္ဒံ ပဿာမိ၊",
+          "paliRoman": "Yadā candaṁ passāmi,",
+          "meaningMm": "လမင်းကို မြင်တဲ့အခါတိုင်း",
+          "meaningEn": "Whenever I see the moon,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 117000,
+          "endMs": 123500,
+          "paliMm": "တဒါ တဝ နာမံ ဝဒါမိ။",
+          "paliRoman": "Tadā tava nāmaṁ vadāmi.",
+          "meaningMm": "သင့်နာမည်ကို ရွတ်ဆိုမိတယ်",
+          "meaningEn": "Then I speak your name."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 123500,
+          "endMs": 128000,
+          "paliMm": "ဝိရဟော ဒုက္ခော ဟောတိ လောကေ၊",
+          "paliRoman": "Viraho dukkho hoti loke,",
+          "meaningMm": "လောကမှာ ခွဲခွာခြင်းဟာ ဆင်းရဲဒုက္ခပါပဲ",
+          "meaningEn": "Separation is painful in the world,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 128000,
+          "endMs": 132000,
+          "paliMm": "တထာပိ တွံ သုခီ ဟောဟိ။",
+          "paliRoman": "Tathāpi tvaṁ sukhī hohi.",
+          "meaningMm": "ဒါပေမဲ့ သင် ချမ်းသာပါစေ",
+          "meaningEn": "Even so, may you be happy."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 132000,
+          "endMs": 136000,
+          "paliMm": "မာ သောစ၊ မာ ရောဒ၊ ပိယ၊",
+          "paliRoman": "Mā soca, mā roda, piya,",
+          "meaningMm": "မစိုးရိမ်ပါနဲ့၊ မငိုပါနဲ့ ချစ်ရသူရေ",
+          "meaningEn": "Do not grieve, do not weep, dear one,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 136000,
+          "endMs": 142000,
+          "paliMm": "သာယံ တံ သရာမိ၊ ပိယ၊",
+          "paliRoman": "Sāyaṁ taṁ sarāmi, piya,",
+          "meaningMm": "ညနေခင်းမှာ သင့်ကို သတိရမိတယ် ချစ်ရသူရေ",
+          "meaningEn": "In the evening I remember you, dear one,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 142000,
+          "endMs": 148000,
+          "paliMm": "ကုဟိံ တွံ အသိ ဣဒါနိ?",
+          "paliRoman": "Kuhiṁ tvaṁ asi idāni?",
+          "meaningMm": "သင် အခု ဘယ်မှာလဲ",
+          "meaningEn": "Where are you now?"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 148000,
+          "endMs": 154000,
+          "paliMm": "ယဒါ စန္ဒံ ပဿာမိ၊",
+          "paliRoman": "Yadā candaṁ passāmi,",
+          "meaningMm": "လမင်းကို မြင်တဲ့အခါတိုင်း",
+          "meaningEn": "Whenever I see the moon,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 154000,
+          "endMs": 160500,
+          "paliMm": "တဒါ တဝ နာမံ ဝဒါမိ။",
+          "paliRoman": "Tadā tava nāmaṁ vadāmi.",
+          "meaningMm": "သင့်နာမည်ကို ရွတ်ဆိုမိတယ်",
+          "meaningEn": "Then I speak your name."
+        },
+        {
+          "section": "Outro",
+          "startMs": 160500,
+          "endMs": 164500,
+          "paliMm": "သာယံ တံ သရာမိ၊ ပိယ၊",
+          "paliRoman": "Sāyaṁ taṁ sarāmi, piya,",
+          "meaningMm": "ညနေခင်းမှာ သင့်ကို သတိရမိတယ် ချစ်ရသူရေ",
+          "meaningEn": "In the evening I remember you, dear one,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 164500,
+          "endMs": 168500,
+          "paliMm": "သုခီ ဟောဟိ ဒူရေ ပိ။",
+          "paliRoman": "Sukhī hohi dūre pi.",
+          "meaningMm": "အဝေးမှာရှိနေလည်း ချမ်းသာပါစေ",
+          "meaningEn": "Be happy, even far away."
+        },
+        {
+          "section": "Outro",
+          "startMs": 168500,
+          "endMs": 173500,
+          "paliMm": "ကဒါ ပုန ပဿိဿာမိ တံ၊",
+          "paliRoman": "Kadā puna passissāmi taṁ,",
+          "meaningMm": "သင့်ကို ဘယ်တော့ ပြန်တွေ့ရမလဲ",
+          "meaningEn": "When will I see you again,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 173500,
+          "endMs": 179500,
+          "paliMm": "သန္တိ တဝ စိတ္တေ ဟောတု။",
+          "paliRoman": "Santi tava citte hotu.",
+          "meaningMm": "သင့်စိတ်နှလုံးမှာ ငြိမ်းချမ်းခြင်း ရှိပါစေ",
+          "meaningEn": "May peace be in your heart."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "ကုဟိံ တွံ အသိ ဣဒါနိ?",
+          "paliRoman": "Kuhiṁ tvaṁ asi idāni?",
+          "meaningMm": "သင် အခု ဘယ်မှာလဲ",
+          "meaningEn": "Where are you now?",
+          "linkedCategoryId": "dialogues"
+        },
+        {
+          "paliMm": "ကစ္စိ တွံ ပိ မံ သရသိ?",
+          "paliRoman": "Kacci tvaṁ pi maṁ sarasi?",
+          "meaningMm": "သင်လည်း ကျွန်မကို သတိရရဲ့လား",
+          "meaningEn": "Do you also remember me?",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "ကဒါ ပုန အာဂမိဿသိ?",
+          "paliRoman": "Kadā puna āgamissasi?",
+          "meaningMm": "ဘယ်တော့ ပြန်လာမှာလဲ",
+          "meaningEn": "When will you come back again?",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "မာ သောစ၊ မာ ရောဒ၊ ပိယ။",
+          "paliRoman": "Mā soca, mā roda, piya.",
+          "meaningMm": "မစိုးရိမ်ပါနဲ့၊ မငိုပါနဲ့ ချစ်ရသူရေ",
+          "meaningEn": "Do not grieve, do not weep, dear one.",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "သန္တိ တဝ စိတ္တေ ဟောတု။",
+          "paliRoman": "Santi tava citte hotu.",
+          "meaningMm": "သင့်စိတ်နှလုံးမှာ ငြိမ်းချမ်းခြင်း ရှိပါစေ",
+          "meaningEn": "May peace be in your heart.",
+          "linkedCategoryId": "everyday_phrases"
+        }
+      ]
+    },
+    {
+      "id": "tvam_mama_dipo",
+      "titleMm": "တွံ မမ ဒီပေါ (သင်ဟာ ကျွန်မရဲ့ ဆီမီးအလင်းပါ)",
+      "titleRoman": "Tvaṁ Mama Dīpo",
+      "titleEn": "You Are My Light",
+      "level": 2,
+      "theme": "love_longing",
+      "genre": "Chill R&B",
+      "bpm": 86,
+      "durationMs": 170658,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/tvam_mama_dipo.m4a",
+      "audioSha256": "0fc9adce756c8134de0eb6da39fb368c9a28ef1da422f387af50ce3ba31c8d8f",
+      "audioBytes": 2079589,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 13200,
+          "endMs": 19800,
+          "paliMm": "ဣစ္ဆာမိ တံ သဒါ ပဿိတုံ၊",
+          "paliRoman": "Icchāmi taṁ sadā passituṁ,",
+          "meaningMm": "သင့်ကို အမြဲတမ်း မြင်တွေ့ချင်ပါတယ်",
+          "meaningEn": "I want to always see you,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 19800,
+          "endMs": 26500,
+          "paliMm": "ဣစ္ဆာမိ တဝ ဝစနံ သောတုံ။",
+          "paliRoman": "Icchāmi tava vacanaṁ sotuṁ.",
+          "meaningMm": "သင့်စကားသံကို နားထောင်ချင်ပါတယ်",
+          "meaningEn": "I want to hear your words."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 26500,
+          "endMs": 33000,
+          "paliMm": "ဗဟုံ ဓနံ န ယာစာမိ၊",
+          "paliRoman": "Bahuṁ dhanaṁ na yācāmi,",
+          "meaningMm": "များပြားတဲ့ ဥစ္စာဓနကို ကျွန်မ မတောင်းဆိုပါဘူး",
+          "meaningEn": "I do not ask for much wealth,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 33000,
+          "endMs": 39200,
+          "paliMm": "တဝ ပေမံ ဧဝ မယှံ အလံ။",
+          "paliRoman": "Tava pemaṁ eva mayhaṁ alaṁ.",
+          "meaningMm": "သင့်မေတ္တာအချစ်လေးတစ်ခုတည်းနဲ့ ကျွန်မအတွက် လုံလောက်ပါပြီ",
+          "meaningEn": "Your love alone is enough for me."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 39200,
+          "endMs": 46200,
+          "paliMm": "တွံ မမ ဒီပေါ အန္ဓကာရေ၊",
+          "paliRoman": "Tvaṁ mama dīpo andhakāre,",
+          "meaningMm": "အမှောင်ထဲမှာ သင်ဟာ ကျွန်မရဲ့ ဆီမီးအလင်းပါ",
+          "meaningEn": "You are my lamp in the darkness,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 46200,
+          "endMs": 52800,
+          "paliMm": "တွံ မမ သုခံ သဗ္ဗကာလေ။",
+          "paliRoman": "Tvaṁ mama sukhaṁ sabbakāle.",
+          "meaningMm": "အချိန်တိုင်းမှာ သင်ဟာ ကျွန်မရဲ့ ချမ်းသာမှုပါ",
+          "meaningEn": "You are my happiness at all times."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 52800,
+          "endMs": 59500,
+          "paliMm": "ယာဝ ဇီဝါမိ တာဝ တုယှံ၊",
+          "paliRoman": "Yāva jīvāmi tāva tuyhaṁ,",
+          "meaningMm": "ကျွန်မ အသက်ရှင်နေသမျှ ကာလပတ်လုံး သင့်အတွက်",
+          "meaningEn": "As long as I live, to you,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 59500,
+          "endMs": 65800,
+          "paliMm": "ပေမံ ဒါတုံ ဣစ္ဆာမိ အဟံ။",
+          "paliRoman": "Pemaṁ dātuṁ icchāmi ahaṁ.",
+          "meaningMm": "မေတ္တာအချစ်ကို ပေးအပ်ချင်ပါတယ်",
+          "meaningEn": "I wish to give my love."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 65800,
+          "endMs": 72800,
+          "paliMm": "မယိ တဝ သိနေဟော တိဋ္ဌတိ၊",
+          "paliRoman": "Mayi tava sineho tiṭṭhati,",
+          "meaningMm": "ကျွန်မဆီမှာ သင့်ရဲ့ ချစ်ခင်မြတ်နိုးမှု တည်ရှိနေတယ်",
+          "meaningEn": "In me, your affection dwells,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 72800,
+          "endMs": 79500,
+          "paliMm": "တယိ မမ ဝိဿာသော ဟောတိ။",
+          "paliRoman": "Tayi mama vissāso hoti.",
+          "meaningMm": "သင့်ဆီမှာ ကျွန်မရဲ့ ယုံကြည်မှု ရှိနေပါတယ်",
+          "meaningEn": "In you, my trust abides."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 79500,
+          "endMs": 86000,
+          "paliMm": "တယာ သဒ္ဓိံ အဟံ သက္ကောမိ၊",
+          "paliRoman": "Tayā saddhiṁ ahaṁ sakkomi,",
+          "meaningMm": "သင်နဲ့အတူရှိရင် ကျွန်မ",
+          "meaningEn": "With you, I am able,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 86000,
+          "endMs": 92500,
+          "paliMm": "ဟသိတုံ စ ဇီဝိတုံ စ သုခံ။",
+          "paliRoman": "Hasituṁ ca jīvituṁ ca sukhaṁ.",
+          "meaningMm": "ရယ်မောပြီး ချမ်းချမ်းသာသာ ရှင်သန်နိုင်ပါတယ်",
+          "meaningEn": "To laugh and to live happily."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 92500,
+          "endMs": 98200,
+          "paliMm": "ယဒါ မဂ္ဂေါ ဟောတိ ဒုဂ္ဂမော၊",
+          "paliRoman": "Yadā maggo hoti duggamo,",
+          "meaningMm": "လမ်းခရီး ကြမ်းတမ်းခက်ခဲတဲ့အခါ",
+          "meaningEn": "When the road becomes hard to travel,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 98200,
+          "endMs": 104500,
+          "paliMm": "မမ ဟတ္ထံ ဂဏှာဟိ၊ ပိယ။",
+          "paliRoman": "Mama hatthaṁ gaṇhāhi, piya.",
+          "meaningMm": "ကျွန်မလက်ကို ကိုင်ထားပေးပါ ချစ်ရသူရေ",
+          "meaningEn": "Hold my hand, dear one."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 104500,
+          "endMs": 110500,
+          "paliMm": "န ဘာယာမိ၊ တွံ အသိ ဣဓ၊",
+          "paliRoman": "Na bhāyāmi, tvaṁ asi idha,",
+          "meaningMm": "ကျွန်မ မကြောက်ပါဘူး၊ သင် ဒီမှာ ရှိနေတယ်လေ",
+          "meaningEn": "I am not afraid, you are here,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 110500,
+          "endMs": 116800,
+          "paliMm": "တဝ ပေမေန သဗ္ဗံ သုန္ဒရံ။",
+          "paliRoman": "Tava pemena sabbaṁ sundaraṁ.",
+          "meaningMm": "သင့်အချစ်ကြောင့် အရာအားလုံး လှပနေပါတယ်",
+          "meaningEn": "Through your love, everything is beautiful."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 116800,
+          "endMs": 123500,
+          "paliMm": "တွံ မမ ဒီပေါ အန္ဓကာရေ၊",
+          "paliRoman": "Tvaṁ mama dīpo andhakāre,",
+          "meaningMm": "အမှောင်ထဲမှာ သင်ဟာ ကျွန်မရဲ့ ဆီမီးအလင်းပါ",
+          "meaningEn": "You are my lamp in the darkness,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 123500,
+          "endMs": 130000,
+          "paliMm": "တွံ မမ သုခံ သဗ္ဗကာလေ။",
+          "paliRoman": "Tvaṁ mama sukhaṁ sabbakāle.",
+          "meaningMm": "အချိန်တိုင်းမှာ သင်ဟာ ကျွန်မရဲ့ ချမ်းသာမှုပါ",
+          "meaningEn": "You are my happiness at all times."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 130000,
+          "endMs": 136500,
+          "paliMm": "ယာဝ ဇီဝါမိ တာဝ တုယှံ၊",
+          "paliRoman": "Yāva jīvāmi tāva tuyhaṁ,",
+          "meaningMm": "ကျွန်မ အသက်ရှင်နေသမျှ ကာလပတ်လုံး သင့်အတွက်",
+          "meaningEn": "As long as I live, to you,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 136500,
+          "endMs": 143000,
+          "paliMm": "ပေမံ ဒါတုံ ဣစ္ဆာမိ အဟံ။",
+          "paliRoman": "Pemaṁ dātuṁ icchāmi ahaṁ.",
+          "meaningMm": "မေတ္တာအချစ်ကို ပေးအပ်ချင်ပါတယ်",
+          "meaningEn": "I wish to give my love."
+        },
+        {
+          "section": "Outro",
+          "startMs": 143000,
+          "endMs": 149800,
+          "paliMm": "တွံ မမ ဒီပေါ၊ တွံ မမ သန္တိ၊",
+          "paliRoman": "Tvaṁ mama dīpo, tvaṁ mama santi,",
+          "meaningMm": "သင်ဟာ ကျွန်မရဲ့ အလင်းရောင်၊ သင်ဟာ ကျွန်မရဲ့ ငြိမ်းချမ်းခြင်းပါ",
+          "meaningEn": "You are my light, you are my peace,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 149800,
+          "endMs": 158000,
+          "paliMm": "သဒါ တုယှံ ဟောတု သုခံ၊ ပိယ။",
+          "paliRoman": "Sadā tuyhaṁ hotu sukhaṁ, piya.",
+          "meaningMm": "ချစ်ရသူရေ၊ သင့်မှာ အမြဲတမ်း ချမ်းသာသုခ ပြည့်စုံပါစေ",
+          "meaningEn": "May happiness always be yours, dear one."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "ဣစ္ဆာမိ တံ သဒါ ပဿိတုံ။",
+          "paliRoman": "Icchāmi taṁ sadā passituṁ.",
+          "meaningMm": "သင့်ကို အမြဲတမ်း မြင်တွေ့ချင်ပါတယ်",
+          "meaningEn": "I want to always see you.",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "တဝ ပေမံ ဧဝ မယှံ အလံ။",
+          "paliRoman": "Tava pemaṁ eva mayhaṁ alaṁ.",
+          "meaningMm": "သင့်မေတ္တာအချစ်လေးတစ်ခုတည်းနဲ့ ကျွန်မအတွက် လုံလောက်ပါပြီ",
+          "meaningEn": "Your love alone is enough for me.",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "တယာ သဒ္ဓိံ အဟံ သက္ကောမိ။",
+          "paliRoman": "Tayā saddhiṁ ahaṁ sakkomi.",
+          "meaningMm": "သင်နဲ့အတူရှိရင် ကျွန်မ လုပ်နိုင်ပါတယ်",
+          "meaningEn": "With you, I am able.",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "န ဘာယာမိ၊ တွံ အသိ ဣဓ။",
+          "paliRoman": "Na bhāyāmi, tvaṁ asi idha.",
+          "meaningMm": "ကျွန်မ မကြောက်ပါဘူး၊ သင် ဒီမှာ ရှိနေတယ်လေ",
+          "meaningEn": "I am not afraid, you are here.",
+          "linkedCategoryId": "dialogues"
+        },
+        {
+          "paliMm": "သဒါ တုယှံ ဟောတု သုခံ။",
+          "paliRoman": "Sadā tuyhaṁ hotu sukhaṁ.",
+          "meaningMm": "သင့်မှာ အမြဲတမ်း ချမ်းသာသုခ ပြည့်စုံပါစေ",
+          "meaningEn": "May happiness always be yours.",
+          "linkedCategoryId": "everyday_phrases"
+        }
+      ]
+    }
+  ]
+}
