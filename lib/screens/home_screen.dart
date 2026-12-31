@@ -15,6 +15,7 @@ import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
 import '../services/tts_service.dart';
 import '../utils/pali_search_helper.dart';
+import '../widgets/announcement_body_text.dart';
 import '../widgets/language_mode_switcher.dart';
 import '../widgets/pali_moments_view.dart';
 import '../widgets/privacy_policy_dialog.dart';
@@ -653,8 +654,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                   ),
                                   if (body.isNotEmpty) ...[
                                     const SizedBox(height: 6),
-                                    Text(
-                                      body,
+                                    AnnouncementBodyText(
+                                      text: body,
+                                      isMyanmar: isMm,
                                       style: theme.textTheme.bodyMedium
                                           ?.copyWith(height: 1.45),
                                     ),

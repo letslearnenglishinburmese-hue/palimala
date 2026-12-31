@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../services/feedback_service.dart';
 import '../services/notification_service.dart';
 import '../services/pali_chat_service.dart';
+import '../widgets/announcement_body_text.dart';
 import '../widgets/pali_image_attachment.dart';
 import '../widgets/pali_moments_view.dart';
 
@@ -2187,7 +2188,11 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                           ],
                           if (a.bodyMm.isNotEmpty) ...[
                             const SizedBox(height: 3),
-                            Text(a.bodyMm, style: const TextStyle(fontSize: 13)),
+                            AnnouncementBodyText(
+                              text: a.bodyMm,
+                              isMyanmar: true,
+                              style: const TextStyle(fontSize: 13),
+                            ),
                           ],
                           if (a.titleEn.isNotEmpty) ...[
                             const SizedBox(height: 6),
@@ -2202,8 +2207,9 @@ class _PaliAdminConsoleScreenState extends State<PaliAdminConsoleScreen>
                           ],
                           if (a.bodyEn.isNotEmpty) ...[
                             const SizedBox(height: 2),
-                            Text(
-                              a.bodyEn,
+                            AnnouncementBodyText(
+                              text: a.bodyEn,
+                              isMyanmar: false,
                               style: TextStyle(
                                 fontSize: 12.5,
                                 color: cs.onSurfaceVariant,
