@@ -16,6 +16,7 @@ import 'services/crash_reporting_service.dart';
 import 'services/haptic_service.dart';
 import 'services/notification_service.dart';
 import 'services/pali_chat_service.dart';
+import 'services/play_store_update_service.dart';
 import 'services/tts_service.dart';
 import 'shorebird_update_service.dart';
 
@@ -151,6 +152,16 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_checkForShorebirdUpdate());
+      unawaited(
+        Future<void>.delayed(const Duration(seconds: 2)).then((_) async {
+          final host = _dialogHostContext;
+          if (!mounted || host == null || !host.mounted) return;
+          await PlayStoreUpdateService.checkOnStartup(
+            host,
+            isMyanmar: currentLang == AppLanguage.myanmar,
+          );
+        }),
+      );
     });
   }
 

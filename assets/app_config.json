@@ -165,5 +165,13 @@
     "cloudinaryUploadPreset": "osfn6qbi",
     "maxImageWidth": 1280,
     "imageQuality": 75
+  },
+  "appUpdate": {
+    "latestVersionCode": 13,
+    "latestVersionName": "1.0.12",
+    "minSupportedVersionCode": 1,
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.palimala.app",
+    "notesMm": "",
+    "notesEn": ""
   }
 }

@@ -23,6 +23,7 @@ class RemoteAppConfig {
   final Map<String, Color> darkColors;
   final HomeOptions home;
   final MediaOptions media;
+  final AppUpdateOptions appUpdate;
 
   const RemoteAppConfig({
     required this.categories,
@@ -30,13 +31,14 @@ class RemoteAppConfig {
     required this.darkColors,
     required this.home,
     this.media = const MediaOptions(),
+    this.appUpdate = const AppUpdateOptions(),
   });
 
   static RemoteAppConfig parse(String source) {
     final root = _map(jsonDecode(source), 'config');
     _keys(
       root,
-      {'schemaVersion', 'categories', 'theme', 'home', 'media'},
+      {'schemaVersion', 'categories', 'theme', 'home', 'media', 'appUpdate'},
       'config',
     );
     if (root['schemaVersion'] != 1) {
@@ -62,12 +64,16 @@ class RemoteAppConfig {
     final media = root.containsKey('media') && root['media'] != null
         ? MediaOptions.parse(_map(root['media'], 'media'))
         : const MediaOptions();
+    final appUpdate = root.containsKey('appUpdate') && root['appUpdate'] != null
+        ? AppUpdateOptions.parse(_map(root['appUpdate'], 'appUpdate'))
+        : const AppUpdateOptions();
     return RemoteAppConfig(
       categories: categories,
       lightColors: _colors(_map(theme['light'], 'theme.light')),
       darkColors: _colors(_map(theme['dark'], 'theme.dark')),
       home: home,
       media: media,
+      appUpdate: appUpdate,
     );
   }
 
@@ -313,6 +319,80 @@ class MediaOptions {
       cloudinaryUploadPreset: uploadPreset.trim(),
       maxImageWidth: maxWidth,
       imageQuality: quality,
+    );
+  }
+}
+
+@immutable
+class AppUpdateOptions {
+  final int latestVersionCode;
+  final String latestVersionName;
+  final int minSupportedVersionCode;
+  final String playStoreUrl;
+  final String notesMm;
+  final String notesEn;
+
+  static const String defaultPlayStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.palimala.app';
+
+  const AppUpdateOptions({
+    this.latestVersionCode = 0,
+    this.latestVersionName = '',
+    this.minSupportedVersionCode = 0,
+    this.playStoreUrl = defaultPlayStoreUrl,
+    this.notesMm = '',
+    this.notesEn = '',
+  });
+
+  factory AppUpdateOptions.parse(Map<String, dynamic> value) {
+    _keys(
+      value,
+      {
+        'latestVersionCode',
+        'latestVersionName',
+        'minSupportedVersionCode',
+        'playStoreUrl',
+        'notesMm',
+        'notesEn',
+      },
+      'appUpdate',
+    );
+    final latestCode = value['latestVersionCode'] ?? 0;
+    final latestName = value['latestVersionName'] ?? '';
+    final minCode = value['minSupportedVersionCode'] ?? 0;
+    final storeUrl = value['playStoreUrl'] ?? defaultPlayStoreUrl;
+    final notesMm = value['notesMm'] ?? '';
+    final notesEn = value['notesEn'] ?? '';
+
+    if (latestCode is! int ||
+        latestCode < 0 ||
+        latestCode > 1000000 ||
+        minCode is! int ||
+        minCode < 0 ||
+        minCode > 1000000 ||
+        latestName is! String ||
+        latestName.length > 40 ||
+        storeUrl is! String ||
+        storeUrl.length > 300 ||
+        notesMm is! String ||
+        notesMm.length > 1000 ||
+        notesEn is! String ||
+        notesEn.length > 1000) {
+      throw const FormatException('appUpdate options are invalid.');
+    }
+    final cleanUrl = storeUrl.trim().isEmpty
+        ? defaultPlayStoreUrl
+        : storeUrl.trim();
+    if (!cleanUrl.startsWith('https://')) {
+      throw const FormatException('appUpdate.playStoreUrl must use https://.');
+    }
+    return AppUpdateOptions(
+      latestVersionCode: latestCode,
+      latestVersionName: latestName.trim(),
+      minSupportedVersionCode: minCode,
+      playStoreUrl: cleanUrl,
+      notesMm: notesMm.trim(),
+      notesEn: notesEn.trim(),
     );
   }
 }

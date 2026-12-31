@@ -50,6 +50,8 @@ dependencies:
   firebase_crashlytics: ^5.4.1
   cached_network_image: ^4.1.2
   just_audio: ^0.10.6
+  in_app_update: ^5.0.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
