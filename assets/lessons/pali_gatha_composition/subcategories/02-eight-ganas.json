@@ -1,0 +1,57 @@
+{
+  "titleMm": "အဆင့် ၂ — ဂိုဏ်း ၈ ဂိုဏ်း ဖွဲ့စည်းနည်း",
+  "titleEn": "Step 2 — The Eight Gaṇas (Metrical Feet)",
+  "level": "beginner",
+  "descriptionMm": "ဝဏ္ဏဆန်း၌ အက္ခရာ ၃ လုံးကို တစ်စုဖွဲ့၍ ဂိုဏ်း (Gaṇa) ဟု ခေါ်သည်။ ဂရု (+) နှင့် လဟု (-) တွဲစပ်ပုံအရ ဂိုဏ်း ၈ ဂိုဏ်း ရှိသည်။\n\nဂိုဏ်း ၈ ဂိုဏ်း ဇယား —\n၁။ မ-ဂိုဏ်း: + + + (သုံးလုံးလုံး ဂရု)\n၂။ န-ဂိုဏ်း: - - - (သုံးလုံးလုံး လဟု)\n၃။ ဘ-ဂိုဏ်း: + - - (အစတစ်လုံး ဂရု)\n၄။ ယ-ဂိုဏ်း: - + + (အစတစ်လုံး လဟု)\n၅။ ဇ-ဂိုဏ်း: - + - (အလယ်တစ်လုံး ဂရု)\n၆။ သ-ဂိုဏ်း: - - + (အဆုံးတစ်လုံး ဂရု)\n၇။ ရ-ဂိုဏ်း: + - + (အလယ်တစ်လုံး လဟု)\n၈။ တ-ဂိုဏ်း: + + - (အဆုံးတစ်လုံး လဟု)\n\nအလွယ်မှတ်နည်း —\n• မ နှင့် န သည် ၃ လုံးလုံး တူသည်။\n• ကျန် ၆ ဂိုဏ်းတွင် ၁ လုံးသာ ထူးခြားသည်—\n  – အစလုံးထူး: ဘ (+ - -) နှင့် ယ (- + +)\n  – အလယ်လုံးထူး: ဇ (- + -) နှင့် ရ (+ - +)\n  – အဆုံးလုံးထူး: သ (- - +) နှင့် တ (+ + -)",
+  "descriptionEn": "In syllable-based metres (Vaṇṇavutti), every group of three syllables forms a Gaṇa (metrical foot). Using + for Garu and - for Lahu, there are 8 Gaṇas:\n\n1. Ma (မ): + + + (all heavy)\n2. Na (န): - - - (all light)\n3. Bha (ဘ): + - - (heavy first)\n4. Ya (ယ): - + + (light first)\n5. Ja (ဇ): - + - (heavy middle)\n6. Sa (သ): - - + (heavy last)\n7. Ra (ရ): + - + (light middle)\n8. Ta (တ): + + - (light last)\n\nNotice the symmetry: Ma/Na have 3 identical weights; the other 6 each have one distinct position (first: Bha/Ya, middle: Ja/Ra, last: Sa/Ta).",
+  "vocabList": [
+    {
+      "paliMm": "မ-ဂိုဏ်း (+ + +) — ပညာဝံသ / နိဗ္ဗာနံ / သဗ္ဗညူ",
+      "paliRoman": "Ma (+ + +) — nibbānaṃ / sabbaññū / paññāvaṃ",
+      "translateMm": "သုံးလုံးလုံး ဂရု (+ + +) ဖြစ်သည်။",
+      "translateEn": "All three syllables are heavy (+ + +)."
+    },
+    {
+      "paliMm": "န-ဂိုဏ်း (- - -) — ပရမ / ပဝရ / ကမလ",
+      "paliRoman": "Na (- - -) — parama / pavara / kamala",
+      "translateMm": "သုံးလုံးလုံး လဟု (- - -) ဖြစ်သည်။",
+      "translateEn": "All three syllables are light (- - -)."
+    },
+    {
+      "paliMm": "ဘ-ဂိုဏ်း (+ - -) — ခေမိက / ဝန္ဒတိ / ဒေသိတ",
+      "paliRoman": "Bha (+ - -) — khemika / vandati / desita",
+      "translateMm": "အစတစ်လုံးသာ ဂရု (+ - -) ဖြစ်သည်။",
+      "translateEn": "First syllable heavy, next two light (+ - -)."
+    },
+    {
+      "paliMm": "ယ-ဂိုဏ်း (- + +) — သုမေဓာ / နမော တေ / သုတေသီ",
+      "paliRoman": "Ya (- + +) — sumedhā / namo te / sutesī",
+      "translateMm": "အစတစ်လုံးသာ လဟု (- + +) ဖြစ်သည်။",
+      "translateEn": "First syllable light, next two heavy (- + +)."
+    },
+    {
+      "paliMm": "ဇ-ဂိုဏ်း (- + -) — ဝိဝေက / နမာမိ / မဟန္တ",
+      "paliRoman": "Ja (- + -) — viveka / namāmi / mahanta",
+      "translateMm": "အလယ်တစ်လုံးသာ ဂရု (- + -) ဖြစ်သည်။",
+      "translateEn": "Middle syllable heavy (- + -)."
+    },
+    {
+      "paliMm": "သ-ဂိုဏ်း (- - +) — သုဂတော / ကရုဏာ / ယုဝတီ",
+      "paliRoman": "Sa (- - +) — sugato / karuṇā / yuvatī",
+      "translateMm": "အဆုံးတစ်လုံးသာ ဂရု (- - +) ဖြစ်သည်။",
+      "translateEn": "Final syllable heavy (- - +)."
+    },
+    {
+      "paliMm": "ရ-ဂိုဏ်း (+ - +) — စေတနာ / ဝေဒနာ / ပါရမီ",
+      "paliRoman": "Ra (+ - +) — cetanā / vedanā / pāramī",
+      "translateMm": "အလယ်တစ်လုံးသာ လဟု (+ - +) ဖြစ်သည်။",
+      "translateEn": "Middle syllable light (+ - +)."
+    },
+    {
+      "paliMm": "တ-ဂိုဏ်း (+ + -) — အာစာရ / ဗုဒ္ဓဿ / ဝန္ဒာမိ",
+      "paliRoman": "Ta (+ + -) — ācāra / buddhassa / vandāmi",
+      "translateMm": "အဆုံးတစ်လုံးသာ လဟု (+ + -) ဖြစ်သည်။",
+      "translateEn": "Final syllable light (+ + -)."
+    }
+  ]
+}

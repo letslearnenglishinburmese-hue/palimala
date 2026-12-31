@@ -1,0 +1,27 @@
+{
+  "titleMm": "အဆင့် ၈ — ၁၂ လုံးဖွဲ့ ဂါထာများ (ဝံသဋ္ဌ၊ ဣန္ဒဝံသ၊ တောဋက)",
+  "titleEn": "Step 8 — 12-Syllable Metres (Vaṃsaṭṭha, Indavaṃsa, Toṭaka)",
+  "level": "intermediate",
+  "descriptionMm": "တစ်ပါဒလျှင် ၁၂ လုံးဖွဲ့ ဇဂတီဆန်းအုပ်စုဝင် ဂါထာကြီး ၃ မျိုး —\n\n၁။ ဝံသဋ္ဌ (Vaṃsaṭṭha) — ဇ - တ - ဇ - ရ\n• ပုံစံ: - + - | + + - | - + - | + - +\n• အစလဟု (-) ဖြင့် စတင်ပြီး ရ-ဂိုဏ်း (+ - +) ဖြင့် အဆုံးသတ်သည်။\n\n၂။ ဣန္ဒဝံသ (Indavaṃsa) — တ - တ - ဇ - ရ\n• ပုံစံ: + + - | + + - | - + - | + - +\n• ဝံသဋ္ဌနှင့် အစတစ်လုံးသာ ကွာသည် (ဂရု + ဖြင့် စတင်သည်)။\n\n၃။ တောဋက (Toṭaka) — သ - သ - သ - သ\n• ပုံစံ: - - + | - - + | - - + | - - +\n• ပါဒတိုင်း၌ သ-ဂိုဏ်း ၄ ခု ဆက်တိုက်ပါဝင်ပြီး စည်းချက်သွက်လက်သော ဂါထာဖြစ်သည်။",
+  "descriptionEn": "Three classical 12-syllable metres (Jagatī class):\n\n1. Vaṃsaṭṭha (Ja, Ta, Ja, Ra)\n• Pattern: - + - | + + - | - + - | + - +\n\n2. Indavaṃsa (Ta, Ta, Ja, Ra)\n• Pattern: + + - | + + - | - + - | + - +\n• Differs from Vaṃsaṭṭha only in its heavy (+) opening syllable.\n\n3. Toṭaka (Sa, Sa, Sa, Sa)\n• Pattern: - - + | - - + | - - + | - - +\n• Four repeating Sa-gaṇas create a lively rhythmic cadence.",
+  "vocabList": [
+    {
+      "paliMm": "တထာဂတော ယော ကရုဏာကရော ကရော၊ ပယာတမောသဇ္ဇ သုခပ္ပဒံ ပဒံ။\nအကာ ပရတ္ထံ ကလိသမ္ဘဝေ ဘဝေ၊ နမာမိ တံ ကေဝလဒုက္ကရံ ကရံ။",
+      "paliRoman": "Tathāgato yo karuṇākaro karo, payātamosajja sukhappadaṃ padaṃ.\nAkā paratthaṃ kalisambhave bhave, namāmi taṃ kevaladukkaraṃ karaṃ.",
+      "translateMm": "ဝံသဋ္ဌဂါထာ (အဘိဓာန် ပဏာမ) — တ-ထာ-ဂ (-+- ဇ) | တော-ယော-က (++ - တ) | ရု-ဏာ-က (-+- ဇ) | ရော-က-ရော (+-+ ရ)",
+      "translateEn": "Vaṃsaṭṭha (Abhidhānappadīpikā): Ja (-+-) | Ta (++-) | Ja (-+-) | Ra (+-+)."
+    },
+    {
+      "paliMm": "မဂ္ဂင်္ဂနာဝံ မုနိဒက္ခနာဝိကော၊ ဤဟာဘိယံ ဉာဏကရေန ဂါဟကော။\nအာရုယှ ယော တာယ ဗဟူ ဘဝဏ္ဏဝါ၊ တာရေသိ တံ ဗုဒ္ဓမဃပ္ပဟံ နမေ။",
+      "paliRoman": "Maggaṅganāvaṃ munidakkhanāviko, īhābhiyaṃ ñāṇakarena gāhako.\nĀruyha yo tāya bahū bhavaṇṇavā, tāresi taṃ buddhamaghappahaṃ name.",
+      "translateMm": "ဣန္ဒဝံသဂါထာ (နမက္ကာရ) — မဂ်-ဂင်္-ဂ (++ - တ) | နာ-ဝံ-မု (++ - တ) | နိ-ဒက်-ခ (-+- ဇ) | နာ-ဝိ-ကော (+-+ ရ)",
+      "translateEn": "Indavaṃsa (Namakkāra): Ta (++-) | Ta (++-) | Ja (-+-) | Ra (+-+)."
+    },
+    {
+      "paliMm": "ပဌမံ သကလက္ခဏမေကပဒံ၊ ဒုတိယာဒိပဒဿ နိဒဿနတော။\nသမနီ ဒုနိမာ သမဒူ သနိဒူ၊ ကမတော ဝိဘဇေ ပဌမေန ဝိနာ။",
+      "paliRoman": "Paṭhamaṃ sakalakkhaṇamekapadaṃ, dutiyādipadassa nidassanato.\nSamanī dunimā samadū sanidū, kamato vibhaje paṭhamena vinā.",
+      "translateMm": "တောဋကဂါထာ (သင်္ခေပဋီကာ) — ပ-ဌ-မံ (--+ သ) | သ-က-လက် (--+ သ) | ခ-ဏ-မေ (--+ သ) | က-ပ-ဒံ (--+ သ)",
+      "translateEn": "Toṭaka (12 syllables): Sa (--+) | Sa (--+) | Sa (--+) | Sa (--+)."
+    }
+  ]
+}

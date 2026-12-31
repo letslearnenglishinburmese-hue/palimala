@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-31T02:40:08Z",
+  "episodes": [
+    {
+      "id": "ep_beg_01",
+      "episodeNumber": 1,
+      "seriesMm": "ဝိမလနှင့် ကလျာဏီ",
+      "seriesEn": "Vimala & Kalyāṇī",
+      "titleMm": "နံနက်ခင်း နှုတ်ဆက်ခြင်း",
+      "titleRoman": "Suppabhātaṁ, Mitta",
+      "titleEn": "Morning Greeting",
+      "summaryMm": "မိတ်ဆွေ ၂ ယောက် နံနက်ခင်း တွေ့ဆုံနှုတ်ဆက်ပြီး ကျောင်းတော်သို့ ပါဠိသင်သွားကြပုံ။",
+      "summaryEn": "Two friends greet each other in the morning and walk to the monastery to learn Pāḷi.",
+      "level": 1,
+      "durationMs": 37371,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/podcasts/ep_beg_01.m4a",
+      "speakers": [
+        {
+          "id": "vimala",
+          "nameMm": "ဝိမလ",
+          "nameRoman": "Vimala",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "left"
+        },
+        {
+          "id": "kalyani",
+          "nameMm": "ကလျာဏီ",
+          "nameRoman": "Kalyāṇī",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "right"
+        }
+      ],
+      "transcript": [
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 0,
+          "endMs": 3772,
+          "paliMm": "သုပ္ပဘာတံ၊ ကလျာဏိ။ ကစ္စိ တွံ သုခီ အသိ?",
+          "paliRoman": "Suppabhātaṁ, Kalyāṇi! Kacci tvaṁ sukhī asi?",
+          "meaningMm": "မင်္ဂလာနံနက်ခင်းပါ ကလျာဏီ။ သင် နေကောင်းချမ်းသာရဲ့လား။",
+          "meaningEn": "Good morning, Kalyāṇī! Are you well and happy?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 3772,
+          "endMs": 8949,
+          "paliMm": "သုပ္ပဘာတံ၊ ဝိမလ။ အာမ၊ အဟံ သုခီ အသ္မိ။ တွံ ပန ကထံ အသိ?",
+          "paliRoman": "Suppabhātaṁ, Vimala! Āma, ahaṁ sukhī asmi. Tvaṁ pana kathaṁ asi?",
+          "meaningMm": "မင်္ဂလာနံနက်ခင်းပါ ဝိမလ။ ဟုတ်ကဲ့၊ ကျွန်မ နေကောင်းပါတယ်။ သင်ကော ဘယ်လိုနေလဲ။",
+          "meaningEn": "Good morning, Vimala! Yes, I am well. And how are you?"
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 8949,
+          "endMs": 12591,
+          "paliMm": "အဟမ္ပိ သုခီ အသ္မိ။ အဇ္ဇ တွံ ကုဟိံ ဂစ္ဆသိ?",
+          "paliRoman": "Ahampi sukhī asmi. Ajja tvaṁ kuhiṁ gacchasi?",
+          "meaningMm": "ကျွန်ုပ်လည်း နေကောင်းပါတယ်။ ဒီနေ့ သင် ဘယ်သွားမလို့လဲ။",
+          "meaningEn": "I am well too. Where are you going today?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 12591,
+          "endMs": 16110,
+          "paliMm": "အဟံ ဝိဟာရံ ဂစ္ဆာမိ၊ ပါဠိဘာသံ သိက္ခိတုံ။",
+          "paliRoman": "Ahaṁ vihāraṁ gacchāmi, Pāḷibhāsaṁ sikkhituṁ.",
+          "meaningMm": "ကျွန်မ ပါဠိဘာသာ သင်ယူဖို့ ကျောင်းတော်ကို သွားမလို့ပါ။",
+          "meaningEn": "I am going to the monastery to learn the Pāḷi language."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 16110,
+          "endMs": 18518,
+          "paliMm": "ကော တတ္ထ ပါဠိဘာသံ ဝါစေတိ?",
+          "paliRoman": "Ko tattha Pāḷibhāsaṁ vāceti?",
+          "meaningMm": "အဲဒီမှာ ဘယ်သူက ပါဠိဘာသာ သင်ကြားပေးနေတာလဲ။",
+          "meaningEn": "Who teaches the Pāḷi language there?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 18518,
+          "endMs": 23262,
+          "paliMm": "အာစရိယော ဝိဟာရေ ပါဠိံ ဝါစေတိ။ သော အတိဝိယ ကာရုဏိကော ဟောတိ။",
+          "paliRoman": "Ācariyo vihāre Pāḷiṁ vāceti. So ativiya kāruṇiko hoti.",
+          "meaningMm": "ဆရာတော်က ကျောင်းမှာ ပါဠိသင်ပေးပါတယ်။ ဆရာတော်က အရမ်းကရုဏာကြီးမားပါတယ်။",
+          "meaningEn": "The teacher teaches Pāḷi at the monastery. He is very kind and compassionate."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 23262,
+          "endMs": 27303,
+          "paliMm": "သာဓု၊ သာဓု! အဟမ္ပိ တယာ သဒ္ဓိံ ဂန္တုံ ဣစ္ဆာမိ။",
+          "paliRoman": "Sādhu, sādhu! Ahampi tayā saddhiṁ gantuṁ icchāmi.",
+          "meaningMm": "ကောင်းလိုက်တာ! ကျွန်ုပ်လည်း သင်နဲ့အတူ လိုက်သွားချင်ပါတယ်။",
+          "meaningEn": "Wonderful! I would also like to go with you."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 27303,
+          "endMs": 29569,
+          "paliMm": "ကိံ တဝ ဟတ္ထေ ပေါတ္ထကံ အတ္ထိ?",
+          "paliRoman": "Kiṁ tava hatthe potthakaṁ atthi?",
+          "meaningMm": "သင့်လက်ထဲမှာ စာအုပ်ပါလား။",
+          "meaningEn": "Do you have a book with you?"
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 29569,
+          "endMs": 33381,
+          "paliMm": "အာမ၊ မမ သန္တိကေ ပေါတ္ထကဉ္စ လေခနီ စ အတ္ထိ။",
+          "paliRoman": "Āma, mama santike potthakañca lekhanī ca atthi.",
+          "meaningMm": "ဟုတ်ကဲ့၊ ကျွန်ုပ်ဆီမှာ စာအုပ်ရော ဘောပင်ရော ပါပါတယ်။",
+          "meaningEn": "Yes, I have both a book and a pen with me."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 33381,
+          "endMs": 37371,
+          "paliMm": "ဧဟိ၊ မိတ္တ။ ဧကတော ဂစ္ဆာမ။ အဇ္ဇ သုန္ဒရံ ဒိနံ ဟောတိ။",
+          "paliRoman": "Ehi, mitta! Ekato gacchāma. Ajja sundaraṁ dinaṁ hoti.",
+          "meaningMm": "လာပါ မိတ်ဆွေ။ အတူတူ သွားကြစို့။ ဒီနေ့ဟာ သာယာလှပတဲ့ နေ့တစ်နေ့ပါ။",
+          "meaningEn": "Come, friend! Let us go together. Today is a beautiful day."
+        }
+      ],
+      "vocab": [
+        {
+          "paliMm": "သုပ္ပဘာတံ",
+          "paliRoman": "suppabhātaṁ",
+          "meaningMm": "မင်္ဂလာနံနက်ခင်းပါ",
+          "meaningEn": "good morning",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "ဝိဟာရ",
+          "paliRoman": "vihāra",
+          "meaningMm": "ကျောင်းတော်",
+          "meaningEn": "monastery",
+          "linkedCategoryId": "nouns"
+        },
+        {
+          "paliMm": "ဝါစေတိ",
+          "paliRoman": "vāceti",
+          "meaningMm": "သင်ကြားပေး၏ / ပို့ချ၏",
+          "meaningEn": "teaches / instructs",
+          "linkedCategoryId": "verbs"
+        },
+        {
+          "paliMm": "ပေါတ္ထက",
+          "paliRoman": "potthaka",
+          "meaningMm": "စာအုပ်",
+          "meaningEn": "book",
+          "linkedCategoryId": "nouns"
+        },
+        {
+          "paliMm": "တယာ သဒ္ဓိံ",
+          "paliRoman": "tayā saddhiṁ",
+          "meaningMm": "သင်နှင့်အတူ",
+          "meaningEn": "together with you",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "ဧကတော",
+          "paliRoman": "ekato",
+          "meaningMm": "အတူတကွ",
+          "meaningEn": "together",
+          "linkedCategoryId": "adverbs"
+        }
+      ],
+      "quiz": [
+        {
+          "questionMm": "ကလျာဏီသည် ဒီနေ့ ဘယ်ကို သွားမလို့လဲ။",
+          "questionEn": "Where is Kalyāṇī going today?",
+          "optionsMm": [
+            "ဈေးသို့ (Āpaṇaṁ)",
+            "ကျောင်းတော်သို့ (Vihāraṁ)",
+            "ဥယျာဉ်သို့ (Uyyānaṁ)"
+          ],
+          "optionsEn": [
+            "To the market (Āpaṇaṁ)",
+            "To the monastery (Vihāraṁ)",
+            "To the park (Uyyānaṁ)"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "ကလျာဏီက \"အဟံ ဝိဟာရံ ဂစ္ဆာမိ\" (ကျောင်းတော်သို့ သွားမည်) ဟု ဖြေကြားခဲ့ပါသည်။",
+          "explanationEn": "Kalyāṇī answered: \"Ahaṁ vihāraṁ gacchāmi\" (I am going to the monastery)."
+        },
+        {
+          "questionMm": "ဝိမလဆီမှာ ဘာတွေ ပါလာသလဲ။",
+          "questionEn": "What does Vimala have with him?",
+          "optionsMm": [
+            "စာအုပ်နှင့် ဘောပင် (Potthakañca lekhanī ca)",
+            "ပန်းနှင့် သောက်ရေ (Pupphañca pānīyañca)",
+            "သစ်သီးနှင့် မုန့် (Phalañca pūvañca)"
+          ],
+          "optionsEn": [
+            "A book and a pen (Potthakañca lekhanī ca)",
+            "Flowers and water (Pupphañca pānīyañca)",
+            "Fruit and cake (Phalañca pūvañca)"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "ဝိမလက \"မမ သန္တိကေ ပေါတ္ထကဉ္စ လေခနီ စ အတ္ထိ\" ဟု ဖြေခဲ့ပါသည်။",
+          "explanationEn": "Vimala said: \"Mama santike potthakañca lekhanī ca atthi\"."
+        },
+        {
+          "questionMm": "\"ဧကတော ဂစ္ဆာမ\" ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။",
+          "questionEn": "What does \"Ekato gacchāma\" mean?",
+          "optionsMm": [
+            "တစ်ယောက်တည်း သွားပါ",
+            "အတူတူ သွားကြစို့",
+            "နောက်နေ့မှ သွားကြမယ်"
+          ],
+          "optionsEn": [
+            "Go alone",
+            "Let us go together",
+            "Let us go tomorrow"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "ဧကတော (အတူတကွ) + ဂစ္ဆာမ (သွားကြစို့) = အတူတူ သွားကြစို့။",
+          "explanationEn": "Ekato (together) + gacchāma (let us go) = Let us go together."
+        }
+      ],
+      "audioBytes": 305017,
+      "audioSha256": "7704aa52ec471df29c9e4eb5e43419ae8a3cc5a314d876f9f11b977d6721f089",
+      "voiceType": "ai"
+    },
+    {
+      "id": "ep_beg_02",
+      "episodeNumber": 2,
+      "seriesMm": "ဝိမလနှင့် ကလျာဏီ",
+      "seriesEn": "Vimala & Kalyāṇī",
+      "titleMm": "ကျောင်းတော်ဝန်းကျင်နှင့် သောက်ရေသုံးဆောင်ခြင်း",
+      "titleRoman": "Vihāre Pānīyaṁ Pivāma",
+      "titleEn": "At the Monastery Courtyard",
+      "summaryMm": "ကျောင်းတော်ဝန်းကျင်ရဲ့ သာယာပုံကို ကြည့်ရှုပြောဆိုပြီး အတူတူ သောက်ရေသောက်၊ စာဖတ်ကြပုံ။",
+      "summaryEn": "Observing the peaceful monastery courtyard, sharing cool water, and reading Pāḷi sentences together.",
+      "level": 1,
+      "durationMs": 46091,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/podcasts/ep_beg_02.m4a",
+      "speakers": [
+        {
+          "id": "vimala",
+          "nameMm": "ဝိမလ",
+          "nameRoman": "Vimala",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "left"
+        },
+        {
+          "id": "kalyani",
+          "nameMm": "ကလျာဏီ",
+          "nameRoman": "Kalyāṇī",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "right"
+        }
+      ],
+      "transcript": [
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 0,
+          "endMs": 5853,
+          "paliMm": "ပဿ၊ ကလျာဏိ! အယံ ဝိဟာရော အတိဝိယ သန္တော စ သုစိ စ ဟောတိ။",
+          "paliRoman": "Passa, Kalyāṇi! Ayaṁ vihāro ativiya santo ca suci ca hoti.",
+          "meaningMm": "ကြည့်ပါဦး ကလျာဏီ! ဒီကျောင်းတော်က အရမ်းငြိမ်းချမ်းပြီး သန့်ရှင်းသပ်ရပ်လိုက်တာ။",
+          "meaningEn": "Look, Kalyāṇī! This monastery is very peaceful and clean."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 5853,
+          "endMs": 11201,
+          "paliMm": "အာမ၊ မဟန္တာ ရုက္ခာ ဣဓ တိဋ္ဌန္တိ။ ဝါတောပိ သီတလော ဝါယတိ။",
+          "paliRoman": "Āma, mahantā rukkhā idha tiṭṭhanti. Vātopi sītalo vāyati.",
+          "meaningMm": "ဟုတ်ပါတယ်၊ ဒီမှာ သစ်ပင်ကြီးတွေ ရှိတယ်။ လေကလည်း အေးအေးလေး တိုက်နေတယ်။",
+          "meaningEn": "Yes, big trees stand here. A cool breeze is blowing too."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 11201,
+          "endMs": 13604,
+          "paliMm": "အဟံ ထောကံ ပိပါသိတော အသ္မိ။ ကုဟိံ ပါနီယံ အတ္ထိ?",
+          "paliRoman": "Ahaṁ thokaṁ pipāsito asmi. Kuhiṁ pānīyaṁ atthi?",
+          "meaningMm": "ကျွန်ုပ် နည်းနည်း ရေဆာနေတယ်။ သောက်ရေ ဘယ်မှာရှိလဲ။",
+          "meaningEn": "I am a little thirsty. Where is the drinking water?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 13604,
+          "endMs": 19089,
+          "paliMm": "တတြ ဗောဓိရုက္ခဿ သမီပေ သီတလံ ပါနီယံ အတ္ထိ။ ဧဟိ၊ ပိဝါမ။",
+          "paliRoman": "Tatra bodhirukkhassa samīpe sītalaṁ pānīyaṁ atthi. Ehi, pivāma.",
+          "meaningMm": "ဟိုမှာ ဗောဓိပင်အနီးမှာ သောက်ရေအေးအေးလေး ရှိပါတယ်။ လာ၊ သောက်ကြစို့။",
+          "meaningEn": "Over there near the Bodhi tree there is cool drinking water. Come, let us drink."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 19089,
+          "endMs": 26076,
+          "paliMm": "အဟော၊ ဣဒံ ဥဒကံ မဓုရဉ္စ သီတလဉ္စ ဟောတိ။ ဗဟုကာရာ အသိ၊ မိတ္တ။",
+          "paliRoman": "Aho, idaṁ udakaṁ madhurañca sītalañca hoti. Bahukārā asi, mitta.",
+          "meaningMm": "အို၊ ဒီရေက ချိုမြပြီး အေးမြလိုက်တာ။ ကျေးဇူးတင်ပါတယ် မိတ်ဆွေ။",
+          "meaningEn": "Oh, this water is sweet and cool. Thank you, friend."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 26076,
+          "endMs": 31183,
+          "paliMm": "ဣဒါနိ ဣဓ ရုက္ခစ္ဆာယာယံ နိသီဒါမ။ ကိံ တွံ ပဌမံ ပဌိတုံ ဣစ္ဆသိ?",
+          "paliRoman": "Idāni idha rukkhacchāyāyaṁ nisīdāma. Kiṁ tvaṁ paṭhamaṁ paṭhituṁ icchasi?",
+          "meaningMm": "အခု ဒီသစ်ပင်အရိပ်အောက်မှာ ထိုင်ကြစို့။ သင် အရင်ဆုံး ဘာဖတ်ချင်လဲ။",
+          "meaningEn": "Now let us sit here in the shade of the tree. What would you like to read first?"
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 31183,
+          "endMs": 35224,
+          "paliMm": "အဟံ နဝါနိ ပါဠိဝါကျာနိ ပဌိတုံ ဣစ္ဆာမိ။ တွံ သုဏာဟိ။",
+          "paliRoman": "Ahaṁ navāni Pāḷivākyāni paṭhituṁ icchāmi. Tvaṁ suṇāhi.",
+          "meaningMm": "ကျွန်ုပ် ပါဠိဝါကျအသစ်တွေ ဖတ်ကြည့်ချင်ပါတယ်။ သင် နားထောင်ပေးပါ။",
+          "meaningEn": "I want to read new Pāḷi sentences. Please listen."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 35224,
+          "endMs": 39264,
+          "paliMm": "သုဋ္ဌု! အဟံ သက္ကစ္စံ သုဏာမိ။ တွံ သဏိကံ ဝါစေဟိ။",
+          "paliRoman": "Suṭṭhu! Ahaṁ sakkaccaṁ suṇāmi. Tvaṁ saṇikaṁ vācehi.",
+          "meaningMm": "ကောင်းပါပြီ! ကျွန်မ သေချာဂရုစိုက် နားထောင်ပါ့မယ်။ သင် ဖြည်းဖြည်းချင်း ဖတ်ပြပါ။",
+          "meaningEn": "Great! I will listen carefully. Please read slowly."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 39264,
+          "endMs": 46091,
+          "paliMm": "သာဓု! မယံ ဒိဝသေ ဒိဝသေ ဧဝံ ပါဠိံ ဘာသာမ။ တေန ပါဠိဘာသာ သုကရာ ဘဝတိ။",
+          "paliRoman": "Sādhu! Mayaṁ divase divase evaṁ Pāḷiṁ bhāsāma. Tena Pāḷibhāsā sukarā bhavati.",
+          "meaningMm": "ကောင်းပါပြီ! ကျွန်ုပ်တို့ နေ့တိုင်း ဒီလိုပဲ ပါဠိစကား ပြောကြမယ်။ အဲဒါဆိုရင် ပါဠိဘာသာက လွယ်ကူလာပါလိမ့်မယ်။",
+          "meaningEn": "Great! Let us speak Pāḷi like this every day. That way the Pāḷi language becomes easy."
+        }
+      ],
+      "vocab": [
+        {
+          "paliMm": "သန္တ",
+          "paliRoman": "santa",
+          "meaningMm": "ငြိမ်းချမ်းသော",
+          "meaningEn": "peaceful, calm",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "ပိပါသိတ",
+          "paliRoman": "pipāsita",
+          "meaningMm": "ရေဆာသော",
+          "meaningEn": "thirsty",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "ပါနီယ",
+          "paliRoman": "pānīya",
+          "meaningMm": "သောက်ရေ",
+          "meaningEn": "drinking water",
+          "linkedCategoryId": "nouns"
+        },
+        {
+          "paliMm": "ရုက္ခစ္ဆာယာ",
+          "paliRoman": "rukkhacchāyā",
+          "meaningMm": "သစ်ပင်အရိပ်",
+          "meaningEn": "shade of a tree",
+          "linkedCategoryId": "compounds"
+        },
+        {
+          "paliMm": "သဏိကံ",
+          "paliRoman": "saṇikaṁ",
+          "meaningMm": "ဖြည်းဖြည်းချင်း",
+          "meaningEn": "slowly, gently",
+          "linkedCategoryId": "adverbs"
+        },
+        {
+          "paliMm": "သုကရ",
+          "paliRoman": "sukara",
+          "meaningMm": "လွယ်ကူသော",
+          "meaningEn": "easy to do",
+          "linkedCategoryId": "adjectives"
+        }
+      ],
+      "quiz": [
+        {
+          "questionMm": "သောက်ရေအေးအေးလေး ဘယ်နေရာမှာ ရှိသလဲ။",
+          "questionEn": "Where is the cool drinking water?",
+          "optionsMm": [
+            "ဗောဓိပင်အနီးတွင် (Bodhirukkhassa samīpe)",
+            "ကျောင်းပေါက်ဝတွင် (Vihāradvāre)",
+            "စာသင်ခန်းထဲတွင် (Pāṭhasālāyaṁ)"
+          ],
+          "optionsEn": [
+            "Near the Bodhi tree (Bodhirukkhassa samīpe)",
+            "At the monastery gate (Vihāradvāre)",
+            "Inside the classroom (Pāṭhasālāyaṁ)"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"ဗောဓိရုက္ခဿ သမီပေ သီတလံ ပါနီယံ အတ္ထိ\" (ဗောဓိပင်အနီး၌ သောက်ရေအေးရှိ၏)။",
+          "explanationEn": "\"Bodhirukkhassa samīpe sītalaṁ pānīyaṁ atthi\" means there is cool water near the Bodhi tree."
+        },
+        {
+          "questionMm": "သူတို့ ဘယ်နေရာမှာ ထိုင်ပြီး စာဖတ်ကြသလဲ။",
+          "questionEn": "Where do they sit to read?",
+          "optionsMm": [
+            "သစ်ပင်အရိပ်အောက်တွင် (Rukkhacchāyāyaṁ)",
+            "တောင်ထိပ်တွင် (Pabbatamatthake)",
+            "ရေကန်နားတွင် (Pokkharaṇītīre)"
+          ],
+          "optionsEn": [
+            "In the shade of a tree (Rukkhacchāyāyaṁ)",
+            "On a hilltop (Pabbatamatthake)",
+            "By a pond (Pokkharaṇītīre)"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"ဣဓ ရုက္ခစ္ဆာယာယံ နိသီဒါမ\" (ဤသစ်ပင်အရိပ်၌ ထိုင်ကြစို့)။",
+          "explanationEn": "\"Idha rukkhacchāyāyaṁ nisīdāma\" means let us sit here in the shade of the tree."
+        },
+        {
+          "questionMm": "\"သဏိကံ\" ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။",
+          "questionEn": "What does \"saṇikaṁ\" mean?",
+          "optionsMm": [
+            "မြန်မြန်ဆန်ဆန်",
+            "ဖြည်းဖြည်းချင်း",
+            "ကျယ်ကျယ်လောင်လောင်"
+          ],
+          "optionsEn": [
+            "Quickly",
+            "Slowly / gently",
+            "Loudly"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "\"သဏိကံ\" ဆိုသည်မှာ ဖြည်းဖြည်းချင်း / ညင်ညင်သာသာ ဖြစ်ပါသည်။",
+          "explanationEn": "\"Saṇikaṁ\" means slowly or gently."
+        }
+      ],
+      "audioBytes": 377441,
+      "audioSha256": "7a8defe53cd7af6003a9b1198cfc106490dd98886b74d7be7466c81191cdd39f",
+      "voiceType": "ai"
+    },
+    {
+      "id": "ep_int_01",
+      "episodeNumber": 3,
+      "seriesMm": "ဝိမလနှင့် ကလျာဏီ",
+      "seriesEn": "Vimala & Kalyāṇī",
+      "titleMm": "တောကျောင်းခရီးစဉ် အတွေ့အကြုံ",
+      "titleRoman": "Araññavihārayātrā",
+      "titleEn": "A Visit to the Forest Monastery",
+      "summaryMm": "မနေ့က သွားခဲ့သော တောကျောင်းခရီးစဉ်အကြောင်း အတိတ်နှင့် အနာဂတ်ကြိယာများသုံး၍ ပြန်လည်ပြောပြပုံ။",
+      "summaryEn": "Sharing yesterday's visit to a peaceful forest monastery using past and future tense verbs.",
+      "level": 2,
+      "durationMs": 41331,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/podcasts/ep_int_01.m4a",
+      "speakers": [
+        {
+          "id": "vimala",
+          "nameMm": "ဝိမလ",
+          "nameRoman": "Vimala",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "left"
+        },
+        {
+          "id": "kalyani",
+          "nameMm": "ကလျာဏီ",
+          "nameRoman": "Kalyāṇī",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "right"
+        }
+      ],
+      "transcript": [
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 0,
+          "endMs": 4205,
+          "paliMm": "ဟိယျော တွံ ကုဟိံ အဂမာသိ၊ ကလျာဏိ? အဟံ တံ ဝိဟာရေ န အဒ္ဒသံ။",
+          "paliRoman": "Hiyyo tvaṁ kuhiṁ agamāsi, Kalyāṇi? Ahaṁ taṁ vihāre na addasaṁ.",
+          "meaningMm": "မနေ့က သင် ဘယ်သွားခဲ့လဲ ကလျာဏီ။ ကျောင်းမှာ သင့်ကို မတွေ့လိုက်ဘူး။",
+          "meaningEn": "Where did you go yesterday, Kalyāṇī? I did not see you at the monastery."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 4205,
+          "endMs": 11905,
+          "paliMm": "ဟိယျော အဟံ မာတာပိတူဟိ သဒ္ဓိံ ပဗ္ဗတသမီပေ ဌိတံ အရညဝိဟာရံ အဂမာသိံ။",
+          "paliRoman": "Hiyyo ahaṁ mātāpitūhi saddhiṁ pabbatasamīpe ṭhitaṁ araññavihāraṁ agamāsiṁ.",
+          "meaningMm": "မနေ့က ကျွန်မ မိဘတွေနဲ့အတူ တောင်ခြေအနီးက တောကျောင်းကို သွားခဲ့ပါတယ်။",
+          "meaningEn": "Yesterday I went with my parents to a forest monastery near the mountain."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 11905,
+          "endMs": 13707,
+          "paliMm": "အဟော၊ ရမဏီယံ ဌာနံ ဘဝိဿတိ! တတ္ထ မဂ္ဂေါ ကီဒိသော အဟောသိ?",
+          "paliRoman": "Aho, ramaṇīyaṁ ṭhānaṁ bhavissati! Tattha maggo kīdiso ahosi?",
+          "meaningMm": "အို၊ အရမ်းသာယာတဲ့ နေရာဖြစ်မှာပဲ! အဲဒီကိုသွားတဲ့ လမ်းက ဘယ်လိုနေလဲ။",
+          "meaningEn": "Oh, it must be a delightful place! What was the road there like?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 13707,
+          "endMs": 19996,
+          "paliMm": "မဂ္ဂေါ ဟရိတဝနမဇ္ဈေန ဂစ္ဆတိ။ ပက္ခိနော မဓုရံ ဝိရဝန္တိ၊ သဗ္ဗတ္ထ ဝိဝေကော အတ္ထိ။",
+          "paliRoman": "Maggo haritavanamajjhena gacchati. Pakkhino madhuraṁ viravanti, sabbattha viveko atthi.",
+          "meaningMm": "လမ်းက စိမ်းလန်းတဲ့ တောအုပ်အလယ်က ဖြတ်သွားတယ်။ ငှက်ကလေးတွေကလည်း သာယာစွာ တွန်ကျူးနေပြီး နေရာတိုင်း ဆိတ်ငြိမ်နေတာပဲ။",
+          "meaningEn": "The path goes through a green forest. Birds sing sweetly, and there is seclusion everywhere."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 19996,
+          "endMs": 22099,
+          "paliMm": "တတ္ထ ပတွာ တုမှေ ကိံ အကရိတ္ထ?",
+          "paliRoman": "Tattha patvā tumhe kiṁ akarittha?",
+          "meaningMm": "အဲဒီကို ရောက်တဲ့အခါ သင်တို့ ဘာတွေလုပ်ခဲ့ကြသလဲ။",
+          "meaningEn": "After arriving there, what did you all do?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 22099,
+          "endMs": 29198,
+          "paliMm": "မယံ ဗုဒ္ဓပူဇံ ကတွာ၊ ထေရဿ ဓမ္မဒေသနံ အဿုမှ။ တတော ရုက္ခမူလေ နိသီဒိတွာ ဘာဝနံ အကရိမှ။",
+          "paliRoman": "Mayaṁ buddhapūjaṁ katvā, therassa dhammadesanaṁ assumha. Tato rukkhamūle nisīditvā bhāvanaṁ akarimha.",
+          "meaningMm": "ကျွန်မတို့ ဘုရားရှိခိုးပူဇော်ပြီး မထေရ်ကြီးရဲ့ တရားတော်ကို နာယူခဲ့ကြတယ်။ ပြီးတော့ သစ်ပင်ရင်းမှာ ထိုင်ပြီး တရားဘာဝနာ ပွားများခဲ့ကြတယ်။",
+          "meaningEn": "After paying homage to the Buddha, we listened to the elder's Dhamma talk. Then we sat at the foot of a tree and meditated."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 29198,
+          "endMs": 33077,
+          "paliMm": "သာဓု၊ မိတ္တ! အာဂါမိသတ္တာဟေ အဟမ္ပိ တတ္ထ ဂမိဿာမိ။ ကိံ တွံ ပုန မယာ သဒ္ဓိံ ဂမိဿသိ?",
+          "paliRoman": "Sādhu, mitta! Āgāmisattāhe ahampi tattha gamissāmi. Kiṁ tvaṁ puna mayā saddhiṁ gamissasi?",
+          "meaningMm": "သာဓုပါ မိတ်ဆွေ! နောက်တစ်ပတ်ကျရင် ကျွန်ုပ်လည်း အဲဒီကို သွားပါဦးမယ်။ သင် ကျွန်ုပ်နဲ့အတူ ထပ်လိုက်ဦးမလား။",
+          "meaningEn": "Well done, friend! Next week I will go there too. Will you go with me again?"
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 33077,
+          "endMs": 41331,
+          "paliMm": "အာမ၊ အဝဿံ ဂမိဿာမိ။ ပါတောဝ ဥဋ္ဌာယ ဧကတော ဂစ္ဆာမ၊ တတ္ထ ပုန ဓမ္မံ သုဏိဿာမ။",
+          "paliRoman": "Āma, avassaṁ gamissāmi. Pātova uṭṭhāya ekato gacchāma, tattha puna dhammaṁ suṇissāma.",
+          "meaningMm": "ဟုတ်ကဲ့၊ သေချာပေါက် လိုက်ပါမယ်။ မနက်စောစောထပြီး အတူတူသွားကြမယ်၊ အဲဒီမှာ တရားတော် ထပ်နာယူကြတာပေါ့။",
+          "meaningEn": "Yes, I will certainly go. Rising early in the morning, let us go together and listen to the Dhamma there again."
+        }
+      ],
+      "vocab": [
+        {
+          "paliMm": "ဟိယျော",
+          "paliRoman": "hiyyo",
+          "meaningMm": "မနေ့က",
+          "meaningEn": "yesterday",
+          "linkedCategoryId": "adverbs"
+        },
+        {
+          "paliMm": "အရညဝိဟာရ",
+          "paliRoman": "araññavihāra",
+          "meaningMm": "တောကျောင်း",
+          "meaningEn": "forest monastery",
+          "linkedCategoryId": "compounds"
+        },
+        {
+          "paliMm": "ရမဏီယ",
+          "paliRoman": "ramaṇīya",
+          "meaningMm": "မွေ့လျော်ဖွယ်ကောင်းသော / သာယာသော",
+          "meaningEn": "delightful, pleasant",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "ဝိဝေက",
+          "paliRoman": "viveka",
+          "meaningMm": "ဆိတ်ငြိမ်ခြင်း",
+          "meaningEn": "seclusion, solitude",
+          "linkedCategoryId": "nouns"
+        },
+        {
+          "paliMm": "အဿုမှ",
+          "paliRoman": "assumha",
+          "meaningMm": "ငါတို့ နာယူခဲ့ကြကုန်ပြီ",
+          "meaningEn": "we listened / heard",
+          "linkedCategoryId": "verbs"
+        },
+        {
+          "paliMm": "ဂမိဿာမိ",
+          "paliRoman": "gamissāmi",
+          "meaningMm": "ငါ သွားလတ္တံ့ / သွားမည်",
+          "meaningEn": "I will go",
+          "linkedCategoryId": "verbs"
+        }
+      ],
+      "quiz": [
+        {
+          "questionMm": "ကလျာဏီသည် မနေ့က ဘယ်သူတွေနဲ့အတူ တောကျောင်းသွားခဲ့သလဲ။",
+          "questionEn": "Who did Kalyāṇī go to the forest monastery with yesterday?",
+          "optionsMm": [
+            "မိဘများနှင့်အတူ (Mātāpitūhi saddhiṁ)",
+            "ဝိမလနှင့်အတူ (Vimalena saddhiṁ)",
+            "တစ်ယောက်တည်း (Ekikā)"
+          ],
+          "optionsEn": [
+            "With her parents (Mātāpitūhi saddhiṁ)",
+            "With Vimala (Vimalena saddhiṁ)",
+            "Alone (Ekikā)"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"မာတာပိတူဟိ သဒ္ဓိံ\" ဆိုသည်မှာ မိဘနှစ်ပါးနှင့်အတူ ဖြစ်ပါသည်။",
+          "explanationEn": "\"Mātāpitūhi saddhiṁ\" means together with her parents."
+        },
+        {
+          "questionMm": "တောကျောင်းမှာ ဘယ်နေရာတွင် ထိုင်၍ ဘာဝနာပွားခဲ့ကြသလဲ။",
+          "questionEn": "Where did they sit to meditate at the forest monastery?",
+          "optionsMm": [
+            "မြစ်ကမ်းနားတွင် (Nadītīre)",
+            "သစ်ပင်ရင်းတွင် (Rukkhamūle)",
+            "ကျောင်းဆောင်ထဲတွင် (Vihāre)"
+          ],
+          "optionsEn": [
+            "By the riverbank (Nadītīre)",
+            "At the foot of a tree (Rukkhamūle)",
+            "Inside the hall (Vihāre)"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "\"ရုက္ခမူလေ နိသီဒိတွာ ဘာဝနံ အကရိမှ\" (သစ်ပင်ရင်း၌ ထိုင်၍ ဘာဝနာပွားခဲ့ကြ၏)။",
+          "explanationEn": "\"Rukkhamūle nisīditvā bhāvanaṁ akarimha\" means sitting at the foot of a tree, we meditated."
+        },
+        {
+          "questionMm": "ဝိမလက ဘယ်အချိန်မှာ တောကျောင်းကို သွားမယ်လို့ ပြောသလဲ။",
+          "questionEn": "When does Vimala say he will go to the forest monastery?",
+          "optionsMm": [
+            "မနက်ဖြန် (Sve)",
+            "နောက်တစ်ပတ် (Āgāmisattāhe)",
+            "နောက်လ (Āgāmimāse)"
+          ],
+          "optionsEn": [
+            "Tomorrow (Sve)",
+            "Next week (Āgāmisattāhe)",
+            "Next month (Āgāmimāse)"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "\"အာဂါမိသတ္တာဟေ\" ဆိုသည်မှာ နောက်လာမည့် ရက်သတ္တပတ် (နောက်တစ်ပတ်) ဖြစ်ပါသည်။",
+          "explanationEn": "\"Āgāmisattāhe\" means next week."
+        }
+      ],
+      "audioBytes": 338138,
+      "audioSha256": "47a44f7b689ae37e705e26c45c6f0930da1e658dcf9684062aacfe4aba0b32b8",
+      "voiceType": "ai"
+    },
+    {
+      "id": "ep_int_02",
+      "episodeNumber": 4,
+      "seriesMm": "ဝိမလနှင့် ကလျာဏီ",
+      "seriesEn": "Vimala & Kalyāṇī",
+      "titleMm": "စာအုပ်ကောင်းနှင့် ကလျာဏမိတ်ဆွေ",
+      "titleRoman": "Potthakañca Kalyāṇamitto Ca",
+      "titleEn": "A Good Book and a Noble Friend",
+      "summaryMm": "ဓမ္မပဒဝတ္ထုတိုတစ်ပုဒ်အကြောင်း ပြန်ပြောရင်း မိတ်ဆွေကောင်း၏ တန်ဖိုးကို ဆွေးနွေးကြပုံ။",
+      "summaryEn": "Discussing a short story from the Dhammapada commentary and the value of noble friendship.",
+      "level": 2,
+      "durationMs": 47051,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/podcasts/ep_int_02.m4a",
+      "speakers": [
+        {
+          "id": "vimala",
+          "nameMm": "ဝိမလ",
+          "nameRoman": "Vimala",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "left"
+        },
+        {
+          "id": "kalyani",
+          "nameMm": "ကလျာဏီ",
+          "nameRoman": "Kalyāṇī",
+          "roleMm": "မိတ်ဆွေ",
+          "roleEn": "Friend",
+          "side": "right"
+        }
+      ],
+      "transcript": [
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 0,
+          "endMs": 6476,
+          "paliMm": "ဝိမလ၊ ဣဒါနိ တွံ ကတမံ ပေါတ္ထကံ ပဌသိ? တဝ မုခံ အတိဝိယ ပသန္နံ ဒိဿတိ။",
+          "paliRoman": "Vimala, idāni tvaṁ katamaṁ potthakaṁ paṭhasi? Tava mukhaṁ ativiya pasannaṁ dissati.",
+          "meaningMm": "ဝိမလ၊ အခု သင် ဘယ်စာအုပ်ကို ဖတ်နေတာလဲ။ သင့်မျက်နှာက အရမ်းကြည်လင်နေပါလား။",
+          "meaningEn": "Vimala, which book are you reading now? Your face looks very bright and serene."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 6476,
+          "endMs": 13086,
+          "paliMm": "အဟံ ဓမ္မပဒဋ္ဌကထာယ ဧကံ ဝတ္ထုံ ပဌာမိ။ တံ ဝတ္ထု ကလျာဏမိတ္တဿ ဂုဏံ ဒဿေတိ။",
+          "paliRoman": "Ahaṁ Dhammapadaṭṭhakathāya ekaṁ vatthuṁ paṭhāmi. Taṁ vatthu kalyāṇamittassa guṇaṁ dasseti.",
+          "meaningMm": "ကျွန်ုပ် ဓမ္မပဒအဋ္ဌကထာထဲက ဝတ္ထုတစ်ပုဒ် ဖတ်နေတာပါ။ အဲဒီဝတ္ထုက မိတ်ဆွေကောင်းရဲ့ ဂုဏ်ကျေးဇူးကို ဖော်ပြထားတယ်။",
+          "meaningEn": "I am reading a story from the Dhammapada commentary. That story shows the virtue of a noble friend."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 13086,
+          "endMs": 17143,
+          "paliMm": "သုဋ္ဌု! ကီဒိသော ပုဂ္ဂလော ကလျာဏမိတ္တော နာမ ဟောတိ?",
+          "paliRoman": "Suṭṭhu! Kīdiso puggalo kalyāṇamitto nāma hoti?",
+          "meaningMm": "ကောင်းလိုက်တာ! ဘယ်လိုပုဂ္ဂိုလ်မျိုးကို ကလျာဏမိတ်ဆွေလို့ ခေါ်သလဲ။",
+          "meaningEn": "Wonderful! What kind of person is called a noble friend?"
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 17143,
+          "endMs": 24353,
+          "paliMm": "ယော ပါပါ နိဝါရေတိ၊ ကလျာဏေ နိဝေသေတိ၊ ဒုက္ခကာလေ စ န ဝိဇဟတိ — သော ကလျာဏမိတ္တော ဟောတိ။",
+          "paliRoman": "Yo pāpā nivāreti, kalyāṇe niveseti, dukkhakāle ca na vijahati — so kalyāṇamitto hoti.",
+          "meaningMm": "မကောင်းမှုမှ တားမြစ်သူ၊ ကောင်းမှု၌ တည်စေသူ၊ ဆင်းရဲဒုက္ခကြုံချိန်မှာလည်း စွန့်ခွာမသွားသူဟာ ကလျာဏမိတ်ဆွေပါပဲ။",
+          "meaningEn": "One who restrains from evil, establishes in the good, and does not abandon in times of hardship — that is a noble friend."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 24353,
+          "endMs": 30775,
+          "paliMm": "သစ္စံ ဧတံ! ယထာ ဘဂဝတာ ဝုတ္တံ — ကလျာဏမိတ္တတာ သကလမေဝ ဗြဟ္မစရိယံ ဟောတိ။",
+          "paliRoman": "Saccaṁ etaṁ! Yathā Bhagavatā vuttaṁ — kalyāṇamittatā sakalameva brahmacariyaṁ hoti.",
+          "meaningMm": "ဒါ အမှန်ပါပဲ! မြတ်စွာဘုရား ဟောတော်မူခဲ့သလိုပဲ မိတ်ဆွေကောင်းရှိခြင်းဟာ မြတ်သောအကျင့်တစ်ခုလုံးပါပဲ။",
+          "meaningEn": "That is true! As the Blessed One said, noble friendship is the whole of the spiritual life."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 30775,
+          "endMs": 35799,
+          "paliMm": "ယဒါ အဟံ ဣဒံ ပေါတ္ထကံ နိဋ္ဌပေဿာမိ၊ တဒါ တုယှမ္ပိ ပဌိတုံ ဒဿာမိ။",
+          "paliRoman": "Yadā ahaṁ idaṁ potthakaṁ niṭṭhapessāmi, tadā tuyhampi paṭhituṁ dassāmi.",
+          "meaningMm": "ကျွန်ုပ် ဒီစာအုပ်ဖတ်ပြီးတဲ့အခါ သင့်ကိုလည်း ဖတ်ဖို့ ပေးပါ့မယ်။",
+          "meaningEn": "When I finish this book, I will give it to you to read too."
+        },
+        {
+          "speakerId": "kalyani",
+          "speakerMm": "ကလျာဏီ",
+          "speakerRoman": "Kalyāṇī",
+          "startMs": 35799,
+          "endMs": 42855,
+          "paliMm": "သာဓု၊ ဝိမလ! အဟံ အတိဝိယ ပီတိမနာ အသ္မိ။ ပဌိတွာ မယံ တဿ အတ္ထံ ဧကတော သာကစ္ဆေဿာမ။",
+          "paliRoman": "Sādhu, Vimala! Ahaṁ ativiya pītimanā asmi. Paṭhitvā mayaṁ tassa atthaṁ ekato sākacchessāma.",
+          "meaningMm": "ကျေးဇူးပါ ဝိမလ! ကျွန်မ အရမ်းဝမ်းသာပါတယ်။ ဖတ်ပြီးရင် ကျွန်မတို့ အဲဒီစာအုပ်ရဲ့ အဓိပ္ပာယ်ကို အတူတူ ဆွေးနွေးကြတာပေါ့။",
+          "meaningEn": "Thank you, Vimala! I am very glad. After reading it, let us discuss its meaning together."
+        },
+        {
+          "speakerId": "vimala",
+          "speakerMm": "ဝိမလ",
+          "speakerRoman": "Vimala",
+          "startMs": 42855,
+          "endMs": 47051,
+          "paliMm": "ဧဝံ ဟောတု၊ မိတ္တ! ဓမ္မသာကစ္ဆာ ဟိ ဥတ္တမံ မင်္ဂလံ ဟောတိ။",
+          "paliRoman": "Evaṁ hotu, mitta! Dhammasākacchā hi uttamaṁ maṅgalaṁ hoti.",
+          "meaningMm": "ကောင်းပါပြီ မိတ်ဆွေ! တရားစကား ဆွေးနွေးခြင်းဟာ မြတ်သောမင်္ဂလာပဲ မဟုတ်လား။",
+          "meaningEn": "So be it, friend! Indeed, Dhamma discussion is a supreme blessing."
+        }
+      ],
+      "vocab": [
+        {
+          "paliMm": "ပသန္န",
+          "paliRoman": "pasanna",
+          "meaningMm": "ကြည်လင်သော",
+          "meaningEn": "bright, serene, pleased",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "ကလျာဏမိတ္တ",
+          "paliRoman": "kalyāṇamitta",
+          "meaningMm": "မိတ်ဆွေကောင်း",
+          "meaningEn": "noble friend",
+          "linkedCategoryId": "compounds"
+        },
+        {
+          "paliMm": "နိဝါရေတိ",
+          "paliRoman": "nivāreti",
+          "meaningMm": "တားမြစ်၏",
+          "meaningEn": "restrains, prevents",
+          "linkedCategoryId": "verbs"
+        },
+        {
+          "paliMm": "နိဋ္ဌပေဿာမိ",
+          "paliRoman": "niṭṭhapessāmi",
+          "meaningMm": "ငါ အပြီးသတ်မည်",
+          "meaningEn": "I will finish / complete",
+          "linkedCategoryId": "verbs"
+        },
+        {
+          "paliMm": "ဓမ္မသာကစ္ဆာ",
+          "paliRoman": "dhammasākacchā",
+          "meaningMm": "တရားစကား ဆွေးနွေးခြင်း",
+          "meaningEn": "Dhamma discussion",
+          "linkedCategoryId": "compounds"
+        }
+      ],
+      "quiz": [
+        {
+          "questionMm": "ဝိမလ ဖတ်နေတဲ့ ဝတ္ထုက ဘယ်ကျမ်းထဲကလဲ။",
+          "questionEn": "Which text is Vimala reading a story from?",
+          "optionsMm": [
+            "ဓမ္မပဒအဋ္ဌကထာ (Dhammapadaṭṭhakathā)",
+            "ဝိနယပိဋက (Vinayapiṭaka)",
+            "အဘိဓမ္မာ (Abhidhamma)"
+          ],
+          "optionsEn": [
+            "Dhammapada Commentary (Dhammapadaṭṭhakathā)",
+            "Vinaya Piṭaka",
+            "Abhidhamma"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"အဟံ ဓမ္မပဒဋ္ဌကထာယ ဧကံ ဝတ္ထုံ ပဌာမိ\" ဟု ဝိမလ ပြောကြားခဲ့ပါသည်။",
+          "explanationEn": "Vimala said: \"Ahaṁ Dhammapadaṭṭhakathāya ekaṁ vatthuṁ paṭhāmi\"."
+        },
+        {
+          "questionMm": "ကလျာဏမိတ်ဆွေ၏ လက္ခဏာတစ်ခုမှာ အဘယ်နည်း။",
+          "questionEn": "Which is a quality of a noble friend mentioned in the dialogue?",
+          "optionsMm": [
+            "ဆင်းရဲဒုက္ခကြုံချိန်တွင် မစွန့်ခွာခြင်း (Dukkhakāle na vijahati)",
+            "စကားများများ ပြောခြင်း",
+            "တစ်ယောက်တည်း နေခြင်း"
+          ],
+          "optionsEn": [
+            "Not abandoning in times of hardship (Dukkhakāle na vijahati)",
+            "Talking constantly",
+            "Living completely alone"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "မကောင်းမှုမှ တားမြစ်ခြင်း၊ ကောင်းမှု၌ တည်စေခြင်းနှင့် ဒုက္ခကာလ၌ မစွန့်ခွာခြင်းတို့ ဖြစ်ပါသည်။",
+          "explanationEn": "A noble friend restrains from evil, encourages good, and does not abandon in hardship."
+        },
+        {
+          "questionMm": "\"ဓမ္မသာကစ္ဆာ\" ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။",
+          "questionEn": "What does \"dhammasākacchā\" mean?",
+          "optionsMm": [
+            "တရားစကား ဆွေးနွေးခြင်း",
+            "ခရီးသွားခြင်း",
+            "စာအုပ်ရေးသားခြင်း"
+          ],
+          "optionsEn": [
+            "Dhamma discussion",
+            "Traveling",
+            "Writing a book"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "ဓမ္မ (တရား) + သာကစ္ဆာ (ဆွေးနွေးခြင်း) = တရားစကား ဆွေးနွေးခြင်း။",
+          "explanationEn": "Dhamma + sākacchā (discussion) = Dhamma discussion."
+        }
+      ],
+      "audioBytes": 384171,
+      "audioSha256": "3140faaf82c6342c80cd45f7655baaa844e4a83982803c4562c7cb1cbde4d6b4",
+      "voiceType": "ai"
+    },
+    {
+      "id": "ep_adv_01",
+      "episodeNumber": 5,
+      "seriesMm": "ဓမ္မသာကစ္ဆာ",
+      "seriesEn": "Dhamma Discussion",
+      "titleMm": "မေတ္တာနှင့် စိတ်ငြိမ်းချမ်းမှု",
+      "titleRoman": "Mettā ca Cittasanti",
+      "titleEn": "Loving-Kindness and Peace of Mind",
+      "summaryMm": "ဓမ္မပဒဂါထာကို အခြေခံ၍ ရန်ငြိုးမထားခြင်းနှင့် မေတ္တာတရား၏ စွမ်းအားကို အပြန်အလှန် ဆွေးနွေးခန်း။",
+      "summaryEn": "A dialogue reflecting on the Dhammapada verse on overcoming enmity through non-enmity and loving-kindness.",
+      "level": 3,
+      "durationMs": 48931,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/podcasts/ep_adv_01.m4a",
+      "speakers": [
+        {
+          "id": "ananda",
+          "nameMm": "အရှင်အာနန္ဒာ",
+          "nameRoman": "Ānanda",
+          "roleMm": "ဆွေးနွေးသူ",
+          "roleEn": "Speaker",
+          "side": "left"
+        },
+        {
+          "id": "sumedha",
+          "nameMm": "အရှင်သုမေဓာ",
+          "nameRoman": "Sumedha",
+          "roleMm": "ဆွေးနွေးသူ",
+          "roleEn": "Speaker",
+          "side": "right"
+        }
+      ],
+      "transcript": [
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 0,
+          "endMs": 9116,
+          "paliMm": "အာဝုသော သုမေဓ၊ ဓမ္မပဒေ ဘဂဝတာ ဝုတ္တံ \"န ဟိ ဝေရေန ဝေရာနိ၊ သမ္မန္တီဓ ကုဒါစနံ\" ဣတိ ဂါထံ ကထံ ပဿသိ?",
+          "paliRoman": "Āvuso Sumedha, Dhammapade Bhagavatā vuttaṁ \"Na hi verena verāni, sammantīdha kudācanaṁ\" iti gāthaṁ kathaṁ passasi?",
+          "meaningMm": "ငါ့ရှင်သုမေဓာ၊ ဓမ္မပဒမှာ မြတ်စွာဘုရား ဟောကြားတော်မူခဲ့တဲ့ \"ရန်ကို ရန်ချင်းတုံ့ပြန်ခြင်းဖြင့် ဘယ်သောအခါမျှ မငြိမ်းနိုင်\" ဆိုတဲ့ ဂါထာကို ဘယ်လိုရှုမြင်ပါသလဲ။",
+          "meaningEn": "Friend Sumedha, how do you view the Dhammapada verse spoken by the Blessed One: \"Hatred is never appeased by hatred in this world\"?"
+        },
+        {
+          "speakerId": "sumedha",
+          "speakerMm": "အရှင်သုမေဓာ",
+          "speakerRoman": "Sumedha",
+          "startMs": 9116,
+          "endMs": 16151,
+          "paliMm": "အာဝုသော၊ ဧသ ဓမ္မော သနန္တနော။ ယဒါ ပုဂ္ဂလော ကောဓေန ကောဓံ ပဋိကရောတိ၊ တဒါ ဒုက္ခမေဝ ဝဍ္ဎတိ။",
+          "paliRoman": "Āvuso, esa dhammo sanantano. Yadā puggalo kodhena kodhaṁ paṭikaroti, tadā dukkhameva vaḍḍhati.",
+          "meaningMm": "ငါ့ရှင်၊ ဤတရားသည် ရှေးအစဉ်အလာ ဓမ္မတာပင်ဖြစ်၏။ လူတစ်ဦးသည် ဒေါသကို ဒေါသဖြင့် တုံ့ပြန်သောအခါ ဆင်းရဲဒုက္ခသာလျှင် တိုးပွားလာ၏။",
+          "meaningEn": "Friend, this is an eternal law. When a person responds to anger with anger, suffering alone increases."
+        },
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 16151,
+          "endMs": 22489,
+          "paliMm": "ကိန္တု လောကေ ပုထုဇ္ဇနာနံ ကောဓံ ပဇဟိတုံ န သုကရံ ဟောတိ။ ကထံ ပဌမံ အာရဘိတဗ္ဗံ?",
+          "paliRoman": "Kintu loke puthujjanānaṁ kodhaṁ pajahituṁ na sukaraṁ hoti. Kathaṁ paṭhamaṁ ārabhitabbaṁ?",
+          "meaningMm": "သို့သော် လောက၌ ပုထုဇဉ်တို့အတွက် ဒေါသကို ပယ်စွန့်ရန် မလွယ်ကူလှပါ။ အရင်ဆုံး မည်သို့ စတင်လေ့ကျင့်သင့်ပါသနည်း။",
+          "meaningEn": "Yet for ordinary people in the world, abandoning anger is not easy. How should one begin?"
+        },
+        {
+          "speakerId": "sumedha",
+          "speakerMm": "အရှင်သုမေဓာ",
+          "speakerRoman": "Sumedha",
+          "startMs": 22489,
+          "endMs": 30041,
+          "paliMm": "ပဌမံ အတ္တနိ မေတ္တာ ဘာဝေတဗ္ဗာ — \"အဟံ အဝေရော ဟောမိ၊ အဗျာပဇ္ဇော ဟောမိ\" ဣတိ။ တတော ပရေသုပိ ဖရိတဗ္ဗာ။",
+          "paliRoman": "Paṭhamaṁ attani mettā bhāvetabbā — \"Ahaṁ avero homi, abyāpajjo homi\" iti. Tato paresupi pharitabbā.",
+          "meaningMm": "ဦးစွာ မိမိကိုယ်၌ \"ငါသည် ရန်ကင်းပါစေ၊ စိတ်ဆင်းရဲကင်းပါစေ\" ဟု မေတ္တာပွားသင့်၏။ ထို့နောက် သူတစ်ပါးတို့အပေါ်သို့လည်း ဖြန့်ကြက်သင့်၏။",
+          "meaningEn": "First, loving-kindness should be cultivated toward oneself: \"May I be free from enmity, free from ill-will.\" Then it should be radiated to others as well."
+        },
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 30041,
+          "endMs": 33518,
+          "paliMm": "တေန ဟိ ကထံ စိတ္တဿ သန္တိံ အဓိဂန္တုံ သက္ကောမ?",
+          "paliRoman": "Tena hi kathaṁ cittassa santiṁ adhigantuṁ sakkoma?",
+          "meaningMm": "သို့ဖြစ်လျှင် ကျွန်ုပ်တို့သည် စိတ်၏ ငြိမ်းချမ်းမှုကို မည်သို့ ရရှိနိုင်မည်နည်း။",
+          "meaningEn": "Then how are we able to attain peace of mind?"
+        },
+        {
+          "speakerId": "sumedha",
+          "speakerMm": "အရှင်သုမေဓာ",
+          "speakerRoman": "Sumedha",
+          "startMs": 33518,
+          "endMs": 40675,
+          "paliMm": "အဝေရေန စ မေတ္တာဘာဝနာယ စ သဗ္ဗသတ္တေသု ဟိတစိတ္တံ ဥပ္ပါဒေတွာ စိတ္တသန္တိံ လဘိတုံ သက္ကောမ။",
+          "paliRoman": "Averena ca mettābhāvanāya ca sabbasattesu hitacittaṁ uppādetvā cittasantiṁ labhituṁ sakkoma.",
+          "meaningMm": "ရန်ငြိုးမထားခြင်းနှင့် မေတ္တာဘာဝနာဖြင့် သတ္တဝါအားလုံးအပေါ် အကျိုးလိုလားသောစိတ်ကို ဖြစ်စေလျက် စိတ်ငြိမ်းချမ်းမှုကို ရရှိနိုင်ပါသည်။",
+          "meaningEn": "Through non-enmity and the cultivation of loving-kindness, arousing a mind of goodwill toward all beings, we can attain peace of mind."
+        },
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 40675,
+          "endMs": 48931,
+          "paliMm": "သာဓု၊ အာဝုသော! မေတ္တာစိတ္တေန သမန္နာဂတော ပုဂ္ဂလော သုခံ သုပတိ၊ သုခံ ပဋိဗုဇ္ဈတိ။ သဗ္ဗေ သတ္တာ သုခိတာ ဟောန္တု။",
+          "paliRoman": "Sādhu, āvuso! Mettācittena samannāgato puggalo sukhaṁ supati, sukhaṁ paṭibujjhati. Sabbe sattā sukhitā hontu.",
+          "meaningMm": "သာဓုပါ ငါ့ရှင်! မေတ္တာစိတ်နှင့် ပြည့်စုံသောပုဂ္ဂိုလ်သည် ချမ်းသာစွာ အိပ်ရ၏၊ ချမ်းသာစွာ နိုးရ၏။ သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
+          "meaningEn": "Well said, friend! One endowed with a mind of loving-kindness sleeps happily and wakes happily. May all beings be happy."
+        }
+      ],
+      "vocab": [
+        {
+          "paliMm": "ဝေရ",
+          "paliRoman": "vera",
+          "meaningMm": "ရန်ငြိုး / ရန်",
+          "meaningEn": "hatred, enmity",
+          "linkedCategoryId": "nouns"
+        },
+        {
+          "paliMm": "သနန္တန",
+          "paliRoman": "sanantana",
+          "meaningMm": "ရှေးအစဉ်အလာဖြစ်သော / ထာဝရ",
+          "meaningEn": "ancient, eternal",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "အဗျာပဇ္ဇ",
+          "paliRoman": "abyāpajja",
+          "meaningMm": "စိတ်ဆင်းရဲကင်းသော / မညှဉ်းဆဲသော",
+          "meaningEn": "free from ill-will / mental affliction",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "အဓိဂန္တုံ",
+          "paliRoman": "adhigantuṁ",
+          "meaningMm": "ရရှိရန် / ထိုးထွင်းသိမြင်ရန်",
+          "meaningEn": "to attain, to realize",
+          "linkedCategoryId": "verbs"
+        },
+        {
+          "paliMm": "ဟိတစိတ္တ",
+          "paliRoman": "hitacitta",
+          "meaningMm": "အကျိုးလိုလားသောစိတ်",
+          "meaningEn": "mind of goodwill / benevolence",
+          "linkedCategoryId": "compounds"
+        }
+      ],
+      "quiz": [
+        {
+          "questionMm": "ဒေါသကို ဒေါသဖြင့် တုံ့ပြန်သောအခါ ဘာတိုးပွားလာသနည်း။",
+          "questionEn": "What increases when one responds to anger with anger?",
+          "optionsMm": [
+            "သုခ (ချမ်းသာမှု)",
+            "ဒုက္ခ (ဆင်းရဲဒုက္ခ)",
+            "သန္တိ (ငြိမ်းချမ်းမှု)"
+          ],
+          "optionsEn": [
+            "Sukha (happiness)",
+            "Dukkha (suffering)",
+            "Santi (peace)"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "\"တဒါ ဒုက္ခမေဝ ဝဍ္ဎတိ\" (ထိုအခါ ဆင်းရဲဒုက္ခသာလျှင် တိုးပွား၏)။",
+          "explanationEn": "\"Tadā dukkhameva vaḍḍhati\" means suffering alone increases."
+        },
+        {
+          "questionMm": "မေတ္တာဘာဝနာကို ဦးစွာ မည်သူ့ထံ၌ စတင်ပွားများသင့်သနည်း။",
+          "questionEn": "Toward whom should loving-kindness be cultivated first?",
+          "optionsMm": [
+            "မိမိကိုယ်၌ (Attani)",
+            "ရန်သူ၌ (Verimhi)",
+            "ဝေးသောသူ၌ (Dūre)"
+          ],
+          "optionsEn": [
+            "Toward oneself (Attani)",
+            "Toward an enemy (Verimhi)",
+            "Toward someone far away (Dūre)"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"ပဌမံ အတ္တနိ မေတ္တာ ဘာဝေတဗ္ဗာ\" (ဦးစွာ မိမိကိုယ်၌ မေတ္တာပွားသင့်၏)။",
+          "explanationEn": "\"Paṭhamaṁ attani mettā bhāvetabbā\" means first cultivate loving-kindness toward oneself."
+        },
+        {
+          "questionMm": "မေတ္တာစိတ်နှင့် ပြည့်စုံသူ၏ အကျိုးတစ်ခုမှာ အဘယ်နည်း။",
+          "questionEn": "What is one benefit of a mind of loving-kindness mentioned at the end?",
+          "optionsMm": [
+            "ချမ်းသာစွာ အိပ်ရ၊ နိုးရခြင်း (Sukhaṁ supati, sukhaṁ paṭibujjhati)",
+            "စည်းစိမ်ဥစ္စာ ချက်ချင်းရခြင်း",
+            "ခရီးမြန်မြန်ရောက်ခြင်း"
+          ],
+          "optionsEn": [
+            "Sleeping and waking happily (Sukhaṁ supati, sukhaṁ paṭibujjhati)",
+            "Gaining immediate wealth",
+            "Traveling faster"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"မေတ္တာစိတ္တေန သမန္နာဂတော ပုဂ္ဂလော သုခံ သုပတိ၊ သုခံ ပဋိဗုဇ္ဈတိ\"။",
+          "explanationEn": "One endowed with loving-kindness sleeps happily and wakes happily."
+        }
+      ],
+      "audioBytes": 399010,
+      "audioSha256": "9cc0b9802357f72d475570d0947ecfd4882284d23e301760d618f80422a4e1cb",
+      "voiceType": "ai"
+    },
+    {
+      "id": "ep_adv_02",
+      "episodeNumber": 6,
+      "seriesMm": "ဓမ္မသာကစ္ဆာ",
+      "seriesEn": "Dhamma Discussion",
+      "titleMm": "သတိတရားနှင့် နေ့စဉ်ဘဝ",
+      "titleRoman": "Sati ca Dainikajīvitaṁ",
+      "titleEn": "Mindfulness in Daily Life",
+      "summaryMm": "မမေ့မလျော့ သတိတရား (အပ္ပမာဒ) နှင့် သမ္ပဇညကို နေ့စဉ်သွားလာလှုပ်ရှားမှုများ၌ မည်သို့ကျင့်သုံးမည်ကို ဆွေးနွေးခန်း။",
+      "summaryEn": "Discussing heedfulness (appamāda), mindfulness (sati), and clear comprehension in everyday activities.",
+      "level": 3,
+      "durationMs": 56411,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/podcasts/ep_adv_02.m4a",
+      "speakers": [
+        {
+          "id": "ananda",
+          "nameMm": "အရှင်အာနန္ဒာ",
+          "nameRoman": "Ānanda",
+          "roleMm": "ဆွေးနွေးသူ",
+          "roleEn": "Speaker",
+          "side": "left"
+        },
+        {
+          "id": "sumedha",
+          "nameMm": "အရှင်သုမေဓာ",
+          "nameRoman": "Sumedha",
+          "roleMm": "ဆွေးနွေးသူ",
+          "roleEn": "Speaker",
+          "side": "right"
+        }
+      ],
+      "transcript": [
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 0,
+          "endMs": 9419,
+          "paliMm": "အာဝုသော သုမေဓ၊ \"အပ္ပမာဒေါ အမတပဒံ\" ဣတိ ဗုဒ္ဓဝစနံ သဗ္ဗေ ဇာနန္တိ။ ကထံ ပန ဒိဝသကိစ္စေသု အပ္ပမာဒံ ရက္ခေယျာမ?",
+          "paliRoman": "Āvuso Sumedha, \"Appamādo amatapadaṁ\" iti Buddhavacanaṁ sabbe jānanti. Kathaṁ pana divasakiccesu appamādaṁ rakkheyyāma?",
+          "meaningMm": "ငါ့ရှင်သုမေဓာ၊ \"မမေ့မလျော့ခြင်းသည် အမြိုက်နိဗ္ဗာန်၏ အကြောင်းဖြစ်၏\" ဟူသော ဘုရားစကားတော်ကို လူတိုင်းသိကြ၏။ နေ့စဉ်ကိစ္စများ၌ အပ္ပမာဒတရားကို မည်သို့ စောင့်ရှောက်ကြမည်နည်း။",
+          "meaningEn": "Friend Sumedha, everyone knows the Buddha's words: \"Heedfulness is the path to the Deathless.\" How then should we guard heedfulness in our daily duties?"
+        },
+        {
+          "speakerId": "sumedha",
+          "speakerMm": "အရှင်သုမေဓာ",
+          "speakerRoman": "Sumedha",
+          "startMs": 9419,
+          "endMs": 19780,
+          "paliMm": "အာဝုသော၊ ဂစ္ဆန္တော ဝါ \"ဂစ္ဆာမီ\"တိ ပဇာနာတိ၊ ဌိတော ဝါ \"ဌိတောမှီ\"တိ ပဇာနာတိ။ ဧဝံ သတိသမ္ပဇညေန ကမ္မံ ကာတဗ္ဗံ။",
+          "paliRoman": "Āvuso, gacchanto vā \"gacchāmī\"ti pajānāti, ṭhito vā \"ṭhitomhī\"ti pajānāti. Evaṁ satisampajaññena kammaṁ kātabbaṁ.",
+          "meaningMm": "ငါ့ရှင်၊ သွားနေလျှင်လည်း \"သွားနေ၏\" ဟု သိ၏၊ ရပ်နေလျှင်လည်း \"ရပ်နေ၏\" ဟု သိ၏။ ဤသို့ သတိသမ္ပဇညဖြင့် အလုပ်ကိစ္စကို ပြုလုပ်သင့်၏။",
+          "meaningEn": "Friend, when walking one knows \"I am walking,\" when standing one knows \"I am standing.\" Thus actions should be done with mindfulness and clear comprehension."
+        },
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 19780,
+          "endMs": 26359,
+          "paliMm": "ယဒါ ဗဟူနိ ကိစ္စာနိ ဥပ္ပဇ္ဇန္တိ၊ တဒါ စိတ္တံ အတီတံ ဝါ အနာဂတံ ဝါ ဓာဝတိ။ တသ္မိံ ခဏေ ကိံ ကာတဗ္ဗံ?",
+          "paliRoman": "Yadā bahūni kiccāni uppajjanti, tadā cittaṁ atītaṁ vā anāgataṁ vā dhāvati. Tasmiṁ khaṇe kiṁ kātabbaṁ?",
+          "meaningMm": "ကိစ္စများစွာ ပေါ်ပေါက်လာသောအခါ စိတ်သည် အတိတ်သို့လည်းကောင်း၊ အနာဂတ်သို့လည်းကောင်း ပြေးသွားတတ်၏။ ထိုအခိုက်၌ အဘယ်သို့ ပြုသင့်သနည်း။",
+          "meaningEn": "When many tasks arise, the mind runs to the past or the future. At that moment, what should be done?"
+        },
+        {
+          "speakerId": "sumedha",
+          "speakerMm": "အရှင်သုမေဓာ",
+          "speakerRoman": "Sumedha",
+          "startMs": 26359,
+          "endMs": 36484,
+          "paliMm": "တသ္မိံ ခဏေ ဧကံ အဿာသပဿာသံ သလ္လက္ခေတွာ ပစ္စုပ္ပန္နဓမ္မေ စိတ္တံ ပတိဋ္ဌာပေတဗ္ဗံ။ ဝိက္ခိတ္တစိတ္တံ ပုန သမာဟိတံ ဘဝတိ။",
+          "paliRoman": "Tasmiṁ khaṇe ekaṁ assāsapassāsaṁ sallakkhetvā paccuppannadhamme cittaṁ patiṭṭhāpetabbaṁ. Vikkhittacittaṁ puna samāhitaṁ bhavati.",
+          "meaningMm": "ထိုအခိုက်၌ ဝင်လေထွက်လေတစ်ချက်ကို မှတ်သား၍ ပစ္စုပ္ပန်တရား၌ စိတ်ကို ပြန်တည်ထားသင့်၏။ ပျံ့လွင့်သောစိတ်သည် တစ်ဖန် တည်ကြည်လာပေလိမ့်မည်။",
+          "meaningEn": "At that moment, noticing a single in-and-out breath, one should re-establish the mind in the present reality. The distracted mind becomes collected again."
+        },
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 36484,
+          "endMs": 42285,
+          "paliMm": "အတိဝိယ ဥပကာရော ဥပဒေသော! ဧဝံ ဘာဝိတာ သတိ ကာယကမ္မဉ္စ ဝစီကမ္မဉ္စ ပရိသုဒ္ဓံ ကရောတိ။",
+          "paliRoman": "Ativiya upakāro upadeso! Evaṁ bhāvitā sati kāyakammañca vacīkammañca parisuddhaṁ karoti.",
+          "meaningMm": "အလွန်အကျိုးများသော အဆုံးအမပါပေတည်း! ဤသို့ ပွားများအပ်သော သတိသည် ကိုယ်အမူအရာနှင့် နှုတ်အမူအရာကို စင်ကြယ်စေ၏။",
+          "meaningEn": "Most helpful instruction! Mindfulness cultivated in this way purifies both bodily and verbal action."
+        },
+        {
+          "speakerId": "sumedha",
+          "speakerMm": "အရှင်သုမေဓာ",
+          "speakerRoman": "Sumedha",
+          "startMs": 42285,
+          "endMs": 49917,
+          "paliMm": "အာမ၊ အာဝုသော။ ယတ္ထ သတိ ဥပဋ္ဌိတာ ဟောတိ၊ တတ္ထ ပညာပိ ဥပ္ပဇ္ဇတိ။ တသ္မာ သတိ သဗ္ဗတ္ထ ပတ္ထိတဗ္ဗာ။",
+          "paliRoman": "Āma, āvuso. Yattha sati upaṭṭhitā hoti, tattha paññāpi uppajjati. Tasmā sati sabbattha patthitabbā.",
+          "meaningMm": "မှန်ပါ၏ ငါ့ရှင်။ သတိတည်ရှိရာအရပ်၌ ပညာသည်လည်း ဖြစ်ပေါ်လာ၏။ ထို့ကြောင့် သတိကို နေရာတိုင်း၌ အလိုရှိအပ်၏။",
+          "meaningEn": "Yes, friend. Wherever mindfulness is established, wisdom also arises. Therefore, mindfulness is desirable everywhere."
+        },
+        {
+          "speakerId": "ananda",
+          "speakerMm": "အရှင်အာနန္ဒာ",
+          "speakerRoman": "Ānanda",
+          "startMs": 49917,
+          "endMs": 56411,
+          "paliMm": "သာဓု၊ သာဓု! အဇ္ဇတော ပဋ္ဌာယ မယံ သတိသမ္ပဇညေန ဝိဟရေယျာမ။ သဗ္ဗေသံ ဓမ္မစက္ခုံ ဥပ္ပဇ္ဇတု။",
+          "paliRoman": "Sādhu, sādhu! Ajjato paṭṭhāya mayaṁ satisampajaññena vihareyyāma. Sabbesaṁ dhammacakkhuṁ uppajjatu.",
+          "meaningMm": "သာဓု၊ သာဓု! ယနေ့မှစ၍ ကျွန်ုပ်တို့သည် သတိသမ္ပဇညဖြင့် နေထိုင်ကြပါစို့။ အားလုံး၌ တရားမျက်စိ ပွင့်လင်းကြပါစေ။",
+          "meaningEn": "Well said! From today onward, may we dwell with mindfulness and clear comprehension. May the eye of Dhamma arise in all."
+        }
+      ],
+      "vocab": [
+        {
+          "paliMm": "အပ္ပမာဒ",
+          "paliRoman": "appamāda",
+          "meaningMm": "မမေ့မလျော့ခြင်း",
+          "meaningEn": "heedfulness, diligence",
+          "linkedCategoryId": "nouns"
+        },
+        {
+          "paliMm": "သတိသမ္ပဇည",
+          "paliRoman": "satisampajañña",
+          "meaningMm": "သတိနှင့် ဆင်ခြင်ဉာဏ်",
+          "meaningEn": "mindfulness and clear comprehension",
+          "linkedCategoryId": "compounds"
+        },
+        {
+          "paliMm": "အဿာသပဿာသ",
+          "paliRoman": "assāsapassāsa",
+          "meaningMm": "ဝင်လေထွက်လေ",
+          "meaningEn": "in-breath and out-breath",
+          "linkedCategoryId": "compounds"
+        },
+        {
+          "paliMm": "ပစ္စုပ္ပန္န",
+          "paliRoman": "paccuppanna",
+          "meaningMm": "ပစ္စုပ္ပန် / ယခုလက်ရှိ",
+          "meaningEn": "present, currently arisen",
+          "linkedCategoryId": "adjectives"
+        },
+        {
+          "paliMm": "ဝိက္ခိတ္တစိတ္တ",
+          "paliRoman": "vikkhittacitta",
+          "meaningMm": "ပျံ့လွင့်သောစိတ်",
+          "meaningEn": "distracted mind",
+          "linkedCategoryId": "compounds"
+        },
+        {
+          "paliMm": "သမာဟိတ",
+          "paliRoman": "samāhita",
+          "meaningMm": "တည်ကြည်သော",
+          "meaningEn": "collected, concentrated",
+          "linkedCategoryId": "adjectives"
+        }
+      ],
+      "quiz": [
+        {
+          "questionMm": "စိတ်သည် အတိတ်၊ အနာဂတ်သို့ ပျံ့လွင့်သွားသောအခါ ဘာကို မှတ်သား၍ ပစ္စုပ္ပန်သို့ ပြန်ခေါ်သင့်သနည်း။",
+          "questionEn": "When the mind wanders to past or future, what should one notice to return to the present?",
+          "optionsMm": [
+            "ဝင်လေထွက်လေ (Assāsapassāsaṁ)",
+            "အသံများ (Sadde)",
+            "အတိတ်အမှတ်တရများ (Atītasaññā)"
+          ],
+          "optionsEn": [
+            "In-and-out breath (Assāsapassāsaṁ)",
+            "External sounds (Sadde)",
+            "Past memories (Atītasaññā)"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "\"ဧကံ အဿာသပဿာသံ သလ္လက္ခေတွာ ပစ္စုပ္ပန္နဓမ္မေ စိတ္တံ ပတိဋ္ဌာပေတဗ္ဗံ\"။",
+          "explanationEn": "Noticing a single in-and-out breath, re-establish the mind in the present."
+        },
+        {
+          "questionMm": "သတိတည်ရှိရာအရပ်၌ အဘယ်တရားသည်လည်း ဖြစ်ပေါ်လာသနည်း။",
+          "questionEn": "What also arises wherever mindfulness is established?",
+          "optionsMm": [
+            "လောဘ (Lobha)",
+            "ပညာ (Paññā)",
+            "ကောဓ (Kodha)"
+          ],
+          "optionsEn": [
+            "Greed (Lobha)",
+            "Wisdom (Paññā)",
+            "Anger (Kodha)"
+          ],
+          "correctIndex": 1,
+          "explanationMm": "\"ယတ္ထ သတိ ဥပဋ္ဌိတာ ဟောတိ၊ တတ္ထ ပညာပိ ဥပ္ပဇ္ဇတိ\" (သတိတည်ရာ၌ ပညာလည်း ဖြစ်၏)။",
+          "explanationEn": "\"Yattha sati upaṭṭhitā hoti, tattha paññāpi uppajjati\" — where mindfulness is established, wisdom arises."
+        },
+        {
+          "questionMm": "\"အပ္ပမာဒ\" ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။",
+          "questionEn": "What does \"appamāda\" mean?",
+          "optionsMm": [
+            "မမေ့မလျော့ခြင်း (Heedfulness)",
+            "မေ့လျော့ခြင်း (Negligence)",
+            "အိပ်ငိုက်ခြင်း (Drowsiness)"
+          ],
+          "optionsEn": [
+            "Heedfulness / diligence",
+            "Negligence",
+            "Drowsiness"
+          ],
+          "correctIndex": 0,
+          "explanationMm": "အပ္ပမာဒ ဆိုသည်မှာ မမေ့မလျော့ သတိနှင့်နေခြင်း ဖြစ်ပါသည်။",
+          "explanationEn": "Appamāda means heedfulness or diligence."
+        }
+      ],
+      "audioBytes": 460210,
+      "audioSha256": "3b6edf31f7bdea921b337538c220c752a032c0f9671f405805da910839709bfc",
+      "voiceType": "ai"
+    }
+  ]
+}

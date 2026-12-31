@@ -5,6 +5,7 @@ import '../main.dart' show AppLanguage;
 import '../services/learning_stats_service.dart';
 import '../widgets/language_mode_switcher.dart';
 import 'detail_content_screen.dart';
+import 'gatha_practice_hub_screen.dart';
 
 // SubCategory Grid Screen
 class SubCategoryScreen extends StatefulWidget {
@@ -208,11 +209,24 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
           : Icons.edit_note_rounded;
     }
 
-    // 7. Proverbs
+    // 7. Proverbs & Gāthā Composition
     if (catId == 'pali_proverbs') {
       if (text.contains('dhammapada')) return Icons.temple_buddhist_rounded;
       if (text.contains('lokan')) return Icons.format_quote_rounded;
       return Icons.auto_awesome_rounded;
+    }
+
+    if (catId == 'pali_gatha_composition') {
+      if (text.contains('lahu') || text.contains('garu')) {
+        return Icons.graphic_eq_rounded;
+      }
+      if (text.contains('gaṇa') || text.contains('gana')) {
+        return Icons.grid_view_rounded;
+      }
+      if (text.contains('yati') || text.contains('caesura')) {
+        return Icons.rule_rounded;
+      }
+      return Icons.history_edu_rounded;
     }
 
     // 8. Everyday Phrases
@@ -377,7 +391,8 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
 
     final showPatternLevels =
         (widget.category.id == 'conversation_patterns' ||
-            widget.category.id == 'pali_sentence_writing') &&
+            widget.category.id == 'pali_sentence_writing' ||
+            widget.category.id == 'pali_gatha_composition') &&
         widget.levelFilter == null &&
         widget.category.subCategories.isNotEmpty;
     final visibleSubCategories = widget.levelFilter == null
@@ -393,6 +408,25 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
               (isMm ? widget.category.titleMm : widget.category.titleEn),
         ),
         actions: [
+          if (widget.category.id == 'pali_gatha_composition')
+            IconButton(
+              key: const Key('gatha_hub_appbar_action'),
+              tooltip: isMm
+                  ? 'ဂါထာစီ ဂိမ်းနှင့် လေ့ကျင့်ခန်း'
+                  : 'Gāthā Practice & Games',
+              icon: const Icon(Icons.sports_esports_rounded),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => GathaPracticeHubScreen(
+                      currentLang: _currentLang,
+                      onLanguageToggle: _toggleLanguage,
+                    ),
+                  ),
+                );
+              },
+            ),
           LanguageModeSwitcher(
             currentLang: _currentLang,
             onLanguageToggle: _toggleLanguage,
@@ -565,15 +599,20 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
     final advanced = all.where((s) => s.level == 'advanced').toList();
 
     final isWriting = widget.category.id == 'pali_sentence_writing';
+    final isGatha = widget.category.id == 'pali_gatha_composition';
     final levels = [
       (
         id: 'beginner',
         titleMm: 'အခြေခံ',
         titleEn: 'Beginner',
-        subtitleMm: isWriting
+        subtitleMm: isGatha
+            ? 'အခြေခံ ဆန်းနှင့် ဂါထာစီကုံးနည်း (${beginner.length} ခန်း)'
+            : isWriting
             ? 'အခြေခံ ပါဠိဝါကျရေးနည်း (${beginner.length} ခန်း)'
             : 'အခြေခံ ပါဠိစကားပြောပုံစံများ (${beginner.length} ခန်း)',
-        subtitleEn: isWriting
+        subtitleEn: isGatha
+            ? 'Foundations of Lahu/Garu, Gaṇas & Pathyāvatta (${beginner.length} lessons)'
+            : isWriting
             ? 'Basic Pāḷi sentence writing (${beginner.length} lessons)'
             : 'Essential Pāḷi conversation patterns (${beginner.length} lessons)',
         icon: Icons.looks_one_rounded,
@@ -585,12 +624,16 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
         titleEn: 'Intermediate',
         subtitleMm: intermediate.isEmpty
             ? 'မကြာမီ ထည့်သွင်းပါမည်'
-            : (isWriting
+            : (isGatha
+                  ? 'အလယ်အလတ် သမဝုတ္တိဆန်း ဂါထာများ (${intermediate.length} ခန်း)'
+                  : isWriting
                   ? 'အလယ်အလတ် ပါဠိဝါကျရေးနည်း (${intermediate.length} ခန်း)'
                   : 'အလယ်အလတ် စကားပြောပုံစံများ (${intermediate.length} ခန်း)'),
         subtitleEn: intermediate.isEmpty
             ? 'Coming soon'
-            : (isWriting
+            : (isGatha
+                  ? 'Classical syllable meters: 11 to 19 syllables (${intermediate.length} lessons)'
+                  : isWriting
                   ? 'Intermediate sentence writing (${intermediate.length} lessons)'
                   : 'Intermediate patterns (${intermediate.length} lessons)'),
         icon: Icons.looks_two_rounded,
@@ -602,12 +645,16 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
         titleEn: 'Advanced',
         subtitleMm: advanced.isEmpty
             ? 'မကြာမီ ထည့်သွင်းပါမည်'
-            : (isWriting
+            : (isGatha
+                  ? 'မတြာဆန်းများ — အရိယာ၊ ဂီတိ၊ ဝေတာလီ (${advanced.length} ခန်း)'
+                  : isWriting
                   ? 'အဆင့်မြင့် ပါဠိဝါကျရေးနည်း (${advanced.length} ခန်း)'
                   : 'အဆင့်မြင့် စကားပြောပုံစံများ (${advanced.length} ခန်း)'),
         subtitleEn: advanced.isEmpty
             ? 'Coming soon'
-            : (isWriting
+            : (isGatha
+                  ? 'Mattāvutti metres: Ariyā, Gīti & Vetālīya (${advanced.length} lessons)'
+                  : isWriting
                   ? 'Advanced sentence writing (${advanced.length} lessons)'
                   : 'Advanced patterns (${advanced.length} lessons)'),
         icon: Icons.looks_3_rounded,
@@ -615,12 +662,80 @@ class _SubCategoryScreenState extends State<SubCategoryScreen> {
       ),
     ];
 
+    final totalCount = levels.length + (isGatha ? 1 : 0);
+
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: levels.length,
+      itemCount: totalCount,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
-        final lvl = levels[index];
+        if (isGatha && index == 0) {
+          return Card(
+            key: const Key('gatha_practice_hub_card'),
+            elevation: 2,
+            color: colors.primaryContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: BorderSide(
+                color: colors.primary.withValues(alpha: 0.35),
+              ),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
+              leading: Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  Icons.sports_esports_rounded,
+                  size: 28,
+                  color: colors.primary,
+                ),
+              ),
+              title: Text(
+                isMm
+                    ? 'ဂါထာစီ ဂိမ်းနှင့် လေ့ကျင့်ခန်း'
+                    : 'Gāthā Practice & Games',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17,
+                ),
+              ),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  isMm
+                      ? 'ဂိမ်း ၄ မျိုး + ကိုယ်ပိုင် ဂါထာစီ စတူဒီယို (Live ဆန်းစစ်စက်)'
+                      : '4 Interactive Games + Live Gāthā Composer Studio',
+                  style: TextStyle(color: colors.onPrimaryContainer),
+                ),
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 18,
+                color: colors.primary,
+              ),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => GathaPracticeHubScreen(
+                      currentLang: _currentLang,
+                      onLanguageToggle: _toggleLanguage,
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        }
+        final lvl = levels[isGatha ? index - 1 : index];
         return Card(
           elevation: 1.5,
           shape: RoundedRectangleBorder(

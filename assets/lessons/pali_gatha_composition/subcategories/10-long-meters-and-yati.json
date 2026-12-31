@@ -1,0 +1,27 @@
+{
+  "titleMm": "အဆင့် ၁၀ — ဂါထာကြီးများနှင့် ယတိ (မာလိနီ ၁၅၊ သဒ္ဒူလဝိက္ကီဠိတ ၁၉၊ သဒ္ဓရာ ၂၁)",
+  "titleEn": "Step 10 — Long Metres & Yati (Mālinī 15, Saddūlavikkīḷita 19, Saddharā 21)",
+  "level": "intermediate",
+  "descriptionMm": "ဂါထာကြီးများတွင် ဂိုဏ်းစဉ်မှန်ကန်ရုံသာမက **ယတိ (Yati — အသံဖြတ်နေရာ)** ကိုပါ စနစ်တကျ ထားရှိရမည်။\n\n၁။ မာလိနီဂါထာ (Mālinī — ၁၅ လုံး)\n• ဂိုဏ်းစဉ်: န - န - မ - ယ - ယ\n• ပုံစံ: - - - | - - - | + + + | - + + | - + +\n• ယတိ: ၈ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ် (8 + 7)။\n\n၂။ သဒ္ဒူလဝိက္ကီဠိတဂါထာ (Saddūlavikkīḷita — ၁၉ လုံး)\n• ဂိုဏ်းစဉ်: မ - သ - ဇ - သ - တ - တ - ဂ\n• ပုံစံ: + + + | - - + | - + - | - - + | + + - | + + - | +\n• ယတိ: ၁၂ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ် (12 + 7)။\n\n၃။ သဒ္ဓရာဂါထာ (Saddharā — ၂၁ လုံး)\n• ဂိုဏ်းစဉ်: မ - ရ - ဘ - န - ယ - ယ - ယ\n• ပုံစံ: + + + | + - + | + - - | - - - | - + + | - + + | - + +\n• ယတိ: ၇ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ် (7 + 7 + 7)။\n• ပရိတ်ကြီး နတ်ပင့်ဂါထာ ('ယေ သန္တာ သန္တစိတ္တာ...') သည် သဒ္ဓရာ ၂၁ လုံးဖွဲ့ ဂါထာဖြစ်သည်။",
+  "descriptionEn": "Longer classical metres combine strict Gaṇa sequences with prescribed pauses (Yati):\n\n1. Mālinī (15 syllables — Na, Na, Ma, Ya, Ya)\n• Pattern: - - - | - - - | + + + | - + + | - + +\n• Yati: 8 + 7.\n\n2. Saddūlavikkīḷita (19 syllables — Ma, Sa, Ja, Sa, Ta, Ta, Ga)\n• Pattern: + + + | - - + | - + - | - - + | + + - | + + - | +\n• Yati: 12 + 7.\n\n3. Saddharā (21 syllables — Ma, Ra, Bha, Na, Ya, Ya, Ya)\n• Pattern: + + + | + - + | + - - | - - - | - + + | - + + | - + +\n• Yati: 7 + 7 + 7 (used in the famous Paritta invitation verse 'Ye santā santacittā...').",
+  "vocabList": [
+    {
+      "paliMm": "ယေ သန္တာ သန္တစိတ္တာ၊ တိသရဏ သရဏာ၊ ဧတ္ထ လောကန္တရေ ဝါ။\nဘုမ္မာ ဘုမ္မာ စ ဒေဝါ၊ ဂုဏဂဏ ဂဟဏာ၊ ဗျာဝဋာ သဗ္ဗကာလံ။",
+      "paliRoman": "Ye santā santacittā, tisaraṇa saraṇā, ettha lokantare vā.\nBhummā bhummā ca devā, guṇagaṇa gahaṇā, byāvaṭā sabbakālaṃ.",
+      "translateMm": "သဒ္ဓရာဂါထာ ၂၁ လုံးဖွဲ့ (ပရိတ်ကြီး) — မ(+++) ရ(+-+) ဘ(+--) န(---) ယ(-++) ယ(-++) ယ(-++) | ယတိ ၇ + ၇ + ၇။",
+      "translateEn": "Saddharā 21-syllable verse (Paritta): Ma-Ra-Bha-Na-Ya-Ya-Ya with Yati at 7 + 7 + 7."
+    },
+    {
+      "paliMm": "မာလိနီ (၁၅ လုံး) — န - န - မ - ယ - ယ (ယတိ ၈ + ၇)",
+      "paliRoman": "Mālinī (15 syllables) — Na-Na-Ma-Ya-Ya (Yati 8 + 7)",
+      "translateMm": "ရှေ့ ၆ လုံးလုံး လဟု (- - - - - -) ဖြင့် သွက်လက်စွာစတင်ပြီး မ-ယ-ယ ဖြင့် ခမ်းနားစွာ အဆုံးသတ်သည်။",
+      "translateEn": "Opens briskly with six light syllables (- - - - - -) and concludes solemnly with Ma-Ya-Ya."
+    },
+    {
+      "paliMm": "သဒ္ဒူလဝိက္ကီဠိတ (၁၉ လုံး) — မ - သ - ဇ - သ - တ - တ - ဂ (ယတိ ၁၂ + ၇)",
+      "paliRoman": "Saddūlavikkīḷita (19 syllables) — Ma-Sa-Ja-Sa-Ta-Ta-Ga (Yati 12 + 7)",
+      "translateMm": "၁၂ လုံးမြောက်၌ ယတိဖြတ်၍ ခမ်းနားစွာ ရွတ်ဖတ်ရသော ၁၉ လုံးဖွဲ့ ဂါထာကြီးဖြစ်သည်။",
+      "translateEn": "A majestic 19-syllable metre pausing after the 12th syllable."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "titleMm": "အဆင့် ၁၃ — ဝေတာလီမျိုးနှင့် မတ္တာသမက",
+  "titleEn": "Step 13 — Vetālīya Family & Mattāsamaka Metres",
+  "level": "advanced",
+  "descriptionMm": "ဝေတာလီမျိုး (Vetālīya) သည် အစပိုင်းကို မတြာဖြင့် ရေတွက်ပြီး အဆုံးပိုင်းကို သတ်မှတ်ဂိုဏ်းဖြင့် ပိတ်သော အလွန်သာယာသည့် မတြာဆန်းဖြစ်သည်။ ဓမ္မပဒနှင့် သင်္ဂဟကျမ်းတို့တွင် ထင်ရှားစွာ တွေ့ရသည်။\n\n၁။ ဝေတာလီဂါထာ (Vetālīya) —\n• ဝိသမပါဒ (၁၊ ၃): အစ **၆ မတြာ** + အဆုံး **ရ-ဂိုဏ်း (+ - +) + လဟု (-) + ဂရု (+)** (= စုစုပေါင်း ၁၄ မတြာ)။\n• သမပါဒ (၂၊ ၄): အစ **၈ မတြာ** + အဆုံး **ရ-ဂိုဏ်း (+ - +) + လဟု (-) + ဂရု (+)** (= စုစုပေါင်း ၁၆ မတြာ)။\n• သမပါဒအစ၌ လဟု (-) ၆ လုံး ဆက်တိုက် မနေရ။\n\n၂။ ဩပစ္ဆန္ဒသက (Opacchandasaka) —\n• ဝိသမအစ ၆ မတြာ၊ သမအစ ၈ မတြာနောင် **ရ-ဂိုဏ်း (+ - +) + ယ-ဂိုဏ်း (- + +)** ဖြင့် အဆုံးသတ်သည်။\n\n၃။ အပရန္တိကာ နှင့် စာရုဟာသိနီ —\n• အပရန္တိကာ: ၄ ပါဒလုံး အစ ၈ မတြာ + ရ, လ, ဂ (ဝေတာလီ သမပါဒပုံစံ ၄ ပါဒလုံး)။\n• စာရုဟာသိနီ: ၄ ပါဒလုံး အစ ၆ မတြာ + ရ, လ, ဂ (ဝေတာလီ ဝိသမပါဒပုံစံ ၄ ပါဒလုံး)။\n\n၄။ မတ္တာသမက (Mattāsamaka) —\n• ပါဒတိုင်း၌ ၁၆ မတြာ (၄ မတြာ × ၄ ဂိုဏ်း) ရှိပြီး ၉ မတြာမြောက် လဟု (-)၊ အဆုံး ဂရု (+) ဖြစ်သည်။ (ဥပမာ- အစလဓိတိသည် ပါဒတိုင်း လဟု ၁၆ လုံးချည်း ဖြစ်သည်)။",
+  "descriptionEn": "The Vetālīya family combines a mora-counted opening with a fixed syllabic cadence:\n\n1. Vetālīya\n• Odd pādas (1 & 3): 6 mattā opening + Ra (+ - +) + Lahu (-) + Garu (+) [14 mattā total].\n• Even pādas (2 & 4): 8 mattā opening (no 6 consecutive lahus) + Ra (+ - +) + Lahu (-) + Garu (+) [16 mattā total].\n\n2. Opacchandasaka\n• Same 6/8 mattā openings, ending with Ra (+ - +) + Ya (- + +).\n\n3. Aparantikā & Cāruhāsinī\n• Aparantikā: all 4 pādas use the 8-mattā opening + Ra-La-Ga.\n• Cāruhāsinī: all 4 pādas use the 6-mattā opening + Ra-La-Ga.\n\n4. Mattāsamaka\n• Every pāda has 16 mattā (four 4-mattā groups), with the 9th mattā light (-) and final syllable heavy (+).",
+  "vocabList": [
+    {
+      "paliMm": "ဥဒကံ ဟိ နယန္တိ နေတ္တိကာ၊ ဥသုကာရာ နမယန္တိ တေဇနံ။\nဒါရုံ နမယန္တိ တစ္ဆကာ၊ အတ္တာနံ ဒမယန္တိ ပဏ္ဍိတာ။",
+      "paliRoman": "Udakaṃ hi nayanti nettikā, usukārā namayanti tejanaṃ.\nDāruṃ namayanti tacchakā, attānaṃ damayanti paṇḍitā.",
+      "translateMm": "ဝေတာလီဂါထာ (ဓမ္မပဒ-၈၀) — ပါဒ(၁) ဥ-ဒ-ကံ-ဟိ-န (၆ မတြာ) | ယန်-တိ-နေတ် (+-+ ရ) | တိ-ကာ (-+ လဂ) | ပါဒ(၂) ဥ-သု-ကာ-ရာ-န-မ (၈ မတြာ) | ယန်-တိ-တေ (+-+ ရ) | ဇ-နံ (-+ လဂ)။",
+      "translateEn": "Vetālīya (Dhammapada 80): Odd pādas 6 mattā + Ra-La-Ga; even pādas 8 mattā + Ra-La-Ga."
+    },
+    {
+      "paliMm": "ယော ဥပ္ပတိတံ ဝိနေတိ ကောဓံ၊ ဝိသဋံ သပ္ပဝိသံဝ ဩသဓေဟိ။\nသော ဘိက္ခု ဇဟာတိ ဩရပါရံ၊ ဥရဂေါ ဇိဏ္ဏမိဝတ္တစံ ပုရာဏံ။",
+      "paliRoman": "Yo uppatitaṃ vineti kodhaṃ, visaṭaṃ sappavisaṃva osadhehi.\nSo bhikkhu jahāti orapāraṃ, urago jiṇṇamivattacaṃ purāṇaṃ.",
+      "translateMm": "ဩပစ္ဆန္ဒသကဂါထာ (သုတ္တနိပါတ) — ၆/၈ မတြာအစနောင် ရ-ဂိုဏ်း (+ - +) နှင့် ယ-ဂိုဏ်း (- + +) ဖြင့် ပိတ်ထားသည်။",
+      "translateEn": "Opacchandasaka (Suttanipāta): 6/8 mattā opening followed by Ra (+ - +) + Ya (- + +)."
+    },
+    {
+      "paliMm": "ပဋိသန္ဓိ ဘဝင်္ဂဝီထိယော၊ စုတိစေဟ တထာ ဘဝန္တရေ။\nပုန သန္ဓိ ဘဝင်္ဂ မိစ္စယံ၊ ပရိဝတ္တတိ စိတ္တသန္တတိ။",
+      "paliRoman": "Paṭisandhi bhavaṅgavīthiyo, cuticeha tathā bhavantare.\nPuna sandhi bhavaṅga miccayaṃ, parivattati cittasantati.",
+      "translateMm": "စာရုဟာသိနီဂါထာ (သင်္ဂဟ) — ၄ ပါဒလုံး အစ ၆ မတြာ + ရ, လ, ဂ ဖွဲ့စည်းထားသည်။",
+      "translateEn": "Cāruhāsinī (Abhidhammatthasaṅgaha): all 4 pādas have 6 mattā opening + Ra-La-Ga."
+    }
+  ]
+}

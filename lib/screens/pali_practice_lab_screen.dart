@@ -36,6 +36,7 @@ class _PaliPracticeLabScreenState extends State<PaliPracticeLabScreen> {
     'conversation_patterns',
     'pali_stories',
     'pali_proverbs',
+    'pali_gatha_composition',
   };
 
   List<VocabItem> _collectStudyVocab() {

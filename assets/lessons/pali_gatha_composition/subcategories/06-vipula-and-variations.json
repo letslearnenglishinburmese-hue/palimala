@@ -1,0 +1,33 @@
+{
+  "titleMm": "အဆင့် ၆ — ဝိပုလာဂါထာ ၇ မျိုး၊ ဝိပရီတပထျာဝတ္တနှင့် သာမညဂါထာ",
+  "titleEn": "Step 6 — Vipulā Variations, Viparītapathyāvatta & Sāmañña Gāthā",
+  "level": "intermediate",
+  "descriptionMm": "ပထျာဝတ္တလက္ခဏာကို အခြေခံ၍ ဝိသမပါဒ (ပါဒ ၁ နှင့် ၃) ၏ အက္ခရာ ၅-၆-၇ ၌ ယ-ဂိုဏ်း (- + +) အစား ကျန် ၇ ဂိုဏ်းထဲမှ တစ်ဂိုဏ်းဂိုဏ်း ဝင်ရောက်လာလျှင် **ဝိပုလာဂါထာ (Vipulā)** ဟု ခေါ်သည်။ သမပါဒ (၂၊ ၄) တွင် ဇ-ဂိုဏ်း (- + -) မူရင်းအတိုင်း ရှိရမည်။\n\nဝိပုလာ ၇ မျိုး (ဝိသမပါဒ ၅-၆-၇ နေရာ) —\n၁။ မ-ကာရဝိပုလာ: + + + (မ)\n၂။ န-ကာရဝိပုလာ: - - - (န)\n၃။ ဘ-ကာရဝိပုလာ: + - - (ဘ)\n၄။ ဇ-ကာရဝိပုလာ: - + - (ဇ)\n၅။ သ-ကာရဝိပုလာ: - - + (သ)\n၆။ ရ-ကာရဝိပုလာ: + - + (ရ)\n၇။ တ-ကာရဝိပုလာ: + + - (တ)\n\nအမည်ပေးပုံ —\n• ပထမပါဒ၌သာ ဝင်လျှင် 'ပထမ ___-ကာရဝိပုလာ'၊ တတိယပါဒ၌သာ ဝင်လျှင် 'တတိယ ___-ကာရဝိပုလာ'။\n• ပထမနှင့် တတိယ နှစ်ပါဒလုံး တူညီစွာဝင်လျှင် ပိင်္ဂလနည်းအရ ဝိပုလာ (ဥပမာ- ဘ-ကာရဝိပုလာ)၊ ၄ ပါဒလုံးဝင်လျှင် သေတဝဝိပုလာ။\n• ပထမနှင့် တတိယ၌ မတူညီသော ဝိပုလာ ၂ မျိုး ရောနေလျှင် **သံကိဏ္ဏဝိပုလာ** ဟု ခေါ်သည်။\n\nဝိပရီတပထျာဝတ္တ — ဝိသမပါဒ (၁၊ ၃) ၌ ဇ-ဂိုဏ်း (- + -) နှင့် သမပါဒ (၂၊ ၄) ၌ ယ-ဂိုဏ်း (- + +) ပြောင်းပြန်ဖြစ်နေသော ဂါထာ။\n\nသာမညဂါထာ — ဆန်းလက္ခဏာတစ်ခုခုနှင့် အတိအကျမကိုက်ညီသော ပိဋကတ်တော်လာ ဂါထာများကို သာမညဂါထာ (Gāthā) ဟု ခေါ်သည်။",
+  "descriptionEn": "When syllables 5–7 of odd pādas (1 or 3) replace Ya (- + +) with one of the other 7 Gaṇas while even pādas keep Ja (- + -), the verse is a Vipulā:\n\n1. Ma-vipulā (+ + +)\n2. Na-vipulā (- - -)\n3. Bha-vipulā (+ - -)\n4. Ja-vipulā (- + -)\n5. Sa-vipulā (- - +)\n6. Ra-vipulā (+ - +)\n7. Ta-vipulā (+ + -)\n\n• If only pāda 1 has it → Paṭhama-vipulā; only pāda 3 → Tatiya-vipulā; both 1 & 3 → Piṅgala-vipulā; all 4 → Setava-vipulā; mixed in 1 & 3 → Saṅkiṇṇa-vipulā.\n• Viparītapathyāvatta reverses Pathyāvatta: Ja (- + -) in odd pādas, Ya (- + +) in even pādas.\n• Sāmañña Gāthā: verses not matching a named Vatta pattern.",
+  "vocabList": [
+    {
+      "paliMm": "ခန္တီ စ သောဝစဿတာ၊ သမဏာနဉ္စ ဒဿနံ။\nကာလေန ဓမ္မသာကစ္ဆာ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+      "paliRoman": "Khantī ca sovacassatā, samaṇānañca dassanaṃ.\nKālena dhammasākacchā, etaṃ maṅgalamuttamaṃ.",
+      "translateMm": "ပထမ ဇ-ကာရဝိပုလာ (မင်္ဂလသုတ်) — ပါဒ(၁) ၅-၆-၇: ဝ-စသ်-သ (-+- ဇ-ဂိုဏ်း) ဝင်နေသည်။",
+      "translateEn": "Paṭhama Ja-kāravipulā (Maṅgalasutta) — Pāda 1 syllables 5–7 form Ja (- + -): va-cas-sa."
+    },
+    {
+      "paliMm": "သမ္မာသမ္ဗုဒ္ဓမတုလံ၊ သသဒ္ဓမ္မဂဏုတ္တမံ။\nအဘိဝါဒိယ ဘာသိဿံ၊ အဘိဓမ္မတ္ထသင်္ဂဟံ။",
+      "paliRoman": "Sammāsambuddhamatulaṃ, sasaddhammagaṇuttamaṃ.\nAbhivādiya bhāsissaṃ, abhidhammatthasaṅgahaṃ.",
+      "translateMm": "ပထမ န-ကာရဝိပုလာ (သင်္ဂဟ ပဏာမ) — ပါဒ(၁) ၅-၆-၇: ဓ-မ-တု (--- န-ဂိုဏ်း)။",
+      "translateEn": "Paṭhama Na-kāravipulā (Abhidhammatthasaṅgaha) — Pāda 1 syllables 5–7 form Na (- - -): dha-ma-tu."
+    },
+    {
+      "paliMm": "သာ မာဂဓီ မူလဘာသာ၊ နရာ ယာယာဒိကပ္ပိကာ။\nဗြဟ္မာနော စဿုတာလာပါ၊ သမ္ဗုဒ္ဓါ စာပိ ဘာသရေ။",
+      "paliRoman": "Sā māgadhī mūlabhāsā, narā yāyādikappikā.\nBrahmāno cassutālāpā, sambuddhā cāpi bhāsare.",
+      "translateMm": "ပထမ ရ-ကာရဝိပုလာ — ပါဒ(၁) ၅-၆-၇: မူ-လ-ဘာ (+-+ ရ-ဂိုဏ်း)။",
+      "translateEn": "Paṭhama Ra-kāravipulā — Pāda 1 syllables 5–7 form Ra (+ - +): mū-la-bhā."
+    },
+    {
+      "paliMm": "ကာယကမ္မံ သုစိ နေသံ၊ ဝစီကမ္မဉ္စ တာဒိသံ။\nမနောကမ္မံ သုစိ နေသံ၊ တေန မေ သမဏာ ပိယာ။",
+      "paliRoman": "Kāyakammaṃ suci nesaṃ, vacīkammañca tādisaṃ.\nManokammaṃ suci nesaṃ, tena me samaṇā piyā.",
+      "translateMm": "ပိင်္ဂလ သ-ကာရဝိပုလာ (ထေရီဂါထာ) — ပါဒ ၁ နှင့် ၃ နှစ်ခုလုံး၌ သု-စိ-နေ (--+ သ-ဂိုဏ်း) ဝင်နေသည်။",
+      "translateEn": "Piṅgala Sa-kāravipulā (Therīgāthā) — both pādas 1 & 3 have Sa (- - +): su-ci-ne."
+    }
+  ]
+}

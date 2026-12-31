@@ -132,6 +132,7 @@ class PaliGameLevelEngine {
     'pali_proverbs',
     'pali_stories',
     'pali_sentence_writing',
+    'pali_gatha_composition',
   };
 
   static const Set<String> _beginnerCategoryIds = {

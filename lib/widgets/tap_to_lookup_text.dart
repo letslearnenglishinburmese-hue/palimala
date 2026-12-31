@@ -211,7 +211,8 @@ class TapToLookupPaliText extends StatefulWidget {
     for (final category in AppDataRepository.categories) {
       if (category.id == 'pali_stories' ||
           category.id == 'dialogues' ||
-          category.id == 'pali_proverbs') {
+          category.id == 'pali_proverbs' ||
+          category.id == 'pali_gatha_composition') {
         continue;
       }
       for (final sub in category.subCategories) {
@@ -294,7 +295,8 @@ class _TapToLookupPaliTextState extends State<TapToLookupPaliText> {
     for (final category in AppDataRepository.categories) {
       if (category.id == 'pali_stories' ||
           category.id == 'dialogues' ||
-          category.id == 'pali_proverbs') {
+          category.id == 'pali_proverbs' ||
+          category.id == 'pali_gatha_composition') {
         continue;
       }
       for (final sub in category.subCategories) {

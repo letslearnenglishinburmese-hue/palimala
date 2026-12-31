@@ -1,0 +1,21 @@
+{
+  "titleMm": "အဆင့် ၃ — ပါဒ ၄ ပါဒ ဖွဲ့စည်းပုံနှင့် ဝတ္တဂါထာ အခြေခံ",
+  "titleEn": "Step 3 — Four Pādas & Basic Vatta Metre (8 Syllables)",
+  "level": "beginner",
+  "descriptionMm": "ဂါထာတစ်ပုဒ်တွင် အများအားဖြင့် ပါဒ (စာကြောင်း) ၄ ပါဒ ပါဝင်သည်။\n• ပထမပါဒ (၁) နှင့် တတိယပါဒ (၃) ကို **ဝိသမပါဒ** (Odd pādas) ဟု ခေါ်သည်။\n• ဒုတိယပါဒ (၂) နှင့် စတုတ္ထပါဒ (၄) ကို **သမပါဒ** (Even pādas) ဟု ခေါ်သည်။\n\nဝဏ္ဏဆန်း ၃ အုပ်စု —\n၁။ သမဝုတ္တိ (Samavutta): ၄ ပါဒလုံး လက္ခဏာတူသည်။\n၂။ အဍ္ဎသမဝုတ္တိ (Addhasamavutta): ပါဒ ၁ နှင့် ၃ တူပြီး၊ ပါဒ ၂ နှင့် ၄ တူသည်။\n၃။ ဝိသမဝုတ္တိ (Visamavutta): ပါဒများ လက္ခဏာမတူညီကြပါ။\n\nဝတ္တဂါထာ (Vatta) အခြေခံလက္ခဏာ (ဝုတ္တောဒယ ဂါထာ-၁၁၆) —\nပါဒတိုင်း၌—\n၁။ အက္ခရာ ၈ လုံးစီ ရှိရမည်။\n၂။ ပထမအက္ခရာ (၁) နှင့် အဋ္ဌမအက္ခရာ (၈) သည် ဂရု (+) ဖြစ်စေ၊ လဟု (-) ဖြစ်စေ လွတ်လပ်သည်။\n၃။ အက္ခရာ ၂-၃-၄ တွင် သ-ဂိုဏ်း (- - +) နှင့် န-ဂိုဏ်း (- - -) မဖြစ်စေရ (အက္ခရာ ၂ နှင့် ၃ နှစ်လုံးလုံး လဟု မဖြစ်စေရ)။\n၄။ အက္ခရာ ၅-၆-၇ တွင် ယ-ဂိုဏ်း (- + +) ရှိရမည်။\n\nပုံစံချုပ် — × | [သ၊ န မှကြွင်းသော ၆ ဂိုဏ်း] | - + + (ယ) | ×\n\nဝုတ္တောဒယ သင်္ချာပရိယာယ် — ကျမ်းဂန်၌ အဏ္ဏဝ/သမုဒ္ဒ/သိန္ဓု (သမုဒ္ဒရာ) သည် ၄ ကိုလည်းကောင်း၊ ဣသု (မြား) သည် ၅ ကိုလည်းကောင်း၊ ရသ (အရသာ) သည် ၆ ကိုလည်းကောင်း ညွှန်ပြသည်။",
+  "descriptionEn": "A standard Pāḷi stanza consists of four pādas (lines): pādas 1 & 3 are odd (visama), and pādas 2 & 4 are even (sama).\n\nThree Classes of Syllable Metres —\n1. Samavutta: all 4 pādas share the same pattern.\n2. Addhasamavutta: pādas 1 & 3 match; pādas 2 & 4 match.\n3. Visamavutta: pādas vary in pattern.\n\nBasic Vatta Structure (Vuttodaya v. 116) —\nIn every 8-syllable pāda:\n• Syllable 1: free (+ or -)\n• Syllables 2–4: any Gaṇa EXCEPT Sa (- - +) and Na (- - -)\n• Syllables 5–7: Ya-gaṇa (- + +)\n• Syllable 8: free (+ or -)\n\nPattern: × | [Ma, Bha, Ya, Ja, Ra, or Ta] | - + + (Ya) | ×\n(In Vuttodaya, conventional number-words like aṇṇava/sindhu 'ocean' stand for 4, isu 'arrow' for 5, and rasa 'taste' for 6.)",
+  "vocabList": [
+    {
+      "paliMm": "နဋ္ဌက္ခရေသု ပါဒေသု၊ သ္နာဒိမှာ ယော'ဏ္ဏဝါ ဝတ္တံ။",
+      "paliRoman": "Naṭṭhakkharesu pādesu, snādimhā yo'ṇṇavā vattaṃ.",
+      "translateMm": "ဝုတ္တောဒယ ဂါထာ-၁၁၆: ၈ လုံးရှိသော ပါဒတို့၌ ပထမအက္ခရာနောင် သ-ဂိုဏ်း၊ န-ဂိုဏ်း မရှိဘဲ ၄ လုံး (အဏ္ဏဝ) နောင် ယ-ဂိုဏ်းရှိလျှင် ဝတ္တဂါထာ မည်၏။",
+      "translateEn": "Vuttodaya v. 116: In 8-syllable pādas, with neither Sa nor Na after the 1st syllable and Ya after the 4th, it is called Vatta."
+    },
+    {
+      "paliMm": "ကိဉ္စာပိ မြမ္မရဋ္ဌေ စ၊ ပေါရာဏေဟိ ကတာနေကာ။\nဆန္ဒာယတ္တာ ဗဟူ ဂန္ထာ၊ သဗ္ဗေသာနံ န သာမေန္တိ။",
+      "paliRoman": "Kiñcāpi mrammaraṭṭhe ca, porāṇehi katānekā.\nChandāyattā bahū ganthā, sabbesānaṃ na sāmenti.",
+      "translateMm": "ပါဒ ၄ ပါဒလုံး အက္ခရာ ၅-၆-၇ ၌ ယ-ဂိုဏ်း (- + +) ရှိသော ဝတ္တဂါထာ ဥပမာ။",
+      "translateEn": "Example of a pure Vatta stanza where all 4 pādas have Ya-gaṇa (- + +) at syllables 5–7."
+    }
+  ]
+}

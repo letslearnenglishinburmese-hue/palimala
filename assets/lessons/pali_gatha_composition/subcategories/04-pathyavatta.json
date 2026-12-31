@@ -1,0 +1,33 @@
+{
+  "titleMm": "အဆင့် ၄ — ပထျာဝတ္တဂါထာ စစ်ဆေးနည်းနှင့် စီကုံးနည်း",
+  "titleEn": "Step 4 — Pathyāvatta (Standard 8-Syllable Verse)",
+  "level": "beginner",
+  "descriptionMm": "ပါဠိပိဋကတ်တော်၊ ဓမ္မပဒနှင့် မင်္ဂလသုတ်တို့တွင် ၉၀% ခန့် အများဆုံးတွေ့ရသော ၈ လုံးဖွဲ့ ဂါထာဖြစ်သည်။ ဂါထာစတင်စီကုံးသူများအတွက် အလွယ်ကူဆုံးနှင့် အသုံးအဝင်ဆုံး ဆန်းဖြစ်သည်။\n\nပထျာဝတ္တ စည်းကမ်းချက် (ဝုတ္တောဒယ ဂါထာ-၁၁၇) —\n၁။ ပါဒတိုင်း၌ အက္ခရာ ၈ လုံးစီ ရှိရမည်။\n၂။ အက္ခရာ ၂-၃-၄ ၌ သ-ဂိုဏ်း (- - +) နှင့် န-ဂိုဏ်း (- - -) ရှောင်ရမည် (သမပါဒ၌ ရ-ဂိုဏ်း + - + လည်း ရှောင်လေ့ရှိသည်)။\n၃။ ဝိသမပါဒ (ပါဒ ၁ နှင့် ၃) ၏ အက္ခရာ ၅-၆-၇ သည် **ယ-ဂိုဏ်း (- + +)** ဖြစ်ရမည်။\n၄။ သမပါဒ (ပါဒ ၂ နှင့် ၄) ၏ အက္ခရာ ၅-၆-၇ သည် **ဇ-ဂိုဏ်း (- + -)** ဖြစ်ရမည်။\n၅။ အက္ခရာ ၁ နှင့် ၈ သည် ဂရု (+) ဖြစ်စေ၊ လဟု (-) ဖြစ်စေ ရသည်။\n\nပုံစံချုပ် —\n• ပါဒ (၁၊ ၃): × | [သ၊ န ရှောင်] | - + + (ယ) | ×\n• ပါဒ (၂၊ ၄): × | [သ၊ န ရှောင်] | - + - (ဇ) | ×",
+  "descriptionEn": "Pathyāvatta is the most frequent 8-syllable metre in Pāḷi literature (Dhammapada, Maṅgalasutta, Tipiṭaka) and the best metre for beginners to compose.\n\nRules (Vuttodaya v. 117: Samesu sindhuto jena, Pathyāvattaṃ pakittitaṃ) —\n1. Every pāda has 8 syllables.\n2. Syllables 2–4: avoid Sa (- - +) and Na (- - -).\n3. Odd pādas (1 & 3): syllables 5–7 MUST be Ya-gaṇa (- + +).\n4. Even pādas (2 & 4): syllables 5–7 MUST be Ja-gaṇa (- + -).\n5. Syllables 1 and 8 are free (+ or -).",
+  "vocabList": [
+    {
+      "paliMm": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။\nပူဇာ စ ပူဇနေယျာနံ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+      "paliRoman": "Asevanā ca bālānaṃ, paṇḍitānañca sevanā.\nPūjā ca pūjaneyyānaṃ, etaṃ maṅgalamuttamaṃ.",
+      "translateMm": "ပါဒ(၁) အ | သေ-ဝ-နာ (+-+ ရ) | စ-ဗာ-လာ (-++ ယ) | နံ\nပါဒ(၂) ပဏ် | ဍိ-တာ-နဉ် (-++ ယ) | စ-သေ-ဝ (-+- ဇ) | နာ\nပါဒ(၃) ပူ | ဇာ-စ-ပူ (+-+ ရ) | ဇ-နေ-ယျာ (-++ ယ) | နံ\nပါဒ(၄) ဧ | တံ-မင်္-ဂ (++- တ) | လ-မုတ်-တ (-+- ဇ) | မံ (မင်္ဂလသုတ်)",
+      "translateEn": "Pāda 1: a | se-va-nā (Ra) | ca-bā-lā (Ya) | naṃ\nPāda 2: paṇ | ḍi-tā-nañ (Ya) | ca-se-va (Ja) | nā\nPāda 3: pū | jā-ca-pū (Ra) | ja-ney-yā (Ya) | naṃ\nPāda 4: e | taṃ-maṅ-ga (Ta) | la-mut-ta (Ja) | maṃ (Maṅgalasutta)"
+    },
+    {
+      "paliMm": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+      "paliRoman": "Manopubbaṅgamā dhammā, manoseṭṭhā manomayā.",
+      "translateMm": "ပါဒ(၁) ၅-၆-၇: ဂ-မာ-ဓမ် (-++ ယ) | ပါဒ(၂) ၅-၆-၇: မ-နော-မ (-+- ဇ) (ဓမ္မပဒ-၁)",
+      "translateEn": "Pāda 1: ga-mā-dham (-++ Ya) | Pāda 2: ma-no-ma (-+- Ja) (Dhammapada 1)"
+    },
+    {
+      "paliMm": "န ဟိ ဝေရေန ဝေရာနိ၊ သမ္မန္တီဓ ကုဒါစနံ။",
+      "paliRoman": "Na hi verena verāni, sammantīdha kudācanaṃ.",
+      "translateMm": "ပါဒ(၁) ၅-၆-၇: န-ဝေ-ရာ (-++ ယ) | ပါဒ(၂) ၅-၆-၇: ကု-ဒါ-စ (-+- ဇ) (ဓမ္မပဒ-၅)",
+      "translateEn": "Pāda 1: na-ve-rā (-++ Ya) | Pāda 2: ku-dā-ca (-+- Ja) (Dhammapada 5)"
+    },
+    {
+      "paliMm": "မာတာပိတု ဥပဋ္ဌာနံ၊ ပုတ္တဒါရဿ သင်္ဂဟော။\nအနာကုလာ စ ကမ္မန္တာ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+      "paliRoman": "Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho.\nAnākulā ca kammantā, etaṃ maṅgalamuttamaṃ.",
+      "translateMm": "မိဘကို လုပ်ကျွေးခြင်း၊ သားမယားကို ချီးမြှောက်ခြင်း၊ မရှုပ်ထွေးသော အလုပ်ကိုပြုခြင်းသည် မြတ်သောမင်္ဂလာတည်း။ (မင်္ဂလသုတ် လေ့ကျင့်ရန်ပုံစံ)",
+      "translateEn": "Supporting parents, cherishing family, and peaceful occupations — this is the highest blessing. (Maṅgalasutta)"
+    }
+  ]
+}

@@ -49,6 +49,7 @@ dependencies:
   image_picker: ^1.2.4
   firebase_crashlytics: ^5.4.1
   cached_network_image: ^4.1.2
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:
@@ -91,6 +92,8 @@ flutter:
     - assets/lessons/pali_stories/subcategories/
     - assets/lessons/pali_sentence_writing/
     - assets/lessons/pali_sentence_writing/subcategories/
+    - assets/lessons/pali_gatha_composition/
+    - assets/lessons/pali_gatha_composition/subcategories/
     - assets/lessons/verbs/
     - assets/lessons/verbs/subcategories/
     - assets/lessons/conversation_patterns/
@@ -115,6 +118,8 @@ flutter:
     - assets/pali_data/
     # Per-dataset index (id, url, sha256) used for downloads and updates.
     - assets/pali_data_manifest.json
+    - assets/pali_songs_manifest.json
+    - assets/pali_podcasts_manifest.json
     - shorebird.yaml
 
   fonts:

@@ -31,7 +31,9 @@ import 'pali_ai_checker_screen.dart';
 import 'pali_chat_onboarding_screen.dart';
 import 'pali_chat_screen.dart';
 import 'pali_game_arena_screen.dart';
+import 'pali_podcasts_hub_screen.dart';
 import 'pali_practice_lab_screen.dart';
+import 'pali_songs_hub_screen.dart';
 import 'sub_category_screen.dart';
 import 'vocabulary_quiz_screen.dart';
 
@@ -88,6 +90,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     'conversation_patterns',
     'pali_stories',
     'pali_proverbs',
+    'pali_gatha_composition',
   };
   Set<String>? _selectedDailyCategoryIds;
   bool _isRetryingLessonData = false;
@@ -878,6 +881,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         return Icons.auto_stories_rounded;
       case 'pali_sentence_writing':
         return Icons.edit_note_rounded;
+      case 'pali_gatha_composition':
+        return Icons.history_edu_rounded;
       case 'pronouns':
         return Icons.groups_rounded;
       case 'prefixes':
@@ -905,6 +910,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Expanded(child: _buildPaliChatCard(isMm)),
             ],
           ),
+          const SizedBox(height: 8),
+          _buildPaliSongsBannerCard(isMm),
           const SizedBox(height: 48),
           Center(
             child: Padding(
@@ -1154,6 +1161,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Expanded(child: _buildPaliChatCard(isMm)),
           ],
         ),
+        const SizedBox(height: 8),
+        _buildPaliSongsBannerCard(isMm),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -1522,6 +1531,152 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         context,
         MaterialPageRoute<void>(
           builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
+        ),
+      ),
+    );
+  }
+
+  void _openPaliSongs() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => PaliSongsHubScreen(
+          currentLang: widget.currentLang,
+          onLanguageToggle: widget.onLanguageToggle,
+          savedWords: widget.savedWords,
+          onSavedWordToggle: widget.onSavedWordToggle,
+        ),
+      ),
+    );
+  }
+
+  void _openPaliPodcasts() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => PaliPodcastsHubScreen(
+          currentLang: widget.currentLang,
+          onLanguageToggle: widget.onLanguageToggle,
+          savedWords: widget.savedWords,
+          onSavedWordToggle: widget.onSavedWordToggle,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPaliSongsBannerCard(bool isMm) {
+    final colors = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        Expanded(
+          child: _buildAudioFeatureCard(
+            cardKey: const Key('home_pali_songs_card'),
+            onTap: _openPaliSongs,
+            accentColor: Colors.teal,
+            icon: Icons.music_note_rounded,
+            title: isMm ? 'ပါဠိသီချင်းများ' : 'Pāḷi Songs',
+            subtitle: isMm
+                ? 'သံစဉ်ဖြင့် လေ့ကျင့်ပါ'
+                : 'Synced lyrics & songs',
+            colors: colors,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _buildAudioFeatureCard(
+            cardKey: const Key('home_pali_podcasts_card'),
+            onTap: _openPaliPodcasts,
+            accentColor: Colors.indigo,
+            icon: Icons.podcasts_rounded,
+            title: isMm ? 'ပါဠိ Podcast' : 'Pāḷi Podcast',
+            subtitle: isMm
+                ? '၂ ယောက်ပြော စကားဝိုင်း'
+                : '2-speaker dialogues',
+            colors: colors,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAudioFeatureCard({
+    required Key cardKey,
+    required VoidCallback onTap,
+    required Color accentColor,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required ColorScheme colors,
+  }) {
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: accentColor.withValues(alpha: 0.35),
+          width: 1.1,
+        ),
+      ),
+      child: InkWell(
+        key: cardKey,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                accentColor.withValues(alpha: 0.14),
+                colors.primaryContainer.withValues(alpha: 0.42),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: accentColor,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(
+                  icon,
+                  color: Colors.white,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        color: colors.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -3777,6 +3932,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         builder: (_) => PaliGameArenaScreen(isMyanmar: isMm),
                       ),
                     );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.music_note_rounded),
+                  title: Text(isMm ? 'ပါဠိသီချင်းများ' : 'Pāḷi Songs'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _openPaliSongs();
                   },
                 ),
                 ListTile(

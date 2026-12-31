@@ -1,0 +1,33 @@
+{
+  "titleMm": "အဆင့် ၇ — ၁၁ လုံးဖွဲ့ ဂါထာများ (ဣန္ဒဝဇိရာ၊ ဥပေန္ဒဝဇိရာ၊ ဥပဇာတိ၊ ဒေါဓက)",
+  "titleEn": "Step 7 — 11-Syllable Metres (Indavajirā, Upendavajirā, Upajāti, Dodhaka)",
+  "level": "intermediate",
+  "descriptionMm": "တစ်ပါဒလျှင် ၁၁ လုံးဖွဲ့ သမဝုတ္တိဆန်း ဂါထာများဖြစ်ပြီး ပရိတ်ကြီး (ရတနသုတ်၊ ပုဗ္ဗဏှသုတ်) နှင့် ဘုရားရှိခိုးဂါထာများတွင် အလွန်အသုံးများသည်။\n\n၁။ ဣန္ဒဝဇိရာ (Indavajirā) — တ - တ - ဇ - ဂ - ဂ\n• ပုံစံ: + + - | + + - | - + - | + +\n• အစအက္ခရာသည် ဂရု (+) ဖြစ်သည်။\n\n၂။ ဥပေန္ဒဝဇိရာ (Upendavajirā) — ဇ - တ - ဇ - ဂ - ဂ\n• ပုံစံ: - + - | + + - | - + - | + +\n• အစအက္ခရာသည် လဟု (-) ဖြစ်သည်။\n\n၃။ ဥပဇာတိ (Upajāti)\n• ဂါထာတစ်ပုဒ်တည်း၌ ဣန္ဒဝဇိရာပါဒနှင့် ဥပေန္ဒဝဇိရာပါဒတို့ ရောနှောပါဝင်လျှင် ဥပဇာတိဂါထာ ဟု ခေါ်သည်။\n\n၄။ ဒေါဓက (Dodhaka) — ဘ - ဘ - ဘ - ဂ - ဂ\n• ပုံစံ: + - - | + - - | + - - | + +\n• ဘ-ဂိုဏ်း ၃ ခုနှင့် အဆုံး ဂရု ၂ လုံး ဖွဲ့စည်းသည်။",
+  "descriptionEn": "Eleven-syllable classical syllable metres widely used in Paritta chants and devotional stanzas:\n\n1. Indavajirā (Ta, Ta, Ja, Ga, Ga)\n• Pattern: + + - | + + - | - + - | + +\n\n2. Upendavajirā (Ja, Ta, Ja, Ga, Ga)\n• Pattern: - + - | + + - | - + - | + +\n\n3. Upajāti\n• Any 4-line stanza mixing Indavajirā and Upendavajirā pādas.\n\n4. Dodhaka (Bha, Bha, Bha, Ga, Ga)\n• Pattern: + - - | + - - | + - - | + +",
+  "vocabList": [
+    {
+      "paliMm": "ယံ ဒုန္နိမိတ္တံ အဝမင်္ဂလဉ္စ၊ ယော စာမနာပေါ သကုဏဿ သဒ္ဒေါ။\nပါပဂ္ဂဟော ဒုဿုပိနံ အကန္တံ၊ ဗုဒ္ဓါနုဘာဝေန ဝိနာသမေန္တု။",
+      "paliRoman": "Yaṃ dunnimittaṃ avamaṅgalañca, yo cāmanāpo sakuṇassa saddo.\nPāpaggaho dussupinaṃ akantaṃ, buddhānubhāvena vināsamentu.",
+      "translateMm": "ဣန္ဒဝဇိရာ (၁၁ လုံး) — ယံ-ဒုန်-နိ (++ - တ) | မိတ်-တံ-အ (++ - တ) | ဝ-မင်္-ဂ (-+- ဇ) | လဉ်-စ (++ ဂဂ) (ပုဗ္ဗဏှသုတ်)",
+      "translateEn": "Indavajirā (Pubbaṇhasutta): Ta (++-) | Ta (++-) | Ja (-+-) | Ga-Ga (++)."
+    },
+    {
+      "paliMm": "ဥပေတပုညော ဝရဗောဓိမူလေ၊ သသေနမာရံ သုဂတော ဇိနိတွာ။\nအဗောဇ္ဈိ ဗောဓိံ အရုဏောဒယမှိ၊ နမာမိ တံ မာရဇိနံ အဘင်္ဂံ။",
+      "paliRoman": "Upetapuñño varabodhimūle, sasenamāraṃ sugato jinitvā.\nAbojjhi bodhiṃ aruṇodayamhi, namāmi taṃ mārajinaṃ abhaṅgaṃ.",
+      "translateMm": "ဥပေန္ဒဝဇိရာ (၁၁ လုံး) — ဥ-ပေ-တ (-+- ဇ) | ပုည်-ညော-ဝ (++ - တ) | ရ-ဗော-ဓိ (-+- ဇ) | မူ-လေ (++ ဂဂ) (နမက္ကာရ)",
+      "translateEn": "Upendavajirā (Namakkāra): Ja (-+-) | Ta (++-) | Ja (-+-) | Ga-Ga (++)."
+    },
+    {
+      "paliMm": "ယံ ကိဉ္စိ ဝိတ္တံ ဣဓ ဝါ ဟုရံ ဝါ၊ သဂ္ဂေသု ဝါ ယံ ရတနံ ပဏီတံ။\nန နော သမံ အတ္ထိ တထာဂတေန၊ ဣဒမ္ပိ ဗုဒ္ဓေ ရတနံ ပဏီတံ။",
+      "paliRoman": "Yaṃ kiñci vittaṃ idha vā huraṃ vā, saggesu vā yaṃ ratanaṃ paṇītaṃ.\nNa no samaṃ atthi tathāgatena, idampi buddhe ratanaṃ paṇītaṃ.",
+      "translateMm": "ဥပဇာတိဂါထာ (ရတနသုတ်) — ပါဒ ၁၊ ၂ သည် ဣန္ဒဝဇိရာ (+ ဖြင့်စ)၊ ပါဒ ၃၊ ၄ သည် ဥပေန္ဒဝဇိရာ (- ဖြင့်စ) ရောစပ်ထားသည်။",
+      "translateEn": "Upajāti (Ratanasutta) — Pādas 1 & 2 are Indavajirā; pādas 3 & 4 are Upendavajirā."
+    },
+    {
+      "paliMm": "ရာဂဝိရာဂမနေဇမသောကံ၊ ဓမ္မမသင်္ခတမပ္ပဋိကူလံ။",
+      "paliRoman": "Rāgavirāgamanejamasokaṃ, dhammamasaṅkhatamappaṭikūlaṃ.",
+      "translateMm": "ဒေါဓကဂါထာ (၁၁ လုံး) — ရာ-ဂ-ဝိ (+-- ဘ) | ရာ-ဂ-မ (+-- ဘ) | နေ-ဇ-မ (+-- ဘ) | သော-ကံ (++ ဂဂ)",
+      "translateEn": "Dodhaka (11 syllables): Bha (+--) | Bha (+--) | Bha (+--) | Ga-Ga (++)."
+    }
+  ]
+}

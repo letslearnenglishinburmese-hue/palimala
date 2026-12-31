@@ -1,0 +1,27 @@
+{
+  "titleMm": "အဆင့် ၅ — ဂါထာတစ်ပုဒ် စတင်စီကုံးနည်း လက်တွေ့လမ်းညွှန်",
+  "titleEn": "Step 5 — Practical Guide to Composing Your First Gāthā",
+  "level": "beginner",
+  "descriptionMm": "ပထျာဝတ္တဂါထာတစ်ပုဒ်ကို ကိုယ်တိုင်စတင်စီကုံးရာတွင် အဆင့်လိုက် လုပ်ဆောင်ရမည့် နည်းစနစ်များ —\n\n၁။ ဆိုလိုရင်း ပါဠိဝါကျကို အရင်ချရေးပါ။\n၂။ ပါဒတစ်ခုလျှင် အက္ခရာ ၈ လုံး ဖြစ်အောင် ပုဒ်နေရာရွှေ့ခြင်း၊ ပရိယာယ်ပုဒ်လဲခြင်း (ဥပမာ- ဗုဒ္ဓံ / မုနိံ / ဇိနံ / သုဂတံ) ပြုလုပ်ပါ။\n၃။ ဝိသမပါဒ (၁၊ ၃) ၏ ၅-၆-၇ ကို ယ-ဂိုဏ်း (- + +) နှင့် သမပါဒ (၂၊ ၄) ၏ ၅-၆-၇ ကို ဇ-ဂိုဏ်း (- + -) ဖြစ်အောင် အရင်ညှိပါ။\n\nဆန်းညှိရာတွင် အသုံးဝင်သော နည်းလမ်း ၃ မျိုး —\n• သန္ဓိစပ်ခြင်း: ဗုဒ္ဓံ + အဟံ → ဗုဒ္ဓမဟံ (အက္ခရာလျှော့ရန်/ဂိုဏ်းညှိရန်)။\n• နိပါတ်ပုဒ်ဖြင့် ညှိခြင်း: လဟု (-) လိုလျှင် စ၊ ဟိ၊ တု၊ နု | ဂရု (+) လိုလျှင် ဝေ၊ ခေါ၊ နော၊ ဝါ။\n• ၂ လုံးကို ၁ လုံးအဖြစ် ယူနိုင်သော ခြွင်းချက်များ: အနုမောဒမာနာ ၌ 'အနု-'၊ ပဋိရူပဒေသဝါသော ၌ 'ပဋိ-'၊ အရိယ/စရိယ/ကိရိယ တို့၌ သက္ကတပုံစံအတိုင်း ၂ လုံးကို ၁ နေရာအဖြစ် တွက်ယူသော ရှေးသုံးများရှိသည်။",
+  "descriptionEn": "Step-by-step method for composing your first Pathyāvatta verse:\n\n1. Draft the prose Pāḷi meaning first.\n2. Arrange words into 8-syllable pādas using synonyms of suitable weight (e.g., buddhaṃ + +, jinaṃ - +, sugataṃ - - +).\n3. Lock in syllables 5–7 first: Ya (- + +) for pādas 1 & 3, and Ja (- + -) for pādas 2 & 4.\n\nThree Handy Composition Tools —\n• Sandhi: e.g., buddhaṃ + ahaṃ → buddhamahaṃ.\n• Particles: light (-) fillers ca, hi, tu; heavy (+) fillers ve, kho, no, vā.\n• Metrical contraction (classical licence): two short syllables such as anu- (anumodamānā), paṭi- (paṭirūpa-), or ari-/cari-/kiri- may occasionally occupy a single metrical position.",
+  "vocabList": [
+    {
+      "paliMm": "ဗုဒ္ဓံ ဓမ္မဉ္စ သံဃဉ္စ၊ ဝန္ဒာမိ သိရသာ သဒါ။",
+      "paliRoman": "Buddhaṃ dhammañca saṅghañca, vandāmi sirasā sadā.",
+      "translateMm": "ပါဒ(၁) ဗုဒ် | ဓံ-ဓမ်-မဉ် (+++ မ) | စ-သံ-ဃဉ် (-++ ယ) | စ\nပါဒ(၂) ဝန် | ဒါ-မိ-သိ (+-- ဘ) | ရ-သာ-သ (-+- ဇ) | ဒါ — ဘုရား၊ တရား၊ သံဃာကို ဦးခေါင်းဖြင့် အမြဲရှိခိုးပါ၏။",
+      "translateEn": "Pāda 1: Ma (+++) + Ya (-++) | Pāda 2: Bha (+--) + Ja (-+-) — I always bow with my head to the Buddha, Dhamma, and Saṅgha."
+    },
+    {
+      "paliMm": "ဗုဒ္ဓံ + အဟံ → ဗုဒ္ဓမဟံ (+ - - +)",
+      "paliRoman": "buddhaṃ + ahaṃ → buddhamahaṃ (+ - - +)",
+      "translateMm": "သန္ဓိစပ်၍ အက္ခရာအရေအတွက်နှင့် ဂရု-လဟု ညှိယူပုံ။",
+      "translateEn": "Sandhi joins words cleanly to shape the rhythm into + - - +."
+    },
+    {
+      "paliMm": "လဟု (-) ဖြည့်နိပါတ်: စ၊ ဟိ၊ တု | ဂရု (+) ဖြည့်နိပါတ်: ဝေ၊ ခေါ၊ ဝါ",
+      "paliRoman": "Light (-) particles: ca, hi, tu | Heavy (+) particles: ve, kho, vā",
+      "translateMm": "အနက်မပျက်ဘဲ လဟု (-) သို့မဟုတ် ဂရု (+) တစ်လုံး လိုအပ်သည့်နေရာတွင် ဖြည့်စွက်နိုင်သည်။",
+      "translateEn": "Natural indeclinable particles for filling a missing light (-) or heavy (+) slot."
+    }
+  ]
+}

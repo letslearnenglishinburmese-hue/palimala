@@ -1,0 +1,406 @@
+{
+  "titleMm": "ပါဠိဂါထာစီကုံးနည်း",
+  "titleEn": "Pāḷi Verse Composition",
+  "icon": "history_edu_rounded",
+  "subCategories": [
+    {
+      "titleMm": "အဆင့် ၁ — ဆန်းပညာမိတ်ဆက်နှင့် ဂရု ၄ မျိုး၊ လဟု ခွဲခြားနည်း",
+      "titleEn": "Step 1 — Intro to Chandas, Garu (+) & Lahu (-)",
+      "level": "beginner",
+      "descriptionMm": "ဆန်းပညာ (Chandas) သည် ပါဠိဂါထာများ၏ အက္ခရာအရေအတွက်၊ အသံလေး/ပေါ့ (ဂရု/လဟု) နှင့် အသံကာလ (မတြာ) တို့ကို စနစ်တကျ ဖွဲ့စည်းသော ပညာဖြစ်သည်။\n\nဆန်း ၂ မျိုး —\n၁။ ဝဏ္ဏဆန်း (Vaṇṇavutti): အက္ခရာအလုံးရေနှင့် ဂရု/လဟု အစီအစဉ်ကို အခြေခံသည်။\n၂။ မတြာဆန်း (Mattāvutti): မတြာအရေအတွက်ကို အခြေခံသည် (လဟု = ၁ မတြာ၊ ဂရု = ၂ မတြာ)။\n\nသင်္ကေတ —\n• ဂရု (Garu / အသံလေး / ၂ မတြာ) = +\n• လဟု (Lahu / အသံပေါ့ / ၁ မတြာ) = -\n\nဂရု (+) ဖြစ်သော အက္ခရာ ၄ မျိုး (ဝုတ္တောဒယ ဂါထာ-၇) —\n၁။ နိဂ္ဂဟိတ်နှောင်းသော ဂရု: နိဂ္ဂဟိတ် (ံ / ṃ) ပါသော အက္ခရာ (ဥပမာ- အံ၊ ဣံ၊ ဥံ၊ ကံ)။\n၂။ သံယုဂ်နှောင်းသော ဂရု: နောက်မှ ဗျည်းနှစ်လုံးဆင့် (သံယုဂ်) လိုက်သော ရဿအက္ခရာ (ဥပမာ- အတ္တ ၌ အတ်၊ စိတ္တ ၌ စိတ်၊ ဗုဒ္ဓ ၌ ဗုဒ်)။\n၃။ ဒီဃဂရု: ဒီဃသရ (အာ၊ ဤ၊ ဦ၊ ဧ၊ ဩ — ā, ī, ū, e, o) ပါသော အက္ခရာ။\n၄။ ပါဒန္တဂရု: ပါဒ (စာကြောင်း) ၏ အဆုံးအက္ခရာသည် မူလက လဟုဖြစ်စေကာမူ လိုအပ်သည့်နေရာ၌ ဂရု (+) အဖြစ် ယူနိုင်သည်။\n\nလဟု (-) ဖြစ်သော အက္ခရာ —\n• အထက်ပါ ဂရု ၄ မျိုးမှ တစ်ပါး ရဿသရ (အ၊ ဣ၊ ဥ — a, i, u) သက်သက်ပါသော အက္ခရာများသည် လဟု (-) ဖြစ်သည်။\n\nသတိပြုရန် —\n• ဒွိဓာ၊ ဒွေတိ၊ ကြိယာ၊ ဒွါဒသ စသော ဝဆွဲ/ရရစ် သံယုဂ်များ၏ ရှေ့အက္ခရာသည်လည်း သံယုဂ်နှောင်းသော ဂရု (+) ဖြစ်နိုင်သည်။",
+      "descriptionEn": "Pāḷi prosody (Chandas) governs syllable count, syllable weight (Garu/Lahu), and duration (mattā).\n\nTwo Main Classes of Metre —\n1. Vaṇṇavutti (Syllable-based): structured by syllable count and Garu/Lahu patterns.\n2. Mattāvutti (Mora-based): structured by mattā counts (Lahu = 1 mattā, Garu = 2 mattā).\n\nNotation Used in This Course —\n• Garu (heavy, 2 mattā) = +\n• Lahu (light, 1 mattā) = -\n\nFour Types of Garu (+) (Vuttodaya v. 7) —\n1. Before niggahīta (ṃ), e.g., aṃ, kaṃ, dānaṃ.\n2. Before a consonant cluster (conjunct), e.g., at- in atta, bud- in buddha.\n3. Long vowel (ā, ī, ū, e, o).\n4. Final syllable of a verse line (pādanta) may optionally count as Garu (+).\n\nLahu (-) —\n• Any short-vowel syllable (a, i, u) not followed by a conjunct or niggahīta.",
+      "vocabList": [
+        {
+          "paliMm": "နမော တဿ ဘဂဝတော (- + + - - - - +)",
+          "paliRoman": "Namo tassa bhagavato (- + + - - - - +)",
+          "translateMm": "န(-) မော(+ ဒီဃ) တသ်(+ သံယုဂ်) သ(-) ဘ(-) ဂ(-) ဝ(-) တော(+ ဒီဃ)",
+          "translateEn": "na(-) mo(+) tas(+) sa(-) bha(-) ga(-) va(-) to(+)"
+        },
+        {
+          "paliMm": "အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ (- - - + + + + + + -)",
+          "paliRoman": "Arahato sammāsambuddhassa (- - - + + + + + + -)",
+          "translateMm": "အ(-) ရ(-) ဟ(-) တော(+) သမ်(+) မာ(+) သမ်(+) ဗုဒ်(+) ဓသ်(+) သ(-)",
+          "translateEn": "a(-) ra(-) ha(-) to(+) sam(+) mā(+) sam(+) bud(+) dhas(+) sa(-)"
+        },
+        {
+          "paliMm": "ဧဝံ မေ သုတံ (+ + + - +)",
+          "paliRoman": "Evaṃ me sutaṃ (+ + + - +)",
+          "translateMm": "ဧ(+ ဒီဃ) ဝံ(+ နိဂ္ဂဟိတ်) မေ(+ ဒီဃ) သု(-) တံ(+ နိဂ္ဂဟိတ်)",
+          "translateEn": "e(+) vaṃ(+) me(+) su(-) taṃ(+)"
+        },
+        {
+          "paliMm": "မုနိ (- -) | ဒါနံ (+ +) | ဓမ္မော (+ +)",
+          "paliRoman": "muni (- -) | dānaṃ (+ +) | dhammo (+ +)",
+          "translateMm": "မုနိ (လဟု ၂ လုံး)၊ ဒါနံ (ဒီဃ+နိဂ္ဂဟိတ်)၊ ဓမ္မော (သံယုဂ်+ဒီဃ)",
+          "translateEn": "muni (2 Lahu), dānaṃ (long + niggahīta), dhammo (conjunct + long)."
+        },
+        {
+          "paliMm": "ဗုဒ္ဓဿ (+ + -) | သုဂတော (- - +) | နိဗ္ဗာနံ (+ + +)",
+          "paliRoman": "buddhassa (+ + -) | sugato (- - +) | nibbānaṃ (+ + +)",
+          "translateMm": "ဗုဒ်(+) ဓသ်(+) သ(-) | သု(-) ဂ(-) တော(+) | နိဗ်(+) ဗာ(+) နံ(+)",
+          "translateEn": "bud(+) dhas(+) sa(-) | su(-) ga(-) to(+) | nib(+) bā(+) naṃ(+)"
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၂ — ဂိုဏ်း ၈ ဂိုဏ်း ဖွဲ့စည်းနည်း",
+      "titleEn": "Step 2 — The Eight Gaṇas (Metrical Feet)",
+      "level": "beginner",
+      "descriptionMm": "ဝဏ္ဏဆန်း၌ အက္ခရာ ၃ လုံးကို တစ်စုဖွဲ့၍ ဂိုဏ်း (Gaṇa) ဟု ခေါ်သည်။ ဂရု (+) နှင့် လဟု (-) တွဲစပ်ပုံအရ ဂိုဏ်း ၈ ဂိုဏ်း ရှိသည်။\n\nဂိုဏ်း ၈ ဂိုဏ်း ဇယား —\n၁။ မ-ဂိုဏ်း: + + + (သုံးလုံးလုံး ဂရု)\n၂။ န-ဂိုဏ်း: - - - (သုံးလုံးလုံး လဟု)\n၃။ ဘ-ဂိုဏ်း: + - - (အစတစ်လုံး ဂရု)\n၄။ ယ-ဂိုဏ်း: - + + (အစတစ်လုံး လဟု)\n၅။ ဇ-ဂိုဏ်း: - + - (အလယ်တစ်လုံး ဂရု)\n၆။ သ-ဂိုဏ်း: - - + (အဆုံးတစ်လုံး ဂရု)\n၇။ ရ-ဂိုဏ်း: + - + (အလယ်တစ်လုံး လဟု)\n၈။ တ-ဂိုဏ်း: + + - (အဆုံးတစ်လုံး လဟု)\n\nအလွယ်မှတ်နည်း —\n• မ နှင့် န သည် ၃ လုံးလုံး တူသည်။\n• ကျန် ၆ ဂိုဏ်းတွင် ၁ လုံးသာ ထူးခြားသည်—\n  – အစလုံးထူး: ဘ (+ - -) နှင့် ယ (- + +)\n  – အလယ်လုံးထူး: ဇ (- + -) နှင့် ရ (+ - +)\n  – အဆုံးလုံးထူး: သ (- - +) နှင့် တ (+ + -)",
+      "descriptionEn": "In syllable-based metres (Vaṇṇavutti), every group of three syllables forms a Gaṇa (metrical foot). Using + for Garu and - for Lahu, there are 8 Gaṇas:\n\n1. Ma (မ): + + + (all heavy)\n2. Na (န): - - - (all light)\n3. Bha (ဘ): + - - (heavy first)\n4. Ya (ယ): - + + (light first)\n5. Ja (ဇ): - + - (heavy middle)\n6. Sa (သ): - - + (heavy last)\n7. Ra (ရ): + - + (light middle)\n8. Ta (တ): + + - (light last)\n\nNotice the symmetry: Ma/Na have 3 identical weights; the other 6 each have one distinct position (first: Bha/Ya, middle: Ja/Ra, last: Sa/Ta).",
+      "vocabList": [
+        {
+          "paliMm": "မ-ဂိုဏ်း (+ + +) — ပညာဝံသ / နိဗ္ဗာနံ / သဗ္ဗညူ",
+          "paliRoman": "Ma (+ + +) — nibbānaṃ / sabbaññū / paññāvaṃ",
+          "translateMm": "သုံးလုံးလုံး ဂရု (+ + +) ဖြစ်သည်။",
+          "translateEn": "All three syllables are heavy (+ + +)."
+        },
+        {
+          "paliMm": "န-ဂိုဏ်း (- - -) — ပရမ / ပဝရ / ကမလ",
+          "paliRoman": "Na (- - -) — parama / pavara / kamala",
+          "translateMm": "သုံးလုံးလုံး လဟု (- - -) ဖြစ်သည်။",
+          "translateEn": "All three syllables are light (- - -)."
+        },
+        {
+          "paliMm": "ဘ-ဂိုဏ်း (+ - -) — ခေမိက / ဝန္ဒတိ / ဒေသိတ",
+          "paliRoman": "Bha (+ - -) — khemika / vandati / desita",
+          "translateMm": "အစတစ်လုံးသာ ဂရု (+ - -) ဖြစ်သည်။",
+          "translateEn": "First syllable heavy, next two light (+ - -)."
+        },
+        {
+          "paliMm": "ယ-ဂိုဏ်း (- + +) — သုမေဓာ / နမော တေ / သုတေသီ",
+          "paliRoman": "Ya (- + +) — sumedhā / namo te / sutesī",
+          "translateMm": "အစတစ်လုံးသာ လဟု (- + +) ဖြစ်သည်။",
+          "translateEn": "First syllable light, next two heavy (- + +)."
+        },
+        {
+          "paliMm": "ဇ-ဂိုဏ်း (- + -) — ဝိဝေက / နမာမိ / မဟန္တ",
+          "paliRoman": "Ja (- + -) — viveka / namāmi / mahanta",
+          "translateMm": "အလယ်တစ်လုံးသာ ဂရု (- + -) ဖြစ်သည်။",
+          "translateEn": "Middle syllable heavy (- + -)."
+        },
+        {
+          "paliMm": "သ-ဂိုဏ်း (- - +) — သုဂတော / ကရုဏာ / ယုဝတီ",
+          "paliRoman": "Sa (- - +) — sugato / karuṇā / yuvatī",
+          "translateMm": "အဆုံးတစ်လုံးသာ ဂရု (- - +) ဖြစ်သည်။",
+          "translateEn": "Final syllable heavy (- - +)."
+        },
+        {
+          "paliMm": "ရ-ဂိုဏ်း (+ - +) — စေတနာ / ဝေဒနာ / ပါရမီ",
+          "paliRoman": "Ra (+ - +) — cetanā / vedanā / pāramī",
+          "translateMm": "အလယ်တစ်လုံးသာ လဟု (+ - +) ဖြစ်သည်။",
+          "translateEn": "Middle syllable light (+ - +)."
+        },
+        {
+          "paliMm": "တ-ဂိုဏ်း (+ + -) — အာစာရ / ဗုဒ္ဓဿ / ဝန္ဒာမိ",
+          "paliRoman": "Ta (+ + -) — ācāra / buddhassa / vandāmi",
+          "translateMm": "အဆုံးတစ်လုံးသာ လဟု (+ + -) ဖြစ်သည်။",
+          "translateEn": "Final syllable light (+ + -)."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၃ — ပါဒ ၄ ပါဒ ဖွဲ့စည်းပုံနှင့် ဝတ္တဂါထာ အခြေခံ",
+      "titleEn": "Step 3 — Four Pādas & Basic Vatta Metre (8 Syllables)",
+      "level": "beginner",
+      "descriptionMm": "ဂါထာတစ်ပုဒ်တွင် အများအားဖြင့် ပါဒ (စာကြောင်း) ၄ ပါဒ ပါဝင်သည်။\n• ပထမပါဒ (၁) နှင့် တတိယပါဒ (၃) ကို **ဝိသမပါဒ** (Odd pādas) ဟု ခေါ်သည်။\n• ဒုတိယပါဒ (၂) နှင့် စတုတ္ထပါဒ (၄) ကို **သမပါဒ** (Even pādas) ဟု ခေါ်သည်။\n\nဝဏ္ဏဆန်း ၃ အုပ်စု —\n၁။ သမဝုတ္တိ (Samavutta): ၄ ပါဒလုံး လက္ခဏာတူသည်။\n၂။ အဍ္ဎသမဝုတ္တိ (Addhasamavutta): ပါဒ ၁ နှင့် ၃ တူပြီး၊ ပါဒ ၂ နှင့် ၄ တူသည်။\n၃။ ဝိသမဝုတ္တိ (Visamavutta): ပါဒများ လက္ခဏာမတူညီကြပါ။\n\nဝတ္တဂါထာ (Vatta) အခြေခံလက္ခဏာ (ဝုတ္တောဒယ ဂါထာ-၁၁၆) —\nပါဒတိုင်း၌—\n၁။ အက္ခရာ ၈ လုံးစီ ရှိရမည်။\n၂။ ပထမအက္ခရာ (၁) နှင့် အဋ္ဌမအက္ခရာ (၈) သည် ဂရု (+) ဖြစ်စေ၊ လဟု (-) ဖြစ်စေ လွတ်လပ်သည်။\n၃။ အက္ခရာ ၂-၃-၄ တွင် သ-ဂိုဏ်း (- - +) နှင့် န-ဂိုဏ်း (- - -) မဖြစ်စေရ (အက္ခရာ ၂ နှင့် ၃ နှစ်လုံးလုံး လဟု မဖြစ်စေရ)။\n၄။ အက္ခရာ ၅-၆-၇ တွင် ယ-ဂိုဏ်း (- + +) ရှိရမည်။\n\nပုံစံချုပ် — × | [သ၊ န မှကြွင်းသော ၆ ဂိုဏ်း] | - + + (ယ) | ×\n\nဝုတ္တောဒယ သင်္ချာပရိယာယ် — ကျမ်းဂန်၌ အဏ္ဏဝ/သမုဒ္ဒ/သိန္ဓု (သမုဒ္ဒရာ) သည် ၄ ကိုလည်းကောင်း၊ ဣသု (မြား) သည် ၅ ကိုလည်းကောင်း၊ ရသ (အရသာ) သည် ၆ ကိုလည်းကောင်း ညွှန်ပြသည်။",
+      "descriptionEn": "A standard Pāḷi stanza consists of four pādas (lines): pādas 1 & 3 are odd (visama), and pādas 2 & 4 are even (sama).\n\nThree Classes of Syllable Metres —\n1. Samavutta: all 4 pādas share the same pattern.\n2. Addhasamavutta: pādas 1 & 3 match; pādas 2 & 4 match.\n3. Visamavutta: pādas vary in pattern.\n\nBasic Vatta Structure (Vuttodaya v. 116) —\nIn every 8-syllable pāda:\n• Syllable 1: free (+ or -)\n• Syllables 2–4: any Gaṇa EXCEPT Sa (- - +) and Na (- - -)\n• Syllables 5–7: Ya-gaṇa (- + +)\n• Syllable 8: free (+ or -)\n\nPattern: × | [Ma, Bha, Ya, Ja, Ra, or Ta] | - + + (Ya) | ×\n(In Vuttodaya, conventional number-words like aṇṇava/sindhu 'ocean' stand for 4, isu 'arrow' for 5, and rasa 'taste' for 6.)",
+      "vocabList": [
+        {
+          "paliMm": "နဋ္ဌက္ခရေသု ပါဒေသု၊ သ္နာဒိမှာ ယော'ဏ္ဏဝါ ဝတ္တံ။",
+          "paliRoman": "Naṭṭhakkharesu pādesu, snādimhā yo'ṇṇavā vattaṃ.",
+          "translateMm": "ဝုတ္တောဒယ ဂါထာ-၁၁၆: ၈ လုံးရှိသော ပါဒတို့၌ ပထမအက္ခရာနောင် သ-ဂိုဏ်း၊ န-ဂိုဏ်း မရှိဘဲ ၄ လုံး (အဏ္ဏဝ) နောင် ယ-ဂိုဏ်းရှိလျှင် ဝတ္တဂါထာ မည်၏။",
+          "translateEn": "Vuttodaya v. 116: In 8-syllable pādas, with neither Sa nor Na after the 1st syllable and Ya after the 4th, it is called Vatta."
+        },
+        {
+          "paliMm": "ကိဉ္စာပိ မြမ္မရဋ္ဌေ စ၊ ပေါရာဏေဟိ ကတာနေကာ။\nဆန္ဒာယတ္တာ ဗဟူ ဂန္ထာ၊ သဗ္ဗေသာနံ န သာမေန္တိ။",
+          "paliRoman": "Kiñcāpi mrammaraṭṭhe ca, porāṇehi katānekā.\nChandāyattā bahū ganthā, sabbesānaṃ na sāmenti.",
+          "translateMm": "ပါဒ ၄ ပါဒလုံး အက္ခရာ ၅-၆-၇ ၌ ယ-ဂိုဏ်း (- + +) ရှိသော ဝတ္တဂါထာ ဥပမာ။",
+          "translateEn": "Example of a pure Vatta stanza where all 4 pādas have Ya-gaṇa (- + +) at syllables 5–7."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၄ — ပထျာဝတ္တဂါထာ စစ်ဆေးနည်းနှင့် စီကုံးနည်း",
+      "titleEn": "Step 4 — Pathyāvatta (Standard 8-Syllable Verse)",
+      "level": "beginner",
+      "descriptionMm": "ပါဠိပိဋကတ်တော်၊ ဓမ္မပဒနှင့် မင်္ဂလသုတ်တို့တွင် ၉၀% ခန့် အများဆုံးတွေ့ရသော ၈ လုံးဖွဲ့ ဂါထာဖြစ်သည်။ ဂါထာစတင်စီကုံးသူများအတွက် အလွယ်ကူဆုံးနှင့် အသုံးအဝင်ဆုံး ဆန်းဖြစ်သည်။\n\nပထျာဝတ္တ စည်းကမ်းချက် (ဝုတ္တောဒယ ဂါထာ-၁၁၇) —\n၁။ ပါဒတိုင်း၌ အက္ခရာ ၈ လုံးစီ ရှိရမည်။\n၂။ အက္ခရာ ၂-၃-၄ ၌ သ-ဂိုဏ်း (- - +) နှင့် န-ဂိုဏ်း (- - -) ရှောင်ရမည် (သမပါဒ၌ ရ-ဂိုဏ်း + - + လည်း ရှောင်လေ့ရှိသည်)။\n၃။ ဝိသမပါဒ (ပါဒ ၁ နှင့် ၃) ၏ အက္ခရာ ၅-၆-၇ သည် **ယ-ဂိုဏ်း (- + +)** ဖြစ်ရမည်။\n၄။ သမပါဒ (ပါဒ ၂ နှင့် ၄) ၏ အက္ခရာ ၅-၆-၇ သည် **ဇ-ဂိုဏ်း (- + -)** ဖြစ်ရမည်။\n၅။ အက္ခရာ ၁ နှင့် ၈ သည် ဂရု (+) ဖြစ်စေ၊ လဟု (-) ဖြစ်စေ ရသည်။\n\nပုံစံချုပ် —\n• ပါဒ (၁၊ ၃): × | [သ၊ န ရှောင်] | - + + (ယ) | ×\n• ပါဒ (၂၊ ၄): × | [သ၊ န ရှောင်] | - + - (ဇ) | ×",
+      "descriptionEn": "Pathyāvatta is the most frequent 8-syllable metre in Pāḷi literature (Dhammapada, Maṅgalasutta, Tipiṭaka) and the best metre for beginners to compose.\n\nRules (Vuttodaya v. 117: Samesu sindhuto jena, Pathyāvattaṃ pakittitaṃ) —\n1. Every pāda has 8 syllables.\n2. Syllables 2–4: avoid Sa (- - +) and Na (- - -).\n3. Odd pādas (1 & 3): syllables 5–7 MUST be Ya-gaṇa (- + +).\n4. Even pādas (2 & 4): syllables 5–7 MUST be Ja-gaṇa (- + -).\n5. Syllables 1 and 8 are free (+ or -).",
+      "vocabList": [
+        {
+          "paliMm": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။\nပူဇာ စ ပူဇနေယျာနံ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+          "paliRoman": "Asevanā ca bālānaṃ, paṇḍitānañca sevanā.\nPūjā ca pūjaneyyānaṃ, etaṃ maṅgalamuttamaṃ.",
+          "translateMm": "ပါဒ(၁) အ | သေ-ဝ-နာ (+-+ ရ) | စ-ဗာ-လာ (-++ ယ) | နံ\nပါဒ(၂) ပဏ် | ဍိ-တာ-နဉ် (-++ ယ) | စ-သေ-ဝ (-+- ဇ) | နာ\nပါဒ(၃) ပူ | ဇာ-စ-ပူ (+-+ ရ) | ဇ-နေ-ယျာ (-++ ယ) | နံ\nပါဒ(၄) ဧ | တံ-မင်္-ဂ (++- တ) | လ-မုတ်-တ (-+- ဇ) | မံ (မင်္ဂလသုတ်)",
+          "translateEn": "Pāda 1: a | se-va-nā (Ra) | ca-bā-lā (Ya) | naṃ\nPāda 2: paṇ | ḍi-tā-nañ (Ya) | ca-se-va (Ja) | nā\nPāda 3: pū | jā-ca-pū (Ra) | ja-ney-yā (Ya) | naṃ\nPāda 4: e | taṃ-maṅ-ga (Ta) | la-mut-ta (Ja) | maṃ (Maṅgalasutta)"
+        },
+        {
+          "paliMm": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+          "paliRoman": "Manopubbaṅgamā dhammā, manoseṭṭhā manomayā.",
+          "translateMm": "ပါဒ(၁) ၅-၆-၇: ဂ-မာ-ဓမ် (-++ ယ) | ပါဒ(၂) ၅-၆-၇: မ-နော-မ (-+- ဇ) (ဓမ္မပဒ-၁)",
+          "translateEn": "Pāda 1: ga-mā-dham (-++ Ya) | Pāda 2: ma-no-ma (-+- Ja) (Dhammapada 1)"
+        },
+        {
+          "paliMm": "န ဟိ ဝေရေန ဝေရာနိ၊ သမ္မန္တီဓ ကုဒါစနံ။",
+          "paliRoman": "Na hi verena verāni, sammantīdha kudācanaṃ.",
+          "translateMm": "ပါဒ(၁) ၅-၆-၇: န-ဝေ-ရာ (-++ ယ) | ပါဒ(၂) ၅-၆-၇: ကု-ဒါ-စ (-+- ဇ) (ဓမ္မပဒ-၅)",
+          "translateEn": "Pāda 1: na-ve-rā (-++ Ya) | Pāda 2: ku-dā-ca (-+- Ja) (Dhammapada 5)"
+        },
+        {
+          "paliMm": "မာတာပိတု ဥပဋ္ဌာနံ၊ ပုတ္တဒါရဿ သင်္ဂဟော။\nအနာကုလာ စ ကမ္မန္တာ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+          "paliRoman": "Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho.\nAnākulā ca kammantā, etaṃ maṅgalamuttamaṃ.",
+          "translateMm": "မိဘကို လုပ်ကျွေးခြင်း၊ သားမယားကို ချီးမြှောက်ခြင်း၊ မရှုပ်ထွေးသော အလုပ်ကိုပြုခြင်းသည် မြတ်သောမင်္ဂလာတည်း။ (မင်္ဂလသုတ် လေ့ကျင့်ရန်ပုံစံ)",
+          "translateEn": "Supporting parents, cherishing family, and peaceful occupations — this is the highest blessing. (Maṅgalasutta)"
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၅ — ဂါထာတစ်ပုဒ် စတင်စီကုံးနည်း လက်တွေ့လမ်းညွှန်",
+      "titleEn": "Step 5 — Practical Guide to Composing Your First Gāthā",
+      "level": "beginner",
+      "descriptionMm": "ပထျာဝတ္တဂါထာတစ်ပုဒ်ကို ကိုယ်တိုင်စတင်စီကုံးရာတွင် အဆင့်လိုက် လုပ်ဆောင်ရမည့် နည်းစနစ်များ —\n\n၁။ ဆိုလိုရင်း ပါဠိဝါကျကို အရင်ချရေးပါ။\n၂။ ပါဒတစ်ခုလျှင် အက္ခရာ ၈ လုံး ဖြစ်အောင် ပုဒ်နေရာရွှေ့ခြင်း၊ ပရိယာယ်ပုဒ်လဲခြင်း (ဥပမာ- ဗုဒ္ဓံ / မုနိံ / ဇိနံ / သုဂတံ) ပြုလုပ်ပါ။\n၃။ ဝိသမပါဒ (၁၊ ၃) ၏ ၅-၆-၇ ကို ယ-ဂိုဏ်း (- + +) နှင့် သမပါဒ (၂၊ ၄) ၏ ၅-၆-၇ ကို ဇ-ဂိုဏ်း (- + -) ဖြစ်အောင် အရင်ညှိပါ။\n\nဆန်းညှိရာတွင် အသုံးဝင်သော နည်းလမ်း ၃ မျိုး —\n• သန္ဓိစပ်ခြင်း: ဗုဒ္ဓံ + အဟံ → ဗုဒ္ဓမဟံ (အက္ခရာလျှော့ရန်/ဂိုဏ်းညှိရန်)။\n• နိပါတ်ပုဒ်ဖြင့် ညှိခြင်း: လဟု (-) လိုလျှင် စ၊ ဟိ၊ တု၊ နု | ဂရု (+) လိုလျှင် ဝေ၊ ခေါ၊ နော၊ ဝါ။\n• ၂ လုံးကို ၁ လုံးအဖြစ် ယူနိုင်သော ခြွင်းချက်များ: အနုမောဒမာနာ ၌ 'အနု-'၊ ပဋိရူပဒေသဝါသော ၌ 'ပဋိ-'၊ အရိယ/စရိယ/ကိရိယ တို့၌ သက္ကတပုံစံအတိုင်း ၂ လုံးကို ၁ နေရာအဖြစ် တွက်ယူသော ရှေးသုံးများရှိသည်။",
+      "descriptionEn": "Step-by-step method for composing your first Pathyāvatta verse:\n\n1. Draft the prose Pāḷi meaning first.\n2. Arrange words into 8-syllable pādas using synonyms of suitable weight (e.g., buddhaṃ + +, jinaṃ - +, sugataṃ - - +).\n3. Lock in syllables 5–7 first: Ya (- + +) for pādas 1 & 3, and Ja (- + -) for pādas 2 & 4.\n\nThree Handy Composition Tools —\n• Sandhi: e.g., buddhaṃ + ahaṃ → buddhamahaṃ.\n• Particles: light (-) fillers ca, hi, tu; heavy (+) fillers ve, kho, no, vā.\n• Metrical contraction (classical licence): two short syllables such as anu- (anumodamānā), paṭi- (paṭirūpa-), or ari-/cari-/kiri- may occasionally occupy a single metrical position.",
+      "vocabList": [
+        {
+          "paliMm": "ဗုဒ္ဓံ ဓမ္မဉ္စ သံဃဉ္စ၊ ဝန္ဒာမိ သိရသာ သဒါ။",
+          "paliRoman": "Buddhaṃ dhammañca saṅghañca, vandāmi sirasā sadā.",
+          "translateMm": "ပါဒ(၁) ဗုဒ် | ဓံ-ဓမ်-မဉ် (+++ မ) | စ-သံ-ဃဉ် (-++ ယ) | စ\nပါဒ(၂) ဝန် | ဒါ-မိ-သိ (+-- ဘ) | ရ-သာ-သ (-+- ဇ) | ဒါ — ဘုရား၊ တရား၊ သံဃာကို ဦးခေါင်းဖြင့် အမြဲရှိခိုးပါ၏။",
+          "translateEn": "Pāda 1: Ma (+++) + Ya (-++) | Pāda 2: Bha (+--) + Ja (-+-) — I always bow with my head to the Buddha, Dhamma, and Saṅgha."
+        },
+        {
+          "paliMm": "ဗုဒ္ဓံ + အဟံ → ဗုဒ္ဓမဟံ (+ - - +)",
+          "paliRoman": "buddhaṃ + ahaṃ → buddhamahaṃ (+ - - +)",
+          "translateMm": "သန္ဓိစပ်၍ အက္ခရာအရေအတွက်နှင့် ဂရု-လဟု ညှိယူပုံ။",
+          "translateEn": "Sandhi joins words cleanly to shape the rhythm into + - - +."
+        },
+        {
+          "paliMm": "လဟု (-) ဖြည့်နိပါတ်: စ၊ ဟိ၊ တု | ဂရု (+) ဖြည့်နိပါတ်: ဝေ၊ ခေါ၊ ဝါ",
+          "paliRoman": "Light (-) particles: ca, hi, tu | Heavy (+) particles: ve, kho, vā",
+          "translateMm": "အနက်မပျက်ဘဲ လဟု (-) သို့မဟုတ် ဂရု (+) တစ်လုံး လိုအပ်သည့်နေရာတွင် ဖြည့်စွက်နိုင်သည်။",
+          "translateEn": "Natural indeclinable particles for filling a missing light (-) or heavy (+) slot."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၆ — ဝိပုလာဂါထာ ၇ မျိုး၊ ဝိပရီတပထျာဝတ္တနှင့် သာမညဂါထာ",
+      "titleEn": "Step 6 — Vipulā Variations, Viparītapathyāvatta & Sāmañña Gāthā",
+      "level": "intermediate",
+      "descriptionMm": "ပထျာဝတ္တလက္ခဏာကို အခြေခံ၍ ဝိသမပါဒ (ပါဒ ၁ နှင့် ၃) ၏ အက္ခရာ ၅-၆-၇ ၌ ယ-ဂိုဏ်း (- + +) အစား ကျန် ၇ ဂိုဏ်းထဲမှ တစ်ဂိုဏ်းဂိုဏ်း ဝင်ရောက်လာလျှင် **ဝိပုလာဂါထာ (Vipulā)** ဟု ခေါ်သည်။ သမပါဒ (၂၊ ၄) တွင် ဇ-ဂိုဏ်း (- + -) မူရင်းအတိုင်း ရှိရမည်။\n\nဝိပုလာ ၇ မျိုး (ဝိသမပါဒ ၅-၆-၇ နေရာ) —\n၁။ မ-ကာရဝိပုလာ: + + + (မ)\n၂။ န-ကာရဝိပုလာ: - - - (န)\n၃။ ဘ-ကာရဝိပုလာ: + - - (ဘ)\n၄။ ဇ-ကာရဝိပုလာ: - + - (ဇ)\n၅။ သ-ကာရဝိပုလာ: - - + (သ)\n၆။ ရ-ကာရဝိပုလာ: + - + (ရ)\n၇။ တ-ကာရဝိပုလာ: + + - (တ)\n\nအမည်ပေးပုံ —\n• ပထမပါဒ၌သာ ဝင်လျှင် 'ပထမ ___-ကာရဝိပုလာ'၊ တတိယပါဒ၌သာ ဝင်လျှင် 'တတိယ ___-ကာရဝိပုလာ'။\n• ပထမနှင့် တတိယ နှစ်ပါဒလုံး တူညီစွာဝင်လျှင် ပိင်္ဂလနည်းအရ ဝိပုလာ (ဥပမာ- ဘ-ကာရဝိပုလာ)၊ ၄ ပါဒလုံးဝင်လျှင် သေတဝဝိပုလာ။\n• ပထမနှင့် တတိယ၌ မတူညီသော ဝိပုလာ ၂ မျိုး ရောနေလျှင် **သံကိဏ္ဏဝိပုလာ** ဟု ခေါ်သည်။\n\nဝိပရီတပထျာဝတ္တ — ဝိသမပါဒ (၁၊ ၃) ၌ ဇ-ဂိုဏ်း (- + -) နှင့် သမပါဒ (၂၊ ၄) ၌ ယ-ဂိုဏ်း (- + +) ပြောင်းပြန်ဖြစ်နေသော ဂါထာ။\n\nသာမညဂါထာ — ဆန်းလက္ခဏာတစ်ခုခုနှင့် အတိအကျမကိုက်ညီသော ပိဋကတ်တော်လာ ဂါထာများကို သာမညဂါထာ (Gāthā) ဟု ခေါ်သည်။",
+      "descriptionEn": "When syllables 5–7 of odd pādas (1 or 3) replace Ya (- + +) with one of the other 7 Gaṇas while even pādas keep Ja (- + -), the verse is a Vipulā:\n\n1. Ma-vipulā (+ + +)\n2. Na-vipulā (- - -)\n3. Bha-vipulā (+ - -)\n4. Ja-vipulā (- + -)\n5. Sa-vipulā (- - +)\n6. Ra-vipulā (+ - +)\n7. Ta-vipulā (+ + -)\n\n• If only pāda 1 has it → Paṭhama-vipulā; only pāda 3 → Tatiya-vipulā; both 1 & 3 → Piṅgala-vipulā; all 4 → Setava-vipulā; mixed in 1 & 3 → Saṅkiṇṇa-vipulā.\n• Viparītapathyāvatta reverses Pathyāvatta: Ja (- + -) in odd pādas, Ya (- + +) in even pādas.\n• Sāmañña Gāthā: verses not matching a named Vatta pattern.",
+      "vocabList": [
+        {
+          "paliMm": "ခန္တီ စ သောဝစဿတာ၊ သမဏာနဉ္စ ဒဿနံ။\nကာလေန ဓမ္မသာကစ္ဆာ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+          "paliRoman": "Khantī ca sovacassatā, samaṇānañca dassanaṃ.\nKālena dhammasākacchā, etaṃ maṅgalamuttamaṃ.",
+          "translateMm": "ပထမ ဇ-ကာရဝိပုလာ (မင်္ဂလသုတ်) — ပါဒ(၁) ၅-၆-၇: ဝ-စသ်-သ (-+- ဇ-ဂိုဏ်း) ဝင်နေသည်။",
+          "translateEn": "Paṭhama Ja-kāravipulā (Maṅgalasutta) — Pāda 1 syllables 5–7 form Ja (- + -): va-cas-sa."
+        },
+        {
+          "paliMm": "သမ္မာသမ္ဗုဒ္ဓမတုလံ၊ သသဒ္ဓမ္မဂဏုတ္တမံ။\nအဘိဝါဒိယ ဘာသိဿံ၊ အဘိဓမ္မတ္ထသင်္ဂဟံ။",
+          "paliRoman": "Sammāsambuddhamatulaṃ, sasaddhammagaṇuttamaṃ.\nAbhivādiya bhāsissaṃ, abhidhammatthasaṅgahaṃ.",
+          "translateMm": "ပထမ န-ကာရဝိပုလာ (သင်္ဂဟ ပဏာမ) — ပါဒ(၁) ၅-၆-၇: ဓ-မ-တု (--- န-ဂိုဏ်း)။",
+          "translateEn": "Paṭhama Na-kāravipulā (Abhidhammatthasaṅgaha) — Pāda 1 syllables 5–7 form Na (- - -): dha-ma-tu."
+        },
+        {
+          "paliMm": "သာ မာဂဓီ မူလဘာသာ၊ နရာ ယာယာဒိကပ္ပိကာ။\nဗြဟ္မာနော စဿုတာလာပါ၊ သမ္ဗုဒ္ဓါ စာပိ ဘာသရေ။",
+          "paliRoman": "Sā māgadhī mūlabhāsā, narā yāyādikappikā.\nBrahmāno cassutālāpā, sambuddhā cāpi bhāsare.",
+          "translateMm": "ပထမ ရ-ကာရဝိပုလာ — ပါဒ(၁) ၅-၆-၇: မူ-လ-ဘာ (+-+ ရ-ဂိုဏ်း)။",
+          "translateEn": "Paṭhama Ra-kāravipulā — Pāda 1 syllables 5–7 form Ra (+ - +): mū-la-bhā."
+        },
+        {
+          "paliMm": "ကာယကမ္မံ သုစိ နေသံ၊ ဝစီကမ္မဉ္စ တာဒိသံ။\nမနောကမ္မံ သုစိ နေသံ၊ တေန မေ သမဏာ ပိယာ။",
+          "paliRoman": "Kāyakammaṃ suci nesaṃ, vacīkammañca tādisaṃ.\nManokammaṃ suci nesaṃ, tena me samaṇā piyā.",
+          "translateMm": "ပိင်္ဂလ သ-ကာရဝိပုလာ (ထေရီဂါထာ) — ပါဒ ၁ နှင့် ၃ နှစ်ခုလုံး၌ သု-စိ-နေ (--+ သ-ဂိုဏ်း) ဝင်နေသည်။",
+          "translateEn": "Piṅgala Sa-kāravipulā (Therīgāthā) — both pādas 1 & 3 have Sa (- - +): su-ci-ne."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၇ — ၁၁ လုံးဖွဲ့ ဂါထာများ (ဣန္ဒဝဇိရာ၊ ဥပေန္ဒဝဇိရာ၊ ဥပဇာတိ၊ ဒေါဓက)",
+      "titleEn": "Step 7 — 11-Syllable Metres (Indavajirā, Upendavajirā, Upajāti, Dodhaka)",
+      "level": "intermediate",
+      "descriptionMm": "တစ်ပါဒလျှင် ၁၁ လုံးဖွဲ့ သမဝုတ္တိဆန်း ဂါထာများဖြစ်ပြီး ပရိတ်ကြီး (ရတနသုတ်၊ ပုဗ္ဗဏှသုတ်) နှင့် ဘုရားရှိခိုးဂါထာများတွင် အလွန်အသုံးများသည်။\n\n၁။ ဣန္ဒဝဇိရာ (Indavajirā) — တ - တ - ဇ - ဂ - ဂ\n• ပုံစံ: + + - | + + - | - + - | + +\n• အစအက္ခရာသည် ဂရု (+) ဖြစ်သည်။\n\n၂။ ဥပေန္ဒဝဇိရာ (Upendavajirā) — ဇ - တ - ဇ - ဂ - ဂ\n• ပုံစံ: - + - | + + - | - + - | + +\n• အစအက္ခရာသည် လဟု (-) ဖြစ်သည်။\n\n၃။ ဥပဇာတိ (Upajāti)\n• ဂါထာတစ်ပုဒ်တည်း၌ ဣန္ဒဝဇိရာပါဒနှင့် ဥပေန္ဒဝဇိရာပါဒတို့ ရောနှောပါဝင်လျှင် ဥပဇာတိဂါထာ ဟု ခေါ်သည်။\n\n၄။ ဒေါဓက (Dodhaka) — ဘ - ဘ - ဘ - ဂ - ဂ\n• ပုံစံ: + - - | + - - | + - - | + +\n• ဘ-ဂိုဏ်း ၃ ခုနှင့် အဆုံး ဂရု ၂ လုံး ဖွဲ့စည်းသည်။",
+      "descriptionEn": "Eleven-syllable classical syllable metres widely used in Paritta chants and devotional stanzas:\n\n1. Indavajirā (Ta, Ta, Ja, Ga, Ga)\n• Pattern: + + - | + + - | - + - | + +\n\n2. Upendavajirā (Ja, Ta, Ja, Ga, Ga)\n• Pattern: - + - | + + - | - + - | + +\n\n3. Upajāti\n• Any 4-line stanza mixing Indavajirā and Upendavajirā pādas.\n\n4. Dodhaka (Bha, Bha, Bha, Ga, Ga)\n• Pattern: + - - | + - - | + - - | + +",
+      "vocabList": [
+        {
+          "paliMm": "ယံ ဒုန္နိမိတ္တံ အဝမင်္ဂလဉ္စ၊ ယော စာမနာပေါ သကုဏဿ သဒ္ဒေါ။\nပါပဂ္ဂဟော ဒုဿုပိနံ အကန္တံ၊ ဗုဒ္ဓါနုဘာဝေန ဝိနာသမေန္တု။",
+          "paliRoman": "Yaṃ dunnimittaṃ avamaṅgalañca, yo cāmanāpo sakuṇassa saddo.\nPāpaggaho dussupinaṃ akantaṃ, buddhānubhāvena vināsamentu.",
+          "translateMm": "ဣန္ဒဝဇိရာ (၁၁ လုံး) — ယံ-ဒုန်-နိ (++ - တ) | မိတ်-တံ-အ (++ - တ) | ဝ-မင်္-ဂ (-+- ဇ) | လဉ်-စ (++ ဂဂ) (ပုဗ္ဗဏှသုတ်)",
+          "translateEn": "Indavajirā (Pubbaṇhasutta): Ta (++-) | Ta (++-) | Ja (-+-) | Ga-Ga (++)."
+        },
+        {
+          "paliMm": "ဥပေတပုညော ဝရဗောဓိမူလေ၊ သသေနမာရံ သုဂတော ဇိနိတွာ။\nအဗောဇ္ဈိ ဗောဓိံ အရုဏောဒယမှိ၊ နမာမိ တံ မာရဇိနံ အဘင်္ဂံ။",
+          "paliRoman": "Upetapuñño varabodhimūle, sasenamāraṃ sugato jinitvā.\nAbojjhi bodhiṃ aruṇodayamhi, namāmi taṃ mārajinaṃ abhaṅgaṃ.",
+          "translateMm": "ဥပေန္ဒဝဇိရာ (၁၁ လုံး) — ဥ-ပေ-တ (-+- ဇ) | ပုည်-ညော-ဝ (++ - တ) | ရ-ဗော-ဓိ (-+- ဇ) | မူ-လေ (++ ဂဂ) (နမက္ကာရ)",
+          "translateEn": "Upendavajirā (Namakkāra): Ja (-+-) | Ta (++-) | Ja (-+-) | Ga-Ga (++)."
+        },
+        {
+          "paliMm": "ယံ ကိဉ္စိ ဝိတ္တံ ဣဓ ဝါ ဟုရံ ဝါ၊ သဂ္ဂေသု ဝါ ယံ ရတနံ ပဏီတံ။\nန နော သမံ အတ္ထိ တထာဂတေန၊ ဣဒမ္ပိ ဗုဒ္ဓေ ရတနံ ပဏီတံ။",
+          "paliRoman": "Yaṃ kiñci vittaṃ idha vā huraṃ vā, saggesu vā yaṃ ratanaṃ paṇītaṃ.\nNa no samaṃ atthi tathāgatena, idampi buddhe ratanaṃ paṇītaṃ.",
+          "translateMm": "ဥပဇာတိဂါထာ (ရတနသုတ်) — ပါဒ ၁၊ ၂ သည် ဣန္ဒဝဇိရာ (+ ဖြင့်စ)၊ ပါဒ ၃၊ ၄ သည် ဥပေန္ဒဝဇိရာ (- ဖြင့်စ) ရောစပ်ထားသည်။",
+          "translateEn": "Upajāti (Ratanasutta) — Pādas 1 & 2 are Indavajirā; pādas 3 & 4 are Upendavajirā."
+        },
+        {
+          "paliMm": "ရာဂဝိရာဂမနေဇမသောကံ၊ ဓမ္မမသင်္ခတမပ္ပဋိကူလံ။",
+          "paliRoman": "Rāgavirāgamanejamasokaṃ, dhammamasaṅkhatamappaṭikūlaṃ.",
+          "translateMm": "ဒေါဓကဂါထာ (၁၁ လုံး) — ရာ-ဂ-ဝိ (+-- ဘ) | ရာ-ဂ-မ (+-- ဘ) | နေ-ဇ-မ (+-- ဘ) | သော-ကံ (++ ဂဂ)",
+          "translateEn": "Dodhaka (11 syllables): Bha (+--) | Bha (+--) | Bha (+--) | Ga-Ga (++)."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၈ — ၁၂ လုံးဖွဲ့ ဂါထာများ (ဝံသဋ္ဌ၊ ဣန္ဒဝံသ၊ တောဋက)",
+      "titleEn": "Step 8 — 12-Syllable Metres (Vaṃsaṭṭha, Indavaṃsa, Toṭaka)",
+      "level": "intermediate",
+      "descriptionMm": "တစ်ပါဒလျှင် ၁၂ လုံးဖွဲ့ ဇဂတီဆန်းအုပ်စုဝင် ဂါထာကြီး ၃ မျိုး —\n\n၁။ ဝံသဋ္ဌ (Vaṃsaṭṭha) — ဇ - တ - ဇ - ရ\n• ပုံစံ: - + - | + + - | - + - | + - +\n• အစလဟု (-) ဖြင့် စတင်ပြီး ရ-ဂိုဏ်း (+ - +) ဖြင့် အဆုံးသတ်သည်။\n\n၂။ ဣန္ဒဝံသ (Indavaṃsa) — တ - တ - ဇ - ရ\n• ပုံစံ: + + - | + + - | - + - | + - +\n• ဝံသဋ္ဌနှင့် အစတစ်လုံးသာ ကွာသည် (ဂရု + ဖြင့် စတင်သည်)။\n\n၃။ တောဋက (Toṭaka) — သ - သ - သ - သ\n• ပုံစံ: - - + | - - + | - - + | - - +\n• ပါဒတိုင်း၌ သ-ဂိုဏ်း ၄ ခု ဆက်တိုက်ပါဝင်ပြီး စည်းချက်သွက်လက်သော ဂါထာဖြစ်သည်။",
+      "descriptionEn": "Three classical 12-syllable metres (Jagatī class):\n\n1. Vaṃsaṭṭha (Ja, Ta, Ja, Ra)\n• Pattern: - + - | + + - | - + - | + - +\n\n2. Indavaṃsa (Ta, Ta, Ja, Ra)\n• Pattern: + + - | + + - | - + - | + - +\n• Differs from Vaṃsaṭṭha only in its heavy (+) opening syllable.\n\n3. Toṭaka (Sa, Sa, Sa, Sa)\n• Pattern: - - + | - - + | - - + | - - +\n• Four repeating Sa-gaṇas create a lively rhythmic cadence.",
+      "vocabList": [
+        {
+          "paliMm": "တထာဂတော ယော ကရုဏာကရော ကရော၊ ပယာတမောသဇ္ဇ သုခပ္ပဒံ ပဒံ။\nအကာ ပရတ္ထံ ကလိသမ္ဘဝေ ဘဝေ၊ နမာမိ တံ ကေဝလဒုက္ကရံ ကရံ။",
+          "paliRoman": "Tathāgato yo karuṇākaro karo, payātamosajja sukhappadaṃ padaṃ.\nAkā paratthaṃ kalisambhave bhave, namāmi taṃ kevaladukkaraṃ karaṃ.",
+          "translateMm": "ဝံသဋ္ဌဂါထာ (အဘိဓာန် ပဏာမ) — တ-ထာ-ဂ (-+- ဇ) | တော-ယော-က (++ - တ) | ရု-ဏာ-က (-+- ဇ) | ရော-က-ရော (+-+ ရ)",
+          "translateEn": "Vaṃsaṭṭha (Abhidhānappadīpikā): Ja (-+-) | Ta (++-) | Ja (-+-) | Ra (+-+)."
+        },
+        {
+          "paliMm": "မဂ္ဂင်္ဂနာဝံ မုနိဒက္ခနာဝိကော၊ ဤဟာဘိယံ ဉာဏကရေန ဂါဟကော။\nအာရုယှ ယော တာယ ဗဟူ ဘဝဏ္ဏဝါ၊ တာရေသိ တံ ဗုဒ္ဓမဃပ္ပဟံ နမေ။",
+          "paliRoman": "Maggaṅganāvaṃ munidakkhanāviko, īhābhiyaṃ ñāṇakarena gāhako.\nĀruyha yo tāya bahū bhavaṇṇavā, tāresi taṃ buddhamaghappahaṃ name.",
+          "translateMm": "ဣန္ဒဝံသဂါထာ (နမက္ကာရ) — မဂ်-ဂင်္-ဂ (++ - တ) | နာ-ဝံ-မု (++ - တ) | နိ-ဒက်-ခ (-+- ဇ) | နာ-ဝိ-ကော (+-+ ရ)",
+          "translateEn": "Indavaṃsa (Namakkāra): Ta (++-) | Ta (++-) | Ja (-+-) | Ra (+-+)."
+        },
+        {
+          "paliMm": "ပဌမံ သကလက္ခဏမေကပဒံ၊ ဒုတိယာဒိပဒဿ နိဒဿနတော။\nသမနီ ဒုနိမာ သမဒူ သနိဒူ၊ ကမတော ဝိဘဇေ ပဌမေန ဝိနာ။",
+          "paliRoman": "Paṭhamaṃ sakalakkhaṇamekapadaṃ, dutiyādipadassa nidassanato.\nSamanī dunimā samadū sanidū, kamato vibhaje paṭhamena vinā.",
+          "translateMm": "တောဋကဂါထာ (သင်္ခေပဋီကာ) — ပ-ဌ-မံ (--+ သ) | သ-က-လက် (--+ သ) | ခ-ဏ-မေ (--+ သ) | က-ပ-ဒံ (--+ သ)",
+          "translateEn": "Toṭaka (12 syllables): Sa (--+) | Sa (--+) | Sa (--+) | Sa (--+)."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၉ — ၁၃ နှင့် ၁၄ လုံးဖွဲ့ ဂါထာများ (ရုစိရာ နှင့် ဝသန္တတိလကာ)",
+      "titleEn": "Step 9 — 13 & 14-Syllable Metres (Rucirā & Vasantatilakā)",
+      "level": "intermediate",
+      "descriptionMm": "အသံနေအသံထား တည်ငြိမ်ခမ်းနားသော ၁၃ လုံးဖွဲ့ နှင့် ၁၄ လုံးဖွဲ့ ဂါထာများ —\n\n၁။ ရုစိရာဂါထာ (Rucirā — ၁၃ လုံး)\n• ဂိုဏ်းစဉ်: ဇ - ဘ - သ - ဇ - ဂ\n• ပုံစံ: - + - | + - - | - - + | - + - | +\n• ယတိ (အဖြတ်): ၄ လုံးတစ်ရပ်၊ ၉ လုံးတစ်ရပ် (4 + 9)။\n\n၂။ ဝသန္တတိလကာဂါထာ (Vasantatilakā — ၁၄ လုံး)\n• ဂိုဏ်းစဉ်: တ - ဘ - ဇ - ဇ - ဂ - ဂ\n• ပုံစံ: + + - | + - - | - + - | - + - | + +\n• ကစ္စည်းသဒ္ဒါကျမ်း ပဏာမဂါထာနှင့် ကျမ်းဦးဂါထာကြီးများတွင် အလွန်ထင်ရှားသည်။",
+      "descriptionEn": "Stately 13- and 14-syllable classical metres:\n\n1. Rucirā (13 syllables — Ja, Bha, Sa, Ja, Ga)\n• Pattern: - + - | + - - | - - + | - + - | +\n• Yati (caesura): after syllable 4 (4 + 9).\n\n2. Vasantatilakā (14 syllables — Ta, Bha, Ja, Ja, Ga, Ga)\n• Pattern: + + - | + - - | - + - | - + - | + +\n• Celebrated in opening homage stanzas such as Kaccāyana's Pāḷi grammar.",
+      "vocabList": [
+        {
+          "paliMm": "အသင်္ခတံ သိဝမမတံ သုဒုဒ္ဒသံ၊ ပရာယဏံ သရဏမနီတိကံ တထာ။\nအနာသဝံ ဓုဝမနိဒဿနာ ကတာ၊ ပလောကိတံ နိပုဏမနန္တမက္ခရံ။",
+          "paliRoman": "Asaṅkhataṃ sivamamataṃ sududdasaṃ, parāyaṇaṃ saraṇamanītikaṃ tathā.\nAnāsavaṃ dhuvamanidassanā katā, palokitaṃ nipuṇamanantamakkharaṃ.",
+          "translateMm": "ရုစိရာဂါထာ (အဘိဓာန်-၇) — အ-သင်္-ခ (-+- ဇ) | တံ-သိ-ဝ (+-- ဘ) | မ-မ-တံ (--+ သ) | သု-ဒုဒ်-ဒ (-+- ဇ) | သံ (+ ဂ)",
+          "translateEn": "Rucirā (Abhidhāna 7): Ja (-+-) | Bha (+--) | Sa (--+) | Ja (-+-) | Ga (+)."
+        },
+        {
+          "paliMm": "သေဋ္ဌံ တိလောကမဟိတံ အဘိဝန္ဒိယဂ္ဂံ၊ ဗုဒ္ဓဉ္စ ဓမ္မမမလံ ဂဏမုတ္တမဉ္စ။\nသတ္ထုဿ တဿ ဝစနတ္ထဝရံ သုဗုဒ္ဓုံ၊ ဝက္ခာမိ သုတ္တဟိတမေတ္ထ သုသန္တိကပ္ပံ။",
+          "paliRoman": "Seṭṭhaṃ tilokamahitaṃ abhivandiyaggaṃ, buddhañca dhammamamalaṃ gaṇamuttamañca.\nSatthussa tassa vacanatthavaraṃ subuddhuṃ, vakkhāmi suttahitamettha susantikappaṃ.",
+          "translateMm": "ဝသန္တတိလကာဂါထာ (ကစ္စည်း ပဏာမ) — သေဋ်-ဌံ-တိ (++ - တ) | လော-က-မ (+-- ဘ) | ဟိ-တံ-အ (-+- ဇ) | ဘိ-ဝန်-ဒိ (-+- ဇ) | ယဂ်-ဂံ (++ ဂဂ)",
+          "translateEn": "Vasantatilakā (Kaccāyana opening): Ta (++-) | Bha (+--) | Ja (-+-) | Ja (-+-) | Ga-Ga (++)."
+        },
+        {
+          "paliMm": "ဝန္ဒာမိ ဗုဒ္ဓမတုလံ ဂုဏသာဂရန္တံ။",
+          "paliRoman": "Vandāmi buddhamatulaṃ guṇasāgarantaṃ.",
+          "translateMm": "ဝန်-ဒါ-မိ (++ - တ) | ဗုဒ်-ဓ-မ (+-- ဘ) | တု-လံ-ဂု (-+- ဇ) | ဏ-သာ-ဂ (-+- ဇ) | ရန်-တံ (++ ဂဂ) — ဝသန္တတိလကာ (၁၄ လုံး)။",
+          "translateEn": "Vasantatilakā (14 syllables): I bow to the incomparable Buddha, ocean of virtues."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၁၀ — ဂါထာကြီးများနှင့် ယတိ (မာလိနီ ၁၅၊ သဒ္ဒူလဝိက္ကီဠိတ ၁၉၊ သဒ္ဓရာ ၂၁)",
+      "titleEn": "Step 10 — Long Metres & Yati (Mālinī 15, Saddūlavikkīḷita 19, Saddharā 21)",
+      "level": "intermediate",
+      "descriptionMm": "ဂါထာကြီးများတွင် ဂိုဏ်းစဉ်မှန်ကန်ရုံသာမက **ယတိ (Yati — အသံဖြတ်နေရာ)** ကိုပါ စနစ်တကျ ထားရှိရမည်။\n\n၁။ မာလိနီဂါထာ (Mālinī — ၁၅ လုံး)\n• ဂိုဏ်းစဉ်: န - န - မ - ယ - ယ\n• ပုံစံ: - - - | - - - | + + + | - + + | - + +\n• ယတိ: ၈ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ် (8 + 7)။\n\n၂။ သဒ္ဒူလဝိက္ကီဠိတဂါထာ (Saddūlavikkīḷita — ၁၉ လုံး)\n• ဂိုဏ်းစဉ်: မ - သ - ဇ - သ - တ - တ - ဂ\n• ပုံစံ: + + + | - - + | - + - | - - + | + + - | + + - | +\n• ယတိ: ၁၂ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ် (12 + 7)။\n\n၃။ သဒ္ဓရာဂါထာ (Saddharā — ၂၁ လုံး)\n• ဂိုဏ်းစဉ်: မ - ရ - ဘ - န - ယ - ယ - ယ\n• ပုံစံ: + + + | + - + | + - - | - - - | - + + | - + + | - + +\n• ယတိ: ၇ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ်၊ ၇ လုံးတစ်ရပ် (7 + 7 + 7)။\n• ပရိတ်ကြီး နတ်ပင့်ဂါထာ ('ယေ သန္တာ သန္တစိတ္တာ...') သည် သဒ္ဓရာ ၂၁ လုံးဖွဲ့ ဂါထာဖြစ်သည်။",
+      "descriptionEn": "Longer classical metres combine strict Gaṇa sequences with prescribed pauses (Yati):\n\n1. Mālinī (15 syllables — Na, Na, Ma, Ya, Ya)\n• Pattern: - - - | - - - | + + + | - + + | - + +\n• Yati: 8 + 7.\n\n2. Saddūlavikkīḷita (19 syllables — Ma, Sa, Ja, Sa, Ta, Ta, Ga)\n• Pattern: + + + | - - + | - + - | - - + | + + - | + + - | +\n• Yati: 12 + 7.\n\n3. Saddharā (21 syllables — Ma, Ra, Bha, Na, Ya, Ya, Ya)\n• Pattern: + + + | + - + | + - - | - - - | - + + | - + + | - + +\n• Yati: 7 + 7 + 7 (used in the famous Paritta invitation verse 'Ye santā santacittā...').",
+      "vocabList": [
+        {
+          "paliMm": "ယေ သန္တာ သန္တစိတ္တာ၊ တိသရဏ သရဏာ၊ ဧတ္ထ လောကန္တရေ ဝါ။\nဘုမ္မာ ဘုမ္မာ စ ဒေဝါ၊ ဂုဏဂဏ ဂဟဏာ၊ ဗျာဝဋာ သဗ္ဗကာလံ။",
+          "paliRoman": "Ye santā santacittā, tisaraṇa saraṇā, ettha lokantare vā.\nBhummā bhummā ca devā, guṇagaṇa gahaṇā, byāvaṭā sabbakālaṃ.",
+          "translateMm": "သဒ္ဓရာဂါထာ ၂၁ လုံးဖွဲ့ (ပရိတ်ကြီး) — မ(+++) ရ(+-+) ဘ(+--) န(---) ယ(-++) ယ(-++) ယ(-++) | ယတိ ၇ + ၇ + ၇။",
+          "translateEn": "Saddharā 21-syllable verse (Paritta): Ma-Ra-Bha-Na-Ya-Ya-Ya with Yati at 7 + 7 + 7."
+        },
+        {
+          "paliMm": "မာလိနီ (၁၅ လုံး) — န - န - မ - ယ - ယ (ယတိ ၈ + ၇)",
+          "paliRoman": "Mālinī (15 syllables) — Na-Na-Ma-Ya-Ya (Yati 8 + 7)",
+          "translateMm": "ရှေ့ ၆ လုံးလုံး လဟု (- - - - - -) ဖြင့် သွက်လက်စွာစတင်ပြီး မ-ယ-ယ ဖြင့် ခမ်းနားစွာ အဆုံးသတ်သည်။",
+          "translateEn": "Opens briskly with six light syllables (- - - - - -) and concludes solemnly with Ma-Ya-Ya."
+        },
+        {
+          "paliMm": "သဒ္ဒူလဝိက္ကီဠိတ (၁၉ လုံး) — မ - သ - ဇ - သ - တ - တ - ဂ (ယတိ ၁၂ + ၇)",
+          "paliRoman": "Saddūlavikkīḷita (19 syllables) — Ma-Sa-Ja-Sa-Ta-Ta-Ga (Yati 12 + 7)",
+          "translateMm": "၁၂ လုံးမြောက်၌ ယတိဖြတ်၍ ခမ်းနားစွာ ရွတ်ဖတ်ရသော ၁၉ လုံးဖွဲ့ ဂါထာကြီးဖြစ်သည်။",
+          "translateEn": "A majestic 19-syllable metre pausing after the 12th syllable."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၁၁ — မတြာဆန်းအခြေခံနှင့် အရိယာဂါထာ",
+      "titleEn": "Step 11 — Mattāvutti Fundamentals & Ariyā Metre",
+      "level": "advanced",
+      "descriptionMm": "မတြာဆန်း (Mattāvutti) သည် အက္ခရာအလုံးရေကို မကြည့်ဘဲ **မတြာ (အသံကာလ)** အရေအတွက်ဖြင့် စီကုံးသော ဆန်းဖြစ်သည်။\n• ဂရု (+) = ၂ မတြာ | လဟု (-) = ၁ မတြာ\n\nမတြာဆန်း၌ ၄-မတြာရှိသော ဂိုဏ်း ၅ မျိုး —\n၁။ မ-ဂိုဏ်း (သဗ္ဗဂရု): + + (၂ + ၂ = ၄)\n၂။ န-ဂိုဏ်း (သဗ္ဗလဟု): - - - - (၁ + ၁ + ၁ + ၁ = ၄)\n၃။ ဘ-ဂိုဏ်း: + - - (၂ + ၁ + ၁ = ၄)\n၄။ ဇ-ဂိုဏ်း: - + - (၁ + ၂ + ၁ = ၄)\n၅။ သ-ဂိုဏ်း: - - + (၁ + ၁ + ၂ = ၄)\n\nအရိယာဂါထာ (Ariyā) ဖွဲ့စည်းပုံ (ဝုတ္တောဒယ ဂါထာ-၁၇) —\n• **ပုဗ္ဗဍ္ဎ (ရှေ့တစ်ဝက် = ၃၀ မတြာ):** ၄-မတြာဂိုဏ်း ၇ ဂိုဏ်း (၂၈ မတြာ) + အဆုံးဂရု ၁ လုံး (၂ မတြာ) = ၃၀ မတြာ (ပါဒ ၁ = ၁၂ မတြာ၊ ပါဒ ၂ = ၁၈ မတြာ)။\n  – ၆ ခုမြောက် (ဆဋ္ဌ) ဂိုဏ်းသည် **ဇ-ဂိုဏ်း (- + -)** သို့မဟုတ် **န-ဂိုဏ်း (- - - -)** ဖြစ်ရမည်။\n• **အပရဍ္ဎ (နောက်တစ်ဝက် = ၂၇ မတြာ):** ၄-မတြာဂိုဏ်း ၅ ဂိုဏ်း + ၆ ခုမြောက်၌ **လဟု (-) ၁ လုံး** + ၇ ခုမြောက် ၄-မတြာဂိုဏ်း + အဆုံးဂရု ၁ လုံး = ၂၇ မတြာ (ပါဒ ၃ = ၁၂ မတြာ၊ ပါဒ ၄ = ၁၅ မတြာ)။\n• **အရေးကြီးစည်းကမ်း:** နှစ်ဝက်လုံး၌ ဝိသမဂိုဏ်းဌာန (၁၊ ၃၊ ၅၊ ၇) တို့၌ **ဇ-ဂိုဏ်း (- + -)** မဝင်ရ။\n\nအရိယာ ၃ မျိုး —\n• ပထျာအရိယာ: ပါဒ ၁ နှင့် ၃ သည် ၃ ဂိုဏ်း (၁၂ မတြာ) ပြည့်ရာ၌ ယတိပြတ်သည်။\n• ဝိပုလာအရိယာ: ၃ ဂိုဏ်းကို ကျော်လွန်၍ ယတိပြတ်သည်။\n• စပလာအရိယာ: ၂ နှင့် ၄ ဂိုဏ်းဌာန၌ ဇ-ဂိုဏ်းသည် ဂရု ၂ လုံးအလယ်၌ ရှိသည်။\n\nတွက်ချက်စစ်ဆေးနည်း (ဝုတ္တောဒယ ဂါထာ-၄၅): မတြာ − အက္ခရာအရေအတွက် = ဂရုအရေအတွက်။",
+      "descriptionEn": "Mattāvutti metres are structured by mattā (morae) rather than syllable count: Garu (+) = 2 mattā, Lahu (-) = 1 mattā.\n\nFive 4-Mattā Groups —\n1. Ma: + + | 2. Na: - - - - | 3. Bha: + - - | 4. Ja: - + - | 5. Sa: - - +\n\nAriyā Structure (Vuttodaya v. 17) —\n• First half (Pubbaddha = 30 mattā: 12 + 18): 7 four-mattā groups + final Garu (+); the 6th group MUST be Ja (- + -) or Na (- - - -).\n• Second half (Aparaddha = 27 mattā: 12 + 15): 5 four-mattā groups + single Lahu (-) at position 6 + one 4-mattā group + final Garu (+).\n• In both halves, Ja (- + -) is forbidden at odd positions (1, 3, 5, 7).\n\nTypes: Pathyā Ariyā (pause after 3rd group), Vipulā Ariyā (pause beyond 3rd group), Capalā Ariyā (Ja flanked by Garus at 2 & 4).\nCross-check (Vuttodaya v. 45): total mattā − total syllables = number of Garu syllables.",
+      "vocabList": [
+        {
+          "paliMm": "ကရုဏာသီတလဟဒယံ၊ ပညာပဇ္ဇောတဝိဟတမောဟတမံ။\nသနရာမရလောကဂရုံ၊ ဝန္ဒေ သုဂတံ ဂတိဝိမုတ္တံ။",
+          "paliRoman": "Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ.\nSanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ.",
+          "translateMm": "ပထျာအရိယာဂါထာ (ဒီဃနိကာယ် အဋ္ဌကထာ ပဏာမ) — ပါဒ(၁) ၁၂ မတြာ | ပါဒ(၂) ၁၈ မတြာ (ဆဋ္ဌဂိုဏ်း = တ-ဝိ-ဟ-တ န-ဂိုဏ်း) | ပါဒ(၃) ၁၂ မတြာ | ပါဒ(၄) ၁၅ မတြာ (ဆဋ္ဌ = ဂ လဟု)။",
+          "translateEn": "Pathyā Ariyā (Dīgha Nikāya commentary opening): 12 + 18 = 30 mattā (1st half), 12 + 15 = 27 mattā (2nd half)."
+        },
+        {
+          "paliMm": "ဗုဒ္ဓေါပိ ဗုဒ္ဓဘာဝံ၊ ဘာဝေတွာ စေဝ သစ္ဆိကတွာ စ။\nယံ ဥပဂတော ဂတမလံ၊ ဝန္ဒေ တမနုတ္တရံ ဓမ္မံ။",
+          "paliRoman": "Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca.\nYaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.",
+          "translateMm": "ပထျာအရိယာဂါထာ (ဒီဃနိကာယ် အဋ္ဌကထာ) — ၃၀ မတြာ + ၂၇ မတြာ။",
+          "translateEn": "Pathyā Ariyā (Dīgha commentary): 30 mattā first half + 27 mattā second half."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၁၂ — ဂီတိမျိုး ၄ မျိုး (ဂီတိ၊ ဥပဂီတိ၊ ဥဂ္ဂီတိ၊ အရိယာဂီတိ)",
+      "titleEn": "Step 12 — The Four Gīti Metres (Gīti, Upagīti, Uggīti, Ariyāgīti)",
+      "level": "advanced",
+      "descriptionMm": "ဂီတိမျိုးဂါထာ ၄ မျိုးသည် အရိယာဂါထာ၏ ပုဗ္ဗဍ္ဎ (၃၀ မတြာ) နှင့် အပရဍ္ဎ (၂၇ မတြာ) လက္ခဏာတို့ကို ထပ်တူပြုခြင်း၊ ပြောင်းပြန်ပြုခြင်းဖြင့် ဖွဲ့စည်းထားသော မတြာဆန်းများ ဖြစ်သည်။\n\nဂီတိမျိုး ၄ မျိုး —\n၁။ **ဂီတိ (Gīti):** ရှေ့တစ်ဝက်ရော နောက်တစ်ဝက်ပါ အရိယာပုဗ္ဗဍ္ဎ (၃၀ မတြာ: ၁၂ + ၁၈) အတိုင်း တူညီသည်။ (၃၀ + ၃၀ = ၆၀ မတြာ)\n   • မေတ္တာသုတ်လာ ဂါထာများသည် ဂီတိဂါထာများ ဖြစ်ကြသည်။\n၂။ **ဥပဂီတိ (Upagīti):** ရှေ့တစ်ဝက်ရော နောက်တစ်ဝက်ပါ အရိယာအပရဍ္ဎ (၂၇ မတြာ: ၁၂ + ၁၅) အတိုင်း တူညီသည်။ (၂၇ + ၂၇ = ၅၄ မတြာ)\n၃။ **ဥဂ္ဂီတိ (Uggīti):** အရိယာ၏ ပြောင်းပြန် — ရှေ့တစ်ဝက်၌ ၂၇ မတြာ (အပရဍ္ဎပုံစံ)၊ နောက်တစ်ဝက်၌ ၃၀ မတြာ (ပုဗ္ဗဍ္ဎပုံစံ) ရှိသည်။\n၄။ **အရိယာဂီတိ (Ariyāgīti):** နှစ်ဝက်လုံး အရိယာပုဗ္ဗဍ္ဎပုံစံအဆုံး၌ ဂရု (+) တစ်လုံးစီ ပိုထည့်ထားသည် (၃၂ + ၃၂ = ၆၄ မတြာ)။",
+      "descriptionEn": "The four Gīti metres are derived directly from the two halves of Ariyā (First half = 30 mattā, Second half = 27 mattā):\n\n1. Gīti: both halves follow the Ariyā first-half pattern (30 + 30 = 60 mattā, i.e., 12-18-12-18). The Karaṇīya Metta Sutta is composed in Gīti.\n2. Upagīti: both halves follow the Ariyā second-half pattern (27 + 27 = 54 mattā, i.e., 12-15-12-15).\n3. Uggīti: reverses Ariyā — first half 27 mattā, second half 30 mattā.\n4. Ariyāgīti: both halves follow the Ariyā first-half pattern plus one extra Garu (+) at the end of each half (32 + 32 = 64 mattā).",
+      "vocabList": [
+        {
+          "paliMm": "ကရဏီယမတ္ထကုသလေန၊ ယန္တံ သန္တံ ပဒံ အဘိသမေစ္စ။\nသက္ကော ဥဇူ စ သုဟုဇူ စာ၊ သုဝစော စဿ မုဒု အနတိမာနီ။",
+          "paliRoman": "Karaṇīyamatthakusalena, yantaṃ santaṃ padaṃ abhisamecca.\nSakko ujū ca suhujū cā, suvaco cassa mudu anatimānī.",
+          "translateMm": "ဂီတိဂါထာ (မေတ္တာသုတ်) — ပုဗ္ဗဍ္ဎ (၁၂+၁၈ = ၃၀ မတြာ) နှင့် အပရဍ္ဎ (၁၂+၁၈ = ၃၀ မတြာ) နှစ်ဝက်လုံး တူညီသည်။",
+          "translateEn": "Gīti (Karaṇīya Metta Sutta): both halves have 30 mattā (12 + 18)."
+        },
+        {
+          "paliMm": "အရိယာယံ ဒုတိယမ္ဗော၊ ဂဒိတာခိလလက္ခဏံ ယံ တံ။\nဘဝတိ ဒလေသုဘယေသုပိ၊ ယဒိ ယဿာ သာယမုပဂီတိ။",
+          "paliRoman": "Ariyāyaṃ dutiyaddhe, gaditākhilalakkhaṇaṃ yaṃ taṃ.\nBhavati dalesubhayesupi, yadi yassā sāyamupagīti.",
+          "translateMm": "ဥပဂီတိဂါထာ (ဝုတ္တောဒယ) — နှစ်ဝက်လုံး ၂၇ မတြာစီ (၁၂+၁၅) ရှိသည်။",
+          "translateEn": "Upagīti (Vuttodaya): both halves follow the 27-mattā second-half Ariyā pattern."
+        },
+        {
+          "paliMm": "အရိယာပုဗ္ဗဍ္ဎံ ယဒိ၊ ဂရုဏေကေနာဓိကေန နိဓနေ ယုတ္တံ။\nယဒိ ပုဗ္ဗဍ္ဎသမာနံ၊ ဒလမိတရံ စောဒိတာယမရိယာဂီတိ။",
+          "paliRoman": "Ariyāpubbaddhaṃ yadi, garuṇekenādhikena nidhane yuttaṃ.\nYadi pubbaddhasamānaṃ, dalamitaraṃ coditāyamariyāgīti.",
+          "translateMm": "အရိယာဂီတိဂါထာ (ဝုတ္တောဒယ) — နှစ်ဝက်လုံး ၃၂ မတြာစီ ရှိသည်။",
+          "translateEn": "Ariyāgīti (Vuttodaya): both halves extend the 30-mattā pattern by one Garu (+), giving 32 mattā each."
+        }
+      ]
+    },
+    {
+      "titleMm": "အဆင့် ၁၃ — ဝေတာလီမျိုးနှင့် မတ္တာသမက",
+      "titleEn": "Step 13 — Vetālīya Family & Mattāsamaka Metres",
+      "level": "advanced",
+      "descriptionMm": "ဝေတာလီမျိုး (Vetālīya) သည် အစပိုင်းကို မတြာဖြင့် ရေတွက်ပြီး အဆုံးပိုင်းကို သတ်မှတ်ဂိုဏ်းဖြင့် ပိတ်သော အလွန်သာယာသည့် မတြာဆန်းဖြစ်သည်။ ဓမ္မပဒနှင့် သင်္ဂဟကျမ်းတို့တွင် ထင်ရှားစွာ တွေ့ရသည်။\n\n၁။ ဝေတာလီဂါထာ (Vetālīya) —\n• ဝိသမပါဒ (၁၊ ၃): အစ **၆ မတြာ** + အဆုံး **ရ-ဂိုဏ်း (+ - +) + လဟု (-) + ဂရု (+)** (= စုစုပေါင်း ၁၄ မတြာ)။\n• သမပါဒ (၂၊ ၄): အစ **၈ မတြာ** + အဆုံး **ရ-ဂိုဏ်း (+ - +) + လဟု (-) + ဂရု (+)** (= စုစုပေါင်း ၁၆ မတြာ)။\n• သမပါဒအစ၌ လဟု (-) ၆ လုံး ဆက်တိုက် မနေရ။\n\n၂။ ဩပစ္ဆန္ဒသက (Opacchandasaka) —\n• ဝိသမအစ ၆ မတြာ၊ သမအစ ၈ မတြာနောင် **ရ-ဂိုဏ်း (+ - +) + ယ-ဂိုဏ်း (- + +)** ဖြင့် အဆုံးသတ်သည်။\n\n၃။ အပရန္တိကာ နှင့် စာရုဟာသိနီ —\n• အပရန္တိကာ: ၄ ပါဒလုံး အစ ၈ မတြာ + ရ, လ, ဂ (ဝေတာလီ သမပါဒပုံစံ ၄ ပါဒလုံး)။\n• စာရုဟာသိနီ: ၄ ပါဒလုံး အစ ၆ မတြာ + ရ, လ, ဂ (ဝေတာလီ ဝိသမပါဒပုံစံ ၄ ပါဒလုံး)။\n\n၄။ မတ္တာသမက (Mattāsamaka) —\n• ပါဒတိုင်း၌ ၁၆ မတြာ (၄ မတြာ × ၄ ဂိုဏ်း) ရှိပြီး ၉ မတြာမြောက် လဟု (-)၊ အဆုံး ဂရု (+) ဖြစ်သည်။ (ဥပမာ- အစလဓိတိသည် ပါဒတိုင်း လဟု ၁၆ လုံးချည်း ဖြစ်သည်)။",
+      "descriptionEn": "The Vetālīya family combines a mora-counted opening with a fixed syllabic cadence:\n\n1. Vetālīya\n• Odd pādas (1 & 3): 6 mattā opening + Ra (+ - +) + Lahu (-) + Garu (+) [14 mattā total].\n• Even pādas (2 & 4): 8 mattā opening (no 6 consecutive lahus) + Ra (+ - +) + Lahu (-) + Garu (+) [16 mattā total].\n\n2. Opacchandasaka\n• Same 6/8 mattā openings, ending with Ra (+ - +) + Ya (- + +).\n\n3. Aparantikā & Cāruhāsinī\n• Aparantikā: all 4 pādas use the 8-mattā opening + Ra-La-Ga.\n• Cāruhāsinī: all 4 pādas use the 6-mattā opening + Ra-La-Ga.\n\n4. Mattāsamaka\n• Every pāda has 16 mattā (four 4-mattā groups), with the 9th mattā light (-) and final syllable heavy (+).",
+      "vocabList": [
+        {
+          "paliMm": "ဥဒကံ ဟိ နယန္တိ နေတ္တိကာ၊ ဥသုကာရာ နမယန္တိ တေဇနံ။\nဒါရုံ နမယန္တိ တစ္ဆကာ၊ အတ္တာနံ ဒမယန္တိ ပဏ္ဍိတာ။",
+          "paliRoman": "Udakaṃ hi nayanti nettikā, usukārā namayanti tejanaṃ.\nDāruṃ namayanti tacchakā, attānaṃ damayanti paṇḍitā.",
+          "translateMm": "ဝေတာလီဂါထာ (ဓမ္မပဒ-၈၀) — ပါဒ(၁) ဥ-ဒ-ကံ-ဟိ-န (၆ မတြာ) | ယန်-တိ-နေတ် (+-+ ရ) | တိ-ကာ (-+ လဂ) | ပါဒ(၂) ဥ-သု-ကာ-ရာ-န-မ (၈ မတြာ) | ယန်-တိ-တေ (+-+ ရ) | ဇ-နံ (-+ လဂ)။",
+          "translateEn": "Vetālīya (Dhammapada 80): Odd pādas 6 mattā + Ra-La-Ga; even pādas 8 mattā + Ra-La-Ga."
+        },
+        {
+          "paliMm": "ယော ဥပ္ပတိတံ ဝိနေတိ ကောဓံ၊ ဝိသဋံ သပ္ပဝိသံဝ ဩသဓေဟိ။\nသော ဘိက္ခု ဇဟာတိ ဩရပါရံ၊ ဥရဂေါ ဇိဏ္ဏမိဝတ္တစံ ပုရာဏံ။",
+          "paliRoman": "Yo uppatitaṃ vineti kodhaṃ, visaṭaṃ sappavisaṃva osadhehi.\nSo bhikkhu jahāti orapāraṃ, urago jiṇṇamivattacaṃ purāṇaṃ.",
+          "translateMm": "ဩပစ္ဆန္ဒသကဂါထာ (သုတ္တနိပါတ) — ၆/၈ မတြာအစနောင် ရ-ဂိုဏ်း (+ - +) နှင့် ယ-ဂိုဏ်း (- + +) ဖြင့် ပိတ်ထားသည်။",
+          "translateEn": "Opacchandasaka (Suttanipāta): 6/8 mattā opening followed by Ra (+ - +) + Ya (- + +)."
+        },
+        {
+          "paliMm": "ပဋိသန္ဓိ ဘဝင်္ဂဝီထိယော၊ စုတိစေဟ တထာ ဘဝန္တရေ။\nပုန သန္ဓိ ဘဝင်္ဂ မိစ္စယံ၊ ပရိဝတ္တတိ စိတ္တသန္တတိ။",
+          "paliRoman": "Paṭisandhi bhavaṅgavīthiyo, cuticeha tathā bhavantare.\nPuna sandhi bhavaṅga miccayaṃ, parivattati cittasantati.",
+          "translateMm": "စာရုဟာသိနီဂါထာ (သင်္ဂဟ) — ၄ ပါဒလုံး အစ ၆ မတြာ + ရ, လ, ဂ ဖွဲ့စည်းထားသည်။",
+          "translateEn": "Cāruhāsinī (Abhidhammatthasaṅgaha): all 4 pādas have 6 mattā opening + Ra-La-Ga."
+        }
+      ]
+    }
+  ]
+}

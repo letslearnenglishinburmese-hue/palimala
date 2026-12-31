@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29T10:46:49.498569Z",
+  "version": "2026-12-30T09:12:12.990754Z",
   "datasets": [
     {
       "id": "nouns",
@@ -120,6 +120,16 @@
       "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_stories.json",
       "sha256": "e1c8bc84a9942acd53a8e9517277c567ce8d5312dd8fac6f40718c21e5d9fa22",
       "bytes": 54582
+    },
+    {
+      "id": "pali_gatha_composition",
+      "titleMm": "ပါဠိဂါထာစီကုံးနည်း",
+      "titleEn": "Pāḷi Verse Composition",
+      "icon": "history_edu_rounded",
+      "asset": "assets/pali_data/pali_gatha_composition.json",
+      "url": "https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/refs/heads/main/assets/pali_data/pali_gatha_composition.json",
+      "sha256": "0c63cd55c0d5463f86ead16303436596cde9e1ce43a8186db7d1ba75466efb3a",
+      "bytes": 68627
     },
     {
       "id": "pronouns",

@@ -1,0 +1,27 @@
+{
+  "titleMm": "အဆင့် ၉ — ၁၃ နှင့် ၁၄ လုံးဖွဲ့ ဂါထာများ (ရုစိရာ နှင့် ဝသန္တတိလကာ)",
+  "titleEn": "Step 9 — 13 & 14-Syllable Metres (Rucirā & Vasantatilakā)",
+  "level": "intermediate",
+  "descriptionMm": "အသံနေအသံထား တည်ငြိမ်ခမ်းနားသော ၁၃ လုံးဖွဲ့ နှင့် ၁၄ လုံးဖွဲ့ ဂါထာများ —\n\n၁။ ရုစိရာဂါထာ (Rucirā — ၁၃ လုံး)\n• ဂိုဏ်းစဉ်: ဇ - ဘ - သ - ဇ - ဂ\n• ပုံစံ: - + - | + - - | - - + | - + - | +\n• ယတိ (အဖြတ်): ၄ လုံးတစ်ရပ်၊ ၉ လုံးတစ်ရပ် (4 + 9)။\n\n၂။ ဝသန္တတိလကာဂါထာ (Vasantatilakā — ၁၄ လုံး)\n• ဂိုဏ်းစဉ်: တ - ဘ - ဇ - ဇ - ဂ - ဂ\n• ပုံစံ: + + - | + - - | - + - | - + - | + +\n• ကစ္စည်းသဒ္ဒါကျမ်း ပဏာမဂါထာနှင့် ကျမ်းဦးဂါထာကြီးများတွင် အလွန်ထင်ရှားသည်။",
+  "descriptionEn": "Stately 13- and 14-syllable classical metres:\n\n1. Rucirā (13 syllables — Ja, Bha, Sa, Ja, Ga)\n• Pattern: - + - | + - - | - - + | - + - | +\n• Yati (caesura): after syllable 4 (4 + 9).\n\n2. Vasantatilakā (14 syllables — Ta, Bha, Ja, Ja, Ga, Ga)\n• Pattern: + + - | + - - | - + - | - + - | + +\n• Celebrated in opening homage stanzas such as Kaccāyana's Pāḷi grammar.",
+  "vocabList": [
+    {
+      "paliMm": "အသင်္ခတံ သိဝမမတံ သုဒုဒ္ဒသံ၊ ပရာယဏံ သရဏမနီတိကံ တထာ။\nအနာသဝံ ဓုဝမနိဒဿနာ ကတာ၊ ပလောကိတံ နိပုဏမနန္တမက္ခရံ။",
+      "paliRoman": "Asaṅkhataṃ sivamamataṃ sududdasaṃ, parāyaṇaṃ saraṇamanītikaṃ tathā.\nAnāsavaṃ dhuvamanidassanā katā, palokitaṃ nipuṇamanantamakkharaṃ.",
+      "translateMm": "ရုစိရာဂါထာ (အဘိဓာန်-၇) — အ-သင်္-ခ (-+- ဇ) | တံ-သိ-ဝ (+-- ဘ) | မ-မ-တံ (--+ သ) | သု-ဒုဒ်-ဒ (-+- ဇ) | သံ (+ ဂ)",
+      "translateEn": "Rucirā (Abhidhāna 7): Ja (-+-) | Bha (+--) | Sa (--+) | Ja (-+-) | Ga (+)."
+    },
+    {
+      "paliMm": "သေဋ္ဌံ တိလောကမဟိတံ အဘိဝန္ဒိယဂ္ဂံ၊ ဗုဒ္ဓဉ္စ ဓမ္မမမလံ ဂဏမုတ္တမဉ္စ။\nသတ္ထုဿ တဿ ဝစနတ္ထဝရံ သုဗုဒ္ဓုံ၊ ဝက္ခာမိ သုတ္တဟိတမေတ္ထ သုသန္တိကပ္ပံ။",
+      "paliRoman": "Seṭṭhaṃ tilokamahitaṃ abhivandiyaggaṃ, buddhañca dhammamamalaṃ gaṇamuttamañca.\nSatthussa tassa vacanatthavaraṃ subuddhuṃ, vakkhāmi suttahitamettha susantikappaṃ.",
+      "translateMm": "ဝသန္တတိလကာဂါထာ (ကစ္စည်း ပဏာမ) — သေဋ်-ဌံ-တိ (++ - တ) | လော-က-မ (+-- ဘ) | ဟိ-တံ-အ (-+- ဇ) | ဘိ-ဝန်-ဒိ (-+- ဇ) | ယဂ်-ဂံ (++ ဂဂ)",
+      "translateEn": "Vasantatilakā (Kaccāyana opening): Ta (++-) | Bha (+--) | Ja (-+-) | Ja (-+-) | Ga-Ga (++)."
+    },
+    {
+      "paliMm": "ဝန္ဒာမိ ဗုဒ္ဓမတုလံ ဂုဏသာဂရန္တံ။",
+      "paliRoman": "Vandāmi buddhamatulaṃ guṇasāgarantaṃ.",
+      "translateMm": "ဝန်-ဒါ-မိ (++ - တ) | ဗုဒ်-ဓ-မ (+-- ဘ) | တု-လံ-ဂု (-+- ဇ) | ဏ-သာ-ဂ (-+- ဇ) | ရန်-တံ (++ ဂဂ) — ဝသန္တတိလကာ (၁၄ လုံး)။",
+      "translateEn": "Vasantatilakā (14 syllables): I bow to the incomparable Buddha, ocean of virtues."
+    }
+  ]
+}

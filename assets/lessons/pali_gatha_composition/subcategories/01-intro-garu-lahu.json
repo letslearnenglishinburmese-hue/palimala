@@ -1,0 +1,39 @@
+{
+  "titleMm": "အဆင့် ၁ — ဆန်းပညာမိတ်ဆက်နှင့် ဂရု ၄ မျိုး၊ လဟု ခွဲခြားနည်း",
+  "titleEn": "Step 1 — Intro to Chandas, Garu (+) & Lahu (-)",
+  "level": "beginner",
+  "descriptionMm": "ဆန်းပညာ (Chandas) သည် ပါဠိဂါထာများ၏ အက္ခရာအရေအတွက်၊ အသံလေး/ပေါ့ (ဂရု/လဟု) နှင့် အသံကာလ (မတြာ) တို့ကို စနစ်တကျ ဖွဲ့စည်းသော ပညာဖြစ်သည်။\n\nဆန်း ၂ မျိုး —\n၁။ ဝဏ္ဏဆန်း (Vaṇṇavutti): အက္ခရာအလုံးရေနှင့် ဂရု/လဟု အစီအစဉ်ကို အခြေခံသည်။\n၂။ မတြာဆန်း (Mattāvutti): မတြာအရေအတွက်ကို အခြေခံသည် (လဟု = ၁ မတြာ၊ ဂရု = ၂ မတြာ)။\n\nသင်္ကေတ —\n• ဂရု (Garu / အသံလေး / ၂ မတြာ) = +\n• လဟု (Lahu / အသံပေါ့ / ၁ မတြာ) = -\n\nဂရု (+) ဖြစ်သော အက္ခရာ ၄ မျိုး (ဝုတ္တောဒယ ဂါထာ-၇) —\n၁။ နိဂ္ဂဟိတ်နှောင်းသော ဂရု: နိဂ္ဂဟိတ် (ံ / ṃ) ပါသော အက္ခရာ (ဥပမာ- အံ၊ ဣံ၊ ဥံ၊ ကံ)။\n၂။ သံယုဂ်နှောင်းသော ဂရု: နောက်မှ ဗျည်းနှစ်လုံးဆင့် (သံယုဂ်) လိုက်သော ရဿအက္ခရာ (ဥပမာ- အတ္တ ၌ အတ်၊ စိတ္တ ၌ စိတ်၊ ဗုဒ္ဓ ၌ ဗုဒ်)။\n၃။ ဒီဃဂရု: ဒီဃသရ (အာ၊ ဤ၊ ဦ၊ ဧ၊ ဩ — ā, ī, ū, e, o) ပါသော အက္ခရာ။\n၄။ ပါဒန္တဂရု: ပါဒ (စာကြောင်း) ၏ အဆုံးအက္ခရာသည် မူလက လဟုဖြစ်စေကာမူ လိုအပ်သည့်နေရာ၌ ဂရု (+) အဖြစ် ယူနိုင်သည်။\n\nလဟု (-) ဖြစ်သော အက္ခရာ —\n• အထက်ပါ ဂရု ၄ မျိုးမှ တစ်ပါး ရဿသရ (အ၊ ဣ၊ ဥ — a, i, u) သက်သက်ပါသော အက္ခရာများသည် လဟု (-) ဖြစ်သည်။\n\nသတိပြုရန် —\n• ဒွိဓာ၊ ဒွေတိ၊ ကြိယာ၊ ဒွါဒသ စသော ဝဆွဲ/ရရစ် သံယုဂ်များ၏ ရှေ့အက္ခရာသည်လည်း သံယုဂ်နှောင်းသော ဂရု (+) ဖြစ်နိုင်သည်။",
+  "descriptionEn": "Pāḷi prosody (Chandas) governs syllable count, syllable weight (Garu/Lahu), and duration (mattā).\n\nTwo Main Classes of Metre —\n1. Vaṇṇavutti (Syllable-based): structured by syllable count and Garu/Lahu patterns.\n2. Mattāvutti (Mora-based): structured by mattā counts (Lahu = 1 mattā, Garu = 2 mattā).\n\nNotation Used in This Course —\n• Garu (heavy, 2 mattā) = +\n• Lahu (light, 1 mattā) = -\n\nFour Types of Garu (+) (Vuttodaya v. 7) —\n1. Before niggahīta (ṃ), e.g., aṃ, kaṃ, dānaṃ.\n2. Before a consonant cluster (conjunct), e.g., at- in atta, bud- in buddha.\n3. Long vowel (ā, ī, ū, e, o).\n4. Final syllable of a verse line (pādanta) may optionally count as Garu (+).\n\nLahu (-) —\n• Any short-vowel syllable (a, i, u) not followed by a conjunct or niggahīta.",
+  "vocabList": [
+    {
+      "paliMm": "နမော တဿ ဘဂဝတော (- + + - - - - +)",
+      "paliRoman": "Namo tassa bhagavato (- + + - - - - +)",
+      "translateMm": "န(-) မော(+ ဒီဃ) တသ်(+ သံယုဂ်) သ(-) ဘ(-) ဂ(-) ဝ(-) တော(+ ဒီဃ)",
+      "translateEn": "na(-) mo(+) tas(+) sa(-) bha(-) ga(-) va(-) to(+)"
+    },
+    {
+      "paliMm": "အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ (- - - + + + + + + -)",
+      "paliRoman": "Arahato sammāsambuddhassa (- - - + + + + + + -)",
+      "translateMm": "အ(-) ရ(-) ဟ(-) တော(+) သမ်(+) မာ(+) သမ်(+) ဗုဒ်(+) ဓသ်(+) သ(-)",
+      "translateEn": "a(-) ra(-) ha(-) to(+) sam(+) mā(+) sam(+) bud(+) dhas(+) sa(-)"
+    },
+    {
+      "paliMm": "ဧဝံ မေ သုတံ (+ + + - +)",
+      "paliRoman": "Evaṃ me sutaṃ (+ + + - +)",
+      "translateMm": "ဧ(+ ဒီဃ) ဝံ(+ နိဂ္ဂဟိတ်) မေ(+ ဒီဃ) သု(-) တံ(+ နိဂ္ဂဟိတ်)",
+      "translateEn": "e(+) vaṃ(+) me(+) su(-) taṃ(+)"
+    },
+    {
+      "paliMm": "မုနိ (- -) | ဒါနံ (+ +) | ဓမ္မော (+ +)",
+      "paliRoman": "muni (- -) | dānaṃ (+ +) | dhammo (+ +)",
+      "translateMm": "မုနိ (လဟု ၂ လုံး)၊ ဒါနံ (ဒီဃ+နိဂ္ဂဟိတ်)၊ ဓမ္မော (သံယုဂ်+ဒီဃ)",
+      "translateEn": "muni (2 Lahu), dānaṃ (long + niggahīta), dhammo (conjunct + long)."
+    },
+    {
+      "paliMm": "ဗုဒ္ဓဿ (+ + -) | သုဂတော (- - +) | နိဗ္ဗာနံ (+ + +)",
+      "paliRoman": "buddhassa (+ + -) | sugato (- - +) | nibbānaṃ (+ + +)",
+      "translateMm": "ဗုဒ်(+) ဓသ်(+) သ(-) | သု(-) ဂ(-) တော(+) | နိဗ်(+) ဗာ(+) နံ(+)",
+      "translateEn": "bud(+) dhas(+) sa(-) | su(-) ga(-) to(+) | nib(+) bā(+) naṃ(+)"
+    }
+  ]
+}

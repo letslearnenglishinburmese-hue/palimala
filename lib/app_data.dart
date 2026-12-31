@@ -969,6 +969,7 @@ IconData _iconForName(String name) => switch (name) {
   'auto_awesome_mosaic_rounded' => Icons.auto_awesome_mosaic_rounded,
   'record_voice_over_rounded' => Icons.record_voice_over_rounded,
   'school_rounded' => Icons.school_rounded,
+  'history_edu_rounded' => Icons.history_edu_rounded,
   // A newer GitHub manifest may add a category before this app version knows
   // its preferred icon. Keep the dataset readable with a generic icon.
   _ => Icons.category_rounded,

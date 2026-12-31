@@ -1,0 +1,20 @@
+{
+  "titleMm": "ပါဠိဂါထာစီကုံးနည်း",
+  "titleEn": "Pāḷi Verse Composition",
+  "icon": "history_edu_rounded",
+  "subCategoryFiles": [
+    "subcategories/01-intro-garu-lahu.json",
+    "subcategories/02-eight-ganas.json",
+    "subcategories/03-pada-and-vatta.json",
+    "subcategories/04-pathyavatta.json",
+    "subcategories/05-starter-composition.json",
+    "subcategories/06-vipula-and-variations.json",
+    "subcategories/07-eleven-syllable-meters.json",
+    "subcategories/08-twelve-syllable-meters.json",
+    "subcategories/09-thirteen-fourteen-meters.json",
+    "subcategories/10-long-meters-and-yati.json",
+    "subcategories/11-mattavutti-and-ariya.json",
+    "subcategories/12-giti-meters.json",
+    "subcategories/13-vetaliya-and-mattasamaka.json"
+  ]
+}

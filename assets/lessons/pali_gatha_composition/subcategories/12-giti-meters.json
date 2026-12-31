@@ -1,0 +1,27 @@
+{
+  "titleMm": "အဆင့် ၁၂ — ဂီတိမျိုး ၄ မျိုး (ဂီတိ၊ ဥပဂီတိ၊ ဥဂ္ဂီတိ၊ အရိယာဂီတိ)",
+  "titleEn": "Step 12 — The Four Gīti Metres (Gīti, Upagīti, Uggīti, Ariyāgīti)",
+  "level": "advanced",
+  "descriptionMm": "ဂီတိမျိုးဂါထာ ၄ မျိုးသည် အရိယာဂါထာ၏ ပုဗ္ဗဍ္ဎ (၃၀ မတြာ) နှင့် အပရဍ္ဎ (၂၇ မတြာ) လက္ခဏာတို့ကို ထပ်တူပြုခြင်း၊ ပြောင်းပြန်ပြုခြင်းဖြင့် ဖွဲ့စည်းထားသော မတြာဆန်းများ ဖြစ်သည်။\n\nဂီတိမျိုး ၄ မျိုး —\n၁။ **ဂီတိ (Gīti):** ရှေ့တစ်ဝက်ရော နောက်တစ်ဝက်ပါ အရိယာပုဗ္ဗဍ္ဎ (၃၀ မတြာ: ၁၂ + ၁၈) အတိုင်း တူညီသည်။ (၃၀ + ၃၀ = ၆၀ မတြာ)\n   • မေတ္တာသုတ်လာ ဂါထာများသည် ဂီတိဂါထာများ ဖြစ်ကြသည်။\n၂။ **ဥပဂီတိ (Upagīti):** ရှေ့တစ်ဝက်ရော နောက်တစ်ဝက်ပါ အရိယာအပရဍ္ဎ (၂၇ မတြာ: ၁၂ + ၁၅) အတိုင်း တူညီသည်။ (၂၇ + ၂၇ = ၅၄ မတြာ)\n၃။ **ဥဂ္ဂီတိ (Uggīti):** အရိယာ၏ ပြောင်းပြန် — ရှေ့တစ်ဝက်၌ ၂၇ မတြာ (အပရဍ္ဎပုံစံ)၊ နောက်တစ်ဝက်၌ ၃၀ မတြာ (ပုဗ္ဗဍ္ဎပုံစံ) ရှိသည်။\n၄။ **အရိယာဂီတိ (Ariyāgīti):** နှစ်ဝက်လုံး အရိယာပုဗ္ဗဍ္ဎပုံစံအဆုံး၌ ဂရု (+) တစ်လုံးစီ ပိုထည့်ထားသည် (၃၂ + ၃၂ = ၆၄ မတြာ)။",
+  "descriptionEn": "The four Gīti metres are derived directly from the two halves of Ariyā (First half = 30 mattā, Second half = 27 mattā):\n\n1. Gīti: both halves follow the Ariyā first-half pattern (30 + 30 = 60 mattā, i.e., 12-18-12-18). The Karaṇīya Metta Sutta is composed in Gīti.\n2. Upagīti: both halves follow the Ariyā second-half pattern (27 + 27 = 54 mattā, i.e., 12-15-12-15).\n3. Uggīti: reverses Ariyā — first half 27 mattā, second half 30 mattā.\n4. Ariyāgīti: both halves follow the Ariyā first-half pattern plus one extra Garu (+) at the end of each half (32 + 32 = 64 mattā).",
+  "vocabList": [
+    {
+      "paliMm": "ကရဏီယမတ္ထကုသလေန၊ ယန္တံ သန္တံ ပဒံ အဘိသမေစ္စ။\nသက္ကော ဥဇူ စ သုဟုဇူ စာ၊ သုဝစော စဿ မုဒု အနတိမာနီ။",
+      "paliRoman": "Karaṇīyamatthakusalena, yantaṃ santaṃ padaṃ abhisamecca.\nSakko ujū ca suhujū cā, suvaco cassa mudu anatimānī.",
+      "translateMm": "ဂီတိဂါထာ (မေတ္တာသုတ်) — ပုဗ္ဗဍ္ဎ (၁၂+၁၈ = ၃၀ မတြာ) နှင့် အပရဍ္ဎ (၁၂+၁၈ = ၃၀ မတြာ) နှစ်ဝက်လုံး တူညီသည်။",
+      "translateEn": "Gīti (Karaṇīya Metta Sutta): both halves have 30 mattā (12 + 18)."
+    },
+    {
+      "paliMm": "အရိယာယံ ဒုတိယမ္ဗော၊ ဂဒိတာခိလလက္ခဏံ ယံ တံ။\nဘဝတိ ဒလေသုဘယေသုပိ၊ ယဒိ ယဿာ သာယမုပဂီတိ။",
+      "paliRoman": "Ariyāyaṃ dutiyaddhe, gaditākhilalakkhaṇaṃ yaṃ taṃ.\nBhavati dalesubhayesupi, yadi yassā sāyamupagīti.",
+      "translateMm": "ဥပဂီတိဂါထာ (ဝုတ္တောဒယ) — နှစ်ဝက်လုံး ၂၇ မတြာစီ (၁၂+၁၅) ရှိသည်။",
+      "translateEn": "Upagīti (Vuttodaya): both halves follow the 27-mattā second-half Ariyā pattern."
+    },
+    {
+      "paliMm": "အရိယာပုဗ္ဗဍ္ဎံ ယဒိ၊ ဂရုဏေကေနာဓိကေန နိဓနေ ယုတ္တံ။\nယဒိ ပုဗ္ဗဍ္ဎသမာနံ၊ ဒလမိတရံ စောဒိတာယမရိယာဂီတိ။",
+      "paliRoman": "Ariyāpubbaddhaṃ yadi, garuṇekenādhikena nidhane yuttaṃ.\nYadi pubbaddhasamānaṃ, dalamitaraṃ coditāyamariyāgīti.",
+      "translateMm": "အရိယာဂီတိဂါထာ (ဝုတ္တောဒယ) — နှစ်ဝက်လုံး ၃၂ မတြာစီ ရှိသည်။",
+      "translateEn": "Ariyāgīti (Vuttodaya): both halves extend the 30-mattā pattern by one Garu (+), giving 32 mattā each."
+    }
+  ]
+}
