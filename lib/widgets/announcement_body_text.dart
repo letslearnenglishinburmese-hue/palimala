@@ -207,7 +207,7 @@ class _AnnouncementBodyTextState extends State<AnnouncementBodyText> {
                 icon: Icon(
                   AnnouncementBodyText.isPlayStoreUrl(url)
                       ? Icons.shop_rounded
-                      : Icons.open_in_new_rounded,
+                      : Icons.link_rounded,
                   size: 16,
                 ),
                 label: Text(
