@@ -24,10 +24,21 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Pali Bank uses the camera to take photos for your profile picture and community chat.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Palimala uses the microphone to record Pāḷi voice notes for pronunciation practice.</string>
+	<string>Pali Bank uses the microphone to record Pāḷi voice notes for pronunciation practice.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pali Bank accesses your photo library so you can choose photos for your profile picture and community chat.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

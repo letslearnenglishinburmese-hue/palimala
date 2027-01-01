@@ -175,7 +175,7 @@ class _PaliGameArenaScreenState extends State<PaliGameArenaScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isMm ? 'ပါဠိဂိမ်းကွင်း' : 'Pāḷi Game Arena'),
+        title: Text(isMm ? 'ပါဠိပဟေဠိကွင်း' : 'Pāḷi Game Arena'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
@@ -221,7 +221,7 @@ class _PaliGameArenaScreenState extends State<PaliGameArenaScreen> {
                         children: [
                           Text(
                             isMm
-                                ? 'အဆင့်ဆင့်တက် ပါဠိဂိမ်းကစားကွင်း'
+                                ? 'အဆင့်ဆင့်တက် ပါဠိပဟေဠိကစားကွင်း'
                                 : 'Progressive Pāḷi Level Journey',
                             style: const TextStyle(
                               fontWeight: FontWeight.w800,

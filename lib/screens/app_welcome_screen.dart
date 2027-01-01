@@ -402,7 +402,7 @@ class _AppWelcomeScreenState extends State<AppWelcomeScreen> {
       (
         Icons.sports_esports_rounded,
         const Color(0xFFEF6C00),
-        isMm ? 'အဆင့် ၃ ဆင့် ပါဠိဂိမ်းကွင်း' : '3-Level Pāḷi Game Arena',
+        isMm ? 'အဆင့် ၃ ဆင့် ပါဠိပဟေဠိကွင်း' : '3-Level Pāḷi Game Arena',
         isMm
             ? 'စကားလုံးတွဲ၊ ဝါကျစီ၊ သဒ္ဒါကွက်လပ်ဖြည့်နှင့် ဂါထာဆက် ဂိမ်း ၉ မျိုး ကစားရင်း XP နှင့် ကြယ်များ စုဆောင်းပါ။'
             : 'Play 9 interactive games across Beginner, Intermediate & Advanced levels to earn XP & stars.',

@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -40,6 +43,21 @@ bool appDataLoadFailed = false;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   CrashReportingService.attachGlobalErrorHandlers();
+  if (!kIsWeb) {
+    try {
+      await JustAudioBackground.init(
+        androidNotificationChannelId: 'com.palimala.app.channel.audio',
+        androidNotificationChannelName: 'Pali Bank Audio Playback',
+        androidNotificationOngoing: true,
+      );
+    } on Object catch (error, stack) {
+      CrashReportingService.recordNonFatal(
+        error,
+        stack,
+        reason: 'just_audio_background_init',
+      );
+    }
+  }
   unawaited(ChatLocalStore.loadReadingPreferences());
   unawaited(HapticService.ensureLoaded());
   try {
@@ -121,6 +139,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
       widget.shorebirdUpdateService ?? ShorebirdUpdateService();
   bool _isCheckingShorebird = false;
   bool _isUpdatingShorebird = false;
+  Timer? _playStoreUpdateTimer;
 
   BuildContext? get _dialogHostContext => _rootNavigatorKey.currentContext;
 
@@ -152,16 +171,17 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_checkForShorebirdUpdate());
-      unawaited(
-        Future<void>.delayed(const Duration(seconds: 2)).then((_) async {
-          final host = _dialogHostContext;
-          if (!mounted || host == null || !host.mounted) return;
-          await PlayStoreUpdateService.checkOnStartup(
+      _playStoreUpdateTimer?.cancel();
+      _playStoreUpdateTimer = Timer(const Duration(seconds: 2), () {
+        final host = _dialogHostContext;
+        if (!mounted || host == null || !host.mounted) return;
+        unawaited(
+          PlayStoreUpdateService.checkOnStartup(
             host,
             isMyanmar: currentLang == AppLanguage.myanmar,
-          );
-        }),
-      );
+          ),
+        );
+      });
     });
   }
 
@@ -630,17 +650,27 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
             ],
           ),
           content: Text(
-            isMm
-                ? 'ဤဖုန်းတွင် ပါဠိအသံထွက်အတွက် လိုအပ်သော Kannada (kn-IN) အသံဖိုင် မရှိသေးပါ။\n\n'
-                      '၁။ Play Store မှ "Speech Recognition and Synthesis" (Google LLC) ကို Install / Update လုပ်ပါ။\n'
-                      '၂။ Settings → Text-to-speech output → Google ကို ရွေးပါ။\n'
-                      '၃။ ⚙️ Settings → Install voice data → Kannada (India) ကို ဒေါင်းလုဒ်ဆွဲပါ။\n'
-                      '၄။ Media Volume ဖွင့်ပြီး App ကို ပိတ်၍ ပြန်ဖွင့်ပါ။'
-                : 'Your device does not have the Kannada (kn-IN) voice pack used for clear Pāḷi pronunciation.\n\n'
-                      '1. Install/update "Speech Recognition and Synthesis" (Google LLC) from Play Store.\n'
-                      '2. Go to Settings → Text-to-speech output → select Google.\n'
-                      '3. Tap ⚙️ → Install voice data → download Kannada (India).\n'
-                      '4. Turn up Media Volume and reopen Pali Bank.',
+            !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
+                ? (isMm
+                      ? 'ဤစက်တွင် ပါဠိအသံထွက်အတွက် လိုအပ်သော အသံဖိုင် မရှိသေးပါ။\n\n'
+                            '၁။ Settings → Accessibility → Spoken Content → Voices သို့ ဝင်ပါ။\n'
+                            '၂။ Kannada သို့မဟုတ် Hindi အသံဖိုင်ကို ဒေါင်းလုဒ်ဆွဲပါ။\n'
+                            '၃။ အသံတိုး/ကျယ်ခလုတ် (Volume) ဖွင့်ပြီး App ကို ပြန်ဖွင့်ပါ။'
+                      : 'Your device does not have the voice pack used for clear Pāḷi pronunciation.\n\n'
+                            '1. Open Settings → Accessibility → Spoken Content → Voices.\n'
+                            '2. Download a Kannada or Hindi voice.\n'
+                            '3. Turn up your device volume and reopen Pali Bank.')
+                : (isMm
+                      ? 'ဤဖုန်းတွင် ပါဠိအသံထွက်အတွက် လိုအပ်သော Kannada (kn-IN) အသံဖိုင် မရှိသေးပါ။\n\n'
+                            '၁။ Play Store မှ "Speech Recognition and Synthesis" (Google LLC) ကို Install / Update လုပ်ပါ။\n'
+                            '၂။ Settings → Text-to-speech output → Google ကို ရွေးပါ။\n'
+                            '၃။ ⚙️ Settings → Install voice data → Kannada (India) ကို ဒေါင်းလုဒ်ဆွဲပါ။\n'
+                            '၄။ Media Volume ဖွင့်ပြီး App ကို ပိတ်၍ ပြန်ဖွင့်ပါ။'
+                      : 'Your device does not have the Kannada (kn-IN) voice pack used for clear Pāḷi pronunciation.\n\n'
+                            '1. Install/update "Speech Recognition and Synthesis" (Google LLC) from Play Store.\n'
+                            '2. Go to Settings → Text-to-speech output → select Google.\n'
+                            '3. Tap ⚙️ → Install voice data → download Kannada (India).\n'
+                            '4. Turn up Media Volume and reopen Pali Bank.'),
             style: const TextStyle(height: 1.45, fontSize: 13.5),
           ),
           actions: [
@@ -648,20 +678,21 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
               onPressed: () => Navigator.pop(ctx),
               child: Text(isMm ? 'နားလည်ပါပြီ' : 'Got it'),
             ),
-            FilledButton(
-              onPressed: () async {
-                Navigator.pop(ctx);
-                try {
-                  await launchUrl(
-                    Uri.parse(
-                      'https://play.google.com/store/apps/details?id=com.google.android.tts',
-                    ),
-                    mode: LaunchMode.externalApplication,
-                  );
-                } catch (_) {}
-              },
-              child: Text(isMm ? 'Play Store ဖွင့်မည်' : 'Open Play Store'),
-            ),
+            if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS)
+              FilledButton(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  try {
+                    await launchUrl(
+                      Uri.parse(
+                        'https://play.google.com/store/apps/details?id=com.google.android.tts',
+                      ),
+                      mode: LaunchMode.externalApplication,
+                    );
+                  } catch (_) {}
+                },
+                child: Text(isMm ? 'Play Store ဖွင့်မည်' : 'Open Play Store'),
+              ),
           ],
         ),
       ),
@@ -670,6 +701,7 @@ class _PaliLearningAppState extends State<PaliLearningApp> {
 
   @override
   void dispose() {
+    _playStoreUpdateTimer?.cancel();
     appDataRevision.removeListener(_handleDataChanged);
     TtsService.missingVoiceSignal.removeListener(_showMissingTtsVoiceDialog);
     _selectedTab.dispose();

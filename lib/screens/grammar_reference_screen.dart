@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../data/grammar_course_data.dart';
 import '../data/pali_grammar_tables.dart';
+import '../services/grammar_course_progress.dart';
 import '../services/tts_service.dart';
+import 'grammar_lesson_detail_screen.dart';
 import 'pali_game_arena_screen.dart';
 
 /// Interactive Pāḷi Grammar & Declension Reference:
@@ -17,12 +20,27 @@ class GrammarReferenceScreen extends StatefulWidget {
 }
 
 class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
+  GrammarLevel _selectedLevel = GrammarLevel.basic;
+  GrammarCourseProgress _courseProgress = const GrammarCourseProgress();
   int _selectedNounIndex = 0; // 0..10 (default: Purisa)
   int _verbViewMode = 0; // 0: By Tense, 1: By 8 Verb Groups
   int _selectedVerbTense = 0; // 0..4
   int _selectedVerbGroup = 0; // 0..7
   final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCourseProgress();
+  }
+
+  Future<void> _loadCourseProgress() async {
+    final loaded = await GrammarCourseProgress.load();
+    if (mounted) {
+      setState(() => _courseProgress = loaded);
+    }
+  }
 
   @override
   void dispose() {
@@ -205,7 +223,7 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
     final colors = Theme.of(context).colorScheme;
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(isMm ? 'ပါဠိသဒ္ဒါ ဇယားများ' : 'Pāḷi Grammar Reference'),
@@ -226,12 +244,16 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
           bottom: TabBar(
             tabs: [
               Tab(
+                icon: const Icon(Icons.school_rounded),
+                text: isMm ? 'သင်ခန်းစာ' : 'Lessons',
+              ),
+              Tab(
                 icon: const Icon(Icons.table_chart_outlined),
-                text: isMm ? 'နာမ်ဝိဘတ် ဂိုဏ်းစဉ်' : 'Noun Declensions',
+                text: isMm ? 'နာမ်ဝိဘတ်' : 'Nouns',
               ),
               Tab(
                 icon: const Icon(Icons.directions_run_rounded),
-                text: isMm ? 'အာချာတ် ကြိယာ' : 'Verb Conjugations',
+                text: isMm ? 'အာချာတ်' : 'Verbs',
               ),
             ],
           ),
@@ -245,8 +267,8 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
                 onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
                 decoration: InputDecoration(
                   hintText: isMm
-                      ? 'ကာရန္တ၊ ဝိဘတ်၊ ဓာတ်ဂိုဏ်း သို့မဟုတ် ကြိယာ ရှာရန်...'
-                      : 'Search stem, case, verb group, or form...',
+                      ? 'သင်ခန်းစာ၊ ကာရန္တ၊ ဝိဘတ် သို့မဟုတ် ကြိယာ ရှာရန်...'
+                      : 'Search lesson, stem, case, or verb form...',
                   prefixIcon: const Icon(Icons.search_rounded, size: 20),
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
@@ -282,12 +304,368 @@ class _GrammarReferenceScreenState extends State<GrammarReferenceScreen> {
             Expanded(
               child: TabBarView(
                 children: [
+                  _buildLessonsTab(isMm, colors),
                   _buildNounTab(isMm, colors),
                   _buildVerbTab(isMm, colors),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLessonsTab(bool isMm, ColorScheme colors) {
+    final totalAll = kAllGrammarLessons.length;
+    final doneAll = kAllGrammarLessons
+        .where((l) => _courseProgress.isCompleted(l.id))
+        .length;
+
+    final levelLessons = _query.isEmpty
+        ? grammarLessonsForLevel(_selectedLevel)
+        : kAllGrammarLessons.where((l) {
+            return l.titleMm.toLowerCase().contains(_query) ||
+                l.titleEn.toLowerCase().contains(_query) ||
+                l.subtitleMm.toLowerCase().contains(_query) ||
+                l.subtitleEn.toLowerCase().contains(_query) ||
+                l.formulaMm.toLowerCase().contains(_query) ||
+                l.formulaEn.toLowerCase().contains(_query);
+          }).toList();
+
+    final currentLevelAll = grammarLessonsForLevel(_selectedLevel);
+    final currentLevelDone = currentLevelAll
+        .where((l) => _courseProgress.isCompleted(l.id))
+        .length;
+    final levelAccent = _selectedLevel.accentColor(colors);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      children: [
+        // Overall course banner
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: colors.primaryContainer.withValues(alpha: 0.42),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: colors.primary.withValues(alpha: 0.25)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.auto_stories_rounded,
+                      size: 19, color: colors.primary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      isMm
+                          ? 'ခေတ်သစ် Ending စနစ် ပါဠိသဒ္ဒါသင်တန်း'
+                          : 'Modern Ending-Based Pāḷi Grammar Course',
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: colors.primary,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '$doneAll / $totalAll',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      color: colors.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: totalAll == 0 ? 0 : doneAll / totalAll,
+                  minHeight: 7,
+                  backgroundColor: colors.surface,
+                  color: colors.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 3-Level Selector
+        if (_query.isEmpty) ...[
+          Row(
+            children: [
+              for (final level in GrammarLevel.values)
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      right: level == GrammarLevel.advanced ? 0 : 8,
+                    ),
+                    child: _buildLevelTabButton(level, isMm, colors),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: levelAccent.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: levelAccent.withValues(alpha: 0.3)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _selectedLevel.fullTitle(isMm),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: levelAccent,
+                    ),
+                  ),
+                ),
+                Text(
+                  isMm
+                      ? '$currentLevelDone/${currentLevelAll.length} ပြီးစီး'
+                      : '$currentLevelDone/${currentLevelAll.length} done',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: levelAccent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+
+        if (levelLessons.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32),
+            child: Center(
+              child: Text(
+                isMm
+                    ? 'ရှာဖွေသော သင်ခန်းစာ မတွေ့ပါ။'
+                    : 'No matching grammar lessons found.',
+                style: TextStyle(color: colors.onSurfaceVariant),
+              ),
+            ),
+          )
+        else
+          for (final lesson in levelLessons)
+            _buildLessonCard(lesson, isMm, colors),
+      ],
+    );
+  }
+
+  Widget _buildLevelTabButton(
+    GrammarLevel level,
+    bool isMm,
+    ColorScheme colors,
+  ) {
+    final selected = _selectedLevel == level;
+    final accent = level.accentColor(colors);
+    final lessons = grammarLessonsForLevel(level);
+    final done =
+        lessons.where((l) => _courseProgress.isCompleted(l.id)).length;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => setState(() => _selectedLevel = level),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        decoration: BoxDecoration(
+          color: selected ? accent : colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected
+                ? accent
+                : colors.outlineVariant.withValues(alpha: 0.5),
+          ),
+        ),
+        child: Column(
+          children: [
+            Text(
+              level.label(isMm),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+                color: selected ? Colors.white : colors.onSurface,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              '$done/${lessons.length}',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: selected
+                    ? Colors.white.withValues(alpha: 0.9)
+                    : colors.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLessonCard(
+    GrammarLesson lesson,
+    bool isMm,
+    ColorScheme colors,
+  ) {
+    final completed = _courseProgress.isCompleted(lesson.id);
+    final bestScore = _courseProgress.bestScore(lesson.id);
+    final accent = lesson.level.accentColor(colors);
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+        side: BorderSide(
+          color: completed
+              ? accent.withValues(alpha: 0.45)
+              : colors.outlineVariant.withValues(alpha: 0.45),
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(15),
+        onTap: () async {
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => GrammarLessonDetailScreen(
+                lesson: lesson,
+                isMyanmar: isMm,
+                initialProgress: _courseProgress,
+              ),
+            ),
+          );
+          await _loadCourseProgress();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: completed
+                      ? accent
+                      : accent.withValues(alpha: 0.13),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: completed
+                    ? const Icon(
+                        Icons.check_rounded,
+                        color: Colors.white,
+                        size: 20,
+                      )
+                    : Text(
+                        '${lesson.order}',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: accent,
+                        ),
+                      ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isMm ? lesson.titleMm : lesson.titleEn,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w800,
+                        height: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      isMm ? lesson.subtitleMm : lesson.subtitleEn,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: colors.onSurfaceVariant,
+                        height: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: colors.surfaceContainerHighest.withValues(
+                              alpha: 0.7,
+                            ),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            isMm
+                                ? 'လေ့ကျင့်ခန်း ${lesson.quizzes.length} ပုဒ်'
+                                : '${lesson.quizzes.length} Quiz Qs',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        if (bestScore != null)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: accent.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              isMm
+                                  ? 'အမြင့်ဆုံးမှတ် $bestScore/${lesson.quizzes.length}'
+                                  : 'Best $bestScore/${lesson.quizzes.length}',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: accent,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colors.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );

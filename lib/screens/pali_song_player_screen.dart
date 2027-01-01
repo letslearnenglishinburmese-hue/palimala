@@ -2,19 +2,42 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 
 import '../app_data.dart';
 import '../main.dart' show AppLanguage, appData;
 import '../models/pali_song_models.dart';
 import '../services/pali_songs_service.dart';
+import '../widgets/lyric_share_dialog.dart';
 import '../widgets/tap_to_lookup_text.dart';
+import 'pali_song_quiz_screen.dart';
 import 'sub_category_screen.dart';
 
+enum _SongRepeatMode { songLoop, autoNext, lineLoop, off }
+
+class _SectionLoopSpan {
+  final int blockStartIndex;
+  final String label;
+  final int startMs;
+  final int endMs;
+
+  const _SectionLoopSpan({
+    required this.blockStartIndex,
+    required this.label,
+    required this.startMs,
+    required this.endMs,
+  });
+}
+
 /// Interactive Pāḷi song player with synced lyrics, tap-to-replay, display
-/// toggles, shadowing speed & line-loop controls, word lookup, and key spoken
-/// pattern cards linked to Pali Bank lessons.
+/// toggles, shadowing speed, full-song / auto-next / section / single-line
+/// loop, same-level & favorites playlist skip, sleep timer, background
+/// playback with lock-screen controls, lyric quote card sharing, word lookup,
+/// fill-in-the-blank quiz, and key spoken patterns linked to Pali Bank lessons.
 class PaliSongPlayerScreen extends StatefulWidget {
   final PaliSong song;
+  final List<PaliSong>? playlist;
+  final int initialIndex;
   final AppLanguage currentLang;
   final VoidCallback onLanguageToggle;
   final Set<String> savedWords;
@@ -23,6 +46,8 @@ class PaliSongPlayerScreen extends StatefulWidget {
   const PaliSongPlayerScreen({
     super.key,
     required this.song,
+    this.playlist,
+    this.initialIndex = 0,
     required this.currentLang,
     required this.onLanguageToggle,
     required this.savedWords,
@@ -36,7 +61,9 @@ class PaliSongPlayerScreen extends StatefulWidget {
 class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
   final AudioPlayer _player = AudioPlayer();
   final ScrollController _scrollController = ScrollController();
-  late final List<GlobalKey> _lineKeys;
+  late List<PaliSong> _playlist;
+  late int _currentIndex;
+  late List<GlobalKey> _lineKeys;
   final GlobalKey _patternsSectionKey = GlobalKey();
 
   StreamSubscription<Duration>? _positionSub;
@@ -49,15 +76,22 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
   bool _isBuffering = true;
   String? _errorMessage;
 
-  // Offline cache state
+  // Offline cache & favorites state
   bool _isCached = false;
+  bool _isFavorite = false;
   double? _downloadProgress;
 
-  // Shadowing controls
+  // Shadowing, section loop & repeat controls
   double _playbackSpeed = 1.0;
-  bool _loopActiveLine = false;
+  _SongRepeatMode _repeatMode = _SongRepeatMode.songLoop;
+  _SectionLoopSpan? _activeSectionLoop;
   int _activeLineIndex = -1;
   bool _isSeekingLoop = false;
+
+  // Sleep timer state
+  Timer? _sleepTimer;
+  int _sleepRemainingSec = 0;
+  bool _stopAtSongEnd = false;
 
   // Display toggles
   bool _showPaliMm = true;
@@ -66,13 +100,58 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
   bool _showMeaningEn = true;
 
   bool get _isMm => widget.currentLang == AppLanguage.myanmar;
+  PaliSong get _song => _playlist[_currentIndex];
+  bool get _hasSiblings => _playlist.length > 1;
+  bool get _loopActiveLine => _repeatMode == _SongRepeatMode.lineLoop;
+  bool get _hasSleepTimer => _sleepRemainingSec > 0 || _stopAtSongEnd;
 
   @override
   void initState() {
     super.initState();
-    _duration = widget.song.duration;
-    _lineKeys = List.generate(widget.song.lyrics.length, (_) => GlobalKey());
+    final incoming = widget.playlist;
+    if (incoming != null && incoming.isNotEmpty) {
+      _playlist = incoming;
+      _currentIndex = widget.initialIndex.clamp(0, incoming.length - 1);
+    } else {
+      _playlist = [widget.song];
+      _currentIndex = 0;
+    }
+    _duration = _song.duration;
+    _lineKeys = List.generate(_song.lyrics.length, (_) => GlobalKey());
+    _loadFavoriteState();
     _initAudio();
+  }
+
+  Future<void> _loadFavoriteState() async {
+    final favs = await PaliSongsService.getFavoriteSongIds();
+    if (!mounted) return;
+    setState(() => _isFavorite = favs.contains(_song.id));
+  }
+
+  Future<void> _toggleFavorite() async {
+    final added = await PaliSongsService.toggleFavoriteSong(_song.id);
+    if (!mounted) return;
+    setState(() => _isFavorite = added);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 1),
+        content: Text(
+          added
+              ? (_isMm ? 'အကြိုက်ဆုံးစာရင်းထဲ ထည့်ပြီးပါပြီ' : 'Added to favorites')
+              : (_isMm ? 'အကြိုက်ဆုံးစာရင်းမှ ဖြုတ်ပြီးပါပြီ' : 'Removed from favorites'),
+        ),
+      ),
+    );
+  }
+
+  MediaItem _buildMediaItem(PaliSong song) {
+    return MediaItem(
+      id: 'song_${song.id}',
+      album: 'Pali Bank · Pāḷi Songs',
+      title: _isMm ? song.titleMm : song.titleRoman,
+      artist: '${song.levelLabel(_isMm)} · ${song.genre}',
+      duration: song.duration > Duration.zero ? song.duration : null,
+    );
   }
 
   Future<void> _initAudio() async {
@@ -96,27 +175,60 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
         _isBuffering = buffering;
       });
       if (state.processingState == ProcessingState.completed) {
-        _player.seek(Duration.zero);
-        _player.pause();
+        _handleTrackCompleted();
       }
     });
 
     await _loadAudioSource();
   }
 
-  Future<void> _loadAudioSource() async {
+  void _handleTrackCompleted() {
+    if (_stopAtSongEnd) {
+      setState(() => _stopAtSongEnd = false);
+      _player.seek(Duration.zero);
+      _player.pause();
+      return;
+    }
+    switch (_repeatMode) {
+      case _SongRepeatMode.songLoop:
+        _player.seek(Duration.zero);
+        _player.play();
+      case _SongRepeatMode.autoNext:
+        if (_hasSiblings) {
+          _switchSongByOffset(1);
+        } else {
+          _player.seek(Duration.zero);
+          _player.play();
+        }
+      case _SongRepeatMode.lineLoop:
+      case _SongRepeatMode.off:
+        _player.seek(Duration.zero);
+        _player.pause();
+    }
+  }
+
+  Future<void> _loadAudioSource({bool autoPlay = false}) async {
     try {
-      final cachedPath = await PaliSongsService.getCachedAudioPath(widget.song);
-      if (!mounted) return;
+      final currentSong = _song;
+      final cachedPath = await PaliSongsService.getCachedAudioPath(currentSong);
+      if (!mounted || _song.id != currentSong.id) return;
       setState(() => _isCached = cachedPath != null);
 
+      final mediaTag = _buildMediaItem(currentSong);
       if (cachedPath != null) {
-        await _player.setFilePath(cachedPath);
+        await _player.setAudioSource(
+          AudioSource.file(cachedPath, tag: mediaTag),
+        );
       } else {
-        await _player.setUrl(widget.song.audioUrl);
+        await _player.setAudioSource(
+          AudioSource.uri(Uri.parse(currentSong.audioUrl), tag: mediaTag),
+        );
       }
       await _player.setSpeed(_playbackSpeed);
-      if (mounted) {
+      if (autoPlay && mounted && _song.id == currentSong.id) {
+        await _player.play();
+      }
+      if (mounted && _song.id == currentSong.id) {
         setState(() {
           _isBuffering = false;
           _errorMessage = null;
@@ -134,16 +246,239 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
     }
   }
 
+  Future<void> _switchSongByOffset(int delta) async {
+    if (!_hasSiblings) return;
+    final nextIndex = (_currentIndex + delta) % _playlist.length;
+    final resolvedIndex = nextIndex < 0 ? nextIndex + _playlist.length : nextIndex;
+    await _player.stop();
+    if (!mounted) return;
+    setState(() {
+      _currentIndex = resolvedIndex;
+      _lineKeys = List.generate(_song.lyrics.length, (_) => GlobalKey());
+      _position = Duration.zero;
+      _duration = _song.duration;
+      _activeLineIndex = -1;
+      _activeSectionLoop = null;
+      _isBuffering = true;
+      _errorMessage = null;
+      _downloadProgress = null;
+      _isCached = false;
+    });
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+    await _loadFavoriteState();
+    await _loadAudioSource(autoPlay: true);
+  }
+
+  void _cycleRepeatMode() {
+    setState(() {
+      _activeSectionLoop = null;
+      switch (_repeatMode) {
+        case _SongRepeatMode.songLoop:
+          _repeatMode = _hasSiblings
+              ? _SongRepeatMode.autoNext
+              : _SongRepeatMode.lineLoop;
+        case _SongRepeatMode.autoNext:
+          _repeatMode = _SongRepeatMode.lineLoop;
+        case _SongRepeatMode.lineLoop:
+          _repeatMode = _SongRepeatMode.off;
+        case _SongRepeatMode.off:
+          _repeatMode = _SongRepeatMode.songLoop;
+      }
+    });
+    final msg = switch (_repeatMode) {
+      _SongRepeatMode.songLoop =>
+        _isMm ? 'တစ်ပုဒ်လုံး အလိုလို ပြန်ကျော့ဖွင့်မည်' : 'Repeating full song',
+      _SongRepeatMode.autoNext =>
+        _isMm
+            ? 'ပြီးရင် နောက်တစ်ပုဒ် အလိုအလျောက် ဆက်ဖွင့်မည်'
+            : 'Auto-playing next song',
+      _SongRepeatMode.lineLoop =>
+        _isMm ? 'လက်ရှိစာကြောင်း ထပ်ကျော့ဖွင့်မည်' : 'Repeating current line',
+      _SongRepeatMode.off =>
+        _isMm ? 'ထပ်ကျော့ဖွင့်ခြင်း ပိတ်လိုက်ပါပြီ' : 'Repeat off',
+    };
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(duration: const Duration(seconds: 1), content: Text(msg)),
+    );
+  }
+
+  Future<void> _toggleSectionLoop(_SectionLoopSpan span) async {
+    final isSame = _activeSectionLoop?.blockStartIndex == span.blockStartIndex;
+    if (isSame) {
+      setState(() => _activeSectionLoop = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 1),
+          content: Text(
+            _isMm ? 'အပိုင်းလိုက် ထပ်ကျော့မှု ပိတ်လိုက်ပါပြီ' : 'Section loop off',
+          ),
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _activeSectionLoop = span;
+      if (_repeatMode == _SongRepeatMode.lineLoop) {
+        _repeatMode = _SongRepeatMode.songLoop;
+      }
+    });
+    await _player.seek(Duration(milliseconds: span.startMs));
+    if (!_isPlaying) {
+      await _player.play();
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 1),
+        content: Text(
+          _isMm
+              ? '${span.label} အပိုင်းကို ထပ်ကျော့ဖွင့်နေပါသည်'
+              : 'Looping ${span.label}',
+        ),
+      ),
+    );
+  }
+
+  // ── Sleep Timer ────────────────────────────────────────────────────────────
+
+  void _setSleepTimerMinutes(int minutes) {
+    _sleepTimer?.cancel();
+    setState(() {
+      _stopAtSongEnd = false;
+      _sleepRemainingSec = minutes * 60;
+    });
+    _sleepTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_sleepRemainingSec <= 1) {
+        timer.cancel();
+        setState(() => _sleepRemainingSec = 0);
+        _player.pause();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              _isMm
+                  ? 'Sleep Timer ပြည့်၍ သီချင်းရပ်နားလိုက်ပါပြီ'
+                  : 'Sleep timer ended — playback paused',
+            ),
+          ),
+        );
+      } else {
+        setState(() => _sleepRemainingSec--);
+      }
+    });
+  }
+
+  void _cancelSleepTimer() {
+    _sleepTimer?.cancel();
+    setState(() {
+      _sleepRemainingSec = 0;
+      _stopAtSongEnd = false;
+    });
+  }
+
+  void _showSleepTimerSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _isMm ? 'အိပ်ရာဝင် Sleep Timer' : 'Sleep Timer',
+                  style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                for (final mins in [10, 20, 30])
+                  ListTile(
+                    leading: const Icon(Icons.timer_outlined),
+                    title: Text(_isMm ? '$mins မိနစ်' : '$mins minutes'),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      _setSleepTimerMinutes(mins);
+                    },
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.music_off_rounded),
+                  title: Text(
+                    _isMm ? 'ဒီသီချင်းဆုံးရင် ရပ်မည်' : 'End of current song',
+                  ),
+                  trailing: _stopAtSongEnd ? const Icon(Icons.check_rounded) : null,
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _sleepTimer?.cancel();
+                    setState(() {
+                      _sleepRemainingSec = 0;
+                      _stopAtSongEnd = true;
+                    });
+                  },
+                ),
+                if (_hasSleepTimer)
+                  ListTile(
+                    leading: Icon(
+                      Icons.close_rounded,
+                      color: Theme.of(ctx).colorScheme.error,
+                    ),
+                    title: Text(
+                      _isMm ? 'Sleep Timer ပိတ်မည်' : 'Turn off timer',
+                      style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+                    ),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      _cancelSleepTimer();
+                    },
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _formatSleepBadge() {
+    if (_stopAtSongEnd) return 'END';
+    final mins = _sleepRemainingSec ~/ 60;
+    final secs = _sleepRemainingSec % 60;
+    return '$mins:${secs.toString().padLeft(2, '0')}';
+  }
+
+  // ── Playback Position & Synced Lyrics ─────────────────────────────────────
+
   void _onPositionChanged(Duration pos) {
     if (!mounted) return;
+
+    // Handle active section loop (e.g. Chorus loop)
+    final sectionLoop = _activeSectionLoop;
+    if (sectionLoop != null && _isPlaying && !_isSeekingLoop) {
+      if (pos.inMilliseconds >= sectionLoop.endMs - 80) {
+        _isSeekingLoop = true;
+        _player
+            .seek(Duration(milliseconds: sectionLoop.startMs))
+            .whenComplete(() => _isSeekingLoop = false);
+        return;
+      }
+    }
 
     // Handle single-line loop for shadowing practice
     if (_loopActiveLine &&
         _isPlaying &&
         !_isSeekingLoop &&
         _activeLineIndex >= 0 &&
-        _activeLineIndex < widget.song.lyrics.length) {
-      final line = widget.song.lyrics[_activeLineIndex];
+        _activeLineIndex < _song.lyrics.length) {
+      final line = _song.lyrics[_activeLineIndex];
       if (pos.inMilliseconds >= line.endMs - 80) {
         _isSeekingLoop = true;
         _player.seek(line.start).whenComplete(() {
@@ -169,7 +504,7 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
   }
 
   int _findLyricIndex(Duration pos) {
-    final lyrics = widget.song.lyrics;
+    final lyrics = _song.lyrics;
     for (var i = 0; i < lyrics.length; i++) {
       if (lyrics[i].containsPosition(pos)) return i;
     }
@@ -189,8 +524,15 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
   }
 
   Future<void> _tapLyricLine(int index) async {
-    final line = widget.song.lyrics[index];
-    setState(() => _activeLineIndex = index);
+    final line = _song.lyrics[index];
+    setState(() {
+      _activeLineIndex = index;
+      if (_activeSectionLoop != null &&
+          (line.startMs < _activeSectionLoop!.startMs ||
+              line.startMs >= _activeSectionLoop!.endMs)) {
+        _activeSectionLoop = null;
+      }
+    });
     await _player.seek(line.start);
     if (!_isPlaying) {
       await _player.play();
@@ -224,18 +566,23 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
 
   Future<void> _downloadForOffline() async {
     if (_downloadProgress != null) return;
+    final targetSong = _song;
     setState(() => _downloadProgress = 0.05);
     try {
       final path = await PaliSongsService.downloadSong(
-        widget.song,
+        targetSong,
         onProgress: (p) {
-          if (mounted) setState(() => _downloadProgress = p);
+          if (mounted && _song.id == targetSong.id) {
+            setState(() => _downloadProgress = p);
+          }
         },
       );
-      if (!mounted) return;
+      if (!mounted || _song.id != targetSong.id) return;
       final resumePos = _position;
       final wasPlaying = _isPlaying;
-      await _player.setFilePath(path);
+      await _player.setAudioSource(
+        AudioSource.file(path, tag: _buildMediaItem(targetSong)),
+      );
       await _player.seek(resumePos);
       await _player.setSpeed(_playbackSpeed);
       if (wasPlaying) {
@@ -284,6 +631,27 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
     );
   }
 
+  void _openLyricShare(PaliSongLyricLine line) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => LyricShareDialog(
+        song: _song,
+        line: line,
+        isMyanmar: _isMm,
+      ),
+    );
+  }
+
+  void _openQuiz() {
+    _player.pause();
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => PaliSongQuizScreen(song: _song, isMyanmar: _isMm),
+      ),
+    );
+  }
+
   void _openLinkedCategory(String categoryId) {
     MainCategory? target;
     for (final cat in appData) {
@@ -316,6 +684,7 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
 
   @override
   void dispose() {
+    _sleepTimer?.cancel();
     _positionSub?.cancel();
     _durationSub?.cancel();
     _playerStateSub?.cancel();
@@ -327,7 +696,10 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final song = widget.song;
+    final song = _song;
+    final trackLabel = _hasSiblings
+        ? ' · ${_currentIndex + 1}/${_playlist.length}'
+        : '';
 
     return Scaffold(
       appBar: AppBar(
@@ -341,34 +713,60 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             Text(
-              '${song.levelLabel(_isMm)} · ${song.genre}',
+              '${song.levelLabel(_isMm)}$trackLabel · ${song.genre}',
               style: TextStyle(fontSize: 11.5, color: colors.onSurfaceVariant),
             ),
           ],
         ),
         actions: [
-          if (song.keyPatterns.isNotEmpty)
-            IconButton(
-              tooltip: _isMm ? 'စကားပြောပုံစံများ' : 'Key Spoken Patterns',
-              icon: const Icon(Icons.school_outlined),
-              onPressed: () {
-                final ctx = _patternsSectionKey.currentContext;
-                if (ctx != null) {
-                  Scrollable.ensureVisible(
-                    ctx,
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.easeOutCubic,
-                  );
-                }
-              },
+          IconButton(
+            tooltip: _isFavorite
+                ? (_isMm ? 'အကြိုက်ဆုံးမှ ဖြုတ်ရန်' : 'Remove favorite')
+                : (_isMm ? 'အကြိုက်ဆုံး မှတ်ရန်' : 'Add to favorites'),
+            icon: Icon(
+              _isFavorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
+              color: _isFavorite ? Colors.pink : null,
             ),
+            onPressed: _toggleFavorite,
+          ),
+          IconButton(
+            tooltip: _isMm ? 'Sleep Timer' : 'Sleep Timer',
+            onPressed: _showSleepTimerSheet,
+            icon: _hasSleepTimer
+                ? Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      _formatSleepBadge(),
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: colors.onPrimaryContainer,
+                      ),
+                    ),
+                  )
+                : const Icon(Icons.bedtime_outlined),
+          ),
+          IconButton(
+            tooltip: _isMm ? 'ကွက်လပ်ဖြည့် Quiz' : 'Lyric Quiz',
+            icon: const Icon(Icons.quiz_outlined),
+            onPressed: _openQuiz,
+          ),
           if (_downloadProgress != null)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Center(
                 child: SizedBox(
-                  width: 20,
-                  height: 20,
+                  width: 18,
+                  height: 18,
                   child: CircularProgressIndicator(
                     value: _downloadProgress,
                     strokeWidth: 2.4,
@@ -378,7 +776,7 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
             )
           else if (_isCached)
             Padding(
-              padding: const EdgeInsets.only(right: 12),
+              padding: const EdgeInsets.only(right: 10),
               child: Tooltip(
                 message: _isMm ? 'Offline သိမ်းပြီး' : 'Saved offline',
                 child: Icon(
@@ -410,8 +808,10 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
                     !_showMeaningEn)
                   _buildListeningModeNotice(colors),
                 ..._buildLyricsItems(colors),
+                const SizedBox(height: 20),
+                _buildQuizBannerCard(colors),
                 if (song.keyPatterns.isNotEmpty) ...[
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
                   _buildKeyPatternsSection(colors),
                 ],
               ],
@@ -527,23 +927,85 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
 
   List<Widget> _buildLyricsItems(ColorScheme colors) {
     final items = <Widget>[];
+    final lyrics = _song.lyrics;
     String? lastSection;
 
-    for (var i = 0; i < widget.song.lyrics.length; i++) {
-      final line = widget.song.lyrics[i];
+    for (var i = 0; i < lyrics.length; i++) {
+      final line = lyrics[i];
       if (line.section.isNotEmpty && line.section != lastSection) {
         lastSection = line.section;
+        // Compute contiguous section span for 1-tap Section Loop.
+        var endIdx = i;
+        while (endIdx + 1 < lyrics.length &&
+            lyrics[endIdx + 1].section == line.section) {
+          endIdx++;
+        }
+        final span = _SectionLoopSpan(
+          blockStartIndex: i,
+          label: line.section,
+          startMs: lyrics[i].startMs,
+          endMs: lyrics[endIdx].endMs,
+        );
+        final isLoopingThisSection =
+            _activeSectionLoop?.blockStartIndex == i;
+
         items.add(
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
-            child: Text(
-              line.section.toUpperCase(),
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
-                color: colors.primary,
-              ),
+            child: Row(
+              children: [
+                Text(
+                  line.section.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                    color: colors.primary,
+                  ),
+                ),
+                const Spacer(),
+                InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: () => _toggleSectionLoop(span),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isLoopingThisSection
+                          ? colors.primary
+                          : colors.surfaceContainerHighest.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.repeat_rounded,
+                          size: 13,
+                          color: isLoopingThisSection
+                              ? colors.onPrimary
+                              : colors.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          isLoopingThisSection
+                              ? (_isMm ? 'အပိုင်းကျော့နေသည်' : 'Looping')
+                              : (_isMm ? 'အပိုင်းကျော့' : 'Loop section'),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: isLoopingThisSection
+                                ? colors.onPrimary
+                                : colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         );
@@ -564,7 +1026,7 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
               onTap: () => _tapLyricLine(i),
               onLongPress: () => _openWordLookup(line),
               child: Container(
-                padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
@@ -642,11 +1104,23 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
                               : 'Look up words',
                           icon: Icon(
                             Icons.menu_book_outlined,
-                            size: 19,
+                            size: 18,
                             color: colors.primary,
                           ),
                           visualDensity: VisualDensity.compact,
                           onPressed: () => _openWordLookup(line),
+                        ),
+                        IconButton(
+                          tooltip: _isMm
+                              ? 'စာသားကတ် မျှဝေရန်'
+                              : 'Share lyric card',
+                          icon: Icon(
+                            Icons.share_outlined,
+                            size: 17,
+                            color: colors.onSurfaceVariant,
+                          ),
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => _openLyricShare(line),
                         ),
                         if (isActive && _loopActiveLine)
                           Icon(
@@ -666,6 +1140,79 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
     }
 
     return items;
+  }
+
+  Widget _buildQuizBannerCard(ColorScheme colors) {
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: colors.primary.withValues(alpha: 0.3)),
+      ),
+      child: InkWell(
+        onTap: _openQuiz,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                colors.primaryContainer.withValues(alpha: 0.65),
+                colors.secondaryContainer.withValues(alpha: 0.5),
+              ],
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: colors.primary,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.quiz_rounded,
+                  color: colors.onPrimary,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _isMm
+                          ? 'သီချင်းစာသား ကွက်လပ်ဖြည့် စစ်ဆေးမည်'
+                          : 'Lyric Fill-in-the-Blank Quiz',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: colors.onPrimaryContainer,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      _isMm
+                          ? 'ဒီသီချင်းထဲက အဓိကပါဠိစကားလုံး ၅ ခုကို ပြန်စစ်ပါ'
+                          : 'Test your recall of 5 key Pāḷi words from this song',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colors.onPrimaryContainer.withValues(alpha: 0.85),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colors.onPrimaryContainer,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildKeyPatternsSection(ColorScheme colors) {
@@ -690,7 +1237,7 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
           ],
         ),
         const SizedBox(height: 10),
-        for (final pattern in widget.song.keyPatterns) ...[
+        for (final pattern in _song.keyPatterns) ...[
           _buildPatternCard(pattern, colors),
           const SizedBox(height: 10),
         ],
@@ -869,12 +1416,21 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    if (_hasSiblings)
+                      IconButton(
+                        key: const Key('song_skip_previous_button'),
+                        tooltip: _isMm
+                            ? 'အဆင့်တူ ရှေ့သီချင်း'
+                            : 'Previous song in playlist',
+                        icon: const Icon(Icons.skip_previous_rounded),
+                        onPressed: () => _switchSongByOffset(-1),
+                      ),
                     IconButton(
                       tooltip: '-5s',
                       icon: const Icon(Icons.replay_5_rounded),
                       onPressed: () => _skipBy(-5),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 2),
                     FilledButton(
                       style: FilledButton.styleFrom(
                         shape: const CircleBorder(),
@@ -897,45 +1453,59 @@ class _PaliSongPlayerScreenState extends State<PaliSongPlayerScreen> {
                               size: 28,
                             ),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 2),
                     IconButton(
                       tooltip: '+5s',
                       icon: const Icon(Icons.forward_5_rounded),
                       onPressed: () => _skipBy(5),
                     ),
+                    if (_hasSiblings)
+                      IconButton(
+                        key: const Key('song_skip_next_button'),
+                        tooltip: _isMm
+                            ? 'အဆင့်တူ နောက်သီချင်း'
+                            : 'Next song in playlist',
+                        icon: const Icon(Icons.skip_next_rounded),
+                        onPressed: () => _switchSongByOffset(1),
+                      ),
                   ],
                 ),
-                // Line Loop toggle for shadowing a single line repeatedly
+                // Repeat mode cycle: Full Song Loop -> Auto-Next -> Single Line Loop -> Off
                 IconButton.filledTonal(
-                  tooltip: _isMm
-                      ? 'လက်ရှိစာကြောင်း ထပ်ကျော့ရန်'
-                      : 'Repeat current line',
+                  key: const Key('song_repeat_mode_button'),
+                  tooltip: switch (_repeatMode) {
+                    _SongRepeatMode.songLoop =>
+                      _isMm
+                          ? 'တစ်ပုဒ်လုံး အလိုလို ပြန်ကျော့နေသည်'
+                          : 'Repeating full song',
+                    _SongRepeatMode.autoNext =>
+                      _isMm
+                          ? 'နောက်တစ်ပုဒ် အလိုအလျောက် ဆက်ဖွင့်မည်'
+                          : 'Auto-next playlist',
+                    _SongRepeatMode.lineLoop =>
+                      _isMm
+                          ? 'လက်ရှိစာကြောင်း ထပ်ကျော့နေသည်'
+                          : 'Repeating current line',
+                    _SongRepeatMode.off =>
+                      _isMm ? 'ထပ်ကျော့ဖွင့်ရန်' : 'Repeat off',
+                  },
                   style: IconButton.styleFrom(
-                    backgroundColor: _loopActiveLine
+                    backgroundColor: _repeatMode != _SongRepeatMode.off
                         ? colors.primary
                         : colors.secondaryContainer.withValues(alpha: 0.65),
-                    foregroundColor: _loopActiveLine
+                    foregroundColor: _repeatMode != _SongRepeatMode.off
                         ? colors.onPrimary
                         : colors.onSecondaryContainer,
                   ),
-                  icon: const Icon(Icons.repeat_one_rounded),
-                  onPressed: () {
-                    setState(() => _loopActiveLine = !_loopActiveLine);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        duration: const Duration(seconds: 1),
-                        content: Text(
-                          _loopActiveLine
-                              ? (_isMm
-                                  ? 'လက်ရှိစာကြောင်း ထပ်ကျော့ဖွင့်မည်'
-                                  : 'Repeating current line')
-                              : (_isMm
-                                  ? 'စာကြောင်းထပ်ကျော့မှု ပိတ်လိုက်ပါပြီ'
-                                  : 'Line repeat off'),
-                        ),
-                      ),
-                    );
-                  },
+                  icon: Icon(
+                    switch (_repeatMode) {
+                      _SongRepeatMode.songLoop => Icons.repeat_rounded,
+                      _SongRepeatMode.autoNext => Icons.playlist_play_rounded,
+                      _SongRepeatMode.lineLoop => Icons.repeat_one_rounded,
+                      _SongRepeatMode.off => Icons.repeat_rounded,
+                    },
+                  ),
+                  onPressed: _cycleRepeatMode,
                 ),
               ],
             ),

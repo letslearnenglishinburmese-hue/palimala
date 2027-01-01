@@ -98,10 +98,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   String? _lessonRetryError;
   VocabNotificationPrefs _notiPrefs = const VocabNotificationPrefs();
   Set<String> _seenAdminIds = {};
-  int _dailyGoalMinutes = 15;
-  int _streakDays = 0;
-  int _scholarXp = 0;
-  String _scholarLevel = 'vidu';
   String? _profileName;
   String? _avatarIcon;
   int? _avatarColor;
@@ -370,19 +366,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _loadDailyGoalSummary() async {
-    final goal = await PaliChatService.getSavedDailyGoalMinutes();
-    final stats = await PaliChatService.getStreakAndXp();
-    final level = await PaliChatService.getSavedPaliLevel();
     final name = await PaliChatService.getSavedDisplayName();
     final icon = await PaliChatService.getSavedAvatarIcon();
     final color = await PaliChatService.getSavedAvatarColor();
     final photo = await PaliChatService.getSavedAvatarPhotoUrl();
     if (!mounted) return;
     setState(() {
-      _dailyGoalMinutes = goal;
-      _streakDays = stats.streakDays;
-      _scholarXp = stats.xp;
-      _scholarLevel = level;
       _profileName = name;
       _avatarIcon = icon;
       _avatarColor = color;
@@ -1262,119 +1251,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           },
         ),
         const SizedBox(height: 12),
-        _buildDailyStudyGoalCard(isMm),
-        const SizedBox(height: 12),
         _buildQuoteOfTheDayCard(isMm, today),
         const SizedBox(height: 12),
         _buildGrammarReferenceCard(isMm),
       ],
-    );
-  }
-
-  Widget _buildDailyStudyGoalCard(bool isMm) {
-    final colors = Theme.of(context).colorScheme;
-    final rank = paliRankMeta(_scholarLevel);
-    final rankColor = Color(rank.colorValue);
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(
-          color: rankColor.withValues(alpha: 0.35),
-          width: 1.1,
-        ),
-      ),
-      child: InkWell(
-        key: const Key('home_practice_lab_card'),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => PaliPracticeLabScreen(isMyanmar: isMm),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(9),
-                decoration: BoxDecoration(
-                  color: rankColor.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(rank.icon, color: rankColor, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isMm
-                          ? '⚡ ပါဠိ လေ့ကျင့်ခန်းစင်တာ ($_dailyGoalMinutes မိနစ်)'
-                          : '⚡ Pāḷi Practice Lab ($_dailyGoalMinutes min/day)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13.5,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 2,
-                      children: [
-                        Text(
-                          '${rank.label(isMm)} (${rank.tier}/6)',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: rankColor,
-                          ),
-                        ),
-                        Text(
-                          isMm
-                              ? '🔥 $_streakDays ရက်ဆက်'
-                              : '🔥 $_streakDays d streak',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                        Text(
-                          '⭐ $_scholarXp XP',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: colors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      isMm
-                          ? '၃ မိနစ်အမြန် • အမှားပြန်ကျက် • အသံနားထောင် • SRS'
-                          : 'Daily Sprint • Mistake Drill • Listening • Smart SRS',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: colors.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 16,
-                color: rankColor,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -1520,7 +1400,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return _buildQuickPillarCard(
       cardKey: const Key('home_game_arena_card'),
       icon: Icons.sports_esports_rounded,
-      title: isMm ? 'ပါဠိဂိမ်း' : 'Pāḷi Games',
+      title: isMm ? 'ပါဠိပဟေဠိ' : 'Pāḷi Games',
       accent: colors.primary,
       gradient: [
         colors.primaryContainer.withValues(alpha: 0.85),
@@ -1576,7 +1456,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             onTap: _openPaliSongs,
             accentColor: Colors.teal,
             icon: Icons.music_note_rounded,
-            title: isMm ? 'ပါဠိသီချင်းများ' : 'Pāḷi Songs',
+            title: isMm ? 'ပါဠိဂီတ' : 'Pāḷi Songs',
             subtitle: isMm
                 ? 'သံစဉ်ဖြင့် လေ့ကျင့်ပါ'
                 : 'Synced lyrics & songs',
@@ -3248,11 +3128,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   icon: Icons.bolt_rounded,
                   accent: const Color(0xFFD97706),
                   heading: isMm
-                      ? '၂။ လေ့ကျင့်ခန်းစင်တာနှင့် ပါဠိဂိမ်းကွင်း'
+                      ? '၂။ လေ့ကျင့်ခန်းစင်တာနှင့် ပါဠိပဟေဠိကွင်း'
                       : '2. Practice Lab & Pāḷi Game Arena',
                   description: isMm
                       ? '• ပါဠိ လေ့ကျင့်ခန်းစင်တာတွင် နေ့စဉ် ၃ မိနစ် အမြန်လေ့ကျင့်ခန်း၊ မှားခဲ့သောစကားလုံး ပြန်ကျက်ခန်း၊ အသံနားထောင် Quiz နှင့် Smart SRS ကတ်ပြားစနစ်တို့ ပါဝင်ပါသည်။\n'
-                        '• ပါဠိဂိမ်းကွင်းတွင် အဆင့် ၃ ဆင့်အလိုက် ဝေါဟာရ၊ ဝါကျစီနှင့် သဒ္ဒါဂိမ်း ၉ မျိုးကို ကစားပြီး XP စုဆောင်းနိုင်ပါသည်။'
+                        '• ပါဠိပဟေဠိကွင်းတွင် အဆင့် ၃ ဆင့်အလိုက် ဝေါဟာရ၊ ဝါကျစီနှင့် သဒ္ဒါဂိမ်း ၉ မျိုးကို ကစားပြီး XP စုဆောင်းနိုင်ပါသည်။'
                       : '• Open Pāḷi Practice Lab for Daily 3-Min Sprint, Mistake Review Drill, Audio Listening Quiz, and Smart SRS Flashcards.\n'
                         '• Play 9 interactive vocabulary, sentence, and grammar games across 3 levels in Pāḷi Game Arena to earn XP.',
                 ),
@@ -3391,7 +3271,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   heading: isMm ? 'အဓိက လုပ်ဆောင်ချက်များ' : 'Key Features',
                   description: isMm
                       ? '• ပါဠိအသံထွက်စနစ် (TTS) နှင့် တစ်ခန်းလုံး ဆက်တိုက်နားထောင်စနစ်\n'
-                        '• လေ့ကျင့်ခန်းစင်တာ (၃ မိနစ်အမြန်၊ အမှားပြန်ကျက်၊ အသံနားထောင်၊ Smart SRS) နှင့် အဆင့်ဆင့်တက် ပါဠိဂိမ်းကွင်း\n'
+                        '• လေ့ကျင့်ခန်းစင်တာ (၃ မိနစ်အမြန်၊ အမှားပြန်ကျက်၊ အသံနားထောင်၊ Smart SRS) နှင့် အဆင့်ဆင့်တက် ပါဠိပဟေဠိကွင်း\n'
                         '• ကာရန္တ ၆ မျိုး နာမ်ဝိဘတ်ဂိုဏ်းစဉ်နှင့် ဓာတ်ဂိုဏ်း ၈ ဂိုဏ်း သဒ္ဒါဇယားများ\n'
                         '• ပါဠိပညာရှင် အဆင့် (၆) ဆင့်စနစ်၊ လစဉ်စာမေးပွဲနှင့် ဂုဏ်ပြုတံဆိပ်များ\n'
                         '• ၁၀၀% ပါဠိသီးသန့် စကားပြောခန်းနှင့် ပါဠိပို့စ် Community\n'
@@ -3925,7 +3805,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
                 ListTile(
                   leading: const Icon(Icons.sports_esports_rounded),
-                  title: Text(isMm ? 'ပါဠိဂိမ်းကွင်း' : 'Pāḷi Game Arena'),
+                  title: Text(isMm ? 'ပါဠိပဟေဠိကွင်း' : 'Pāḷi Game Arena'),
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.push(
@@ -3938,7 +3818,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
                 ListTile(
                   leading: const Icon(Icons.music_note_rounded),
-                  title: Text(isMm ? 'ပါဠိသီချင်းများ' : 'Pāḷi Songs'),
+                  title: Text(isMm ? 'ပါဠိဂီတ' : 'Pāḷi Songs'),
                   onTap: () {
                     Navigator.pop(context);
                     _openPaliSongs();

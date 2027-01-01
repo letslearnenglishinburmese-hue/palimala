@@ -32,6 +32,8 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
   bool _refreshing = false;
   int? _selectedLevel; // null = all
   PaliSongTheme? _selectedTheme; // null = all
+  bool _favoritesOnly = false;
+  final Set<String> _favoriteIds = {};
   final Map<String, bool> _cachedMap = {};
   final Map<String, double> _downloadProgress = {};
 
@@ -51,6 +53,7 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
       final manifest = await PaliSongsService.loadManifest(
         refreshRemote: refreshRemote,
       );
+      final favorites = await PaliSongsService.getFavoriteSongIds();
       final cached = <String, bool>{};
       for (final song in manifest.songs) {
         cached[song.id] = await PaliSongsService.isSongCached(song);
@@ -58,6 +61,9 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
       if (!mounted) return;
       setState(() {
         _songs = manifest.songs;
+        _favoriteIds
+          ..clear()
+          ..addAll(favorites);
         _cachedMap
           ..clear()
           ..addAll(cached);
@@ -113,8 +119,21 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
     }
   }
 
+  Future<void> _toggleFavorite(PaliSong song) async {
+    final added = await PaliSongsService.toggleFavoriteSong(song.id);
+    if (!mounted) return;
+    setState(() {
+      if (added) {
+        _favoriteIds.add(song.id);
+      } else {
+        _favoriteIds.remove(song.id);
+      }
+    });
+  }
+
   List<PaliSong> get _filteredSongs {
     return _songs.where((song) {
+      if (_favoritesOnly && !_favoriteIds.contains(song.id)) return false;
       if (_selectedLevel != null && song.level != _selectedLevel) return false;
       if (_selectedTheme != null && song.theme != _selectedTheme) return false;
       return true;
@@ -141,7 +160,7 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isMm ? 'ပါဠိသီချင်းများ' : 'Pāḷi Songs'),
+        title: Text(_isMm ? 'ပါဠိဂီတ' : 'Pāḷi Songs'),
         actions: [
           IconButton(
             tooltip: _isMm ? 'သီချင်းအသစ် စစ်ဆေးရန်' : 'Check for new songs',
@@ -257,6 +276,22 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
+          FilterChip(
+            key: const Key('songs_favorites_filter_chip'),
+            avatar: Icon(
+              _favoritesOnly ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              size: 16,
+              color: _favoritesOnly ? Colors.pink : null,
+            ),
+            label: Text(
+              _isMm
+                  ? 'အကြိုက်ဆုံး (${_favoriteIds.length})'
+                  : 'Favorites (${_favoriteIds.length})',
+            ),
+            selected: _favoritesOnly,
+            onSelected: (v) => setState(() => _favoritesOnly = v),
+          ),
+          const SizedBox(width: 8),
           for (final lvl in levels) ...[
             ChoiceChip(
               label: Text(_levelChipLabel(lvl)),
@@ -318,6 +353,7 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
           const SizedBox(height: 10),
           TextButton(
             onPressed: () => setState(() {
+              _favoritesOnly = false;
               _selectedLevel = null;
               _selectedTheme = null;
             }),
@@ -342,11 +378,19 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
       ),
       child: InkWell(
         onTap: () async {
+          final playlist = _favoritesOnly
+              ? _filteredSongs
+              : _songs.where((s) => s.level == song.level).toList();
+          final initialIndex = playlist.indexWhere(
+            (s) => s.id == song.id,
+          );
           await Navigator.push(
             context,
             MaterialPageRoute<void>(
               builder: (_) => PaliSongPlayerScreen(
                 song: song,
+                playlist: playlist,
+                initialIndex: initialIndex >= 0 ? initialIndex : 0,
                 currentLang: widget.currentLang,
                 onLanguageToggle: widget.onLanguageToggle,
                 savedWords: widget.savedWords,
@@ -354,9 +398,19 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
               ),
             ),
           );
-          final cached = await PaliSongsService.isSongCached(song);
+          // Refresh cache & favorite status after returning from player.
+          final favorites = await PaliSongsService.getFavoriteSongIds();
+          final updated = <String, bool>{};
+          for (final s in playlist) {
+            updated[s.id] = await PaliSongsService.isSongCached(s);
+          }
           if (mounted) {
-            setState(() => _cachedMap[song.id] = cached);
+            setState(() {
+              _favoriteIds
+                ..clear()
+                ..addAll(favorites);
+              _cachedMap.addAll(updated);
+            });
           }
         },
         child: Padding(
@@ -405,6 +459,21 @@ class _PaliSongsHubScreenState extends State<PaliSongsHubScreen> {
                         ),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    tooltip: _favoriteIds.contains(song.id)
+                        ? (_isMm ? 'အကြိုက်ဆုံးမှ ဖြုတ်ရန်' : 'Remove favorite')
+                        : (_isMm ? 'အကြိုက်ဆုံး မှတ်ရန်' : 'Add to favorites'),
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      _favoriteIds.contains(song.id)
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      color: _favoriteIds.contains(song.id)
+                          ? Colors.pink
+                          : colors.onSurfaceVariant,
+                    ),
+                    onPressed: () => _toggleFavorite(song),
                   ),
                   if (progress != null)
                     SizedBox(

@@ -18,7 +18,7 @@ SONG_ID="$2"
 OUT_DIR="${3:-$(dirname "$INPUT")}"
 OUTPUT="${OUT_DIR}/${SONG_ID}.m4a"
 
-ffmpeg -y -i "$INPUT" -c:a aac -b:a 96k -movflags +faststart "$OUTPUT" -loglevel error
+ffmpeg -y -i "$INPUT" -vn -c:a aac -b:a 96k -movflags +faststart "$OUTPUT" -loglevel error
 
 DURATION_SEC=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$OUTPUT")
 DURATION_MS=$(python3 -c "print(round(float('$DURATION_SEC') * 1000))")

@@ -186,6 +186,7 @@ class PlayStoreUpdateService {
   }) async {
     if (_checkedThisSession ||
         kIsWeb ||
+        !Platform.isAndroid ||
         Platform.environment.containsKey('FLUTTER_TEST')) {
       return;
     }

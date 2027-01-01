@@ -20,6 +20,7 @@ class PaliSongsService {
   static const String _remoteManifestUrl =
       'https://raw.githubusercontent.com/letslearnenglishinburmese-hue/palimala/main/assets/pali_songs_manifest.json';
   static const String _manifestCacheKey = 'pali_songs_manifest_cache_v1';
+  static const String _favoritesKey = 'pali_songs_favorites_v1';
   static const String _audioCacheFolder = 'pali_songs_audio';
 
   static PaliSongsManifest? _memoryManifest;
@@ -83,8 +84,10 @@ class PaliSongsService {
     final httpClient = client ?? http.Client();
     final shouldClose = client == null;
     try {
+      final cacheBust = DateTime.now().millisecondsSinceEpoch;
+      final uri = Uri.parse('$_remoteManifestUrl?t=$cacheBust');
       final response = await httpClient
-          .get(Uri.parse(_remoteManifestUrl))
+          .get(uri, headers: const {'Cache-Control': 'no-cache'})
           .timeout(const Duration(seconds: 6));
       if (response.statusCode != 200) return null;
       final decoded = jsonDecode(response.body);
@@ -196,8 +199,20 @@ class PaliSongsService {
       if (song.audioSha256 != null && song.audioSha256!.isNotEmpty) {
         final actual = sha256.convert(bytesBuilder.takeBytes()).toString();
         if (actual != song.audioSha256) {
-          if (await tmp.exists()) await tmp.delete();
-          throw StateError('Downloaded audio failed integrity verification.');
+          // Audio on R2 may have been updated after the manifest was cached.
+          // Refresh the manifest once and re-check against the latest hash.
+          var matchesLatest = false;
+          final latest = await loadManifest(refreshRemote: true);
+          for (final s in latest.songs) {
+            if (s.id == song.id && s.audioSha256 == actual) {
+              matchesLatest = true;
+              break;
+            }
+          }
+          if (!matchesLatest) {
+            if (await tmp.exists()) await tmp.delete();
+            throw StateError('Downloaded audio failed integrity verification.');
+          }
         }
       }
 
@@ -226,5 +241,32 @@ class PaliSongsService {
     if (await file.exists()) {
       await file.delete();
     }
+  }
+
+  // ── Favorite Songs Persistence ─────────────────────────────────────────────
+
+  static Future<Set<String>> getFavoriteSongIds() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final list = prefs.getStringList(_favoritesKey);
+      if (list == null) return <String>{};
+      return list.toSet();
+    } on Object {
+      return <String>{};
+    }
+  }
+
+  static Future<bool> toggleFavoriteSong(String songId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final current = (prefs.getStringList(_favoritesKey) ?? const <String>[])
+        .toSet();
+    final added = !current.contains(songId);
+    if (added) {
+      current.add(songId);
+    } else {
+      current.remove(songId);
+    }
+    await prefs.setStringList(_favoritesKey, current.toList());
+    return added;
   }
 }

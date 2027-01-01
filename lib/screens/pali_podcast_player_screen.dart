@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../app_data.dart';
@@ -250,10 +251,21 @@ class _PaliPodcastPlayerScreenState extends State<PaliPodcastPlayerScreen>
       if (!mounted) return;
       setState(() => _isCached = cachedPath != null);
 
+      final mediaTag = MediaItem(
+        id: 'podcast_${_episode.id}',
+        album: 'Pali Bank · Pāḷi Podcasts',
+        title: _isMm ? _episode.titleMm : _episode.titleEn,
+        artist: _episode.levelLabel(_isMm),
+        duration: _episode.duration > Duration.zero ? _episode.duration : null,
+      );
       if (cachedPath != null) {
-        await _player.setFilePath(cachedPath);
+        await _player.setAudioSource(
+          AudioSource.file(cachedPath, tag: mediaTag),
+        );
       } else {
-        await _player.setUrl(_episode.audioUrl);
+        await _player.setAudioSource(
+          AudioSource.uri(Uri.parse(_episode.audioUrl), tag: mediaTag),
+        );
       }
       await _player.setSpeed(_playbackSpeed);
 
@@ -566,7 +578,14 @@ class _PaliPodcastPlayerScreenState extends State<PaliPodcastPlayerScreen>
       if (!mounted) return;
       final resumePos = _position;
       final wasPlaying = _isPlaying;
-      await _player.setFilePath(path);
+      final mediaTag = MediaItem(
+        id: 'podcast_${_episode.id}',
+        album: 'Pali Bank · Pāḷi Podcasts',
+        title: _isMm ? _episode.titleMm : _episode.titleEn,
+        artist: _episode.levelLabel(_isMm),
+        duration: _episode.duration > Duration.zero ? _episode.duration : null,
+      );
+      await _player.setAudioSource(AudioSource.file(path, tag: mediaTag));
       await _player.seek(resumePos);
       await _player.setSpeed(_playbackSpeed);
       if (wasPlaying) {

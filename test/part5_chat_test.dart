@@ -213,7 +213,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('ပါဠိဂိမ်းကွင်း'), findsOneWidget);
+      expect(find.text('ပါဠိပဟေဠိကွင်း'), findsOneWidget);
       expect(find.text('အခြေခံ'), findsOneWidget);
       expect(find.text('အလယ်အလတ်'), findsOneWidget);
       expect(find.text('အဆင့်မြင့်'), findsOneWidget);
@@ -353,7 +353,7 @@ void main() {
       expect(find.byKey(const Key('home_pali_posts_card')), findsOneWidget);
       expect(find.byKey(const Key('home_pali_chat_card')), findsOneWidget);
       expect(find.byKey(const Key('home_appbar_profile_button')), findsOneWidget);
-      expect(find.text('ပါဠိဂိမ်း'), findsOneWidget);
+      expect(find.text('ပါဠိပဟေဠိ'), findsOneWidget);
       expect(find.text('ပါဠိပို့စ်'), findsOneWidget);
       expect(find.text('ပါဠိပြော'), findsOneWidget);
 
