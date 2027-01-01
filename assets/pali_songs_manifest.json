@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026-12-31T22:12:00Z",
+  "version": "2027-01-01T19:18:00Z",
   "songs": [
     {
       "id": "suppabhatam_mitta",
@@ -1605,6 +1605,257 @@
           "meaningMm": "အမေနဲ့ အဖေ အသက်ရှည်ရှည် နေထိုင်ကြပါစေ",
           "meaningEn": "May you live long, mother and father.",
           "linkedCategoryId": "conversation_patterns"
+        }
+      ]
+    },
+    {
+      "id": "santutthi_paramam_dhanam",
+      "titleMm": "သန္တုဋ္ဌိ ပရမံ ဓနံ (ရောင့်ရဲတင်းတိမ်ခြင်းဟာ အမြတ်ဆုံးဥစ္စာ)",
+      "titleRoman": "Santuṭṭhi Paramaṁ Dhanaṁ",
+      "titleEn": "Contentment Is the Greatest Wealth",
+      "level": 3,
+      "theme": "dhamma",
+      "genre": "Acoustic Ballad",
+      "bpm": 68,
+      "durationMs": 214694,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/santutthi_paramam_dhanam.m4a",
+      "audioSha256": "d10fba718a51421e0dbb4665f39838d85f7d719d7b93f75ee7f3ae7dc92adb9f",
+      "audioBytes": 2621061,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 21500,
+          "endMs": 29500,
+          "paliMm": "နဂရံ မဟန္တံ၊ သဒါ သဒ္ဒေါ မဟာ၊",
+          "paliRoman": "Nagaraṁ mahantaṁ, sadā saddo mahā,",
+          "meaningMm": "မြို့ကြီးက ကျယ်ဝန်းပြီး ဆူညံသံတွေ အမြဲရှိနေတယ်",
+          "meaningEn": "The city is big, the noise is always loud,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 29500,
+          "endMs": 37500,
+          "paliMm": "မနုဿာ သဗ္ဗတ္ထ သီဃံ ဓာဝန္တိ။",
+          "paliRoman": "Manussā sabbattha sīghaṁ dhāvanti.",
+          "meaningMm": "နေရာတိုင်းမှာ လူတွေ အလျင်စလို ပြေးလွှားနေကြတယ်",
+          "meaningEn": "Everywhere people rush quickly."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 37500,
+          "endMs": 44000,
+          "paliMm": "ဗဟုံ ဓနံ တေ ပရိယေသန္တိ၊",
+          "paliRoman": "Bahuṁ dhanaṁ te pariyesanti,",
+          "meaningMm": "များပြားတဲ့ ဥစ္စာဓနကို သူတို့ ရှာဖွေနေကြတယ်",
+          "meaningEn": "They search for a lot of wealth,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 44000,
+          "endMs": 50500,
+          "paliMm": "ကာယေန ကိလန္တာ၊ န သန္တိံ လဘန္တိ။",
+          "paliRoman": "Kāyena kilantā, na santiṁ labhanti.",
+          "meaningMm": "ကိုယ်ခန္ဓာ ပင်ပန်းကြပေမဲ့ ငြိမ်းချမ်းမှုကို မရကြဘူး",
+          "meaningEn": "Tired in body, they do not find peace."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 50500,
+          "endMs": 58000,
+          "paliMm": "သန္တုဋ္ဌိ ပရမံ ဓနံ ဟောတိ၊",
+          "paliRoman": "Santuṭṭhi paramaṁ dhanaṁ hoti,",
+          "meaningMm": "ရောင့်ရဲတင်းတိမ်ခြင်းဟာ အမြတ်ဆုံး ဥစ္စာပါပဲ",
+          "meaningEn": "Contentment is the greatest wealth,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 58000,
+          "endMs": 64200,
+          "paliMm": "ယံ မယှံ အတ္ထိ၊ တေန တုဋ္ဌော အသ္မိ။",
+          "paliRoman": "Yaṁ mayhaṁ atthi, tena tuṭṭho asmi.",
+          "meaningMm": "ကျွန်တော့်မှာ ရှိသမျှနဲ့ပဲ ကျေနပ်ရောင့်ရဲပါတယ်",
+          "meaningEn": "With what I have, I am content."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 64200,
+          "endMs": 69800,
+          "paliMm": "ကော အတ္ထော ဓနေန၊ သစေ သန္တိ နတ္ထိ?",
+          "paliRoman": "Ko attho dhanena, sace santi natthi?",
+          "meaningMm": "ငြိမ်းချမ်းခြင်း မရှိရင် ဥစ္စာဓနက ဘာအသုံးဝင်မှာလဲ",
+          "meaningEn": "What is the use of wealth if there is no peace?"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 69800,
+          "endMs": 81000,
+          "paliMm": "သတိယာ ဇီဝေယျာမ၊ သုခိနော ဘဝေယျာမ။",
+          "paliRoman": "Satiyā jīveyyāma, sukhino bhaveyyāma.",
+          "meaningMm": "သတိနဲ့ ရှင်သန်ကြရအောင်၊ ချမ်းသာကြပါစေ",
+          "meaningEn": "Let us live mindfully, may we be happy."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 103500,
+          "endMs": 109000,
+          "paliMm": "အဟံ သစ္စံ ဧဝ ဝဒေယျာမိ၊",
+          "paliRoman": "Ahaṁ saccaṁ eva vadeyyāmi,",
+          "meaningMm": "ကျွန်တော် အမှန်တရားကိုပဲ ပြောဆိုသင့်တယ်",
+          "meaningEn": "I should speak only the truth,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 109000,
+          "endMs": 114800,
+          "paliMm": "ဖရုသံ ဝါစံ ပရိဝဇ္ဇေယျာမိ။",
+          "paliRoman": "Pharusaṁ vācaṁ parivajjeyyāmi.",
+          "meaningMm": "ကြမ်းတမ်းတဲ့ စကားကို ရှောင်ကြဉ်သင့်တယ်",
+          "meaningEn": "I should avoid harsh speech."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 114800,
+          "endMs": 120500,
+          "paliMm": "ကမ္မံ သမ္မာ သဒါ ကရေယျာမိ၊",
+          "paliRoman": "Kammaṁ sammā sadā kareyyāmi,",
+          "meaningMm": "အလုပ်ကို အမြဲ မှန်မှန်ကန်ကန် လုပ်ဆောင်သင့်တယ်",
+          "meaningEn": "I should always do my work rightly,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 120500,
+          "endMs": 128500,
+          "paliMm": "ပညာယ မေတ္တာယ စ စရေယျာမိ။",
+          "paliRoman": "Paññāya mettāya ca careyyāmi.",
+          "meaningMm": "ပညာနဲ့ မေတ္တာဖြင့် နေထိုင်ကျင့်ကြံသင့်တယ်",
+          "meaningEn": "I should walk with wisdom and loving-kindness."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 128500,
+          "endMs": 134200,
+          "paliMm": "ယထာ ဝါတော အာကာသေ ဝါယတိ၊",
+          "paliRoman": "Yathā vāto ākāse vāyati,",
+          "meaningMm": "ကောင်းကင်မှာ လေပြေ တိုက်ခတ်သလိုမျိုး",
+          "meaningEn": "Just as the wind blows in the sky,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 134200,
+          "endMs": 140000,
+          "paliMm": "တထာ မမ စိတ္တံ မုတ္တံ ဘဝေယျ။",
+          "paliRoman": "Tathā mama cittaṁ muttaṁ bhaveyya.",
+          "meaningMm": "ကျွန်တော့်ရဲ့ စိတ်နှလုံး လွတ်မြောက်ပါစေ",
+          "meaningEn": "So may my mind be free."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 140000,
+          "endMs": 146000,
+          "paliMm": "န ကေဝလံ ဓနေန ဇီဝါမ၊",
+          "paliRoman": "Na kevalaṁ dhanena jīvāma,",
+          "meaningMm": "ကျွန်ုပ်တို့ဟာ ဥစ္စာဓနတစ်ခုတည်းနဲ့ ရှင်သန်ကြတာ မဟုတ်ပါဘူး",
+          "meaningEn": "We do not live by wealth alone,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 146000,
+          "endMs": 154000,
+          "paliMm": "သီလေန ပညာယ စ ဝဍ္ဎာမ။",
+          "paliRoman": "Sīlena paññāya ca vaḍḍhāma.",
+          "meaningMm": "သီလနဲ့ ပညာဖြင့်လည်း ကြီးပွားရှင်သန်ကြပါတယ်",
+          "meaningEn": "We grow through virtue and wisdom too."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 154000,
+          "endMs": 160000,
+          "paliMm": "သန္တုဋ္ဌိ ပရမံ ဓနံ ဟောတိ၊",
+          "paliRoman": "Santuṭṭhi paramaṁ dhanaṁ hoti,",
+          "meaningMm": "ရောင့်ရဲတင်းတိမ်ခြင်းဟာ အမြတ်ဆုံး ဥစ္စာပါပဲ",
+          "meaningEn": "Contentment is the greatest wealth,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 160000,
+          "endMs": 165800,
+          "paliMm": "ယံ မယှံ အတ္ထိ၊ တေန တုဋ္ဌော အသ္မိ။",
+          "paliRoman": "Yaṁ mayhaṁ atthi, tena tuṭṭho asmi.",
+          "meaningMm": "ကျွန်တော့်မှာ ရှိသမျှနဲ့ပဲ ကျေနပ်ရောင့်ရဲပါတယ်",
+          "meaningEn": "With what I have, I am content."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 165800,
+          "endMs": 171500,
+          "paliMm": "ကော အတ္ထော ဓနေန၊ သစေ သန္တိ နတ္ထိ?",
+          "paliRoman": "Ko attho dhanena, sace santi natthi?",
+          "meaningMm": "ငြိမ်းချမ်းခြင်း မရှိရင် ဥစ္စာဓနက ဘာအသုံးဝင်မှာလဲ",
+          "meaningEn": "What is the use of wealth if there is no peace?"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 171500,
+          "endMs": 182800,
+          "paliMm": "သတိယာ ဇီဝေယျာမ၊ သုခိနော ဘဝေယျာမ။",
+          "paliRoman": "Satiyā jīveyyāma, sukhino bhaveyyāma.",
+          "meaningMm": "သတိနဲ့ ရှင်သန်ကြရအောင်၊ ချမ်းသာကြပါစေ",
+          "meaningEn": "Let us live mindfully, may we be happy."
+        },
+        {
+          "section": "Outro",
+          "startMs": 182800,
+          "endMs": 188800,
+          "paliMm": "သန္တုဋ္ဌိ ဟောတု သဗ္ဗေသံ စိတ္တေ၊",
+          "paliRoman": "Santuṭṭhi hotu sabbesaṁ citte,",
+          "meaningMm": "အားလုံးရဲ့ စိတ်နှလုံးမှာ ရောင့်ရဲတင်းတိမ်မှု ရှိပါစေ",
+          "meaningEn": "May contentment be in everyone's heart,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 188800,
+          "endMs": 200500,
+          "paliMm": "ဓမ္မံ စရန္တု၊ သန္တိံ လဘန္တု။",
+          "paliRoman": "Dhammaṁ carantu, santiṁ labhantu.",
+          "meaningMm": "အားလုံး တရားနဲ့အညီ နေထိုင်ပြီး ငြိမ်းချမ်းမှုကို ရကြပါစေ",
+          "meaningEn": "May all live by the Dhamma and find peace."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "သန္တုဋ္ဌိ ပရမံ ဓနံ ဟောတိ။",
+          "paliRoman": "Santuṭṭhi paramaṁ dhanaṁ hoti.",
+          "meaningMm": "ရောင့်ရဲတင်းတိမ်ခြင်းဟာ အမြတ်ဆုံး ဥစ္စာပါပဲ",
+          "meaningEn": "Contentment is the greatest wealth.",
+          "linkedCategoryId": "pali_proverbs"
+        },
+        {
+          "paliMm": "ယံ မယှံ အတ္ထိ၊ တေန တုဋ္ဌော အသ္မိ။",
+          "paliRoman": "Yaṁ mayhaṁ atthi, tena tuṭṭho asmi.",
+          "meaningMm": "ကျွန်တော့်မှာ ရှိသမျှနဲ့ပဲ ကျေနပ်ရောင့်ရဲပါတယ်",
+          "meaningEn": "With what I have, I am content.",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "ကော အတ္ထော ဓနေန၊ သစေ သန္တိ နတ္ထိ?",
+          "paliRoman": "Ko attho dhanena, sace santi natthi?",
+          "meaningMm": "ငြိမ်းချမ်းခြင်း မရှိရင် ဥစ္စာဓနက ဘာအသုံးဝင်မှာလဲ",
+          "meaningEn": "What is the use of wealth if there is no peace?",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "သတိယာ ဇီဝေယျာမ၊ သုခိနော ဘဝေယျာမ။",
+          "paliRoman": "Satiyā jīveyyāma, sukhino bhaveyyāma.",
+          "meaningMm": "သတိနဲ့ ရှင်သန်ကြရအောင်၊ ချမ်းသာကြပါစေ",
+          "meaningEn": "Let us live mindfully, may we be happy.",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "ဓမ္မံ စရန္တု၊ သန္တိံ လဘန္တု။",
+          "paliRoman": "Dhammaṁ carantu, santiṁ labhantu.",
+          "meaningMm": "အားလုံး တရားနဲ့အညီ နေထိုင်ပြီး ငြိမ်းချမ်းမှုကို ရကြပါစေ",
+          "meaningEn": "May all live by the Dhamma and find peace.",
+          "linkedCategoryId": "pali_proverbs"
         }
       ]
     }
