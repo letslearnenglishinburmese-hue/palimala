@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2027-01-01T19:18:00Z",
+  "version": "2027-01-01T22:05:00Z",
   "songs": [
     {
       "id": "suppabhatam_mitta",
@@ -1856,6 +1856,257 @@
           "meaningMm": "အားလုံး တရားနဲ့အညီ နေထိုင်ပြီး ငြိမ်းချမ်းမှုကို ရကြပါစေ",
           "meaningEn": "May all live by the Dhamma and find peace.",
           "linkedCategoryId": "pali_proverbs"
+        }
+      ]
+    },
+    {
+      "id": "appamado_amatapadam",
+      "titleMm": "အပ္ပမာဒေါ အမတပဒံ (မမေ့မလျော့ခြင်းဟာ မသေရာလမ်းစဉ်)",
+      "titleRoman": "Appamādo Amatapadaṁ",
+      "titleEn": "Heedfulness Is the Path to the Deathless",
+      "level": 3,
+      "theme": "dhamma",
+      "genre": "Chill-hop",
+      "bpm": 82,
+      "durationMs": 192614,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/appamado_amatapadam.m4a",
+      "audioSha256": "17c6161d8a7e81210a2ef1655fc9c21586eb0801a33e16b1e3b8c1549f05ec32",
+      "audioBytes": 2354377,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 12500,
+          "endMs": 18800,
+          "paliMm": "ကာလော ခိပ္ပံ ဂစ္ဆတိ၊ န တိဋ္ဌတိ၊",
+          "paliRoman": "Kālo khippaṁ gacchati, na tiṭṭhati,",
+          "meaningMm": "အချိန်ဟာ လျင်မြန်စွာ ကုန်လွန်သွားတယ်၊ ရပ်တန့်မနေပါဘူး",
+          "meaningEn": "Time moves swiftly, it does not stand still,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 18800,
+          "endMs": 31000,
+          "paliMm": "ရတ္တိ ဝိဂတာ၊ ပါတော သူရိယော ဥဒေတိ။",
+          "paliRoman": "Ratti vigatā, pāto sūriyo udeti.",
+          "meaningMm": "ညဟာ ကုန်လွန်သွားပြီ၊ မနက်ခင်း နေမင်း ထွက်ပေါ်လာပြီ",
+          "meaningEn": "The night has passed, the morning sun rises."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 31000,
+          "endMs": 37500,
+          "paliMm": "နိဒ္ဒံ ပဟာယ ဣဒါနိ ဇာဂရာမ၊",
+          "paliRoman": "Niddaṁ pahāya idāni jāgarāma,",
+          "meaningMm": "အိပ်ငိုက်ခြင်းကို စွန့်ခွာပြီး အခုပဲ နိုးကြားကြရအောင်",
+          "meaningEn": "Leaving slumber behind, let us stay awake now,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 37500,
+          "endMs": 44000,
+          "paliMm": "အဇ္ဇေဝ အတ္တနော ကိစ္စံ ကရောမ။",
+          "paliRoman": "Ajjeva attano kiccaṁ karoma.",
+          "meaningMm": "ဒီနေ့မှာပဲ မိမိတို့ရဲ့ တာဝန်ဝတ္တရားကို လုပ်ဆောင်ကြရအောင်",
+          "meaningEn": "This very day, let us do our duty."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 44000,
+          "endMs": 47500,
+          "paliMm": "အပ္ပမာဒေါ အမတပဒံ၊",
+          "paliRoman": "Appamādo amatapadaṁ,",
+          "meaningMm": "မမေ့မလျော့ခြင်းဟာ မသေရာ နိဗ္ဗာန်၏ လမ်းစဉ်ပါ",
+          "meaningEn": "Heedfulness is the path to the Deathless,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 47500,
+          "endMs": 50800,
+          "paliMm": "ပမာဒေါ မစ္စုနော ပဒံ။",
+          "paliRoman": "Pamādo maccuno padaṁ.",
+          "meaningMm": "မေ့လျော့ခြင်းဟာ သေခြင်းတရား၏ လမ်းစဉ်ပါ",
+          "meaningEn": "Heedlessness is the path of death."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 50800,
+          "endMs": 55500,
+          "paliMm": "အပ္ပမတ္တာ န မီယန္တိ၊",
+          "paliRoman": "Appamattā na mīyanti,",
+          "meaningMm": "မမေ့မလျော့ သတိရှိသူတွေဟာ မသေကြပါဘူး",
+          "meaningEn": "The heedful do not die,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 55500,
+          "endMs": 62000,
+          "paliMm": "ယေ ပမတ္တာ ယထာ မတာ။",
+          "paliRoman": "Ye pamattā yathā matā.",
+          "meaningMm": "မေ့လျော့နေကြသူတွေကတော့ သေပြီးသားသူတွေလိုပါပဲ",
+          "meaningEn": "Those who are heedless are as if dead."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 84800,
+          "endMs": 91000,
+          "paliMm": "“သွေ ကရိဿာမိ” ဣတိ မာ ဝဒ၊",
+          "paliRoman": "“Sve karissāmi” iti mā vada,",
+          "meaningMm": "“မနက်ဖြန်မှ လုပ်တော့မယ်” လို့ မပြောပါနဲ့",
+          "meaningEn": "Do not say, “I will do it tomorrow,”"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 91000,
+          "endMs": 97200,
+          "paliMm": "ကော ဇာနာတိ၊ သွေ ကိံ ဘဝိဿတိ?",
+          "paliRoman": "Ko jānāti, sve kiṁ bhavissati?",
+          "meaningMm": "မနက်ဖြန် ဘာဖြစ်လာမလဲဆိုတာ ဘယ်သူ သိနိုင်မှာလဲ",
+          "meaningEn": "Who knows what will happen tomorrow?"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 97200,
+          "endMs": 103800,
+          "paliMm": "ယေ ပမာဒေန ကာလံ ခေပေန္တိ၊",
+          "paliRoman": "Ye pamādena kālaṁ khepenti,",
+          "meaningMm": "မေ့လျော့မှုနဲ့ အချိန်ဖြုန်းကြသူတွေဟာ",
+          "meaningEn": "Those who waste their time in heedlessness,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 103800,
+          "endMs": 111500,
+          "paliMm": "တေ ပစ္ဆာ အနုတပ္ပန္တိ၊ သောစန္တိ။",
+          "paliRoman": "Te pacchā anutappanti, socanti.",
+          "meaningMm": "နောက်ကျမှ နောင်တရပြီး ပူဆွေးကြရပါတယ်",
+          "meaningEn": "Later they feel remorse and grieve."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 116800,
+          "endMs": 122800,
+          "paliMm": "အပ္ပမာဒေန ဓီရော ပမာဒံ နုဒတိ၊",
+          "paliRoman": "Appamādena dhīro pamādaṁ nudati,",
+          "meaningMm": "ပညာရှိဟာ မမေ့မလျော့ သတိရှိခြင်းဖြင့် မေ့လျော့မှုကို ဖယ်ရှားပါတယ်",
+          "meaningEn": "With heedfulness, the wise one dispels heedlessness,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 122800,
+          "endMs": 129200,
+          "paliMm": "သတိမာ၊ ဝီရိယဝါ သုခံ ဝသတိ။",
+          "paliRoman": "Satimā, vīriyavā sukhaṁ vasati.",
+          "meaningMm": "သတိရှိသူ၊ လုံ့လရှိသူဟာ ချမ်းသာစွာ နေထိုင်ရပါတယ်",
+          "meaningEn": "Being mindful and energetic, one dwells happily."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 129200,
+          "endMs": 135500,
+          "paliMm": "ဧဝံ ပစ္စုပ္ပန္နေ သုဋ္ဌု ဇီဝါမ၊",
+          "paliRoman": "Evaṁ paccuppanne suṭṭhu jīvāma,",
+          "meaningMm": "ဒီလိုပဲ ပစ္စုပ္ပန်မှာ ကောင်းစွာ ရှင်သန်နေထိုင်ကြရအောင်",
+          "meaningEn": "Thus let us live well in the present,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 135500,
+          "endMs": 142000,
+          "paliMm": "သန္တိပဒံ အနုပုဗ္ဗေန ပါပုဏာမ။",
+          "paliRoman": "Santipadaṁ anupubbena pāpuṇāma.",
+          "meaningMm": "တဖြည်းဖြည်းနဲ့ ငြိမ်းချမ်းရာ နိဗ္ဗာန်ဆီ ရောက်ရှိကြပါစို့",
+          "meaningEn": "Gradually, let us reach the state of peace."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 142000,
+          "endMs": 145500,
+          "paliMm": "အပ္ပမာဒေါ အမတပဒံ၊",
+          "paliRoman": "Appamādo amatapadaṁ,",
+          "meaningMm": "မမေ့မလျော့ခြင်းဟာ မသေရာ နိဗ္ဗာန်၏ လမ်းစဉ်ပါ",
+          "meaningEn": "Heedfulness is the path to the Deathless,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 145500,
+          "endMs": 148800,
+          "paliMm": "ပမာဒေါ မစ္စုနော ပဒံ။",
+          "paliRoman": "Pamādo maccuno padaṁ.",
+          "meaningMm": "မေ့လျော့ခြင်းဟာ သေခြင်းတရား၏ လမ်းစဉ်ပါ",
+          "meaningEn": "Heedlessness is the path of death."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 148800,
+          "endMs": 153800,
+          "paliMm": "အပ္ပမတ္တာ န မီယန္တိ၊",
+          "paliRoman": "Appamattā na mīyanti,",
+          "meaningMm": "မမေ့မလျော့ သတိရှိသူတွေဟာ မသေကြပါဘူး",
+          "meaningEn": "The heedful do not die,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 153800,
+          "endMs": 160000,
+          "paliMm": "ယေ ပမတ္တာ ယထာ မတာ။",
+          "paliRoman": "Ye pamattā yathā matā.",
+          "meaningMm": "မေ့လျော့နေကြသူတွေကတော့ သေပြီးသားသူတွေလိုပါပဲ",
+          "meaningEn": "Those who are heedless are as if dead."
+        },
+        {
+          "section": "Outro",
+          "startMs": 163500,
+          "endMs": 174500,
+          "paliMm": "အပ္ပမာဒေန သဒါ ဇီဝထ၊",
+          "paliRoman": "Appamādena sadā jīvatha,",
+          "meaningMm": "မမေ့မလျော့ သတိရှိခြင်းဖြင့် အမြဲတမ်း ရှင်သန်နေထိုင်ကြပါ",
+          "meaningEn": "May you always live with heedfulness,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 174500,
+          "endMs": 186500,
+          "paliMm": "အပ္ပမာဒေန သမ္ပာဒေထ။",
+          "paliRoman": "Appamādena sampādetha.",
+          "meaningMm": "မမေ့မလျော့ သတိတရားဖြင့် ကြိုးစားပြည့်စုံစေကြပါ",
+          "meaningEn": "Strive on with heedfulness."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "အပ္ပမာဒေါ အမတပဒံ။",
+          "paliRoman": "Appamādo amatapadaṁ.",
+          "meaningMm": "မမေ့မလျော့ခြင်းဟာ မသေရာ နိဗ္ဗာန်၏ လမ်းစဉ်ပါ",
+          "meaningEn": "Heedfulness is the path to the Deathless.",
+          "linkedCategoryId": "pali_proverbs"
+        },
+        {
+          "paliMm": "အဇ္ဇေဝ အတ္တနော ကိစ္စံ ကရောမ။",
+          "paliRoman": "Ajjeva attano kiccaṁ karoma.",
+          "meaningMm": "ဒီနေ့မှာပဲ မိမိတို့ရဲ့ တာဝန်ဝတ္တရားကို လုပ်ဆောင်ကြရအောင်",
+          "meaningEn": "This very day, let us do our duty.",
+          "linkedCategoryId": "conversation_patterns"
+        },
+        {
+          "paliMm": "ကော ဇာနာတိ၊ သွေ ကိံ ဘဝိဿတိ?",
+          "paliRoman": "Ko jānāti, sve kiṁ bhavissati?",
+          "meaningMm": "မနက်ဖြန် ဘာဖြစ်လာမလဲဆိုတာ ဘယ်သူ သိနိုင်မှာလဲ",
+          "meaningEn": "Who knows what will happen tomorrow?",
+          "linkedCategoryId": "dialogues"
+        },
+        {
+          "paliMm": "သတိမာ၊ ဝီရိယဝါ သုခံ ဝသတိ။",
+          "paliRoman": "Satimā, vīriyavā sukhaṁ vasati.",
+          "meaningMm": "သတိရှိသူ၊ လုံ့လရှိသူဟာ ချမ်းသာစွာ နေထိုင်ရပါတယ်",
+          "meaningEn": "Being mindful and energetic, one dwells happily.",
+          "linkedCategoryId": "pali_proverbs"
+        },
+        {
+          "paliMm": "အပ္ပမာဒေန သမ္ပာဒေထ။",
+          "paliRoman": "Appamādena sampādetha.",
+          "meaningMm": "မမေ့မလျော့ သတိတရားဖြင့် ကြိုးစားပြည့်စုံစေကြပါ",
+          "meaningEn": "Strive on with heedfulness.",
+          "linkedCategoryId": "everyday_phrases"
         }
       ]
     }
