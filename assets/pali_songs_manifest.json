@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026-12-31T20:45:00Z",
+  "version": "2026-12-31T22:12:00Z",
   "songs": [
     {
       "id": "suppabhatam_mitta",
@@ -1354,6 +1354,257 @@
           "meaningMm": "သင့်မှာ အမြဲတမ်း အောင်မြင်မှု ရရှိပါစေ",
           "meaningEn": "May victory always be yours.",
           "linkedCategoryId": "everyday_phrases"
+        }
+      ]
+    },
+    {
+      "id": "game_mama_cittam_ramati",
+      "titleMm": "ဂါမေ မမ စိတ္တံ ရမတိ (ရွာလေးမှာ စိတ်နှလုံးမွေ့လျော်တယ်)",
+      "titleRoman": "Gāme Mama Cittaṁ Ramati",
+      "titleEn": "My Heart Finds Joy in the Village",
+      "level": 1,
+      "theme": "daily_life",
+      "genre": "Acoustic Folk",
+      "bpm": 72,
+      "durationMs": 151614,
+      "audioUrl": "https://pub-20dcb75baa7b42d7b9456f9816825fca.r2.dev/game_mama_cittam_ramati.m4a",
+      "audioSha256": "faccdf01556026f3ed58152a1f30d9af31713f33d1e9c9ccf768dc7f35f20568",
+      "audioBytes": 1852345,
+      "lyrics": [
+        {
+          "section": "Verse 1",
+          "startMs": 13500,
+          "endMs": 20500,
+          "paliMm": "နဂရာ အဟံ နိက္ခမာမိ၊",
+          "paliRoman": "Nagarā ahaṁ nikkhamāmi,",
+          "meaningMm": "မြို့ကြီးကနေ ကျွန်တော် ထွက်ခွာခဲ့ပါပြီ",
+          "meaningEn": "I depart from the city,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 20500,
+          "endMs": 27500,
+          "paliMm": "တတ္ထ စိရကာလံ ဝသိတွာ။",
+          "paliRoman": "Tattha cirakālaṁ vasitvā.",
+          "meaningMm": "အဲဒီမှာ အချိန်အတော်ကြာ နေထိုင်ခဲ့ပြီးနောက်",
+          "meaningEn": "Having lived there for a long time."
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 27500,
+          "endMs": 34000,
+          "paliMm": "ဒူရေ မမ ဂါမော တိဋ္ဌတိ၊",
+          "paliRoman": "Dūre mama gāmo tiṭṭhati,",
+          "meaningMm": "ကျွန်တော့်ရဲ့ ရွာလေးဟာ အဝေးမှာ တည်ရှိနေတယ်",
+          "meaningEn": "My village lies far away,"
+        },
+        {
+          "section": "Verse 1",
+          "startMs": 34000,
+          "endMs": 40500,
+          "paliMm": "အဇ္ဇ ဂါမံ ပစ္စာဂစ္ဆာမိ။",
+          "paliRoman": "Ajja gāmaṁ paccāgacchāmi.",
+          "meaningMm": "ဒီနေ့တော့ ရွာကို ပြန်လာနေပါပြီ",
+          "meaningEn": "Today I am returning to the village."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 40500,
+          "endMs": 44500,
+          "paliMm": "မာတာပိတူနံ ဒဿနာယ၊",
+          "paliRoman": "Mātāpitūnaṁ dassanāya,",
+          "meaningMm": "မိဘနှစ်ပါးကို တွေ့ဆုံဖူးမြော်ဖို့",
+          "meaningEn": "In order to see my mother and father,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 44500,
+          "endMs": 48800,
+          "paliMm": "အဟံ သုခီ ဂါမံ ဂစ္ဆာမိ။",
+          "paliRoman": "Ahaṁ sukhī gāmaṁ gacchāmi.",
+          "meaningMm": "ဝမ်းသာပျော်ရွှင်စွာ ရွာကို သွားနေပါတယ်",
+          "meaningEn": "I happily go to the village."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 48800,
+          "endMs": 52800,
+          "paliMm": "ခိပ္ပံ တေ ပုန ပဿိဿာမိ၊",
+          "paliRoman": "Khippaṁ te puna passissāmi,",
+          "meaningMm": "မကြာခင် မိဘတွေကို ပြန်တွေ့ရတော့မယ်",
+          "meaningEn": "Soon I will see them again,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 52800,
+          "endMs": 57500,
+          "paliMm": "ဂါမေ မမ စိတ္တံ ရမတိ။",
+          "paliRoman": "Gāme mama cittaṁ ramati.",
+          "meaningMm": "ကျွန်တော့်စိတ်နှလုံးဟာ ရွာမှာပဲ မွေ့လျော်ပါတယ်",
+          "meaningEn": "My heart finds joy in the village."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 63200,
+          "endMs": 70000,
+          "paliMm": "ဟရိတာ ရုက္ခာ မဂ္ဂေ သန္တိ၊",
+          "paliRoman": "Haritā rukkhā magge santi,",
+          "meaningMm": "လမ်းတစ်လျှောက်မှာ စိမ်းလန်းတဲ့ သစ်ပင်တွေ ရှိနေတယ်",
+          "meaningEn": "Green trees stand along the road,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 70000,
+          "endMs": 76800,
+          "paliMm": "သကုဏာ ဥပရိ ဂါယန္တိ။",
+          "paliRoman": "Sakuṇā upari gāyanti.",
+          "meaningMm": "အပေါ်ဘက်မှာ ငှက်ကလေးတွေ သီကျူးနေကြတယ်",
+          "meaningEn": "Birds sing overhead."
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 76800,
+          "endMs": 84200,
+          "paliMm": "နဒီ-ပါရေ ဂါမော အာသန္နော၊",
+          "paliRoman": "Nadī-pāre gāmo āsanno,",
+          "meaningMm": "မြစ်တစ်ဖက်ကမ်းမှာ ရွာလေး နီးလာပါပြီ",
+          "meaningEn": "Across the river, the village is near,"
+        },
+        {
+          "section": "Verse 2",
+          "startMs": 84200,
+          "endMs": 91500,
+          "paliMm": "နာဝါယ တံ နဒိံ တရာမိ။",
+          "paliRoman": "Nāvāya taṁ nadiṁ tarāmi.",
+          "meaningMm": "လှေလေးနဲ့ အဲဒီမြစ်ကို ကျွန်တော် ကူးဖြတ်နေပါတယ်",
+          "meaningEn": "By boat I cross that river."
+        },
+        {
+          "section": "Bridge",
+          "startMs": 91500,
+          "endMs": 95500,
+          "paliMm": "အာဂတော အသ္မိ၊ အမ္မ၊ တာတ၊",
+          "paliRoman": "Āgato asmi, amma, tāta,",
+          "meaningMm": "အမေ၊ အဖေ၊ ကျွန်တော် ပြန်ရောက်ပါပြီ",
+          "meaningEn": "I have arrived, mother and father,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 95500,
+          "endMs": 99200,
+          "paliMm": "ကစ္စိ တုမှေ သုခိနော အတ္ထ?",
+          "paliRoman": "Kacci tumhe sukhino attha?",
+          "meaningMm": "အမေတို့ အဖေတို့ နေကောင်းကျန်းမာကြရဲ့လား",
+          "meaningEn": "Are you both well and happy?"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 99200,
+          "endMs": 102800,
+          "paliMm": "တုမှာကံ ဂုဏံ သဒါ သရာမိ၊",
+          "paliRoman": "Tumhākaṁ guṇaṁ sadā sarāmi,",
+          "meaningMm": "မိဘတို့ရဲ့ ကျေးဇူးဂုဏ်ကို ကျွန်တော် အမြဲ သတိရပါတယ်",
+          "meaningEn": "I always remember your kindness,"
+        },
+        {
+          "section": "Bridge",
+          "startMs": 102800,
+          "endMs": 108500,
+          "paliMm": "ဂါရဝေန တုမှေ ဝန္ဒာမိ။",
+          "paliRoman": "Gāravena tumhe vandāmi.",
+          "meaningMm": "ရိုသေလေးစားစွာ ရှိခိုးဂါရဝပြုပါတယ်",
+          "meaningEn": "With respect I bow to you."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 108500,
+          "endMs": 112500,
+          "paliMm": "မာတာပိတူနံ ဒဿနာယ၊",
+          "paliRoman": "Mātāpitūnaṁ dassanāya,",
+          "meaningMm": "မိဘနှစ်ပါးကို တွေ့ဆုံဖူးမြော်ဖို့",
+          "meaningEn": "In order to see my mother and father,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 112500,
+          "endMs": 116800,
+          "paliMm": "အဟံ သုခီ ဂါမံ ဂစ္ဆာမိ။",
+          "paliRoman": "Ahaṁ sukhī gāmaṁ gacchāmi.",
+          "meaningMm": "ဝမ်းသာပျော်ရွှင်စွာ ရွာကို သွားနေပါတယ်",
+          "meaningEn": "I happily go to the village."
+        },
+        {
+          "section": "Chorus",
+          "startMs": 116800,
+          "endMs": 120800,
+          "paliMm": "ခိပ္ပံ တေ ပုန ပဿိဿာမိ၊",
+          "paliRoman": "Khippaṁ te puna passissāmi,",
+          "meaningMm": "မကြာခင် မိဘတွေကို ပြန်တွေ့ရတော့မယ်",
+          "meaningEn": "Soon I will see them again,"
+        },
+        {
+          "section": "Chorus",
+          "startMs": 120800,
+          "endMs": 126200,
+          "paliMm": "ဂါမေ မမ စိတ္တံ ရမတိ။",
+          "paliRoman": "Gāme mama cittaṁ ramati.",
+          "meaningMm": "ကျွန်တော့်စိတ်နှလုံးဟာ ရွာမှာပဲ မွေ့လျော်ပါတယ်",
+          "meaningEn": "My heart finds joy in the village."
+        },
+        {
+          "section": "Outro",
+          "startMs": 126200,
+          "endMs": 133800,
+          "paliMm": "အရောဂါ၊ သုခိနော ဘဝထ၊",
+          "paliRoman": "Arogā, sukhino bhavatha,",
+          "meaningMm": "ကျန်းမာချမ်းသာကြပါစေ",
+          "meaningEn": "May you be healthy and happy,"
+        },
+        {
+          "section": "Outro",
+          "startMs": 133800,
+          "endMs": 143500,
+          "paliMm": "စိရံ ဇီဝထ၊ အမ္မ၊ တာတ။",
+          "paliRoman": "Ciraṁ jīvatha, amma, tāta.",
+          "meaningMm": "အမေနဲ့ အဖေ အသက်ရှည်ရှည် နေထိုင်ကြပါစေ",
+          "meaningEn": "May you live long, mother and father."
+        }
+      ],
+      "keyPatterns": [
+        {
+          "paliMm": "အာဂတော အသ္မိ၊ အမ္မ၊ တာတ။",
+          "paliRoman": "Āgato asmi, amma, tāta.",
+          "meaningMm": "အမေ၊ အဖေ၊ ကျွန်တော် ပြန်ရောက်ပါပြီ",
+          "meaningEn": "I have arrived, mother and father.",
+          "linkedCategoryId": "dialogues"
+        },
+        {
+          "paliMm": "ကစ္စိ တုမှေ သုခိနော အတ္ထ?",
+          "paliRoman": "Kacci tumhe sukhino attha?",
+          "meaningMm": "အမေတို့ အဖေတို့ နေကောင်းကျန်းမာကြရဲ့လား",
+          "meaningEn": "Are you both well and happy?",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "ဂါရဝေန တုမှေ ဝန္ဒာမိ။",
+          "paliRoman": "Gāravena tumhe vandāmi.",
+          "meaningMm": "ရိုသေလေးစားစွာ ရှိခိုးဂါရဝပြုပါတယ်",
+          "meaningEn": "With respect I bow to you.",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "အရောဂါ၊ သုခိနော ဘဝထ။",
+          "paliRoman": "Arogā, sukhino bhavatha.",
+          "meaningMm": "ကျန်းမာချမ်းသာကြပါစေ",
+          "meaningEn": "May you be healthy and happy.",
+          "linkedCategoryId": "everyday_phrases"
+        },
+        {
+          "paliMm": "စိရံ ဇီဝထ၊ အမ္မ၊ တာတ။",
+          "paliRoman": "Ciraṁ jīvatha, amma, tāta.",
+          "meaningMm": "အမေနဲ့ အဖေ အသက်ရှည်ရှည် နေထိုင်ကြပါစေ",
+          "meaningEn": "May you live long, mother and father.",
+          "linkedCategoryId": "conversation_patterns"
         }
       ]
     }
