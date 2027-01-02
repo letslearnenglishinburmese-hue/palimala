@@ -100,7 +100,7 @@ window.PALI_MALA_CONFIG = {
         badge: "Global Transfer",
         descriptionMm: "ပြည်ပမှ တိုက်ရိုက်ငွေလွှဲထောက်ပံ့လိုသူများအတွက် အီးမေးလ်ဖြင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။",
         descriptionEn: "For direct international transfer via PayPal, Wise, or SWIFT, please reach out by email.",
-        url: "mailto:palimalafamily@gmail.com?subject=Support%20Pali%20Mala%20Family"
+        url: "mailto:palimalafamily@gmail.com?subject=Support%20Pali%20Mala"
       }
     ]
   }

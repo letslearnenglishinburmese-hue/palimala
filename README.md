@@ -1,6 +1,6 @@
 # Pali Mala Family — Official Website & Pali Mala Journal
 
-Static multi-page website for **Pali Mala Family** (`palimalafamily`), designed for **Cloudflare Pages** with zero hosting cost ($0/month).
+Static multi-page website for **Pali Mala Family** (`palimala`), designed for **Cloudflare Pages** with zero hosting cost ($0/month).
 
 ## Structure
 - `/` (`index.html`) — Pali Mala Family Hub (All Pāḷi Apps + Pali Mala Journal Spotlight)
@@ -19,7 +19,7 @@ Static multi-page website for **Pali Mala Family** (`palimalafamily`), designed 
    ```
 4. Cloudflare Pages ပေါ်သို့ တင်ရန် —
    ```bash
-   npx wrangler pages deploy website --project-name=palimalafamily --branch=website
+   npx wrangler pages deploy website --project-name=palimala --branch=website
    ```
 
 ## ငွေလွှဲအချက်အလက်နှင့် လင့်ခ်များ ပြင်ဆင်နည်း

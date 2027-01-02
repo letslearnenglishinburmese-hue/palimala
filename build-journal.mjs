@@ -253,7 +253,7 @@ function renderArticlePage(article) {
   <meta property="og:title" content="${escapeHtml(article.titleMm)} | Pali Mala Journal" />
   <meta property="og:description" content="${escapeHtml(article.excerptMm || article.excerptEn)}" />
   <meta property="og:type" content="article" />
-  <meta property="og:image" content="https://palimalafamily.pages.dev/assets/img/pali-bank-logo.png" />
+  <meta property="og:image" content="https://palimala.pages.dev/assets/img/pali-bank-logo.png" />
   <link rel="icon" type="image/png" href="/assets/img/pali-bank-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
