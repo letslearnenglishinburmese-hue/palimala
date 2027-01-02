@@ -802,3 +802,269 @@ a:hover {
     padding: 36px 0 32px;
   }
 }
+
+/* ============================================================
+   Pali Mala Journal — Magazine Hub, Reader & Print Styles
+   ============================================================ */
+
+[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --bg-elevated: #ece1c6;
+  --card: #fbf6ea;
+  --text: #2e2418;
+  --text-soft: #4e3f2d;
+  --muted: #6e5c45;
+  --primary: #7c1f14;
+  --primary-hover: #61170e;
+  --primary-soft: rgba(124, 31, 20, 0.09);
+  --secondary: #b45d09;
+  --secondary-soft: rgba(180, 93, 9, 0.14);
+  --border: #d8c8a8;
+  --nav-bg: rgba(244, 236, 216, 0.92);
+}
+
+.journal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.journal-search {
+  flex: 1 1 260px;
+  max-width: 420px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.94rem;
+}
+
+.journal-search:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.journal-select {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.cat-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .cat-pill.active {
+  color: #211311;
+}
+
+.issue-banner {
+  background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.article-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.article-title-link {
+  color: var(--text);
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.4;
+  display: block;
+  margin: 4px 0 8px;
+}
+
+.article-title-link:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Article Reader Page */
+.reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.reader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.article-prose {
+  font-size: var(--reader-font-size, 1.03rem);
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.article-prose h2 {
+  margin: 28px 0 12px;
+  font-size: 1.32em;
+  color: var(--primary);
+}
+
+.article-prose h3 {
+  margin: 22px 0 10px;
+  font-size: 1.14em;
+  color: var(--text);
+}
+
+.article-prose p {
+  margin: 0 0 16px;
+}
+
+.article-prose blockquote {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-style: italic;
+  color: var(--text);
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.article-prose li {
+  margin-bottom: 8px;
+}
+
+.article-prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+.author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-top: 26px;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+/* Print-Ready Magazine Layout */
+@media print {
+  .site-header,
+  .site-footer,
+  .reader-bar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11.5pt !important;
+    line-height: 1.75 !important;
+  }
+  .doc-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .container-narrow {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "journalNameMm": "ပါဠိမာလာ ဂျာနယ်",
+  "journalNameEn": "Pali Mala Journal",
+  "updatedAt": "2027-01-02T16:22:22.062Z",
+  "categories": [
+    {
+      "id": "editorial",
+      "icon": "✍️",
+      "mm": "အယ်ဒီတာ့အာဘော်နှင့် စာအုပ်မိတ်ဆက်",
+      "en": "Editorial & Reviews"
+    },
+    {
+      "id": "essays",
+      "icon": "📜",
+      "mm": "ပါဠိစာတမ်းများ",
+      "en": "Pāḷi Essays & Research"
+    },
+    {
+      "id": "stories",
+      "icon": "🌿",
+      "mm": "ပါဠိပုံပြင်များ",
+      "en": "Pāḷi Stories"
+    },
+    {
+      "id": "grammar",
+      "icon": "📐",
+      "mm": "ပါဠိသဒ္ဒါ",
+      "en": "Pāḷi Grammar"
+    },
+    {
+      "id": "teaching",
+      "icon": "📖",
+      "mm": "ပါဠိသင်ကြားနည်းများ",
+      "en": "Teaching & Learning Methods"
+    },
+    {
+      "id": "gatha",
+      "icon": "🪷",
+      "mm": "ပါဠိဂါထာရေးဖွဲ့နည်း",
+      "en": "Gāthā & Poetry"
+    },
+    {
+      "id": "usage",
+      "icon": "🗣️",
+      "mm": "ပါဠိစကားပြောနှင့် အသုံးအနှုန်း",
+      "en": "Pāḷi Usage & Expression"
+    },
+    {
+      "id": "interviews",
+      "icon": "🎙️",
+      "mm": "ကလောင်ရှင်များနှင့် တွေ့ဆုံမေးမြန်းခန်း",
+      "en": "Authors & Interviews"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "welcome-to-pali-mala-journal",
+      "titleMm": "ပါဠိမာလာ ဂျာနယ် အတွဲ (၁)၊ အမှတ် (၁) အယ်ဒီတာ့အာဘော်",
+      "titleEn": "Editorial Welcome — Pali Mala Journal (Vol. 1, Issue 1)",
+      "issue": "2027-01",
+      "issueTitleMm": "အတွဲ (၁)၊ အမှတ် (၁) — ဇန်နဝါရီ ၂၀၂၇",
+      "issueTitleEn": "Vol. 1, Issue 1 — January 2027",
+      "category": "editorial",
+      "authorMm": "အရှင်ဣန္ဒကာလင်္ကာရ (အယ်ဒီတာ)",
+      "authorEn": "Ven. Indakālaṅkāra (Editor)",
+      "authorBioMm": "ရှမ်းပြည်နယ်ဗုဒ္ဓတက္ကသိုလ်၊ Pali Mala Family နှင့် Pali Bank App ဖန်တီးသူ။",
+      "authorBioEn": "Shan State Buddhist University; Creator of Pali Mala Family and Pali Bank App.",
+      "date": "2027-01-02",
+      "excerptMm": "ပါဠိစာပေကို ခေတ်မီဒစ်ဂျစ်တယ်နည်းပညာဖြင့် လူတိုင်းလက်လှမ်းမီစေရန် ပါဠိမာလာ ဂျာနယ်ကို စတင်ထုတ်ဝေလိုက်ပါသည်။",
+      "excerptEn": "Launching Pali Mala Journal — a free monthly digital journal uniting monastic and lay Pāḷi scholars in the modern screen era.",
+      "readMinutes": 2,
+      "url": "/journal/articles/welcome-to-pali-mala-journal.html"
+    },
+    {
+      "slug": "intro-to-pali-gatha-composition",
+      "titleMm": "ပါဠိဂါထာ စတင်ရေးဖွဲ့လိုသူများအတွက် အခြေခံနည်းလမ်း (ဝတ္တဂါထာ)",
+      "titleEn": "Getting Started with Pāḷi Gāthā Composition (Vatta Metre)",
+      "issue": "2027-01",
+      "issueTitleMm": "အတွဲ (၁)၊ အမှတ် (၁) — ဇန်နဝါရီ ၂၀၂၇",
+      "issueTitleEn": "Vol. 1, Issue 1 — January 2027",
+      "category": "gatha",
+      "authorMm": "ပါဠိမာလာ အယ်ဒီတာအဖွဲ့",
+      "authorEn": "Pali Mala Editorial Team",
+      "authorBioMm": "ပါဠိမာလာ ဂျာနယ် ဂါထာနှင့် ဆန်းဗေဒ လေ့လာရေးအဖွဲ့။",
+      "authorBioEn": "Gāthā & Prosody Study Group, Pali Mala Journal.",
+      "date": "2027-01-02",
+      "excerptMm": "ပါဠိဂါထာတစ်ပုဒ် စတင်ရေးဖွဲ့ရာတွင် လဟု-ဂရု ခွဲခြားနည်းနှင့် အသုံးအများဆုံး ဝတ္တဂါထာ (၈ လုံးဖွဲ့) အခြေခံစည်းမျဉ်းများ။",
+      "excerptEn": "An accessible introduction to light (lahu) and heavy (garu) syllables and the classic 8-syllable Vatta (Anuṭṭhubha) metre.",
+      "readMinutes": 2,
+      "url": "/journal/articles/intro-to-pali-gatha-composition.html"
+    },
+    {
+      "slug": "modern-daily-pali-study-habits",
+      "titleMm": "တစ်နေ့ ၁၅ မိနစ်ဖြင့် ပါဠိဘာသာစကား တိုးတက်စေမည့် ခေတ်မီလေ့လာနည်း (၄) ချက်",
+      "titleEn": "Four Modern Daily Habits to Master Pāḷi in 15 Minutes a Day",
+      "issue": "2027-01",
+      "issueTitleMm": "အတွဲ (၁)၊ အမှတ် (၁) — ဇန်နဝါရီ ၂၀၂၇",
+      "issueTitleEn": "Vol. 1, Issue 1 — January 2027",
+      "category": "teaching",
+      "authorMm": "ပါဠိမာလာ အယ်ဒီတာအဖွဲ့",
+      "authorEn": "Pali Mala Editorial Team",
+      "authorBioMm": "ပါဠိဘာသာစကား သင်ကြားရေးနည်းစနစ် သုတေသနအဖွဲ့။",
+      "authorBioEn": "Pāḷi Pedagogy & Learning Methods Group, Pali Mala Journal.",
+      "date": "2027-01-01",
+      "excerptMm": "အလုပ်များသူများနှင့် ကျောင်းသားများအတွက် နေ့စဉ် ၁၅ မိနစ်မျှ အချိန်ပေးရုံဖြင့် ပါဠိဝေါဟာရနှင့် ဝါကျတည်ဆောက်မှု ကျွမ်းကျင်လာစေမည့် လက်တွေ့နည်းလမ်းများ။",
+      "excerptEn": "Practical, sustainable study habits—combining spaced repetition, audio immersion, and short sentence writing—for busy modern Pāḷi learners.",
+      "readMinutes": 1,
+      "url": "/journal/articles/modern-daily-pali-study-habits.html"
+    }
+  ]
+}
