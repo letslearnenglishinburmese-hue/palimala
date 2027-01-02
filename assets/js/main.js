@@ -102,7 +102,11 @@
                   <span class="lang-mm">အကောင့်အမည်</span>
                   <span class="lang-en">Account Name</span>
                 </span>
-                <span class="payment-value">${escapeHtml(item.accountName)}</span>
+                <span class="payment-value">
+                  ${item.accountName
+                    ? escapeHtml(item.accountName)
+                    : `<span class="lang-mm">${escapeHtml(item.accountNameMm || "မကြာမီ ထည့်သွင်းပါမည်")}</span><span class="lang-en">${escapeHtml(item.accountNameEn || "Coming Soon")}</span>`}
+                </span>
               </div>
               <div class="payment-row">
                 <span class="payment-label">
